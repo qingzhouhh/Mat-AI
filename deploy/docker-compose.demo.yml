@@ -1,0 +1,26 @@
+services:
+  agent-api:
+    image: ${MATERIAL_AGENT_IMAGE:-material-agent-api:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    command:
+      - python
+      - -m
+      - uvicorn
+      - agent.api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8090"
+    environment:
+      MATERIAL_AGENT_JOB_DB: /app/data/jobs/agent_jobs.db
+      MATERIAL_AGENT_ELN_DB: /app/data/eln/materials_agent.db
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ../data:/app/data
+      - ../training_runs:/app/training_runs:ro
+      - ../eval:/app/eval:ro

@@ -1,0 +1,44 @@
+# Generated from deploy/mcp_registry.json.
+# Use a project-scoped .codex/config.toml only in a trusted project.
+
+[mcp_servers.materials-literature]
+url = "http://127.0.0.1:8106/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900
+
+[mcp_servers.materials-property]
+url = "http://127.0.0.1:8107/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900
+
+[mcp_servers.materials-structure]
+url = "http://127.0.0.1:8108/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900
+
+[mcp_servers.materials-calc]
+url = "http://127.0.0.1:8103/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900
+
+[mcp_servers.materials-document]
+url = "http://127.0.0.1:8104/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900
+
+[mcp_servers.matcurvs]
+url = "http://127.0.0.1:8105/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900
+
+[mcp_servers.materials-eln]
+url = "http://127.0.0.1:8109/mcp"
+bearer_token_env_var = "MATERIAL_AGENT_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 900

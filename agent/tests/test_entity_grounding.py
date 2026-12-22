@@ -1,0 +1,184 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from agent.entity_grounding import extract_query_entities, ground_results
+from agent.literature_metadata import (
+    clear_metadata_cache,
+    enrich_result_metadata,
+    parse_document_metadata,
+)
+
+
+def _by_text(question: str) -> dict[str, object]:
+    return {
+        item.text: item
+        for item in extract_query_entities(question)
+    }
+
+
+def test_entity_extraction_covers_people_teams_orgs_and_materials() -> None:
+    team = _by_text("刘建军课题组做什么的")["刘建军课题组"]
+    assert team.kind == "team"
+    assert "刘建军" in team.terms
+
+    person = _by_text("孙炳恒是做什么材料的")["孙炳恒"]
+    assert person.kind == "person"
+
+    university = _by_text("清华大学材料学院有哪些方向")["清华大学材料学院"]
+    assert university.kind == "organization"
+    assert "清华大学" in university.terms
+
+    institute = _by_text("中国科学院上海硅酸盐研究所的研究方向")[
+        "中国科学院上海硅酸盐研究所"
+    ]
+    assert institute.kind == "organization"
+    assert "上海硅酸盐研究所" in institute.terms
+    assert "中国科学院" not in institute.terms
+
+    material = _by_text("石榴石基荧光材料有哪些")["石榴石基荧光材料"]
+    assert material.kind == "material"
+    assert "石榴石" in material.terms
+
+
+def test_entity_extraction_covers_formulas_quotes_and_spectral_labels() -> None:
+    formula = _by_text("LiCoO2 的摩尔质量是多少")["LiCoO2"]
+    assert formula.kind == "formula"
+    assert "钴酸锂" in formula.terms
+
+    role = _by_text("NaCL 的组成")["NaCl"]
+    assert role.kind == "formula"
+    assert "氯化钠" in role.terms
+
+    quoted = extract_query_entities('"Co/Ni/Cu-BHT" 的研究')
+    assert len(quoted) == 1
+    assert quoted[0].kind == "quoted"
+    assert quoted[0].text == "Co/Ni/Cu-BHT"
+
+    label = _by_text("XPS Si 2p 的峰位")["Si 2p"]
+    assert label.kind == "spectral_label"
+    assert set(label.terms) == {"Si 2p", "Si2p"}
+
+
+def test_reference_chunk_does_not_attribute_person_to_local_document() -> None:
+    reference_only = {
+        "source": "paper.md",
+        "title": "面向器件化的激光照明用荧光材料设计",
+        "authors": ["陈鑫溶", "刘丙国", "徐坚"],
+        "text": (
+            "［33］LI W Y, LIU X, et al. Green-yellow emission ［J］. "
+            "Chin. J. Lumin., 2021, 42(10): 1520-1530. "
+            "［34］孙炳恒, 张乐. 高功率密度激发荧光材料 ［J］. "
+            "发光学报, 2022, 43(1): 1-10. "
+            "［35］WU X L, SHI R, et al. Acta Mater., 2021, 209: 116813."
+        ),
+    }
+    kept, grounding = ground_results(
+        "孙炳恒是做什么材料的",
+        [reference_only],
+    )
+    assert kept == []
+    assert grounding["action"] == "entity_not_in_local_corpus"
+    assert grounding["missing_entities"] == ["孙炳恒"]
+
+
+def test_grounding_filters_neighbours_for_all_entity_kinds() -> None:
+    queries = (
+        "清华大学材料学院有哪些方向",
+        "中国科学院上海硅酸盐研究所的研究方向",
+        "石榴石基荧光材料有哪些",
+        "LiCoO2 的摩尔质量是多少",
+        "XPS Si 2p 的峰位",
+        '"Co/Ni/Cu-BHT" 的研究',
+    )
+    neighbour = {
+        "source": "unrelated.md",
+        "title": "与查询无关的材料论文",
+        "text": "本文讨论普通氧化物和通用谱图，没有包含查询实体。",
+    }
+    for query in queries:
+        kept, grounding = ground_results(query, [neighbour])
+        assert kept == [], query
+        assert grounding["action"] == "entity_not_in_local_corpus", query
+        assert grounding["discarded_results"] == 1, query
+
+
+def test_author_metadata_grounds_name_absent_from_retrieved_chunk() -> None:
+    paper = {
+        "source": "9132.md",
+        "title": "高功率密度激发荧光材料的反常热猝灭效应",
+        "authors": ["张曦月", "张乐", "孙炳恒", "陈浩"],
+        "text": "正文讨论荧光材料在高温下的热猝灭行为。",
+    }
+    kept, grounding = ground_results(
+        "孙炳恒是做什么材料的",
+        [paper],
+    )
+    assert len(kept) == 1
+    assert kept[0]["matched_entities"] == ["孙炳恒"]
+    assert grounding["action"] == "grounded"
+
+
+def test_metadata_author_extraction_is_limited_to_scholarly_documents() -> None:
+    paper_text = """# 高功率密度激发荧光材料
+
+> source: /tmp/paper.pdf
+
+[p.1]
+
+高功率密度激发荧光材料
+
+张曦月 张乐 孙炳恒 陈浩
+
+摘要：研究荧光材料的热猝灭。
+"""
+    paper = parse_document_metadata(
+        paper_text,
+        source="/tmp/paper_batches/paper.md",
+    )
+    assert paper["title"] == "高功率密度激发荧光材料"
+    assert "孙炳恒" in paper["authors"]
+
+    handbook = parse_document_metadata(
+        """# 材料科学基础知识手册
+
+[p.1]
+
+材料科学基础知识手册
+
+晶体按晶胞参数、边长与夹角分为七大晶系。
+""",
+        source="/tmp/materials-fundamentals.md",
+    )
+    assert handbook["title"] == "材料科学基础知识手册"
+    assert "authors" not in handbook
+
+
+def test_enrichment_attaches_title_authors_and_page(tmp_path: Path) -> None:
+    clear_metadata_cache()
+    paper_dir = tmp_path / "paper_batches"
+    paper_dir.mkdir()
+    source = paper_dir / "sample.md"
+    source.write_text(
+        """# 高功率密度激发荧光材料
+
+> source: /tmp/sample.pdf
+
+[p.3]
+
+高功率密度激发荧光材料
+
+张曦月 张乐 孙炳恒 陈浩
+
+摘要：本文研究荧光材料。
+""",
+        encoding="utf-8",
+    )
+    enriched = enrich_result_metadata([{
+        "source": str(source),
+        "text": "[p.3] 正文讨论荧光材料。",
+    }])[0]
+    assert enriched["title"] == "高功率密度激发荧光材料"
+    assert "孙炳恒" in enriched["authors"]
+    assert enriched["page"] == 3
+    assert enriched["section"]

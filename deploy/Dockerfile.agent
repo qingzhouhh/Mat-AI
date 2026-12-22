@@ -1,0 +1,30 @@
+FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+
+ARG APP_UID=10001
+ARG APP_GID=10001
+
+LABEL org.opencontainers.image.title="Materials Agent live runtime"
+LABEL org.opencontainers.image.description="Materials Agent API, workers, MCP tools and MatCurvs runtime"
+LABEL org.opencontainers.image.source="local-source-bundle"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY deploy/requirements-agent.txt /tmp/requirements-agent.txt
+RUN pip install -r /tmp/requirements-agent.txt
+
+COPY . /app
+
+RUN groupadd --gid "${APP_GID}" app \
+    && useradd --uid "${APP_UID}" --gid app --create-home app \
+    && mkdir -p /app/data \
+    && chown -R app:app /app
+
+USER app
+
+EXPOSE 8090
+
+CMD ["python", "-m", "uvicorn", "agent.api:app", "--host", "0.0.0.0", "--port", "8090"]

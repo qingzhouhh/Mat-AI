@@ -1,0 +1,8 @@
+root/autodl-tmp/local-llama/models/axisLine.pt
+root/autodl-tmp/local-llama/models/legend.pt
+root/autodl-tmp/local-llama/models/sam2
+root/autodl-tmp/mat-ai/cache/paddlex
+root/autodl-tmp/mat-ai/projects/material-agent/training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt
+root/autodl-tmp/mat-ai/projects/material-agent/training_runs/embedding_mix725_v2_1e/embedding_best.pt
+root/autodl-tmp/mat-ai/projects/material-agent/training_runs/deployable_instance_router_guarded.joblib
+root/autodl-tmp/mat-ai/projects/material-agent/training_runs/ink_support_router_mix725_v2.manifest.json

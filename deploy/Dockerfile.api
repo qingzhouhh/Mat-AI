@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY deploy/requirements-api.txt /tmp/requirements-api.txt
+RUN pip install -r /tmp/requirements-api.txt
+
+COPY agent /app/agent
+COPY config.json /app/config.json
+COPY deploy /app/deploy
+COPY web /app/web
+
+EXPOSE 8090
+
+HEALTHCHECK --interval=20s --timeout=5s --retries=5 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"
+
+CMD ["python", "-m", "uvicorn", "agent.api:app", "--host", "0.0.0.0", "--port", "8090"]

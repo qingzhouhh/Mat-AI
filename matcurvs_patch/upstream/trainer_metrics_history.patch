@@ -1,0 +1,20 @@
+diff --git a/training/foreground/train.py b/training/foreground/train.py
+index f584a64..068a04f 100644
+--- a/training/foreground/train.py
++++ b/training/foreground/train.py
+@@ -485,13 +485,12 @@ def _validate_checkpoint_metrics_payload(payload, expected_epoch: int):
+     for index, row in enumerate(history):
+         if not isinstance(row, Mapping):
+             raise ValueError("Checkpoint metric rows must be mappings")
+-        normalized_row = dict(row)
+-        _row_to_csv_strings(normalized_row)
++        normalized_row = _row_to_csv_strings(dict(row))
+         if int(normalized_row["epoch"]) != index:
+             raise ValueError("Checkpoint metrics history epoch continuity is invalid")
+         normalized_history.append(normalized_row)
+     current_row = dict(payload["current_row"])
+-    _row_to_csv_strings(current_row)
++    current_row = _row_to_csv_strings(current_row)
+     if current_row != normalized_history[-1]:
+         raise ValueError("Checkpoint current_row must match the final history row exactly")
+     if int(current_row["epoch"]) != expected_epoch or len(normalized_history) != expected_epoch + 1:

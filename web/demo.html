@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials Agent Console</title>
+  <style>
+    :root {
+      --bg: #e8efeb;
+      --paper: #fffefb;
+      --ink: #172622;
+      --muted: #63736d;
+      --line: #d6e0da;
+      --green: #0a6b5f;
+      --green2: #0a403a;
+      --orange: #b9772d;
+      --red: #a52a2a;
+      --shadow: 0 18px 50px rgba(34,57,48,.09);
+      --font-ui: "Aptos", "SF Pro Text", "PingFang SC", "Noto Sans SC",
+        "Microsoft YaHei", system-ui, sans-serif;
+      --font-display: "Iowan Old Style", "Charter", "Source Han Serif SC",
+        "Songti SC", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(circle at 5% -10%, #cfe6dc, transparent 34%),
+        radial-gradient(circle at 96% 8%, #f1dfc9, transparent 27%),
+        linear-gradient(145deg, #eef3f0, #e3ebe7 72%, #e9eee9);
+      background-attachment: fixed;
+      font-family: var(--font-ui);
+      font-feature-settings: "tnum" 1, "kern" 1;
+    }
+    header {
+      padding: 24px max(20px, 5vw); border-bottom: 1px solid var(--line);
+      background: rgba(252,253,250,.86); backdrop-filter: blur(20px) saturate(1.15);
+      box-shadow: 0 8px 28px rgba(29,52,43,.06);
+      position: sticky; top: 0; z-index: 5;
+    }
+    h1 {
+      margin: 0 0 5px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 650;
+      letter-spacing: -.025em;
+    }
+    h2 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 650; }
+    p { color: var(--muted); line-height: 1.55; }
+    main {
+      max-width: 1480px; margin: auto; padding: 24px max(16px, 4vw) 70px;
+      display: grid; grid-template-columns: minmax(320px, 440px) 1fr; gap: 18px;
+    }
+    .column { display: grid; align-content: start; gap: 18px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 19px; box-shadow: var(--shadow);
+    }
+    .topline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .status {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px;
+      border: 1px solid #cce1d9; border-radius: 999px;
+      background: rgba(229,243,237,.86); color: var(--green2); font-weight: 700;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #15927e;
+      box-shadow: 0 0 0 4px rgba(21,146,126,.11);
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; }
+    input, select, button, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 11px; font: inherit; background: white; color: var(--ink);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: #78a99b;
+      box-shadow: 0 0 0 3px rgba(31,122,104,.1);
+    }
+    input[type=file] { padding: 8px; }
+    button {
+      background: linear-gradient(145deg, #0b7164, #084d46);
+      color: white; border: 0; cursor: pointer;
+      font-weight: 700; margin-top: 12px;
+      box-shadow: 0 8px 18px rgba(10,91,81,.16);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button.secondary {
+      background: #eef5f1; color: var(--green2);
+      border: 1px solid #d2e0da; box-shadow: none;
+    }
+    button:disabled { opacity: .5; cursor: wait; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      width: auto; margin: 0; padding: 8px 13px; background: #eef5f1;
+      color: var(--green2);
+      border: 1px solid #d5e2dc; box-shadow: none;
+    }
+    .tab.active {
+      background: linear-gradient(145deg, #0b7164, #084d46);
+      border-color: transparent; color: white;
+    }
+    .job {
+      border-top: 1px solid var(--line); padding: 14px 0;
+    }
+    .job:first-child { border-top: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .error { color: var(--red); white-space: pre-wrap; }
+    pre {
+      margin: 12px 0 0; padding: 13px; max-height: 430px; overflow: auto;
+      border: 1px solid #293d36; border-radius: 12px;
+      background: #182521; color: #e7f0ec; line-height: 1.55;
+      font-size: 12px;
+    }
+    .artifacts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .artifact {
+      width: auto; margin: 0; padding: 6px 9px; font-size: 12px;
+      background: #f7e9d8; color: #7b4315;
+      border: 1px solid #ecd3b7;
+    }
+    .flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px; margin-bottom: 15px;
+    }
+    .flow div {
+      border: 1px solid var(--line); border-radius: 12px; padding: 11px;
+      background: linear-gradient(155deg, #fbfcfa, #f4f8f5); font-size: 13px;
+    }
+    .registry { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .registry .card { box-shadow: none; }
+    .policy {
+      border: 1px solid var(--line); border-radius: 12px; padding: 11px;
+      background: linear-gradient(155deg, #fbfcfa, #f4f8f5); font-size: 13px;
+    }
+    .policy strong { display: block; margin-bottom: 5px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="/assets/mat-ai-theme.css">
+</head>
+<body>
+  <header>
+    <div class="topline">
+      <div>
+        <h1>Materials Agent Console</h1>
+        <p>PDF 图表数字化、MatCurvs、材料计算、文献检索与 ELN 的私有化任务控制台。</p>
+      </div>
+    </div>
+    <div class="topline" style="margin-top:12px">
+      <span class="status"><span class="dot"></span><span id="statusText">检查服务中</span></span>
+      <input id="apiKey" type="password" placeholder="私有部署 API Key；本地可留空" style="max-width:380px">
+      <button class="secondary" style="width:auto;margin:0" onclick="refreshAll()">刷新状态</button>
+      <a href="/chat" style="color:var(--green);font-weight:700">自然语言 Agent</a>
+      <a href="/demo/tools" style="color:var(--green);font-weight:700">MCP Tool Registry</a>
+      <a href="/docs" style="color:var(--green);font-weight:700">REST API Docs</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="column">
+      <section class="card">
+        <h2>PDF 图表工作流</h2>
+        <p>异步执行：解析 PDF、检索页码、定位 Figure、切 panel、提取曲线、标定坐标和可选 QA。</p>
+        <label>PDF 文件</label>
+        <input id="pdfFile" type="file" accept=".pdf">
+        <label>问题或目标</label>
+        <input id="pdfQuery" value="Figure 8 discharging profiles cycle number voltage">
+        <div class="row">
+          <div><label>Figure</label><input id="figureLabel" placeholder="8"></div>
+          <div><label>页码</label><input id="pageNumber" type="number" min="1" placeholder="6"></div>
+        </div>
+        <div class="row">
+          <div><label>曲线数 K，0=自动</label><input id="pdfK" type="number" min="0" value="0"></div>
+          <div><label>材料任务</label>
+            <select id="materialTask">
+              <option value="">不计算</option>
+              <option value="y_at_x">y_at_x</option>
+              <option value="peaks">峰位</option>
+              <option value="fwhm_main_peak">FWHM</option>
+              <option value="summary">曲线摘要</option>
+            </select>
+          </div>
+        </div>
+        <label>分析参数 JSON</label>
+        <input id="analysisArgs" value='{"x_query":6}'>
+        <button id="pdfSubmit" onclick="submitPdf()">提交异步 PDF Job</button>
+      </section>
+
+      <section class="card">
+        <h2>图片工作流</h2>
+        <p>自动路由：曲线提取、XRD 峰位、显微图颗粒统计。</p>
+        <label>图片文件</label>
+        <input id="imageFile" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff">
+        <div class="row">
+          <div><label>曲线数 K</label><input id="imageK" type="number" min="1" value="1"></div>
+          <div><label>任务</label>
+            <select id="imageMode">
+              <option value="extract">MatCurvs 曲线提取</option>
+              <option value="xrd">XRD 峰位</option>
+              <option value="micrograph">显微图统计</option>
+            </select>
+          </div>
+        </div>
+        <button id="imageSubmit" onclick="submitImage()">提交图片 Job</button>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="card">
+        <h2>运行流程</h2>
+        <div class="flow">
+          <div>PDF → 解析 → 页码检索 → Figure caption</div>
+          <div>Panel → chart routing → MatCurvs</div>
+          <div>Plottracer / Axis / instance / ink router</div>
+          <div>PaddleOCR / RapidOCR → QA → Artifact</div>
+        </div>
+        <div class="tabs">
+          <button class="tab active" onclick="showTab('jobs', this)">Jobs</button>
+          <button class="tab" onclick="showTab('registry', this)">MCP Registry</button>
+          <button class="tab" onclick="showTab('reliability', this)">可靠性约束</button>
+          <button class="tab" onclick="showTab('health', this)">Cluster Health</button>
+        </div>
+        <div id="jobsTab">
+          <div id="jobs"></div>
+        </div>
+        <div id="registryTab" hidden>
+          <div id="registry" class="registry"></div>
+        </div>
+        <div id="reliabilityTab" hidden>
+          <p>Max Try 只在总截止时间内生效；退避写入 SQLite 的 retry_at，不阻塞其他任务。</p>
+          <div id="reliability" class="registry"></div>
+        </div>
+        <div id="healthTab" hidden>
+          <pre id="health"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) => String(value ?? "")
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    const key = () => $("apiKey").value.trim();
+    const headers = (json = false) => {
+      const value = {};
+      if (json) value["Content-Type"] = "application/json";
+      if (key()) value["X-API-Key"] = key();
+      return value;
+    };
+    let jobs = [];
+
+    async function api(path, options = {}) {
+      const {timeoutMs = 15000, ...requestOptions} = options;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      let response;
+      let text;
+      try {
+        response = await fetch(path, {
+          ...requestOptions,
+          signal: controller.signal
+        });
+        text = await response.text();
+      } finally {
+        clearTimeout(timeout);
+      }
+      let data;
+      try { data = JSON.parse(text); } catch { data = {raw: text}; }
+      if (!response.ok) throw new Error(`${response.status}: ${JSON.stringify(data)}`);
+      return data;
+    }
+
+    async function upload(file) {
+      if (!file) throw new Error("请选择文件");
+      const form = new FormData();
+      form.append("file", file);
+      return api("/v1/uploads", {method: "POST", headers: headers(false), body: form});
+    }
+
+    async function submitJob(operation, input) {
+      return api("/v1/jobs", {
+        method: "POST",
+        headers: headers(true),
+        body: JSON.stringify({operation, input, workflow_id: "web-demo"})
+      });
+    }
+
+    async function submitPdf() {
+      const button = $("pdfSubmit");
+      button.disabled = true;
+      try {
+        const uploaded = await upload($("pdfFile").files[0]);
+        let analysis = {};
+        if ($("analysisArgs").value.trim()) analysis = JSON.parse($("analysisArgs").value);
+        const input = {
+          pdf_path: uploaded.path,
+          query: $("pdfQuery").value.trim(),
+          curve_count: Number($("pdfK").value || 0),
+          count_policy: "interactive",
+          series_index: 0,
+          analysis_args: analysis
+        };
+        if ($("figureLabel").value.trim()) input.figure_label = $("figureLabel").value.trim();
+        if ($("pageNumber").value) input.page = Number($("pageNumber").value);
+        if ($("materialTask").value) input.material_task = $("materialTask").value;
+        const created = await submitJob("pdf.chart.workflow", input);
+        addJob(created.job);
+      } catch (exc) {
+        alert(exc.message);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function submitImage() {
+      const button = $("imageSubmit");
+      button.disabled = true;
+      try {
+        const uploaded = await upload($("imageFile").files[0]);
+        const operation = "vision.image.analyze";
+        const input = {
+          image_path: uploaded.path,
+          mode: $("imageMode").value,
+          curve_count: Number($("imageK").value || 1),
+          top_n: 8,
+          micrograph_mode: "grain"
+        };
+        const created = await submitJob(operation, input);
+        addJob(created.job);
+      } catch (exc) {
+        alert(exc.message);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function addJob(job) {
+      jobs = [job, ...jobs.filter((item) => item.job_id !== job.job_id)];
+      renderJobs();
+      pollJob(job.job_id);
+    }
+
+    async function pollJob(jobId, pollCount = 0) {
+      try {
+        const data = await api(
+          `/v1/jobs/${jobId}?include_result=false`,
+          {headers: headers(false), timeoutMs: 10000}
+        );
+        updateJob(data);
+        if (!["succeeded", "failed", "cancelled"].includes(data.job.status)) {
+          const schedule = [150, 300, 500, 800, 1200, 1800];
+          const delay = schedule[Math.min(pollCount, schedule.length - 1)];
+          setTimeout(() => pollJob(jobId, pollCount + 1), delay);
+        } else {
+          const result = await api(
+            `/v1/jobs/${jobId}/result`,
+            {headers: headers(false), timeoutMs: 15000}
+          );
+          updateJob({...data, result});
+        }
+      } catch (exc) {
+        console.error(exc);
+      }
+    }
+
+    function updateJob(payload) {
+      const job = payload.job || payload;
+      if (payload.job) {
+        for (const field of [
+          "heartbeat_age_seconds",
+          "heartbeat_stale_after_seconds",
+          "deadline_at",
+          "deadline_remaining_seconds",
+          "stale"
+        ]) {
+          if (field in payload) job[field] = payload[field];
+        }
+      }
+      if (payload.result) job.result_json = payload.result.result;
+      const index = jobs.findIndex((item) => item.job_id === job.job_id);
+      if (index >= 0) jobs[index] = {...jobs[index], ...job};
+      else jobs.unshift(job);
+      renderJobs();
+    }
+
+    function renderJobs() {
+      $("jobs").innerHTML = jobs.map((job) => {
+        const result = job.result_json || {};
+        const artifacts = result.artifact_ids || [];
+        return `<div class="job">
+          <div><strong class="mono">${esc(job.job_id)}</strong>
+            <span class="status" style="margin-left:8px"><span class="dot"></span>${esc(job.status)}</span>
+          </div>
+          <div class="muted">${esc(job.operation)} · progress ${Number(job.progress || 0).toFixed(2)}
+            · attempt ${Number(job.attempt_count || 0)}/${Number(job.max_attempts || 0)}
+            ${job.retry_at ? ` · retry_at ${esc(job.retry_at)}` : ""}
+            ${job.heartbeat_age_seconds != null ? ` · heartbeat ${esc(job.heartbeat_age_seconds)}s` : ""}
+            ${job.deadline_remaining_seconds != null ? ` · deadline left ${esc(job.deadline_remaining_seconds)}s` : ""}
+            ${job.error_detail ? ` · <span class="error">${esc(job.error_detail)}</span>` : ""}</div>
+          <div class="artifacts">${artifacts.map((id) =>
+            `<button class="artifact" onclick="downloadArtifact('${esc(id)}')">${esc(id)}</button>`
+          ).join("")}</div>
+          <details class="result-details">
+            <summary>查看完整结果</summary>
+            <pre>${esc(JSON.stringify(result, null, 2))}</pre>
+          </details>
+        </div>`;
+      }).join("") || `<p>还没有任务。</p>`;
+    }
+
+    async function downloadArtifact(id) {
+      const response = await fetch(`/v1/artifacts/${id}/download`, {headers: headers(false)});
+      if (!response.ok) return alert(`下载失败：HTTP ${response.status}`);
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = id;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    async function refreshAll() {
+      if (key()) localStorage.setItem("materialsAgentApiKey", key());
+      try {
+        const health = await api("/health");
+        $("statusText").textContent = health.status === "ok" ? "API 在线" : "API 异常";
+        $("health").textContent = JSON.stringify(health, null, 2);
+        const [ready, registry, operations] = await Promise.all([
+          api("/ready"),
+          api("/v1/mcp/registry", {headers: headers(false)}),
+          api("/v1/operations", {headers: headers(false)})
+        ]);
+        $("health").textContent += "\n\n" + JSON.stringify(ready, null, 2);
+        $("registry").innerHTML = (registry.servers || []).map((server) => `
+          <div class="card">
+            <h2>${esc(server.name)} <span class="muted">:${esc(server.port)}</span></h2>
+            ${(server.tools || []).map((tool) => `<div class="job">
+              <strong class="mono">${esc(tool.name)}</strong>
+              <div class="muted">${esc(tool.category)} · ${tool.read_only ? "read-only" : "state-changing"}</div>
+              <div>${esc(tool.description)}</div>
+            </div>`).join("")}
+          </div>
+        `).join("");
+        $("reliability").innerHTML = (operations.operations || []).map((item) => `
+          <div class="policy">
+            <strong class="mono">${esc(item.operation)}</strong>
+            <div>资源：${esc(item.resource_class)} · Max Try：${esc(item.max_attempts)}</div>
+            <div>单次超时：${esc(item.timeout_seconds)}s · 总截止：${esc(item.total_deadline_seconds)}s</div>
+            <div>退避：${esc(item.retry_backoff_seconds)}s · stale：${esc(item.stale_after_seconds)}s</div>
+            <div class="muted">可重试：${esc((item.retryable_classes || []).join(", ") || "仅明确可恢复错误")}</div>
+          </div>
+        `).join("");
+      } catch (exc) {
+        $("statusText").textContent = "API/Registry 不可用";
+        $("health").textContent = exc.message;
+      }
+    }
+
+    function showTab(name, button) {
+      for (const id of ["jobs", "registry", "reliability", "health"]) {
+        $(`${id}Tab`).hidden = id !== name;
+      }
+      document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+    }
+
+    $("apiKey").value = localStorage.getItem("materialsAgentApiKey") || "";
+    $("apiKey").addEventListener("change", refreshAll);
+    refreshAll();
+  </script>
+</body>
+</html>

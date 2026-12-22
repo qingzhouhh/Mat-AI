@@ -1,0 +1,521 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHON="${MATERIAL_AGENT_PYTHON:-/root/autodl-tmp/local-llama/venv/bin/python}"
+PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python}"
+PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python}"
+PLOTTRACER_CPUS="${MATERIAL_AGENT_PLOTTRACER_CPUS:-0-3}"
+PLOTTRACER_THREADS="${MATERIAL_AGENT_PLOTTRACER_THREADS:-4}"
+CPU_THREADS="${MATERIAL_AGENT_CPU_THREADS:-8}"
+PID_DIR="$ROOT/data/runtime/pids"
+LOG_DIR="$ROOT/data/logs"
+WORKER_POLL_SECONDS="${MATERIAL_AGENT_WORKER_POLL_SECONDS:-0.1}"
+MODE_FILE="$ROOT/data/runtime/stack.mode"
+ENV_FILE="${MATERIAL_AGENT_ENV_FILE:-$ROOT/data/runtime/security.env}"
+PUBLIC_API_PORT="${MATERIAL_AGENT_PUBLIC_API_PORT:-8091}"
+export MATERIAL_AGENT_TOOL_TRANSPORT="${MATERIAL_AGENT_TOOL_TRANSPORT:-auto}"
+
+mkdir -p "$PID_DIR" "$LOG_DIR"
+
+normalize_mode() {
+  local requested="${1:-local}"
+  case "$requested" in
+    local|api|dual) printf '%s\n' "$requested" ;;
+    *)
+      printf 'unsupported deployment mode: %s (expected local, api or dual)\n' \
+        "$requested" >&2
+      return 2
+      ;;
+  esac
+}
+
+load_api_environment() {
+  if [[ -f "$ENV_FILE" ]]; then
+    # shellcheck disable=SC1090
+    set -a
+    source "$ENV_FILE"
+    set +a
+  fi
+  if [[ -z "${MATERIAL_AGENT_API_KEYS_JSON:-}" \
+    && -z "${MATERIAL_AGENT_API_KEY:-}" ]]; then
+    printf '%s\n' \
+      "api mode requires MATERIAL_AGENT_API_KEY or MATERIAL_AGENT_API_KEYS_JSON." \
+      "Set them in the shell or in $ENV_FILE (see deploy/security.env.example)." \
+      "Nothing was restarted." >&2
+    return 1
+  fi
+  export MATERIAL_AGENT_REQUIRE_AUTH=true
+  export MATERIAL_AGENT_DEPLOYMENT_MODE=api
+}
+
+load_runtime_secrets() {
+  if [[ -f "$ENV_FILE" ]]; then
+    # shellcheck disable=SC1090
+    set -a
+    source "$ENV_FILE"
+    set +a
+  fi
+}
+
+validate_dual_environment() {
+  # dual 模式的 8090 必须保持无认证，因此不能把 Agent 凭据留在父进程环境里。
+  # 由独立 8091 启动器直接读取 runtime env，避免凭据出现在命令行参数中。
+  if ! "$PYTHON" "$ROOT/scripts/run_public_api.py" \
+    --check --env-file "$ENV_FILE" >/dev/null; then
+    printf '%s\n' \
+      "dual mode requires an authenticated runtime env file at $ENV_FILE." \
+      "Create one with: $PYTHON scripts/init_api_key.py" \
+      "Nothing was restarted." >&2
+    return 1
+  fi
+}
+
+configure_mode() {
+  local mode="$1"
+  case "$mode" in
+    api)
+      load_api_environment
+      return
+      ;;
+    dual)
+      validate_dual_environment || return 1
+      load_runtime_secrets
+      unset MATERIAL_AGENT_REQUIRE_AUTH \
+        MATERIAL_AGENT_API_KEY \
+        MATERIAL_AGENT_API_KEYS_JSON \
+        MATERIAL_AGENT_API_KEY_USER \
+        MATERIAL_AGENT_API_KEY_ROLE
+      export MATERIAL_AGENT_DEPLOYMENT_MODE=local
+      return
+      ;;
+  esac
+  # local 模式显式清掉可能从父 shell 继承的认证变量，避免本地体验被意外锁住。
+  # 外部只读数据源的 API key（如 Materials Project）仍需加载，但不影响本地认证。
+  load_runtime_secrets
+  unset MATERIAL_AGENT_REQUIRE_AUTH \
+    MATERIAL_AGENT_API_KEY \
+    MATERIAL_AGENT_API_KEYS_JSON \
+    MATERIAL_AGENT_API_KEY_USER \
+    MATERIAL_AGENT_API_KEY_ROLE
+  export MATERIAL_AGENT_DEPLOYMENT_MODE=local
+}
+
+start_ocr_service() {
+  local name="ocr-paddle"
+  local pid_file="$PID_DIR/$name.pid"
+  local socket_path="$ROOT/data/runtime/ocr-paddle.sock"
+  local pid=""
+  if [[ -f "$pid_file" ]]; then
+    pid="$(cat "$pid_file")"
+    if kill -0 "$pid" 2>/dev/null && [[ -S "$socket_path" ]]; then
+      printf '%-20s already running (%s)\n' "$name" "$pid"
+      return
+    fi
+  fi
+  if [[ ! -x "$PADDLE_PYTHON" ]]; then
+    printf '%-20s unavailable (%s)\n' "$name" "$PADDLE_PYTHON" >&2
+    return 1
+  fi
+  socket_path="$(dirname "$socket_path")/ocr-paddle.sock"
+  mkdir -p "$(dirname "$socket_path")"
+  setsid "$PADDLE_PYTHON" "$ROOT/scripts/ocr_calibration_service.py" \
+    --socket "$socket_path" \
+    --det-model "${MATERIAL_AGENT_PADDLE_DET_MODEL:-PP-OCRv5_server_det}" \
+    --rec-model "${MATERIAL_AGENT_PADDLE_REC_MODEL:-PP-OCRv5_server_rec}" \
+    --device "${MATERIAL_AGENT_PADDLE_DEVICE:-cpu}" \
+    --cache-home "${MATERIAL_AGENT_PADDLE_CACHE_HOME:-/root/autodl-tmp/mat-ai/cache/paddlex}" \
+    >"$LOG_DIR/$name.log" 2>&1 &
+  pid="$!"
+  printf '%s\n' "$pid" >"$pid_file"
+  for _ in {1..120}; do
+    if [[ -S "$socket_path" ]]; then
+      printf '%-20s listening on %s\n' "$name" "$socket_path"
+      return
+    fi
+    if ! kill -0 "$pid" 2>/dev/null; then
+      printf '%-20s failed; inspect %s\n' "$name" "$LOG_DIR/$name.log" >&2
+      return 1
+    fi
+    sleep 0.5
+  done
+  printf '%-20s socket timeout: %s\n' "$name" "$socket_path" >&2
+  return 1
+}
+
+start_plottracer_service() {
+  local name="plottracer"
+  local pid_file="$PID_DIR/$name.pid"
+  local socket_path="$ROOT/data/runtime/plottracer.sock"
+  local pid=""
+  if [[ -f "$pid_file" ]]; then
+    pid="$(cat "$pid_file")"
+    if kill -0 "$pid" 2>/dev/null && [[ -S "$socket_path" ]]; then
+      printf '%-20s already running (%s)\n' "$name" "$pid"
+      return
+    fi
+  fi
+  if [[ ! -x "$PLOTTRACER_PYTHON" ]]; then
+    printf '%-20s unavailable (%s)\n' "$name" "$PLOTTRACER_PYTHON" >&2
+    return 1
+  fi
+  mkdir -p "$(dirname "$socket_path")"
+  if command -v taskset >/dev/null 2>&1; then
+    setsid env \
+      OMP_NUM_THREADS="$PLOTTRACER_THREADS" \
+      MKL_NUM_THREADS=1 \
+      OPENBLAS_NUM_THREADS=1 \
+      taskset -c "$PLOTTRACER_CPUS" \
+      "$PLOTTRACER_PYTHON" "$ROOT/scripts/plottracer_service.py" \
+      --socket "$socket_path" \
+      >"$LOG_DIR/$name.log" 2>&1 &
+  else
+    setsid env \
+      OMP_NUM_THREADS="$PLOTTRACER_THREADS" \
+      MKL_NUM_THREADS=1 \
+      OPENBLAS_NUM_THREADS=1 \
+      "$PLOTTRACER_PYTHON" "$ROOT/scripts/plottracer_service.py" \
+      --socket "$socket_path" \
+      >"$LOG_DIR/$name.log" 2>&1 &
+  fi
+  pid="$!"
+  printf '%s\n' "$pid" >"$pid_file"
+  for _ in {1..60}; do
+    if [[ -S "$socket_path" ]]; then
+      printf '%-20s listening on %s\n' "$name" "$socket_path"
+      return
+    fi
+    if ! kill -0 "$pid" 2>/dev/null; then
+      printf '%-20s failed; inspect %s\n' "$name" "$LOG_DIR/$name.log" >&2
+      return 1
+    fi
+    sleep 0.2
+  done
+  printf '%-20s socket timeout: %s\n' "$name" "$socket_path" >&2
+  return 1
+}
+
+discover_pid() {
+  local name="$1"
+  local pattern=""
+  case "$name" in
+    agent-api)
+      pattern="^${PYTHON} -m uvicorn agent\\.api:app .*--port 8090$"
+      ;;
+    agent-api-public)
+      pattern="^${PYTHON} -m uvicorn agent\\.api:app .*--port ${PUBLIC_API_PORT}$"
+      ;;
+    agent-worker-cpu)
+      pattern="^${PYTHON} -m agent\\.worker .*--resource-class cpu$"
+      ;;
+    agent-worker-model)
+      pattern="^${PYTHON} -m agent\\.worker .*--resource-class model$"
+      ;;
+    agent-worker-vision)
+      pattern="^${PYTHON} -m agent\\.worker .*--resource-class vision$"
+      ;;
+    agent-worker-gpu)
+      pattern="^${PYTHON} -m agent\\.worker .*--resource-class gpu$"
+      ;;
+    mcp-*)
+      pattern="^${PYTHON} scripts/run_mcp_http\\.py --server ${name#mcp-} "
+      ;;
+  esac
+  [[ -n "$pattern" ]] || return 0
+  pgrep -o -f "$pattern" 2>/dev/null || true
+}
+
+resolve_pid() {
+  local name="$1"
+  local pid_file="$PID_DIR/$name.pid"
+  local pid=""
+  if [[ -f "$pid_file" ]]; then
+    pid="$(cat "$pid_file")"
+    if kill -0 "$pid" 2>/dev/null; then
+      printf '%s\n' "$pid"
+      return 0
+    fi
+  fi
+  pid="$(discover_pid "$name")"
+  if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
+    printf '%s\n' "$pid" >"$pid_file"
+    printf '%s\n' "$pid"
+  fi
+}
+
+start_process() {
+  local name="$1"
+  shift
+  local pid_file="$PID_DIR/$name.pid"
+  local existing
+  existing="$(resolve_pid "$name")"
+  if [[ -n "$existing" ]]; then
+    printf '%-20s already running (%s)\n' "$name" "$existing"
+    return
+  fi
+  # NumPy/OpenCV/OpenBLAS can spawn one thread per host CPU. On 128-core hosts
+  # that exceeds some prebuilt OpenBLAS limits and can abort a worker with
+  # SIGSEGV, while also causing heavy contention between concurrent panels.
+  # Keep a bounded default and allow explicit override for dedicated hosts.
+  setsid env \
+    OMP_NUM_THREADS="$CPU_THREADS" \
+    OPENBLAS_NUM_THREADS="$CPU_THREADS" \
+    MKL_NUM_THREADS="$CPU_THREADS" \
+    NUMEXPR_NUM_THREADS="$CPU_THREADS" \
+    "$PYTHON" "$@" >"$LOG_DIR/$name.log" 2>&1 &
+  local pid
+  pid="$!"
+  sleep 0.4
+  if ! kill -0 "$pid" 2>/dev/null; then
+    printf '%-20s failed; inspect %s\n' "$name" "$LOG_DIR/$name.log" >&2
+    return 1
+  fi
+  printf '%s\n' "$pid" >"$pid_file"
+  printf '%-20s started (%s)\n' "$name" "$pid"
+}
+
+start_mcp() {
+  local name="$1"
+  local port="$2"
+  start_process "mcp-$name" \
+    scripts/run_mcp_http.py \
+    --server "$name" \
+    --host 127.0.0.1 \
+    --port "$port" \
+    --path /mcp
+  for _ in {1..60}; do
+    code="$(curl -sS -o /dev/null -w '%{http_code}' \
+      "http://127.0.0.1:$port/mcp" 2>/dev/null || true)"
+    if [[ "$code" != "000" ]]; then
+      printf '%-20s listening on %s\n' "mcp-$name" "$port"
+      return
+    fi
+    sleep 0.5
+  done
+  printf '%-20s did not open port %s\n' "mcp-$name" "$port" >&2
+  return 1
+}
+
+readiness_summary() {
+  local payload="$1"
+  printf '%s' "$payload" | "$PYTHON" -c '
+import json, sys
+data = json.load(sys.stdin)
+ready = bool(data.get("ready"))
+core = bool(data.get("core_ready", ready))
+caps = data.get("capabilities") or {}
+bad = [
+    f"{key}={caps[key]}"
+    for key in ("chat", "ocr", "plottracer", "vision", "mcp")
+    if caps.get(key) not in {"ok", "passed"}
+]
+if ready:
+    print("ready")
+elif core:
+    print("partial" + (" (" + ", ".join(bad) + ")" if bad else ""))
+else:
+    print("not ready" + (" (" + ", ".join(bad) + ")" if bad else ""))
+'
+}
+
+readiness_gpu_summary() {
+  local payload="$1"
+  printf '%s' "$payload" | "$PYTHON" -c '
+import json, sys
+data = json.load(sys.stdin)
+print(str(data.get("gpu_integrity") or "not_checked"))
+'
+}
+
+wait_for_core_readiness() {
+  local payload=""
+  for _ in {1..60}; do
+    payload="$(curl -fsS --max-time 20 http://127.0.0.1:8090/ready 2>/dev/null || true)"
+    if [[ -n "$payload" ]] && printf '%s' "$payload" | "$PYTHON" -c '
+import json, sys
+data = json.load(sys.stdin)
+raise SystemExit(0 if data.get("core_ready") or data.get("ready") else 1)
+'; then
+      printf '%-20s %s\n' "agent-readiness" "$(readiness_summary "$payload")"
+      return 0
+    fi
+    sleep 0.5
+  done
+  printf '%-20s not ready after 30s\n' "agent-readiness" >&2
+  return 1
+}
+
+start_stack() {
+  local mode="$1"
+  printf '%s\n' "$mode" >"$MODE_FILE"
+  case "$mode" in
+    dual)
+      start_process agent-api \
+        -m uvicorn agent.api:app --host 127.0.0.1 --port 8090
+      start_process agent-api-public \
+        "$ROOT/scripts/run_public_api.py" \
+        --env-file "$ENV_FILE" \
+        --host 127.0.0.1 \
+        --port "$PUBLIC_API_PORT"
+      ;;
+    *)
+      start_process agent-api \
+        -m uvicorn agent.api:app --host 127.0.0.1 --port 8090
+      ;;
+  esac
+  start_process agent-worker-cpu \
+    -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class cpu
+  start_process agent-worker-model \
+    -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class model
+  start_process agent-worker-vision \
+    -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class vision
+  start_process agent-worker-gpu \
+    -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class gpu
+  start_ocr_service
+  start_plottracer_service
+  start_mcp literature 8106
+  start_mcp property 8107
+  start_mcp structure 8108
+  start_mcp materials-calc 8103
+  start_mcp matcurvs 8105
+  start_mcp document 8104
+  start_mcp eln 8109
+  wait_for_core_readiness
+
+  # A shared demo tunnel is intentionally decoupled from the local stack.  If a
+  # tunnel was previously enabled, resume it only after the application is up;
+  # restarting uvicorn/MCP services must not destroy the public URL.
+  if [[ -f "$ROOT/data/runtime/tunnel/enabled" \
+    && -x "$ROOT/scripts/share_studio.sh" ]]; then
+    nohup "$ROOT/scripts/share_studio.sh" resume \
+      >/dev/null 2>&1 </dev/null &
+  fi
+}
+
+status_stack() {
+  local failed=0
+  local mode="unknown"
+  if [[ -f "$MODE_FILE" ]]; then
+    mode="$(cat "$MODE_FILE")"
+  fi
+  printf '%-20s %s\n' "deployment-mode" "$mode"
+  for pid_file in "$PID_DIR"/*.pid; do
+    [[ -e "$pid_file" ]] || continue
+    local name
+    name="$(basename "$pid_file" .pid)"
+    # Legacy tunnel PID files are managed by share_studio.sh, not by the
+    # application stack lifecycle.
+    if [[ "$name" == "tunnelmole" || "$name" == tunnelmole-* ]]; then
+      continue
+    fi
+    local pid
+    pid="$(resolve_pid "$name")"
+    if [[ -n "$pid" ]]; then
+      printf '%-20s running (%s)\n' "$name" "$pid"
+    else
+      printf '%-20s stopped\n' "$name"
+      failed=1
+    fi
+  done
+  local payload=""
+  local summary=""
+  local gpu_state=""
+  if payload="$(curl -fsS --max-time 20 http://127.0.0.1:8090/ready 2>/dev/null)"; then
+    summary="$(readiness_summary "$payload")"
+    printf '%-20s %s\n' "agent-readiness" "$summary"
+    [[ "$summary" == "ready" ]] || failed=1
+    gpu_state="$(readiness_gpu_summary "$payload")"
+    printf '%-20s %s\n' "agent-gpu-integrity" "$gpu_state"
+    case "$gpu_state" in
+      failed|error|allocation_failed) failed=1 ;;
+    esac
+  else
+    printf '%-20s unreachable\n' "agent-readiness"
+    failed=1
+  fi
+  if [[ "$mode" == "dual" ]]; then
+    if payload="$(curl -fsS --max-time 20 "http://127.0.0.1:${PUBLIC_API_PORT}/ready" 2>/dev/null)"; then
+      summary="$(readiness_summary "$payload")"
+      printf '%-20s %s\n' "public-api-readiness" "$summary"
+      [[ "$summary" == "ready" ]] || failed=1
+    else
+      printf '%-20s unreachable\n' "public-api-readiness"
+      failed=1
+    fi
+  fi
+  return "$failed"
+}
+
+stop_stack() {
+  local pids=()
+  for pid_file in "$PID_DIR"/*.pid; do
+    [[ -e "$pid_file" ]] || continue
+    local name
+    name="$(basename "$pid_file" .pid)"
+    if [[ "$name" == "tunnelmole" || "$name" == tunnelmole-* ]]; then
+      continue
+    fi
+    local pid
+    pid="$(resolve_pid "$name")"
+    if [[ -n "$pid" ]]; then
+      kill "$pid"
+      pids+=("$pid")
+      printf '%-20s stopped (%s)\n' "$name" "$pid"
+    fi
+    rm -f "$pid_file"
+  done
+  for _ in {1..50}; do
+    local alive=0
+    for pid in "${pids[@]:-}"; do
+      if kill -0 "$pid" 2>/dev/null; then alive=1; fi
+    done
+    if [[ "$alive" -eq 0 ]]; then return; fi
+    sleep 0.2
+  done
+  for pid in "${pids[@]:-}"; do
+    if kill -0 "$pid" 2>/dev/null; then kill -KILL "$pid"; fi
+  done
+  rm -f "$MODE_FILE"
+}
+
+ACTION="${1:-start}"
+REQUESTED_MODE="${2:-local}"
+
+case "$ACTION" in
+  start)
+    MODE="$(normalize_mode "$REQUESTED_MODE")"
+    configure_mode "$MODE"
+    start_stack "$MODE"
+    ;;
+  status) status_stack ;;
+  stop)
+    stop_stack
+    if [[ -x "$ROOT/scripts/share_studio.sh" ]]; then
+      "$ROOT/scripts/share_studio.sh" stop || true
+    fi
+    ;;
+  restart)
+    MODE="$(normalize_mode "$REQUESTED_MODE")"
+    configure_mode "$MODE"
+    stop_stack
+    sleep 1
+    start_stack "$MODE"
+    ;;
+  check-stdio)
+    "$PYTHON" "$ROOT/scripts/mcp_client_demo.py"
+    ;;
+  check-http)
+    # ##20261217 qing.zhou [PROJECT-ONLY] [BUGFIX]
+    # api 模式的 MCP 服务强制认证；自动加载部署凭据，避免同一套验收命令
+    # 在 local 模式通过、切到 api 模式后因调用方漏带 token 而误报失败。
+    if [[ -f "$MODE_FILE" && "$(cat "$MODE_FILE")" == "api" ]]; then
+      load_api_environment
+    fi
+    "$PYTHON" "$ROOT/scripts/check_mcp_stack.py" --host 127.0.0.1
+    ;;
+  *)
+    printf '%s\n' \
+      "usage: $0 {start [local|api|dual]|status|stop|restart [local|api|dual]|check-stdio|check-http}" >&2
+    exit 2
+    ;;
+esac

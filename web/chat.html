@@ -1,0 +1,2098 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mat-AI Chat</title>
+  <link rel="preload" href="/assets/mat-ai-theme.css" as="style">
+  <link rel="preload" href="/assets/mat-ai-rich-text.js" as="script">
+  <link rel="preload" href="/assets/mat-ai-research-readiness.js" as="script">
+  <script src="/assets/mat-ai-access-bootstrap.js"></script>
+  <script src="/assets/mat-ai-job-stream.js"></script>
+  <style>
+    :root {
+      --bg: #e8efeb;
+      --paper: #fffefb;
+      --surface: #f5f9f7;
+      --ink: #172622;
+      --muted: #63736d;
+      --line: #d6e0da;
+      --green: #0a6b5f;
+      --green-dark: #0a403a;
+      --green-soft: #dcece6;
+      --orange: #b9772d;
+      --orange-soft: #f7ead9;
+      --red: #a52a2a;
+      --shadow: 0 18px 50px rgba(34, 57, 48, .09);
+      --shadow-soft: 0 8px 24px rgba(34, 57, 48, .06);
+      --font-ui: "Aptos", "SF Pro Text", "PingFang SC", "Noto Sans SC",
+        "Microsoft YaHei", system-ui, sans-serif;
+      --font-display: "Iowan Old Style", "Charter", "Source Han Serif SC",
+        "Songti SC", "STSong", serif;
+    }
+    * { box-sizing: border-box; }
+    ::selection { color: white; background: #267d70; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 5% -10%, #cfe6dc 0, transparent 34%),
+        radial-gradient(circle at 96% 8%, #f1dfc9 0, transparent 27%),
+        linear-gradient(145deg, #eef3f0, #e3ebe7 72%, #e9eee9);
+      background-attachment: fixed;
+      font-family: var(--font-ui);
+      font-feature-settings: "tnum" 1, "kern" 1;
+    }
+    button, textarea, input, select {
+      font: inherit;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 15px max(18px, 4vw);
+      border-bottom: 1px solid var(--line);
+      background: rgba(252,253,250,.86);
+      box-shadow: 0 8px 28px rgba(29, 52, 43, .06);
+      backdrop-filter: blur(20px) saturate(1.15);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-symbol {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #f8fcfa;
+      background: linear-gradient(145deg, #0b6b5f, #093f39);
+      box-shadow: inset 0 1px rgba(255,255,255,.25), 0 8px 18px rgba(10,64,58,.2);
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .brand h1 {
+      margin: 0;
+      color: #142822;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .nav-link {
+      color: var(--green-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: rgba(230,239,235,.76);
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .nav-link:hover {
+      border-color: #c7d8d1;
+      background: #f7faf8;
+      transform: translateY(-1px);
+    }
+    main {
+      max-width: 1540px;
+      margin: auto;
+      padding: 24px max(14px, 3vw) 54px;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    aside {
+      align-self: start;
+      position: sticky;
+      top: 94px;
+      padding: 18px;
+      background:
+        linear-gradient(160deg, rgba(255,254,251,.98), rgba(244,249,246,.98));
+    }
+    aside h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: -.01em;
+    }
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.9);
+      color: var(--ink);
+      padding: 10px 11px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #78a99b;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(31,122,104,.1);
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #cce1d9;
+      background: rgba(229,243,237,.86);
+      color: var(--green-dark);
+      font-weight: 750;
+      font-size: 13px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #15927e;
+      box-shadow: 0 0 0 4px rgba(21,146,126,.11);
+    }
+    .hint { color: var(--muted); line-height: 1.55; font-size: 13px; }
+    .quick {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .quick button {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      color: var(--green-dark);
+      background: rgba(247,250,248,.92);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .quick button:hover {
+      border-color: #bcd3ca;
+      background: #fff;
+      transform: translateX(2px);
+    }
+    .chat-panel {
+      min-height: calc(100vh - 145px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      box-shadow: 0 24px 65px rgba(31,55,45,.1);
+    }
+    .messages {
+      min-height: 480px;
+      overflow: auto;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background:
+        linear-gradient(rgba(255,255,255,.58), rgba(251,253,251,.72)),
+        radial-gradient(circle at 100% 0%, #eef6f2, transparent 32%);
+      scrollbar-color: #b9cbc3 transparent;
+      scrollbar-width: thin;
+    }
+    .welcome {
+      max-width: 700px;
+      margin: 54px auto;
+      text-align: center;
+      color: var(--muted);
+    }
+    .welcome::before {
+      content: "M";
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #c9dcd4;
+      border-radius: 18px;
+      color: var(--green-dark);
+      background: linear-gradient(145deg, #f8fbf9, #e5efe9);
+      box-shadow: 0 12px 26px rgba(36,70,56,.08);
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 700;
+    }
+    .welcome h2 {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 650;
+      letter-spacing: -.025em;
+      margin-bottom: 10px;
+    }
+    .welcome-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0 0;
+      text-align: left;
+    }
+    .welcome-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 254, 251, .9);
+      color: #365149;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .welcome-step b {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      font-size: 10px;
+    }
+    .msg {
+      max-width: min(860px, 90%);
+      padding: 13px 16px;
+      border-radius: 17px;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      animation: message-in .24s ease both;
+    }
+    @keyframes message-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg.user {
+      align-self: flex-end;
+      color: white;
+      background: linear-gradient(145deg, #0b7164, #0a554c);
+      box-shadow: 0 10px 24px rgba(10,85,76,.18);
+      border-bottom-right-radius: 4px;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+      max-width: min(980px, 96%);
+      box-shadow: var(--shadow-soft);
+    }
+    .msg.error { border-color: #efc5c5; background: #fff1f1; color: var(--red); }
+    .meta {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #d9e5df;
+      background: #f0f6f3;
+    }
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .artifact-details {
+      margin-top: 10px;
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+    }
+    .artifact-details summary {
+      cursor: pointer;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+    .artifact-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: linear-gradient(155deg, #fbfcfa, #f4f8f5);
+      display: grid;
+      gap: 7px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .artifact-item:hover {
+      border-color: #bfd3ca;
+      transform: translateY(-1px);
+    }
+    .artifact-item button {
+      width: 100%;
+      margin: 0;
+      padding: 7px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .artifact-item img {
+      width: 100%;
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .attachment-card {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px;
+      background: #f7faf8;
+      color: var(--ink);
+      white-space: normal;
+    }
+    .attachment-card strong { display: block; margin-bottom: 4px; }
+    .attachment-card a { color: var(--green-dark); }
+    .attachment-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .attachment-actions button {
+      border: 0;
+      padding: 0;
+      color: var(--green-dark);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .attachment-preview {
+      width: 100%;
+      height: 360px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 8px;
+      background: white;
+    }
+    img.attachment-preview {
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+    }
+    .tool {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      border: 1px solid #d6e6df;
+      background: #eef6f2;
+      color: var(--green-dark);
+    }
+    details {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .analysis-card {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+      background:
+        linear-gradient(180deg, #ffffff 0, #fff 46px, #fbfdfc 100%);
+      overflow-x: auto;
+      border-top-color: #b8d1c7;
+      box-shadow: inset 0 1px #fff, 0 7px 20px rgba(34,57,48,.045);
+    }
+    .analysis-head {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .analysis-card table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .analysis-card th,
+    .analysis-card td {
+      text-align: left;
+      padding: 7px 8px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .analysis-card th {
+      color: var(--muted);
+      font-weight: 650;
+      border-top: 0;
+      background: #f4f8f6;
+      font-size: 11px;
+      letter-spacing: .02em;
+    }
+    .analysis-card tbody tr:nth-child(even) {
+      background: rgba(242,247,244,.72);
+    }
+    .analysis-note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .analysis-card td .analysis-note {
+      margin-top: 2px;
+    }
+    pre {
+      margin: 7px 0 0;
+      padding: 10px;
+      border-radius: 9px;
+      overflow: auto;
+      max-height: 300px;
+      color: #e8f1ed;
+      background: #182521;
+      border: 1px solid #293d36;
+      font-size: 11px;
+      line-height: 1.58;
+    }
+    .composer {
+      border-top: 1px solid var(--line);
+      padding: 16px;
+      background:
+        linear-gradient(180deg, rgba(252,253,250,.96), rgba(247,250,247,.99));
+    }
+    .job-progress {
+      height: 4px;
+      margin: -14px -14px 12px;
+      overflow: hidden;
+      background: #e5ebe7;
+    }
+    .job-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), #2ba38f, #d6a159);
+      transition: width .35s ease;
+    }
+    .job-progress.active span {
+      width: 24%;
+      animation: progress-scan 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes progress-scan {
+      from { transform: translateX(-20%); }
+      to { transform: translateX(330%); }
+    }
+    .composer textarea {
+      min-height: 86px;
+      resize: vertical;
+      background: rgba(255,255,255,.96);
+      box-shadow: inset 0 1px 2px rgba(31,55,45,.035);
+    }
+    .controls {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    .controls input[type=file] { max-width: 330px; }
+    input[type=file]::file-selector-button {
+      margin-right: 9px;
+      padding: 6px 9px;
+      border: 1px solid #cadbd3;
+      border-radius: 8px;
+      color: var(--green-dark);
+      background: #edf5f1;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .send {
+      margin-left: auto;
+      min-width: 130px;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      color: white;
+      background: linear-gradient(145deg, #0b7164, #084d46);
+      box-shadow: 0 9px 20px rgba(10,91,81,.18);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .send:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(10,91,81,.24);
+    }
+    .send:disabled { opacity: .5; cursor: wait; }
+    .cancel {
+      min-width: 92px;
+      border: 1px solid #e1b8b8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--red);
+      background: #fff8f7;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .job-status {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .job-elapsed {
+      color: var(--green-dark);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .working {
+      display: grid;
+      gap: 6px;
+    }
+    .working-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 750;
+    }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #b9ccc4;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .job-progress.active span,
+      .spinner { animation: none; }
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      aside { position: static; }
+      .chat-panel { min-height: 75vh; }
+      .msg { max-width: 96%; }
+      .messages { padding: 14px; }
+      .welcome-steps { grid-template-columns: 1fr; }
+      .analysis-card table { min-width: 620px; }
+      .attachment-preview { height: 260px; }
+      .send, .cancel { min-width: 0; flex: 1; }
+    }
+    @media (max-width: 620px) {
+      header { padding: 12px 14px; gap: 10px; }
+      .brand-symbol { width: 36px; height: 36px; border-radius: 11px; font-size: 20px; }
+      .brand h1 { font-size: 21px; }
+      .brand p { display: none; }
+      .nav-link { padding: 7px 9px; font-size: 12px; }
+      main { padding-top: 14px; }
+      .controls input[type=file] { max-width: 100%; flex-basis: 100%; }
+      .job-status { flex-basis: 100%; }
+      .composer { padding: 12px; }
+      .job-progress { margin: -12px -12px 10px; }
+      .welcome { margin: 32px auto; }
+      .welcome::before { width: 50px; height: 50px; border-radius: 15px; font-size: 27px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/mat-ai-theme.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-symbol" aria-hidden="true">M</span>
+      <div>
+        <h1>Mat-AI</h1>
+        <p>多模态材料图表 · 可追溯数值证据</p>
+      </div>
+    </div>
+    <span class="status"><span class="dot"></span><span id="serviceStatus">检查服务中</span></span>
+    <a class="nav-link" href="/studio">工作台</a>
+    <a class="nav-link" href="/demo">任务控制台</a>
+    <a class="nav-link" href="/demo/tools">MCP 工具</a>
+    <a class="nav-link" href="/docs">API 文档</a>
+  </header>
+  <main>
+    <aside class="card">
+      <h2>会话设置</h2>
+      <label>API Key（本地可留空；远程按部署配置）</label>
+      <input id="apiKey" type="password" placeholder="私有部署 API Key">
+      <label>Session ID</label>
+      <input id="sessionId" placeholder="自动生成">
+      <button class="nav-link" style="margin-top:10px" onclick="resetChat()">新建会话</button>
+      <p class="hint">支持多轮上下文。最终工具执行仍是确定性的；模型只负责规划与组织答案。</p>
+      <label>快捷问题（点击填入）</label>
+      <div class="quick">
+        <button onclick="usePrompt('LiCoO2 的摩尔质量是多少？')">LiCoO2 摩尔质量</button>
+        <button onclick="usePrompt('NaCl 的 XRD 衍射峰位有哪些？')">NaCl XRD 峰位</button>
+        <button onclick="usePrompt('梳理催化剂的常见体系、设计方法和典型材料。')">催化剂体系与方法</button>
+        <button onclick="usePrompt('概述电池领域的主要体系、组成部件和常见研究方向。')">电池体系概览</button>
+        <button onclick="usePrompt('检索 Agent 服务器内置文献，解释材料基因组在催化剂筛选中的作用。')">内置文献检索</button>
+        <button onclick="usePrompt('分析上传的显微图，并说明结果是否具备真实物理单位。')">分析上传显微图</button>
+        <button onclick="usePrompt('结合知识库解释上传图谱的物理意义、实验意义和可能误差来源。')">按需知识扩展</button>
+        <button onclick="usePrompt('提取上传 PDF 中 Figure 8 的曲线，并总结坐标空间和可靠性。')">PDF 提取曲线</button>
+      </div>
+    </aside>
+
+    <section class="card chat-panel">
+      <div id="messages" class="messages">
+        <div id="welcome" class="welcome">
+          <h2>三步开始材料分析</h2>
+          <p>上传图片或 PDF，或直接输入文字问题。任务会进入异步 worker，页面通过 SSE 实时展示进度、分层结果和工具证据。</p>
+          <p class="chat-scope-note">文献检索只查 Agent 服务器内置的静态快照，不联网、不代表实时最新，也不读取你的设备；服务器暂不支持实时联网检索“最新进展”。</p>
+          <div class="welcome-steps" aria-label="使用步骤">
+            <div class="welcome-step"><b>1</b><span>添加图片、PDF 或输入问题</span></div>
+            <div class="welcome-step"><b>2</b><span>点击左侧快捷问题或自行描述目标</span></div>
+            <div class="welcome-step"><b>3</b><span>查看分层解释、可靠性与下载文件</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="composer">
+        <div id="jobProgress" class="job-progress"><span id="jobProgressBar"></span></div>
+        <textarea id="question" placeholder="例如：分析上传的 XRD 图；或：LiCoO2 的摩尔质量是多少？"></textarea>
+        <div class="controls">
+          <input id="attachment" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff">
+          <span id="jobStatus" class="job-status">等待提问</span>
+          <span id="jobElapsed" class="job-elapsed"></span>
+          <button id="cancelButton" class="cancel" onclick="cancelCurrentJob()" hidden>取消任务</button>
+          <button id="sendButton" class="send" onclick="sendMessage()">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/mat-ai-rich-text.js"></script>
+  <script src="/assets/mat-ai-research-readiness.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) => String(value ?? "")
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    let messages = [];
+    let busy = false;
+    let currentJobId = null;
+    let activeTimer = null;
+    let activeStartedAt = 0;
+    let previewObserver = null;
+    let lastUploadedItems = [];
+    let lastAttachmentInfos = [];
+    const objectUrls = new Set();
+
+    function headers(json = false) {
+      const value = {};
+      if (json) value["Content-Type"] = "application/json";
+      const key = $("apiKey").value.trim();
+      if (key) value["X-API-Key"] = key;
+      value["X-User-Id"] = "web-chat-user";
+      value["X-Session-Id"] = $("sessionId").value.trim();
+      return value;
+    }
+
+    class ApiError extends Error {
+      constructor(status, data, network = false) {
+        super(`HTTP ${status || "network_error"}`);
+        this.name = "ApiError";
+        this.status = status;
+        this.data = data || {};
+        this.network = network;
+      }
+
+      get errorCode() {
+        return this.data.error_code || this.data.detail ||
+          (this.network ? "network_error" : `http_${this.status}`);
+      }
+
+      get requestId() {
+        return this.data.request_id || "";
+      }
+    }
+
+    function apiErrorMessage(error) {
+      if (!(error instanceof ApiError)) {
+        const code = error?.code || error?.data?.error_code ||
+          error?.data?.detail || "";
+        const detail = error?.data?.error_detail || error?.message ||
+          String(error);
+        return window.MatAIJobStream?.errorMessage?.(code, detail) || detail;
+      }
+      const code = error.errorCode;
+      const request = error.requestId ? `，请求号 ${error.requestId}` : "";
+      if (error.network) {
+        return `网络连接中断，已保留当前任务和附件，请稍后重试${request}。`;
+      }
+      const friendly = window.MatAIJobStream?.errorMessage?.(
+        code,
+        error.data?.error_detail || error.data?.detail || ""
+      );
+      if (friendly) {
+        if (!error.requestId) return friendly;
+        return `${friendly.replace(/[。.!?]+$/, "")}（请求号 ${error.requestId}）。`;
+      }
+      if (error.status === 429) {
+        return `请求过于频繁，稍后会自动重试${request}。`;
+      }
+      if (error.status === 503) {
+        return `服务暂时不可用（${code}），任务没有丢失，稍后会自动重试${request}。`;
+      }
+      if (error.status >= 500) {
+        return `服务内部错误（${code}），已停止自动重试${request}。`;
+      }
+      return `请求失败（${error.status}/${code}）${request}。`;
+    }
+
+    async function api(path, options = {}) {
+      const {
+        retries = 0,
+        retryDelayMs = 700,
+        retryStatuses = [429, 500, 502, 503, 504],
+        onRetry = null,
+        timeoutMs = 15000,
+        ...requestOptions
+      } = options;
+      for (let attempt = 0; ; attempt += 1) {
+        let response;
+        let text;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          response = await fetch(path, {
+            ...requestOptions,
+            signal: controller.signal
+          });
+          text = await response.text();
+        } catch (cause) {
+          const error = new ApiError(0, {}, true);
+          error.cause = cause;
+          if (attempt >= retries) throw error;
+          onRetry?.({attempt: attempt + 1, maxAttempts: retries, error});
+          await new Promise((resolve) =>
+            setTimeout(resolve, retryDelayMs * (attempt + 1)));
+          continue;
+        } finally {
+          clearTimeout(timeout);
+        }
+        let data;
+        try { data = JSON.parse(text); } catch { data = {raw: text}; }
+        if (response.ok) return data;
+        const error = new ApiError(response.status, data);
+        const transient = retryStatuses.includes(response.status);
+        if (!transient || attempt >= retries) throw error;
+        onRetry?.({attempt: attempt + 1, maxAttempts: retries, error});
+        await new Promise((resolve) =>
+          setTimeout(resolve, retryDelayMs * (attempt + 1)));
+      }
+    }
+
+    function newSessionId() {
+      return `chat_${crypto.randomUUID().replaceAll("-", "").slice(0, 20)}`;
+    }
+
+    function resetChat() {
+      for (const url of objectUrls) URL.revokeObjectURL(url);
+      objectUrls.clear();
+      messages = [];
+      lastUploadedItems = [];
+      lastAttachmentInfos = [];
+      $("messages").innerHTML = `<div class="welcome">
+        <h2>可以直接问材料问题</h2>
+        <p>可以只输入文字，也可以附上一张图片或一篇 PDF。</p>
+      </div>`;
+      $("sessionId").value = newSessionId();
+      localStorage.setItem("materialsChatSession", $("sessionId").value);
+      $("jobStatus").textContent = "新会话";
+      currentJobId = null;
+      stopElapsedTimer();
+      setProgress(false, 0);
+    }
+
+    function usePrompt(value) {
+      $("question").value = value;
+      $("question").focus();
+    }
+
+    function ensureChatArea() {
+      const welcome = $("welcome");
+      if (welcome) welcome.remove();
+    }
+
+    function setProgress(active, progress = 0) {
+      const shell = $("jobProgress");
+      const bar = $("jobProgressBar");
+      shell.classList.toggle("active", active && progress <= 0);
+      const percent = Math.max(0, Math.min(100, Number(progress) || 0));
+      bar.style.width = active
+        ? `${progress > 0 ? percent : 24}%`
+        : "0";
+    }
+
+    function startElapsedTimer() {
+      activeStartedAt = performance.now();
+      stopElapsedTimer(false);
+      const update = () => {
+        const seconds = Math.max(
+          0,
+          Math.floor((performance.now() - activeStartedAt) / 1000)
+        );
+        $("jobElapsed").textContent = `已等待 ${seconds}s`;
+      };
+      update();
+      activeTimer = setInterval(update, 1000);
+    }
+
+    function stopElapsedTimer(clear = true) {
+      if (activeTimer) clearInterval(activeTimer);
+      activeTimer = null;
+      if (clear) $("jobElapsed").textContent = "";
+    }
+
+    function renderWorking(node, title, detail = "") {
+      node.classList.add("working");
+      let head = node.querySelector(".working-head");
+      if (!head) {
+        node.textContent = "";
+        head = document.createElement("div");
+        head.className = "working-head";
+        const spinner = document.createElement("span");
+        spinner.className = "spinner";
+        const label = document.createElement("span");
+        label.className = "working-label";
+        head.append(spinner, label);
+        node.appendChild(head);
+      }
+      const label = head.querySelector(".working-label");
+      if (label) label.textContent = title;
+      let note = node.querySelector(".working-detail");
+      if (detail) {
+        if (!note) {
+          note = document.createElement("div");
+          note.className = "analysis-note working-detail";
+          node.appendChild(note);
+        }
+        note.textContent = detail;
+      } else if (note) {
+        note.remove();
+      }
+    }
+
+    async function cancelCurrentJob() {
+      if (!currentJobId) return;
+      const button = $("cancelButton");
+      button.disabled = true;
+      button.textContent = "取消中…";
+      try {
+        await api(
+          `/v1/jobs/${encodeURIComponent(currentJobId)}/cancel`,
+          {method: "POST", headers: headers(false)}
+        );
+        $("jobStatus").textContent = "取消请求已提交";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = "取消任务";
+        $("jobStatus").textContent = apiErrorMessage(error);
+      }
+    }
+
+    function appendMessage(role, text, options = {}) {
+      ensureChatArea();
+      const node = document.createElement("div");
+      node.className = `msg ${role}${options.error ? " error" : ""}`;
+      if (role === "assistant" && text && window.MatAiRichText) {
+        window.MatAiRichText.render(node, text, {rich: true});
+      } else {
+        node.textContent = text;
+      }
+      const attachmentsForMessage = options.attachments ||
+        (options.attachment ? [options.attachment] : []);
+      for (const info of attachmentsForMessage) {
+        const attachment = document.createElement("div");
+        attachment.className = "attachment-card";
+        const title = document.createElement("strong");
+        title.textContent = info.name;
+        attachment.appendChild(title);
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent =
+          `${info.type || "file"} · ${formatBytes(info.size)}`;
+        attachment.appendChild(meta);
+        if (info.type === "application/pdf") {
+          const previewDetails = document.createElement("details");
+          const previewSummary = document.createElement("summary");
+          previewSummary.textContent = "预览 PDF";
+          previewDetails.appendChild(previewSummary);
+          let previewLoaded = false;
+          previewDetails.addEventListener("toggle", () => {
+            if (!previewDetails.open || previewLoaded) return;
+            previewLoaded = true;
+            const preview = document.createElement("object");
+            preview.className = "attachment-preview";
+            preview.type = "application/pdf";
+            preview.data = info.url;
+            previewDetails.appendChild(preview);
+          });
+          attachment.appendChild(previewDetails);
+        } else if ((info.type || "").startsWith("image/")) {
+          const preview = document.createElement("img");
+          preview.className = "attachment-preview";
+          preview.src = info.url;
+          preview.alt = info.name;
+          attachment.appendChild(preview);
+        }
+        const link = document.createElement("a");
+        link.href = info.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "在新窗口打开附件";
+        attachment.appendChild(link);
+        node.appendChild(attachment);
+      }
+      if (options.jobId || options.traceId) {
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        if (options.jobId) {
+          const id = document.createElement("span");
+          id.className = "pill";
+          id.textContent = options.jobId;
+          meta.appendChild(id);
+        }
+        if (options.traceId) {
+          const id = document.createElement("span");
+          id.className = "pill";
+          id.textContent = options.traceId;
+          meta.appendChild(id);
+        }
+        node.appendChild(meta);
+      }
+      $("messages").appendChild(node);
+      $("messages").scrollTop = $("messages").scrollHeight;
+      return node;
+    }
+    async function typeText(node, text) {
+      const value = String(text || "");
+      node.textContent = "";
+      // ##20261216 qing.zhou [PROJECT-ONLY] [SPEED]
+      // SSE already shows stage/progress updates.  The old 8 ms/3-char
+      // typewriter added ~1.3 s for a 500-char answer *after* the job had
+      // finished, making the page feel slower than the local Agent CLI.
+      // Render the completed answer immediately; rich-text formatting is
+      // applied in one pass.
+      if (window.MatAiRichText) {
+        window.MatAiRichText.render(node, value, {rich: true});
+      } else {
+        node.textContent = value;
+      }
+      $("messages").scrollTop = $("messages").scrollHeight;
+    }
+
+    function confidencePercent(value) {
+      const number = Number(value);
+      return Number.isFinite(number)
+        ? `${Math.round(Math.max(0, Math.min(1, number)) * 100)}%`
+        : "未评估";
+    }
+
+    function addStructuredAnalysis(node, result) {
+      for (const evidence of result.evidence || []) {
+        const envelope = evidence.result || {};
+        const data = envelope.result || envelope;
+        const peakAnalysis = data.peak_analysis || [];
+        const chartAnalysis = data.chart_analysis || {};
+        const featureMetrics = [
+          ...(chartAnalysis.features?.eis || []),
+          ...(chartAnalysis.features?.curve_metrics || [])
+        ];
+        const ramanMetrics = chartAnalysis.features?.raman || [];
+        const hasPdfAnalysis = data.selected_figure && data.extraction;
+        if (!peakAnalysis.length && !hasPdfAnalysis && !featureMetrics.length) continue;
+        const semantics = data.semantic_context || {};
+        const calibration = data.calibration || {};
+        const curveLabels = new Map(
+          (data.curves || []).map((curve, index) => [
+            index + 1,
+            curve.label
+          ])
+        );
+        const bindingLabels = new Map(
+          (semantics.series_bindings || []).map((binding) => [
+            Number(binding.curve_index),
+            binding.series
+          ])
+        );
+        const displaySeriesName = (series) => {
+          const index = Number(series.curve_index || 0);
+          const current = String(series.series || "");
+          if (current && !/^curve_\d+$/i.test(current)) return current;
+          return bindingLabels.get(index) ||
+            curveLabels.get(index) ||
+            current ||
+            `curve_${index || "?"}`;
+        };
+        const card = document.createElement("div");
+        card.className = "analysis-card";
+
+        if (!peakAnalysis.length && hasPdfAnalysis) {
+          const documentInfo = data.document_summary || {};
+          const selected = data.selected_figure || {};
+          const badgeRow = document.createElement("div");
+          badgeRow.className = "analysis-head";
+          const values = [
+            data.auto_selected ? "自动选图" : "指定选图",
+            selected.label ? `Figure ${selected.label}` : null,
+            selected.page ? `第 ${selected.page} 页` : null,
+            `得分 ${data.selection_score ?? "-"}`
+          ].filter(Boolean);
+          for (const value of values) {
+            const badge = document.createElement("span");
+            badge.className = "pill";
+            badge.textContent = value;
+            badgeRow.appendChild(badge);
+          }
+          card.appendChild(badgeRow);
+          const title = document.createElement("div");
+          title.innerHTML = `<strong>${esc(documentInfo.title || "PDF 文档")}</strong>`;
+          card.appendChild(title);
+          const captionDetails = document.createElement("details");
+          const captionSummary = document.createElement("summary");
+          captionSummary.textContent = "查看 Figure caption";
+          captionDetails.appendChild(captionSummary);
+          const caption = document.createElement("div");
+          caption.className = "analysis-note";
+          caption.textContent = selected.caption || "";
+          captionDetails.appendChild(caption);
+          card.appendChild(captionDetails);
+          const panelList = data.extraction?.panels || [];
+          const hasUncalibratedPanel = panelList.some((panel) =>
+            String(panel.status || "").toLowerCase() !== "ok" ||
+            (panel.calibration && panel.calibration.fully_calibrated === false)
+          );
+          const quality = document.createElement("div");
+          quality.className = "analysis-note";
+          quality.textContent = hasUncalibratedPanel
+            ? "提取完成但坐标可靠性不足：当前仅适合查看曲线形状和相对趋势。"
+            : "坐标标定完成，可继续用于数值计算。";
+          card.appendChild(quality);
+          const table = document.createElement("table");
+          table.innerHTML = `<thead><tr>
+            <th>Panel</th><th>图型</th><th>来源</th><th>曲线</th><th>坐标</th><th>状态</th><th>可用性</th>
+          </tr></thead>`;
+          const tbody = document.createElement("tbody");
+          for (const panel of panelList) {
+            const info = panel.panel || {};
+            const spaces = [...new Set((panel.curves || []).map(
+              (curve) => curve.coordinate_space || "unknown"
+            ))];
+            const tr = document.createElement("tr");
+            for (const value of [
+              info.panel_id || "—",
+              panel.chart_analysis?.chart_family || "—",
+              panel.source || "—",
+              String(panel.n_curves ?? "—"),
+              spaces.join(", ") || "unknown",
+              panel.status || "unknown",
+              panel.research_readiness?.label ||
+                panel.analysis_summary?.research_readiness_level ||
+                "—"
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = value;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+          table.appendChild(tbody);
+          card.appendChild(table);
+          const detailedMetrics = panelList.flatMap((panel) => {
+            const metrics = panel.chart_analysis?.features?.curve_metrics || [];
+            return metrics.map((metric) => ({
+              panel: panel.panel?.panel_id,
+              ...metric
+            }));
+          });
+          if (detailedMetrics.length && !hasUncalibratedPanel) {
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "查看已标定曲线指标";
+            details.appendChild(summary);
+            const table = document.createElement("table");
+            table.innerHTML = `<thead><tr>
+              <th>Series</th><th>x 范围</th><th>y 范围</th><th>最高点 x</th><th>最低点 x</th>
+            </tr></thead>`;
+            const metricsBody = document.createElement("tbody");
+            for (const metric of detailedMetrics) {
+              const tr = document.createElement("tr");
+              for (const value of [
+                metric.series,
+                (metric.x_range || []).join("–"),
+                (metric.y_range || []).join("–"),
+                metric.x_at_highest_curve_point ?? "—",
+                metric.x_at_lowest_curve_point ?? "—"
+              ]) {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+              }
+              metricsBody.appendChild(tr);
+            }
+            table.appendChild(metricsBody);
+            details.appendChild(table);
+            card.appendChild(details);
+          }
+          node.insertBefore(card, node.firstChild);
+          continue;
+        }
+
+        if (!peakAnalysis.length && featureMetrics.length) {
+          const head = document.createElement("div");
+          head.className = "analysis-head";
+          const badge = document.createElement("span");
+          badge.className = "pill";
+          badge.textContent = chartAnalysis.chart_family || "Chart";
+          head.appendChild(badge);
+          card.appendChild(head);
+          const table = document.createElement("table");
+          table.innerHTML = `<thead><tr><th>Series</th><th>Metrics</th></tr></thead>`;
+          const tbody = document.createElement("tbody");
+          for (const metric of featureMetrics) {
+            const tr = document.createElement("tr");
+            const name = document.createElement("td");
+            name.textContent = metric.series || "—";
+            const values = document.createElement("td");
+            values.textContent = Object.entries(metric)
+              .filter(([key]) => key !== "series")
+              .map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join("–") : value}`)
+              .join(" · ");
+            tr.append(name, values);
+            tbody.appendChild(tr);
+          }
+          table.appendChild(tbody);
+          card.appendChild(table);
+          node.insertBefore(card, node.firstChild);
+          continue;
+        }
+
+        const chartFamily = String(
+          chartAnalysis.chart_family || semantics.technique || "谱图"
+        );
+        const figureKind = String(
+          semantics.figure_kind ||
+          chartAnalysis.features?.figure_mode ||
+          ""
+        );
+        const unit = semantics.axis_unit || "";
+        const head = document.createElement("div");
+        head.className = "analysis-head";
+        const technique = chartFamily;
+        const orbital = semantics.orbital ? ` ${semantics.orbital}` : "";
+        const tick = calibration.x_tick_range || [];
+        const xConfidence = calibration.x_quality?.confidence;
+        const curveConfidences = (data.curves || [])
+          .map((curve) => Number(curve.confidence))
+          .filter(Number.isFinite);
+        const curveConfidence = curveConfidences.length
+          ? curveConfidences.reduce((sum, value) => sum + value, 0) /
+            curveConfidences.length
+          : null;
+        const labelConfidence = semantics.series_label_confidence;
+        const peakConfidences = peakAnalysis.flatMap((series) =>
+          (series.peaks || [])
+            .map((peak) => Number(peak.detection_confidence))
+            .filter(Number.isFinite)
+        );
+        const peakConfidence = peakConfidences.length
+          ? peakConfidences.reduce((sum, value) => sum + value, 0) /
+            peakConfidences.length
+          : null;
+        const badges = [
+          technique + orbital,
+          tick.length === 2 ? `x: ${tick[0]}–${tick[1]} ${unit}` : null,
+          `series: ${peakAnalysis.length}`,
+          xConfidence == null ? null : `x 标定 ${confidencePercent(xConfidence)}`,
+          curveConfidence == null ? null : `曲线追踪 ${confidencePercent(curveConfidence)}`,
+          labelConfidence == null ? null : `标签绑定 ${confidencePercent(labelConfidence)}`,
+          peakConfidence == null ? null : `峰检测 ${confidencePercent(peakConfidence)}`
+        ].filter(Boolean);
+        for (const value of badges) {
+          const badge = document.createElement("span");
+          badge.className = "pill";
+          badge.textContent = value;
+          head.appendChild(badge);
+        }
+        card.appendChild(head);
+
+        const averagePeakConfidence = (peaks) => {
+          const values = (peaks || [])
+            .map((peak) => Number(peak.detection_confidence))
+            .filter(Number.isFinite);
+          if (!values.length) return null;
+          return values.reduce((sum, value) => sum + value, 0) / values.length;
+        };
+        const sortedPeaks = (series) => [...(series.peaks || [])].sort(
+          (a, b) =>
+            Number(a.peak_position ?? a.binding_energy_eV ?? 0) -
+            Number(b.peak_position ?? b.binding_energy_eV ?? 0)
+        );
+        const addAnalysisNote = (text) => {
+          const note = document.createElement("div");
+          note.className = "analysis-note";
+          note.textContent = text;
+          card.appendChild(note);
+        };
+        const table = document.createElement("table");
+        const tbody = document.createElement("tbody");
+        if (figureKind === "xps_survey") {
+          table.innerHTML = `<thead><tr>
+            <th>曲线</th><th>候选峰（结合能）</th><th>图中元素/轨道标注</th><th>峰检测</th>
+          </tr></thead>`;
+          const orbitalLabels = [...new Set([
+            ...(semantics.orbital_labels || []),
+            ...(semantics.labels || [])
+          ].map((value) => String(value)).filter((value) => /\d[spdf]/i.test(value)))];
+          for (const series of peakAnalysis) {
+            const peaks = sortedPeaks(series);
+            const tr = document.createElement("tr");
+            const cells = [
+              displaySeriesName(series),
+              peaks.length
+                ? peaks.map((peak) => {
+                    const value = Number(
+                      peak.binding_energy_eV ?? peak.peak_position ?? 0
+                    ).toFixed(2);
+                    const candidates = Array.isArray(peak.orbital_candidates)
+                      ? peak.orbital_candidates
+                      : [];
+                    if (!candidates.length) return `${value} eV`;
+                    return `${value} eV（${candidates.join(" / ")}${candidates.length > 1 ? "，邻近候选" : ""}）`;
+                  }).join("；")
+                : "未检出",
+              orbitalLabels.length ? orbitalLabels.join("、") : "—",
+              confidencePercent(averagePeakConfidence(peaks))
+            ];
+            for (const value of cells) {
+              const td = document.createElement("td");
+              td.textContent = value;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+          addAnalysisNote(
+            "XPS 全谱用于元素初筛；候选归属依据图中 OCR 标注与结合能窗口，" +
+            "邻近重叠峰需窄扫区分，不据此判断氧化态或定量比例。"
+          );
+        } else if (figureKind === "xps_deconvolution") {
+          table.innerHTML = `<thead><tr>
+            <th>曲线/角色</th><th>候选峰（eV）</th><th>检测分</th>
+          </tr></thead>`;
+          for (const series of peakAnalysis) {
+            const peaks = sortedPeaks(series);
+            const tr = document.createElement("tr");
+            for (const value of [
+              displaySeriesName(series),
+              peaks.length
+                ? peaks.map((peak) => (
+                    Number(peak.binding_energy_eV ?? peak.peak_position ?? 0).toFixed(2) +
+                    (peak.visibility_limited ? "（边缘候选）" : "")
+                  )).join(" / ")
+                : "未检出",
+              confidencePercent(averagePeakConfidence(peaks))
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = value;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+          addAnalysisNote(
+            "仅报告可见拟合轨迹和候选峰；无原始背景、峰形与面积参数时，" +
+            "不计算组分比例或氧化态比例。标为“边缘候选”的组分峰顶侧被遮挡，" +
+            "仅表示可见轨迹边界附近的候选位置。"
+          );
+        } else if (chartFamily === "FTIR") {
+          table.innerHTML = `<thead><tr>
+            <th>曲线</th><th>吸收带（cm^-1）</th><th>检测分</th>
+          </tr></thead>`;
+          for (const series of peakAnalysis) {
+            const peaks = sortedPeaks(series);
+            const tr = document.createElement("tr");
+            for (const value of [
+              displaySeriesName(series),
+              peaks.length
+                ? peaks.map((peak) => Number(peak.peak_position ?? 0).toFixed(1)).join(" / ")
+                : "未检出",
+              confidencePercent(averagePeakConfidence(peaks))
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = value;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+        } else if (chartFamily === "XRD") {
+          table.innerHTML = `<thead><tr>
+            <th>曲线</th><th>候选峰（2θ°）</th><th>d-spacing（Å）</th><th>检测分</th>
+          </tr></thead>`;
+          for (const series of peakAnalysis) {
+            const peaks = sortedPeaks(series);
+            const tr = document.createElement("tr");
+            for (const value of [
+              displaySeriesName(series),
+              peaks.length
+                ? peaks.map((peak) => Number(peak.peak_position ?? 0).toFixed(2)).join(" / ")
+                : "未检出",
+              peaks.length && peaks.some((peak) => peak.d_spacing_angstrom != null)
+                ? peaks.map((peak) => peak.d_spacing_angstrom == null ? "—" : Number(peak.d_spacing_angstrom).toFixed(3)).join(" / ")
+                : "—",
+              confidencePercent(averagePeakConfidence(peaks))
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = value;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+        } else if (chartFamily === "Raman") {
+          table.innerHTML = `<thead><tr>
+            <th>曲线</th><th>候选峰（cm^-1）</th><th>检测分</th>
+          </tr></thead>`;
+          for (const series of peakAnalysis) {
+            const peaks = sortedPeaks(series);
+            const tr = document.createElement("tr");
+            for (const value of [
+              displaySeriesName(series),
+              peaks.length
+                ? peaks.map((peak) => Number(peak.peak_position ?? 0).toFixed(1)).join(" / ")
+                : "未检出",
+              confidencePercent(averagePeakConfidence(peaks))
+            ]) {
+              const td = document.createElement("td");
+              td.textContent = value;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+        } else {
+          table.innerHTML = `<thead><tr>
+            <th>样品/曲线</th><th>主峰</th><th>次峰/肩峰</th><th>相对强度</th>
+          </tr></thead>`;
+          for (const series of peakAnalysis) {
+            const peaks = [...(series.peaks || [])].sort(
+              (a, b) => Number(b.relative_intensity || 0) -
+                Number(a.relative_intensity || 0)
+            );
+            const main = peaks[0] || {};
+            const shoulders = peaks.slice(1, 6);
+            const tr = document.createElement("tr");
+            const sampleCell = document.createElement("td");
+            sampleCell.textContent = displaySeriesName(series);
+            const labelMeta = document.createElement("div");
+            labelMeta.className = "analysis-note";
+            labelMeta.textContent =
+              `名称绑定 ${confidencePercent(series.label_confidence)}`;
+            sampleCell.appendChild(labelMeta);
+            tr.appendChild(sampleCell);
+
+            const mainCell = document.createElement("td");
+            mainCell.textContent =
+              `${main.peak_position ?? main.binding_energy_eV ?? "-"} ` +
+              `${main.peak_unit || unit}`;
+            const peakMeta = document.createElement("div");
+            peakMeta.className = "analysis-note";
+            peakMeta.textContent =
+              `峰检测 ${confidencePercent(main.detection_confidence)}`;
+            mainCell.appendChild(peakMeta);
+            tr.appendChild(mainCell);
+
+            const shoulderCell = document.createElement("td");
+            shoulderCell.textContent = shoulders.length
+              ? shoulders.map((peak) =>
+                  `${peak.peak_position ?? peak.binding_energy_eV ?? "-"} ` +
+                  `${peak.peak_unit || unit}`
+                ).join(" / ")
+              : "—";
+            tr.appendChild(shoulderCell);
+
+            const intensityCell = document.createElement("td");
+            intensityCell.textContent = main.relative_intensity == null
+              ? "—"
+              : Number(main.relative_intensity).toFixed(3);
+            tr.appendChild(intensityCell);
+            tbody.appendChild(tr);
+          }
+        }
+        table.appendChild(tbody);
+        if (peakAnalysis.length) card.appendChild(table);
+
+        const rietveld = data.rietveld_refinement;
+        if (rietveld) {
+          const details = document.createElement("details");
+          details.open = true;
+          const summary = document.createElement("summary");
+          summary.textContent = "Rietveld 反射位置与差谱指标";
+          details.appendChild(summary);
+          const routeParts = [
+            rietveld.engine,
+            rietveld.method,
+            rietveld.x_calibration_method
+          ].filter(Boolean);
+          if (routeParts.length) {
+            const routeNote = document.createElement("div");
+            routeNote.className = "analysis-note";
+            routeNote.textContent = "解析路线：" + routeParts.join(" · ") +
+              (rietveld.x_calibration_confidence == null
+                ? ""
+                : `（x 轴质量分 ${Number(rietveld.x_calibration_confidence).toFixed(3)}）`);
+            details.appendChild(routeNote);
+          }
+          const components = rietveld.method_components || [];
+          if (components.length) {
+            const componentNote = document.createElement("div");
+            componentNote.className = "analysis-note";
+            componentNote.textContent = "实现组件：" + components.join(" → ");
+            details.appendChild(componentNote);
+          }
+          const roleBindings = rietveld.curve_role_bindings || [];
+          if (roleBindings.length) {
+            const roleTable = document.createElement("table");
+            roleTable.innerHTML = `<thead><tr>
+              <th>曲线角色</th><th>图例文字</th><th>颜色组</th><th>OCR</th><th>绑定</th>
+            </tr></thead>`;
+            const roleBody = document.createElement("tbody");
+            roleBindings.forEach((binding) => {
+              const tr = document.createElement("tr");
+              const ocr = binding.ocr_confidence == null
+                ? "—"
+                : `${Math.round(Number(binding.ocr_confidence) * 100)}%`;
+              const colorText = [
+                binding.legend_color || binding.color_class || "—",
+                binding.curve_color && binding.curve_color !== binding.legend_color
+                  ? `→ ${binding.curve_color}`
+                  : null
+              ].filter(Boolean).join(" ");
+              [
+                binding.series || "—",
+                binding.raw_text || "—",
+                colorText || "—",
+                ocr,
+                binding.color_match === true ? "颜色组命中" : "顺序绑定"
+              ].forEach((value) => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+              });
+              roleBody.appendChild(tr);
+            });
+            roleTable.appendChild(roleBody);
+            details.appendChild(roleTable);
+          }
+          const missingRoles = rietveld.missing_roles || [];
+          if (missingRoles.length) {
+            const missingNote = document.createElement("div");
+            missingNote.className = "analysis-note";
+            missingNote.textContent = "未绑定角色：" + missingRoles.join("、");
+            details.appendChild(missingNote);
+          }
+          const reflections = rietveld.bragg_reflection_markers
+            || rietveld.observed_reflections
+            || [];
+          if (reflections.length) {
+            const reflectionTable = document.createElement("table");
+            reflectionTable.innerHTML = `<thead><tr>
+              <th>反射</th><th>2θ</th><th>d 间距</th>
+            </tr></thead>`;
+            const reflectionBody = document.createElement("tbody");
+            reflections.forEach((reflection, index) => {
+              const tr = document.createElement("tr");
+              [
+                `#${index + 1}`,
+                reflection.two_theta_degree == null
+                  ? "未标定"
+                  : `${Number(reflection.two_theta_degree).toFixed(2)}°`,
+                reflection.d_spacing_angstrom != null
+                  ? `${Number(reflection.d_spacing_angstrom).toFixed(3)} Å`
+                  : (rietveld.coordinate_status === "x_axis_uncalibrated"
+                    ? "未计算（x 轴未标定）"
+                    : "—")
+              ].forEach((value) => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+              });
+              reflectionBody.appendChild(tr);
+            });
+            reflectionTable.appendChild(reflectionBody);
+            details.appendChild(reflectionTable);
+          }
+          const residual = rietveld.visual_residual
+            || rietveld.fit_residual
+            || {};
+          const residualNote = document.createElement("div");
+          residualNote.className = "analysis-note";
+          residualNote.textContent = [
+            residual.normalized_rms == null
+              ? null
+              : `归一化差谱 RMS=${Number(residual.normalized_rms).toFixed(3)}`,
+            "图中没有 Rwp 或绝对强度刻度，不能把差谱 RMS 当作 Rwp。"
+          ].filter(Boolean).join("；");
+          details.appendChild(residualNote);
+          if (rietveld.d_spacing_status === "estimated_Bragg_law_assumed_lambda") {
+            const dNote = document.createElement("div");
+            dNote.className = "analysis-note";
+            dNote.textContent = "d 间距按图中未注明波长默认 Cu Kα（λ=1.5406 Å）和 Bragg 公式估算，仅作近似参考。";
+            details.appendChild(dNote);
+          }
+          card.appendChild(details);
+        }
+
+        if (ramanMetrics.length) {
+          const ramanNote = document.createElement("div");
+          ramanNote.className = "analysis-note";
+          ramanNote.textContent = "Raman 特征：" + ramanMetrics.map((item) =>
+            `${item.series} D=${item.d_peak_cm1 ?? "—"}${item.d_source === "band_maximum" ? "（带最大）" : ""}，G=${item.g_peak_cm1 ?? "—"}${item.g_source === "band_maximum" ? "（带最大）" : ""}，ID/IG=${item.id_ig_relative ?? "—"}`
+          ).join("；");
+          card.appendChild(ramanNote);
+        }
+
+        const planAnswers = chartAnalysis.question_plan?.answers || [];
+        if (planAnswers.length) {
+          const planList = document.createElement("div");
+          planList.className = "analysis-note";
+          planList.textContent = "问题计算：" + planAnswers.map((answer) =>
+            `${answer.task} · ${answer.series} = ${answer.value} ${answer.unit || ""}`
+          ).join("；");
+          card.appendChild(planList);
+        }
+
+        const note = document.createElement("div");
+        note.className = "analysis-note";
+        note.textContent =
+          calibration.y_axis_calibrated
+            ? "y 轴已完成数值标定。"
+            : "y 轴无数字刻度；相对强度按每条曲线自身 0～1 归一化，不能跨曲线比较绝对峰高。";
+        card.appendChild(note);
+        node.insertBefore(card, node.firstChild);
+      }
+    }
+
+    function addAssistantDetails(node, result) {
+      const outcome = String(
+        result.outcome_class || result.status || "success"
+      ).toLowerCase();
+      if (
+        outcome === "degraded" ||
+        outcome === "partial" ||
+        result.review_required
+      ) {
+        const reasonLabels = {
+          matcurvs_lite_fallback: "使用轻量 CV 提取",
+          opencv_pixel_fallback: "降级为 OpenCV 像素域",
+          x_axis_calibration_failed: "x 轴标定失败",
+          normalized_coordinates_only: "仅归一化坐标",
+          pixel_coordinates_only: "仅有像素坐标",
+          curve_count_unconfirmed: "曲线数 K 未确认",
+          legend_binding_unconfirmed: "图例/样品名绑定未确认",
+          curve_count_disagreement: "曲线计数模型不一致",
+          curve_completeness_failed: "曲线完整度未通过",
+          rietveld_curve_roles_missing: "Rietveld 曲线角色未完全绑定",
+          insufficient_cuda_memory: "GPU 显存不足",
+          cuda_out_of_memory: "CUDA 显存溢出",
+        };
+        const reasons = Array.from(new Set(result.degradation_reasons || []));
+        const reasonText = reasons
+          .map((reason) => reasonLabels[reason]
+            ? `${reasonLabels[reason]}（${reason}）`
+            : reason)
+          .join("；");
+        const degraded = outcome === "degraded" || outcome === "partial";
+        const warning = document.createElement("div");
+        warning.className = "analysis-note";
+        warning.textContent = (degraded
+          ? "本次结果使用了降级路径，请结合 artifact 和可靠性说明使用。"
+          : "本次结果已完成，但存在需要人工复核的项目。")
+          + (reasonText ? ` ${degraded ? "降级原因" : "复核原因"}：${reasonText}。` : "");
+        node.appendChild(warning);
+      }
+      addStructuredAnalysis(node, result);
+      if (window.MatAiResearchReadiness) {
+        window.MatAiResearchReadiness.render(node, result, { prepend: true });
+        window.MatAiResearchReadiness.renderReview(node, result, {
+          headers,
+          reviewer: "web-chat-user"
+        });
+      }
+      const evidence = result.evidence || [];
+      const artifacts = result.artifacts || [];
+      if (evidence.length) {
+        const tools = document.createElement("div");
+        tools.className = "tool-list";
+        for (const item of evidence) {
+          const tool = document.createElement("span");
+          tool.className = "tool";
+          tool.textContent = item.tool;
+          tools.appendChild(tool);
+        }
+        node.appendChild(tools);
+      }
+      if (artifacts.length) {
+        const artifactDetails = document.createElement("details");
+        artifactDetails.className = "artifact-details";
+        artifactDetails.open = artifacts.length <= 4;
+        const artifactSummary = document.createElement("summary");
+        artifactSummary.textContent = `结果文件 ${artifacts.length} 个`;
+        artifactDetails.appendChild(artifactSummary);
+        const downloads = document.createElement("div");
+        downloads.className = "artifact-grid";
+        for (const artifact of artifacts) {
+          const item = document.createElement("div");
+          item.className = "artifact-item";
+          const button = document.createElement("button");
+          button.className = "tool";
+          const filename =
+            artifact.metadata?.filename ||
+            artifact.artifact_type ||
+            artifact.artifact_id;
+          button.textContent = filename;
+          button.title = artifact.artifact_id;
+          button.onclick = () =>
+            downloadArtifact(artifact.artifact_id, filename);
+          item.appendChild(button);
+          if (/\.(png|jpe?g|webp)$/i.test(artifact.artifact_type || "")) {
+            const preview = document.createElement("img");
+            preview.className = "attachment-preview";
+            preview.alt = artifact.artifact_id;
+            preview.loading = "lazy";
+            item.appendChild(preview);
+            observeArtifactPreview(artifact.artifact_id, preview);
+          }
+          downloads.appendChild(item);
+        }
+        artifactDetails.appendChild(downloads);
+        node.appendChild(artifactDetails);
+      }
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "查看工具证据与调用 trace";
+      details.appendChild(summary);
+      const pre = document.createElement("pre");
+      pre.textContent = JSON.stringify({
+        batch_summary: result.items?.length ? {
+          succeeded: result.succeeded,
+          failed: result.failed,
+          trace_ids: result.trace_ids
+        } : null,
+        items: result.items || null,
+        verification: result.verification,
+        evidence,
+        trace: result.trace,
+        persistent_trace: result.trace_id ? "展开后按需加载" : null
+      }, null, 2);
+      details.appendChild(pre);
+      let traceLoaded = false;
+      details.addEventListener("toggle", async () => {
+        if (!details.open || traceLoaded || !result.trace_id) return;
+        traceLoaded = true;
+        summary.textContent = "正在加载持久化 trace…";
+        try {
+          const persistentTrace = await api(
+            `/v1/traces/${encodeURIComponent(result.trace_id)}`,
+            {headers: headers(false), retries: 2, timeoutMs: 10000}
+          );
+          pre.textContent = JSON.stringify({
+            batch_summary: result.items?.length ? {
+              succeeded: result.succeeded,
+              failed: result.failed,
+              trace_ids: result.trace_ids
+            } : null,
+            items: result.items || null,
+            verification: result.verification,
+            evidence,
+            trace: result.trace,
+            persistent_trace: persistentTrace
+          }, null, 2);
+          summary.textContent = "查看工具证据与调用 trace";
+        } catch (error) {
+          traceLoaded = false;
+          summary.textContent = `trace 加载失败：${apiErrorMessage(error)}`;
+        }
+      });
+      node.appendChild(details);
+    }
+
+    function formatBytes(size) {
+      const value = Number(size || 0);
+      if (value >= 1024 * 1024) return `${(value / 1024 / 1024).toFixed(1)} MB`;
+      if (value >= 1024) return `${(value / 1024).toFixed(1)} KB`;
+      return `${value} B`;
+    }
+
+    async function downloadArtifact(artifactId, filename = artifactId) {
+      const response = await fetch(
+        `/v1/artifacts/${encodeURIComponent(artifactId)}/download`,
+        {headers: headers(false)}
+      );
+      if (!response.ok) {
+        alert(`下载失败：HTTP ${response.status}`);
+        return;
+      }
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function observeArtifactPreview(artifactId, image) {
+      if (!("IntersectionObserver" in window)) {
+        loadArtifactPreview(artifactId, image);
+        return;
+      }
+      if (!previewObserver) {
+        previewObserver = new IntersectionObserver((entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            loadArtifactPreview(
+              entry.target.dataset.artifactId,
+              entry.target
+            );
+          }
+        }, {root: $("messages"), rootMargin: "160px"});
+      }
+      image.dataset.artifactId = artifactId;
+      previewObserver.observe(image);
+    }
+
+    async function loadArtifactPreview(artifactId, image) {
+      const response = await fetch(
+        `/v1/artifacts/${encodeURIComponent(artifactId)}/download`,
+        {headers: headers(false)}
+      );
+      if (!response.ok) return;
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      objectUrls.add(objectUrl);
+      image.src = objectUrl;
+    }
+
+    async function uploadAttachments(files) {
+      const uploadedItems = new Array(files.length);
+      let nextIndex = 0;
+      const worker = async () => {
+        while (nextIndex < files.length) {
+          const index = nextIndex;
+          nextIndex += 1;
+          const file = files[index];
+          const form = new FormData();
+          form.append("file", file);
+          const uploaded = await api("/v1/uploads", {
+            method: "POST",
+            headers: headers(false),
+            body: form,
+            timeoutMs: 60000
+          });
+          uploadedItems[index] = {
+            path: uploaded.path,
+            display_name: uploaded.original_filename || file.name
+          };
+        }
+      };
+      const concurrency = Math.min(3, Math.max(1, files.length));
+      await Promise.all(
+        Array.from({length: concurrency}, () => worker())
+      );
+      return uploadedItems;
+    }
+
+    async function streamJob(jobId, pending) {
+      if (!window.MatAIJobStream) {
+        throw new Error("任务连接组件未加载，请刷新页面后重试。");
+      }
+      const payload = await window.MatAIJobStream.wait(jobId, {
+        headers: headers(false),
+        onProgress: (job) => {
+          const progress = Math.round(Number(job.progress || 0) * 100);
+          setProgress(true, progress);
+          $("jobStatus").textContent =
+            `${job.status} · ${progress}% · attempt ${job.attempt_count || 0}/${job.max_attempts || 1}`;
+          const checkpoint = job.checkpoint_json || job.checkpoint || {};
+          renderWorking(
+            pending,
+            checkpoint.detail ||
+              (job.status === "queued"
+                ? "任务已排队"
+                : "正在解析并调用材料工具"),
+            [jobId, checkpoint.stage, checkpoint.detail]
+              .filter(Boolean).join(" · ")
+          );
+        }
+      });
+      const job = {
+        ...(payload.job || {}),
+        job_id: jobId,
+        status: payload.status || payload.job?.status || "failed",
+        progress: 1,
+        result_json: payload.result || {},
+        error_code: payload.error_code ?? payload.job?.error_code ?? null,
+        error_detail: payload.error_detail ?? payload.job?.error_detail ?? null,
+      };
+      return {job};
+    }
+
+    async function sendMessage() {
+      if (busy) return;
+      const question = $("question").value.trim();
+      const selectedFiles = Array.from($("attachment").files || []);
+      const reusePrevious = (
+        selectedFiles.length === 0 &&
+        lastUploadedItems.length > 0 &&
+        /(?:这个|该|这张|这幅|这份|上述|刚才|上一(?:个|张|份)|附件|上传(?:的)?(?:图谱|图|图片|pdf|谱图)?|图谱|图中|图上|pdf|figure|fig\.|xrd|raman|xps|曲线|谱图)/i
+          .test(question)
+      );
+      const effectiveUploadedItems = reusePrevious
+        ? lastUploadedItems
+        : [];
+      const effectiveAttachmentInfos = reusePrevious
+        ? lastAttachmentInfos
+        : selectedFiles.map((selectedFile) => {
+            const objectUrl = URL.createObjectURL(selectedFile);
+            objectUrls.add(objectUrl);
+            return {
+              name: selectedFile.name,
+              size: selectedFile.size,
+              type: selectedFile.type,
+              url: objectUrl
+            };
+          });
+      const hasFile = selectedFiles.length > 0 || reusePrevious;
+      if (!question && !hasFile) return;
+      busy = true;
+      currentJobId = null;
+      $("sendButton").disabled = true;
+      $("sendButton").textContent = "处理中…";
+      $("cancelButton").hidden = false;
+      $("cancelButton").disabled = true;
+      $("cancelButton").textContent = "取消任务";
+      setProgress(true, 0);
+      startElapsedTimer();
+      const attachmentLabel = effectiveAttachmentInfos.length > 1
+        ? `[${effectiveAttachmentInfos.length} 个附件] ${effectiveAttachmentInfos.map((file) => file.name).join(", ")}`
+        : `[附件] ${effectiveAttachmentInfos[0]?.name || ""}`;
+      appendMessage(
+        "user",
+        question || attachmentLabel,
+        {attachments: effectiveAttachmentInfos}
+      );
+      $("question").value = "";
+      $("attachment").value = "";
+      const pending = appendMessage("assistant", "");
+      renderWorking(
+        pending,
+        reusePrevious ? "沿用上一附件并准备任务" : "正在上传并准备任务",
+        reusePrevious
+          ? `将继续使用 ${effectiveAttachmentInfos.map((file) => file.name).join(", ")}`
+          : selectedFiles.length
+          ? `${selectedFiles.length} 个附件将并行上传`
+          : "正在创建异步任务"
+      );
+      try {
+        const uploadedItems = reusePrevious
+          ? effectiveUploadedItems
+          : await uploadAttachments(selectedFiles);
+        if (!reusePrevious && uploadedItems.length) {
+          lastUploadedItems = uploadedItems;
+          lastAttachmentInfos = effectiveAttachmentInfos;
+        }
+        const conversation = messages.slice(-8);
+        const created = uploadedItems.length > 1
+          ? await api("/v1/chat/batch", {
+              method: "POST",
+              headers: headers(true),
+              body: JSON.stringify({
+                message: question ||
+                  "请逐个分析附件，说明材料、坐标空间、可靠性和导出结果。",
+                items: uploadedItems,
+                session_id: $("sessionId").value.trim()
+              })
+            })
+          : await api("/v1/chat", {
+              method: "POST",
+              headers: headers(true),
+              body: JSON.stringify({
+                message: question,
+                attachment_path: uploadedItems[0]?.path || null,
+                conversation,
+                session_id: $("sessionId").value.trim()
+              })
+            });
+        const jobId = created.job.job_id;
+        currentJobId = jobId;
+        $("cancelButton").disabled = false;
+        renderWorking(
+          pending,
+          "任务已进入队列",
+          `任务 ${jobId} · 正在等待 worker`
+        );
+        const finalPayload = await streamJob(jobId, pending);
+        const job = finalPayload.job;
+        if (job.status !== "succeeded") {
+          if (job.status === "cancelled") {
+            throw new Error("任务已取消。");
+          }
+          const code = job.error_code || job.status;
+          const detail = job.error_detail || "job failed";
+          const error = new Error(
+            window.MatAIJobStream?.errorMessage?.(code, detail) ||
+            `${code}: ${detail}`
+          );
+          error.code = code;
+          throw error;
+        }
+        const result = job.result_json || {};
+        const answer = result.answer || "任务完成，但没有生成文字答案。";
+        await typeText(pending, answer);
+        pending.className = "msg assistant";
+        pending.querySelector(".meta")?.remove();
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const elapsed = Math.max(
+          0,
+          Math.round((performance.now() - activeStartedAt) / 1000)
+        );
+        const evidenceConfidence = (result.evidence || [])
+          .map((item) => item.result?.confidence)
+          .find((value) =>
+            value !== null &&
+            value !== undefined &&
+            Number.isFinite(Number(value))
+          );
+        meta.innerHTML = `<span class="pill">${esc(jobId)}</span>` +
+          (result.trace_id ? `<span class="pill">${esc(result.trace_id)}</span>` : "") +
+          `<span class="pill">${elapsed}s</span>` +
+          (result.outcome_class
+            ? `<span class="pill">${esc(result.outcome_class)}</span>`
+            : "") +
+          (result.review_required ? `<span class="pill">需复核</span>` : "") +
+          (result.knowledge_expansion?.used
+            ? `<span class="pill">知识库扩展</span>`
+            : "") +
+          (evidenceConfidence !== undefined
+            ? `<span class="pill">规则质量分 ${esc(Number(evidenceConfidence).toFixed(3))}</span>`
+            : "") +
+          (result.trace_ids?.length
+            ? `<span class="pill">${esc(result.trace_ids.length)} traces</span>`
+            : "");
+        pending.appendChild(meta);
+        addAssistantDetails(pending, result);
+        messages.push({role: "user", content: question || "[附件分析]"});
+        messages.push({role: "assistant", content: answer});
+        $("jobStatus").textContent = (
+          result.outcome_class === "degraded" || result.outcome_class === "partial"
+            ? "完成（降级）"
+            : result.review_required
+            ? "完成（需复核）"
+            : "完成"
+        );
+      } catch (error) {
+        pending.textContent = apiErrorMessage(error);
+        pending.className = "msg assistant error";
+        $("jobStatus").textContent = "失败";
+      } finally {
+        busy = false;
+        currentJobId = null;
+        stopElapsedTimer();
+        setProgress(false, 0);
+        $("cancelButton").hidden = true;
+        $("cancelButton").disabled = false;
+        $("cancelButton").textContent = "取消任务";
+        $("sendButton").disabled = false;
+        $("sendButton").textContent = "发送";
+      }
+    }
+
+    async function refreshStatus() {
+      try {
+        await api("/health", {timeoutMs: 4000});
+        $("serviceStatus").textContent = "在线";
+        const ready = await api("/ready", {timeoutMs: 10000});
+        const capabilities = ready.capabilities || {};
+        const entries = Object.entries(capabilities);
+        if (!entries.length) {
+          $("serviceStatus").textContent =
+            `在线 · ${ready.ready ? "就绪" : "部分服务异常"}`;
+          return;
+        }
+        const labels = {
+          chat: "聊天模型",
+          ocr: "OCR",
+          plottracer: "Plottracer",
+          vision: "视觉",
+          mcp: "MCP"
+        };
+        const healthy = entries.filter(
+          ([, state]) => state === "ok" || state === "passed"
+        ).length;
+        const warnings = entries
+          .filter(([name, state]) => !["ok", "passed", "not_checked"].includes(state) || (name === "chat" && state !== "ok"))
+          .map(([name, state]) => `${labels[name] || name}=${state}`);
+        const gpuLabels = {
+          failed: "失败",
+          error: "异常",
+          allocation_failed: "分配失败",
+          stale: "已过期",
+          unknown: "未知",
+          not_checked: "未检查"
+        };
+        if (ready.gpu_integrity && ready.gpu_integrity !== "passed") {
+          const gpuState = gpuLabels[ready.gpu_integrity] || ready.gpu_integrity;
+          warnings.push(`GPU完整性=${gpuState}`);
+        }
+        $("serviceStatus").textContent = warnings.length
+          ? `在线 · ${healthy}/${entries.length} 项正常 · ${warnings.join(" / ")}`
+          : `在线 · ${healthy}/${entries.length} 项能力正常`;
+      } catch {
+        $("serviceStatus").textContent = "服务异常";
+      }
+    }
+
+    $("apiKey").value = localStorage.getItem("materialsChatApiKey") || "";
+    $("sessionId").value =
+      localStorage.getItem("materialsChatSession") || newSessionId();
+    $("apiKey").addEventListener("change", () => {
+      localStorage.setItem("materialsChatApiKey", $("apiKey").value.trim());
+    });
+    $("sessionId").addEventListener("change", () => {
+      localStorage.setItem("materialsChatSession", $("sessionId").value.trim());
+    });
+    $("question").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+    refreshStatus();
+  </script>
+</body>
+</html>

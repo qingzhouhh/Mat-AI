@@ -1,0 +1,57 @@
+# Merge these sections into your MCP harness configuration, then restart the
+# harness. Replace /ABS/PATH/Mat-AI and /ABS/PATH/matcurvs with absolute paths
+# on your machine. For a loopback-only local stack without authentication, omit
+# bearer_token_env_var (or generate a Streamable HTTP config with
+# scripts/generate_codex_mcp_config.py --no-auth).
+# This example contains no credentials.
+
+[mcp_servers.materials-literature]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.literature"]
+cwd = "/ABS/PATH/Mat-AI"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.materials-property]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.property"]
+cwd = "/ABS/PATH/Mat-AI"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.materials-structure]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.structure"]
+cwd = "/ABS/PATH/Mat-AI"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.materials-calc]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.materials_calc"]
+cwd = "/ABS/PATH/Mat-AI"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.matcurvs]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.matcurvs_tool"]
+cwd = "/ABS/PATH/Mat-AI"
+env = { PYTHONPATH = "/ABS/PATH/matcurvs/src:/ABS/PATH/Mat-AI" }
+startup_timeout_sec = 30
+tool_timeout_sec = 300
+
+[mcp_servers.materials-document]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.document_tool"]
+cwd = "/ABS/PATH/Mat-AI"
+startup_timeout_sec = 30
+tool_timeout_sec = 300
+
+[mcp_servers.materials-eln]
+command = "/ABS/PATH/Mat-AI/.venv/bin/python"
+args = ["-m", "mcp_servers.eln"]
+cwd = "/ABS/PATH/Mat-AI"
+env = { MATERIAL_AGENT_ELN_DB = "/ABS/PATH/Mat-AI/data/eln/materials_agent.db" }
+startup_timeout_sec = 30
+tool_timeout_sec = 120

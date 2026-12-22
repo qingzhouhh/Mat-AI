@@ -1,0 +1,305 @@
+/* Shared durable job transport for Mat-AI browser pages.
+ *
+ * Local pages use the low-latency SSE endpoint. Public tunnels and interrupted
+ * streams fall back to short HTTP status polls, so a dropped stream never
+ * turns a durable backend job into a false UI failure.
+ */
+(() => {
+  "use strict";
+
+  const TERMINAL = new Set(["succeeded", "failed", "cancelled"]);
+  const RETRYABLE_HTTP = new Set([408, 425, 429, 500, 502, 503, 504]);
+  const DEFAULTS = {
+    connectTimeoutMs: 6000,
+    idleTimeoutMs: 45000,
+    requestTimeoutMs: 15000,
+    pollIntervalMs: 2000,
+    maxTransientFailures: 24,
+  };
+
+  const FRIENDLY_ERRORS = Object.freeze({
+    attachment_required: "请先添加要分析的图谱或 PDF 附件。",
+    model_unavailable: "模型服务暂不可用；图片或 PDF 的确定性分析仍可正常使用。",
+    service_unavailable: "依赖服务暂不可用，请稍后重试；图片或 PDF 的确定性分析通常不依赖模型。",
+  });
+
+  function errorMessage(code, detail = "", fallback = "") {
+    const normalizedCode = String(code || "").trim();
+    if (FRIENDLY_ERRORS[normalizedCode]) {
+      return FRIENDLY_ERRORS[normalizedCode];
+    }
+    return String(detail || fallback || "").trim();
+  }
+
+  class JobStreamError extends Error {
+    constructor(message, {status = 0, code = "job_stream_error", retryable = false, jobId = "", cause} = {}) {
+      super(message);
+      this.name = "JobStreamError";
+      this.status = status;
+      this.code = code;
+      this.retryable = retryable;
+      this.jobId = jobId;
+      if (cause) this.cause = cause;
+    }
+  }
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
+
+  function normalizeJob(raw, jobId) {
+    const checkpoint = raw?.checkpoint || raw?.checkpoint_json || {};
+    return {
+      ...(raw || {}),
+      job_id: jobId,
+      status: String(raw?.status || "queued"),
+      progress: Number(raw?.progress || 0),
+      checkpoint,
+      checkpoint_json: checkpoint,
+    };
+  }
+
+  function httpError(status, payload = {}, jobId = "") {
+    const code = payload.error_code || payload.detail || `http_${status}`;
+    let message = `任务状态查询失败（HTTP ${status}/${code}）。`;
+    if (status === 401 || status === 403) message = "访问凭证已失效或无权限，请重新打开分享链接。";
+    if (status === 404) message = "任务不存在，或当前账号无权访问该任务。";
+    return new JobStreamError(message, {
+      status,
+      code,
+      retryable: RETRYABLE_HTTP.has(status),
+      jobId,
+    });
+  }
+
+  async function responseJson(response) {
+    try { return await response.json(); } catch (_error) { return {}; }
+  }
+
+  async function requestJson(url, options) {
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, options.requestTimeoutMs);
+    try {
+      const response = await options.fetchImpl(url, {
+        headers: options.headers,
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      const payload = await responseJson(response);
+      if (!response.ok) throw httpError(response.status, payload, options.jobId);
+      return payload;
+    } catch (error) {
+      if (error instanceof JobStreamError) throw error;
+      throw new JobStreamError(
+        timedOut ? "任务状态查询超时，正在重试。" : "网络连接中断，正在重试。",
+        {
+          code: timedOut ? "timeout" : "network_error",
+          retryable: true,
+          jobId: options.jobId,
+          cause: error,
+        }
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function parseSseBlock(block) {
+    let eventName = "message";
+    let dataText = "";
+    for (const line of block.split("\n")) {
+      if (line.startsWith("event:")) eventName = line.slice(6).trim();
+      if (line.startsWith("data:")) dataText += line.slice(5).trim();
+    }
+    return dataText ? {eventName, data: JSON.parse(dataText)} : null;
+  }
+
+  async function readSse(jobId, options) {
+    const controller = new AbortController();
+    let timer = null;
+    let timedOut = false;
+    const arm = (milliseconds) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, milliseconds);
+    };
+    let updates = 0;
+    try {
+      arm(options.connectTimeoutMs);
+      const response = await options.fetchImpl(
+        `/v1/jobs/${encodeURIComponent(jobId)}/events?after_event_id=0`,
+        {headers: options.headers, cache: "no-store", signal: controller.signal}
+      );
+      clearTimeout(timer);
+      if (!response.ok) throw httpError(response.status, await responseJson(response), jobId);
+      if (!response.body?.getReader) {
+        throw new JobStreamError("当前浏览器不支持流式读取。", {code: "sse_unavailable", retryable: true, jobId});
+      }
+
+      arm(options.idleTimeoutMs);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finalStatus = "";
+      let finalResult = null;
+      let lastState = null;
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        arm(options.idleTimeoutMs);
+        buffer += decoder.decode(value, {stream: true}).replace(/\r\n/g, "\n");
+        let boundary = buffer.indexOf("\n\n");
+        while (boundary >= 0) {
+          const block = buffer.slice(0, boundary);
+          buffer = buffer.slice(boundary + 2);
+          let event = null;
+          try { event = parseSseBlock(block); } catch (_error) {
+            throw new JobStreamError("SSE 数据不完整。", {code: "sse_parse_error", retryable: true, jobId});
+          }
+          if (event?.eventName === "status") {
+            lastState = normalizeJob(event.data, jobId);
+            options.onProgress(lastState, updates++);
+          } else if (event?.eventName === "result") {
+            finalResult = event.data || {};
+          } else if (event?.eventName === "done") {
+            finalStatus = String(event.data?.status || "");
+          }
+          boundary = buffer.indexOf("\n\n");
+        }
+      }
+      if (TERMINAL.has(finalStatus) && finalResult !== null) {
+        return {
+          status: finalStatus,
+          result: finalResult,
+          job: normalizeJob({...lastState, status: finalStatus, progress: 1}, jobId),
+          error_code: lastState?.error_code || null,
+          error_detail: lastState?.error_detail || null,
+          transport: "sse",
+        };
+      }
+      throw new JobStreamError("SSE 连接提前结束。", {code: "sse_incomplete", retryable: true, jobId});
+    } catch (error) {
+      if (error instanceof JobStreamError) throw error;
+      throw new JobStreamError("SSE 连接中断。", {
+        code: timedOut ? "sse_timeout" : "sse_network_error",
+        retryable: true,
+        jobId,
+        cause: error,
+      });
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+    }
+  }
+
+  async function pollJob(jobId, options) {
+    let failures = 0;
+    let updates = 0;
+    let lastSignature = "";
+    const failOrWait = async (error, exhaustedMessage) => {
+      if (!(error instanceof JobStreamError) || !error.retryable) throw error;
+      failures += 1;
+      if (failures >= options.maxTransientFailures) {
+        throw new JobStreamError(`${exhaustedMessage}（${jobId}）`, {
+          status: error.status,
+          code: error.code,
+          retryable: false,
+          jobId,
+          cause: error,
+        });
+      }
+      await sleep(Math.min(4000, 600 * 2 ** Math.min(failures - 1, 3)));
+    };
+
+    while (true) {
+      let detail;
+      try {
+        detail = await requestJson(
+          `/v1/jobs/${encodeURIComponent(jobId)}?include_result=false`,
+          {...options, jobId}
+        );
+        if (!detail?.job || typeof detail.job !== "object") {
+          throw new JobStreamError("任务状态响应格式异常。", {code: "invalid_job_detail", retryable: true, jobId});
+        }
+        failures = 0;
+      } catch (error) {
+        await failOrWait(error, "网络持续中断，任务仍在后台运行，恢复后可继续查询");
+        continue;
+      }
+
+      const job = normalizeJob(detail.job, jobId);
+      const signature = JSON.stringify([
+        job.status, job.progress, job.attempt_count, job.max_attempts,
+        job.checkpoint, job.error_code, job.error_detail,
+      ]);
+      if (signature !== lastSignature) {
+        lastSignature = signature;
+        options.onProgress(job, updates++);
+      }
+      if (!TERMINAL.has(job.status)) {
+        await sleep(options.pollIntervalMs);
+        continue;
+      }
+
+      while (true) {
+        try {
+          const resultPayload = await requestJson(
+            `/v1/jobs/${encodeURIComponent(jobId)}/result`,
+            {...options, jobId}
+          );
+          if (!resultPayload?.status) {
+            throw new JobStreamError("任务结果响应格式异常。", {code: "invalid_job_result", retryable: true, jobId});
+          }
+          const status = String(resultPayload.status);
+          return {
+            status,
+            result: resultPayload.result || {},
+            job: normalizeJob({
+              ...job,
+              status,
+              progress: 1,
+              error_code: resultPayload.error_code ?? job.error_code,
+              error_detail: resultPayload.error_detail ?? job.error_detail,
+            }, jobId),
+            error_code: resultPayload.error_code ?? job.error_code ?? null,
+            error_detail: resultPayload.error_detail ?? job.error_detail ?? null,
+            transport: "poll",
+          };
+        } catch (error) {
+          await failOrWait(error, "任务已结束，但结果暂时无法下载，请稍后重试");
+        }
+      }
+    }
+  }
+
+  async function wait(jobId, options = {}) {
+    if (!jobId) throw new JobStreamError("缺少任务编号。", {code: "missing_job_id"});
+    const config = {...DEFAULTS, ...options, jobId};
+    config.headers = typeof options.headers === "function" ? options.headers() : {...(options.headers || {})};
+    config.fetchImpl = options.fetchImpl || window.fetch.bind(window);
+    config.onProgress = typeof options.onProgress === "function" ? options.onProgress : () => {};
+
+    const host = String(globalThis.location?.hostname || "").toLowerCase();
+    const preferPolling = options.preferPolling ?? /(^|\.)tunnelmole\.net$/.test(host);
+    if (!preferPolling) {
+      try {
+        return await readSse(jobId, config);
+      } catch (error) {
+        if (!(error instanceof JobStreamError) || !error.retryable || [401, 403, 404].includes(error.status)) {
+          throw error;
+        }
+      }
+    }
+    return pollJob(jobId, config);
+  }
+
+  globalThis.MatAIJobStream = Object.freeze({
+    wait,
+    errorMessage,
+    JobStreamError,
+  });
+})();

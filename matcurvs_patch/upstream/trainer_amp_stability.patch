@@ -1,0 +1,29 @@
+diff --git a/training/foreground/engine.py b/training/foreground/engine.py
+index ceb58f9..02f03be 100644
+--- a/training/foreground/engine.py
++++ b/training/foreground/engine.py
+@@ -126,6 +126,10 @@ def make_scheduler(optimizer, epochs: int, warmup_epochs: int = 5):
+ def train_one_epoch(model, loader, criterion, optimizer, device, epoch: int):
+     del epoch
+     model.train()
++    scaler = torch.amp.GradScaler(
++        "cuda",
++        enabled=device.type == "cuda",
++    )
+     total_weighted_loss = 0.0
+     total_sample_weight = 0.0
+     for batch in loader:
+@@ -135,8 +139,11 @@ def train_one_epoch(model, loader, criterion, optimizer, device, epoch: int):
+         with get_autocast_context(device):
+             outputs = model(images)
+             loss, stats = criterion(outputs, batch)
+-        loss.backward()
+-        optimizer.step()
++        scaler.scale(loss).backward()
++        scaler.unscale_(optimizer)
++        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
++        scaler.step(optimizer)
++        scaler.update()
+         sample_weight = batch["sample_weight"].detach().double()
+         batch_weight = float(sample_weight.sum().item())
+         per_sample_loss = stats["per_sample_loss"].detach().double()

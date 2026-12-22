@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: deploy/requirements-agent.txt
+
+      - name: Install runtime and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r deploy/requirements-agent.txt pytest
+
+      - name: Compile Python sources
+        run: python -m compileall -q agent mcp_servers matcurvs_patch scripts
+
+      - name: Release security baseline
+        run: python scripts/release_security_check.py
+
+      - name: Secret scan
+        run: >-
+          python scripts/scan_secrets.py
+          README.md agent mcp_servers matcurvs_patch scripts deploy docs web cloud
+          --exclude 'agent/tests/*'
+          --fail-on-findings
+
+      - name: Contract tests
+        run: >-
+          pytest -q
+          agent/tests/test_health_observability.py
+          agent/tests/test_release_security.py
+          agent/tests/test_gpu_memory_integrity.py
+          agent/tests/test_platform_reliability.py
+          agent/tests/test_dual_mode_support.py
+          agent/tests/test_worker_contracts.py
+          agent/tests/test_tool_contracts.py

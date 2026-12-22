@@ -1,0 +1,210 @@
+services:
+  agent-api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command:
+      - python
+      - -m
+      - uvicorn
+      - agent.api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8090"
+    environment:
+      MATERIAL_AGENT_ELN_DB: /app/data/eln/materials_agent.db
+      MATERIAL_AGENT_JOB_DB: /app/data/jobs/agent_jobs.db
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+      MATERIAL_AGENT_RATE_LIMIT_PER_MIN: ${MATERIAL_AGENT_RATE_LIMIT_PER_MIN:-120}
+      MATERIAL_AGENT_MAX_ACTIVE_JOBS: ${MATERIAL_AGENT_MAX_ACTIVE_JOBS:-4}
+      MATERIAL_AGENT_MAX_INPUT_BYTES: ${MATERIAL_AGENT_MAX_INPUT_BYTES:-65536}
+      MATERIAL_AGENT_MAX_UPLOAD_BYTES: ${MATERIAL_AGENT_MAX_UPLOAD_BYTES:-268435456}
+      MATERIAL_AGENT_MAX_ARTIFACTS_PER_USER: ${MATERIAL_AGENT_MAX_ARTIFACTS_PER_USER:-1000}
+      MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ../data:/app/data
+      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
+      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
+      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+
+  agent-worker-cpu:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, -m, agent.worker, --poll-seconds, "0.25", --resource-class, cpu]
+    environment:
+      MATERIAL_AGENT_ELN_DB: /app/data/eln/materials_agent.db
+      MATERIAL_AGENT_JOB_DB: /app/data/jobs/agent_jobs.db
+      MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
+    volumes:
+      - ../data:/app/data
+      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
+      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
+      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+  agent-worker-gpu:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, -m, agent.worker, --poll-seconds, "0.25", --resource-class, gpu, --resource-class, vision, --resource-class, model]
+    environment:
+      MATERIAL_AGENT_ELN_DB: /app/data/eln/materials_agent.db
+      MATERIAL_AGENT_JOB_DB: /app/data/jobs/agent_jobs.db
+      MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
+    volumes:
+      - ../data:/app/data
+      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
+      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
+      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  mcp-materials-calc:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, materials-calc, --host, 0.0.0.0, --port, "8103", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8103:8103"
+    volumes:
+      - ../data:/app/data
+    environment:
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+      MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
+
+  mcp-document:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, document, --host, 0.0.0.0, --port, "8104", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8104:8104"
+    volumes:
+      - ../data:/app/data
+      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+    environment:
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+
+  mcp-matcurvs:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, matcurvs, --host, 0.0.0.0, --port, "8105", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8105:8105"
+    volumes:
+      - ../data:/app/data
+      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
+      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
+      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+    environment:
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  mcp-literature:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, literature, --host, 0.0.0.0, --port, "8106", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8106:8106"
+    volumes:
+      - ../data:/app/data
+    environment:
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+
+  mcp-property:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, property, --host, 0.0.0.0, --port, "8107", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8107:8107"
+    volumes:
+      - ../data:/app/data
+      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
+    environment:
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+      MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
+
+  mcp-structure:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, structure, --host, 0.0.0.0, --port, "8108", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8108:8108"
+    volumes:
+      - ../data:/app/data
+    environment:
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+
+  mcp-eln:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agent
+    command: [python, scripts/run_mcp_http.py, --server, eln, --host, 0.0.0.0, --port, "8109", --allow-insecure-remote]
+    ports:
+      - "127.0.0.1:8109:8109"
+    volumes:
+      - ../data:/app/data
+    environment:
+      MATERIAL_AGENT_ELN_DB: /app/data/eln/materials_agent.db
+      MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
+      MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
+      MATERIAL_AGENT_REQUIRE_AUTH: ${MATERIAL_AGENT_REQUIRE_AUTH:-false}
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: materials_agent
+      POSTGRES_USER: materials_agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    profiles: [production-backends]
+
+  redis:
+    image: redis:7-alpine
+    profiles: [production-backends]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-materials}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-local-development-only}
+    volumes:
+      - minio-data:/data
+    profiles: [production-backends]
+
+volumes:
+  postgres-data:
+  minio-data:

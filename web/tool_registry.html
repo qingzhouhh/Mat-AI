@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials Agent · Tool Registry</title>
+  <style>
+    :root {
+      --bg: #e8efeb;
+      --ink: #172622;
+      --muted: #63736d;
+      --card: #fffefb;
+      --line: #d6e0da;
+      --accent: #0a6b5f;
+      --accent2: #b9772d;
+      --shadow: 0 18px 50px rgba(34,57,48,.09);
+      --font-ui: "Aptos", "SF Pro Text", "PingFang SC", "Noto Sans SC",
+        "Microsoft YaHei", system-ui, sans-serif;
+      --font-display: "Iowan Old Style", "Charter", "Source Han Serif SC",
+        "Songti SC", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 5% -10%, #cfe6dc, transparent 34%),
+        radial-gradient(circle at 96% 8%, #f1dfc9, transparent 27%),
+        linear-gradient(145deg, #eef3f0, #e3ebe7 72%, #e9eee9);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-feature-settings: "tnum" 1, "kern" 1;
+    }
+    header {
+      padding: 34px max(24px, 6vw) 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(252,253,250,.86);
+      box-shadow: 0 8px 28px rgba(29,52,43,.06);
+      backdrop-filter: blur(20px) saturate(1.15);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 650;
+      letter-spacing: -.025em;
+    }
+    h2 { margin: 0 0 16px; font-family: var(--font-display); font-weight: 650; }
+    p { color: var(--muted); line-height: 1.65; }
+    main { padding: 28px max(20px, 5vw) 64px; max-width: 1500px; margin: auto; }
+    .metrics { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .metric {
+      background: linear-gradient(155deg, #fffefb, #f5f9f7);
+      border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+      box-shadow: 0 7px 20px rgba(34,57,48,.045);
+    }
+    .metric strong { display: block; font-size: 24px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 19px; box-shadow: var(--shadow);
+    }
+    .server-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .port { color: var(--accent2); font-weight: 700; }
+    .tool { border-top: 1px dashed var(--line); padding: 12px 0 2px; }
+    .tool:first-of-type { border-top: 0; }
+    .tool-name { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; }
+    .badges { display: flex; gap: 6px; margin: 7px 0; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px; border: 1px solid #d4e4dd; border-radius: 999px;
+      padding: 3px 8px; background: #eef6f2; color: #20564f;
+    }
+    .badge.write { border-color: #ecd3b7; background: #fae9d6; color: #8b4210; }
+    .flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 26px; }
+    pre {
+      margin: 0; padding: 14px; border-radius: 14px; overflow: auto;
+      border: 1px solid #293d36; background: #182521;
+      color: #e9f3ef; line-height: 1.58;
+    }
+    input, button {
+      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+      font: inherit; color: var(--ink); background: rgba(255,255,255,.94);
+    }
+    input:focus {
+      outline: none; border-color: #78a99b;
+      box-shadow: 0 0 0 3px rgba(31,122,104,.1);
+    }
+    button {
+      background: linear-gradient(145deg, #0b7164, #084d46);
+      color: white; cursor: pointer; border: 0;
+      box-shadow: 0 8px 18px rgba(10,91,81,.16);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .auth { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    #error { color: #a61b1b; margin-top: 10px; }
+  </style>
+  <link rel="stylesheet" href="/assets/mat-ai-theme.css">
+</head>
+<body>
+  <header>
+    <h1>Materials Agent · Tool Registry</h1>
+    <p>一套注册表连接自然语言 Agent、REST workflow、Codex 和远程 MCP。</p>
+    <div class="metrics">
+      <div class="metric"><strong id="serverCount">-</strong>MCP servers</div>
+      <div class="metric"><strong id="toolCount">-</strong>tools</div>
+      <div class="metric"><strong id="writeCount">-</strong>write-capable</div>
+    </div>
+    <div class="auth">
+      <input id="apiKey" type="password" placeholder="私有部署 API Key（本地可留空）">
+      <button onclick="loadRegistry()">加载 Tool Registry</button>
+    </div>
+    <div id="error"></div>
+  </header>
+  <main>
+    <section class="flows">
+      <div class="card">
+        <h2>图片工作流</h2>
+        <pre>Image
+  -> detect_image_type
+     -> curve: extract_curves
+     -> XRD/spectrum: analyze_xrd_image
+     -> micrograph: analyze_image</pre>
+      </div>
+      <div class="card">
+        <h2>PDF 工作流</h2>
+        <pre>PDF
+  -> parse / BM25 page search
+  -> caption + Figure
+  -> panel split / chart routing
+  -> MatCurvs extraction
+  -> OCR calibration
+  -> deterministic QA
+  -> artifacts</pre>
+      </div>
+      <div class="card">
+        <h2>文献检索</h2>
+        <pre>Query
+  -> BM25
+  -> Qwen3-Embedding
+  -> RRF fusion
+  -> BGE reranker
+  -> evidence
+  -> Qwen3-14B answer</pre>
+      </div>
+      <div class="card">
+        <h2>材料计算与 ELN</h2>
+        <pre>Formula / data
+  -> composition + unit + charge
+  -> property prediction
+  -> recipe validation
+  -> SQLite ELN
+  -> approval / provenance</pre>
+      </div>
+    </section>
+    <h2>MCP Services</h2>
+    <section id="servers" class="grid"></section>
+  </main>
+  <script>
+    const escapeHtml = (value) => String(value ?? "")
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+    async function loadRegistry() {
+      const error = document.getElementById("error");
+      error.textContent = "";
+      const key = document.getElementById("apiKey").value.trim();
+      const headers = key ? {"X-API-Key": key} : {};
+      try {
+        const response = await fetch("/v1/mcp/registry", {headers});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        render(payload);
+      } catch (exc) {
+        error.textContent = `Registry 加载失败：${exc.message}`;
+      }
+    }
+
+    function render(payload) {
+      const servers = payload.servers || [];
+      const tools = servers.flatMap((server) => server.tools || []);
+      document.getElementById("serverCount").textContent = servers.length;
+      document.getElementById("toolCount").textContent = tools.length;
+      document.getElementById("writeCount").textContent =
+        tools.filter((tool) => !tool.read_only).length;
+
+      const root = document.getElementById("servers");
+      root.innerHTML = servers.map((server) => `
+        <article class="card">
+          <div class="server-head">
+            <h2>${escapeHtml(server.name)}</h2>
+            <span class="port">:${escapeHtml(server.port)}</span>
+          </div>
+          <p>${escapeHtml(server.module)} · ${escapeHtml(server.http_path || "/mcp")}</p>
+          ${(server.tools || []).map((tool) => `
+            <div class="tool">
+              <div class="tool-name">${escapeHtml(tool.name)}</div>
+              <div class="badges">
+                <span class="badge">${escapeHtml(tool.category)}</span>
+                <span class="badge ${tool.read_only ? "" : "write"}">
+                  ${tool.read_only ? "read-only" : "state-changing"}
+                </span>
+                <span class="badge">timeout ${escapeHtml(tool.policy?.timeout_seconds)}s</span>
+                <span class="badge">Max Try ${escapeHtml(tool.policy?.max_attempts)}</span>
+                <span class="badge">${tool.output_schema ? "typed output" : "missing output"}</span>
+              </div>
+              <p>${escapeHtml(tool.description)}</p>
+              <details>
+                <summary>Input / output JSON Schema</summary>
+                <pre>${escapeHtml(JSON.stringify({
+                  input_schema: tool.input_schema,
+                  output_schema: tool.output_schema,
+                  policy: tool.policy
+                }, null, 2))}</pre>
+              </details>
+            </div>
+          `).join("")}
+        </article>
+      `).join("");
+    }
+
+    loadRegistry();
+  </script>
+</body>
+</html>

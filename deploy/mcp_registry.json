@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "auth": {
+    "api_key_env": "MATERIAL_AGENT_API_KEY",
+    "codex_token_env": "MATERIAL_AGENT_MCP_TOKEN"
+  },
+  "servers": [
+    {
+      "name": "materials-literature",
+      "module": "mcp_servers.literature",
+      "port": 8106,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "search_literature",
+          "mcp_name": "search_literature_tool",
+          "callable": "search_literature",
+          "category": "retrieval",
+          "read_only": true,
+          "description": "Hybrid BM25 + Qwen embedding + RRF + BGE reranking over local literature.",
+          "display_name": "本地文献混合检索",
+          "description_zh": "检索 Agent 服务器内置的静态材料文献库，可用于查找原理、表征方法、材料体系和论文证据。默认不联网，也不会把语义相近但未命中的论文硬归给问题中的实体。",
+          "example_args": {
+            "query": "XRD Rietveld 差谱 Rwp",
+            "top_k": 3
+          }
+        },
+        {
+          "name": "search_online_literature",
+          "callable": "search_online_literature",
+          "category": "retrieval",
+          "read_only": true,
+          "max_attempts": 1,
+          "description": "Explicit online search across OpenAlex, Crossref, arXiv and Europe PMC with provider isolation, rate limiting and provenance.",
+          "display_name": "在线开放文献检索",
+          "description_zh": "用户明确要求联网检索时，分别查询 OpenAlex、Crossref、arXiv 和 Europe PMC，并保留来源、年份和检索边界。适合查近期论文线索，但结果仍需打开原文核验。",
+          "example_args": {
+            "query": "solid-state electrolyte interface",
+            "top_k": 5,
+            "providers": "openalex,crossref,arxiv,europe_pmc",
+            "since_year": 2022
+          }
+        }
+      ]
+    },
+    {
+      "name": "materials-property",
+      "module": "mcp_servers.property",
+      "port": 8107,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "predict_property",
+          "mcp_name": "predict_property_tool",
+          "callable": "predict_property",
+          "category": "property",
+          "read_only": true,
+          "description": "Predict a supported material property and return not_trained when no model exists.",
+          "display_name": "材料性质模型预测",
+          "description_zh": "按化学式调用已训练的性质模型，例如带隙。若目标性质没有可用模型，会明确返回 not_trained，而不是编造数值。",
+          "example_args": {
+            "formula": "SiO2",
+            "target": "band_gap"
+          }
+        },
+        {
+          "name": "discover_materials",
+          "callable": "discover_materials",
+          "category": "property",
+          "read_only": true,
+          "timeout_seconds": 60,
+          "max_attempts": 1,
+          "description": "Discover one material profile by mp-id/formula or screen candidates by element and property constraints; returns explicit criteria, ranking rule, units and provenance through the internal Materials Project provider.",
+          "display_name": "材料发现与性质筛选",
+          "description_zh": "按 mp-id 或化学式读取单个材料档案，或按元素、带隙、能量高于凸包等条件筛选候选材料。可通过内部 Materials Project 适配器联网查询，返回明确条件、排序规则、单位和来源。",
+          "example_args": {
+            "elements": ["Li", "Fe", "O"],
+            "band_gap_min": 1,
+            "band_gap_max": 2.5,
+            "energy_above_hull_max": 0.05,
+            "limit": 10
+          }
+        },
+        {
+          "name": "compare_materials",
+          "callable": "compare_materials",
+          "category": "property",
+          "read_only": true,
+          "timeout_seconds": 60,
+          "max_attempts": 1,
+          "description": "Compare 2-10 mp-ids or formulas as a deterministic property matrix with numeric/boolean tradeoffs and missing-value provenance.",
+          "display_name": "多材料性质对比",
+          "description_zh": "把 2 至 10 个 mp-id 或化学式整理成确定性性质矩阵，用于比较带隙、形成能、稳定性等数值或布尔指标，并标出缺失值和数据来源。",
+          "example_args": {
+            "identifiers": ["mp-1020122", "mp-19017"],
+            "properties": ["band_gap_eV", "formation_energy_per_atom_eV"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "materials-structure",
+      "module": "mcp_servers.structure",
+      "port": 8108,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "parse_composition",
+          "mcp_name": "parse_composition_tool",
+          "callable": "parse_composition",
+          "category": "structure",
+          "read_only": true,
+          "description": "Parse a chemical formula into elements, atom fractions, mass fractions and molar mass.",
+          "display_name": "化学式组成解析",
+          "description_zh": "把化学式解析为元素列表、原子数、原子分数、质量分数和摩尔质量。适合快速核对配比、分子量及元素组成，不做稳定性判断。",
+          "example_args": {
+            "formula": "LiFePO4"
+          }
+        },
+        {
+          "name": "resolve_material",
+          "mcp_name": "resolve_material_tool",
+          "callable": "resolve_material",
+          "category": "structure",
+          "read_only": true,
+          "description": "Resolve a formula or common material name into normalized composition, charge plausibility, aliases and exact local phase candidates.",
+          "display_name": "材料名称与物相解析",
+          "description_zh": "把化学式、常见材料名或别名解析为规范组成，并检查价态合理性、别名以及本地精确物相候选。找不到时不会把相近材料冒充目标。",
+          "example_args": {
+            "query": "LiFePO4",
+            "max_candidates": 5
+          }
+        },
+        {
+          "name": "check_composition_feasibility",
+          "mcp_name": "check_composition_feasibility",
+          "callable": "check_composition_feasibility",
+          "category": "validation",
+          "read_only": true,
+          "description": "Use SMACT rules to screen composition charge neutrality and plausible oxidation-state combinations; heuristic, not thermodynamic stability.",
+          "display_name": "化学计量可行性筛查",
+          "description_zh": "使用 SMACT 规则筛查组成是否满足电荷中性和可能的氧化态组合。结果只是化学合理性启发式，不代表材料可合成或热力学稳定。",
+          "example_args": {
+            "formula": "LiCoO2",
+            "oxidation_states_set": "icsd24",
+            "max_solutions": 8
+          }
+        }
+      ]
+    },
+    {
+      "name": "materials-calc",
+      "module": "mcp_servers.materials_calc",
+      "port": 8103,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "analyze_structure",
+          "callable": "analyze_structure",
+          "category": "calculation",
+          "read_only": true,
+          "description": "Authoritative pymatgen composition, fractions and molar mass.",
+          "display_name": "晶体材料组成计算",
+          "description_zh": "调用 pymatgen 计算化学组成、元素原子分数、质量分数和摩尔质量。适合对配方和化学计量做权威基础核算。",
+          "example_args": {
+            "formula": "SiO2"
+          }
+        },
+        {
+          "name": "validate_units",
+          "callable": "validate_units",
+          "category": "validation",
+          "read_only": true,
+          "description": "Validate a numeric quantity and unit with Pint dimensions.",
+          "display_name": "单位与量纲校验",
+          "description_zh": "使用 Pint 检查数值单位的物理量纲是否与预期一致，并可转换成目标单位，用于避免容量、能量、长度等单位混用。",
+          "example_args": {
+            "value": 350,
+            "unit": "mAh/g",
+            "expected_dimension": "mAh/g"
+          }
+        },
+        {
+          "name": "validate_charge",
+          "callable": "validate_charge",
+          "category": "validation",
+          "read_only": true,
+          "description": "Validate composition parsing and charge neutrality from explicit oxidation states.",
+          "display_name": "氧化态与电荷中性校验",
+          "description_zh": "根据显式给出的各元素氧化态检查化学式能否满足目标净电荷，并可报告组成解析结果。适合核对价态假设是否自洽。",
+          "example_args": {
+            "formula": "LiCoO2",
+            "oxidation_states": {
+              "Li": 1,
+              "Co": 3,
+              "O": -2
+            }
+          }
+        },
+        {
+          "name": "validate_recipe_record",
+          "callable": "validate_recipe_record",
+          "category": "validation",
+          "read_only": true,
+          "description": "Validate a structured recipe before ELN persistence.",
+          "display_name": "实验配方记录校验",
+          "description_zh": "在写入 ELN 前检查实验配方、组分用量、温度、时长和步骤结构是否合理，拦截非法公式、负数用量或不可执行工艺参数。",
+          "example_args": {
+            "record": {
+              "formula": "LiFePO4",
+              "components": [
+                {
+                  "name": "Li2CO3",
+                  "amount": 1,
+                  "unit": "mol"
+                }
+              ],
+              "temperature_c": 700,
+              "duration_min": 120
+            }
+          }
+        },
+        {
+          "name": "build_crystal",
+          "callable": "build_crystal",
+          "category": "structure",
+          "read_only": true,
+          "description": "Build a simple ASE crystal structure.",
+          "display_name": "简单晶体结构构建",
+          "description_zh": "用 ASE 构建常见单元素晶体模型并返回晶胞参数和原子位置，例如 fcc、bcc、hcp。适合快速生成结构起点。",
+          "example_args": {
+            "structure": "fcc",
+            "element": "Cu",
+            "a": 3.61
+          }
+        },
+        {
+          "name": "predict_xrd_peaks",
+          "callable": "predict_xrd_peaks",
+          "category": "simulation",
+          "read_only": true,
+          "description": "Compute ideal Cu-K alpha XRD from a local verified CIF phase; optionally fetch an explicit Materials Project material_id.",
+          "display_name": "理想 XRD 衍射峰预测",
+          "description_zh": "基于本地已核验 CIF 物相计算 Cu Kα 理想 XRD 峰位和相对强度，也可显式查询指定 Materials Project material_id。结果不包含实验峰宽、仪器展宽和择优取向。",
+          "example_args": {
+            "formula": "SiO2",
+            "phase": "alpha-quartz",
+            "max_two_theta": 60,
+            "source": "local"
+          }
+        },
+        {
+          "name": "match_xrd_phases",
+          "callable": "match_xrd_phases",
+          "category": "analysis",
+          "read_only": true,
+          "description": "Rank reviewed local CIF phases against observed 2theta peak positions with provenance, residuals and explicit ambiguity limits; does not query Materials Project implicitly.",
+          "display_name": "XRD 物相卡片匹配",
+          "description_zh": "把实验观察到的 2θ 峰位与本地已审核 CIF 物相逐一匹配，按容差、残余误差和相对强度排序，并保留来源与歧义说明。不会暗中查询 Materials Project。",
+          "example_args": {
+            "observed_peaks": [20.86, 26.64, 50.14],
+            "candidate_formula": "SiO2",
+            "peak_tolerance_deg": 0.35,
+            "top_k": 5
+          }
+        },
+        {
+          "name": "analyze_image",
+          "callable": "analyze_image",
+          "category": "image",
+          "read_only": true,
+          "description": "OpenCV grain or particle statistics for micrographs.",
+          "display_name": "显微图像颗粒统计",
+          "description_zh": "使用 OpenCV 对 SEM 等显微图做颗粒或晶粒分割与统计，例如数量、面积和等效尺寸。只有比例尺像素长度与单位都可靠时才换算物理尺寸。",
+          "example_args": {
+            "image_path": "micrograph.png",
+            "mode": "grain"
+          }
+        },
+        {
+          "name": "detect_image_type",
+          "callable": "detect_image_type",
+          "category": "image",
+          "read_only": true,
+          "description": "Deterministically route micrographs versus spectra or chart curves.",
+          "display_name": "图像类型自动识别",
+          "description_zh": "用确定性图像特征判断上传图片更像显微图、曲线图还是谱图，用于决定后续采用颗粒统计还是曲线提取链路。",
+          "example_args": {
+            "image_path": "chart_or_micrograph.png"
+          }
+        },
+        {
+          "name": "analyze_xrd_image",
+          "callable": "analyze_xrd_image",
+          "category": "image",
+          "read_only": true,
+          "description": "Extract relative XRD peak positions in pixels with OpenCV.",
+          "display_name": "XRD 图像像素峰位提取",
+          "description_zh": "从 XRD 谱图图片中用 OpenCV 提取候选衍射峰的大致横向像素位置。它不做 2θ 标定，适合作为快速初筛或备用通道。",
+          "example_args": {
+            "image_path": "xrd.png",
+            "top_n": 8
+          }
+        },
+        {
+          "name": "dft_interface",
+          "callable": "dft_interface",
+          "category": "simulation",
+          "read_only": true,
+          "description": "Generate a VASP/DFT input template; it does not execute DFT.",
+          "display_name": "DFT/VASP 输入模板生成",
+          "description_zh": "生成 VASP 风格的 DFT 计算参数模板，包括任务类型、泛函和截断能等。它只做任务参数封装，本机不执行实际 DFT 计算。",
+          "example_args": {
+            "formula": "LiFePO4",
+            "task": "bandgap",
+            "functional": "PBE"
+          }
+        },
+        {
+          "name": "md_interface",
+          "callable": "md_interface",
+          "category": "simulation",
+          "read_only": true,
+          "description": "Generate a molecular-dynamics parameter template; it does not execute MD.",
+          "display_name": "分子动力学参数模板生成",
+          "description_zh": "为 XMD/ASE-MD 生成体系、系综和温度等参数模板。它只输出可提交任务说明，不在本机执行长时间分子动力学。",
+          "example_args": {
+            "formula": "LiFePO4",
+            "ensemble": "NVT",
+            "temperature_k": 300
+          }
+        },
+        {
+          "name": "analyze_curve_file",
+          "callable": "analyze_curve_file",
+          "category": "qa",
+          "read_only": true,
+          "description": "Deterministic y-at-x, peaks, FWHM, Raman, XRD, EIS and curve summary calculations.",
+          "display_name": "曲线文件确定性计算",
+          "description_zh": "对已经数字化的 CSV/JSON 曲线执行确定性计算，如插值、寻峰、区间最大值、FWHM、Raman I_D/I_G、峰面积比、Scherrer 尺寸、EIS 和 GCD 指标。物理量计算要求真实坐标；像素曲线会被限制在形状和相对趋势。",
+          "example_args": {
+            "curve_file": "curve_1.csv",
+            "task": "peaks",
+            "series_index": 0,
+            "curve_label": "Line_1",
+            "prominence_fraction": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "name": "materials-document",
+      "module": "mcp_servers.document_tool",
+      "port": 8104,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "extract_pdf_document",
+          "callable": "extract_pdf_document",
+          "category": "document",
+          "read_only": true,
+          "description": "PyMuPDF page, text, image and caption extraction.",
+          "display_name": "PDF 文档解析",
+          "description_zh": "使用 PyMuPDF 提取 PDF 的逐页文本、内嵌图片、图注和页码位置，返回可供后续检索或图表处理的文档 JSON。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "max_images": 100
+          }
+        },
+        {
+          "name": "extract_pdf_recipe",
+          "callable": "extract_pdf_recipe",
+          "category": "document",
+          "read_only": true,
+          "description": "Rule-first recipe and process extraction with page evidence and ELN payload preview; never auto-writes ELN.",
+          "display_name": "PDF 实验配方草稿提取",
+          "description_zh": "从论文实验部分按规则优先提取前驱体、配比、工艺参数和页码证据，生成 ELN 预览草稿。它不会自动写入 ELN，必须人工复核。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "max_pages": 20,
+            "include_eln_preview": true
+          }
+        },
+        {
+          "name": "extract_pdf_document_mineru",
+          "callable": "extract_pdf_document_mineru",
+          "category": "document",
+          "read_only": true,
+          "description": "Optional MinerU document parsing.",
+          "display_name": "MinerU 深度文档解析",
+          "description_zh": "调用可选的 MinerU 服务做版面感知解析，保留标题、段落、图片和页码结构，适合复杂双栏论文或扫描版 PDF。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "tier": "basic",
+            "pages": "all",
+            "wait_seconds": 300
+          }
+        },
+        {
+          "name": "extract_pdf_document_docling",
+          "callable": "extract_pdf_document_docling",
+          "category": "document",
+          "read_only": true,
+          "description": "Optional Docling document parsing.",
+          "display_name": "Docling 结构化文档解析",
+          "description_zh": "调用可选 Docling 服务提取正文、页面来源和图片，适合需要版面块和结构化 Markdown 的 PDF 处理。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "page_range": "1-10"
+          }
+        },
+        {
+          "name": "search_pdf_document",
+          "callable": "search_pdf_document",
+          "category": "document",
+          "read_only": true,
+          "description": "BM25 page retrieval inside one parsed PDF.",
+          "display_name": "单篇 PDF 内容检索",
+          "description_zh": "在一篇已经解析出的 PDF 文档 JSON 中按 BM25 检索相关页面和段落，用于准确定位实验条件、结论或图表说明所在页。",
+          "example_args": {
+            "document_json": "document.json",
+            "query": "Rietveld refinement conditions",
+            "top_k": 5
+          }
+        },
+        {
+          "name": "find_pdf_figures",
+          "callable": "find_pdf_figures",
+          "category": "document",
+          "read_only": true,
+          "description": "Locate captioned figures and panel candidates.",
+          "display_name": "PDF 图表与子图定位",
+          "description_zh": "在 PDF 中查找带标题的 Figure/Table，绑定页面图像或矢量区域，并进一步拆成子图候选，为后续曲线提取提供坐标。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "query": "XRD",
+            "render_dpi": 200
+          }
+        },
+        {
+          "name": "extract_pdf_figure_curves",
+          "callable": "extract_pdf_figure_curves",
+          "category": "chart",
+          "read_only": true,
+          "description": "Split panels, classify charts and extract curves from one figure.",
+          "display_name": "PDF 指定图曲线提取",
+          "description_zh": "对 PDF 中的指定 Figure 做子图拆分、图型分类和曲线提取，并返回坐标空间、曲线数、置信度与 artifact。适合精确处理单张图。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "figure_label": "Figure 3",
+            "curve_count": 3,
+            "prefer_vector_pdf": true,
+            "max_panels": 8
+          }
+        },
+        {
+          "name": "process_pdf_chart_workflow",
+          "callable": "process_pdf_chart_workflow",
+          "category": "workflow",
+          "read_only": false,
+          "description": "End-to-end PDF retrieval, figure, panel, curve, calibration and QA workflow.",
+          "display_name": "PDF 图表检索与曲线工作流",
+          "description_zh": "围绕用户问题在 PDF 中定位相关 Figure，拆分面板、提取曲线、标定坐标并执行质量检查，适合从一句话问题直接得到图表数据。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "query": "提取 XRD 图中的模拟谱、实验谱和差谱",
+            "top_k": 5
+          }
+        },
+        {
+          "name": "process_pdf_document_figures",
+          "callable": "process_pdf_document_figures",
+          "category": "workflow",
+          "read_only": false,
+          "description": "Batch process all captioned line-chart figures in a PDF.",
+          "display_name": "PDF 全图批量曲线处理",
+          "description_zh": "批量扫描 PDF 中所有带标题的折线图，逐图执行分类、曲线提取和坐标恢复。适合一次性盘点论文中的全部可用曲线数据。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "curve_count": 0,
+            "prefer_vector_pdf": true,
+            "max_figures": 12
+          }
+        },
+        {
+          "name": "process_paper",
+          "callable": "process_paper",
+          "category": "workflow",
+          "read_only": false,
+          "description": "Run the unified paper workflow: parse once, summarize, catalogue figures, extract selected curves and recipe draft, then package a paper bundle.",
+          "display_name": "论文综合解析工作流",
+          "description_zh": "对一篇论文执行一次解析并统一产出概览、关键结论、材料与实验条件、Figure 目录、选定曲线和配方草稿，最后打包成可下载 artifact。",
+          "example_args": {
+            "pdf_path": "paper.pdf",
+            "mode": "auto",
+            "max_figures": 12,
+            "extract_recipe": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "matcurvs",
+      "module": "mcp_servers.matcurvs_tool",
+      "port": 8105,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "extract_curves",
+          "callable": "extract_curves",
+          "category": "chart",
+          "read_only": false,
+          "description": "Plottracer/Axis/instance/foreground curve extraction with fallback and calibration.",
+          "display_name": "图谱曲线与峰位提取",
+          "description_zh": "从 XRD、Raman、XPS、EIS 等谱图图片中提取多条曲线、峰位、坐标标定和可靠性，并生成 JSON/CSV/XLSX 与 overlay。曲线数不确定时应显式提供，便于核对。",
+          "example_args": {
+            "image_path": "plot.jpg",
+            "curve_count": 3,
+            "pixel_only": false
+          }
+        },
+        {
+          "name": "extract_curves_precision",
+          "callable": "extract_curves_precision",
+          "category": "chart",
+          "read_only": false,
+          "description": "Precision-first seeded foreground extraction profile.",
+          "display_name": "高精度种子曲线提取",
+          "description_zh": "使用更保守的种子前景追踪配置提取指定数量的曲线，优先减少错误并保留逐点坐标。需要明确给出曲线数，适合普通链路不稳时的对照验证。",
+          "example_args": {
+            "image_path": "plot.jpg",
+            "curve_count": 3,
+            "seed_ratio": 0.5,
+            "low_threshold": 0.2
+          }
+        },
+        {
+          "name": "count_chart_curves",
+          "callable": "count_chart_curves",
+          "category": "vision",
+          "read_only": true,
+          "description": "Local Qwen-VL curve counting.",
+          "display_name": "视觉模型曲线计数",
+          "description_zh": "用本地 Qwen-VL 视觉模型判断一张图表中有几条曲线。结果属于模型判断，应记录模型名和置信度，不能代替确定性追踪。",
+          "example_args": {
+            "image_path": "plot.jpg",
+            "model": "qwen3-vl-4b",
+            "max_new_tokens": 32
+          }
+        },
+        {
+          "name": "count_chart_curves_consensus",
+          "callable": "count_chart_curves_consensus",
+          "category": "vision",
+          "read_only": true,
+          "description": "Dual Qwen-VL conservative curve-count consensus.",
+          "display_name": "双视觉模型曲线计数共识",
+          "description_zh": "用主模型和复核模型分别判断曲线数，并在分歧时按保守策略给出共识结果，暴露模型不一致，降低单一视觉模型误报。",
+          "example_args": {
+            "image_path": "plot.jpg",
+            "selection_policy": "balanced",
+            "max_new_tokens": 32
+          }
+        },
+        {
+          "name": "count_chart_curves_cv",
+          "callable": "count_chart_curves_cv",
+          "category": "vision",
+          "read_only": true,
+          "description": "Independent CV legend, long-span and color curve-count signal.",
+          "display_name": "传统视觉曲线计数",
+          "description_zh": "不依赖大模型，使用图例、长跨度连通轨迹和颜色聚类给出独立曲线数量信号，适合作为视觉模型计数的可解释对照。",
+          "example_args": {
+            "image_path": "plot.jpg"
+          }
+        },
+        {
+          "name": "classify_chart_panel",
+          "callable": "classify_chart_panel",
+          "category": "vision",
+          "read_only": true,
+          "description": "Classify chart type and materials-data taxonomy.",
+          "display_name": "图表类型与材料数据分类",
+          "description_zh": "识别上传图属于 XRD、Raman、XPS、EIS、散点图还是其他曲线类型，并输出材料数据分类和证据，用于选择正确的后续分析规则。",
+          "example_args": {
+            "image_path": "plot.jpg",
+            "model": "qwen3-vl-4b",
+            "max_new_tokens": 256
+          }
+        }
+      ]
+    },
+    {
+      "name": "materials-eln",
+      "module": "mcp_servers.eln",
+      "port": 8109,
+      "http_path": "/mcp",
+      "tools": [
+        {
+          "name": "record_experiment",
+          "callable": "record_experiment",
+          "category": "eln",
+          "read_only": false,
+          "idempotent": true,
+          "description": "Persist a validated structured experiment in SQLite ELN.",
+          "display_name": "写入结构化实验记录",
+          "description_zh": "把已校验的实验、样品、配方、测量和证据写入 SQLite ELN。属于写操作，会改变本地实验数据库，调用前应先确认目标记录。",
+          "example_args": {
+            "record": {
+              "title": "LiFePO4 烧结实验",
+              "sample_id": "S-001",
+              "formula": "LiFePO4",
+              "temperature_c": 700,
+              "duration_min": 120
+            }
+          }
+        },
+        {
+          "name": "get_experiment",
+          "callable": "get_experiment",
+          "category": "eln",
+          "read_only": true,
+          "description": "Read one experiment with measurements and approvals.",
+          "display_name": "读取单条实验记录",
+          "description_zh": "按 experiment_id 读取一条实验记录，同时返回测量结果、批准状态和审计信息，适合核对已有 ELN 数据。",
+          "example_args": {
+            "experiment_id": "exp-001"
+          }
+        },
+        {
+          "name": "search_experiments",
+          "callable": "search_experiments",
+          "category": "eln",
+          "read_only": true,
+          "description": "Search project experiments by title, sample, recipe or results.",
+          "display_name": "检索实验记录",
+          "description_zh": "按标题、样品名、配方或结果关键词检索项目内的结构化实验记录，返回精简、可引用的条目列表。",
+          "example_args": {
+            "query": "LiFePO4",
+            "limit": 10
+          }
+        },
+        {
+          "name": "record_approval",
+          "callable": "record_approval",
+          "category": "eln",
+          "read_only": false,
+          "idempotent": true,
+          "description": "Record a human approval, rejection or change request.",
+          "display_name": "记录人工审批结论",
+          "description_zh": "为某个实验或拟执行操作登记批准、拒绝或修改请求，并保存审批人、说明和幂等键。属于写操作，不能代替人类做决定。",
+          "example_args": {
+            "experiment_id": "exp-001",
+            "action": "record_experiment",
+            "decision": "approved",
+            "approver": "reviewer",
+            "note": "数据完整，可入库"
+          }
+        }
+      ]
+    }
+  ]
+}

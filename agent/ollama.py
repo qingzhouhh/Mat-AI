@@ -1,0 +1,217 @@
+"""本地 LLM 客户端 —— 支持双后端：
+
+1. Ollama 原生 API（/api/chat, /api/embed）
+2. llama-server OpenAI 兼容 API（/v1/chat/completions, /v1/embeddings）
+
+通过 config.json 的 ollama.backend 切换："ollama" | "llama-server"
+所有调用都指向 127.0.0.1，数据不出本机。
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Any
+
+import httpx
+
+
+def hashing_embed(text: str, dim: int = 256) -> list[float]:
+    """确定性的本地文本向量（字符 uni+bigram hashing trick）。
+
+    不依赖任何 embedding 模型，零显存/内存开销，适合 8GB 机器。
+    同一文本永远得到同一向量，build_index 与检索端各自独立计算即可对齐。
+    """
+    vec = [0.0] * dim
+    chars = re.sub(r"\s+", "", text.lower())
+    feats = list(chars) + [chars[i : i + 2] for i in range(len(chars) - 1)]
+    for feat in feats:
+        h = hashlib.blake2b(feat.encode("utf-8"), digest_size=8).digest()
+        idx = int.from_bytes(h, "big") % dim
+        vec[idx] += 1.0 if (h[0] & 1) else -1.0
+    norm = sum(v * v for v in vec) ** 0.5
+    return [v / norm for v in vec] if norm else vec
+
+
+class OllamaClient:
+    def __init__(
+        self,
+        base_url: str = "http://127.0.0.1:11434",
+        model: str = "qwen3:4b",
+        embed_model: str = "nomic-embed-text",
+        timeout: int = 300,
+        backend: str = "ollama",
+    ) -> None:
+        # 环境变量覆盖（方案C：本地 demo 与云端开发共用一套代码，只切地址）
+        #   MAT_AI_BASE_URL  指向云端 SSH 隧道端口，如 http://127.0.0.1:8081
+        #   MAT_AI_MODEL     云端模型名（llama.cpp 忽略此字段，仅作审计记录）
+        #   MAT_AI_TIMEOUT   单次请求超时秒数
+        # 不设这些变量时行为与原来完全一致——本地 4B demo 不受影响。
+        import os
+
+        self.base_url = os.environ.get("MAT_AI_BASE_URL", base_url).rstrip("/")
+        self.model = os.environ.get("MAT_AI_MODEL", model)
+        self.timeout = int(os.environ.get("MAT_AI_TIMEOUT", timeout))
+        self.embed_model = embed_model
+        self.backend = backend
+        self._client = httpx.Client(timeout=httpx.Timeout(self.timeout))
+
+    # ---------- 健康检查 ----------
+    def is_ready(self) -> bool:
+        path = "/api/tags" if self.backend == "ollama" else "/health"
+        try:
+            r = self._client.get(f"{self.base_url}{path}")
+            return r.status_code == 200
+        except Exception:
+            return False
+
+    def list_models(self) -> list[str]:
+        if self.backend == "ollama":
+            try:
+                r = self._client.get(f"{self.base_url}/api/tags")
+                r.raise_for_status()
+                return [m.get("name", "") for m in r.json().get("models", [])]
+            except Exception:
+                return []
+        return [self.model]
+
+    # ---------- 对话 ----------
+    def chat(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float = 0.2,
+        json_mode: bool = False,
+        think: bool = False,
+        max_tokens: int = 256,
+    ) -> str:
+        # Qwen3 是混合思考模型：不关闭思考时，<think> 会吃掉大部分 max_tokens，
+        # 导致 Agent 的规划/回答步骤拿到空答案。/no_think 是 Qwen3 官方开关，
+        # 在 llama.cpp 上实测把 38s/轮降到 6s/轮且答案完整。
+        # 用模型名识别（含 qwen3）而非全局注入，避免影响其他模型。
+        if not think and "qwen3" in self.model.lower():
+            messages = self._inject_no_think(messages)
+        if self.backend == "ollama":
+            content = self._chat_ollama(messages, temperature, json_mode, think, max_tokens)
+        else:
+            content = self._chat_openai(messages, temperature, json_mode, max_tokens)
+        return self._strip_think(content)
+
+    def _chat_ollama(self, messages, temperature, json_mode, think, max_tokens) -> str:
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "think": think,
+            "options": {"temperature": temperature, "num_predict": max_tokens},
+        }
+        if json_mode:
+            payload["format"] = "json"
+        r = self._client.post(f"{self.base_url}/api/chat", json=payload)
+        r.raise_for_status()
+        return r.json().get("message", {}).get("content", "")
+
+    def _chat_openai(self, messages, temperature, json_mode, max_tokens) -> str:
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            # 小模型在 CPU 上极易重复退化，采样参数必须显式约束
+            "top_p": 0.9,
+            "repeat_penalty": 1.1,
+        }
+        if json_mode:
+            # llama.cpp + Qwen3(/no_think) 下 response_format=json_object 实测稳定输出空 {}，
+            # 会让 Agent 规划器拿到空决策、退化成 finish 并诱发幻觉。
+            # 改用 system 提示约束 JSON 格式（文本 JSON 实测稳定），不传 response_format。
+            messages = [
+                {
+                    **m,
+                    "content": m["content"]
+                    + "\n【输出格式】只输出一个合法 JSON 对象，不要输出任何其他文字。",
+                }
+                if m.get("role") == "system"
+                else m
+                for m in messages
+            ]
+
+        # 上下文溢出自动降级：本地 8GB 机器的 n_ctx 很小，兜底检索叠加多条证据
+        # 时请求可能超过 n_ctx 而返回 400。逐级裁剪 user 载荷重试，保证单条
+        # 超长请求不会中断整轮评测/演示（工程上的鲁棒性兜底）。
+        for ratio, mt in ((1.0, max_tokens), (0.6, max_tokens), (0.35, 128), (0.2, 96)):
+            if ratio == 1.0:
+                current = messages
+            else:
+                current = []
+                for m in messages:
+                    cm = dict(m)
+                    if m.get("role") == "user" and isinstance(m.get("content"), str):
+                        cm["content"] = m["content"][: max(80, int(len(m["content"]) * ratio))]
+                    current.append(cm)
+            payload["messages"] = current
+            payload["max_tokens"] = mt
+            r = self._client.post(f"{self.base_url}/v1/chat/completions", json=payload)
+            if r.status_code == 400 and ratio != 0.2:
+                continue
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"]["content"]
+        raise RuntimeError("unreachable")
+
+    @staticmethod
+    def _inject_no_think(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+        """给 Qwen3 注入 /no_think：追加到 system 末尾，保持对话结构不变。"""
+        out: list[dict[str, str]] = []
+        injected = False
+        for m in messages:
+            cm = dict(m)
+            if cm.get("role") == "system" and not injected:
+                suffix = "/no_think 直接给出答案，不要输出思考过程。"
+                content = cm.get("content", "")
+                cm["content"] = f"{content}\n{suffix}" if content else suffix
+                injected = True
+            out.append(cm)
+        if not injected:
+            out.insert(0, {"role": "system", "content": "/no_think 直接给出答案，不要输出思考过程。"})
+        return out
+
+    @staticmethod
+    def _strip_think(text: str) -> str:
+        # Qwen3 是混合思考模型：即使 system 里要求简洁，仍会先输出 <think>。
+        # 完整标签对直接剥掉；max_tokens 截断导致 think 未闭合时，
+        # 去掉从 <think> 到结尾的部分（否则答案全是思考过程）。
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+        if "<think>" in text:
+            text = text.split("<think>", 1)[0]
+        return text.strip()
+
+    # ---------- 嵌入 ----------
+    def embed(self, text: str) -> list[float]:
+        # llama-server 单实例只能加载一个模型（chat 模型不支持 embedding），
+        # 因此本地哈希嵌入是 8GB 机器上的确定性替代方案。
+        if self.backend == "llama-server":
+            return hashing_embed(text)
+        return self.embed_many([text])[0]
+
+    def embed_many(self, texts: list[str]) -> list[list[float]]:
+        if self.backend == "llama-server":
+            return [hashing_embed(t) for t in texts]
+        if self.backend == "ollama":
+            r = self._client.post(
+                f"{self.base_url}/api/embed",
+                json={"model": self.embed_model, "input": texts},
+            )
+            r.raise_for_status()
+            data = r.json()
+            embeddings = data.get("embeddings") or []
+            if embeddings and isinstance(embeddings[0], (int, float)):
+                return [embeddings]
+            return embeddings
+        else:
+            r = self._client.post(
+                f"{self.base_url}/v1/embeddings",
+                json={"model": self.embed_model, "input": texts},
+            )
+            r.raise_for_status()
+            return [item["embedding"] for item in r.json()["data"]]
+
+    def close(self) -> None:
+        self._client.close()

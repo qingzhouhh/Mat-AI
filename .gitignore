@@ -1,0 +1,63 @@
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+/.codex/
+/.claude/
+
+# Python bytecode, virtual environments and test caches
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local configuration and credentials
+/config.json
+.env
+.env.*
+security.env
+*.pem
+*.key
+*.crt
+/his.md
+/data/runtime/security.env
+
+# Runtime data, private inputs and generated deliverables
+/data/
+/outputs/
+/blobs/
+/dist/
+/eval/
+/training_runs/
+
+# Local model assets, external checkouts and downloaded runtimes
+/models
+/matcurvs_repo
+/node-v24.18.0-linux-x64/
+/node-v24.18.0-linux-x64.tar.xz
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Logs, sockets, locks and temporary files
+*.log
+*.pid
+*.sock
+*.tmp
+*.bak
+.mineru-service.lock
+
+# Reproducible evaluation-only caches (kept local)
+eval/cache/

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Mat-AI Agent 系统架构与 MatCurvs 现链路（2026-12-21）</title>
+<style>
+:root{--bg:#eef3f9}
+:root{--paper:#fff}
+:root{--ink:#122033}
+:root{--muted:#5b6b82}
+:root{--line:#dbe4f0}
+:root{--brand:#1d4ed8}
+:root{--teal:#0f766e}
+:root{--amber:#b45309}
+:root{--red:#b91c1c}
+:root{--purple:#6d28d9}
+:root{--soft:#f7f9fd}
+*{box-sizing:border-box}
+body{margin:0}
+body{font-family:system-ui,-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}
+body{background:var(--bg)}
+body{color:var(--ink)}
+body{line-height:1.7}
+a{color:var(--brand)}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:0.92em}
+pre{margin:12px 0}
+pre{background:#0f172a}
+pre{color:#e2e8f0}
+pre{padding:14px 16px}
+pre{border-radius:12px}
+pre{overflow:auto}
+pre{line-height:1.5}
+.wrap{max-width:1260px}
+.wrap{margin:0 auto}
+.wrap{padding:0 22px}
+.hero{padding:46px 0 38px}
+.hero{background:linear-gradient(135deg,#0b1220,#173a7a 58%,#0f766e)}
+.hero{color:#fff}
+.eyebrow{font-size:12px}
+.eyebrow{letter-spacing:0.16em}
+.eyebrow{color:#93c5fd}
+.eyebrow{font-weight:700}
+.hero h1{margin:12px 0}
+.hero h1{font-size:clamp(28px,4.2vw,50px)}
+.hero h1{line-height:1.18}
+.lead{max-width:980px}
+.lead{margin:0}
+.lead{color:#dbeafe}
+.lead{font-size:17px}
+.chips{display:flex}
+.chips{flex-wrap:wrap}
+.chips{gap:8px}
+.chips{margin-top:20px}
+.chip{padding:6px 11px}
+.chip{border-radius:999px}
+.chip{background:rgba(255,255,255,0.12)}
+.chip{border:1px solid rgba(255,255,255,0.22)}
+.chip{font-size:12px}
+.hero-note{margin-top:20px}
+.hero-note{max-width:1080px}
+.hero-note{padding:12px 14px}
+.hero-note{border-radius:12px}
+.hero-note{background:rgba(2,6,23,0.35)}
+.hero-note{border:1px solid rgba(147,197,253,0.28)}
+.hero-note{font-size:13px}
+.main{padding:24px 0 70px}
+.toc{margin-bottom:20px}
+.toc{padding:16px}
+.toc{background:var(--paper)}
+.toc{border:1px solid var(--line)}
+.toc{border-radius:16px}
+.toc h2{margin:0 0 10px}
+.toc h2{font-size:15px}
+.toc-grid{display:grid}
+.toc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.toc-grid{gap:8px}
+.toc-grid a{padding:8px 10px}
+.toc-grid a{border-radius:10px}
+.toc-grid a{background:var(--soft)}
+.toc-grid a{font-size:12px}
+.toc-grid a{color:#1e3a8a}
+section{margin-top:22px}
+.panel{padding:24px}
+.panel{background:var(--paper)}
+.panel{border:1px solid var(--line)}
+.panel{border-radius:18px}
+.panel{box-shadow:0 10px 28px rgba(15,23,42,0.07)}
+.panel h2{margin:0 0 8px}
+.panel h2{font-size:26px}
+.panel h2{line-height:1.25}
+.panel h3{margin:22px 0 8px}
+.panel h3{font-size:18px}
+.sub{color:var(--muted)}
+.sub{font-size:13px}
+.sec-tag{display:inline-block}
+.sec-tag{margin-bottom:7px}
+.sec-tag{padding:3px 9px}
+.sec-tag{border-radius:999px}
+.sec-tag{background:#e8f0ff}
+.sec-tag{color:#1d4ed8}
+.sec-tag{font-size:12px}
+.sec-tag{font-weight:700}
+.callout{margin:14px 0}
+.callout{padding:12px 14px}
+.callout{border-radius:12px}
+.callout{background:#f0f7ff}
+.callout{border:1px solid #cfe0ff}
+.warn{margin:14px 0}
+.warn{padding:12px 14px}
+.warn{border-radius:12px}
+.warn{background:#fff7ed}
+.warn{border:1px solid #fed7aa}
+.danger{margin:14px 0}
+.danger{padding:12px 14px}
+.danger{border-radius:12px}
+.danger{background:#fef2f2}
+.danger{border:1px solid #fecaca}
+.good{margin:14px 0}
+.good{padding:12px 14px}
+.good{border-radius:12px}
+.good{background:#ecfdf5}
+.good{border:1px solid #a7f3d0}
+.grid{display:grid}
+.grid{gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:14px}
+.card{background:var(--soft)}
+.card{border:1px solid var(--line)}
+.card{border-radius:14px}
+.card h3{margin:0 0 5px}
+.card h3{font-size:15px}
+.card p{margin:0}
+.card p{font-size:13px}
+.diagram{width:100%}
+.diagram{margin:14px 0}
+.diagram{border:1px solid var(--line)}
+.diagram{border-radius:14px}
+.diagram{background:#f8fbff}
+.diagram text{font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif}
+table{width:100%}
+table{border-collapse:collapse}
+table{margin:12px 0}
+table{font-size:13px}
+th{padding:8px 9px}
+th{text-align:left}
+th{background:#eef4fb}
+th{border-bottom:2px solid #cfdbea}
+th{font-size:12px}
+td{padding:8px 9px}
+td{border-bottom:1px solid var(--line)}
+td{vertical-align:top}
+.table-wrap{overflow-x:auto}
+.table-wrap table{min-width:760px}
+.timeline{display:grid}
+.timeline{gap:8px}
+.step{display:grid}
+.step{grid-template-columns:46px 1fr}
+.step{gap:10px}
+.step-num{width:36px}
+.step-num{height:36px}
+.step-num{border-radius:10px}
+.step-num{display:flex}
+.step-num{align-items:center}
+.step-num{justify-content:center}
+.step-num{background:#1d4ed8}
+.step-num{color:#fff}
+.step-num{font-weight:800}
+.step-body{padding:11px 13px}
+.step-body{background:var(--soft)}
+.step-body{border:1px solid var(--line)}
+.step-body{border-radius:12px}
+.step-body h3{margin:0 0 3px}
+.step-body h3{font-size:14px}
+.step-body p{margin:0}
+.step-body p{font-size:13px}
+.flow{display:flex}
+.flow{flex-wrap:wrap}
+.flow{gap:7px}
+.flowbox{padding:8px 10px}
+.flowbox{border-radius:10px}
+.flowbox{background:#e8f0ff}
+.flowbox{color:#1e3a8a}
+.flowbox{font-size:12px}
+.flowbox{font-weight:600}
+.arrow{align-self:center}
+.arrow{color:var(--muted)}
+.arrow{font-weight:800}
+.bullets{margin:8px 0 0}
+.bullets{padding-left:20px}
+.bullets li{margin:4px 0}
+.bullets li{font-size:13px}
+.num{margin:8px 0 0}
+.num{padding-left:22px}
+.num li{margin:4px 0}
+.num li{font-size:13px}
+.footer{margin-top:30px}
+.footer{padding:18px 22px}
+.footer{background:#0f172a}
+.footer{color:#cbd5e1}
+.footer{border-radius:16px}
+.footer{font-size:12px}
+.small{font-size:12px}
+.small{color:var(--muted)}
+.tag{display:inline-block}
+.tag{padding:2px 7px}
+.tag{border-radius:999px}
+.tag{font-size:11px}
+.tag{font-weight:700}
+.blue{background:#e8f0ff}
+.blue{color:#1d4ed8}
+.green{background:#dcfce7}
+.green{color:#166534}
+.amber-tag{background:#fef3c7}
+.amber-tag{color:#92400e}
+.red-tag{background:#fee2e2}
+.red-tag{color:#991b1b}
+.purple-tag{background:#ede9fe}
+.purple-tag{color:#5b21b6}
+@media (max-width:1000px){.toc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.g2{grid-template-columns:1fr}}
+@media (max-width:820px){.g3{grid-template-columns:1fr}}
+@media (max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.g4{grid-template-columns:1fr}}
+@media (max-width:600px){.toc-grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}}
+@media print{.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class='hero'>
+<div class='wrap'>
+<div class='eyebrow'>MAT-AI AGENT · SYSTEM ARCHITECTURE · 2026-12-22</div>
+<h1>Mat-AI Agent 系统架构、真实调用链路<br>与 MatCurvs 现链路</h1>
+<p class='lead'>用于面试讲解、技术复盘和本地演示。不是“面试指挥台”，而是把系统怎么搭、请求怎么走、代码怎么分、MatCurvs 为什么和官方不一样、模型怎么训、数据怎么来、指标怎么算、哪里会降级讲清楚。</p>
+<div class='chips'>
+<span class='chip'><strong>7</strong> MCP Server</span><span class='chip'><strong>41</strong> 工具</span><span class='chip'><strong>4</strong> Worker</span><span class='chip'><strong>8090 / 8091</strong> 双入口</span><span class='chip'><strong>755 passed</strong> 仓库全量 · Agent 624</span><span class='chip'><strong>GPU 完整性失败</strong> VLM 安全降级</span>
+</div>
+<div class='hero-note'>一句话：请求先进 FastAPI，再落成 SQLite 持久化 job，由 cpu、model、vision、gpu 四个 Worker 领取。Agent 先走确定性规则，只有需要规划和解释时才调本地 Qwen，具体计算交给 7 个 MCP Server 的 41 个工具。结果统一包成 ToolResultEnvelope，大结果进 artifact，过程进 trace，低置信进 review，浏览器用 SSE 看进度和结果。</div>
+</div>
+</header>
+
+<main class='wrap'>
+<nav class='toc'>
+<h2>目录</h2>
+<div class='toc-grid'>
+<a href='#s1'>01 全局与分层</a><a href='#s2'>02 名词解释</a><a href='#s3'>03 12 步真实链路</a><a href='#s4'>04 六条业务链路</a><a href='#s5'>05 MCP 与 41 工具</a><a href='#s6'>06 通信与排队</a><a href='#s7'>07 MaxTry 与降级</a><a href='#s8'>08 逐目录读代码</a><a href='#s9'>09 MatCurvs 官方与当前</a><a href='#s10'>10 数据与训练</a><a href='#s11'>11 指标与结果</a><a href='#s12'>12 问题与收益</a><a href='#s13'>13 演示流程</a><a href='#s14'>14 边界与口径</a>
+</div>
+</nav>
+
+<section id='s1' class='panel'>
+<span class='sec-tag'>01 · 全局与分层</span>
+<h2>30 秒看懂 Agent、MCP 和 MatCurvs</h2>
+<p class='sub'>Agent 是总调度和证据编排，MCP 是工具服务层，MatCurvs 是其中一个重型视觉子链路。确定性工具负责计算，LLM 只规划和解释，VLM 只计数和分类。</p>
+<svg class='diagram' viewBox='0 0 1160 500' role='img' aria-label='主架构图'>
+<defs><marker id='a1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#64748b'/></marker></defs>
+<rect x='10' y='10' width='1140' height='480' rx='22' fill='#f8fbff' stroke='#dbe4f0'/>
+<rect x='30' y='48' width='170' height='112' rx='14' fill='#eff6ff' stroke='#93c5fd'/>
+<text x='46' y='76' font-size='13' font-weight='800' fill='#1e3a8a'>客户端</text>
+<text x='46' y='100' font-size='11' fill='#334155'>Studio / Chat / CLI</text>
+<text x='46' y='120' font-size='11' fill='#334155'>Codex / REST</text>
+<text x='46' y='140' font-size='10' fill='#64748b'>HTTP + SSE</text>
+<rect x='230' y='48' width='190' height='112' rx='14' fill='#fff' stroke='#93c5fd'/>
+<text x='246' y='76' font-size='13' font-weight='800' fill='#1e3a8a'>FastAPI 8090 / 8091</text>
+<text x='246' y='100' font-size='11' fill='#334155'>鉴权 · 上传 · 路由</text>
+<text x='246' y='120' font-size='11' fill='#334155'>建 job · SSE · review</text>
+<text x='246' y='140' font-size='10' fill='#64748b'>8091 强制 API Key</text>
+<rect x='450' y='48' width='190' height='112' rx='14' fill='#fff' stroke='#93c5fd'/>
+<text x='466' y='76' font-size='13' font-weight='800' fill='#1e3a8a'>SQLite Job Store</text>
+<text x='466' y='100' font-size='11' fill='#334155'>queued → running</text>
+<text x='466' y='120' font-size='11' fill='#334155'>BEGIN IMMEDIATE 领取</text>
+<text x='466' y='140' font-size='10' fill='#64748b'>心跳 · 重试 · 过期恢复</text>
+<rect x='670' y='48' width='190' height='112' rx='14' fill='#fff' stroke='#93c5fd'/>
+<text x='686' y='76' font-size='13' font-weight='800' fill='#1e3a8a'>4 个 Worker</text>
+<text x='686' y='100' font-size='11' fill='#334155'>cpu · model</text>
+<text x='686' y='120' font-size='11' fill='#334155'>vision · gpu</text>
+<text x='686' y='140' font-size='10' fill='#64748b'>heartbeat 2s · cancel 250ms</text>
+<rect x='890' y='48' width='240' height='112' rx='14' fill='#ecfdf5' stroke='#6ee7b7'/>
+<text x='906' y='76' font-size='13' font-weight='800' fill='#065f46'>Agent 与 7 个 MCP</text>
+<text x='906' y='100' font-size='11' fill='#334155'>MaterialsAgent</text>
+<text x='906' y='120' font-size='11' fill='#334155'>Qwen Planner ≤ 3 轮</text>
+<text x='906' y='140' font-size='10' fill='#64748b'>41 个确定性工具</text>
+<line x1='202' y1='104' x2='224' y2='104' stroke='#64748b' stroke-width='2' marker-end='url(#a1)'/>
+<line x1='422' y1='104' x2='444' y2='104' stroke='#64748b' stroke-width='2' marker-end='url(#a1)'/>
+<line x1='642' y1='104' x2='664' y2='104' stroke='#64748b' stroke-width='2' marker-end='url(#a1)'/>
+<line x1='862' y1='104' x2='884' y2='104' stroke='#64748b' stroke-width='2' marker-end='url(#a1)'/>
+<rect x='30' y='208' width='340' height='116' rx='14' fill='#fff' stroke='#cbd5e1'/>
+<text x='46' y='236' font-size='13' font-weight='800' fill='#0f172a'>Worker 内：父进程控制生命周期</text>
+<text x='46' y='260' font-size='11' fill='#334155'>• 重任务走 Unix socket 常驻 Agent 子进程</text>
+<text x='46' y='280' font-size='11' fill='#334155'>• 轻任务直接 handler，不调 Planner</text>
+<text x='46' y='300' font-size='11' fill='#334155'>• 心跳、超时、取消、杀进程组都在父 Worker</text>
+<rect x='394' y='208' width='340' height='116' rx='14' fill='#fff' stroke='#cbd5e1'/>
+<text x='410' y='236' font-size='13' font-weight='800' fill='#0f172a'>Agent 内：规则优先，模型按需</text>
+<text x='410' y='260' font-size='11' fill='#334155'>• 确定性早退：成分、单位、图型、直接工具</text>
+<text x='410' y='280' font-size='11' fill='#334155'>• LazyTool 调 MCP，拿 ToolResultEnvelope</text>
+<text x='410' y='300' font-size='11' fill='#334155'>• 答案验证：数值只能来自工具证据</text>
+<rect x='758' y='208' width='372' height='116' rx='14' fill='#fff7ed' stroke='#fdba74'/>
+<text x='774' y='236' font-size='13' font-weight='800' fill='#9a3412'>失败和降级：显式标记，不静默</text>
+<text x='774' y='260' font-size='11' fill='#334155'>• 错误先分类，再决定重试、切工具、降级或失败</text>
+<text x='774' y='280' font-size='11' fill='#334155'>• 写操作不盲重试，共享重模型不静默重跑</text>
+<text x='774' y='300' font-size='11' fill='#334155'>• degraded 有结果但有限制，failed 才是没结果</text>
+<rect x='30' y='360' width='1100' height='104' rx='14' fill='#fff' stroke='#cbd5e1'/>
+<text x='46' y='388' font-size='13' font-weight='800' fill='#0f172a'>统一出口：Artifact、Trace、Review、SSE</text>
+<text x='46' y='414' font-size='11' fill='#334155'>大点集和 overlay 进 artifact。每次工具尝试进 trace。低置信、缺轴、标签未绑定进 review。最终结果通过 SSE 的 status、result、done 推送。</text>
+<text x='46' y='442' font-size='11' fill='#64748b'>人工修正不覆盖原 artifact，生成不可变 revision，并输出 training_record.json 和 training_manifest.jsonl。</text>
+</svg>
+<div class='grid g3'>
+<div class='card'><h3>规则层</h3><p>request_router、job_store、tool_contracts、OCR 刻度门禁、PDF 面板门禁、analyzer 契约。负责路由、排队、校验、计算和拒绝编数。</p></div>
+<div class='card'><h3>模型层</h3><p>Qwen3-14B 做文本规划与解释。Qwen2.5-VL 和 Qwen3-VL 做计数与分类。foreground、instance router、connection scorer 只做指定视觉组件。</p></div>
+<div class='card'><h3>工具层</h3><p>pymatgen、ASE、SMACT、Pint、OpenCV、NumPy、SciPy、PyMuPDF 和 MatCurvs。工具返回统一 envelope，带 source、status、fallback、caveat、coordinate_space。</p></div>
+</div>
+</section>
+
+<section id='s2' class='panel'>
+<span class='sec-tag'>02 · 名词解释</span>
+<h2>先把专有名词讲成人话</h2>
+<div class='grid g2'>
+<div class='card'><h3>Agent</h3><p>不是单个模型，而是规则、规划器、工具循环、验证器和结果组织。这里 <code>MaterialsAgent.run</code> 先走确定性早退，需要时才调 Qwen。代码在 <code>agent/core.py</code>。</p></div>
+<div class='card'><h3>MCP</h3><p>工具服务的统一协议：服务列出工具 schema，客户端按 schema 调用。这里 7 个 Server 把计算、文档、MatCurvs、文献、属性、结构、ELN 分开。注册表在 <code>deploy/mcp_registry.json</code>。</p></div>
+<div class='card'><h3>FastAPI</h3><p>Python Web 接口框架，在项目里负责 HTTP 和 SSE 控制面：上传、鉴权、建 job、查结果、SSE、review。它不是 Agent 的大脑，也不是 MCP 本身。没有它也能跑 Agent，但长任务、鉴权和统一入口会难管。代码在 <code>agent/api.py</code>。</p></div>
+<div class='card'><h3>Job 和 Worker</h3><p>Job 是 SQLite 里持久化的任务。Worker 按资源分成 cpu、model、vision、gpu 四个进程，避免长 PDF 堵住聊天。代码在 <code>agent/job_store.py</code> 和 <code>agent/worker.py</code>。</p></div>
+<div class='card'><h3>SQLite 排队</h3><p>不是内存队列，是表加事务。Worker 用 <code>BEGIN IMMEDIATE</code> 抢写锁，原子地把一条任务从 queued 改成 running。崩溃后任务还在，心跳过期可恢复。</p></div>
+<div class='card'><h3>Unix socket</h3><p>同一台机器上两个进程通过特殊文件通信，不走网卡和 TCP 端口。项目用它连接 Worker 和常驻 Agent，也连接 OCR、Plottracer 常驻服务。不能跨机器。</p></div>
+<div class='card'><h3>SSE</h3><p>Server-Sent Events。服务端用一条 HTTP 连接持续推事件，这里推 status、result、done，支持 after_event_id 续传。入口是 <code>GET /v1/jobs/{id}/events</code>。</p></div>
+<div class='card'><h3>Artifact、Trace、Review</h3><p>Artifact 是大结果和文件，按内容 SHA-256 存。Trace 是每次工具尝试的审计记录。Review 是人工复核队列，修正生成不可变 revision，不覆盖原文件。</p></div>
+<div class='card'><h3>MaxTry</h3><p>不是所有错误都重试三次，而是五层预算：工具契约、MCP 传输、Worker job、Agent 规划轮数、共享服务队列。只重试明确可重试项，写操作不盲重试。</p></div>
+<div class='card'><h3>degraded / failed / needs_review / insufficient_input</h3><p>degraded 有结果但走了 fallback 或有限制。failed 没有可用结果。needs_review 有结果但不能直接当高置信结论。insufficient_input 缺必要物理输入，拒绝编数。</p></div>
+<div class='card'><h3>K、auto-K、oracle-K</h3><p>K 是 panel 里的曲线条数。exact K 是预测条数刚好等于人工真值。auto-K 是系统自动估计 K。oracle-K 是评测时直接给真实 K，只测后续轨迹，不代表自动 K 已解决。</p></div>
+<div class='card'><h3>IoU 和 LR0.5 / 0.6 / 0.7</h3><p>预测和 GT 曲线分别栅格化成 5px 宽的线，重叠像素除以并集像素就是 IoU。LR 是 Line Recall：匹配 IoU 达到 0.5、0.6、0.7 的 GT 曲线比例。不是学习率。</p></div>
+</div>
+</section>
+
+<section id='s3' class='panel'>
+<span class='sec-tag'>03 · 12 步真实链路</span>
+<h2>从用户输入到最终输出，完整经过什么</h2>
+<div class='timeline'>
+<div class='step'><div class='step-num'>1</div><div class='step-body'><h3>客户端提交</h3><p>Studio、Chat、CLI、Codex 或 REST 客户端发起请求。图片或 PDF 先上传，文本直接提交。对外用 8091 加 API Key，8090 是本机无 Key 入口。</p></div></div>
+<div class='step'><div class='step-num'>2</div><div class='step-body'><h3>上传文件</h3><p><code>POST /v1/uploads</code> 收 PDF、图片、JSON、CSV，按用户隔离并随机命名，默认上限 256 MiB。ZIP 走安全展开，最多 50 个成员，只允许 PDF 和图片。</p></div></div>
+<div class='step'><div class='step-num'>3</div><div class='step-body'><h3>FastAPI 鉴权和分类</h3><p><code>agent/api.py</code> 校验 API Key、限流、写 request ID。<code>request_router.py</code> 只根据后缀、answer_mode、关键词分类资源，不打开文件、不调模型。聊天优先级 200，批量 60。</p></div></div>
+<div class='step'><div class='step-num'>4</div><div class='step-body'><h3>写入 SQLite</h3><p><code>create_job</code> 插入 queued 行，带 operation、input、resource_class、priority、request_id、user_id、max_attempts、deadline。同 user 和 request_id 幂等。</p></div></div>
+<div class='step'><div class='step-num'>5</div><div class='step-body'><h3>Worker 原子领取</h3><p>cpu、model、vision、gpu 四个 Worker 调 <code>claim_next_job</code>，用 <code>BEGIN IMMEDIATE</code> 拿写事务，按优先级和创建时间领取，状态改 running，attempt_count 加一。</p></div></div>
+<div class='step'><div class='step-num'>6</div><div class='step-body'><h3>Worker 分流</h3><p><code>execute_job</code> 按 operation 进聊天、批处理、论文、工具、维护或训练 handler。需要 Agent 编排时通过 Unix socket 发给常驻 Agent。父 Worker 每 2 秒心跳，每 250 毫秒查取消。</p></div></div>
+<div class='step'><div class='step-num'>7</div><div class='step-body'><h3>MaterialsAgent 早退</h3><p>先做确定性判断。比如“NaCl 是什么”直接命中材料实体，走 <code>resolve_material</code> 或结构解析，不必先调 Planner。只有意图模糊时才进入有界 ReAct。</p></div></div>
+<div class='step'><div class='step-num'>8</div><div class='step-body'><h3>Planner 输出 tool 和 args</h3><p>本地 llama-server 默认 Qwen3-14B-Q4_K_M.gguf，地址 127.0.0.1:8080，超时 300 秒，think=false。Planner 最多 3 轮，只做选择和参数，不算物理量。</p></div></div>
+<div class='step'><div class='step-num'>9</div><div class='step-body'><h3>LazyTool 调 MCP</h3><p><code>tool_registry.py</code> 从 <code>deploy/mcp_registry.json</code> 读单一来源，第一次调用才 import。默认走 Streamable HTTP 8103 到 8109。轻量只读可在 auto 下回退进程内，共享重模型和写工具不静默回退。</p></div></div>
+<div class='step'><div class='step-num'>10</div><div class='step-body'><h3>工具返回统一信封</h3><p>工具可能是 pymatgen、OpenCV、PyMuPDF、MatCurvs、VLM、OCR 或 ELN。统一返回 <code>ToolResultEnvelope</code>：status、result、source、caveat、error、confidence、review_required、fallback、attempts、duration_ms。</p></div></div>
+<div class='step'><div class='step-num'>11</div><div class='step-body'><h3>后处理、Artifact 和 Trace</h3><p><code>chart_analyzer</code> 和 <code>analyzers/</code> 做图型专用分析。点集、overlay、CSV、XLSX 进 artifact，job 只留引用。每次工具尝试进 trace，低置信进 review。</p></div></div>
+<div class='step'><div class='step-num'>12</div><div class='step-body'><h3>SSE 返回最终结果</h3><p><code>GET /v1/jobs/{id}/events</code> 每 100 毫秒增量读 SQLite，每 15 秒 keep-alive，推 status、result、done。客户端可带 after_event_id 续传，最终拿答案、证据、trace、artifact 下载和复核状态。</p></div></div>
+</div>
+<div class='callout'><strong>真实例子：上传一张 XPS 图。</strong>上传 → <code>POST /v1/chat/batch</code> → route_request 判 deterministic_image、资源 vision → vision Worker 领取 → Agent 调 detect_image_type 判 XPS → 调 matcurvs.extract_curves → chart_analyzer 进 analyzers/xps.py → 生成结合能、角色、峰形、拟合和面积比 → 点集和 overlay 进 artifact → 工具尝试进 trace → 低置信或缺轴进 review → SSE 返回结果和下载链接。</div>
+</section>
+
+<section id='s4' class='panel'>
+<span class='sec-tag'>04 · 六条业务链路</span>
+<h2>六类问题分别怎么走</h2>
+<div class='table-wrap'><table>
+<thead><tr><th>链路</th><th>入口和路径</th><th>经过什么</th><th>输出和边界</th></tr></thead>
+<tbody>
+<tr><td>A 文本与材料实体</td><td><code>POST /v1/chat</code>，structured_material 或 model_chat</td><td>确定性早退先判化学式、摩尔质量、组成、单位、电荷，再走结构或计算工具。需要解释时才调 Qwen3-14B</td><td>答案、来源、证据、trace。数值只来自工具，不让模型直接算</td></tr>
+<tr><td>B 文献与知识库</td><td>answer_mode=knowledge 或问题含原理、为什么、文献、知识库</td><td>本地 BM25 30 条、Qwen3-Embedding dense 30 条、RRF 融合 20 条、BGE rerank、元数据补全、实体 grounding</td><td>实体不在本地库返回 entity_not_in_local_corpus。在线检索按 OpenAlex、Crossref、arXiv、Europe PMC 隔离，实际路径写 meta</td></tr>
+<tr><td>C 图片与图谱</td><td><code>POST /v1/chat/batch</code> 或 /v1/chat，默认 deterministic_image，资源 vision</td><td>detect_image_type → extract_curves 或 analyze_xrd_image 或 analyze_image → chart_analyzer → 8 类 analyzer</td><td>点集、overlay、CSV/XLSX、trace、review。缺坐标时显式 pixel 或 x_real_y_pixel</td></tr>
+<tr><td>D PDF 与论文</td><td><code>POST /v1/papers/process</code> 或 /v1/papers/batch</td><td>process_paper → PyMuPDF 或显式 Docling，失败回退 PyMuPDF → find_pdf_figures → pdf_panel_geometry 切 panel → 图型门禁和曲线提取</td><td>示意图判 not_chart，不生成 CSV/XLSX/overlay，原始候选保留 gate_raw_curves</td></tr>
+<tr><td>E XRD、属性、结构</td><td>MCP materials-calc、property、structure</td><td>analyze_structure、validate_units、validate_charge、check_composition_feasibility、build_crystal、predict_xrd_peaks、match_xrd_phases</td><td>物相匹配只用本地 3 个真 CIF 和批准上传，不自动查 Materials Project。属性无模型返回 not_trained</td></tr>
+<tr><td>F 工具实验室、ELN、复核</td><td><code>GET /v1/mcp/registry</code>、<code>POST /v1/tools/run</code>、<code>GET /v1/reviews</code></td><td>tool.run 直接 LazyTool，不经过 Planner。ELN 写操作支持 idempotency_key。复核修正 axis_mapping、legend_bindings、enabled_curves、peaks、family、material_context、notes</td><td>不可变 revision，带 parent SHA、correction SHA、training_record.json、training_manifest.jsonl。原 artifact 不覆盖</td></tr>
+</tbody>
+</table></div>
+<div class='flow'><span class='flowbox'>usable_with_limits</span><span class='arrow'>→</span><span class='flowbox'>needs_review</span><span class='arrow'>→</span><span class='flowbox'>trend_only</span><span class='arrow'>→</span><span class='flowbox'>insufficient_input</span></div>
+<p class='small'>这是 <code>agent/research_readiness.py</code> 的确定性四级分流，不是概率分数。缺电流、质量、频率轴或比例尺时，系统宁可拒绝，也不编数值。</p>
+</section>
+
+<section id='s5' class='panel'>
+<span class='sec-tag'>05 · MCP 与 41 工具</span>
+<h2>7 个 MCP Server，为什么这样拆</h2>
+<p class='sub'>MCP 把工具 schema、超时、重试、鉴权、进程隔离和共享重模型统一起来。注册表单一来源是 <code>deploy/mcp_registry.json</code>。客户端依次 initialize、tools/list、tools/call，优先取 structured_content，否则解析文本 JSON，再 normalize_tool_result。鉴权校验 X-API-Key，限流只对真正的 tools/call 生效，超时按 policy 执行，没有 Key 时拒绝非 loopback 绑定。</p>
+<div class='grid g3'>
+<div class='card'><h3>统一契约</h3><p>工具名、参数、category、read_only、idempotent、timeout、max_attempts 都在注册表。Agent、工具实验室和评测共用同一套规则。</p></div>
+<div class='card'><h3>共享重模型</h3><p>VLM、OCR、Plottracer 若每个 Worker 各加载一份会打爆显存。常驻 MCP 共享资源，再用 service queue slot 控制并发。</p></div>
+<div class='card'><h3>进程隔离</h3><p>单个工具崩溃不拖垮 API 和主 Worker。共享重服务和写工具不静默回退进程内，避免重复副作用。</p></div>
+</div>
+<div class='table-wrap'><table>
+<thead><tr><th>Server</th><th>端口</th><th>数</th><th>工具</th></tr></thead>
+<tbody>
+<tr><td>materials-calc</td><td>8103</td><td>13</td><td>analyze_structure、validate_units、validate_charge、validate_recipe_record、build_crystal、predict_xrd_peaks、match_xrd_phases、analyze_image、detect_image_type、analyze_xrd_image、dft_interface、md_interface、analyze_curve_file</td></tr>
+<tr><td>materials-document</td><td>8104</td><td>10</td><td>extract_pdf_document、extract_pdf_recipe、extract_pdf_document_mineru、extract_pdf_document_docling、search_pdf_document、find_pdf_figures、extract_pdf_figure_curves、process_pdf_chart_workflow、process_pdf_document_figures、process_paper</td></tr>
+<tr><td>matcurvs</td><td>8105</td><td>6</td><td>extract_curves、extract_curves_precision、count_chart_curves、count_chart_curves_consensus、count_chart_curves_cv、classify_chart_panel</td></tr>
+<tr><td>materials-literature</td><td>8106</td><td>2</td><td>search_literature、search_online_literature</td></tr>
+<tr><td>materials-property</td><td>8107</td><td>3</td><td>predict_property、discover_materials、compare_materials</td></tr>
+<tr><td>materials-structure</td><td>8108</td><td>3</td><td>parse_composition、resolve_material、check_composition_feasibility</td></tr>
+<tr><td>materials-eln</td><td>8109</td><td>4</td><td>record_experiment、get_experiment、search_experiments、record_approval</td></tr>
+</tbody>
+</table></div>
+<div class='warn'><strong>注意：</strong>2026-12-20 已撤回未成熟的 <code>plan_defect_study</code>，当前 41 个工具里没有它。</div>
+<p class='small'><strong>传输模式：</strong>inprocess 直接调函数，适合轻量工具和单测。mcp_http 走 Streamable HTTP。auto 先试 MCP HTTP，只有轻量只读工具能回退进程内。写工具、非只读工具、共享重服务 <code>materials-literature</code> 和 <code>matcurvs</code> 不静默回退。</p>
+</section>
+
+<section id='s6' class='panel'>
+<span class='sec-tag'>06 · 通信与排队</span>
+<h2>同机、跨机、SQLite、Unix socket、SSE 怎么配合</h2>
+<p class='sub'>当前是单机：一个 SQLite 文件、本地 artifact 目录、7 个 loopback MCP、4 个 Worker。PostgreSQL、Redis、MinIO、OIDC 只有迁移骨架，没有上线。</p>
+<svg class='diagram' viewBox='0 0 1140 420' role='img' aria-label='通信与排队示意图'>
+<defs><marker id='a2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#64748b'/></marker></defs>
+<rect x='10' y='10' width='1120' height='400' rx='20' fill='#f8fbff' stroke='#dbe4f0'/>
+<text x='32' y='40' font-size='16' font-weight='800' fill='#0f172a'>同机：HTTP 控制面、SQLite 文件队列、Unix socket、loopback MCP</text>
+<rect x='30' y='64' width='180' height='76' rx='14' fill='#eff6ff' stroke='#93c5fd'/><text x='46' y='92' font-size='12' font-weight='800' fill='#1e3a8a'>浏览器 / CLI</text><text x='46' y='114' font-size='10' fill='#334155'>HTTP + SSE</text><text x='46' y='130' font-size='10' fill='#64748b'>8090 local</text>
+<rect x='260' y='64' width='190' height='76' rx='14' fill='#fff' stroke='#93c5fd'/><text x='276' y='92' font-size='12' font-weight='800' fill='#1e3a8a'>FastAPI</text><text x='276' y='114' font-size='10' fill='#334155'>鉴权 · 上传 · 建 job</text><text x='276' y='130' font-size='10' fill='#64748b'>8091 对外强制 Key</text>
+<rect x='500' y='64' width='190' height='76' rx='14' fill='#fff' stroke='#93c5fd'/><text x='516' y='92' font-size='12' font-weight='800' fill='#1e3a8a'>SQLite Job Store</text><text x='516' y='114' font-size='10' fill='#334155'>agent_jobs.db</text><text x='516' y='130' font-size='10' fill='#64748b'>事务原子领取</text>
+<rect x='740' y='64' width='350' height='76' rx='14' fill='#ecfdf5' stroke='#6ee7b7'/><text x='756' y='92' font-size='12' font-weight='800' fill='#065f46'>4 个 Worker</text><text x='756' y='114' font-size='10' fill='#334155'>cpu / model / vision / gpu</text><text x='756' y='130' font-size='10' fill='#64748b'>claim · heartbeat · cancel</text>
+<line x1='212' y1='102' x2='254' y2='102' stroke='#64748b' stroke-width='2' marker-end='url(#a2)'/><line x1='452' y1='102' x2='494' y2='102' stroke='#64748b' stroke-width='2' marker-end='url(#a2)'/><line x1='692' y1='102' x2='734' y2='102' stroke='#64748b' stroke-width='2' marker-end='url(#a2)'/>
+<rect x='30' y='180' width='330' height='88' rx='14' fill='#fff' stroke='#cbd5e1'/><text x='46' y='208' font-size='12' font-weight='800' fill='#0f172a'>Worker → 常驻 Agent</text><text x='46' y='230' font-size='10' fill='#334155'>Unix domain socket</text><text x='46' y='250' font-size='10' fill='#64748b'>data/runtime/agent-service.sock，不跨机器</text>
+<rect x='390' y='180' width='350' height='88' rx='14' fill='#fff' stroke='#cbd5e1'/><text x='406' y='208' font-size='12' font-weight='800' fill='#0f172a'>Worker → 7 个 MCP</text><text x='406' y='230' font-size='10' fill='#334155'>Streamable HTTP over loopback，8103 到 8109</text><text x='406' y='250' font-size='10' fill='#64748b'>initialize + tools/call，统一 ToolResultEnvelope</text>
+<rect x='770' y='180' width='320' height='88' rx='14' fill='#fff' stroke='#cbd5e1'/><text x='786' y='208' font-size='12' font-weight='800' fill='#0f172a'>共享服务准入</text><text x='786' y='230' font-size='10' fill='#334155'>fcntl.flock 文件锁 slot</text><text x='786' y='250' font-size='10' fill='#64748b'>OCR / Plottracer / retrieval / VLM，超时报 ServiceQueueTimeout</text>
+<rect x='30' y='300' width='1060' height='84' rx='14' fill='#fff' stroke='#cbd5e1'/><text x='46' y='326' font-size='12' font-weight='800' fill='#0f172a'>跨机器</text><text x='46' y='348' font-size='10' fill='#334155'>远程访问走 HTTPS 反向代理到 8091，必须 API Key。MCP 不能裸 HTTP 暴露公网。跨机 MCP 必须 HTTPS 加鉴权。</text><text x='46' y='370' font-size='10' fill='#64748b'>Unix socket 和 SQLite 文件队列都不能跨机共享。真正多机要换 PostgreSQL 或 Redis，并加分布式对象存储和身份系统。</text>
+</svg>
+<div class='grid g2'>
+<div class='card'><h3>SQLite 排队原理</h3><ol class='num'><li>API 插入 queued 行，带 operation、input、resource_class、priority、request_id、max_attempts、deadline。</li><li>Worker 调 claim_next_job，用 BEGIN IMMEDIATE 获取写事务，按 priority DESC、created_at ASC 选任务。</li><li>更新为 running，attempt_count 加一，提交事务。写锁互斥保证同一行只被一个 Worker 领到。</li><li>每 2 秒心跳。stale recovery 每 60 秒把过期 running 重新入队，stale cancel 标 cancelled。</li><li>可重试失败写 retry_at 并释放 Worker，不阻塞 sleep。取消在 250 毫秒内被 Worker 发现并杀子进程组。</li></ol></div>
+<div class='card'><h3>Unix socket 和 SSE 原理</h3><p><strong>Unix socket：</strong>像同一台机器上的门牌号文件。父 Worker 启动常驻 Agent 子进程，子进程监听 socket。父进程发 JSON 请求，子进程执行 MaterialsAgent.run 后回 JSON。父进程继续心跳、超时、取消，并检查父 PID 防止孤儿常驻。默认最多 100 个请求，异常可杀整个 process group。</p><p><strong>SSE：</strong>HTTP 长连接由服务端持续推事件，客户端不需要高频轮询。job 事件和状态存在 SQLite，每 100 毫秒增量读，15 秒 keep-alive，带 after_event_id 可断点续传。</p></div>
+</div>
+</section>
+
+<section id='s7' class='panel'>
+<span class='sec-tag'>07 · MaxTry 与降级</span>
+<h2>MaxTry 五层，降级不是失败</h2>
+<div class='table-wrap'><table>
+<thead><tr><th>层</th><th>位置</th><th>规则</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>1 工具契约</td><td><code>tool_contracts.py::policy_for_tool</code></td><td>只读模型类默认最多 2 次。写工具 1 次，除非 idempotent=true。分类错误不重试，低置信不盲重试</td><td>防止重复副作用，避免把不稳定输出重跑成假稳定</td></tr>
+<tr><td>2 MCP 客户端</td><td><code>tool_registry.py::LazyTool</code></td><td>auto 只让轻量只读回退进程内。共享重模型和写工具不静默回退</td><td>避免重复占显存和重复写 ELN</td></tr>
+<tr><td>3 Worker job</td><td><code>job_store.py</code></td><td>max_attempts、retryable_classes、retry_at、total_deadline_seconds。只重试超时、模型不可用、明确内部错误</td><td>任务级恢复，不阻塞 Worker</td></tr>
+<tr><td>4 Agent 规划</td><td><code>agent/core.py</code></td><td>max_iterations=3</td><td>防止模型无限规划或反复调工具</td></tr>
+<tr><td>5 共享服务</td><td><code>service_queue.py</code></td><td>拿不到 OCR、Plottracer、retrieval、VLM slot 时有限等待，超时抛 ServiceQueueTimeout</td><td>不无限堆积，把轻量任务让出来</td></tr>
+</tbody>
+</table></div>
+<svg class='diagram' viewBox='0 0 1120 220' role='img' aria-label='曲线提取降级图'>
+<defs><marker id='a3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#64748b'/></marker></defs>
+<rect x='8' y='8' width='1104' height='204' rx='18' fill='#fffaf5' stroke='#fed7aa'/>
+<rect x='24' y='32' width='156' height='54' rx='12' fill='#fff' stroke='#fdba74'/><text x='38' y='54' font-size='11' font-weight='800' fill='#9a3412'>输入检查</text><text x='38' y='73' font-size='10' fill='#475569'>图片 · 图型</text>
+<rect x='200' y='32' width='170' height='54' rx='12' fill='#fff' stroke='#fdba74'/><text x='214' y='54' font-size='11' font-weight='800' fill='#9a3412'>语义预判</text><text x='214' y='73' font-size='10' fill='#475569'>图例 · OCR · Rietveld</text>
+<rect x='390' y='32' width='190' height='54' rx='12' fill='#fff' stroke='#fdba74'/><text x='404' y='54' font-size='11' font-weight='800' fill='#9a3412'>K 解析</text><text x='404' y='73' font-size='10' fill='#475569'>显式 / VLM / CV / 共识</text>
+<rect x='600' y='32' width='170' height='54' rx='12' fill='#fff' stroke='#fdba74'/><text x='614' y='54' font-size='11' font-weight='800' fill='#9a3412'>轨迹缓存</text><text x='614' y='73' font-size='10' fill='#475569'>SHA · K · 版本 · 配置</text>
+<rect x='790' y='32' width='300' height='54' rx='12' fill='#ecfdf5' stroke='#6ee7b7'/><text x='804' y='54' font-size='11' font-weight='800' fill='#065f46'>主提取</text><text x='804' y='73' font-size='10' fill='#475569'>lite 快路径 → Plottracer → foreground → lite → OpenCV</text>
+<line x1='180' y1='59' x2='194' y2='59' stroke='#64748b' stroke-width='2' marker-end='url(#a3)'/><line x1='370' y1='59' x2='384' y2='59' stroke='#64748b' stroke-width='2' marker-end='url(#a3)'/><line x1='580' y1='59' x2='594' y2='59' stroke='#64748b' stroke-width='2' marker-end='url(#a3)'/><line x1='770' y1='59' x2='784' y2='59' stroke='#64748b' stroke-width='2' marker-end='url(#a3)'/>
+<text x='24' y='122' font-size='11' font-weight='800' fill='#9a3412'>降级阶梯</text>
+<rect x='24' y='136' width='240' height='46' rx='12' fill='#fff' stroke='#fdba74'/><text x='38' y='156' font-size='10' font-weight='700' fill='#9a3412'>trained foreground</text><text x='38' y='173' font-size='9' fill='#475569'>union 前景 → adaptive graph / KMeans</text>
+<rect x='284' y='136' width='190' height='46' rx='12' fill='#fff' stroke='#fdba74'/><text x='298' y='156' font-size='10' font-weight='700' fill='#9a3412'>lite 兜底</text><text x='298' y='173' font-size='9' fill='#475569'>多引擎证据融合</text>
+<rect x='494' y='136' width='240' height='46' rx='12' fill='#fff' stroke='#fdba74'/><text x='508' y='156' font-size='10' font-weight='700' fill='#9a3412'>OpenCV 像素峰</text><text x='508' y='173' font-size='9' fill='#475569'>仅 XRD 或无法判断时</text>
+<rect x='754' y='136' width='336' height='46' rx='12' fill='#fef2f2' stroke='#fca5a5'/><text x='768' y='156' font-size='10' font-weight='700' fill='#991b1b'>degraded / review_required</text><text x='768' y='173' font-size='9' fill='#475569'>非 XRD 不硬套 XRD，保留 raw candidates</text>
+</svg>
+<div class='table-wrap'><table>
+<thead><tr><th>场景</th><th>主路径</th><th>降级</th><th>标记</th></tr></thead>
+<tbody>
+<tr><td>计数</td><td>Qwen2.5-VL primary</td><td>Qwen3-VL verifier、CV 信号、保守 consensus</td><td>count policy、degraded、review_required</td></tr>
+<tr><td>PDF 解析</td><td>PyMuPDF 或显式 Docling</td><td>Docling 失败回退 PyMuPDF</td><td>fallback 写 manifest</td></tr>
+<tr><td>示意图</td><td>曲线提取</td><td>定量轴门禁判 not_chart，不生成 CSV/XLSX/overlay</td><td>候选留 gate_raw_curves</td></tr>
+<tr><td>RAG</td><td>BM25 + dense + RRF + rerank</td><td>dense 或 rerank 不可用退 BM25</td><td>每条结果 meta 写实际路径</td></tr>
+<tr><td>VLM</td><td>GPU Qwen-VL</td><td>GPU 完整性失败或显存不足转确定性路径</td><td>gpu_memory_integrity_failed、degraded</td></tr>
+<tr><td>属性</td><td>本地模型</td><td>无模型返回 not_trained</td><td>不编数值</td></tr>
+</tbody>
+</table></div>
+<div class='danger'><strong>当前 GPU 状态：</strong>2026-12-22 冷重启后空载 256 MiB 回环 5/5 通过，但加载 <code>llama-server</code> 与 GPU MCP、占用 12832 MiB 后首次即失败：171 个字节从 0x00 变 0x55；停止全部 GPU 服务后，单进程 16 GiB 测试也在全局偏移 12541366300 字节（约 11.68 GiB）处出现 0x00 变 0x04。这排除 OOM、高温与多进程竞争，但重启不能修复。当前节点已停止待迁移。<code>vision_compat.py::probe_gpu_memory_integrity</code> 在加载 Qwen-VL 前拦截并返回 <code>gpu_memory_integrity_failed</code>；单次空载通过不能视为健康。<code>/ready</code> 的 vision_model=true 只表示文件存在。完整记录见 <code>docs/GPU_MEMORY_INTEGRITY_AND_NODE_ACCEPTANCE_CN.md</code>。</div>
+</section>
+
+<section id='s8' class='panel'>
+<span class='sec-tag'>08 · 逐目录读代码</span>
+<h2>先看大模块，再顺调用顺序读脚本</h2>
+<p class='sub'>推荐 10 步：<code>deploy/mcp_registry.json</code> → <code>agent/api.py</code> → <code>request_router.py</code> → <code>job_store.py</code> → <code>worker.py</code> → <code>agent_service.py</code> → <code>core.py</code> → <code>tool_registry.py</code> 和 <code>tool_contracts.py</code> → <code>mcp_servers/</code> → <code>matcurvs_patch/</code>、<code>analyzers/</code>、<code>scripts/</code>、<code>eval/</code>。代码标记格式是 <code># ##YYYYMMDD qing.zhou [TAG] 说明</code>，标签包括 OFFICIAL-DIFF、PROJECT-ONLY、HARD-PATH、FALLBACK、EXPERIMENTAL、PROMOTION-GATED、SIMPLIFY。</p>
+<div class='table-wrap'><table>
+<thead><tr><th>目录</th><th>主要脚本和逻辑</th><th>调用顺序或关键点</th></tr></thead>
+<tbody>
+<tr><td><code>web/</code></td><td>studio.html、chat.html、tool_registry.html、demo.html，以及主题、富文本、readiness、access bootstrap 资源</td><td>只负责展示。api() 封装 fetch，upload() 上传，streamJob() 订阅 SSE。长任务不用高频轮询</td></tr>
+<tr><td><code>agent/</code> 入口控制</td><td>api.py、request_router.py、job_store.py、worker.py、agent_service.py</td><td>鉴权上传 → 资源分类 → SQLite 状态机 → Worker claim → 常驻 Agent 子进程。worker.py 负责多 handler、心跳、取消、结果压缩和 artifact</td></tr>
+<tr><td><code>agent/</code> 内核与证据</td><td>core.py、llm_provider.py、tool_registry.py、tool_contracts.py、artifacts.py、trace_store.py、review_store.py、review_revision.py、service_queue.py、retention.py、secret_safety.py、security.py</td><td>MaterialsAgent.run 先早退，再有界 ReAct。LazyTool 调 MCP。ToolResultEnvelope 统一。artifacts 内容寻址，trace 记录每次尝试，review 生成不可变修正</td></tr>
+<tr><td><code>agent/analyzers/</code></td><td>base、registry、xrd、raman、xps、eis、gcd、cv、uvvis、micrograph</td><td>chart_analyzer 保留旧扁平字段并追加 family_analysis。8 类分析器各自定义量、单位和拒绝条件。缺物理输入返回 insufficient_input</td></tr>
+<tr><td><code>agent/</code> 其他模块</td><td>xps_analysis、electrochem_metrics、micrograph_fibers、xrd_phase_match、xrd_phase_db、paper_processor、paper_brief、materials_metrics、entity_grounding、retriever、research_readiness、cif_library</td><td>分别做 XPS 拟合、电化学指标、纤维分析、本地物相、论文工作流、统一科研契约、实体 grounding、BM25+dense+RRF+rerank、四级 readiness、CIF 审核和隔离</td></tr>
+<tr><td><code>mcp_servers/</code></td><td>matcurvs_tool.py、curve_tracking_utils.py、pdf_panel_geometry.py、document_tool.py、materials_calc.py、literature.py、property.py、structure.py、eln.py</td><td>matcurvs_tool 约 1.86 万行，是缓存、K、OCR、标定、fallback、融合、峰、导出、审计的总编排。curve_tracking_utils 做端点恢复、Hungarian、交叉共享簇、8 维连接打分。pdf_panel_geometry 做 axis_instance_graph_v1 切 panel</td></tr>
+<tr><td><code>matcurvs_patch/</code></td><td>lite_engine、plottracer_adapter、foreground_engine、curve_tracer、curve_count_cv、characterization_priors、vision_compat、inference_runtime</td><td>lite 无权重 CPU 快捷引擎。plottracer 做自动轴、Axis YOLO、plot-area rescue、remove-grid、OOM 转 CPU。foreground 做本地 MiT-B3 推理。curve_tracer 做 adaptive graph 或 KMeans。vision_compat 做 GPU 完整性门禁</td></tr>
+<tr><td><code>scripts/</code></td><td>evaluate_agent_hybrid_hold90.py、evaluate_matcurvs_test100.py、train_connection_scorer.py、check_gpu_memory_integrity.py、check_mcp_stack.py、agent_smoke_matrix.py、calibrate_axis_ocr.py、rapid_ocr_json.py、scan_secrets.py、maintenance_cleanup.py</td><td>评测、训练、显存和 MCP 检查、真实图片 smoke、OCR 子进程、secret 扫描、retention dry-run。每个脚本可单独跑</td></tr>
+<tr><td><code>deploy/</code>、<code>data/</code>、<code>eval/</code>、<code>training_runs/</code></td><td>mcp_registry.json、Compose、安全示例、迁移骨架、uploads、outputs、artifacts、jobs、reviews、eln、runtime、models、评测报告、checkpoint、docs、matcurvs_repo</td><td>当前运行是单机 SQLite 和本地文件。迁移骨架不是上线状态。matcurvs_repo 是官方参考实现，不直接改，项目改动集中在 matcurvs_patch 和 mcp_servers/matcurvs_tool.py</td></tr>
+</tbody>
+</table></div>
+<div class='grid g2'>
+<div class='card'><h3>已经解耦</h3><p>web 与业务分离。api 与 worker 分离。job_store 与 mcp_servers 分离。tool_contracts 与具体算法分离。图谱分析拆到 analyzers 并保留旧字段。数据、训练、评测、文档各自独立目录。</p></div>
+<div class='card'><h3>仍是单体，不一次硬搬</h3><p>matcurvs_tool.py 约 1.86 万行，建议按 facade、config、counting、semantics、extraction、calibration、peaks、exports 逐步拆。worker.py 约 3600 行，先拆 handlers 和 process_runtime。document_tool.py 约 3200 行。core.py 约 5700 行。拆分前必须先有契约测试和真实图片 smoke。</p></div>
+</div>
+</section>
+
+<section id='s9' class='panel'>
+<span class='sec-tag'>09 · MatCurvs 官方与当前</span>
+<h2>官方链路是什么，当前改了什么，为什么改</h2>
+<div class='warn'><strong>边界：</strong>官方只公开代码，完整 checkpoint 和 raw40k 没公开，当前 <code>official_hybrid_enabled=false</code>。项目是官方参考实现加项目级替代链路，不是复现官方 checkpoint，也不能拿不同口径去宣称超过官方 45.8%。</div>
+<h3>官方基线、损失和缺口</h3>
+<div class='table-wrap'><table>
+<thead><tr><th>组件</th><th>官方实现</th><th>训练配置和损失</th><th>缺口</th></tr></thead>
+<tbody>
+<tr><td>Axis / Legend / Subfigure</td><td>都是 YOLO11x</td><td>Ultralytics 检测损失 7.5 CIoU + 0.5 BCE_cls + 1.5 DFL。Axis 100 epochs batch16，Legend 500 epochs batch32，Subfigure 200 epochs batch32</td><td>权重没公开，只定位框，不负责绑定和去污染</td></tr>
+<tr><td>前景分割</td><td>Mask2Former-style MiT-B3，hidden 256，12 queries，3 decoder layers</td><td>只监督 union mask 的加权 soft binary IoU，real_weight=3.0，synthetic_weight=1.0。没有 BCE、Dice、Hungarian 匹配、query identity 监督。100 epochs，batch2，640，线宽3，real repeat64，lr1e-4，warmup5，wd0.05</td><td>12 个 query 两两 IoU 约 0.9984，多个 query 学同一片前景，不是独立曲线。推理阈值 0.25，评估栅格线宽 5，训练线宽 3，不是一个数</td></tr>
+<tr><td>曲线计数</td><td>论文用 Gemini API</td><td>不是 MatCurvs 训练模型，无训练损失</td><td>本地替代 Qwen2.5-VL 零样本主模型加 Qwen3-VL verifier，不训练 MatCurvs 损失</td></tr>
+<tr><td>曲线分离</td><td>LAB-XY KMeans v4</td><td>无训练权重和损失</td><td>同色、堆叠、交叉容易错分</td></tr>
+</tbody>
+</table></div>
+<div class='callout'><strong>官方前景损失：</strong>先把 12 个 query 的 mask logits 取 sigmoid，逐像素取最大值得到 union <code>U = max_q sigmoid(mask_logits_q)</code>。样本损失 <code>L_i = 1 - (sum(U*Y)+eps)/(sum(U+Y-U*Y)+eps)</code>，总损失是加权平均 <code>L = sum(w_i*L_i)/sum(w_i)</code>。它只约束并集，不约束 query 之间谁是谁。</div>
+
+<h3>当前配置与完整链路</h3>
+<pre><code>use_lite_engine = true
+use_plottracer = true
+use_postprocess = false
+instance_router_enabled = true
+official_hybrid_enabled = false
+foreground_threshold = 0.3
+foreground_spatial_weight = 1.0
+separation_mode = adaptive
+foreground_checkpoint = training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt
+instance_router_checkpoint = training_runs/embedding_mix725_v2_1e/embedding_best.pt
+instance_router_foreground_threshold = 0.7
+score_margin = 0.27
+min_precision = 0.45
+count_primary_model = qwen2.5-vl-7b
+count_verifier_model = qwen3-vl-4b
+count_policy = interactive
+SEMANTIC_VERSION = 42
+CALIBRATION_VERSION = 21</code></pre>
+<ol class='num'>
+<li>图片或 PDF panel 进入 <code>extract_curves</code>，先做图型、图例、OCR 刻度和 Rietveld 模板检测。</li>
+<li>K 解析：显式 K、缓存、Qwen2.5-VL、Qwen3-VL、CV 信号、conservative consensus。策略有 interactive、lr、exact、analysis。</li>
+<li>轨迹缓存：key 含图片 SHA、K、checkpoint、提取配置、SEMANTIC_VERSION、CALIBRATION_VERSION、源码指纹。命中后仍用当前代码重算语义、峰分析、契约和 overlay。</li>
+<li>快路径先走 lite，成功且过 K 门禁就返回。否则 Plottracer 自动轴 → trained foreground → lite 兜底 → 必要时 OpenCV 像素峰。</li>
+<li>实例分离：adaptive graph 或 LAB-XY KMeans。多引擎候选统一坐标，去重 0.42，按证据质量、覆盖和一致性排序，过滤后 K 回滚。</li>
+<li>追踪：端点恢复、Hungarian 全局匹配、速度预测、交叉共享簇、交叉后保持身份、provisional track 过滤、8 维连接打分器。</li>
+<li>图例与角色：Legend YOLO mask 去污染，阶段符号不当曲线名，Raman 堆叠多行标签，XPS OCR 清洗和轨道角色，XRD 参考卡片排除出图例颜色绑定。</li>
+<li>坐标：至少 3 个单调数字刻度、置信度至少 0.60，不合成假刻度，只允许线性或单调映射。Plottracer 自动轴优先，Axis YOLO 兜底，plot-area rescue 和 remove-grid，输出 real、x_real_y_pixel 或 pixel。</li>
+<li>峰和导出：峰检测、瞬移修复、端点审计、颜色分类、角色分解、8 类 analyzer、科研契约、overlay、CSV、XLSX、JSON、artifact、trace、review。</li>
+</ol>
+
+<h3>所有关键改动点</h3>
+<div class='table-wrap'><table>
+<thead><tr><th>改动</th><th>为什么改</th><th>怎么改</th><th>收益或证据</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>运行链路产品化</td><td>官方只有算法仓库，没有长任务、队列、审计</td><td>FastAPI、SQLite job、4 Worker、SSE、artifact、trace、review、7 MCP、共享服务队列、进程隔离、结果压缩、缓存版本、GPU 门禁</td><td>40 个 artifact 保存后的 replay 从 59,567 字节降到 31,511 字节，约 -47.1%</td><td>仍是单机 SQLite</td></tr>
+<tr><td>计数 K</td><td>Lite 自动 K 弱，历史 100 图 exact K 21%、MAE 1.73</td><td>Qwen2.5-VL primary，Qwen3-VL verifier，CV 信号，保守 consensus，分策略</td><td>历史计数测试 Qwen2.5-VL 96%、MAE 0.04，Qwen3-VL 94%、0.14。Hold90 v93 端到端 auto-K 55/90=61.11%、MAE 0.60</td><td>96% 不是端到端，自动 K 仍只有 61.11%</td></tr>
+<tr><td>Foreground 模型</td><td>官方 checkpoint 缺失，单一 union loss 在小数据不稳定</td><td>冻结 ImageNet MiT-B3 encoder，训练 FPN、decoder、query、mask head。默认每 head 0.5 BCE + 0.3 Dice + 0.2 SoftIoU，总损失 1.0 aux + 0.2 query + 0.05 objectness，保留 official_iou 对照</td><td>Hold90 union IoU 0.517，precision 0.706，recall 0.661，88/90 K 正确</td><td>只做 union；49/88 正确 K 的 panel 的 LR0.5 仍为 0</td></tr>
+<tr><td>实例分离和融合</td><td>官方 foreground 不区分身份，12 query 不是 12 条线</td><td>adaptive graph 或 KMeans，多引擎证据融合，去重 0.42，统一坐标，过滤后 K 回滚</td><td>v41 panel LR0.5 53.11%、IoU 0.4619 到 v93 70.00%、0.562402</td><td>同色、相切、交叉、长遮挡仍难</td></tr>
+<tr><td>宽域保护与加分</td><td>宽曲线被误删，完整轨迹在近等分融合中输给半覆盖</td><td>连通域宽或高超过 ROI 50% 不整组删。近并列候选最多加 0.004 完整性加分，条件为 column_density、sample_support、color_consistency 在 0.85 到 0.95，vertical_activity 在 0.08 到 0.16</td><td>v70 panel LR0.5 68.24% 到 68.52%，IoU 0.54774 到 0.55039</td><td>极端粘连仍可能误判</td></tr>
+<tr><td>PDF panel 和图框</td><td>6 个 panel 被当一个，示意图被误当曲线图，端点被轴线和网格截断</td><td>axis_instance_graph_v1 识别独立坐标框，排除外层容器和网格框，保留内嵌小图，输出 panel_segmentation 诊断。_frame_from_annotation 优先手动轴并检查方向长度。range 映射 512×512。burst 阈值从 0.28 span 收紧到 0.08 和 0.02 span</td><td>示例 6 panel 正确切 6 个，cutoff 0.7955。15 panel 中 12 个示意图被拒，3 个定量图保留。v95 range 分层 annotation_axis_frame 61 panel 59.836%，prediction_frame_fallback 29 panel 55.977%</td><td>极端排版仍需人工复核</td></tr>
+<tr><td>OCR 和轴</td><td>经常只读出 x 轴，y 轴没数字，假刻度会污染坐标</td><td>Paddle PP-OCRv5 主路径和 Rapid OCR 对照。至少 3 个单调数字刻度、置信度至少 0.60，不合成假刻度。Plottracer 自动轴优先，Axis YOLO 兜底，plot-area rescue 和 remove-grid，OOM 转 CPU</td><td>v93 和 v95 x 轴都是 90/90，y 轴从 18/90 到 26/90</td><td>无数字或任意单位只能输出 x_real_y_pixel 或 pixel</td></tr>
+<tr><td>颜色、图例、标记</td><td>图例色块和相邻线污染黑色包络，相切交叉处瞬移</td><td>_curve_color_class 每点取最暗核心像素再投票。瞬移修复多条件判断后线性桥接，写 teleport_repair。Legend YOLO mask 去污染，XPS 清理 Olattico 为 O lattice、Oactive 为 O active，只在化学语境生效</td><td>v93 legend binding 46/90、coverage 0.371481。v95 50/90、0.412407</td><td>同色图例、多行标签仍漏绑</td></tr>
+<tr><td>图型分析器</td><td>不同图型硬套峰面积会串指标</td><td>拆出 XRD、Raman、XPS、EIS、GCD、CV、UV-Vis、Micrograph。XPS 输出背景、峰形、约束拟合、残差、面积比。EIS 缺频率轴拒绝 Randles-CPE。GCD 缺电流、质量、单位或支路返回 insufficient_input。XRD 参考卡片不参与图例颜色绑定，物相匹配只用本地 3 个真 CIF 和批准上传</td><td>每类图有独立量、边界和拒绝条件，旧扁平字段兼容</td><td>本地物相库很小，XPS 定量仍需灵敏度因子</td></tr>
+<tr><td>追踪和连接打分</td><td>交叉、共享簇、长缺口导致身份切换</td><td>curve_tracking_utils 做端点恢复、Hungarian、交叉共享簇、8 维连接特征。训练 LogisticRegression，class_weight=balanced，C=0.05，权重裁剪正负 8，输出 JSON。缺失或非法回退确定性 scorer 并标 connection_model_used</td><td>61 个使用 panel、46 篇论文、6,547 正样本、1,458 负样本。GroupKFold accuracy 0.894066，ROC-AUC 0.917943，AP 0.970651。默认 scorer ROC-AUC 0.911819</td><td>不替代实例分割，Hold90 没有分数上涨</td></tr>
+<tr><td>审计、缓存、安全</td><td>结果不可解释，旧缓存冒充新规则，secret 可能进 trace</td><td>单曲线 JSON 透传 teleport_repair、role_binding、color_class、curve_role_breakdown、tracking_assignment、endpoint_recovery。缓存 key 含 SHA、K、checkpoint、配置、版本、源码指纹。secret 脱敏，retention 默认 dry-run 并保护科研资产</td><td>同图 Si 2p 首次 32.222 秒，缓存后 0.056 秒和 0.054 秒</td><td>冷图仍慢，缓存命中不是准确率</td></tr>
+</tbody>
+</table></div>
+<div class='warn'><strong>负结果：</strong>Hungarian query 微调 query 两两 IoU 0.998 到 0.966，hold instance LR0.5 12.22% 到 13.33%，未上线。Centerline F1 4.89%，门槛 F1 至少 30%、Chamfer 至多 3px，高分辨率 val F1 9.63% 到 13.49% 但 Chamfer 23.91px，未过 gate。Embedding val LR0.5 40.17%、hold89 34.19%，只做 routed candidate。全合成 warm-start、DeepLabV3+、L2 1706 A-grade instance、SAM2、SegFormer-B2、LineFormer、crossing repair、postprocess sweep 无稳定收益或未过 gate。v82 峰值连续性从 IoU 0.564482 回退到 0.562297，已撤销。</div>
+</section>
+
+<section id='s10' class='panel'>
+<span class='sec-tag'>10 · 数据与训练</span>
+<h2>L0、L1、L2、QA、合成数据和模型训练</h2>
+<div class='table-wrap'><table>
+<thead><tr><th>层级</th><th>规模</th><th>来源和内容</th><th>不能做什么</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>L0</td><td>1,375,165 subfigure、55,763 篇论文、657,428 张 line chart</td><td>页面 200dpi → YOLO11x subfigure → Qwen-VL-Max chart_type 和 taxonomy</td><td>没有完整原图、panel box、逐曲线 polyline</td><td>统计、发现、路由、图表分类</td></tr>
+<tr><td>L1</td><td>204 panel、455 条人工曲线、25,012 标注点</td><td>人工标注像素和真实坐标</td><td>数量小，不能单独撑大规模预训练</td><td>人工真值、foreground 训练、LR 评测</td></tr>
+<tr><td>L2</td><td>3,817 panel、8,026 条曲线、2,344 篇论文</td><td>L0 line chart → MatDeplot 自动抽取 → multimodal LLM judge</td><td>只有 curve summary，没有完整点序列、mask、axis ticks</td><td>弱监督和伪标签研究，必须过门禁和隔离</td></tr>
+</tbody>
+</table></div>
+<p class='small'>L1 中 114 个 calibration panel 用于 train 和 val，90 个 leakage-clean hold 只评测。435/455 严格 x 递增，449/455 至少 95% 递增，6 条非单调回环属于 EIS 和 CV。L2 排除 project test、L1 hold、L1 val 论文闭包后剩 3,525 panel、7,414 summary、2,224 篇论文。</p>
+<div class='grid g2'>
+<div class='card'><h3>QA 怎么转换</h3><p>不是让 LLM 看图猜答案。把 L2 的结构化 curve summary 转成可执行 question spec，包含 task、series、区间、单位，再由 QuestionPlanner 选确定性计算。project test 有 385 个 deterministic QA。L2 reasoning QA 继承自动抽取误差，不能当人工真值。</p></div>
+<div class='card'><h3>防泄漏</h3><p>按论文或 article 分组，不按图片随机拆。114 calibration 进 train 和 val，90 hold 只评测，project test 只做泛化。foreground 和 instance 使用 article-disjoint：94 train、20 val、89 hold，paper overlap 为 0。L2 必须 gate 加 paper-disjoint，生产训练默认禁用，centerline 遇到含 l2 的 manifest 直接拒绝。</p></div>
+</div>
+<h3>合成数据：怎么来的，坑怎么修</h3>
+<ul class='bullets'>
+<li>输入来自 L1 polyline，归一化后按论文风格重渲染。合成数据只进训练，不当评测真值，L1 是 appearance anchor。</li>
+<li>覆盖 1 到 6 条曲线、同色、堆叠、混合、marker-only、不同线型、字体、标签、网格、图例、DPI、JPEG、噪声、模糊、截图遮挡和裁剪。早期整图和 axes 裁剪坐标不同步，后统一坐标系和尺度。</li>
+<li>500 张审计：exact mask 和 ink support 98.1%，合成前景占比 0.0415，L1 真实 0.0463。</li>
+<li>版本：foreground_v1_1000 约 1,000。clean 加 capture pilot 4,100。foreground_v4_exact_5000_seed2026_v2 是 5,000 annotations、14,920 curves、557,989 points。修正合并后 7,800 annotations、23,192 curves、867,162 points、21,692 masks。mixed-source v5 有 793 charts、2,329 curves、725 usable shapes、99.85% ink support。</li>
+<li>RNG collision 修复：随机种子改为 <code>sha256(sample:index:seed)</code>。shape 多样性从 203 到 733 个唯一形状，重复率 0.95%。</li>
+</ul>
+<div class='grid g2'>
+<div class='card'><h3>Foreground 怎么训</h3><p>冻结 ImageNet MiT-B3 encoder，训练 FPN、decoder、query、mask head。输入 640，batch 2，real repeat 8，lr 5e-5，AdamW，wd 0.05，warmup 加 cosine。默认每 head 0.5 BCE + 0.3 Dice + 0.2 SoftIoU，总损失 1.0 aux + 0.2 query + 0.05 objectness，保留 official_iou 对照。增强含亮度、对比度、gamma、HSV、模糊、噪声、JPEG、水平翻转、小旋转缩放、mask dilation。权重在 <code>training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt</code>，由 foreground_engine 加载。</p></div>
+<div class='card'><h3>VLM 和连接打分器</h3><p><strong>VLM：</strong>Qwen2.5-VL-7B 零样本主模型，Qwen3-VL-4B verifier 和 fallback，不训练 MatCurvs 损失。24GB 显存放不下 Qwen3 文本和 Qwen2.5-VL 同时常驻，做显存预检、进程缓存和按需 unload。显存不足返回 insufficient_vram 或降级。</p><p><strong>连接打分器：</strong>数据只用 <code>data/model_datasets/l1_instance_v2/train_manifest.json</code>，排除 hold、hold90、test、locked_hold，按 paper_id 做 GroupKFold。61 使用 panel、46 论文、6,547 正样本、1,458 负样本。8 维特征：bias、dy_norm、direction_mismatch、gap_norm、curvature_mismatch、color_delta_norm、width_delta_norm、overlap_fraction。LogisticRegression，class_weight=balanced，C=0.05，权重裁剪正负 8。输出 <code>data/models/curve_connection_scorer_v1.json</code>，运行时零 sklearn 依赖。</p></div>
+</div>
+<div class='danger'><strong>COD 审计：</strong>XRD .pt 是 1000×4500 float32 归一化强度，没有 2θ 网格和步长，有 9 行全零。<code>crystallography_dict.json</code> 实际是 44,580 行俄英段落翻译 JSONL，不是结构化物相库。许可证证据缺失。未完成审计前不训练、不上线，也不删除原始资产。</div>
+</section>
+
+<section id='s11' class='panel'>
+<span class='sec-tag'>11 · 指标与结果</span>
+<h2>IoU、LR0.5 / 0.6 / 0.7 和最新结果</h2>
+<div class='table-wrap'><table>
+<thead><tr><th>指标</th><th>怎么算</th><th>怎么理解</th></tr></thead>
+<tbody>
+<tr><td>K 与 exact K</td><td>K 是 panel 的曲线条数，exact K 是预测条数刚好等于 GT 的比例，MAE 是条数绝对误差平均</td><td>只看有几条，不看每条在哪</td></tr>
+<tr><td>前景 union IoU</td><td>所有曲线合并成二值 mask 后的像素 IoU</td><td>只看有没有墨，容易掩盖粘连</td></tr>
+<tr><td>曲线级 IoU</td><td>每条 GT 和预测曲线分别栅格化成 5px 宽 polyline，IoU = 交集像素 / 并集像素</td><td>看每条线本身像不像</td></tr>
+<tr><td>Hungarian 匹配</td><td>GT 和预测曲线一对一匹配，使总 IoU 最大</td><td>避免一条预测同时匹配多条 GT</td></tr>
+<tr><td>LR@t</td><td>匹配 IoU 达到 t 的 GT 曲线数除以 GT 总曲线数，t 取 0.5、0.6、0.7</td><td>Line Recall，不是学习率，数值越高越严格</td></tr>
+<tr><td>panel LR 和 curve-weighted LR</td><td>panel LR 先算每个 panel 的 LR 再平均。curve-weighted LR 是总命中曲线数除以总 GT 曲线数</td><td>前者看整图完整性，后者大 panel 权重更高</td></tr>
+<tr><td>native 与 range-aligned</td><td>native 保留原图绝对位置和边距。range-aligned 把公共 plot frame 映射到 512×512</td><td>native 是历史主指标，range 只看公共图框内部结构</td></tr>
+</tbody>
+</table></div>
+<div class='callout'><strong>大白话：</strong>把预测和 GT 曲线画成 5 像素宽的线，重叠像素占并集的比例就是 IoU。IoU 0.5 是重叠一半左右，0.6 和 0.7 更严。LR0.5 就是有多少比例的人工曲线至少能找到一条 IoU 至少 0.5 的预测线。不是整图 IoU，也不是模型置信度。</div>
+<div class='table-wrap'><table>
+<thead><tr><th>报告</th><th>条件</th><th>关键结果</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>Hold90 v93<br>v93_hold90_final_20261220.json</td><td>2026-12-20，auto-K，严格冷缓存，90/90 valid，0 errors，203 GT，完整坐标链路</td><td>auto-K exact 55/90=61.11%，MAE 0.60。oracle-K 90/90。panel LR0.5/0.6/0.7 = 70.00% / 49.43% / 25.85%。curve LR = 71.43% / 52.71% / 30.54%。mean IoU 0.562402。x 轴 90/90，y 轴 18/90，legend 46/90，coverage 0.371481，peaks 83/90，latency median 12.0065s，mean 14.6857s</td><td>最新明确 auto-K 端到端结果</td></tr>
+<tr><td>Hold90 v95<br>v95_hold90_merged_20261221.json</td><td>2026-12-21，--no-auto-k 只用 oracle-K，严格冷缓存，4 并行 shard，90/90 valid，0 errors，203 GT</td><td>native panel LR0.5/0.6/0.7 = 69.72% / 49.57% / 24.52%，curve LR = 71.92% / 52.22% / 29.06%，mean IoU 0.562073。range panel = 58.59% / 35.44% / 9.26%，curve = 59.11% / 37.44% / 9.85%，mean IoU 0.507459。x 轴 90/90，y 轴 26/90，legend 50/90，coverage 0.412407，latency median 7.3145s，mean 11.2211s</td><td>不是 auto-K。并行延迟不能和串行 v93 直接比。v95 不是所有指标都超过 v93</td></tr>
+<tr><td>Hold90 P0/P1/P2 最终<br>p0p1p2_hold90_final_20261221.json</td><td>2026-12-21，oracle-K，每 panel 独立冷缓存，trajectory hits 0，90/90 valid，0 errors，203 GT</td><td>native 和 range 与 v95 持平，无净回归。首轮唯一回退 panel 由独立 instance router K 冲突升级 trained foreground 恢复。当前文档回归口径：仓库全量 755 passed、agent/tests 624 passed</td><td>真实收益是 PDF 6-panel、端点恢复、交叉身份和模型 fallback，不是分数上涨</td></tr>
+<tr><td>Test100 v97<br>matcurvs_test100_v97_20261220.json</td><td>2026-12-20，HTTP 和 SSE，100/100 valid，0 errors，最多 4 并发，5 batch，trajectory hits 0</td><td>ok=66，degraded=34。curve_count_match 95/100，family_match 94/100，real_x_ready 98/100，verification_present 100/100，passed 100/100，failed=0。总耗时 602.576s，均 6.026s 每图。tool latency median 0.737s，P90 5.573s。source 65 lite、30 plottracer、4 foreground、1 Rietveld。coordinate x_real_y_pixel 74、real 24、pixel 2。problem samples 10</td><td>没有像素轨迹 GT，不报 LR 和 IoU</td></tr>
+</tbody>
+</table></div>
+<div class='grid g2'>
+<div class='card'><h3>v94 到 v95 净提升</h3><p>native panel LR0.5/0.6/0.7：68.52/48.65/24.52 → 69.72/49.57/24.52，+1.20/+0.93/0 pp。native curve LR：70.44/51.23/29.06 → 71.92/52.22/29.06，+1.48/+0.99/0 pp。native mean IoU 0.5582 → 0.5621。range panel：58.04/34.89/9.26 → 58.59/35.44/9.26。range mean IoU 0.5037 → 0.5075。</p></div>
+<div class='card'><h3>版本趋势</h3><p>v41 53.11/37.56/16.19 IoU 0.4619。v42 56.63/40.15/22.94 IoU 0.4812。v44 57.74/40.98/21.28 IoU 0.4859。v45 57.74/40.70/22.94 IoU 0.4871。v49 58.39/40.70/22.94 IoU 0.4942。v50c 64.81/45.24/23.37 IoU 0.5360。v66 68.24/48.56/24.98 IoU 0.54774。v70 68.52/49.30/23.87 IoU 0.55039。v73 69.07/50.93/24.43 IoU 0.556042。v93 70.00/49.43/25.85 IoU 0.562402。v95 69.72/49.57/24.52 IoU 0.562073。不同 K 策略、坐标模式和切分不可硬比。</p></div>
+</div>
+<div class='warn'><strong>测试数口径：</strong>最新仓库全量回归 755 passed、5 warnings、21 subtests passed，agent/tests 为 624 passed、4 warnings。548、563、533、708、727、738 都是更早快照。</div>
+</section>
+
+<section id='s12' class='panel'>
+<span class='sec-tag'>12 · 问题与收益</span>
+<h2>痛点、解决、收益和剩余限制</h2>
+<div class='table-wrap'><table>
+<thead><tr><th>问题</th><th>根因</th><th>解决</th><th>收益</th><th>剩余限制</th></tr></thead>
+<tbody>
+<tr><td>官方 MatCurvs 跑不起来</td><td>checkpoint 和 raw40k 未公开</td><td>公开 L1 和合成数据微调 foreground，接 Plottracer、OCR、lite、OpenCV 和多级 fallback</td><td>可运行、可评测、可降级，保留官方对照模式</td><td>不是官方复现，不能比 45.8%</td></tr>
+<tr><td>自动 K 很弱</td><td>Lite 历史 exact K 21%，MAE 1.73</td><td>双 VLM 加 CV 信号和保守 consensus</td><td>历史计数 96% 和 94%，Hold90 v93 端到端 61.11%</td><td>自动 K 仍是最大瓶颈之一</td></tr>
+<tr><td>Union 分不清身份</td><td>官方只监督 union，12 query 两两 IoU 0.9984</td><td>adaptive graph 或 KMeans、多引擎融合、连接打分</td><td>v41 到 v93，panel LR0.5 53.11% 到 70.00%，IoU 0.4619 到 0.562402</td><td>同色、相切、交叉、长遮挡仍难</td></tr>
+<tr><td>宽曲线被误删</td><td>连通域当示意图整组删除</td><td>宽或高超过 ROI 50% 不整组删</td><td>v70 LR0.5 68.24% 到 68.52%，IoU 0.54774 到 0.55039</td><td>极端粘连仍误判</td></tr>
+<tr><td>图例和轴线污染</td><td>色块、标签、网格、外框进入前景</td><td>Legend YOLO mask、XPS OCR 清洗、XRD 参考卡片排除、plot-area rescue、remove-grid</td><td>legend v95 50/90，coverage 0.412407</td><td>同色图例和多行标签仍漏绑</td></tr>
+<tr><td>Y 轴读不出来</td><td>很多谱图没有数字或只有任意单位</td><td>Paddle 和 Rapid OCR、单调刻度门禁、Axis YOLO 兜底、plot-area rescue</td><td>x 轴 90/90，y 轴 18/90 到 26/90</td><td>没数字就给 x_real_y_pixel 或 pixel，不编强度</td></tr>
+<tr><td>大 JSON 拖慢 job 和 SSE</td><td>点集几十 KB 直接写结果</td><td>点集进 content-addressed artifact，job 只留摘要</td><td>replay 59,567 字节到 31,511 字节，约 -47.1%</td><td>完整点集仍要拉 artifact</td></tr>
+<tr><td>重复计算慢</td><td>VLM、OCR、Plottracer 冷跑高</td><td>缓存 key 含 SHA、K、checkpoint、配置、版本和源码指纹</td><td>同图 Si 2p 首次 32.222 秒，缓存后 0.056 秒和 0.054 秒</td><td>缓存不是准确率，冷图仍慢</td></tr>
+<tr><td>GPU 显存损坏</td><td>冷重启后空载 5/5 通过；加载 12832 MiB 后 171 字节 0x00 变 0x55；单进程 16 GiB 测试约 11.68 GiB 处 0x00 变 0x04</td><td>加载前做完整性门禁，失败安全降级；当前节点停机待迁移</td><td>不污染 CUDA context，不拖垮其他工具；确认重启不能修复</td><td>当前节点不能宣称文本或 VLM 成功，单次空载通过不能视为健康</td></tr>
+</tbody>
+</table></div>
+<div class='good'><strong>怎么讲收益不吹牛：</strong>“v41 到 v93，panel LR0.5 从 53.11% 到 70.00%，mean IoU 从 0.4619 到 0.562402。v95 相对 v94，native LR0.5 +1.20pp、LR0.6 +0.93pp、mean IoU +0.0039。P0/P1/P2 在 Hold90 上与 v95 持平，没有回归，真实收益是 PDF 6-panel 切分、端点恢复、交叉身份和模型 fallback。”不要说全面提升，v95 的 panel LR0.5 和 LR0.7 仍低于 v93。</div>
+</section>
+
+<section id='s13' class='panel'>
+<span class='sec-tag'>13 · 演示流程</span>
+<h2>Codex、CLI、HTML 和代码怎么串成一场演示</h2>
+<div class='grid g2'>
+<div class='card'><h3>演示前检查</h3><pre><code>python scripts/check_gpu_memory_integrity.py --json
+python scripts/check_mcp_stack.py
+curl -fsS http://127.0.0.1:8090/ready
+bash scripts/local_stack.sh status</code></pre><p>GPU 检查失败时，直接讲“当前主机 VLM 安全降级”，不要硬开 Qwen-VL。8091 必须带 API Key，未带 Key 返回 401。</p></div>
+<div class='card'><h3>单独跑测命令</h3><pre><code>python -m pytest -q agent/tests/test_curve_tracking_p0_p1_p2.py
+python -m pytest -q agent/tests
+python -m pytest -q
+python scripts/train_connection_scorer.py
+python scripts/evaluate_agent_hybrid_hold90.py --no-auto-k --run-id p0p1p2_hold90_final --output eval/agent_hybrid_hold90_20261217/p0p1p2_hold90_final_20261221.json
+python scripts/evaluate_matcurvs_test100.py --base-url http://127.0.0.1:8090 --user-id matcurvs-qa-test100 --reuse-uploads --run-id test100_v97_20261220 --output eval/matcurvs_test100_v97_20261220.json</code></pre><p>实际环境用项目 venv 的 Python 替换 python。Hold90 自动 K 评测不加 --no-auto-k。历史 pixel-only 对照加 --pixel-only，且不能和完整坐标链路直接比耗时。</p></div>
+</div>
+<div class='table-wrap'><table>
+<thead><tr><th>步骤</th><th>操作</th><th>展示什么</th><th>怎么说</th></tr></thead>
+<tbody>
+<tr><td>1 定位</td><td>打开本 HTML 的架构图</td><td>客户端 → FastAPI → SQLite → 4 Worker → Agent 和 MCP → artifact、trace、review → SSE</td><td>不是单模型应用，是持久化 Agent 系统</td></tr>
+<tr><td>2 运行态</td><td>curl /ready，check_mcp_stack</td><td>7 MCP、41 工具、4 Worker、checkpoint 和模型文件</td><td>vision_model=true 只代表文件存在，不代表 GPU 健康</td></tr>
+<tr><td>3 文本</td><td>问 NaCl 摩尔质量或化学式解析</td><td>确定性早退、工具结果、来源、trace</td><td>规则能判断就不调 LLM，数值只来自工具</td></tr>
+<tr><td>4 图片</td><td>上传 XPS 或 XRD，提交 /v1/chat/batch</td><td>job 状态、SSE、artifact、analyzer、review</td><td>完整输入到输出链路，degraded 不是失败</td></tr>
+<tr><td>5 论文</td><td>提交 /v1/papers/process</td><td>caption、panel 切分、panel_segmentation、not_chart 门禁</td><td>示意图不生成假 CSV，原始候选留审计</td></tr>
+<tr><td>6 工具实验室</td><td>tool_registry 或 /v1/tools/run</td><td>41 个工具 schema、policy、trace</td><td>MCP 统一工具契约、超时、重试和共享模型</td></tr>
+<tr><td>7 复核</td><td>GET /v1/reviews，提交 axis 或 legend 修正</td><td>不可变 revision、parent SHA、training manifest</td><td>原 artifact 不覆盖，修正可追溯、可回滚、可训练</td></tr>
+<tr><td>8 MatCurvs</td><td>展示第 9 到 11 节，或跑 Hold90 和 Test100</td><td>官方基线、当前链路、L0/L1/L2、训练、指标、负结果</td><td>v93 是 auto-K，v95 是 oracle-K，Test100 没有 LR 和 IoU</td></tr>
+<tr><td>9 代码走读</td><td>按第 8 节 10 步打开文件，指着 code marker 讲</td><td>api → job_store → worker → core → tool_registry → MCP → MatCurvs</td><td>标记区分官方差异、降级、实验和 promotion gate</td></tr>
+</tbody>
+</table></div>
+<div class='grid g2'>
+<div class='card'><h3>HTML 演示</h3><p>直接本地打开本文件，CSS 和内嵌 SVG 都在单文件，不依赖 CDN。按目录先讲架构图，再讲 12 步链路、通信图、降级图、MatCurvs 对比和结果表。支持浏览器打印 PDF。</p></div>
+<div class='card'><h3>Codex 演示</h3><p>先打开 <code>deploy/mcp_registry.json</code>，说明 41 个工具是单一来源。再按调用顺序定位函数，不一口气打开所有大文件。用 code marker 检索改动原因，最后让 Codex 单跑一个测试或 check_mcp_stack。</p></div>
+</div>
+</section>
+
+<section id='s14' class='panel'>
+<span class='sec-tag'>14 · 边界与口径</span>
+<h2>演示时不能说过头的话</h2>
+<div class='danger'>
+<ul class='bullets'>
+<li>不要说官方 checkpoint 已复现：official_hybrid_enabled=false，官方 checkpoint 和 raw40k 未公开。</li>
+<li>不要说 v95 是自动 K：v95 是 --no-auto-k 的 oracle-K，最新明确自动 K 是 v93 的 61.11%。</li>
+<li>不要说 v95 在所有指标上超过 v93：v93 的 panel LR0.5 和 LR0.7 更高。</li>
+<li>不要说 Test100 有 LR 和 IoU：Test100 没有像素轨迹 GT。</li>
+<li>不要说 96% 是当前端到端准确率：那是历史 Qwen 计数测试。</li>
+<li>不要说当前 RTX 3090 的文本或 VLM 已验证成功：冷重启后空载 5/5 通过，但加载占用后和单进程 16 GiB 测试均出现读回错误，节点已停机待迁移。</li>
+<li>不要说 plan_defect_study 还在：2026-12-20 已撤回。</li>
+<li>不要把 PostgreSQL、Redis、MinIO、OIDC 迁移骨架说成已上线：当前是单机 SQLite 和本地文件。</li>
+<li>不要把 L2 自动抽取、合成数据、COD 原始资产当人工真值或已审核物相库。</li>
+</ul>
+</div>
+<h3>当前快照与配套文档</h3>
+<div class='table-wrap'><table>
+<thead><tr><th>项目</th><th>当前口径</th></tr></thead>
+<tbody>
+<tr><td>运行态</td><td>/ready=true，7 个 MCP，41 个工具，4 个 Worker alive</td></tr>
+<tr><td>部署</td><td>dual，8090 local 无 Key，8091 强制 API Key。未带 Key 访问 8091 返回 401</td></tr>
+<tr><td>最新回归</td><td>仓库全量 755 passed、5 warnings、21 subtests passed；agent/tests 624 passed、4 warnings。历史快照 548、563、533、708、727、738 不混用</td></tr>
+<tr><td>GPU</td><td>完整性检查失败，VLM 安全降级为 gpu_memory_integrity_failed。健康 GPU 需复验</td></tr>
+<tr><td>面试速览</td><td><code>docs/interview/04_AGENT_ARCHITECTURE_INTERVIEW_GUIDE.md</code></td></tr>
+<tr><td>全链路详解</td><td><code>docs/interview/05_AGENT_FULL_CHAIN_CN.md</code></td></tr>
+<tr><td>MatCurvs 全量细节</td><td><code>docs/interview/06_MATCURVS_OPTIMIZATION_CN.md</code></td></tr>
+<tr><td>演示手册</td><td><code>docs/interview/07_INTERVIEW_DEMO_PLAYBOOK_CN.md</code></td></tr>
+<tr><td>逐目录与脚本</td><td><code>docs/interview/08_AGENT_FOLDER_AND_CALL_CHAIN_CN.md</code></td></tr>
+<tr><td>架构与演示总览</td><td><code>docs/interview/mat_ai_agent_architecture.html</code></td></tr>
+<tr><td>更新日期</td><td>2026-12-21 UTC</td></tr>
+</tbody>
+</table></div>
+<ol class='num'>
+<li>先读本 HTML 第 1 到 8 节，建立 Agent、通信、队列、降级和目录地图。</li>
+<li>再读 08_AGENT_FOLDER_AND_CALL_CHAIN_CN.md，按真实调用顺序逐脚本看函数和边界。</li>
+<li>演示前读 07_INTERVIEW_DEMO_PLAYBOOK_CN.md；需要原始细节时再读 04、05、06。</li>
+</ol>
+</section>
+
+<footer class='footer'>
+<p><strong>资料口径：</strong>本页依据 2026-12-21 当前运行态、<code>docs/interview/06_MATCURVS_OPTIMIZATION_CN.md</code>、<code>docs/interview/08_AGENT_FOLDER_AND_CALL_CHAIN_CN.md</code>、<code>eval/agent_hybrid_hold90_20261217/</code> 和 <code>eval/matcurvs_test100_v97_20261220.json</code> 整理。所有分数都带条件，degraded 不当作 exact，历史快照不当作当前结论。</p>
+<p>Mat-AI Agent 系统架构文档 · 2026-12-21 · 单文件离线 HTML · 适用于面试讲解、技术复盘和本地演示</p>
+</footer>
+</main>
+</body>
+</html>
