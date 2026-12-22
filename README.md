@@ -159,7 +159,40 @@ Codex / MCP Harness
 
 ## 快速开始
 
-### 1. 准备 Python 环境
+### 0. 全新 clone 后还需要准备什么
+
+`git clone` 只会得到源码、配置模板、资产清单、依赖清单和验证脚本。下面的内容**不在 Git 中**，需要使用者按目标自行准备：
+
+```text
+models/                      模型权重、上游 checkpoint、项目训练 checkpoint
+matcurvs_repo/               可选外部 MatCurvs/MatDeplot 源码 checkout
+data/                        本地文献、索引、CIF/相库、上传文件和运行数据
+config.json                  当前机器的模型地址与路径配置
+data/runtime/security.env    API Key 和受控入口凭据
+```
+
+不要为了“让检查通过”创建空的 `data/index.json` 或伪造模型文件；这些文件代表真实资产，缺失时系统会显式返回 `unavailable`、`degraded` 或 `partial`。
+
+| 使用目标 | clone 后还要准备 | 推荐启动方式 | 怎样判断可用 |
+| --- | --- | --- | --- |
+| 页面、REST、确定性和 MCP 工具 | Python 3.12+ 主环境、`config.json` | 开启降级模式 | 页面与 7 个 MCP Server 可访问；没有模型或视觉资产的部分显示 `unavailable` |
+| 文本 Agent / Chat | 主环境 + 一个可用的对话模型服务；使用 `llama-server` 时再准备 `models/Qwen3-14B-Q4_K_M.gguf` | 有视觉缺口时继续开启降级模式 | `/ready` 的 `capabilities.chat=ok`，且 `/v1/chat` 可完成一次真实问答 |
+| 完整图谱/曲线视觉链路 | 对话模型 + `full_demo` 资产 + OCR 环境 + Plottracer 环境 + `matcurvs_repo/` | GPU 探针通过后正常启动 | 查询 `/ready` 与 `/v1/diagnostics/readiness`；相关模型、OCR、Plottracer、视觉 Worker 均就绪 |
+| 完整部署 `ready=true` | 以上能力 + 真实本地文献/索引及配置中的全部路径 | 正常启动并做完整检查 | `/ready.ready=true`，完整检查脚本返回成功 |
+| 本地文献检索 / RAG | `data/literature/`、`data/index.json`；启用 dense 检索时再准备 `rag` 模型和语义索引 | 正常启动 | 文献工具能引用真实本地片段；空库会明确提示没有本地证据 |
+| 外部 Materials Project / 在线文献 | 对应 API Key 或服务凭据；当前 RAG 在线检索按工具显式调用 | 写入本机 `config.json` 或 `security.env` | 对应工具实际成功返回来源和状态 |
+
+完整视觉链路不会被主 Python 环境自动安装，因为 OCR 与 Plottracer 的依赖相互隔离：
+
+```text
+.venv/              主 Agent、Worker 和 MCP；Python 3.12+
+.venv-paddle/       独立 PaddleOCR 环境
+.venv-plottracer/   独立 Plottracer 环境；当前 Plottracer 0.2.0 要求 Linux + Python 3.14
+```
+
+如果机器没有 Python 3.14，可以继续使用文本 Agent 和降级曲线链路，但不能把 Plottracer 标记为已就绪。可通过 `MATERIAL_AGENT_PADDLE_PYTHON` 和 `MATERIAL_AGENT_PLOTTRACER_PYTHON` 指向其他已准备好的隔离环境。
+
+### 1. 准备主 Python 环境
 
 要求 Python 3.12+。模型权重不进入 Git；缺少时服务仍可启动，但对应对话或视觉能力会显式标记为 `unavailable` 或 `degraded`。完整对话和视觉演示需要配置相应的本地模型。
 
@@ -179,9 +212,66 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 
 `config.json` 保存部署机本机配置，不进入 Git。公开模板使用项目相对路径；机器相关设置优先用环境变量覆盖。
 
-### 2. 启动本地对话模型
+### 2. 准备完整视觉链路所需的隔离环境（可选）
 
-`scripts/local_stack.sh` 负责 API、Worker、MCP、OCR 和 Plottracer，**不会自动启动对话模型服务**。完整 Agent 需要在 `config.json` 的 `ollama.base_url` 对应地址启动模型服务。
+只有需要完整 OCR 轴标定和 Plottracer 曲线提取时才执行本节。只使用文本 Agent、确定性材料工具或轻量降级曲线链路时可以跳过。
+
+#### 2.1 PaddleOCR 隔离环境
+
+下面是当前 Linux CPU 部署验证过的组合；使用 GPU Paddle 或其他兼容版本时，保留相同的环境路径和导入接口即可。
+
+```bash
+python3.12 -m venv .venv-paddle
+.venv-paddle/bin/python -m pip install --upgrade pip
+.venv-paddle/bin/python -m pip install \
+  paddlepaddle==3.2.1 \
+  paddleocr==3.8.0 \
+  opencv-contrib-python==4.10.0.84 \
+  numpy==2.3.5
+```
+
+PaddleOCR 首次启动 PP-OCRv5 时可能需要下载推理模型到 `data/cache/paddlex/`；离线部署应提前把该缓存准备好。
+
+#### 2.2 Plottracer 隔离环境
+
+Plottracer OS 环境要求 Linux，当前版本要求 Python 3.14。`ocr` extra 会安装自动读轴所需的 RapidOCR 和 ONNX Runtime。
+
+```bash
+python3.14 -m venv .venv-plottracer
+.venv-plottracer/bin/python -m pip install --upgrade pip
+.venv-plottracer/bin/python -m pip install "plottracer[ocr]==0.2.0"
+```
+
+#### 2.3 外部 MatCurvs 源码
+
+`matcurvs_patch/` 是本项目的生产适配层，不包含完整上游源码。准备外部 checkout 并固定到已验证提交：
+
+```bash
+git clone https://github.com/yinliang420/matcurvs.git matcurvs_repo
+git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
+```
+
+#### 2.4 模型权重与 checkpoint
+
+统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)。完整视觉链路涉及的资产路径如下；轮到当前机器运行时，还需要让 `config.json` 指向实际存在的位置：
+
+```text
+models/Qwen3-14B-Q4_K_M.gguf
+models/Qwen3-VL-4B-Instruct/
+models/Qwen2.5-VL-7B-Instruct/
+models/axisLine.pt                    # 或 axis_yolo11_best.pt，并同步检查 config.json
+models/legend.pt                      # 或 legend_yolo11_best.pt，并同步检查 config.json
+models/mask2foremer_l1_q12_d3_h256_best.pt
+models/instance_router_best.pt
+data/models/evidence_fusion_ranker_v3.json
+data/models/curve_connection_scorer_v1.json
+```
+
+公开预训练模型按对应 Hugging Face 模型卡的固定 revision 下载；上游 MatCurvs 权重和项目训练 checkpoint 需要从已授权的 Release 包、对象存储或私有模型包获取。仓库不提供这些权重，也不能仅凭源码声称复现官方精度。
+
+### 3. 启动本地对话模型
+
+`scripts/local_stack.sh` 负责 API、Worker、MCP、OCR 和 Plottracer，**不会自动安装或启动对话模型服务**。`llama-server` 来自单独安装的 llama.cpp，Ollama 也需要单独安装；完整 Agent 必须在 `config.json` 的 `ollama.base_url` 对应地址先启动其中一个模型服务。
 
 #### 方案 A：`llama-server`（默认配置）
 
@@ -219,20 +309,29 @@ curl -fsS http://127.0.0.1:11434/api/tags
 
 如果部署环境已经提供 vLLM 的 OpenAI-compatible 服务，仍需先完成并验证一项适配工作：增加 `vllm` backend（或通过已测试的兼容网关映射到现有 OpenAI-compatible 路径），逐一核对 `/health`、`/v1/models`、`/v1/chat/completions`、`max_tokens`、`repeat_penalty` 等参数以及 readiness 探测。完成真实服务回归前，不应把 vLLM 写成“开箱即用”或宣称其已验证。
 
-### 3. 检查可选模型资产
+### 4. 检查模型资产
 
-只验证文本 Agent 时，跳过这个步骤也可以启动。完整视觉演示需要模型权重、OCR/Plottracer 隔离环境和对应 checkpoint：
+使用 `llama-server` 时先验证文本模型；使用 Ollama 时直接检查 Ollama 服务。完整视觉演示还需要并检查 `full_demo` 资产：
 
 ```bash
+# llama-server 文本模型
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
+  --profile chat --json
+
+# 完整视觉/曲线演示资产
 "$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
   --profile full_demo --verify-hash --json
+
+# 可选 RAG 模型；缺失时不阻止基础功能
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
+  --profile rag --allow-missing --json
 ```
 
-模型缺失或哈希不符时，对应能力会标记为 `unavailable` 或 `degraded`，不会假装已经加载。资产规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
+模型缺失或哈希不符时，对应能力会标记为 `unavailable` 或 `degraded`，不会假装已经加载。`ok=true` 只说明清单中的路径、大小和可选 SHA-256 通过，不代表 GPU 显存健康或模型精度。资产规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
 
-### 4. 启动本地服务栈
+### 5. 启动本地服务栈
 
-最小 CPU/降级模式：
+没有完整 OCR、Plottracer 或视觉资产时，使用降级模式启动。它适合页面、REST、确定性工具、文本 Agent 和不依赖视觉模型的功能：
 
 ```bash
 MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
@@ -251,7 +350,17 @@ MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
 
 显存完整性检查失败时，不要继续加载视觉模型；保持 `CUDA_VISIBLE_DEVICES=''` 或更换健康节点。服务进程存活不等于 GPU 可安全推理。
 
-### 5. 打开页面并验收
+准备本地文献时，把真实语料放入 `data/literature/` 后构建稀疏索引；需要 dense 检索时，再按配置准备 embedding/reranker 模型并构建语义索引：
+
+```bash
+mkdir -p data/literature
+"$MATERIAL_AGENT_PYTHON" scripts/build_index.py
+"$MATERIAL_AGENT_PYTHON" scripts/build_semantic_index.py
+```
+
+没有本地文献时不需要创建空索引：正文和确定性工具仍可使用，文献检索会报告未找到本地证据，完整部署 readiness 也会指出缺少 `index_file`。
+
+### 6. 打开页面并验收
 
 ```text
 http://127.0.0.1:8090/studio      总工作台
@@ -260,7 +369,7 @@ http://127.0.0.1:8090/demo/tools  工具实验室
 http://127.0.0.1:8090/docs        OpenAPI
 ```
 
-最小验收：
+基础验收（页面、服务栈和 MCP 工具）：
 
 ```bash
 curl -fsS http://127.0.0.1:8090/ready
@@ -269,7 +378,23 @@ curl -fsS http://127.0.0.1:8090/ready
 ./scripts/local_stack.sh check-stdio
 ```
 
-预期：7 个 MCP Server 可初始化，共发现 41 个工具；`/ready` 同时报告 API、核心计算、模型、视觉和 GPU 完整性状态。
+完整部署验收在补齐模型、OCR、Plottracer、本地索引和全部配置路径后再执行：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/check_agent_readiness.py
+```
+
+不同状态要分开判断：
+
+| 状态 | 含义 |
+| --- | --- |
+| 页面或 `/health` 可访问 | 服务进程已启动；不代表模型和视觉能力已就绪 |
+| `status` 返回 `partial` | 进程存在，但缺少模型、OCR、Plottracer、视觉资产或本地索引 |
+| `/ready` 中 `capabilities.chat=ok` | 文本模型服务可用；即使视觉仍是 `unavailable`，文本 Agent 也可以工作 |
+| `/ready` 中 `capabilities.vision=degraded` | 视觉资产缺失或 GPU 完整性失败，不能把它当作完整视觉推理 |
+| `/ready.ready=true` | 完整部署检查通过：核心路径、模型、视觉和 MCP 均满足当前配置 |
+
+预期：7 个 MCP Server 可初始化，共发现 41 个工具；完整部署应看到 `/ready.ready=true` 和 `check_agent_readiness.py` 成功。降级模式主要用于核心工具与文本链路排障，不应离开明确的能力限制去宣称完整视觉演示已就绪。
 
 ### 部署模式与鉴权
 

@@ -28,11 +28,39 @@ Mat-AI 有两层可以独立使用：
 
 ## 1. 环境准备
 
-### 1.1 Python 与服务栈
+### 1.0 全新 clone 后先选部署目标
 
-要求 Python 3.12+。在仓库根目录执行：
+Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档和验证脚本。直接 `git clone` 后，下面这些内容仍需准备：
+
+```text
+config.json                  当前机器的模型地址和路径配置
+.venv/                       主 Python 环境
+models/                      模型权重、上游 checkpoint、项目训练 checkpoint
+.venv-paddle/                完整 OCR 标定使用的隔离环境
+.venv-plottracer/            完整 Plottracer 曲线追踪使用的隔离环境
+matcurvs_repo/               可选外部 MatCurvs/MatDeplot 源码 checkout
+data/                        本地文献、索引、CIF/相库、上传文件和运行数据
+data/runtime/security.env    受控入口凭据（不等于对话模型凭据）
+```
+
+不要通过创建空文件或伪造权重来绕过 readiness 检查。缺失的资产必须保留为 `unavailable`、`degraded` 或 `partial`，这样调用者才能知道结果边界。
+
+| 目标 | clone 后需要补齐 | 启动方式 | 验收口径 |
+| --- | --- | --- | --- |
+| 页面、REST、确定性与 MCP 工具 | 主 Python 环境、`config.json` | 降级模式 | 页面可打开，7 个 MCP Server 可列出 41 个工具 |
+| 文本 Agent / Chat | 上述环境 + 一个对话模型服务 | 缺少视觉资产时用降级模式 | `/ready` 的 `capabilities.chat=ok`，并完成一次真实 `/v1/chat` |
+| 完整视觉与曲线分析 | 对话模型 + `full_demo` 资产 + OCR/Plottracer 环境 + `matcurvs_repo/` | GPU 探针通过后正常启动 | 相关能力均 `ok`，模型、OCR、Plottracer 和 Worker 均可探测 |
+| 完整部署 `ready=true` | 以上能力 + 真实本地文献及全部配置路径 | 正常启动并运行完整检查 | `/ready.ready=true` 且完整 readiness 脚本成功 |
+| 本地文献检索 / RAG | `data/literature/`、`data/index.json`；启用 dense 时再加 RAG 模型与语义索引 | 正常启动 | 检索结果带真实本地来源；空库明确返回无证据 |
+
+### 1.1 主 Python 环境与配置
+
+要求 Python 3.12+。先克隆仓库，再在仓库根目录执行：
 
 ```bash
+git clone https://github.com/qingzhouhh/Mat-AI.git
+cd Mat-AI
+
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -51,7 +79,91 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 | `config.json` | 当前部署机的模型地址、路径和参数 | 否 |
 | `data/runtime/security.env` | API Key 等运行凭据 | 否 |
 
-### 1.2 可选能力
+`config.example.json` 中的路径是项目相对路径。不要把某台部署机的绝对路径或密钥复制回公开仓库。
+
+### 1.2 PaddleOCR 隔离环境（完整视觉链路）
+
+主 `.venv` 不安装 PaddleOCR，避免其依赖与 Agent、视觉模型和其他库冲突。当前 Linux CPU 部署验证过的组合是：
+
+```bash
+python3.12 -m venv .venv-paddle
+.venv-paddle/bin/python -m pip install --upgrade pip
+.venv-paddle/bin/python -m pip install \
+  paddlepaddle==3.2.1 \
+  paddleocr==3.8.0 \
+  opencv-contrib-python==4.10.0.84 \
+  numpy==2.3.5
+```
+
+PaddleOCR 首次加载 PP-OCRv5 时可能需要联网下载模型到 `data/cache/paddlex/`；离线或无外网节点应预先准备该缓存。
+
+使用 GPU Paddle 或其他兼容版本时，保留相同入口接口，并通过环境变量覆盖解释器路径：
+
+```bash
+export MATERIAL_AGENT_PADDLE_PYTHON="/path/to/paddle-env/bin/python"
+```
+
+### 1.3 Plottracer 隔离环境（完整曲线链路）
+
+当前 Plottracer `0.2.0` 要求 Linux + Python 3.14，`ocr` extra 会安装 RapidOCR 和 ONNX Runtime：
+
+```bash
+python3.14 -m venv .venv-plottracer
+.venv-plottracer/bin/python -m pip install --upgrade pip
+.venv-plottracer/bin/python -m pip install "plottracer[ocr]==0.2.0"
+```
+
+如果机器没有 Python 3.14，可以不安装它并继续使用文本 Agent、确定性和轻量降级曲线链路，但必须把 Plottracer 标记为 `unavailable`，不能宣称完整曲线追踪已就绪。自定义环境路径时：
+
+```bash
+export MATERIAL_AGENT_PLOTTRACER_PYTHON="/path/to/plottracer-env/bin/python"
+```
+
+### 1.4 外部 MatCurvs 源码（完整上游链路）
+
+`matcurvs_patch/` 是项目自己的生产适配层；完整上游源码需要在仓库外单独 checkout：
+
+```bash
+git clone https://github.com/yinliang420/matcurvs.git matcurvs_repo
+git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
+```
+
+项目按 `config.json`、`MATCURVS_REPO_DIR`、`MATCURVS_ROOT` 和默认 `matcurvs_repo/` 解析该源码。缺少它时保留轻量/降级链路，不复制上游源码进 `matcurvs_patch/`。
+
+### 1.5 模型资产与 checkpoint
+
+所有模型资产以 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json) 为准。Git 仓库不下载权重，也不会在首次启动时自动拉取。
+
+完整视觉链路至少涉及：
+
+```text
+models/Qwen3-14B-Q4_K_M.gguf
+models/Qwen3-VL-4B-Instruct/
+models/Qwen2.5-VL-7B-Instruct/
+models/axisLine.pt                    # 或 axis_yolo11_best.pt，并让 config.json 指向实际文件
+models/legend.pt                      # 或 legend_yolo11_best.pt，并让 config.json 指向实际文件
+models/mask2foremer_l1_q12_d3_h256_best.pt
+models/instance_router_best.pt
+data/models/evidence_fusion_ranker_v3.json
+data/models/curve_connection_scorer_v1.json
+```
+
+公开预训练模型按固定 Hugging Face revision 下载；上游 MatCurvs checkpoint 和项目训练 checkpoint 需从已授权的 Release 包、对象存储或模型包获取。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint` 等必须指向实际存在的路径。
+
+### 1.6 本地文献、索引和可选外部数据
+
+`data/` 不随 Git 提供。只用确定性计算、文件解析或对话模型时，可以先保持本地文献为空；此时检索会明确返回“本地库未找到证据”。需要本地检索时，把真实 `.md`/`.txt` 语料放入 `data/literature/` 后执行：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/build_index.py
+
+# 仅在已安装 dense embedding 模型时执行
+"$MATERIAL_AGENT_PYTHON" scripts/build_semantic_index.py
+```
+
+不要创建空的 `data/index.json` 来骗过 readiness。增强检索模型、Materials Project API Key 和在线文献凭据都是独立可选配置，需要时写入本机配置或 `data/runtime/security.env`。
+
+### 1.7 可选能力与降级边界
 
 最小文本 Agent 只需要 Python 环境、`config.json` 和一个可用的对话模型服务。
 
@@ -62,20 +174,20 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 - Plottracer 独立 Python 环境，默认路径 `.venv-plottracer/bin/python`；
 - 本地文献、CIF/相库和用户上传目录。
 
-可用以下环境变量覆盖隔离环境路径：
+如果完整依赖没有全部准备好，使用降级启动；这不会把缺失能力伪装成已加载：
 
 ```bash
-export MATERIAL_AGENT_PADDLE_PYTHON="/path/to/paddle-env/bin/python"
-export MATERIAL_AGENT_PLOTTRACER_PYTHON="/path/to/plottracer-env/bin/python"
+MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
+  ./scripts/local_stack.sh start local
 ```
 
-能力缺失时系统应显示 `unavailable` 或 `degraded`，不能把未加载的模型写成可用。
+降级模式下进程可以启动，但 OCR、Plottracer、视觉或本地索引可能显示 `unavailable`/`degraded`，`status` 也可能返回非零。确认具体能力时查看 `/ready` 的 `capabilities`，不要只看进程是否存活。
 
 ---
 
 ## 2. 启动本地模型服务
 
-`scripts/local_stack.sh` 不会自动启动对话模型。模型服务必须先在 `config.json` 中的 `ollama.base_url` 地址就绪。
+`scripts/local_stack.sh` 不会安装或自动启动对话模型；`llama-server` 需要另外安装 llama.cpp，Ollama 也需要单独安装。模型服务必须先在 `config.json` 中的 `ollama.base_url` 地址就绪。
 
 ### 2.1 方案 A：`llama-server`（默认）
 
