@@ -6,7 +6,7 @@
 
 MatCurvs/OpenCV 负责把图变成曲线或轮廓；专业计算层负责回答“这些数字能不能
 当成材料物理量使用”。如果直接让曲线工具输出一个没有单位、没有公式、没有假设
-的峰位或容量，结果看起来很像专业数据，实际上不可审计，也容易在面试和科研场景
+的峰位或容量，结果看起来很像专业数据，实际上不可审计，也容易在科研场景
 里被追问穿。
 
 因此新增统一结果契约：
@@ -325,7 +325,7 @@ reference 命中、强参考峰覆盖和位置残差排序，返回候选物相�
 ## 6. 本地验证
 
 ```bash
-/root/autodl-tmp/local-llama/venv/bin/python -m pytest -q \
+"$MATERIAL_AGENT_PYTHON" -m pytest -q \
   agent/tests/test_professional_analyzers.py \
   agent/tests/test_xps_analysis.py \
   agent/tests/test_research_readiness.py

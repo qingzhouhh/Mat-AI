@@ -584,6 +584,26 @@ async def _build_readiness_report() -> dict[str, Any]:
         ),
     )
     gpu_integrity = read_gpu_integrity_state(gpu_report_path)
+
+    def _runtime_file_exists(value: Any) -> bool:
+        path = resolve_runtime_path(ROOT, value)
+        return bool(path and path.is_file())
+
+    vision_models = matcurvs.get("vision_models") or {}
+    if not isinstance(vision_models, dict):
+        vision_models = {}
+    vision_model_path = resolve_runtime_path(
+        ROOT,
+        vision_models.get("qwen3-vl-4b"),
+    )
+    vision_model_present = bool(
+        vision_model_path
+        and vision_model_path.is_dir()
+        and (
+            (vision_model_path / "model.safetensors.index.json").is_file()
+            or (vision_model_path / "config.json").is_file()
+        )
+    )
     checks = {
         "index_file": (ROOT / CONFIG["paths"]["index_file"]).is_file(),
         "jobs_dir": JOBS_DB.parent.is_dir(),
@@ -591,19 +611,16 @@ async def _build_readiness_report() -> dict[str, Any]:
         "uploads_dir": (ROOT / CONFIG["paths"]["uploads_dir"]).is_dir(),
         "outputs_dir": (ROOT / CONFIG["paths"]["outputs_dir"]).is_dir(),
         "artifacts_dir": (ROOT / CONFIG["paths"]["artifacts_dir"]).is_dir(),
-        "production_checkpoint": Path(
+        "production_checkpoint": _runtime_file_exists(
             matcurvs.get("foreground_checkpoint", "")
-        ).is_file(),
-        "axis_checkpoint": Path(
+        ),
+        "axis_checkpoint": _runtime_file_exists(
             matcurvs.get("axis_checkpoint", "")
-        ).is_file(),
-        "legend_checkpoint": Path(
+        ),
+        "legend_checkpoint": _runtime_file_exists(
             matcurvs.get("legend_checkpoint", "")
-        ).is_file(),
-        "vision_model": (
-            Path("/root/autodl-tmp/local-llama/models/Qwen3-VL-4B-Instruct")
-            / "model.safetensors.index.json"
-        ).is_file(),
+        ),
+        "vision_model": vision_model_present,
         "worker_cpu": _managed_process_alive("agent-worker-cpu"),
         "worker_model": _managed_process_alive("agent-worker-model"),
         "worker_vision": _managed_process_alive("agent-worker-vision"),
@@ -998,8 +1015,6 @@ def operations(request: Request) -> dict[str, Any]:
         if (
             operation in {
                 "model.finetune",
-                "model.centerline.train",
-                "model.centerline.evaluate",
                 "model.instance.dataset.build",
                 "model.instance.review_queue.build",
                 "model.instance.auxiliary.train",
@@ -1089,10 +1104,6 @@ def _submit_job_internal(
         raise HTTPException(403, "debug_operation_forbidden")
     if payload.operation == "model.finetune" and identity.role == "user":
         raise HTTPException(403, "model_training_forbidden")
-    if payload.operation == "model.centerline.train" and identity.role == "user":
-        raise HTTPException(403, "model_training_forbidden")
-    if payload.operation == "model.centerline.evaluate" and identity.role == "user":
-        raise HTTPException(403, "model_evaluation_forbidden")
     if (
         payload.operation == "model.instance.dataset.build"
         and identity.role == "user"

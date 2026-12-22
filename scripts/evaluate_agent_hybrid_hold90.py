@@ -23,16 +23,18 @@ from typing import Any
 
 import cv2
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = Path(
-    "/root/autodl-tmp/matcurvs/datasets/matcurvs/train/l1"
+    os.environ.get(
+        "MATCURVS_DATA_ROOT",
+        str(ROOT / "data" / "matcurvs_l1"),
+    )
 )
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, "/root/for_SICCAS/Mat-AI/matcurvs/src")
 
-from evaluate_l1_plottracer import _match, _rasterize  # noqa: E402
 from mcp_servers.curve_tracking_utils import (  # noqa: E402
     ABLATION_RULES_ENV,
     EXPERIMENTAL_RULES,
@@ -43,6 +45,29 @@ from mcp_servers.curve_tracking_utils import (  # noqa: E402
 
 
 RANGE_ALIGN_GRID_SIZE = 512
+
+
+def _rasterize(points, shape, thickness=5):
+    mask = np.zeros(shape, dtype=np.uint8)
+    if len(points) < 2:
+        return mask.astype(bool)
+    arr = np.rint(np.asarray(points)).astype(np.int32).reshape((-1, 1, 2))
+    cv2.polylines(mask, [arr], False, 1, thickness, cv2.LINE_AA)
+    return mask.astype(bool)
+
+
+def _iou(a, b) -> float:
+    union = np.logical_or(a, b).sum()
+    return float(np.logical_and(a, b).sum() / union) if union else 0.0
+
+
+def _match(gt, pred):
+    if not gt or not pred:
+        return [], 0.0
+    matrix = np.asarray([[_iou(g, p) for p in pred] for g in gt])
+    rows, cols = linear_sum_assignment(-matrix)
+    values = [float(matrix[row, col]) for row, col in zip(rows, cols)]
+    return values, float(np.mean(values)) if values else 0.0
 
 
 def _panel_ids(hold_file: Path) -> list[str]:

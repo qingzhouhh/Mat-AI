@@ -1,8 +1,8 @@
 # Architecture
 
-Deployment status and the deferred Docker Compose target are recorded in
-[`DEPLOYMENT_PLAN.md`](DEPLOYMENT_PLAN.md). Packaging intentionally starts only
-after the Agent tool and data contracts stabilize.
+Mat-AI separates orchestration, deterministic scientific tools, model inference,
+and research artifacts. The architecture favors explicit capability checks and
+auditable fallbacks over pretending that an unavailable model is ready.
 
 ## Roles
 
@@ -11,7 +11,7 @@ The system has three layers:
 1. Agent orchestration: plans a request, selects a tool, and writes a grounded
    response.
 2. MCP tools: deterministic document, curve, structure, property, and
-   literature operations exposed over stdio.
+   literature operations exposed over stdio or Streamable HTTP.
 3. Models and data: local Qwen models, MatCurvs-compatible extraction assets,
    and the MatCurvs/Open materials data store.
 
@@ -49,8 +49,9 @@ The current registry is `deploy/mcp_registry.json`: **7 MCP servers / 41 tools**
 | `materials-document` | PDF page retrieval, caption/figure binding, panel routing, curve workflow |
 | `materials-eln` | SQLite experiment records, artifact hashes, search and approvals |
 
-Each server is an independent process using the MCP stdio transport. They can
-be used by Codex or another MCP-capable client.
+Each server is an independent process. The local stack exposes Streamable HTTP
+endpoints on ports 8103–8109, while stdio is available for local Harness and
+debugging use. Both transports call the same tool implementations.
 
 ## MatCurvs extraction
 
@@ -119,18 +120,13 @@ Material calculations requiring both physical axes reject incomplete states.
 
 ## Data boundaries
 
-- `train/l1`: manual pixel polylines and calibration annotations.
-- `train/l2`: screened real-coordinate panels and reasoning questions.
-- `test`: project holdout with curve summaries and QA labels.
-- `data/`: agent literature, papers, RAG index, and materials-property data.
-
-The COD raw assets are audited in `COD_RAW_ASSET_AUDIT_20261220.md`.
-`COD_xrd_patterns_1000.pt` is a normalized `[1000, 4500]` intensity matrix with
-no embedded 2θ grid or step metadata and 9 all-zero rows; it must not be
-described as calibrated XRD curves. `crystallography_dict.json` is JSONL of
-44,580 Russian/English translation paragraphs, not a structured phase database.
-Neither local file has a locally verified upstream license record.
-
-The L1 leakage-clean list is evaluation-only. It must not be used for fitting,
-hyperparameter selection, or pseudo-label generation.
+- `data/` contains local literature, papers, indexes, uploaded inputs, runtime
+  databases, and generated artifacts; it is excluded from Git.
+- `training_runs/`, `eval/`, `models/`, and `blobs/` contain research assets,
+  checkpoints, caches, or large binaries; they are excluded from Git.
+- Raw third-party datasets and checkpoints must not be redistributed until their
+  upstream license, provenance, and redistribution terms are verified.
+- Runtime results preserve provenance, coordinate space, confidence, caveats,
+  and review state so downstream users can distinguish measured values from
+  pixel-relative trends.
 

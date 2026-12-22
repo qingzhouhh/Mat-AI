@@ -255,6 +255,10 @@ codex
 
 生成的 `.codex/config.toml` 包含 7 个 `[mcp_servers.<name>]` 段，每段指向对应端口的 `/mcp`。Codex 只应在可信项目目录中加载项目级配置；`.codex/` 已被 `.gitignore` 排除。
 
+Agent 行为不需要 JSONL 配置文件：仓库根目录的 `AGENTS.md` 会向 Codex 说明
+“遇到材料图谱、PDF 曲线、数据库或材料计算问题时优先调用 MCP 工具，并报告
+证据与限制”。`.jsonl` 在本项目中只用于训练数据、任务清单或运行日志。
+
 如果服务以 `api` 模式运行，使用环境变量传递令牌，不要写入 TOML：
 
 ```bash
@@ -330,7 +334,7 @@ GET  /v1/artifacts/{id}/download 下载产物
 
 不要绕过任务层直接复制工具内部实现；否则会丢失重试、超时、证据、trace 和 artifact。
 
-### 5.3 给订阅者的最小验证模板
+### 5.3 给使用者的最小验证模板
 
 每个订阅者拿到环境后，先运行这 5 条即可确认可复用：
 
@@ -399,7 +403,7 @@ agent/trace_store.py     trace 存储
 ## 8. 安全与发布边界
 
 - 运行密钥只放在 `data/runtime/security.env` 或当前进程环境变量，权限建议 `600`；
-- `config.json`、`his.md`、`.codex/`、`data/`、`training_runs/`、`eval/`、模型权重和下载 runtime 均不入 Git；
+- `config.json`、私有历史记录、`.codex/`、`data/`、`training_runs/`、`eval/`、模型权重和下载 runtime 均不入 Git；
 - 临时分享地址和 `access_token` 属于短期凭据，不写入文档、截图或 Git 历史；
 - MCP HTTP 只应在 loopback 或有认证的反向代理后暴露；不要直接把 8103-8109 暴露到公网；
 - 如果曾把 Token、API Key 或私钥发进公开渠道，先撤销并轮换，再清理历史；仅删除文件不能使已泄露的密钥失效。
@@ -407,9 +411,8 @@ agent/trace_store.py     trace 存储
 ## 9. 相关文档
 
 - [系统架构说明](ARCHITECTURE.md)
-- [Studio 入口与工具调用链](STUDIO_ENTRY_LOGIC_AND_TOOLS_CN.md)
-- [本地 Agent 测试与 41 工具矩阵](LOCAL_AGENT_TESTING_AND_TOOL_MATRIX.md)
 - [材料分析可靠性与拒绝条件](MATERIALS_ANALYSIS_CONTRACT.md)
-- [问题与修复总账](KNOWN_ISSUES_AND_FIX_REGISTER.md)
-- [GPU 显存完整性与新节点验收](GPU_MEMORY_INTEGRITY_AND_NODE_ACCEPTANCE_CN.md)
+- [工具契约、策略与追踪](TOOL_CONTRACTS_AND_TRACING.md)
+- [MatCurvs 生产链路、补丁与收益](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)
+- [模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md)
 - [配置示例](../config.example.json)

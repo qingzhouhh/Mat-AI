@@ -202,3 +202,46 @@ class HighResolutionCenterlineModel(CenterlineMask2Former):
             "mask_features": mask_features,
             "centerline_features": centerline_logits,
         }
+
+
+def centerline_loss(
+    logits: torch.Tensor,
+    target: torch.Tensor,
+    distance: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Weighted BCE + Dice loss shared by centerline and instance training."""
+    target = F.interpolate(
+        target[:, None],
+        size=logits.shape[-2:],
+        mode="bilinear",
+        align_corners=False,
+    )[:, 0]
+    with torch.autocast(device_type=logits.device.type, enabled=False):
+        logits = logits.float()
+        target = target.float()
+        if distance is not None:
+            distance = F.interpolate(
+                distance[:, None],
+                size=logits.shape[-2:],
+                mode="bilinear",
+                align_corners=False,
+            )[:, 0].float()
+            pixel_weight = 1.0 + 3.0 * (1.0 - distance)
+        else:
+            pixel_weight = torch.ones_like(target)
+        bce = F.binary_cross_entropy_with_logits(
+            logits,
+            target,
+            weight=pixel_weight,
+            pos_weight=torch.tensor(8.0, device=logits.device),
+        )
+        probability = logits.sigmoid()
+        dice = 1 - (2 * (probability * target).sum() + 1e-6) / (
+            probability.sum() + target.sum() + 1e-6
+        )
+        if distance is None:
+            return bce + dice
+        soft_distance = (probability * distance).sum() / (
+            probability.sum() + 1e-6
+        )
+        return bce + dice + 0.1 * soft_distance

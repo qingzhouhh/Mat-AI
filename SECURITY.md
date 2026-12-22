@@ -8,7 +8,7 @@
 
 ## 凭据管理
 
-- 禁止提交 `config.json`、`security.env`、`.env`、`his.md`、模型权重、数据集或 `data/` 下的运行产物。
+- 禁止提交 `config.json`、`security.env`、`.env`、私有历史记录、模型权重、数据集或 `data/` 下的运行产物。
 - 运行期凭据只写入 `data/runtime/security.env`，文件权限必须为 `0600`。
 - Materials Project、Hugging Face、模型下载 Token 和 Agent API Key 一旦出现在聊天记录、日志、截图或历史文件中，应按“已泄露”处理：立即在对应平台吊销并重新生成，不要只依赖 `.gitignore`。
 - 仓库示例只使用占位符；不要把真实值写进 README、演示文档或测试。
@@ -26,7 +26,7 @@
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/release_security_check.py
 "$MATERIAL_AGENT_PYTHON" scripts/scan_secrets.py \
-  README.md agent mcp_servers matcurvs_patch scripts deploy docs web cloud \
+  README.md AGENTS.md agent mcp_servers matcurvs_patch scripts deploy docs web \
   --exclude 'agent/tests/*' \
   --fail-on-findings
 ```

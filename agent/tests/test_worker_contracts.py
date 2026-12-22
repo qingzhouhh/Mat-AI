@@ -55,8 +55,6 @@ def test_deployment_operations_have_handlers_and_resource_classes() -> None:
         "matcurvs.extract",
         "pdf.chart.workflow",
         "pdf.document.figures",
-        "model.centerline.train",
-        "model.centerline.evaluate",
         "model.instance.review_queue.build",
         "model.instance.auxiliary.train",
         "model.candidate.router.train",

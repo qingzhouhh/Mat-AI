@@ -18,6 +18,10 @@ RUN pip install -r /tmp/requirements-agent.txt
 
 COPY . /app
 
+# Public checkouts do not contain a local config.json. Deployments can replace
+# this template with a mounted or build-time configuration file.
+COPY config.example.json /app/config.json
+
 RUN groupadd --gid "${APP_GID}" app \
     && useradd --uid "${APP_UID}" --gid app --create-home app \
     && mkdir -p /app/data \

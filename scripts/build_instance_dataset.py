@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -12,6 +13,12 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DATA_ROOT = Path(
+    os.environ.get(
+        "MATCURVS_DATA_ROOT",
+        str(ROOT / "data" / "matcurvs_l1"),
+    )
+)
 sys.path.insert(0, str(ROOT))
 
 from scripts.train_l1_foreground import (  # noqa: E402
@@ -172,9 +179,7 @@ def main() -> None:
     parser.add_argument(
         "--data-root",
         type=Path,
-        default=Path(
-            "/root/autodl-tmp/matcurvs/datasets/matcurvs/train/l1"
-        ),
+        default=DEFAULT_DATA_ROOT,
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)

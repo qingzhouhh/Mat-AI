@@ -2,9 +2,12 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${MATERIAL_AGENT_PYTHON:-/root/autodl-tmp/local-llama/venv/bin/python}"
-PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python}"
-PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python}"
+# 让 config.json 中的相对路径和 Worker/MCP 子进程始终以项目根目录为工作目录，
+# 这样从任意目录调用脚本或把仓库克隆到其他路径都能得到一致结果。
+cd "$ROOT"
+PYTHON="${MATERIAL_AGENT_PYTHON:-$ROOT/.venv/bin/python}"
+PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-$ROOT/.venv-paddle/bin/python}"
+PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-$ROOT/.venv-plottracer/bin/python}"
 PLOTTRACER_CPUS="${MATERIAL_AGENT_PLOTTRACER_CPUS:-0-3}"
 PLOTTRACER_THREADS="${MATERIAL_AGENT_PLOTTRACER_THREADS:-4}"
 CPU_THREADS="${MATERIAL_AGENT_CPU_THREADS:-8}"
@@ -14,6 +17,7 @@ WORKER_POLL_SECONDS="${MATERIAL_AGENT_WORKER_POLL_SECONDS:-0.1}"
 MODE_FILE="$ROOT/data/runtime/stack.mode"
 ENV_FILE="${MATERIAL_AGENT_ENV_FILE:-$ROOT/data/runtime/security.env}"
 PUBLIC_API_PORT="${MATERIAL_AGENT_PUBLIC_API_PORT:-8091}"
+ALLOW_DEGRADED_START="${MATERIAL_AGENT_ALLOW_DEGRADED:-0}"
 export MATERIAL_AGENT_TOOL_TRANSPORT="${MATERIAL_AGENT_TOOL_TRANSPORT:-auto}"
 
 mkdir -p "$PID_DIR" "$LOG_DIR"
@@ -124,7 +128,7 @@ start_ocr_service() {
     --det-model "${MATERIAL_AGENT_PADDLE_DET_MODEL:-PP-OCRv5_server_det}" \
     --rec-model "${MATERIAL_AGENT_PADDLE_REC_MODEL:-PP-OCRv5_server_rec}" \
     --device "${MATERIAL_AGENT_PADDLE_DEVICE:-cpu}" \
-    --cache-home "${MATERIAL_AGENT_PADDLE_CACHE_HOME:-/root/autodl-tmp/mat-ai/cache/paddlex}" \
+    --cache-home "${MATERIAL_AGENT_PADDLE_CACHE_HOME:-$ROOT/data/cache/paddlex}" \
     >"$LOG_DIR/$name.log" 2>&1 &
   pid="$!"
   printf '%s\n' "$pid" >"$pid_file"
@@ -331,11 +335,19 @@ wait_for_core_readiness() {
   local payload=""
   for _ in {1..60}; do
     payload="$(curl -fsS --max-time 20 http://127.0.0.1:8090/ready 2>/dev/null || true)"
-    if [[ -n "$payload" ]] && printf '%s' "$payload" | "$PYTHON" -c '
+    [[ -n "$payload" ]] || {
+      sleep 0.5
+      continue
+    }
+    if printf '%s' "$payload" | "$PYTHON" -c '
 import json, sys
 data = json.load(sys.stdin)
 raise SystemExit(0 if data.get("core_ready") or data.get("ready") else 1)
 '; then
+      printf '%-20s %s\n' "agent-readiness" "$(readiness_summary "$payload")"
+      return 0
+    fi
+    if [[ "$ALLOW_DEGRADED_START" == "1" ]]; then
       printf '%-20s %s\n' "agent-readiness" "$(readiness_summary "$payload")"
       return 0
     fi
@@ -371,8 +383,18 @@ start_stack() {
     -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class vision
   start_process agent-worker-gpu \
     -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class gpu
-  start_ocr_service
-  start_plottracer_service
+  if ! start_ocr_service; then
+    if [[ "$ALLOW_DEGRADED_START" != "1" ]]; then
+      return 1
+    fi
+    printf '%-20s unavailable (minimal/degraded mode)\n' "ocr-paddle"
+  fi
+  if ! start_plottracer_service; then
+    if [[ "$ALLOW_DEGRADED_START" != "1" ]]; then
+      return 1
+    fi
+    printf '%-20s unavailable (minimal/degraded mode)\n' "plottracer"
+  fi
   start_mcp literature 8106
   start_mcp property 8107
   start_mcp structure 8108

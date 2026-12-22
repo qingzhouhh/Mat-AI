@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,10 @@ def main() -> None:
         "--model",
         type=Path,
         default=Path(
-            "/root/autodl-tmp/local-llama/models/Qwen3-Embedding-0.6B"
+            os.environ.get(
+                "MATERIAL_AGENT_EMBEDDING_MODEL",
+                str(ROOT / "models" / "Qwen3-Embedding-0.6B"),
+            )
         ),
     )
     parser.add_argument(

@@ -8,6 +8,7 @@ import csv
 import base64
 import json
 import re
+import os
 import socket
 import subprocess
 import sys
@@ -23,8 +24,15 @@ from matcurvs_patch.lite_engine import detect_plot_area
 from matcurvs_patch.inference_runtime import MODEL_INFERENCE_LOCK
 from agent.service_queue import service_slot
 
-DEFAULT_PLOTTRACER = "/root/autodl-tmp/mat-ai/tools-bin/plottracer"
-DEFAULT_AXIS_CHECKPOINT = "/root/autodl-tmp/local-llama/models/axisLine.pt"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PLOTTRACER = os.environ.get(
+    "PLOTTRACER_BIN",
+    str(PROJECT_ROOT / "bin" / "plottracer"),
+)
+DEFAULT_AXIS_CHECKPOINT = os.environ.get(
+    "MATCURVS_AXIS_CHECKPOINT",
+    str(PROJECT_ROOT / "models" / "axisLine.pt"),
+)
 RASTER_PIXEL_OFFSET = 1.0
 _CPU_AXIS_YOLO_MODELS: dict[str, object] = {}
 

@@ -56,8 +56,6 @@ OPERATION_RESOURCES = {
     "agent.batch": "model",
     "literature.search": "gpu",
     "model.finetune": "gpu",
-    "model.centerline.train": "gpu",
-    "model.centerline.evaluate": "gpu",
     "model.instance.dataset.build": "cpu",
     "model.instance.review_queue.build": "cpu",
     "model.instance.auxiliary.train": "gpu",
@@ -150,12 +148,6 @@ JOB_POLICIES = {
     "model.finetune": JobPolicy(
         21600, stale_after_seconds=3600
     ),
-    "model.centerline.train": JobPolicy(
-        28800, stale_after_seconds=3600
-    ),
-    "model.centerline.evaluate": JobPolicy(
-        1800, stale_after_seconds=600
-    ),
     "model.instance.dataset.build": JobPolicy(1800),
     "model.instance.review_queue.build": JobPolicy(900),
     "model.instance.auxiliary.train": JobPolicy(
@@ -209,8 +201,6 @@ KNOWN_OPERATIONS = frozenset({
     "document.extract",
     "literature.search",
     "model.finetune",
-    "model.centerline.train",
-    "model.centerline.evaluate",
     "model.instance.dataset.build",
     "model.instance.review_queue.build",
     "model.instance.auxiliary.train",

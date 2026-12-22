@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import random
 import sys
 import time
@@ -21,9 +22,11 @@ from sklearn.preprocessing import StandardScaler
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 
 ROOT = Path(__file__).resolve().parents[1]
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(MATCURVS_SRC))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+ensure_matcurvs_import_path()
 
 import segmentation_models_pytorch as smp  # noqa: E402
 
@@ -537,7 +540,12 @@ def main():
     parser.add_argument(
         "--data-root",
         type=Path,
-        default=Path("/root/autodl-tmp/matcurvs/datasets/matcurvs/train/l1"),
+        default=Path(
+            os.environ.get(
+                "MATCURVS_DATA_ROOT",
+                str(ROOT / "data" / "matcurvs_l1"),
+            )
+        ),
     )
     parser.add_argument(
         "--output",

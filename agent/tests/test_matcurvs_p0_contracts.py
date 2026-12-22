@@ -774,7 +774,7 @@ def test_isolated_cache_namespace_disables_global_count_cache(
 
 def test_plottracer_quality_requires_count_points_and_coverage() -> None:
     image = (
-        "/root/autodl-tmp/matcurvs/datasets/matcurvs/train/l1/images/"
+        "/tmp/matcurvs_l1/images/"
         "00d86d25771a672c3247badbeeda4e07fa8b644cd552780d082eae9db93396fb_1.jpg"
     )
     extracted = {

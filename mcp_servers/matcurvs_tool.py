@@ -133,7 +133,7 @@ DEFAULT_CFG: dict[str, Any] = {
         ROOT / "data" / "models" / "curve_connection_scorer_v1.json"
     ),
     "use_plottracer": True,
-    "plottracer_bin": "/root/autodl-tmp/mat-ai/tools-bin/plottracer",
+    "plottracer_bin": str(ROOT / "bin" / "plottracer"),
     "plottracer_service_socket": str(
         ROOT / "data" / "runtime" / "plottracer.sock"
     ),
@@ -159,28 +159,28 @@ DEFAULT_CFG: dict[str, Any] = {
     "instance_router_foreground_threshold": 0.7,
     "instance_router_score_margin": 0.27,
     "instance_router_min_precision": 0.45,
-    "axis_checkpoint": "/root/autodl-tmp/local-llama/models/axisLine.pt",
-    "legend_checkpoint": "/root/autodl-tmp/local-llama/models/legend.pt",
+    "axis_checkpoint": str(ROOT / "models" / "axisLine.pt"),
+    "legend_checkpoint": str(ROOT / "models" / "legend.pt"),
     "use_legend_mask": True,
     "legend_mask_confidence": 0.3,
     "use_marker_hints": False,
     "official_hybrid_enabled": False,
     "official_hybrid_max_foreground_fraction": 0.08,
-    "rapid_ocr_python": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python",
+    "rapid_ocr_python": str(ROOT / ".venv-plottracer" / "bin" / "python"),
     "rapid_ocr_script": str(ROOT / "scripts" / "rapid_ocr_json.py"),
-    "paddle_ocr_python": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+    "paddle_ocr_python": str(ROOT / ".venv-paddle" / "bin" / "python"),
     "paddle_ocr_script": str(ROOT / "scripts" / "calibrate_axis_ocr.py"),
     "paddle_ocr_det_model": "PP-OCRv5_server_det",
     "paddle_ocr_rec_model": "PP-OCRv5_server_rec",
-    "paddle_ocr_cache_home": "/root/autodl-tmp/mat-ai/cache/paddlex",
+    "paddle_ocr_cache_home": str(ROOT / "data" / "cache" / "paddlex"),
     "paddle_ocr_service_socket": str(
         ROOT / "data" / "runtime" / "ocr-paddle.sock"
     ),
     "use_postprocess": True,
     "fallback": "analyze_xrd_image",
     "vision_models": {
-        "qwen3-vl-4b": "/root/autodl-tmp/local-llama/models/Qwen3-VL-4B-Instruct",
-        "qwen2.5-vl-7b": "/root/autodl-tmp/local-llama/models/Qwen2.5-VL-7B-Instruct",
+        "qwen3-vl-4b": str(ROOT / "models" / "Qwen3-VL-4B-Instruct"),
+        "qwen2.5-vl-7b": str(ROOT / "models" / "Qwen2.5-VL-7B-Instruct"),
     },
     "count_primary_model": "qwen2.5-vl-7b",
     "count_verifier_model": "qwen3-vl-4b",
@@ -18166,7 +18166,7 @@ def _degrade(params: dict, reason: str, cfg: dict[str, Any], attempts: int,
 
             plottracer_binary = cfg.get(
                 "plottracer_bin",
-                "/root/autodl-tmp/mat-ai/tools-bin/plottracer",
+                str(ROOT / "bin" / "plottracer"),
             )
             plottracer_mode = "automatic_axis"
             plot_area = None

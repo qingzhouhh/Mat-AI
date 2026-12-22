@@ -99,7 +99,7 @@ class ApiErrorHandlingTests(unittest.TestCase):
         with mock.patch.object(
             api_module,
             "get_job",
-            side_effect=RuntimeError("secret path /root/private"),
+            side_effect=RuntimeError("secret path /private/sensitive"),
         ):
             response = self._get_job()
 
@@ -108,7 +108,7 @@ class ApiErrorHandlingTests(unittest.TestCase):
         self.assertEqual(payload["detail"], "internal_server_error")
         self.assertEqual(payload["error_code"], "unhandled_exception")
         self.assertFalse(payload["retryable"])
-        self.assertNotIn("/root/private", response.text)
+        self.assertNotIn("/private/sensitive", response.text)
         self.assertEqual(
             response.headers["x-request-id"],
             payload["request_id"],

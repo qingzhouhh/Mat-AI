@@ -23,6 +23,7 @@ def _load_release_check():
 def test_release_security_baseline_files_exist() -> None:
     for relative in (
         "LICENSE",
+        "AGENTS.md",
         "SECURITY.md",
         "THIRD_PARTY_NOTICES.md",
         ".github/workflows/ci.yml",

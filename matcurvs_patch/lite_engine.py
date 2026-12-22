@@ -3,7 +3,7 @@
 为什么存在：MatCurvs 官方仓库是 code-only release，四个 checkpoint
 （YOLO x3 + Mask2Former）全部标注 "not included"，公开渠道拿不到权重。
 本引擎用确定性 CV 复现其推理管线的核心四步，用于：
-  - 面试演示：无 GPU、无权重、无网络也能从论文图表提取曲线坐标
+  - 离线演示：无 GPU、无权重、无网络也能从论文图表提取曲线坐标
   - 工程对比：与 matcurvs_tool.py 的真实/降级链形成三级策略
 
 管线（对齐 MatDeplot 的 paper config）：

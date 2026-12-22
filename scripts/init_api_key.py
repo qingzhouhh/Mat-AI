@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         "--env-file",
         default=str(ROOT / "data/runtime/security.env"),
     )
-    parser.add_argument("--user", default="interview-demo")
+    parser.add_argument("--user", default="local-demo")
     parser.add_argument("--role", default="user")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)

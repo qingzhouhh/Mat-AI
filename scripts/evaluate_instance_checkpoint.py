@@ -11,9 +11,11 @@ from pathlib import Path
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(MATCURVS_SRC))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+ensure_matcurvs_import_path()
 
 from matcurvs_patch.embedding_model import (  # noqa: E402
     IndependentEmbeddingCenterlineModel,

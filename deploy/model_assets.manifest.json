@@ -1,0 +1,342 @@
+{
+  "schema_version": "materials-agent/model-assets/v1",
+  "policy": {
+    "repository_rule": "Model weights are external deployment assets and are never committed to the Git source repository.",
+    "resolution_rule": "Use the first existing project-relative path, then verify size and SHA-256 when a digest is recorded.",
+    "availability_rule": "A missing, mismatched, or unreadable asset must be reported as unavailable or degraded; it must not be replaced by fabricated output."
+  },
+  "profiles": {
+    "chat": {
+      "description": "Local text model for Agent planning and conversation"
+    },
+    "full_demo": {
+      "description": "Local vision, hybrid chart extraction, coordinate detection, and ranking assets"
+    },
+    "rag": {
+      "description": "Optional dense embedding and reranking assets for local literature search"
+    }
+  },
+  "assets": [
+    {
+      "id": "chat-qwen3-14b-q4-k-m",
+      "role": "Chat and planning LLM",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-14B-GGUF",
+        "revision": "unrecorded-local-snapshot",
+        "artifacts": [
+          "Qwen3-14B-Q4_K_M.gguf"
+        ]
+      },
+      "paths": [
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ],
+      "bytes": 9001752960,
+      "sha256": null,
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Pin the upstream revision and review the model card and license before public redistribution."
+      },
+      "profiles": [
+        "chat",
+        "full_demo"
+      ],
+      "runtime": "llama-server OpenAI-compatible endpoint",
+      "distribution": {
+        "in_git": false,
+        "recommended": "download-from-upstream-or-object-storage"
+      },
+      "fallback": "chat=unavailable; deterministic tools remain usable"
+    },
+    {
+      "id": "vision-qwen3-vl-4b",
+      "role": "Curve counting, panel classification, and visual verification",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-VL-4B-Instruct",
+        "revision": "unrecorded-local-snapshot"
+      },
+      "paths": [
+        "models/Qwen3-VL-4B-Instruct"
+      ],
+      "bytes": null,
+      "sha256": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "Transformers on a healthy accelerator with explicit CPU fallback",
+      "distribution": {
+        "in_git": false,
+        "recommended": "download-from-upstream-or-object-storage"
+      },
+      "fallback": "visual model stage degrades; deterministic extraction remains available"
+    },
+    {
+      "id": "vision-qwen2-5-vl-7b",
+      "role": "Higher-quality curve counting and visual verification",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "revision": "unrecorded-local-snapshot"
+      },
+      "paths": [
+        "models/Qwen2.5-VL-7B-Instruct"
+      ],
+      "bytes": null,
+      "sha256": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "Transformers on a healthy accelerator; higher memory footprint than the 4B model",
+      "distribution": {
+        "in_git": false,
+        "recommended": "download-from-upstream-or-object-storage"
+      },
+      "fallback": "visual model stage degrades; use the lighter visual model or deterministic extraction when available"
+    },
+    {
+      "id": "rag-qwen3-embedding-0-6b",
+      "role": "Dense semantic embedding for local literature retrieval",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "unrecorded-local-snapshot"
+      },
+      "paths": [
+        "models/Qwen3-Embedding-0.6B"
+      ],
+      "bytes": null,
+      "sha256": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision."
+      },
+      "profiles": [
+        "rag"
+      ],
+      "runtime": "Transformers sentence-embedding inference",
+      "distribution": {
+        "in_git": false,
+        "recommended": "download-from-upstream-or-object-storage"
+      },
+      "fallback": "BM25-only retrieval with an explicit degraded reason"
+    },
+    {
+      "id": "rag-bge-reranker-v2-m3",
+      "role": "Cross-encoder reranking for local literature retrieval",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "BAAI/bge-reranker-v2-m3",
+        "revision": "unrecorded-local-snapshot"
+      },
+      "paths": [
+        "models/BAAI-bge-reranker-v2-m3"
+      ],
+      "bytes": null,
+      "sha256": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision."
+      },
+      "profiles": [
+        "rag"
+      ],
+      "runtime": "Transformers sequence-classification reranker",
+      "distribution": {
+        "in_git": false,
+        "recommended": "download-from-upstream-or-object-storage"
+      },
+      "fallback": "BM25-only retrieval with an explicit degraded reason"
+    },
+    {
+      "id": "matcurvs-axis-yolo",
+      "role": "Axis and plot-box detector",
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "repository": "https://github.com/yinliang420/matcurvs",
+        "manifest_artifact": "axis_yolo11_best.pt",
+        "matching_sha256_in_upstream_manifest": true
+      },
+      "paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ],
+      "bytes": 114394713,
+      "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "The MatCurvs source code is MIT, but the published model manifest marks weights as separate artifacts. Confirm acquisition and redistribution terms before publishing the weight."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "CPU-pinned small-object detector",
+      "distribution": {
+        "in_git": false,
+        "recommended": "approved-upstream-download-or-release-asset-after-license-review"
+      },
+      "fallback": "local plot-area and OCR fallback with explicit source metadata"
+    },
+    {
+      "id": "matcurvs-legend-yolo",
+      "role": "Legend detector",
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "repository": "https://github.com/yinliang420/matcurvs",
+        "manifest_artifact": "legend_yolo11_best.pt",
+        "matching_sha256_in_upstream_manifest": true
+      },
+      "paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ],
+      "bytes": 114417241,
+      "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "The MatCurvs source code is MIT, but the published model manifest marks weights as separate artifacts. Confirm acquisition and redistribution terms before publishing the weight."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "CPU-pinned small-object detector",
+      "distribution": {
+        "in_git": false,
+        "recommended": "approved-upstream-download-or-release-asset-after-license-review"
+      },
+      "fallback": "legend binding remains unconfirmed and review is requested"
+    },
+    {
+      "id": "project-foreground-hybrid",
+      "role": "Foreground segmentation candidate for the guarded hybrid path",
+      "source": {
+        "kind": "project-trained-checkpoint",
+        "training_run": "l1_foreground_20261210",
+        "checkpoint": "mask2foremer_l1_q12_d3_h256_best.pt"
+      },
+      "paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ],
+      "bytes": 301236691,
+      "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before release."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "PyTorch checkpoint used only when the guarded hybrid branch is available",
+      "distribution": {
+        "in_git": false,
+        "recommended": "private-object-storage-or-release-asset-after-license-review"
+      },
+      "fallback": "Plottracer or lightweight deterministic extraction; official hybrid is not claimed"
+    },
+    {
+      "id": "project-instance-router",
+      "role": "Instance candidate checkpoint for the ink-support router",
+      "source": {
+        "kind": "project-trained-checkpoint",
+        "training_run": "embedding_mix725_v2_1e",
+        "checkpoint": "embedding_best.pt"
+      },
+      "paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ],
+      "bytes": 238237843,
+      "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before release."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "Optional candidate generator guarded by deterministic ink-support scoring",
+      "distribution": {
+        "in_git": false,
+        "recommended": "private-object-storage-or-release-asset-after-license-review"
+      },
+      "fallback": "Keep the baseline candidate whenever the candidate score is below threshold or errors"
+    },
+    {
+      "id": "evidence-fusion-ranker-v3",
+      "role": "Small linear evidence-ranking model",
+      "source": {
+        "kind": "project-trained-json-model",
+        "training_provenance": "private-research-run-not-in-public-source-tree"
+      },
+      "paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ],
+      "bytes": 6232,
+      "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "JSON-loaded deterministic linear scorer",
+      "distribution": {
+        "in_git": false,
+        "recommended": "release-asset-or-versioned-source-after-provenance-review"
+      },
+      "fallback": "Caller uses built-in rule weights and records the missing model"
+    },
+    {
+      "id": "curve-connection-scorer-v1",
+      "role": "Small linear trajectory-connection scorer",
+      "source": {
+        "kind": "project-trained-json-model",
+        "training_provenance": "private-research-run-not-in-public-source-tree"
+      },
+      "paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ],
+      "bytes": 1832,
+      "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "JSON-loaded deterministic trajectory scorer",
+      "distribution": {
+        "in_git": false,
+        "recommended": "release-asset-or-versioned-source-after-provenance-review"
+      },
+      "fallback": "Caller uses deterministic default connection costs"
+    }
+  ],
+  "not_bundled": [
+    {
+      "id": "official-matcurvs-foreground",
+      "role": "Original official foreground checkpoint referenced by the paper",
+      "artifact": "mask2foremer_q12_d3_h256_best.pt",
+      "sha256": "847aba64be1507c9061c98756d396721a8ff1e47f0d1a9bac41e3af02eee17a9",
+      "availability": "Not included in the public MatCurvs code repository; do not claim official reproduction without a licensed copy."
+    },
+    {
+      "id": "official-matcurvs-subfigure",
+      "role": "Original official subfigure detector referenced by the paper",
+      "artifact": "subfigure_yolo11x_best.pt",
+      "sha256": "ae40f5e7fab0a10d8b56537e301f90ff81b3204ebd2535359f00b5d98cb37742",
+      "availability": "Not included in the public MatCurvs code repository; the current route uses caption and axis-box heuristics instead."
+    }
+  ]
+}

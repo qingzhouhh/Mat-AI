@@ -4,9 +4,7 @@ MatCurvs produces coordinates and peak candidates first. The deterministic
 `ChartAnalyzer` then dispatches to the `agent/analyzers/` family modules and
 returns a unified `family_analysis` contract. It does not generate the same
 generic paragraph for every chart. Full input requirements, refusals and
-limits are in [MATERIALS_ANALYSIS_CONTRACT.md](MATERIALS_ANALYSIS_CONTRACT.md);
-the 2026-12-20 implementation and evaluation record is in
-[SEVEN_RESEARCH_IMPROVEMENTS_20261220.md](SEVEN_RESEARCH_IMPROVEMENTS_20261220.md).
+limits are in [MATERIALS_ANALYSIS_CONTRACT.md](MATERIALS_ANALYSIS_CONTRACT.md).
 
 | Family | Deterministic output | Explicit boundary |
 | --- | --- | --- |

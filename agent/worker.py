@@ -54,6 +54,37 @@ PERSISTENT_AGENT_OPERATIONS = frozenset(
 )
 
 
+def _matcurvs_root() -> Path:
+    """Resolve the optional external MatCurvs research-data root."""
+    for name in ("MATCURVS_ROOT", "MATCURVS_DATA_ROOT"):
+        raw = os.environ.get(name, "").strip()
+        if raw:
+            return Path(raw).expanduser()
+    return ROOT / "data" / "matcurvs"
+
+
+def _matcurvs_l1_root() -> Path:
+    """Resolve the L1 dataset root used by protected training operations."""
+    raw = os.environ.get("MATCURVS_DATA_ROOT", "").strip()
+    if raw:
+        return Path(raw).expanduser()
+    base = os.environ.get("MATCURVS_ROOT", "").strip()
+    root = Path(base).expanduser() if base else ROOT / "data" / "matcurvs"
+    return root / "datasets" / "matcurvs" / "train" / "l1"
+
+
+def _matcurvs_input_roots() -> tuple[Path, ...]:
+    roots = [ROOT / "data", _matcurvs_root()]
+    unique: list[Path] = []
+    seen: set[str] = set()
+    for root in roots:
+        key = str(root)
+        if key not in seen:
+            seen.add(key)
+            unique.append(root)
+    return tuple(unique)
+
+
 def _json_safe(payload: dict[str, Any]) -> dict[str, Any]:
     """Keep tool responses serializable by the durable SQLite store."""
     serializable = json.loads(json.dumps(payload, ensure_ascii=False, default=str))
@@ -1497,8 +1528,7 @@ def _quality_attribute(
     )
     allowed_inputs = (
         ROOT / "eval",
-        ROOT / "data",
-        Path("/root/autodl-tmp/matcurvs"),
+        *_matcurvs_input_roots(),
     )
     plottracer = _operator_path(
         input_payload["plottracer"], roots=allowed_inputs, must_exist=True
@@ -1538,7 +1568,7 @@ def _mine_mn_pseudo(
     input_payload: dict[str, Any],
     job: dict[str, Any],
 ) -> dict[str, Any]:
-    allowed_inputs = (ROOT / "data", Path("/root/autodl-tmp/matcurvs"))
+    allowed_inputs = _matcurvs_input_roots()
     batch_root = _operator_path(
         input_payload["batch_root"], roots=allowed_inputs, must_exist=True
     )
@@ -1590,7 +1620,7 @@ def _finetune_foreground(
     job: dict[str, Any],
 ) -> dict[str, Any]:
     training_root = ROOT / "training_runs"
-    matcurvs_root = Path("/root/autodl-tmp/matcurvs")
+    matcurvs_root = _matcurvs_root()
     output = _operator_path(
         input_payload["output"],
         roots=(training_root,),
@@ -1608,9 +1638,9 @@ def _finetune_foreground(
     data_root = _operator_path(
         input_payload.get(
             "data_root",
-            matcurvs_root / "datasets/matcurvs/train/l1",
+            _matcurvs_l1_root(),
         ),
-        roots=(matcurvs_root,),
+        roots=_matcurvs_input_roots(),
         must_exist=True,
     )
     synthetic_dirs = input_payload.get("synthetic_dirs", [])
@@ -1705,9 +1735,9 @@ def _build_instance_dataset(
     data_root = _operator_path(
         input_payload.get(
             "data_root",
-            "/root/autodl-tmp/matcurvs/datasets/matcurvs/train/l1",
+            _matcurvs_l1_root(),
         ),
-        roots=(Path("/root/autodl-tmp/matcurvs"),),
+        roots=_matcurvs_input_roots(),
         must_exist=True,
     )
     result = _run_script([
@@ -1738,7 +1768,7 @@ def _train_instance_embedding(
 ) -> dict[str, Any]:
     training_root = ROOT / "training_runs"
     dataset_root = ROOT / "data/model_datasets"
-    matcurvs_root = Path("/root/autodl-tmp/matcurvs")
+    matcurvs_root = _matcurvs_root()
     output = _operator_path(
         input_payload["output"], roots=(training_root,)
     )
@@ -1952,169 +1982,6 @@ def _build_union_dataset(
     return result
 
 
-def _train_centerline(
-    input_payload: dict[str, Any],
-    job: dict[str, Any],
-) -> dict[str, Any]:
-    training_root = ROOT / "training_runs"
-    dataset_root = ROOT / "data/model_datasets"
-    synthetic_root = Path("/root/autodl-tmp/matcurvs/synthetic")
-    output = _operator_path(
-        input_payload.get(
-            "output",
-            f"training_runs/centerline_{job['job_id']}",
-        ),
-        roots=(training_root,),
-    )
-    init_checkpoint = _operator_path(
-        input_payload["init_checkpoint"],
-        roots=(training_root,),
-        must_exist=True,
-    )
-    synthetic_dirs = input_payload.get("synthetic_dirs", [])
-    if not isinstance(synthetic_dirs, list) or not synthetic_dirs:
-        raise ValueError("synthetic_dirs must be a non-empty list")
-    resolved_synthetic = [
-        _operator_path(value, roots=(synthetic_root,), must_exist=True)
-        for value in synthetic_dirs[:16]
-    ]
-    arguments = [
-        "scripts/train_l1_centerline.py",
-        "--init-checkpoint",
-        str(init_checkpoint),
-        "--output",
-        str(output),
-        "--architecture",
-        "highres",
-        "--epochs",
-        str(_bounded_int(input_payload.get("epochs"), 6, 1, 30)),
-        "--patience",
-        str(_bounded_int(input_payload.get("patience"), 2, 1, 10)),
-        "--min-epochs",
-        str(_bounded_int(input_payload.get("min_epochs"), 2, 1, 30)),
-        "--batch-size",
-        str(_bounded_int(input_payload.get("batch_size"), 2, 1, 8)),
-        "--image-size",
-        str(_bounded_int(input_payload.get("image_size"), 640, 320, 1024)),
-        "--workers",
-        str(_bounded_int(input_payload.get("workers"), 4, 0, 16)),
-        "--real-repeats",
-        str(_bounded_int(input_payload.get("real_repeats"), 8, 1, 32)),
-        "--eval-tolerance-px",
-        str(max(1.0, min(5.0, float(input_payload.get(
-            "eval_tolerance_px", 2.0
-        ))))),
-        "--lr",
-        str(max(1e-5, min(2e-3, float(input_payload.get("lr", 5e-4))))),
-        "--seed",
-        str(_bounded_int(input_payload.get("seed"), 42, 0, 2**31 - 1)),
-    ]
-    for synthetic_dir in resolved_synthetic:
-        arguments.extend(["--synthetic-dir", str(synthetic_dir)])
-    extra_manifests = input_payload.get("extra_train_manifests", [])
-    if not isinstance(extra_manifests, list):
-        raise ValueError("extra_train_manifests must be a list")
-    for value in extra_manifests[:16]:
-        manifest = _operator_path(
-            value,
-            roots=(dataset_root,),
-            must_exist=True,
-        )
-        if "l2" in str(value).lower() or "l2" in manifest.name.lower():
-            raise ValueError("l2_benchmark_training_forbidden")
-        arguments.extend(["--extra-train-manifest", str(manifest)])
-    result = _run_script(
-        arguments,
-        timeout_seconds=get_job_policy(
-            "model.centerline.train"
-        ).timeout_seconds,
-    )
-    metrics_file = output / "metrics.csv"
-    best_checkpoint = output / "centerline_best.pt"
-    rows = []
-    if metrics_file.is_file():
-        import csv
-
-        with metrics_file.open(newline="", encoding="utf-8") as handle:
-            rows = list(csv.DictReader(handle))
-    if not rows:
-        raise RuntimeError("centerline training produced no metrics")
-    best = max(
-        rows,
-        key=lambda row: (
-            float(row.get("centerline_f1") or 0),
-            -float(row.get("centerline_chamfer_px") or float("inf")),
-        ),
-    )
-    result.update({
-        "output_dir": str(output),
-        "metrics_file": str(metrics_file),
-        "best_checkpoint": str(best_checkpoint),
-        "epochs_completed": len(rows),
-        "best_metrics": best,
-        "data_policy": {
-            "l2_training": False,
-            "validation": "L1 article-disjoint 20-panel split",
-            "hold": "evaluation-only",
-        },
-    })
-    return result
-
-
-def _evaluate_centerline(
-    input_payload: dict[str, Any],
-    job: dict[str, Any],
-) -> dict[str, Any]:
-    training_root = ROOT / "training_runs"
-    centerline_checkpoint = _operator_path(
-        input_payload["centerline_checkpoint"],
-        roots=(training_root,),
-        must_exist=True,
-    )
-    embedding_checkpoint = _operator_path(
-        input_payload["embedding_checkpoint"],
-        roots=(training_root,),
-        must_exist=True,
-    )
-    manifest = _operator_path(
-        input_payload["manifest"],
-        roots=(ROOT / "data/model_datasets",),
-        must_exist=True,
-    )
-    output = _operator_path(
-        input_payload.get(
-            "output",
-            f"eval/model_evals/centerline_{job['job_id']}.json",
-        ),
-        roots=(ROOT / "eval/model_evals",),
-    )
-    thresholds = str(input_payload.get(
-        "thresholds", "0.2,0.3,0.4,0.5,0.6"
-    ))
-    result = _run_script([
-        "scripts/evaluate_centerline_tracer.py",
-        "--manifest",
-        str(manifest),
-        "--centerline-checkpoint",
-        str(centerline_checkpoint),
-        "--embedding-checkpoint",
-        str(embedding_checkpoint),
-        "--output",
-        str(output),
-        "--thresholds",
-        thresholds,
-    ], timeout_seconds=get_job_policy(
-        "model.centerline.evaluate"
-    ).timeout_seconds)
-    payload = json.loads(output.read_text(encoding="utf-8"))
-    result.update({
-        "output_file": str(output),
-        "best_lr05": payload.get("best_lr05"),
-        "results": payload.get("results"),
-    })
-    return result
-
-
 def _build_instance_review_queue(
     input_payload: dict[str, Any],
     job: dict[str, Any],
@@ -2155,7 +2022,7 @@ def _train_instance_auxiliary(
 ) -> dict[str, Any]:
     dataset_root = ROOT / "data/model_datasets"
     training_root = ROOT / "training_runs"
-    synthetic_root = Path("/root/autodl-tmp/matcurvs/synthetic")
+    synthetic_root = _matcurvs_root() / "synthetic"
     train_manifest = _operator_path(
         input_payload["train_manifest"],
         roots=(dataset_root,),
@@ -3091,8 +2958,6 @@ HANDLERS: dict[str, Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]]] 
     "quality.attribute": _quality_attribute,
     "pseudo.mn.mine": _mine_mn_pseudo,
     "model.finetune": _finetune_foreground,
-    "model.centerline.train": _train_centerline,
-    "model.centerline.evaluate": _evaluate_centerline,
     "model.instance.review_queue.build": _build_instance_review_queue,
     "model.instance.auxiliary.train": _train_instance_auxiliary,
     "model.candidate.router.train": _train_candidate_router,

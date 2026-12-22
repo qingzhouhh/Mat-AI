@@ -12,7 +12,7 @@
 
 - 本仓库不包含 Qwen、Qwen-VL、PaddleOCR、Axis/Legend/MatCurvs checkpoint 等模型权重。公开或部署时应从官方来源获取，并遵守对应模型许可证。
 - `data/`、`training_runs/`、`eval/`、`dist/`、`blobs/` 中的训练数据、COD 派生资产、评测产物和缓存不进入公开仓库。
-- 本地 COD 资产审计见 `docs/COD_RAW_ASSET_AUDIT_20261220.md`。在补齐上游许可证、版本和引用信息前，不应再分发这些数据或把它们作为已审核生产物相库。
+- 当前公开仓库不包含 COD 派生资产。在补齐上游许可证、固定版本和引用信息前，不应再分发这些数据，也不应把它们作为已审核生产物相库。
 
 ## 引用与免责声明
 

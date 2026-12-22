@@ -818,7 +818,7 @@ def test_image_answer_formatter_groups_scientific_sections_without_rewriting() -
 def test_pdf_search_query_removes_paths_and_generic_instructions() -> None:
     prompt = (
         "简要总结一下这个pdf，并提取pdf中的曲线，验证合理性\n"
-        "附件路径：/root/autodl-tmp/mat-ai/projects/material-agent/"
+        "附件路径：/workspace/Mat-AI/"
         "data/uploads/web-chat-user/upload_fixture.pdf"
     )
     query = MaterialsAgent._pdf_search_query(prompt)

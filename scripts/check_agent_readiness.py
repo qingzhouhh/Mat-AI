@@ -32,6 +32,14 @@ def _health(url: str) -> dict:
         return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _resolve_runtime_path(value: object) -> Path | None:
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
 def main() -> None:
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     checks = []
@@ -114,36 +122,49 @@ def main() -> None:
         ("axis-checkpoint", "axis_checkpoint"),
         ("legend-checkpoint", "legend_checkpoint"),
     ):
-        path = Path(str(matcurvs.get(key, "")))
+        path = _resolve_runtime_path(matcurvs.get(key, ""))
         checks.append({
             "name": name,
-            "ok": path.is_file(),
-            "path": str(path),
+            "ok": bool(path and path.is_file()),
+            "path": str(path) if path else "",
         })
-    for name, path in (
+    vision_models = matcurvs.get("vision_models") or {}
+    if not isinstance(vision_models, dict):
+        vision_models = {}
+    for name, value in (
         (
             "qwen3-vl",
-            Path("/root/autodl-tmp/local-llama/models/Qwen3-VL-4B-Instruct"),
+            vision_models.get("qwen3-vl-4b")
+            or "",
         ),
         (
             "qwen2.5-vl",
-            Path("/root/autodl-tmp/local-llama/models/Qwen2.5-VL-7B-Instruct"),
+            vision_models.get("qwen2.5-vl-7b")
+            or "",
         ),
         (
             "embedding",
-            Path(config.get("retrieval", {}).get("embedding_model", "")),
+            config.get("retrieval", {}).get("embedding_model", ""),
         ),
         (
             "reranker",
-            Path(config.get("retrieval", {}).get("reranker_model", "")),
+            config.get("retrieval", {}).get("reranker_model", ""),
         ),
     ):
-        index = path / "model.safetensors.index.json"
-        config_file = path / "config.json"
+        path = _resolve_runtime_path(value)
+        index = path / "model.safetensors.index.json" if path else None
+        config_file = path / "config.json" if path else None
         checks.append({
             "name": f"model:{name}",
-            "ok": path.is_dir() and (index.is_file() or config_file.is_file()),
-            "path": str(path),
+            "ok": bool(
+                path
+                and path.is_dir()
+                and (
+                    (index and index.is_file())
+                    or (config_file and config_file.is_file())
+                )
+            ),
+            "path": str(path) if path else "",
         })
 
     context = TaskContext(

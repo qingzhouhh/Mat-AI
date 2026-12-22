@@ -4,6 +4,7 @@
 # VLM 计数。
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -13,6 +14,16 @@ import numpy as np
 from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path
 
 ensure_matcurvs_import_path()
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_AXIS_CHECKPOINT = os.environ.get(
+    "MATCURVS_AXIS_CHECKPOINT",
+    str(ROOT / "models" / "axisLine.pt"),
+)
+DEFAULT_LEGEND_CHECKPOINT = os.environ.get(
+    "MATCURVS_LEGEND_CHECKPOINT",
+    str(ROOT / "models" / "legend.pt"),
+)
 
 
 def _axis_box(image, image_path: Path, axis_checkpoint: Path) -> tuple[int, int, int, int]:
@@ -206,8 +217,8 @@ def trace_signals(
 
 def estimate_curve_count(
     image_path: str,
-    axis_checkpoint: str = "/root/autodl-tmp/local-llama/models/axisLine.pt",
-    legend_checkpoint: str = "/root/autodl-tmp/local-llama/models/legend.pt",
+    axis_checkpoint: str = DEFAULT_AXIS_CHECKPOINT,
+    legend_checkpoint: str = DEFAULT_LEGEND_CHECKPOINT,
 ) -> dict:
     path = Path(image_path)
     image = cv2.imread(str(path), cv2.IMREAD_COLOR)

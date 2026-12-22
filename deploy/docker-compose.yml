@@ -28,9 +28,9 @@ services:
       - "127.0.0.1:8090:8090"
     volumes:
       - ../data:/app/data
-      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
-      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
-      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+      - ${MATERIAL_AGENT_TRAINING_RUNS_DIR:-../training_runs}:/app/training_runs:ro
+      - ${MATERIAL_AGENT_MODELS_DIR:-../models}:/app/models:ro
+      - ${MATCURVS_REPO_DIR:-../matcurvs_repo}:/app/matcurvs_repo:ro
 
   agent-worker-cpu:
     build:
@@ -43,9 +43,9 @@ services:
       MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
     volumes:
       - ../data:/app/data
-      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
-      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
-      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+      - ${MATERIAL_AGENT_TRAINING_RUNS_DIR:-../training_runs}:/app/training_runs:ro
+      - ${MATERIAL_AGENT_MODELS_DIR:-../models}:/app/models:ro
+      - ${MATCURVS_REPO_DIR:-../matcurvs_repo}:/app/matcurvs_repo:ro
   agent-worker-gpu:
     build:
       context: ..
@@ -57,9 +57,9 @@ services:
       MATERIALS_PROJECT_API_KEY: ${MATERIALS_PROJECT_API_KEY:-}
     volumes:
       - ../data:/app/data
-      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
-      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
-      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+      - ${MATERIAL_AGENT_TRAINING_RUNS_DIR:-../training_runs}:/app/training_runs:ro
+      - ${MATERIAL_AGENT_MODELS_DIR:-../models}:/app/models:ro
+      - ${MATCURVS_REPO_DIR:-../matcurvs_repo}:/app/matcurvs_repo:ro
     deploy:
       resources:
         reservations:
@@ -92,7 +92,7 @@ services:
       - "127.0.0.1:8104:8104"
     volumes:
       - ../data:/app/data
-      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+      - ${MATCURVS_REPO_DIR:-../matcurvs_repo}:/app/matcurvs_repo:ro
     environment:
       MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
       MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
@@ -107,9 +107,9 @@ services:
       - "127.0.0.1:8105:8105"
     volumes:
       - ../data:/app/data
-      - ../training_runs:/root/autodl-tmp/mat-ai/projects/material-agent/training_runs:ro
-      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
-      - /root/for_SICCAS/Mat-AI/matcurvs:/root/for_SICCAS/Mat-AI/matcurvs:ro
+      - ${MATERIAL_AGENT_TRAINING_RUNS_DIR:-../training_runs}:/app/training_runs:ro
+      - ${MATERIAL_AGENT_MODELS_DIR:-../models}:/app/models:ro
+      - ${MATCURVS_REPO_DIR:-../matcurvs_repo}:/app/matcurvs_repo:ro
     environment:
       MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
       MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}
@@ -145,7 +145,7 @@ services:
       - "127.0.0.1:8107:8107"
     volumes:
       - ../data:/app/data
-      - /root/autodl-tmp/local-llama/models:/root/autodl-tmp/local-llama/models:ro
+      - ${MATERIAL_AGENT_MODELS_DIR:-../models}:/app/models:ro
     environment:
       MATERIAL_AGENT_API_KEY: ${MATERIAL_AGENT_API_KEY:-}
       MATERIAL_AGENT_API_KEYS_JSON: ${MATERIAL_AGENT_API_KEYS_JSON:-}

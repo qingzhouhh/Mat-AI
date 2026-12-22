@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = (
     "LICENSE",
     "README.md",
+    "AGENTS.md",
     "SECURITY.md",
     "THIRD_PARTY_NOTICES.md",
     ".gitignore",

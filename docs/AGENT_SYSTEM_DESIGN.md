@@ -160,7 +160,7 @@ calculates material properties and records evidence.
 
 ## Demo MVP
 
-The interview demo should show four scenarios:
+The reference demo should show four scenarios:
 
 1. Upload a paper, locate Figure N, extract multiple curves and export
    JSON/CSV/XLSX.

@@ -38,8 +38,18 @@ from mcp_servers.curve_tracking_utils import (  # noqa: E402
 )
 
 
-DATA_ROOT = Path("/root/autodl-tmp/matcurvs/datasets/matcurvs/train/l1")
-DEFAULT_BASELINE = ROOT / "eval" / "baselines" / "matcurvs_hold90_locked_baseline_v1.json"
+DATA_ROOT = Path(
+    os.environ.get(
+        "MATCURVS_DATA_ROOT",
+        str(ROOT / "data" / "matcurvs_l1"),
+    )
+)
+DEFAULT_BASELINE = Path(
+    os.environ.get(
+        "MATCURVS_BASELINE",
+        str(ROOT / "eval" / "baselines" / "matcurvs_hold90_locked_baseline_v1.json"),
+    )
+)
 EVALUATOR = ROOT / "scripts" / "evaluate_agent_hybrid_hold90.py"
 
 

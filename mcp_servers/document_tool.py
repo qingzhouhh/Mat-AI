@@ -15,6 +15,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -47,10 +48,25 @@ CAPTION_RE = re.compile(
     r"^\s*(?:Fig(?:ure)?\.?|FIGURE|图)\s*([A-Za-z]?\d+[A-Za-z]?)\s*[.:：]?",
     re.IGNORECASE,
 )
-AXIS_CHECKPOINT = Path("/root/autodl-tmp/local-llama/models/axisLine.pt")
+AXIS_CHECKPOINT = Path(
+    os.environ.get(
+        "MATCURVS_AXIS_CHECKPOINT",
+        str(ROOT / "models" / "axisLine.pt"),
+    )
+)
 DEGRADATION_REASON_RE = re.compile(r"^[a-z][a-z0-9_.:-]{1,79}$")
-DOCLING_BIN = Path("/root/autodl-tmp/docling-venv/bin/docling")
-MINERU_BIN = Path("/root/autodl-tmp/mineru-venv/bin/mineru")
+DOCLING_BIN = Path(
+    os.environ.get(
+        "DOCLING_BIN",
+        str(ROOT / ".venv-docling" / "bin" / "docling"),
+    )
+)
+MINERU_BIN = Path(
+    os.environ.get(
+        "MINERU_BIN",
+        str(ROOT / ".venv-mineru" / "bin" / "mineru"),
+    )
+)
 _PANEL_VLM_LOCK = threading.Lock()
 _PROGRESS_LOCK = threading.Lock()
 _PDF_CURVE_SEMAPHORE = threading.Semaphore(2)

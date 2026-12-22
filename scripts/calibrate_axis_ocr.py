@@ -12,8 +12,17 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
-sys.path.insert(0, str(MATCURVS_SRC))
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+MATCURVS_SRC = ensure_matcurvs_import_path()
+if MATCURVS_SRC is None:
+    raise SystemExit(
+        "MatCurvs source checkout not found; set MATCURVS_ROOT or MATCURVS_REPO_DIR"
+    )
 
 # Avoid matdeplot/__init__.py importing pipeline/OpenAI dependencies that are
 # unrelated to axis calibration. Relative modules still load from __path__.

@@ -1477,7 +1477,7 @@ def dft_interface(formula: str, task: str = "bandgap", functional: str = "PBE") 
     """生成 VASP/DFT 计算任务描述（接口封装，本机不执行）。
 
     真实 DFT 需要：Linux 集群 + VASP 商业授权（或 Quantum ESPRESSO 开源版）。
-    本工具只产出可提交的任务参数模板，供面试讲 tool contract 设计。
+    本工具只产出可提交的任务参数模板，用于验证 tool contract 设计。
     """
     return _ok(
         "dft_interface", {"formula": formula, "task": task, "functional": functional},

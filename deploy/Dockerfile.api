@@ -10,7 +10,7 @@ COPY deploy/requirements-api.txt /tmp/requirements-api.txt
 RUN pip install -r /tmp/requirements-api.txt
 
 COPY agent /app/agent
-COPY config.json /app/config.json
+COPY config.example.json /app/config.json
 COPY deploy /app/deploy
 COPY web /app/web
 

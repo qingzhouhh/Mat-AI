@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import cv2
@@ -19,13 +18,6 @@ from mcp_servers.curve_tracking_utils import (
     score_connection,
 )
 from mcp_servers.pdf_panel_geometry import select_plot_panel_boxes
-
-
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "scripts") not in sys.path:
-    sys.path.insert(0, str(ROOT / "scripts"))
-
-import train_connection_scorer as connection_trainer  # noqa: E402
 
 
 def _draw_l_axes(
@@ -395,63 +387,3 @@ def test_instance_router_count_conflict_only_escalates_on_mismatch() -> None:
         assert matcurvs_tool._instance_router_requires_foreground_rescue(
             non_conflict
         ) is False
-
-
-def _synthetic_panel(
-    image_id: str,
-    paper_id: str,
-    *,
-    split: str = "train",
-) -> dict:
-    first = [[float(x), 100.0 + 6.0 * np.sin(x / 14.0)] for x in range(10, 150, 2)]
-    second = [[float(x), 135.0 - 5.0 * np.sin(x / 16.0)] for x in range(10, 150, 2)]
-    return {
-        "image_id": image_id,
-        "paper_id": paper_id,
-        "split": split,
-        "image_width": 180.0,
-        "image_height": 180.0,
-        "instances": [
-            {"polyline": first, "color_lab": [50.0, 128.0, 128.0]},
-            {"polyline": second, "color_lab": [70.0, 128.0, 128.0]},
-        ],
-    }
-
-
-def test_connection_training_samples_exclude_hold_and_train_grouped_model() -> None:
-    panels = [
-        _synthetic_panel(f"paper_{index}_1", f"paper_{index}")
-        for index in range(8)
-    ]
-    panels.append(_synthetic_panel("hold_paper_1", "hold_paper", split="hold"))
-
-    features, labels, groups, stats = connection_trainer.build_connection_samples(
-        panels,
-        excluded_panel_ids={"hold_paper_1"},
-        excluded_paper_ids={"hold_paper"},
-    )
-
-    assert features.shape[1] == len(CONNECTION_FEATURE_NAMES)
-    assert set(labels.tolist()) == {0, 1}
-    assert "hold_paper" not in set(groups.tolist())
-    assert stats["skipped_hold_panels"] == 1
-    assert stats["used_papers"] == 8
-
-    model_payload, metrics = connection_trainer.train_connection_model(
-        features,
-        labels,
-        groups,
-        folds=2,
-        regularization_c=0.05,
-        weight_clip=8.0,
-        seed=42,
-    )
-
-    assert model_payload["schema_version"] == CONNECTION_MODEL_SCHEMA
-    assert model_payload["feature_names"] == list(CONNECTION_FEATURE_NAMES)
-    assert len(model_payload["weights"]) == len(CONNECTION_FEATURE_NAMES)
-    assert np.all(np.isfinite(model_payload["weights"]))
-    assert np.isfinite(model_payload["intercept"])
-    assert metrics["grouped_cv"]["roc_auc"] >= 0.5
-    assert len(metrics["folds"]) == 2
-

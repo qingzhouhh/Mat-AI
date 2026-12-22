@@ -19,16 +19,18 @@ from scipy.optimize import linear_sum_assignment
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 
 ROOT = Path(__file__).resolve().parents[1]
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(MATCURVS_SRC))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+ensure_matcurvs_import_path()
 
 from matcurvs_patch.centerline_model import HighResolutionCenterlineModel  # noqa: E402
 from matcurvs_patch.embedding_model import (  # noqa: E402
     IndependentEmbeddingCenterlineModel,
 )
 from matdeplot.polyline import mask_to_polyline  # noqa: E402
-from scripts.train_l1_centerline import centerline_loss  # noqa: E402
+from matcurvs_patch.centerline_model import centerline_loss  # noqa: E402
 from scripts.train_l1_foreground import (  # noqa: E402
     MEAN,
     STD,

@@ -14,7 +14,9 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-LEGACY_MATCURVS_ROOT = Path("/root/for_SICCAS/Mat-AI/matcurvs")
+LEGACY_MATCURVS_ROOT = Path(
+    os.environ.get("MATCURVS_LEGACY_ROOT", str(PROJECT_ROOT.parent / "matcurvs"))
+)
 
 
 def _as_path(value: str | os.PathLike[str] | None) -> Path | None:
