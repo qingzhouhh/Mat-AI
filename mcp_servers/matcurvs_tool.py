@@ -133,7 +133,7 @@ DEFAULT_CFG: dict[str, Any] = {
         ROOT / "data" / "models" / "curve_connection_scorer_v1.json"
     ),
     "use_plottracer": True,
-    "plottracer_bin": str(ROOT / "bin" / "plottracer"),
+    "plottracer_bin": str(ROOT / ".venv-plottracer" / "bin" / "plottracer"),
     "plottracer_service_socket": str(
         ROOT / "data" / "runtime" / "plottracer.sock"
     ),
@@ -18166,7 +18166,7 @@ def _degrade(params: dict, reason: str, cfg: dict[str, Any], attempts: int,
 
             plottracer_binary = cfg.get(
                 "plottracer_bin",
-                str(ROOT / "bin" / "plottracer"),
+                str(ROOT / ".venv-plottracer" / "bin" / "plottracer"),
             )
             plottracer_mode = "automatic_axis"
             plot_area = None

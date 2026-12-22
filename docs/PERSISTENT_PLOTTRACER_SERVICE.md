@@ -38,7 +38,7 @@ automatic-first order is preserved.
 
 ## Runtime
 
-`scripts/local_stack.sh` starts and stops `plottracer`, with:
+`./scripts/local_stack.sh` starts and stops `plottracer`, with:
 
 ```text
 data/runtime/pids/plottracer.pid

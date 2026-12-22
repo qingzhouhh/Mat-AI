@@ -14,7 +14,7 @@
 | `generate_codex_mcp_config.py` | 生成项目级 `.codex/config.toml` | `python scripts/generate_codex_mcp_config.py --host 127.0.0.1 --no-auth --output .codex/config.toml` |
 | `demo_cli.py` | 用 CLI 验证文本、图片或 PDF 任务 | `python scripts/demo_cli.py --question "SiO2 的摩尔质量是多少？"` |
 | `pdf_chart_workflow_demo.py` | 验证 PDF Figure、曲线和 Artifact 链路 | `python scripts/pdf_chart_workflow_demo.py --help` |
-| `self_test.py` | 冒烟检查本机配置和核心模块 | `python scripts/self_test.py` |
+| `self_test.py` | clone-safe 冒烟检查；默认验证模型缺失时的 `not_trained` 边界，完整环境可强制要求模型 | `python scripts/self_test.py`、`python scripts/self_test.py --require-models` |
 | `share_studio.sh` / `tunnelmole_daemon.py` | 创建和回收临时公网分享地址 | `./scripts/share_studio.sh share`；地址不是永久域名 |
 
 ## 2. 验收、安全与发布

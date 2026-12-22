@@ -27,7 +27,7 @@ from agent.service_queue import service_slot
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PLOTTRACER = os.environ.get(
     "PLOTTRACER_BIN",
-    str(PROJECT_ROOT / "bin" / "plottracer"),
+    str(PROJECT_ROOT / ".venv-plottracer" / "bin" / "plottracer"),
 )
 DEFAULT_AXIS_CHECKPOINT = os.environ.get(
     "MATCURVS_AXIS_CHECKPOINT",

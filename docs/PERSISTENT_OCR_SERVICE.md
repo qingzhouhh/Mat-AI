@@ -46,9 +46,9 @@ axis and extraction fallback chain.
 ## Start and stop
 
 ```bash
-scripts/local_stack.sh start
-scripts/local_stack.sh status
-scripts/local_stack.sh stop
+./scripts/local_stack.sh start
+./scripts/local_stack.sh status
+./scripts/local_stack.sh stop
 ```
 
 The PID and log are:

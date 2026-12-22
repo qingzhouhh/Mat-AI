@@ -65,7 +65,7 @@
     "evidence_ranker_model": "data/models/evidence_fusion_ranker_v3.json",
     "curve_connection_scorer_model": "data/models/curve_connection_scorer_v1.json",
     "use_plottracer": true,
-    "plottracer_bin": "bin/plottracer",
+    "plottracer_bin": ".venv-plottracer/bin/plottracer",
     "plottracer_service_socket": "data/runtime/plottracer.sock",
     "foreground_checkpoint": "models/mask2foremer_l1_q12_d3_h256_best.pt",
     "foreground_threshold": 0.3,

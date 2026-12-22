@@ -23,6 +23,25 @@ Agent Core 或 Codex MCP 客户端
 
 `matcurvs_repo` 是上游源码 checkout，`matcurvs_patch` 是本项目的生产适配层，`mcp_servers/matcurvs_tool.py` 是对外工具接口。三者不是并列副本；删除外部源码时，轻量/降级链路仍应显式标记，而不能伪装成完整上游能力。完整准备命令和运行链路见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md#73-matcurvs-与-matcurvs_patch-如何一起工作)。
 
+### 0.1 为什么 GitHub 仓库没有完整视觉资产
+
+主仓库采用“源码、清单和验证规则进入 Git，权重与训练资产外置”的发布策略；这不是
+漏传，而是由以下边界决定：
+
+1. `models/`、`training_runs/`、`matcurvs_repo/` 和所有模型后缀均被 `.gitignore`
+   排除，避免权重与数据集进入 Git 历史。
+2. 公开上游 MatCurvs 仓库是 code-only，未提供论文使用的
+   `mask2foremer_q12_d3_h256_best.pt`、`subfigure_yolo11x_best.pt` 与 raw40k 数据；
+   两项官方 checkpoint 在 `deploy/model_assets.manifest.json` 的 `not_bundled` 中登记。
+3. 第三方 checkpoint 与项目训练 checkpoint 的许可证、训练数据来源和再分发权限需要
+   逐项确认；代码许可证不能自动覆盖权重。
+4. 完整权重应通过版本化模型包发布，例如 `matcurvs-visual-assets-vX`，并附固定
+   revision、`SHA256SUMS`、许可证、依赖版本和缺失时的降级说明。
+
+因此，公开仓库可以复现生产适配层、确定性规则、Plottracer/OCR/轻量降级路径和评测
+回归；不能独立提供完整官方视觉演示，也不能宣称复现官方 `45.8%`。取得授权模型包后，
+将文件放入 `models/`，或在外部保存并通过 `config.json` / 环境变量指向实际位置即可。
+
 ## 1. 边界先说明
 
 - 上游 MatCurvs 代码采用 MIT License，但论文使用的完整 checkpoint 和 raw40k 数据没有随 code-only 仓库公开。

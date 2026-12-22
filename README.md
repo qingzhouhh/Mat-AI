@@ -12,7 +12,7 @@ Mat-AI 是一个面向材料科研的多模态 Agent 工作台，用来分析图
 
 Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库、文件解析或视觉追踪能完成的步骤优先交给确定性工具；模型用于任务规划、语义判断和结果组织；证据不足时明确返回 `degraded`、`needs_review` 或 `insufficient_input`。
 
-**快速导航：** [能做什么](#能做什么) · [接入方式](#选择接入方式) · [系统架构](#系统架构) · [本地部署](#快速开始) · [Codex 接入](#codex-接入) · [MCP 工具](#7-个-mcp-server--41-个工具) · [操作指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
+**快速导航：** [能做什么](#能做什么) · [接入方式](#选择接入方式) · [系统架构](#系统架构) · [本地部署](#快速开始) · [安装目录](#01-安装目录总表) · [Codex 接入](#codex-接入) · [MCP 工具](#7-个-mcp-server--41-个工具) · [操作指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
 
 ## 能做什么
 
@@ -161,15 +161,51 @@ Codex / MCP Harness
 
 ### 0. 全新 clone 后还需要准备什么
 
-`git clone` 只会得到源码、配置模板、资产清单、依赖清单和验证脚本。下面的内容**不在 Git 中**，需要使用者按目标自行准备：
+`git clone` 只得到源码、配置模板、资产清单、依赖清单、文档和验证脚本。模型权重、OCR 环境、运行数据不随 Git 分发；安装时请以仓库根目录为基准放到下面这些位置。
 
-```text
-models/                      模型权重、上游 checkpoint、项目训练 checkpoint
-matcurvs_repo/               可选外部 MatCurvs/MatDeplot 源码 checkout
-data/                        本地文献、索引、CIF/相库、上传文件和运行数据
-config.json                  当前机器的模型地址与路径配置
-data/runtime/security.env    API Key 和受控入口凭据
-```
+#### 0.1 安装目录总表
+
+| 路径 | 放什么 | 准备方式 | 进入 Git |
+| --- | --- | --- | --- |
+| `.venv/` | 主 Agent、API、Worker、7 个 MCP Server 的 Python 3.12+ 环境 | 在仓库根目录创建并安装 `deploy/requirements-api.txt`、`deploy/requirements-agent.txt` | 否 |
+| `.venv-paddle/` | PaddleOCR/PP-OCRv5 的隔离 Python 环境 | Python 3.12 创建；见“2.1” | 否 |
+| `.venv-plottracer/` | Plottracer 与 RapidOCR 的隔离 Python 环境 | Linux + Python 3.14 创建；见“2.2” | 否 |
+| `models/` | 对话 GGUF、视觉 VLM、Axis/Legend 权重、项目 checkpoint | 从 Hugging Face、授权模型包、Release 或对象存储下载；见 0.2 | 否 |
+| `training_runs/` | 可选的原始训练目录与 checkpoint 回退路径 | 只有取得项目训练归档时才需要；运行配置优先使用 `models/` | 否 |
+| `data/cache/paddlex/` | PaddleOCR `PP-OCRv5_server_det/rec` 推理缓存 | 首次 OCR 可联网下载，离线节点提前拷贝 | 否 |
+| `data/literature/`、`data/index.json`、`data/semantic_index_qwen3_0.6b/` | 本地静态语料、BM25 索引和可选 dense 索引 | 放入真实语料后运行索引脚本；空库不会被伪造 | 否 |
+| `data/` 其余目录 | 上传文件、输出、artifact、SQLite Job/ELN/Review、日志、socket 与 PID | 服务运行时创建 | 否 |
+| `matcurvs_repo/` | 可选的外部 MatCurvs/MatDeplot 上游源码 checkout | `git clone` 后固定提交；轻量链路缺失时显式降级 | 否 |
+| `config.json` | 本机的模型地址、资源路径、工具参数 | `cp config.example.json config.json` 后按本机修改 | 否 |
+| `data/runtime/security.env` | `api/dual` 模式 API Key 等运行凭据 | `scripts/init_api_key.py` 或其他受控密钥管理生成 | 否 |
+| 系统安装的 `llama-server` 或 `ollama` | 对话模型推理程序；由外部安装，不放进 `models/` | llama.cpp 构建或 Ollama 安装；`config.json` 只填服务 URL | 否 |
+
+`llama-server` 和 Ollama 本身是外部程序，不是仓库文件。`models/` 只保存模型权重、配置和 checkpoint；不要把可执行程序复制进去。
+
+#### 0.2 对话、视觉、OCR 与曲线资产装到哪里
+
+| 能力 | 本地安装位置 | 用途与来源 | 缺失时的行为 |
+| --- | --- | --- | --- |
+| 文本对话与规划（`llama-server`） | `models/Qwen3-14B-Q4_K_M.gguf` | 从 `Qwen/Qwen3-14B-GGUF` 获取，由 `llama-server` 在 `127.0.0.1:8080` 加载 | `chat` 不可用；页面、确定性工具和 MCP 仍可运行 |
+| 文本对话（Ollama 方案） | Ollama 自己的模型库；不在仓库 `models/` | `ollama pull qwen3:14b`；`config.json` 指向 `127.0.0.1:11434` | 同上 |
+| 视觉模型 | `models/Qwen3-VL-4B-Instruct/`、`models/Qwen2.5-VL-7B-Instruct/` | Hugging Face 目录型权重；用于 K 选择、panel 分类和视觉判断 | 对应视觉阶段标记 `degraded`/`unavailable` |
+| PaddleOCR | 环境 `.venv-paddle/`；模型缓存 `data/cache/paddlex/` | PP-OCRv5 `server_det` / `server_rec`；由 PaddleOCR 管理下载或离线预置 | OCR 标定不可用或回退到已登记的 RapidOCR/规则链路 |
+| Plottracer + RapidOCR | 环境 `.venv-plottracer/`；CLI `.venv-plottracer/bin/plottracer` | `pip install "plottracer[ocr]==0.2.0"`；常驻服务使用 `.venv-plottracer/bin/python` | Plottracer 阶段跳过，尝试轻量/OpenCV 降级 |
+| Axis / Legend YOLO | `models/axisLine.pt`（或 `axis_yolo11_best.pt`）、`models/legend.pt`（或 `legend_yolo11_best.pt`） | 上游 MatCurvs checkpoint；`config.json` 中路径必须指向实际文件 | 使用绘图区/OCR/图例颜色回退，不宣称官方链路 |
+| 项目 foreground / instance | `models/mask2foremer_l1_q12_d3_h256_best.pt`、`models/instance_router_best.pt`（也接受 `training_runs/` 下的原始训练路径） | 本项目训练的替代 checkpoint；需受控模型包 | 跳过对应分支，保留基线与显式 `caveat` |
+| 小型项目排序模型 | `data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json` | 可选的小型线性模型；来自本项目模型包 | 使用内置确定性权重和 `data/` 下的固定规则 |
+| 可选 RAG 模型 | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | dense 检索与重排；未启用时仍可用 BM25 | 检索显示 `bm25_only`，不伪装 dense/rerank 已加载 |
+
+所有资产的存在性、大小和已登记 SHA-256 以 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 为准。`ok=true` 只表示资产检查通过，不代表 GPU 显存健康、许可证允许再分发或模型推理准确率。
+
+#### 0.3 当前可复现到什么程度
+
+| 层级 | 能否仅凭 Git clone 复现 | 说明 |
+| --- | --- | --- |
+| 源码、API、MCP 接口、确定性算法和降级行为 | 可以 | 安装主 Python 依赖、复制 `config.json` 后可运行；缺模型时按契约返回显式状态 |
+| 对话模型行为 | 需要模型权重与推理程序 | 当前 manifest 中部分公开模型的 `revision` 仍为 `unrecorded-local-snapshot`，未固定所有上游提交和校验和 |
+| 完整视觉/曲线演示 | 还需要授权模型包、OCR/Plottracer 环境和外部源码 | 公开仓库不包含训练 checkpoint、官方 MatCurvs 完整权重或 raw40k 数据 |
+| 权重级 bit-exact 复现 | 当前不承诺 | 需要补齐固定模型 revision、文件 SHA-256、训练来源和授权模型包后再声明 |
 
 不要为了“让检查通过”创建空的 `data/index.json` 或伪造模型文件；这些文件代表真实资产，缺失时系统会显式返回 `unavailable`、`degraded` 或 `partial`。
 
@@ -181,14 +217,6 @@ data/runtime/security.env    API Key 和受控入口凭据
 | 完整部署 `ready=true` | 以上能力 + 真实本地文献/索引及配置中的全部路径 | 正常启动并做完整检查 | `/ready.ready=true`，完整检查脚本返回成功 |
 | 本地文献检索 / RAG | `data/literature/`、`data/index.json`；启用 dense 检索时再准备 `rag` 模型和语义索引 | 正常启动 | 文献工具能引用真实本地片段；空库会明确提示没有本地证据 |
 | 外部 Materials Project / 在线文献 | 对应 API Key 或服务凭据；当前 RAG 在线检索按工具显式调用 | 写入本机 `config.json` 或 `security.env` | 对应工具实际成功返回来源和状态 |
-
-完整视觉链路不会被主 Python 环境自动安装，因为 OCR 与 Plottracer 的依赖相互隔离：
-
-```text
-.venv/              主 Agent、Worker 和 MCP；Python 3.12+
-.venv-paddle/       独立 PaddleOCR 环境
-.venv-plottracer/   独立 Plottracer 环境；当前 Plottracer 0.2.0 要求 Linux + Python 3.14
-```
 
 如果机器没有 Python 3.14，可以继续使用文本 Agent 和降级曲线链路，但不能把 Plottracer 标记为已就绪。可通过 `MATERIAL_AGENT_PADDLE_PYTHON` 和 `MATERIAL_AGENT_PLOTTRACER_PYTHON` 指向其他已准备好的隔离环境。
 
@@ -242,6 +270,8 @@ python3.14 -m venv .venv-plottracer
 .venv-plottracer/bin/python -m pip install "plottracer[ocr]==0.2.0"
 ```
 
+安装完成后，隔离环境中的解释器和 CLI 分别是 `.venv-plottracer/bin/python` 与 `.venv-plottracer/bin/plottracer`。`config.example.json` 的 `plottracer_bin` 指向后者；常驻服务由 `local_stack.sh` 使用前者的解释器启动。
+
 #### 2.3 外部 MatCurvs 源码
 
 `matcurvs_patch/` 是本项目的生产适配层，不包含完整上游源码。准备外部 checkout 并固定到已验证提交：
@@ -253,21 +283,7 @@ git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
 
 #### 2.4 模型权重与 checkpoint
 
-统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)。完整视觉链路涉及的资产路径如下；轮到当前机器运行时，还需要让 `config.json` 指向实际存在的位置：
-
-```text
-models/Qwen3-14B-Q4_K_M.gguf
-models/Qwen3-VL-4B-Instruct/
-models/Qwen2.5-VL-7B-Instruct/
-models/axisLine.pt                    # 或 axis_yolo11_best.pt，并同步检查 config.json
-models/legend.pt                      # 或 legend_yolo11_best.pt，并同步检查 config.json
-models/mask2foremer_l1_q12_d3_h256_best.pt
-models/instance_router_best.pt
-data/models/evidence_fusion_ranker_v3.json
-data/models/curve_connection_scorer_v1.json
-```
-
-公开预训练模型按对应 Hugging Face 模型卡的固定 revision 下载；上游 MatCurvs 权重和项目训练 checkpoint 需要从已授权的 Release 包、对象存储或私有模型包获取。仓库不提供这些权重，也不能仅凭源码声称复现官方精度。
+按 0.2 节的安装位置放置对话、视觉、OCR 和曲线模型，并让 `config.json` 指向实际存在的文件或目录。统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)：公开预训练模型需要建立固定 revision 的下载记录；上游 MatCurvs checkpoint 和项目训练 checkpoint 需要从已授权的 Release、对象存储或私有模型包获取。仓库不提供这些权重，也不能仅凭源码声称复现官方精度；当前未固定全部 revision 和哈希，因此不承诺 bit-exact 权重复现。
 
 ### 3. 启动本地对话模型
 
@@ -327,7 +343,7 @@ curl -fsS http://127.0.0.1:11434/api/tags
   --profile rag --allow-missing --json
 ```
 
-模型缺失或哈希不符时，对应能力会标记为 `unavailable` 或 `degraded`，不会假装已经加载。`ok=true` 只说明清单中的路径、大小和可选 SHA-256 通过，不代表 GPU 显存健康或模型精度。资产规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
+模型缺失或哈希不符时，对应能力会标记为 `unavailable` 或 `degraded`，不会假装已经加载。`ok=true` 只说明清单中的路径、大小和可选 SHA-256 通过，不代表 GPU 显存健康或模型精度。`--allow-missing` 可让“可选资产全缺失”的检查退出码为 `0`，但 JSON 中仍保留 `ok=false` 与 `missing`，表示该能力走降级而不是已就绪。资产规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
 
 ### 5. 启动本地服务栈
 
@@ -613,7 +629,7 @@ real / x_real_y_real        才允许进入要求双物理轴的定量计算
 
 Git 仓库只保存模型加载代码、配置模板、资产清单和验证脚本。模型权重、训练 checkpoint、训练数据、论文、上传文件、SQLite 数据库和评测缓存都不进入 Git。
 
-统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)，包含三个资产分组：
+模型的准确放置目录、OCR 隔离环境和外部推理程序的区别见 [0.1 安装目录总表](#01-安装目录总表) 与 [0.2 模型资产表](#02-对话视觉ocr-与曲线资产装到哪里)。统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)，包含三个资产分组：
 
 | Profile | 用途 | 典型资产 |
 | --- | --- | --- |
@@ -631,11 +647,22 @@ Profile 是资产分组，不是准确率档位。模型缺失、大小不符或
   --profile rag --allow-missing --json
 ```
 
-推荐发布方式：公开预训练模型从 Hugging Face 固定 revision 下载；项目 checkpoint 放私有对象存储或版本化 Release 包，并附 `SHA256SUMS`、来源、许可证和降级说明。项目自身的 Apache-2.0 许可证不覆盖第三方权重、论文图片或受限 checkpoint。详细规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
+复现口径必须分清：
 
-## MatCurvs：补丁、收益与负结果
+| 层级 | 当前状态 |
+| --- | --- |
+| 源码、API、MCP、确定性工具和降级契约 | 可从当前 Git 仓库复现 |
+| 对话/视觉模型推理 | 需要使用者自行提供模型权重和推理服务 |
+| 权重级相同推理结果 | 当前不承诺：manifest 中部分公开模型仍为 `unrecorded-local-snapshot`，未固定所有 revision 与 SHA-256 |
+| 完整视觉资产包 | 需要另行获取有授权的项目 checkpoint 和上游 MatCurvs checkpoint；不进入主 Git |
 
-MatCurvs 在本项目中由三层组成，公开仓库只分发项目自己的适配层，避免把外部源码副本和受限资产混进主仓库：
+推荐发布方式：公开预训练模型从 Hugging Face 固定 commit/revision 下载并记录校验和；项目 checkpoint 放私有对象存储或版本化 Release 包，并附 `SHA256SUMS`、来源、许可证和降级说明。项目自身的 Apache-2.0 许可证不覆盖第三方权重、论文图片或受限 checkpoint。详细规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
+
+## MatCurvs：设计、补丁、收益与资产边界
+
+### MatCurvs 当前怎么做
+
+MatCurvs 在本项目中不是单个模型，而是三层曲线提取栈。公开仓库只分发项目自己的生产适配层，避免把外部源码副本和受限权重混进主仓库：
 
 | 层 | 位置 | 是否进入 Git | 职责 |
 | --- | --- | --- | --- |
@@ -663,6 +690,31 @@ Agent / Codex MCP
 ```
 
 因此，`matcurvs` 和 `matcurvs_patch` 不是两套并列的曲线算法：前者是面向调用者的业务/MCP 工具入口，后者是它依赖的生产适配与规则层；两者共同包住外部上游实现。不要把上游源码复制进 `matcurvs_patch/`，也不要把实验性负结果模块默认打开。
+
+一次正常请求会按以下顺序选择能力：
+
+```text
+输入校验与图型先验
+  -> 绘图区、轴线和图例定位（Axis/Legend YOLO、OCR、传统视觉）
+  -> K/曲线数候选（缓存、视觉模型、颜色/图例信号）
+  -> 候选轨迹（Plottracer、轻量引擎、OpenCV；必要时前景/实例模型）
+  -> 坐标回映与双 OCR 轴标定
+  -> 证据融合、图例角色绑定、峰检测、物理单位门禁
+  -> status / coordinate_space / confidence / warnings / review_required / artifact
+```
+
+任何一层缺模型或服务失败时，工具按登记规则回退，并保留真实状态；不会把轻量算法伪装成官方 MatCurvs checkpoint 输出。
+
+### 为什么没有把完整视觉资产放进 Git
+
+当前仓库是 **code + manifest + rules + verification** 发布方式，完整视觉资产有意不随 Git 分发：
+
+1. **模型与源码分离**：`models/`、`training_runs/`、`matcurvs_repo/` 和所有 `*.pt/*.pth/*.gguf` 由 `.gitignore` 排除，避免权重进入源码历史和无限膨胀仓库。
+2. **上游本身是 code-only**：公开的 `yinliang420/matcurvs` 仓库没有提供论文使用的完整 checkpoint 和 raw40k 数据，manifest 的 `not_bundled` 明确登记了 `mask2foremer_q12_d3_h256_best.pt` 与 `subfigure_yolo11x_best.pt`。
+3. **许可证与训练来源未核清**：上游代码是 MIT，不代表模型权重可再分发；项目训练 checkpoint 的数据谱系和再分发权限也需要单独确认。
+4. **必须版本化发布**：完整资产应走独立模型包/对象存储/Hugging Face Release，附带固定 revision、文件清单、`SHA256SUMS`、许可证、依赖版本和降级说明。
+
+因此当前公开仓库可以复现适配层、轻量/OpenCV 降级链路、工具接口和评测口径，但不能独立提供“上游论文完整视觉演示”，也不能声称复现官方 `45.8%`。完整视觉演示应由维护者发布一个受限 `matcurvs-visual-assets-vX` 模型包，再由 `deploy/model_assets.manifest.json` 登记并在 `config.json` 中指向；不要用 `git add -f` 把权重塞回主仓库。
 
 ### 对上游仓库的实际补丁
 
@@ -702,6 +754,8 @@ Agent / Codex MCP
 4. **本地文献是静态快照**。实时检索只有在用户明确调用在线来源时才发生；通用模型知识必须与本地证据分开标注。
 5. **官方 MatCurvs 权重缺失**，当前替代链路的数字不能宣称为官方 checkpoint 结果。
 6. **GPU 显存完整性必须单独验证**。探针失败时视觉模型应降级，不能把进程存活当作硬件健康。
+7. **公开模型的 revision 与校验和尚未全部固定**。当前仓库可复现代码与契约，不能保证不同时间下载的模型产生 bit-exact 输出。
+8. **`deploy/docker-compose.yml` 是迁移骨架**，不是完整视觉资产的单命令交付包；本地完整演示以 `scripts/local_stack.sh` 与独立模型包为准。
 
 ## 项目结构
 
@@ -735,6 +789,12 @@ matcurvs_repo/, .codex/, .claude/, 私有历史记录
 ## 开发与验证
 
 ```bash
+# clone-safe 冒烟测试（模型未安装时验证 not_trained 降级）
+"$MATERIAL_AGENT_PYTHON" scripts/self_test.py
+
+# 完整部署时，要求真实模型文件存在
+"$MATERIAL_AGENT_PYTHON" scripts/self_test.py --require-models
+
 # 语法检查
 "$MATERIAL_AGENT_PYTHON" -m compileall -q agent mcp_servers matcurvs_patch scripts
 
