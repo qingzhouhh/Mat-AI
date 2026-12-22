@@ -77,6 +77,48 @@ Codex / MCP Harness
 
 `Skill` 不是绕过工具直接生成数值的权限。它可以描述何时走确定性快路径、何时需要模型、怎样验证结果；真正的数值仍由 Tool 产生。
 
+### 从一次请求看组件如何串联
+
+下面是一次图谱、PDF 或材料问答请求在 Mat-AI 内的主链路。Codex 直接调用 MCP 工具时会从“Tool Registry → MCP”这一段开始，由 Codex 自己完成规划。
+
+```text
+1. 调用模型服务（可选）
+   llama-server / Ollama 只提供文本规划、知识归纳或视觉判断；
+   它们不是任务调度器，也不会绕开 Job、Worker 或证据契约。
+
+2. 进入 API
+   Studio、Chat、CLI、REST 或自动化脚本调用 FastAPI；
+   上传文件先写入用户目录，任务以 Job 形式提交。
+
+3. 快速分流与 durable job
+   request_router.py 只看问题、附件后缀和 answer_mode，给出资源类队列提示；
+   SQLite Job Store 保存 queued/running/needs_review/succeeded/failed/cancelled 状态、
+   幂等键、尝试次数、心跳、取消和事件。
+
+4. 资源 Worker 领取任务
+   cpu/model/vision/gpu 四类 Worker 各领取匹配队列；
+   Worker 负责租约、超时、重试、取消以及最终 Trace/Artifact 登记。
+
+5. Agent Core 与 Skill 策略
+   Agent Core 做权威路由；Skill 体现为确定性快路径、领域先验和提示约束，
+   只决定“何时用哪个工具”，不直接生成物理数值。
+
+6. Tool Registry 与 MCP
+   Tool Registry 从 deploy/mcp_registry.json 懒加载 41 个工具；
+   默认优先调用常驻 Streamable HTTP MCP，失败时按部署策略回退到进程内工具。
+
+7. 工具执行与统一契约
+   工具调用 pymatgen/ASE、Pint、PDF 解析器、OCR、Plottracer、视觉模型或本地数据；
+   返回统一 ToolEnvelope，携带 status、coordinate_space、unit、confidence、
+   caveat、review_required 和 provenance。
+
+8. 结果落盘与展示
+   Trace、Review 和 Artifact 先落盘；前端通过 SSE 接收 status/result/done，
+   SSE 断开时回退到 GET /v1/jobs/{id} 轮询，任务真实性以 SQLite 为准。
+```
+
+这里最容易混淆的是 **Skill 与 Tool**：Skill 是“如何选择、约束和解释”，Tool 才是“真正计算或读取”的执行单元。仓库没有单独的 Skill 插件市场；Codex 侧也不需要额外 `.jsonl` 或 `.codex/skills/` 才能加载本项目 MCP 工具。完整映射见 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md#66-skill-在本仓库中的实际落点)。
+
 ## 模块与逻辑
 
 | 模块 | 是什么 | 主要逻辑 |
@@ -170,6 +212,12 @@ ollama pull qwen3:14b
 ```bash
 curl -fsS http://127.0.0.1:11434/api/tags
 ```
+
+#### 方案 C：vLLM（当前未内置为后端）
+
+当前 `agent/llm_provider.py` 和 `agent/ollama.py` 正式识别并验证的后端是 `llama-server` 与 `ollama`。vLLM 没有独立 backend，不能把 `config.json` 的 `ollama.backend` 直接写成 `vllm`；当前代码会按“unsupported LLM backend”拒绝。
+
+如果部署环境已经提供 vLLM 的 OpenAI-compatible 服务，仍需先完成并验证一项适配工作：增加 `vllm` backend（或通过已测试的兼容网关映射到现有 OpenAI-compatible 路径），逐一核对 `/health`、`/v1/models`、`/v1/chat/completions`、`max_tokens`、`repeat_penalty` 等参数以及 readiness 探测。完成真实服务回归前，不应把 vLLM 写成“开箱即用”或宣称其已验证。
 
 ### 3. 检查可选模型资产
 
@@ -357,6 +405,12 @@ export MATERIAL_AGENT_MCP_TOKEN='<same-as-api-key>'
 atom_fractions、mass_fractions 和 molar_mass_g_mol。
 ```
 
+Codex 加载这项配置前应确认：
+
+1. 已启动对话模型服务，且 `config.json` 的 `ollama.base_url` 和 `model` 与之匹配。
+2. 已运行 `./scripts/local_stack.sh start local` 或 `dual`，并且 `check_mcp_stack.py` 能看到 7 个 Server、41 个工具。
+3. 在仓库根目录启动 Codex；`.codex/config.toml` 是项目级配置，不需要改成 `.jsonl`，也不需要把真实令牌写进 TOML。
+
 ### 方式 B：从 Codex 调用完整 Mat-AI Agent
 
 当前仓库没有一个把完整 Agent 暴露为 MCP 的 Server。若要让 Codex 使用 Mat-AI 自己的路由、Job、Worker、Trace 和复核链，有两种做法：
@@ -364,19 +418,32 @@ atom_fractions、mass_fractions 和 molar_mass_g_mol。
 1. 在 Codex 中通过终端运行 `curl` 或 Python 调用 `POST /v1/chat`；
 2. 增加一个薄 MCP bridge，把 `ask_mat_ai` 工具转发到 `POST /v1/chat`，再轮询 `GET /v1/jobs/{id}` 或读取 SSE。
 
-方式 1 的最小调用：
+方式 1 的最小调用。先上传待分析文件，再把响应中的 `path` 填入 `/v1/chat`：
+
+```bash
+curl -sS http://127.0.0.1:8090/v1/uploads \
+  -F 'file=@/path/to/sample.png'
+```
 
 ```bash
 curl -sS http://127.0.0.1:8090/v1/chat \
   -H 'Content-Type: application/json' \
   -d '{
-    "message": "分析这个 SiO2 的 XRD 峰位",
+    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "attachment_path": "upload_xxx.png",
     "session_id": "codex-demo",
     "answer_mode": "auto"
   }'
 ```
 
-然后使用响应中的 `job_id` 查询结果或读取事件流。不要把“Codex 能调用 MCP 工具”误解为“Codex 已加载完整 Mat-AI Agent 的任务系统”。
+然后使用响应中的 `job_id` 查询结果：
+
+```bash
+curl -sS http://127.0.0.1:8090/v1/jobs/JOB_ID/result
+curl -N http://127.0.0.1:8090/v1/jobs/JOB_ID/events
+```
+
+这条路径会进入完整 Worker 与持久化队列。不要把“Codex 能调用 MCP 工具”误解为“Codex 已加载完整 Mat-AI Agent 的任务系统”；只有把 `ask_mat_ai` 这样的薄 bridge 注册到 Codex 后，它才会以 MCP 工具的形式进入完整 Agent。
 
 ### 配置文件怎么区分
 
@@ -443,7 +510,34 @@ Profile 是资产分组，不是准确率档位。模型缺失、大小不符或
 
 ## MatCurvs：补丁、收益与负结果
 
-`matcurvs_patch/` 包含两类内容：对上游 MatCurvs 的小范围真实 diff，以及本项目新增的生产适配与确定性规则。上游 MatCurvs 代码是 MIT License，但论文使用的完整 checkpoint 和 raw40k 数据未随 code-only 仓库公开，因此当前 `official_hybrid_enabled=false`，不能宣称复现官方 `45.8%`。
+MatCurvs 在本项目中由三层组成，公开仓库只分发项目自己的适配层，避免把外部源码副本和受限资产混进主仓库：
+
+| 层 | 位置 | 是否进入 Git | 职责 |
+| --- | --- | --- | --- |
+| 上游源码 | `matcurvs_repo/`（外部 checkout） | 否 | 上游 MatCurvs/MatDeplot 代码；用于完整上游链路和实验对照 |
+| 生产适配 | `matcurvs_patch/` | 是 | 坐标/半像素修正、图型与表征先验、证据排序、Plottracer 适配、降级规则和上游补丁 |
+| Agent/MCP 接口 | `mcp_servers/matcurvs_tool.py` | 是 | 把适配层包装成 6 个工具，统一输入输出、坐标空间、置信度、overlay 和 artifact |
+
+完整上游链路可在仓库根目录准备独立 checkout，并固定到已验证的提交：
+
+```bash
+git clone https://github.com/yinliang420/matcurvs.git matcurvs_repo
+git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
+```
+
+只使用项目轻量/降级曲线链路时，上游 checkout 缺失也会显式降级，不会假装完整上游能力已经就绪。完整复现时再把 `matcurvs.repo_dir`、`models_dir`、OCR 隔离环境和 Plottracer 二进制配置到实际路径。上游 MatCurvs 代码是 MIT License，但论文使用的完整 checkpoint 和 raw40k 数据未随 code-only 仓库公开，因此当前 `official_hybrid_enabled=false`，不能宣称复现官方 `45.8%`。
+
+运行时调用关系如下：
+
+```text
+Agent / Codex MCP
+  -> mcp_servers/matcurvs_tool.py（6 个工具与降级链）
+  -> matcurvs_patch（生产规则、坐标修正、证据排序、Plottracer/OCR 适配）
+  -> matcurvs_repo（可选外部上游源码）+ 本地模型/Plottracer/OpenCV
+  -> 统一 ToolEnvelope + JSON/CSV/XLSX/overlay artifact
+```
+
+因此，`matcurvs` 和 `matcurvs_patch` 不是两套并列的曲线算法：前者是面向调用者的业务/MCP 工具入口，后者是它依赖的生产适配与规则层；两者共同包住外部上游实现。不要把上游源码复制进 `matcurvs_patch/`，也不要把实验性负结果模块默认打开。
 
 ### 对上游仓库的实际补丁
 

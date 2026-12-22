@@ -125,15 +125,15 @@
     <rect x="56" y="556" width="1184" height="120" rx="20" fill="#f3f0ff" stroke="#a78bfa" stroke-width="2"/>
     <rect x="76" y="570" width="228" height="28" rx="14" fill="#7c3aed"/>
     <text x="190" y="590" text-anchor="middle" class="layer-title">4 · Agent 编排与契约</text>
-    <text x="322" y="589" class="layer-note">路由、工具选择、证据校验、错误归一化与可追溯结果</text>
+    <text x="322" y="589" class="layer-note">Skill 策略、工具选择、证据校验、错误归一化与可追溯结果</text>
 
     <g filter="url(#shadow)">
       <rect x="80" y="614" width="340" height="44" rx="11" fill="#ffffff" stroke="#c4b5fd"/>
       <rect x="444" y="614" width="380" height="44" rx="11" fill="#ffffff" stroke="#c4b5fd"/>
       <rect x="848" y="614" width="368" height="44" rx="11" fill="#ffffff" stroke="#c4b5fd"/>
     </g>
-    <text x="250" y="633" text-anchor="middle" class="box-title">Request Router</text>
-    <text x="250" y="649" text-anchor="middle" class="box-sub">快路径 · 附件需求 · 资源类提示</text>
+    <text x="250" y="633" text-anchor="middle" class="box-title">Skill 策略 / Router</text>
+    <text x="250" y="649" text-anchor="middle" class="box-sub">确定性快路径 · 先验 · 资源类提示</text>
     <text x="634" y="633" text-anchor="middle" class="box-title">Agent Core · 有界 ReAct</text>
     <text x="634" y="649" text-anchor="middle" class="box-sub">计划 → 调用 → 证据校验 → 带限制作答</text>
     <text x="1032" y="633" text-anchor="middle" class="box-title">Contracts · Trace · Review</text>
@@ -196,11 +196,11 @@
     <text x="385" y="884" text-anchor="middle" class="box-sub">PDF 解析 · Figure</text>
     <text x="385" y="906" text-anchor="middle" class="box-sub">panel · 摘要 · 批处理</text>
 
-    <text x="592" y="822" text-anchor="middle" class="box-title-sm">matcurvs</text>
+    <text x="592" y="822" text-anchor="middle" class="box-title-sm">matcurvs + patch</text>
     <text x="592" y="846" text-anchor="middle" class="tiny">:8105 · 6 tools</text>
     <line x1="516" y1="858" x2="668" y2="858" stroke="#e2efe6"/>
-    <text x="592" y="884" text-anchor="middle" class="box-sub">曲线提取 · 计数</text>
-    <text x="592" y="906" text-anchor="middle" class="box-sub">图型分类 · 降级链</text>
+    <text x="592" y="884" text-anchor="middle" class="box-sub">曲线提取 · 生产适配</text>
+    <text x="592" y="906" text-anchor="middle" class="box-sub">Plottracer · 降级链</text>
 
     <text x="799" y="822" text-anchor="middle" class="box-title-sm">materials-literature</text>
     <text x="799" y="846" text-anchor="middle" class="tiny">:8106 · 2 tools</text>
@@ -249,7 +249,7 @@
     <text x="254" y="1141" text-anchor="middle" class="box-title-sm">pymatgen · ASE · Pint · SciPy</text>
     <text x="254" y="1160" text-anchor="middle" class="box-sub">公式 · 单位 · 结构 · 确定性指标</text>
     <text x="618" y="1141" text-anchor="middle" class="box-title-sm">llama-server / Ollama</text>
-    <text x="618" y="1160" text-anchor="middle" class="box-sub">Qwen3-14B 文本规划与问答</text>
+    <text x="618" y="1160" text-anchor="middle" class="box-sub">Qwen3 规划/问答 · vLLM 尚未内置</text>
     <text x="982" y="1141" text-anchor="middle" class="box-title-sm">PaddleOCR · Plottracer · VLM</text>
     <text x="982" y="1160" text-anchor="middle" class="box-sub">常驻 OCR · 曲线追踪 · 视觉分析</text>
     <text x="1346" y="1141" text-anchor="middle" class="box-title-sm">本地文献 · CIF/相库 · ELN</text>

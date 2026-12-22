@@ -138,6 +138,25 @@ curl -fsS http://127.0.0.1:11434/api/tags
 
 `llama-server` 适合单机 GPU 演示；Ollama 适合已经统一使用 Ollama 的部署环境。二者都只通过本地回环地址访问。
 
+### 2.3 vLLM：当前未内置为后端
+
+当前代码正式识别的 `ollama.backend` 只有：
+
+```text
+llama-server  -> OpenAI-compatible /v1/chat/completions, /v1/models, /health
+ollama        -> /api/chat, /api/tags, /api/embed
+```
+
+`agent/llm_provider.py` 会拒绝未知 backend，`agent/health_probes.py` 也只按这两类后端探测。因此不建议把 `config.json` 的 backend 直接改成 `"vllm"`。如果已经部署 vLLM，要先做一项明确的兼容适配和回归：
+
+1. 增加 `vllm` backend，或验证一个固定版本的 OpenAI-compatible 网关；
+2. 验证 `/health`、`/v1/models` 和 `/v1/chat/completions`；
+3. 验证 `max_tokens`、`temperature`、`top_p`、`repeat_penalty` 与上下文长度行为；
+4. 验证 readiness 探测、模型名匹配、超时和错误回退；
+5. 在真实模型服务上跑一次图谱、PDF 和一般问答，再把它写成已验证能力。
+
+在这些步骤完成前，vLLM 不应写进 `config.json`，也不应在 `/ready` 或架构图中标记为可用。当前架构里的模型后端是 `llama-server` / Ollama。
+
 ---
 
 ## 3. 验证模型资产并启动 Mat-AI
@@ -392,6 +411,8 @@ MCP HTTP 客户端使用：
 
 这是当前仓库直接支持的项目级 Codex 接入方式。
 
+开始前先确认三件事：模型服务已就绪；服务栈已启动；`check_mcp_stack.py` 能看到 7 个 Server、41 个工具。Codex 的 MCP 配置只需要 `.codex/config.toml`，不需要把配置写成 `.jsonl`，也不需要真实令牌出现在仓库中。
+
 #### 使用 Streamable HTTP
 
 先确认本地服务栈已经启动，然后在项目根目录执行：
@@ -420,6 +441,8 @@ codex
 | `materials-eln` | `http://127.0.0.1:8109/mcp` | 4 |
 
 Codex 会读取仓库根目录的 `.codex/config.toml`，并加载对应工具。`.codex/` 已被 `.gitignore` 排除，不应提交。
+
+如果你在已有 Codex 会话中修改了 `.codex/config.toml`，应退出并在仓库根目录重新启动 Codex，再让它重新发现 MCP Server。
 
 #### 使用远程 MCP 地址和令牌环境变量
 
@@ -493,7 +516,29 @@ curl -sS http://127.0.0.1:8090/v1/chat \
   }'
 ```
 
-然后按 `job_id` 读取 `GET /v1/jobs/{job_id}`、`GET /v1/jobs/{job_id}/events` 或 `GET /v1/jobs/{job_id}/result`。这条路径复用 Mat-AI 的完整任务和追溯链，但编排仍由 Codex 发起。
+完整顺序是：先上传文件取得 `path`，再提交 `/v1/chat` 取得 `job_id`，最后读取 `GET /v1/jobs/{job_id}`、`GET /v1/jobs/{job_id}/events` 或 `GET /v1/jobs/{job_id}/result`：
+
+```bash
+# 1) 上传附件
+curl -sS http://127.0.0.1:8090/v1/uploads \
+  -F 'file=@/path/to/sample.png'
+
+# 2) 把上一步响应中的 path 填入 attachment_path
+curl -sS http://127.0.0.1:8090/v1/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "attachment_path": "upload_xxx.png",
+    "session_id": "codex-demo",
+    "answer_mode": "auto"
+  }'
+
+# 3) 读取任务
+curl -sS http://127.0.0.1:8090/v1/jobs/JOB_ID/result
+curl -N http://127.0.0.1:8090/v1/jobs/JOB_ID/events
+```
+
+这条路径复用 Mat-AI 的完整任务和追溯链，但编排仍由 Codex 发起。若在 `api` 或 `dual` 的 `8091` 入口调用，在请求头中携带 `Authorization: Bearer ...`；不要把真实 Key 写进 Codex 的 TOML。
 
 #### 方案 2：增加薄 MCP bridge（当前仓库未内置）
 
@@ -545,7 +590,49 @@ Codex
 | `deploy/` | 部署契约 | MCP 注册表、Compose、镜像、依赖和模型资产清单 |
 | `scripts/` | 运行和验收入口 | 启停、健康检查、索引、模型校验、训练和发布检查 |
 
-### 6.2 一次图片请求的完整逻辑
+### 6.2 从一次请求到 SSE 的总链路
+
+把 vLLM/对话模型、SSE、Worker、Skill、MCP 和工具放在同一条线上，实际顺序是：
+
+```text
+[1] 模型服务（已支持的 llama-server/Ollama，或未来适配后的 vLLM）
+      只负责文本规划、知识组织或由具体视觉工具调用的判断；
+      不负责队列、重试、权限和最终证据。
+
+[2] 入口：Studio / Chat / CLI / REST / 自动化脚本
+      上传附件 -> 提交 agent.chat、paper.process 或 tool.run。
+
+[3] FastAPI + Request Router + SQLite Job Store
+      API 只做参数校验、鉴权、上传和 Job 创建；
+      request_router.py 根据后缀、关键词和 answer_mode 给出保守的资源类提示；
+      Job Store 立即持久化，返回 job_id，后续由 Worker 异步完成。
+
+[4] 四类 Worker
+      cpu/model/vision/gpu 各自领取匹配队列；
+      Worker 维护心跳、租约、重试、超时和取消，并调用常驻 Agent 执行上下文。
+
+[5] Agent Core + Skill 策略
+      Agent Core 做权威路由和有限步数规划；
+      Skill 由 request_router、core、chart_analyzer/analyzers 与领域先验共同实现，
+      选择确定性快路径、工具顺序、提示约束和证据校验规则。
+
+[6] Tool Registry + MCP + Tools
+      Tool Registry 读取 deploy/mcp_registry.json；
+      优先经 Streamable HTTP MCP 调用 7 个常驻 Server 的 41 个工具，
+      或按部署策略回退到 inprocess 同一实现；工具只产证据和数值。
+
+[7] 契约、追溯与产物
+      工具输出统一为 ToolEnvelope；Agent Core 检查坐标、单位、状态和警告；
+      Trace/Review/Artifact 落盘，答案只引用已返回证据。
+
+[8] SSE 与轮询
+      GET /v1/jobs/{id}/events 以 status、result、done 事件推送；
+      SSE 断线时前端改用 GET /v1/jobs/{id} 轮询，最终状态以 SQLite 为准。
+```
+
+这张图解释了为什么只启动对话模型并不等于启动完整系统：模型服务是推理后端，Worker 和 Job Store 才是可靠执行层；Codex 通过 `.codex/config.toml` 直连 MCP 时，只使用第 [6] 层及以下，不会经过第 [3]–[5] 层的完整 Agent 流程。
+
+### 6.3 一次图片请求的完整逻辑
 
 ```text
 POST /v1/chat + attachment_path
@@ -563,7 +650,7 @@ POST /v1/chat + attachment_path
 
 确定性图片路径不等于“无模型可启动”。它只是优先使用确定性规则和工具，不要求对话模型参与每一步；完整视觉演示仍可能需要视觉模型、OCR 或 Plottracer。
 
-### 6.3 一次 PDF 请求的完整逻辑
+### 6.4 一次 PDF 请求的完整逻辑
 
 ```text
 POST /v1/papers/process 或页面 PDF 上传
@@ -577,7 +664,7 @@ POST /v1/papers/process 或页面 PDF 上传
 
 扫描件、复杂跨栏 Figure、缺少 caption 或图表不可解析时，结果会保持 `partial` 或 `degraded`，而不是补写不存在的数值。
 
-### 6.4 材料问答与计算逻辑
+### 6.5 材料问答与计算逻辑
 
 ```text
 化学式/结构问题
@@ -592,7 +679,22 @@ POST /v1/papers/process 或页面 PDF 上传
   -> 不把相近论文硬归属给未命中的实体
 ```
 
-### 6.5 资源类与状态
+### 6.6 Skill 在本仓库中的实际落点
+
+本仓库没有独立的 Skill 插件目录，也没有让模型绕过工具直接产出数值的“技能”。使用者需要关注的是下面这些真实代码落点：
+
+| 落点 | 作用 |
+| --- | --- |
+| `AGENTS.md` | 约束 Codex/其他代码 Agent 在本仓库协作时的行为；不是运行时计算模块 |
+| `agent/request_router.py` | 对附件类型、化学式、XRD 等做保守的队列提示；不打开文件、不调用模型 |
+| `agent/core.py` | `answer_mode`、确定性快路径、规划提示、工具选择、证据校验和答案限制 |
+| `agent/chart_analyzer.py`、`agent/analyzers/` | 图型识别和 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图领域规则 |
+| `matcurvs_patch/characterization_priors.py` | XPS/EIS 等表征先验，供曲线工具和 Agent 共用 |
+| `mcp_servers/` | 将 Skill 选中的能力包装为可审计 Tool；Skill 本身不替代 Tool 计算 |
+
+因此，如果要增加一个“能处理某种图表或材料问题”的 Skill，应该明确写：触发条件、允许调用的工具、必需参数、证据校验、失败时如何降级，以及不得输出哪些结论；不要直接在 Skill 里硬编码数值。
+
+### 6.7 资源类与状态
 
 资源类：
 
@@ -654,6 +756,47 @@ export MATERIAL_AGENT_TOOL_TRANSPORT=inprocess  # 进程内，适合测试
 export MATERIAL_AGENT_SHARED_ONLY_SERVERS=materials-literature,matcurvs
 ```
 
+### 7.3 MatCurvs 与 matcurvs_patch 如何一起工作
+
+两者是同一个曲线工具栈的不同层，职责不能互换：
+
+```text
+matcurvs_repo/                 外部上游源码 checkout；不提交到主仓库
+  └─ 提供上游 MatCurvs/MatDeplot 代码，按固定提交复现
+matcurvs_patch/                本项目公开的生产适配层
+  ├─ runtime_paths.py          安全解析外部源码路径和 import 路径
+  ├─ lite_engine/curve_tracer  轻量轨迹与候选基础能力
+  ├─ plottracer_adapter        常驻 Plottracer、坐标/轴/图例适配
+  ├─ ink_router/evidence_rank  候选轨迹选择和证据融合
+  ├─ curve_count_cv            传统视觉计数与图型分类信号
+  ├─ characterization_priors   XRD/XPS/EIS 等领域先验
+  └─ upstream/*.patch          两个上游训练稳定性 diff；不伪装成上游源码
+mcp_servers/matcurvs_tool.py  面向 Agent 和 Codex 的 MCP 工具入口（6 个工具）
+scripts/plottracer_service.py 和 scripts/ocr_calibration_service.py
+                               可选的常驻 OCR/Plottracer 服务
+```
+
+一次曲线请求的实际顺序是：
+
+```text
+extract_curves / extract_curves_precision
+  -> matcurvs_tool 校验参数、图型与坐标空间
+  -> matcurvs_patch 选择轻量/前景/Plottracer/视觉路由
+  -> 可选调用 matcurvs_repo 的上游阶段或通过适配器调用常驻服务
+  -> PaddleOCR/RapidOCR 做轴标定，失败时显式降级
+  -> ToolEnvelope 输出坐标、峰位、置信度、warnings、caveat
+  -> JSON/CSV/XLSX/overlay 写入 Artifact
+```
+
+复现说明：在仓库根目录执行以下命令准备外部代码；不要把它复制进 `matcurvs_patch/`，也不要把权重或 raw 数据放进 Git：
+
+```bash
+git clone https://github.com/yinliang420/matcurvs.git matcurvs_repo
+git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
+```
+
+当前 `official_hybrid_enabled=false`，原因是完整官方 checkpoint 和 raw40k 数据没有随 code-only 上游公开。项目仍可通过 `matcurvs_patch` 的替代链路进行曲线提取，但任何数字都必须附带 `coordinate_space`、`status`、`confidence` 和 `caveat`，并明确它不是官方 checkpoint 结果。
+
 ---
 
 ## 8. 常驻服务、日志与数据
@@ -692,6 +835,7 @@ tail -n 100 data/logs/plottracer.log
 | --- | --- | --- |
 | `connection refused` | 服务栈未启动，或模型/API 端口不对 | 运行 `local_stack.sh status`，检查对应日志 |
 | `/ready` 显示 `chat=unavailable` | llama-server/Ollama 没启动或 `base_url` 错误 | 先检查 8080 或 11434，再重启或修正 `config.json` |
+| 配置 `backend: "vllm"` 后启动失败 | 当前仓库未内置 vLLM backend | 使用已支持的 `llama-server`/Ollama，或完成 2.3 节的适配与回归后再启用 |
 | `/ready` 显示 `vision=degraded` | 视觉模型、OCR、Plottracer 或 GPU 完整性未通过 | 检查 `verify_model_assets.py`、隔离环境和 GPU 探针 |
 | HTTP 401 | 正处于 `api/dual` 鉴权模式但请求未带正确 Key | 带 `Authorization: Bearer ...` 或 `X-API-Key` |
 | Codex 看不到工具 | 不在项目根目录、`.codex/config.toml` 未加载或 MCP 未启动 | 在根目录运行 `check_mcp_stack.py --host 127.0.0.1`，再启动 Codex |

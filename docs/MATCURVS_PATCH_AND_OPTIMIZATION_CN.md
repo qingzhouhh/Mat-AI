@@ -9,6 +9,20 @@
 调用的依赖。未进入生产链路的负结果模块不随仓库发布，只在本文和 README 中
 保留实验结论，方便后续复现实验时重新评估。
 
+## 0. 运行时的三层关系
+
+```text
+外部 matcurvs_repo/（不提交，固定上游提交）
+        ↓ 被安全加入 import path
+公开 matcurvs_patch/（生产适配、规则、模型定义与上游 diff）
+        ↓
+mcp_servers/matcurvs_tool.py（6 个 MCP 工具、降级链和 artifact）
+        ↓
+Agent Core 或 Codex MCP 客户端
+```
+
+`matcurvs_repo` 是上游源码 checkout，`matcurvs_patch` 是本项目的生产适配层，`mcp_servers/matcurvs_tool.py` 是对外工具接口。三者不是并列副本；删除外部源码时，轻量/降级链路仍应显式标记，而不能伪装成完整上游能力。完整准备命令和运行链路见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md#73-matcurvs-与-matcurvs_patch-如何一起工作)。
+
 ## 1. 边界先说明
 
 - 上游 MatCurvs 代码采用 MIT License，但论文使用的完整 checkpoint 和 raw40k 数据没有随 code-only 仓库公开。

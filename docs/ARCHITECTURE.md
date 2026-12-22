@@ -70,6 +70,8 @@ Codex / MCP Harness
 | `agent/chart_analyzer.py`、`agent/analyzers/` | 图型判定与 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图分析 |
 | `agent/paper_processor.py` | PDF 正文、Figure/panel、曲线、摘要和结果包 |
 
+`Skill` 在本项目中是策略与领域先验层，不是绕过 Tool 的数值计算层。它分布在 `agent/request_router.py`（保守资源提示）、`agent/core.py`（`answer_mode`、确定性快路径、规划与证据校验）、`agent/chart_analyzer.py` 与 `agent/analyzers/`（图型和表征规则）、`matcurvs_patch/characterization_priors.py`（XPS/EIS 等领域先验）以及 `AGENTS.md`（Codex/代码 Agent 协作约束）。真正的公式、解析、曲线追踪和数据库查询仍由 Tool 完成。
+
 ### 2.4 MCP 工具平台
 
 统一注册表是 `deploy/mcp_registry.json`。当前有 7 个 MCP Server、41 个工具：
@@ -86,12 +88,15 @@ Codex / MCP Harness
 
 每个 Server 是独立进程。Streamable HTTP 适合常驻和共享；stdio 由 Harness 按会话启动子进程。两种 transport 调用同一批工具实现，不复制科学计算代码。
 
+MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Git）、公开的 `matcurvs_patch/` 生产适配与规则层，以及 `mcp_servers/matcurvs_tool.py` 的 6 个 Agent/MCP 工具入口。运行时可选的 Plottracer/OCR 由常驻服务提供，缺权重或服务失败时沿登记好的路由显式降级，并保留原坐标空间和 caveat。
+
 ### 2.5 模型与数据适配
 
 | 类型 | 示例 | 缺失时行为 |
 | --- | --- | --- |
 | 科学计算库 | pymatgen、ASE、Pint、SciPy、OpenCV | 对应工具报错或明确不可用 |
 | 对话模型 | `llama-server` 或 Ollama 中的 Qwen | 对话/规划能力降级，`/ready` 标明状态 |
+| vLLM | 当前未内置独立 backend；需新增并验证兼容适配或网关 | 不应配置为已验证能力；`/ready` 不能宣称可用 |
 | 视觉模型 | Qwen-VL、Axis/Legend YOLO、前景/实例 checkpoint | 视觉链路降级，走已登记的替代路径 |
 | OCR 与轨迹服务 | PaddleOCR、Plottracer | 常驻 socket 不可用时按策略回退 |
 | 本地数据 | 文献静态快照、CIF/相库、ELN、上传目录 | 检索不到时明确报告，不编造来源 |
