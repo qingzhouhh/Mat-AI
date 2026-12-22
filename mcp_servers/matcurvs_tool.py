@@ -72,10 +72,12 @@ from agent.service_queue import service_slot
 logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
-if MATCURVS_SRC.is_dir() and str(MATCURVS_SRC) not in sys.path:
-    sys.path.insert(0, str(MATCURVS_SRC))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+ensure_matcurvs_import_path()
 
 # ##20261217 qing.zhou [PROJECT-ONLY] [CHARACTERIZATION-PRIOR]
 # 表征硬先验放在独立纯函数模块中，提取链路和 Agent 展示可以共用，避免把
@@ -20846,9 +20848,7 @@ def _try_real_axis_calibration(
         "checkpoint_available": axis_checkpoint.is_file(),
     }
     try:
-        matcurvs_src = str(Path(cfg["repo_dir"]) / "src")
-        if matcurvs_src not in sys.path:
-            sys.path.insert(0, matcurvs_src)
+        ensure_matcurvs_import_path(cfg.get("repo_dir"))
         from matdeplot.calibration import calibrate_axes
         from matdeplot.config import load_paper_config
         from matdeplot.detectors import detect_axes

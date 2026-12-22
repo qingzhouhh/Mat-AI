@@ -18,9 +18,12 @@ except ImportError:  # pragma: no cover
     skeletonize = None
 
 ROOT = Path(__file__).resolve().parents[1]
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(MATCURVS_SRC))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+ensure_matcurvs_import_path()
 
 from matcurvs_patch.centerline_model import HighResolutionCenterlineModel  # noqa: E402
 from matcurvs_patch.embedding_model import (  # noqa: E402

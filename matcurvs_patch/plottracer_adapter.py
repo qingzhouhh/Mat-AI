@@ -25,12 +25,12 @@ from agent.service_queue import service_slot
 
 DEFAULT_PLOTTRACER = "/root/autodl-tmp/mat-ai/tools-bin/plottracer"
 DEFAULT_AXIS_CHECKPOINT = "/root/autodl-tmp/local-llama/models/axisLine.pt"
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
 RASTER_PIXEL_OFFSET = 1.0
 _CPU_AXIS_YOLO_MODELS: dict[str, object] = {}
 
-if str(MATCURVS_SRC) not in sys.path:
-    sys.path.insert(0, str(MATCURVS_SRC))
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path
+
+ensure_matcurvs_import_path()
 
 
 def plot_area_reference(

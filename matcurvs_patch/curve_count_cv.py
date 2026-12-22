@@ -10,9 +10,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
-if str(MATCURVS_SRC) not in sys.path:
-    sys.path.insert(0, str(MATCURVS_SRC))
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path
+
+ensure_matcurvs_import_path()
 
 
 def _axis_box(image, image_path: Path, axis_checkpoint: Path) -> tuple[int, int, int, int]:

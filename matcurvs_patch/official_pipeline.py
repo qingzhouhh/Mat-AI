@@ -17,12 +17,12 @@ from typing import Any
 import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
-MATCURVS_ROOT = Path("/root/for_SICCAS/Mat-AI/matcurvs")
-
 import sys
 
-sys.path.insert(0, str(MATCURVS_ROOT))
-sys.path.insert(0, str(MATCURVS_ROOT / "src"))
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path
+
+MATCURVS_SRC = ensure_matcurvs_import_path(include_root=True)
+MATCURVS_ROOT = MATCURVS_SRC.parent if MATCURVS_SRC is not None else None
 
 from matdeplot.calibration import (  # noqa: E402
     CalibrationResult,

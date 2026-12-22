@@ -18,9 +18,12 @@ from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
-MATCURVS_SRC = Path("/root/for_SICCAS/Mat-AI/matcurvs/src")
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(MATCURVS_SRC))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+
+ensure_matcurvs_import_path()
 
 from matcurvs_patch.embedding_model import IndependentEmbeddingCenterlineModel  # noqa: E402
 from matcurvs_patch.inference_runtime import (  # noqa: E402

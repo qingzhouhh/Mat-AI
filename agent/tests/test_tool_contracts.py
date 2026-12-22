@@ -341,6 +341,38 @@ def test_all_registered_mcp_tools_publish_strict_output_schema() -> None:
     assert failures == []
 
 
+def test_matcurvs_source_resolution_ignores_unreadable_candidates(
+    monkeypatch,
+    tmp_path: Path,
+) -> None:
+    from matcurvs_patch import runtime_paths
+
+    inaccessible = tmp_path / "inaccessible" / "matcurvs"
+    source = inaccessible / "src"
+    original_is_dir = Path.is_dir
+
+    def guarded_is_dir(path: Path) -> bool:
+        if str(path).startswith(str(inaccessible)):
+            raise PermissionError(13, "Permission denied", str(path))
+        return original_is_dir(path)
+
+    for name in (
+        "MATCURVS_SRC",
+        "MATDEPLOT_SRC",
+        "MATCURVS_REPO_DIR",
+        "MATCURVS_ROOT",
+        "MATCURVS_REPO",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(runtime_paths, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(runtime_paths, "LEGACY_MATCURVS_ROOT", inaccessible)
+    monkeypatch.setattr(Path, "is_dir", guarded_is_dir)
+
+    assert not runtime_paths._is_readable_directory(source)
+    assert runtime_paths.resolve_matcurvs_source() is None
+    assert runtime_paths.ensure_matcurvs_import_path(inaccessible) is None
+
+
 def test_result_envelope_distinguishes_failure_and_low_confidence() -> None:
     missing = normalize_tool_result(
         "extract_curves",
