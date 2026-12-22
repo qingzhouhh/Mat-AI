@@ -40,6 +40,9 @@ jobs:
           --exclude 'agent/tests/*'
           --fail-on-findings
 
+      - name: Prepare CI configuration
+        run: install -m 600 config.example.json config.json
+
       - name: Contract tests
         run: >-
           pytest -q
