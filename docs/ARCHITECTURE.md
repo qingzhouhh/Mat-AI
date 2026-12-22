@@ -1,132 +1,147 @@
-# Architecture
+# Mat-AI 系统架构
 
-Mat-AI separates orchestration, deterministic scientific tools, model inference,
-and research artifacts. The architecture favors explicit capability checks and
-auditable fallbacks over pretending that an unavailable model is ready.
+Mat-AI 把“Agent 编排、确定性科学工具、模型推理、任务持久化和可复核产物”拆成不同层。架构目标不是让一个模型包办全部步骤，而是在需要模型时使用模型，在需要公式、文件解析、数据库或坐标追踪时使用可验证工具。
 
-## Roles
+![Mat-AI 分层架构](assets/architecture.svg)
 
-The system has three layers:
+## 1. 两条入口路径
 
-1. Agent orchestration: plans a request, selects a tool, and writes a grounded
-   response.
-2. MCP tools: deterministic document, curve, structure, property, and
-   literature operations exposed over stdio or Streamable HTTP.
-3. Models and data: local Qwen models, MatCurvs-compatible extraction assets,
-   and the MatCurvs/Open materials data store.
+### 1.1 完整 Mat-AI Agent 路径
 
-## Agent layer
-
-`agent/core.py` implements a bounded JSON ReAct loop:
+适用于 Studio、Chat、CLI、Python 和 REST 调用：
 
 ```text
-question
-  -> planner prompt
-  -> tool selection JSON
-  -> deterministic tool call
-  -> evidence
-  -> grounded answer with source labels
+Studio / CLI / REST
+  -> FastAPI：鉴权、上传、REST/SSE、请求校验
+  -> SQLite Job Store：状态、幂等、重试、心跳、取消
+  -> 4 类资源 Worker：cpu / model / vision / gpu
+  -> Agent Core + Request Router + Tool Registry
+  -> 7 个 MCP Server / 41 个工具
+  -> 模型、OCR/Plottracer、科学计算库和本地数据
+  -> Trace / Provenance / Review / Artifact
 ```
 
-The default backend is the local llama-server OpenAI-compatible endpoint.
-The architecture supports both native Ollama APIs and llama-server.
+这条路径由 Mat-AI 自己决定资源队列、执行顺序、降级策略、证据检查和产物保存。
 
-## MCP servers
+### 1.2 Codex/MCP 直连工具路径
 
-The current registry is `deploy/mcp_registry.json`: **7 MCP servers / 41 tools**
-(`materials-calc` 13, `materials-document` 10, `matcurvs` 6,
-`materials-property` 3, `materials-eln` 4, `materials-structure` 3,
-`materials-literature` 2). Materials Project is an internal provider under
-`materials-property:8107`, not a separate server or port.
+适用于 Codex、Claude Code 或其他支持 MCP 的客户端：
 
-| Server | Responsibility |
+```text
+Codex / MCP Harness
+  -> Streamable HTTP 或 stdio
+  -> 7 个 MCP Server / 41 个工具
+  -> 与完整 Agent 路径相同的工具实现
+```
+
+在这条路径里，Codex 自己负责规划和答案组织，Mat-AI 提供工具层。它不经过 Mat-AI 的 `MaterialsAgent`、SQLite Job 和 Worker。若需要复用完整 Agent，Codex 应通过终端调用 REST `/v1/chat`，或使用一个把请求转发到 `/v1/chat` 的薄 MCP bridge。
+
+## 2. 分层职责
+
+### 2.1 使用入口
+
+| 入口 | 作用 |
 | --- | --- |
-| `materials-literature` | BM25 literature retrieval with source metadata |
-| `materials-property` | Local property prediction, Materials Project lookup/screening and deterministic comparison |
-| `materials-structure` | Formula and composition calculations |
-| `materials-calc` | pymatgen, ASE, XRD, image, and simulation interfaces |
-| `matcurvs` | Chart extraction wrapper and explicit degraded fallbacks |
-| `materials-document` | PDF page retrieval, caption/figure binding, panel routing, curve workflow |
-| `materials-eln` | SQLite experiment records, artifact hashes, search and approvals |
+| Studio / Chat / 工具实验室 | 浏览器上传、进度展示、结果卡片、artifact 下载 |
+| CLI | 本机一次性或交互式验证完整 Agent |
+| REST / OpenAPI / SSE | 自动化、外部系统和自定义客户端接入 |
+| Codex / MCP Harness | 由外部 Agent 直接调用 7 个 MCP Server |
 
-Each server is an independent process. The local stack exposes Streamable HTTP
-endpoints on ports 8103–8109, while stdio is available for local Harness and
-debugging use. Both transports call the same tool implementations.
+### 2.2 API 与任务层
 
-## MatCurvs extraction
+| 模块 | 职责 |
+| --- | --- |
+| `agent/api.py` | FastAPI 路由、鉴权、上传、Job 提交、SSE、Artifact 下载 |
+| `agent/request_router.py` | 不打开附件、不调用模型的保守资源路由提示 |
+| `agent/job_store.py` | SQLite Job 状态机、幂等、重试、心跳、取消和事件 |
+| `agent/worker.py` | 按 `cpu/model/vision/gpu` 领取并执行任务 |
+| `agent/agent_service.py` | 常驻执行上下文，减少重复导入和模型加载 |
 
-The intended extraction path remains:
+重要边界：API 中的 `request_router.py` 只给出队列提示；Worker 领取任务后，Agent 仍会做权威判断，避免仅凭文件名或问题关键词误路由。
+
+### 2.3 Agent 与工具注册层
+
+| 模块 | 职责 |
+| --- | --- |
+| `agent/core.py` | 有界规划、工具选择、调用、证据校验和答案组织 |
+| `agent/tool_registry.py` | 从 `deploy/mcp_registry.json` 加载 41 个工具，支持 HTTP MCP 和进程内回退 |
+| `agent/contracts.py` | TaskContext、ArtifactEnvelope、路径限制、哈希和通用契约 |
+| `agent/tool_contracts.py` | 工具超时、重试、错误归一化、输入/输出哈希和 provenance |
+| `agent/chart_analyzer.py`、`agent/analyzers/` | 图型判定与 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图分析 |
+| `agent/paper_processor.py` | PDF 正文、Figure/panel、曲线、摘要和结果包 |
+
+### 2.4 MCP 工具平台
+
+统一注册表是 `deploy/mcp_registry.json`。当前有 7 个 MCP Server、41 个工具：
+
+| Server | 端口 | 工具数 | 领域 |
+| --- | ---: | ---: | --- |
+| `materials-calc` | `8103` | 13 | pymatgen/ASE、单位/电荷/配方、XRD、图像和曲线计算 |
+| `materials-document` | `8104` | 10 | PDF、Figure/panel、论文摘要和批处理 |
+| `matcurvs` | `8105` | 6 | 曲线提取、精提取、计数和图型分类 |
+| `materials-literature` | `8106` | 2 | 本地文献检索和显式在线检索 |
+| `materials-property` | `8107` | 3 | 性质预测、Materials Project 查询/筛选、材料对比 |
+| `materials-structure` | `8108` | 3 | 成分解析、材料解析和化学计量可行性 |
+| `materials-eln` | `8109` | 4 | 实验记录、查询和审批 |
+
+每个 Server 是独立进程。Streamable HTTP 适合常驻和共享；stdio 由 Harness 按会话启动子进程。两种 transport 调用同一批工具实现，不复制科学计算代码。
+
+### 2.5 模型与数据适配
+
+| 类型 | 示例 | 缺失时行为 |
+| --- | --- | --- |
+| 科学计算库 | pymatgen、ASE、Pint、SciPy、OpenCV | 对应工具报错或明确不可用 |
+| 对话模型 | `llama-server` 或 Ollama 中的 Qwen | 对话/规划能力降级，`/ready` 标明状态 |
+| 视觉模型 | Qwen-VL、Axis/Legend YOLO、前景/实例 checkpoint | 视觉链路降级，走已登记的替代路径 |
+| OCR 与轨迹服务 | PaddleOCR、Plottracer | 常驻 socket 不可用时按策略回退 |
+| 本地数据 | 文献静态快照、CIF/相库、ELN、上传目录 | 检索不到时明确报告，不编造来源 |
+| 可选外部源 | Materials Project、开放在线文献 | 仅显式调用时联网，并保留来源 |
+
+### 2.6 追溯与产物层
+
+| 产物 | 内容 |
+| --- | --- |
+| Tool trace | 工具名、参数摘要、尝试次数、耗时、状态、错误、输入/输出哈希 |
+| Provenance | 工具、库、模型、数据源、坐标空间、单位和假设 |
+| Review | `needs_review`、复核原因和人工决策 |
+| Artifact | JSON、CSV、XLSX、PNG、ZIP 及 SHA-256 |
+
+`status`、`coordinate_space`、`confidence`、`warnings`、`caveat`、`review_required` 和 `provenance` 是结果的一部分，不是可选装饰。
+
+## 3. 典型请求流程
+
+### 3.1 图片分析
 
 ```text
-panel image
-  -> axis and legend models
-  -> foreground curves
-  -> curve count
-  -> curve separation
-  -> pixel polylines
-  -> axis calibration
-  -> JSON and XLSX
+上传 -> /v1/chat -> Job -> vision/model Worker
+  -> 图型判定 -> MatCurvs 或确定性分析器
+  -> 曲线/峰位/单位/可靠性 -> Trace -> Artifact -> 答案
 ```
 
-Missing official checkpoints are handled through an explicitly labelled
-alternative path. Alternative output must never be reported as official
-MatCurvs accuracy.
-
-The alternative fallback order is:
+### 3.2 PDF 处理
 
 ```text
-official stage-3 hybrid with local foreground (quality-gated)
--> Plottracer
--> L1-trained foreground alternative + adaptive graph/KMeans separation
--> matcurvs_lite
--> OpenCV peak-only fallback
+PDF 上传 -> paper.process -> 正文/页码解析
+  -> Figure caption 与 panel 切分
+  -> 图型识别 -> 曲线提取或视觉降级
+  -> 摘要、实验条件、配方草稿 -> JSON/Markdown/CSV/XLSX/ZIP
 ```
 
-Compound PDF figures are routed through axis YOLO first; whitespace splitting
-is used only when axis YOLO cannot find at least two plot regions.
+### 3.3 材料计算与问答
 
-`matcurvs.separation_mode` accepts `adaptive` (runtime default), `components`
-or `kmeans`, allowing the graph tracer and the older KMeans path to be compared
-or selected without code changes.
+```text
+问题 -> Request Router
+  -> 公式/结构/单位/电荷/XRD 等结构化任务走确定性工具
+  -> 开放问答先查本地文献并做实体校验
+  -> 证据不足时标注通用知识或未找到本地证据
+```
 
-Current MatCurvs contracts use `SEMANTIC_VERSION = 42` and
-`CALIBRATION_VERSION = 21` in cache keys. Curve output must expose
-`coordinate_space`, `color_class`, role binding where applicable, and
-`teleport_repair` when an OCR-label excursion was removed. A curve with no
-numeric y axis remains `x_real_y_pixel`, never `real`; a degraded axis remains
-`pixel` with an explicit review reason.
+## 4. 可信性与数据边界
 
-PDF parsing supports PyMuPDF as the default and Docling native as an optional
-higher-structure fallback. Chart classification and curve counting are separate
-Qwen-VL tasks: `classify_chart_panel` and `count_chart_curves`.
-The panel pre-annotation bootstrap distinguishes all recognized chart panels
-from the line-chart subset consumed by the curve runtime.
-
-`materials-calc` exposes deterministic `validate_units`, `validate_charge` and
-`validate_recipe_record` checks. They are constraint tools, not LLM judgment:
-Pint handles dimensions and conversions, while pymatgen parses formulas and
-checks explicitly supplied oxidation states.
-
-Axis YOLO and official calibration code map extracted pixel coordinates to
-real units. OCR runs in the isolated Plottracer environment through RapidOCR
-(PP-OCR ONNX), so PaddlePaddle is not required in the training environment.
-Curves carry one of three explicit coordinate states:
-
-- `real`;
-- `x_real_y_pixel`;
-- `pixel`.
-
-Material calculations requiring both physical axes reject incomplete states.
-
-## Data boundaries
-
-- `data/` contains local literature, papers, indexes, uploaded inputs, runtime
-  databases, and generated artifacts; it is excluded from Git.
-- `training_runs/`, `eval/`, `models/`, and `blobs/` contain research assets,
-  checkpoints, caches, or large binaries; they are excluded from Git.
-- Raw third-party datasets and checkpoints must not be redistributed until their
-  upstream license, provenance, and redistribution terms are verified.
-- Runtime results preserve provenance, coordinate space, confidence, caveats,
-  and review state so downstream users can distinguish measured values from
-  pixel-relative trends.
-
+- 所有坐标空间必须显式：`pixel`、`normalized_manual`、`x_real_y_pixel`、`real`、`x_real_y_real`。
+- y 轴没有真实刻度时，不能报告绝对强度、面积或元素含量。
+- `confidence`/规则质量分不是统计意义上的“正确概率”。
+- 官方 MatCurvs 权重缺失时，当前替代链路必须标记为替代路径，不能宣称复现官方精度。
+- GPU 完整性检查失败时，视觉能力必须降级或停用。
+- 模型权重、checkpoint、训练数据、上传文件、SQLite 和运行缓存都不进入 Git。
+- 论文图片、数据库和第三方模型的许可证需要分别确认，项目 Apache-2.0 许可证不自动覆盖第三方资产。

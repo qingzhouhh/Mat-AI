@@ -10,9 +10,9 @@ Mat-AI 是一个面向材料科研的多模态 Agent 工作台，用来分析图
 
 > **确定性工具优先，模型按需参与；结果必须带来源、坐标空间、置信度、能力边界和复核状态。**
 
-Mat-AI 不把“调用一次大模型”当作科研分析。能由公式、数据库、文件解析或视觉追踪完成的步骤优先交给确定性工具；模型用于任务规划、语义判断和结果组织；证据不足时明确返回 `degraded`、`needs_review` 或 `insufficient_input`。
+Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库、文件解析或视觉追踪能完成的步骤优先交给确定性工具；模型用于任务规划、语义判断和结果组织；证据不足时明确返回 `degraded`、`needs_review` 或 `insufficient_input`。
 
-> 帮助文档：[操作与 Harness 接入](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md) · [架构说明](docs/ARCHITECTURE.md) · [工具契约](docs/TOOL_CONTRACTS_AND_TRACING.md) · [模型资产与发布](docs/MODEL_ASSETS_AND_RELEASE_CN.md) · [MatCurvs 改动与收益](docs/MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)
+**快速导航：** [能做什么](#能做什么) · [接入方式](#选择接入方式) · [系统架构](#系统架构) · [本地部署](#快速开始) · [Codex 接入](#codex-接入) · [MCP 工具](#7-个-mcp-server--41-个工具) · [操作指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
 
 ## 能做什么
 
@@ -26,24 +26,44 @@ Mat-AI 不把“调用一次大模型”当作科研分析。能由公式、数�
 | 实验记录 | SQLite ELN、人工审批、复核队列、artifact hash 和追溯信息 |
 | 平台能力 | REST/SSE、SQLite 持久化任务、4 类资源 Worker、7 个 MCP Server、41 个工具 |
 
-## 架构
+## 选择接入方式
 
-![Mat-AI 彩色架构图](docs/assets/architecture.svg)
+| 你想怎么用 | 推荐入口 | 是否经过 Mat-AI 自己的 Agent 与任务队列 | 说明 |
+| --- | --- | --- | --- |
+| 浏览器体验完整工作台 | Studio / Chat / 工具实验室 | 是 | 上传、进度、结果卡片和产物下载最方便 |
+| 本机脚本或自动化 | CLI / Python / REST | 是 | 可复用完整 Agent、SQLite Job、Worker、Trace 和 Artifact |
+| 让 Codex 直接调用材料工具 | Codex + MCP | 否 | Codex 自己负责规划和回答，Mat-AI 暴露 7 个 MCP Server / 41 个工具 |
+| 让 Codex 调用完整 Mat-AI Agent | Codex 通过终端调用 REST，或增加薄 MCP bridge | 是 | 当前仓库没有“完整 Agent MCP Server”；最直接的是调用 `/v1/chat` |
 
-一次任务的主链路如下：
+关键区别：**加载 MCP 配置给 Codex，是让 Codex 使用 Mat-AI 的工具层；不是在 Codex 内启动 Mat-AI 的完整 Agent。** 如果要复用 Mat-AI 的路由、任务队列、Worker、Trace 和复核链，请调用 REST/CLI，或为 `/v1/chat` 增加一个薄的 MCP 转发器。
+
+## 系统架构
+
+![Mat-AI 分层架构图](docs/assets/architecture.svg)
+
+### 两条调用路径
 
 ```text
-浏览器 Studio / CLI / Codex Harness
-  -> FastAPI（REST、SSE、鉴权、上传）
-  -> SQLite Job Store（任务、事件、重试、取消）
+完整 Agent 路径
+Studio / CLI / REST
+  -> FastAPI（鉴权、上传、REST、SSE）
+  -> SQLite Job Store（幂等、重试、取消、状态）
   -> 资源 Worker（cpu / model / vision / gpu）
-  -> Agent Core 与 Request Router
+  -> Agent Core + Request Router + Tool Registry
   -> 7 个 MCP Server / 41 个工具
-  -> 确定性计算库、视觉模型、OCR/Plottracer、文献索引、可选外部数据源
+  -> 模型与数据适配层
   -> Trace / Provenance / Review / Artifact
+
+Codex 直接工具路径
+Codex / MCP Harness
+  -> Streamable HTTP 或 stdio
+  -> 7 个 MCP Server / 41 个工具
+  -> 同一份确定性实现
 ```
 
-### Agent、Workflow、Tool、MCP、Skill、Artifact 的关系
+两条路径共用同一份 `deploy/mcp_registry.json` 和同一批工具实现，不复制科学计算逻辑。区别在于编排者是谁：完整 Agent 路径由 Mat-AI 的 Agent Core 规划和管理任务；MCP 直连路径由 Codex 自己规划和调用工具。
+
+### Agent、Workflow、Tool、MCP、Skill、Artifact、Trace
 
 | 概念 | 在 Mat-AI 中的职责 | 位置示例 |
 | --- | --- | --- |
@@ -51,31 +71,55 @@ Mat-AI 不把“调用一次大模型”当作科研分析。能由公式、数�
 | Workflow | 固定顺序的可复用多步骤流程，例如 PDF → Figure → panel → 曲线 → 分析 | `agent/paper_processor.py`、`mcp_servers/document_tool.py` |
 | Tool | 可单独调用、可校验输入的原子能力 | `mcp_servers/`、`matcurvs_patch/` |
 | MCP Server | 用统一协议暴露一组 Tool 的服务边界 | `deploy/mcp_registry.json`、端口 `8103-8109` |
-| Skill | 面向某类任务的路由策略、先验规则、提示模板和操作说明；不等同于计算结果 | `agent/request_router.py`、分析器先验、文档与提示模板 |
+| Skill | 面向某类任务的路由策略、先验规则、提示模板和操作说明；不等同于计算结果 | `agent/request_router.py`、分析器先验、提示模板 |
 | Artifact | 可下载的结果文件及其来源，例如 JSON、CSV、XLSX、PNG、ZIP | `agent/artifacts.py`、`data/artifacts/` |
-| Trace | 记录工具、参数、状态、耗时、错误和证据，用于复核与排障 | `agent/trace_store.py` |
+| Trace | 记录工具、参数、状态、耗时、错误、重试和证据 | `agent/trace_store.py` |
 
-`Skill` 在本项目中不是“绕过工具直接给答案”的模型权限。它可以描述何时走确定性快路径、何时需要模型、如何校验结果；真正的数值仍由 Tool 产生。
+`Skill` 不是绕过工具直接生成数值的权限。它可以描述何时走确定性快路径、何时需要模型、怎样验证结果；真正的数值仍由 Tool 产生。
 
-### 7 个 MCP Server / 41 个工具
+## 模块与逻辑
 
-| MCP Server | 端口 | 工具数 | 能力 |
+| 模块 | 是什么 | 主要逻辑 |
+| --- | --- | --- |
+| `agent/api.py` | FastAPI 服务入口 | 上传、鉴权、REST/SSE、Job 提交、Artifact 下载和 readiness |
+| `agent/request_router.py` | 资源路由 | 不打开附件、不调用模型；按后缀、公式和问题语义给出 `cpu/model/vision` 队列提示 |
+| `agent/job_store.py` | 持久化任务存储 | SQLite 状态机、幂等、重试、心跳、stale lease、取消和事件记录 |
+| `agent/worker.py` | 资源 Worker | 按 `cpu/model/vision/gpu` 领取任务并执行 Agent、Tool、PDF、曲线或维护任务 |
+| `agent/agent_service.py` | 常驻 Agent 执行进程 | 复用已加载的 Agent 与工具环境，减少进程重复启动 |
+| `agent/core.py` | Agent 编排核心 | 有界 ReAct：规划 → 工具选择 → 调用 → 证据校验 → 带限制作答 |
+| `agent/tool_registry.py` | 工具注册与懒加载 | 从注册表读取 41 个工具，支持 HTTP MCP 优先和进程内回退 |
+| `agent/contracts.py`、`agent/tool_contracts.py` | 统一契约 | 坐标空间、单位、置信度、状态、错误、超时、重试和 provenance |
+| `agent/chart_analyzer.py`、`agent/analyzers/` | 图型分析 | 图型判定、XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图确定性分析 |
+| `agent/paper_processor.py` | PDF 工作流 | 正文、Figure/panel、图表曲线、摘要和结果包 |
+| `agent/artifacts.py` | 产物存储 | 内容寻址、SHA-256、用户隔离、下载和配额 |
+| `agent/trace_store.py`、`agent/review_store.py` | 追溯与复核 | 工具调用轨迹、复核队列和人工决策 |
+| `mcp_servers/` | 7 个 MCP Server | 把同一批工具通过 stdio 和 Streamable HTTP 暴露给 Agent 或 Codex |
+| `matcurvs_patch/` | 曲线提取生产链路 | 坐标修正、Plottracer/视觉追踪、自动 K、轴标定、降级与上游补丁 |
+| `web/` | 浏览器界面 | Studio、Chat、工具实验室、主题、进度和任务流脚本 |
+| `deploy/` | 部署与资产契约 | MCP 注册表、Compose、Dockerfile、依赖和模型资产 manifest |
+| `scripts/` | 启动与运维入口 | 启停服务、验收、索引、模型校验、训练/评测和安全检查 |
+
+完整操作步骤、模块间调用顺序和排障方法见 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+
+## 7 个 MCP Server / 41 个工具
+
+| MCP Server | 端口 | 工具数 | 主要能力 |
 | --- | ---: | ---: | --- |
-| `materials-literature` | `8106` | 2 | 本地文献混合检索、显式在线开放文献检索 |
-| `materials-property` | `8107` | 3 | 性质预测、Materials Project 发现/筛选、材料对比 |
-| `materials-structure` | `8108` | 3 | 成分解析、材料解析、化学计量可行性筛查 |
 | `materials-calc` | `8103` | 13 | pymatgen/ASE、单位/电荷/配方校验、XRD、图像与曲线计算 |
 | `materials-document` | `8104` | 10 | PDF 解析、Figure/panel、曲线工作流、论文摘要 |
 | `matcurvs` | `8105` | 6 | 曲线提取、精提取、曲线计数、图型分类 |
+| `materials-literature` | `8106` | 2 | 本地文献混合检索、显式在线开放文献检索 |
+| `materials-property` | `8107` | 3 | 性质预测、Materials Project 发现/筛选、材料对比 |
+| `materials-structure` | `8108` | 3 | 成分解析、材料解析、化学计量可行性筛查 |
 | `materials-eln` | `8109` | 4 | 实验记录、查询和人工审批 |
 
-完整名称、输入参数、超时、重试和只读属性以 [`deploy/mcp_registry.json`](deploy/mcp_registry.json) 为准；工具说明见 [工具注册表文档](docs/AGENT_TOOL_REGISTRY.md)。
+完整工具名、输入参数、超时、重试和只读属性以 [`deploy/mcp_registry.json`](deploy/mcp_registry.json) 为准；面向使用者的逐工具说明见 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
 
 ## 快速开始
 
-### 1. 准备环境
+### 1. 准备 Python 环境
 
-要求 Python 3.12+。最小源码环境不需要先下载大模型；缺少模型时相关能力会显式降级。
+要求 Python 3.12+。模型权重不进入 Git；缺少时服务仍可启动，但对应对话或视觉能力会显式标记为 `unavailable` 或 `degraded`。完整对话和视觉演示需要配置相应的本地模型。
 
 ```bash
 git clone https://github.com/qingzhouhh/Mat-AI.git
@@ -91,31 +135,75 @@ chmod 600 config.json
 export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 ```
 
-`config.json` 是部署机本机配置，不进入 Git。所有公开配置路径都应保持项目相对路径；机器相关设置使用环境变量覆盖。
+`config.json` 保存部署机本机配置，不进入 Git。公开模板使用项目相对路径；机器相关设置优先用环境变量覆盖。
 
-### 2. 启动服务
+### 2. 启动本地对话模型
 
-CPU 或最小降级模式：
+`scripts/local_stack.sh` 负责 API、Worker、MCP、OCR 和 Plottracer，**不会自动启动对话模型服务**。完整 Agent 需要在 `config.json` 的 `ollama.base_url` 对应地址启动模型服务。
+
+#### 方案 A：`llama-server`（默认配置）
+
+在一个单独终端启动，GPU 节点在确认显存健康后加上 `-ngl 99`；CPU 节点去掉它。
+
+```bash
+llama-server \
+  -m /path/to/Qwen3-14B-Q4_K_M.gguf \
+  --host 127.0.0.1 --port 8080 \
+  -c 8192 -b 1024 -ub 512 \
+  --cache-type-k q8_0 --cache-type-v q8_0 \
+  --parallel 1 --temp 0.6 --top-p 0.95 --top-k 20
+
+curl -fsS http://127.0.0.1:8080/health
+```
+
+默认 `config.json` 已使用 `backend: "llama-server"` 和 `base_url: "http://127.0.0.1:8080"`。
+
+#### 方案 B：Ollama
+
+```bash
+ollama serve
+ollama pull qwen3:14b
+```
+
+然后把 `config.json` 的 `ollama.backend` 改为 `"ollama"`，`base_url` 改为 `"http://127.0.0.1:11434"`，`model` 改为 `"qwen3:14b"`，再检查：
+
+```bash
+curl -fsS http://127.0.0.1:11434/api/tags
+```
+
+### 3. 检查可选模型资产
+
+只验证文本 Agent 时，跳过这个步骤也可以启动。完整视觉演示需要模型权重、OCR/Plottracer 隔离环境和对应 checkpoint：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
+  --profile full_demo --verify-hash --json
+```
+
+模型缺失或哈希不符时，对应能力会标记为 `unavailable` 或 `degraded`，不会假装已经加载。资产规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
+
+### 4. 启动本地服务栈
+
+最小 CPU/降级模式：
 
 ```bash
 MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
   ./scripts/local_stack.sh start local
-
 ./scripts/local_stack.sh status
-curl -fsS http://127.0.0.1:8090/ready
 ```
 
-GPU 节点应先通过显存完整性检查，再启动完整视觉链路：
+最小或降级模式下，`status` 可能显示 `partial` 并返回非零；这表示部分模型/视觉能力没有就绪，不等于进程没有启动。完整演示应看到 `ready`。
+
+完整 GPU 演示节点，先确认显存完整性，再启动：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/check_gpu_memory_integrity.py --json
-"$MATERIAL_AGENT_PYTHON" scripts/check_agent_readiness.py
 ./scripts/local_stack.sh start local
 ```
 
-如果完整性检查失败，保持 `CUDA_VISIBLE_DEVICES=''` 或更换健康节点。进程存活不等于 GPU 可安全推理。
+显存完整性检查失败时，不要继续加载视觉模型；保持 `CUDA_VISIBLE_DEVICES=''` 或更换健康节点。服务进程存活不等于 GPU 可安全推理。
 
-### 3. 打开页面
+### 5. 打开页面并验收
 
 ```text
 http://127.0.0.1:8090/studio      总工作台
@@ -124,17 +212,7 @@ http://127.0.0.1:8090/demo/tools  工具实验室
 http://127.0.0.1:8090/docs        OpenAPI
 ```
 
-`local_stack.sh` 支持三种模式：
-
-| 模式 | `8090` | `8091` | 适用场景 |
-| --- | --- | --- | --- |
-| `local` | 本机免鉴权 | 不启动 | 本机开发、CLI、同机 Harness |
-| `api` | 强制鉴权 | 不启动 | 单一受控入口 |
-| `dual` | 仅本机免鉴权 | 强制鉴权 | 本机体验 + 对外受控访问 |
-
-外部访问必须经过鉴权反向代理或 `api/dual` 模式；不要把 `8103-8109` 的 MCP 端口直接暴露到公网。
-
-### 4. 最小验收
+最小验收：
 
 ```bash
 curl -fsS http://127.0.0.1:8090/ready
@@ -143,54 +221,111 @@ curl -fsS http://127.0.0.1:8090/ready
 ./scripts/local_stack.sh check-stdio
 ```
 
-预期：7 个 MCP Server 可初始化，合计发现 41 个工具。模型资产缺失时，业务 API 会报告对应能力为 `unavailable` 或 `degraded`，确定性计算和源码契约测试仍可运行。
+预期：7 个 MCP Server 可初始化，共发现 41 个工具；`/ready` 同时报告 API、核心计算、模型、视觉和 GPU 完整性状态。
 
-## 三种使用方式
+### 部署模式与鉴权
+
+| 模式 | `8090` | `8091` | 适用场景 |
+| --- | --- | --- | --- |
+| `local` | 仅回环、免鉴权 | 不启动 | 本机开发、CLI、同机 Codex |
+| `api` | 强制鉴权 | 不启动 | 单一受控入口 |
+| `dual` | 仅回环、免鉴权 | 强制鉴权 | 本机体验 + 外部受控访问 |
+
+`dual` 模式先生成随机 Key，再启动：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/init_api_key.py
+./scripts/local_stack.sh start dual
+```
+
+生成内容位于 `data/runtime/security.env`，已被 `.gitignore` 排除。外部访问应经过 `api/dual` 模式、反向代理或受控隧道，不要把 `8103-8109` 的 MCP 端口直接暴露到公网。
+
+## 使用方式
 
 ### 浏览器 Studio
 
-Studio 负责上传、任务进度、结果卡片和 artifact 下载。长任务通过 SQLite 持久化队列执行；SSE 中断时会切换为短轮询，不会把连接断开误判为任务失败。
+Studio 负责上传、任务进度、结果卡片和 Artifact 下载。长任务通过 SQLite 持久化队列执行；SSE 中断时会切换为短轮询，不会把连接断开误判为任务失败。
 
-### CLI 与 REST
-
-CLI 适合本机开发：
+### CLI
 
 ```bash
+# 化学式与材料计算
 "$MATERIAL_AGENT_PYTHON" scripts/demo_cli.py \
   --question "SiO2 的摩尔质量是多少？" \
   --answer-mode deterministic \
   --show-trace
 
+# 上传图谱分析
 "$MATERIAL_AGENT_PYTHON" scripts/demo_cli.py \
   --question "分析上传的图谱，提取曲线、峰值和可靠性" \
   --image /path/to/spectrum.png \
   --answer-mode auto
+
+# PDF 分析
+"$MATERIAL_AGENT_PYTHON" scripts/demo_cli.py \
+  --question "概述这篇 PDF，并提取图表与曲线" \
+  --pdf /path/to/paper.pdf \
+  --answer-mode auto
 ```
 
-提交异步任务：
+CLI 会创建完整 Agent，并检查配置中的模型服务是否就绪。
+
+### REST + SSE
+
+文本任务：
 
 ```bash
 curl -sS http://127.0.0.1:8090/v1/chat \
   -H 'Content-Type: application/json' \
-  -d '{"message":"NaCl 的组成和摩尔质量是什么？","session_id":"demo"}'
+  -d '{
+    "message": "NaCl 的组成和摩尔质量是什么？",
+    "session_id": "demo",
+    "answer_mode": "auto"
+  }'
+```
+
+上传图谱后分析：
+
+```bash
+curl -sS http://127.0.0.1:8090/v1/uploads \
+  -F 'file=@/path/to/spectrum.png'
+
+# 将上传响应中的 path 填入 attachment_path
+curl -sS http://127.0.0.1:8090/v1/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "attachment_path": "upload_xxx.png",
+    "session_id": "demo",
+    "answer_mode": "auto"
+  }'
 ```
 
 常用接口：
 
 ```text
-POST /v1/chat                       提交对话任务
-POST /v1/tools/run                  显式调用单个工具
-POST /v1/papers/process             论文 PDF 工作流
-GET  /v1/jobs/{id}                  查询任务
-GET  /v1/jobs/{id}/events           SSE 事件
-GET  /v1/artifacts/{id}/download    下载产物
+POST /v1/uploads                   上传图片、PDF 或 CSV/JSON 到用户目录
+POST /v1/chat                      提交完整 Agent 任务
+POST /v1/tools/run                 显式调用单个工具
+POST /v1/papers/process            提交论文 PDF 工作流
+GET  /v1/jobs/{id}                 查询任务状态和结果
+GET  /v1/jobs/{id}/events          SSE 事件流
+GET  /v1/artifacts/{id}/download   下载产物
 ```
 
-### Codex 与其他 Harness
+`api` 或 `dual` 的 `8091` 入口需要在请求中携带：
 
-Codex 可以作为 MCP 客户端调用 Mat-AI 的工具；也可以直接通过 REST 调用 Agent。两种方式共用同一份工具实现，不需要复制计算逻辑。
+```bash
+-H "Authorization: Bearer $MATERIAL_AGENT_API_KEY"
+```
 
-本机 Streamable HTTP MCP：
+## Codex 接入
+
+Codex 有两种不同的接法，选择哪种取决于你要复用“工具”还是“完整 Agent”。
+
+### 方式 A：把 7 个 MCP Server 加载到 Codex
+
+这是最直接的项目级接入方式。Codex 负责规划，Mat-AI 提供 41 个工具：
 
 ```bash
 mkdir -p .codex
@@ -198,28 +333,95 @@ mkdir -p .codex
   --host 127.0.0.1 \
   --no-auth \
   --output .codex/config.toml
+
+codex
 ```
 
-然后在仓库根目录启动 Codex。Codex 会读取项目级 `.codex/config.toml`，并能发现 7 个 MCP Server 和 41 个工具。`.codex/` 已被 `.gitignore` 排除，不应提交。
+生成的 `.codex/config.toml` 包含 7 个 `[mcp_servers.<name>]` 段，每段指向 `http://127.0.0.1:8103/mcp` 到 `8109/mcp`。在仓库根目录启动 Codex 后，它会读取项目级配置并发现工具。
 
-远程受控 MCP：
+如果服务运行在 `api` 模式，用环境变量传令牌，不要把真实令牌写进 TOML：
 
 ```bash
-export MATERIAL_AGENT_MCP_TOKEN='replace-with-a-secret-token'
+export MATERIAL_AGENT_MCP_TOKEN='<same-as-api-key>'
 "$MATERIAL_AGENT_PYTHON" scripts/generate_codex_mcp_config.py \
-  --host your-authenticated-host.example.com \
+  --host 127.0.0.1 \
+  --token-env MATERIAL_AGENT_MCP_TOKEN \
   --output .codex/config.toml
 ```
 
-仓库根目录的 [`AGENTS.md`](AGENTS.md) 用于约束通用代码 Agent 的工作方式，例如优先调用工具、保留 provenance、不得伪造数值或泄露密钥。
+验证提示词示例：
 
-**Codex 不需要 `.jsonl` 配置。** `.jsonl` 只在训练数据、批量任务或日志导出时使用，不是 Agent/MCP 配置文件。Codex 与 Mat-AI 的接入文件是 `.codex/config.toml`（或其他 Harness 自己的 MCP 配置）以及根目录 `AGENTS.md`。
+```text
+请列出当前可见的 MCP Server 和工具，确认是否为 7 个 Server、41 个工具。
+然后调用 parse_composition_tool 计算 SiO2，并报告 status、elements、
+atom_fractions、mass_fractions 和 molar_mass_g_mol。
+```
+
+### 方式 B：从 Codex 调用完整 Mat-AI Agent
+
+当前仓库没有一个把完整 Agent 暴露为 MCP 的 Server。若要让 Codex 使用 Mat-AI 自己的路由、Job、Worker、Trace 和复核链，有两种做法：
+
+1. 在 Codex 中通过终端运行 `curl` 或 Python 调用 `POST /v1/chat`；
+2. 增加一个薄 MCP bridge，把 `ask_mat_ai` 工具转发到 `POST /v1/chat`，再轮询 `GET /v1/jobs/{id}` 或读取 SSE。
+
+方式 1 的最小调用：
+
+```bash
+curl -sS http://127.0.0.1:8090/v1/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "message": "分析这个 SiO2 的 XRD 峰位",
+    "session_id": "codex-demo",
+    "answer_mode": "auto"
+  }'
+```
+
+然后使用响应中的 `job_id` 查询结果或读取事件流。不要把“Codex 能调用 MCP 工具”误解为“Codex 已加载完整 Mat-AI Agent 的任务系统”。
+
+### 配置文件怎么区分
+
+| 文件 | 作用 |
+| --- | --- |
+| `.codex/config.toml` | Codex 的 MCP 客户端配置，声明 7 个 Server 的地址和可选令牌环境变量 |
+| `AGENTS.md` | 项目级行为约束：优先使用工具、保留 provenance、不得伪造数值或泄露密钥 |
+| `*.jsonl` | 训练数据、批任务清单或日志格式，不是 Codex/MCP 的配置文件 |
+| `config.json` | Mat-AI 服务端业务配置：模型地址、数据目录、工具和服务参数 |
+
+其他支持 MCP 的客户端也可以使用 `docs/mcp-config.example.toml` 中的 stdio 模板，或直接填写 Streamable HTTP 地址。
+
+## 可信性与产物
+
+典型结果同时保留：
+
+- `status`：`ok`、`degraded`、`insufficient_input`、`not_trained` 等；
+- `coordinate_space`：坐标是否为真实物理量；
+- `confidence` / rule-quality score：规则或模型自检分，不是“正确概率”；
+- `warnings`、`caveat`、`review_required`：能力边界和人工复核原因；
+- `provenance`、trace、artifact：来源、调用链和可下载文件。
+
+```text
+pixel / normalized_manual   只能做形状、候选峰或相对比较
+x_real_y_pixel              x 轴已恢复真实物理量，y 仍是像素或相对值
+real / x_real_y_real        才允许进入要求双物理轴的定量计算
+```
+
+峰高不等于峰面积；XPS 价态面积比需要背景、峰形和灵敏度约束；图谱不能替代 Rietveld 原始输出；Raman `I_D/I_G` 必须说明峰高比还是面积比及其基线和窗口；没有频率轴的 EIS 图不能做电路拟合。
+
+### 常见产物
+
+| 产物 | 内容 |
+| --- | --- |
+| `extraction.json` | 图型、曲线、坐标空间、置信度、峰位、限制、provenance 和 artifact 索引 |
+| `job_output.csv`、逐曲线 CSV | 点集、峰位或结构化分析表 |
+| `job_output.xlsx`、逐曲线 XLSX | 适合人工复核和进一步的表格分析 |
+| `curve_overlay.png`、`job_output.png` | 曲线追踪 overlay 或其他可视化摘要 |
+| `paper_bundle.zip` | 论文卡片、Markdown、JSON、图表产物和下载清单 |
 
 ## 模型资产与发布
 
 Git 仓库只保存模型加载代码、配置模板、资产清单和验证脚本。模型权重、训练 checkpoint、训练数据、论文、上传文件、SQLite 数据库和评测缓存都不进入 Git。
 
-统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)，当前包含三个资产分组：
+统一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)，包含三个资产分组：
 
 | Profile | 用途 | 典型资产 |
 | --- | --- | --- |
@@ -230,20 +432,14 @@ Git 仓库只保存模型加载代码、配置模板、资产清单和验证脚�
 Profile 是资产分组，不是准确率档位。模型缺失、大小不符或哈希不符时，相关能力必须标记为 `unavailable` 或 `degraded`。
 
 ```bash
-# 检查完整演示资产是否存在
-"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
-  --profile full_demo --json
-
-# 同时验证已登记的单文件 SHA-256
 "$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
   --profile full_demo --verify-hash --json
 
-# 可选 RAG 资产允许缺失
 "$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
   --profile rag --allow-missing --json
 ```
 
-推荐发布方式：公开预训练模型从 Hugging Face 固定 revision 下载；项目 checkpoint 放私有对象存储或版本化 Release 包，并附 `SHA256SUMS`、来源、许可证和降级说明。项目自身 Apache-2.0 许可证不覆盖第三方权重、论文图片或受限 checkpoint。详细规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
+推荐发布方式：公开预训练模型从 Hugging Face 固定 revision 下载；项目 checkpoint 放私有对象存储或版本化 Release 包，并附 `SHA256SUMS`、来源、许可证和降级说明。项目自身的 Apache-2.0 许可证不覆盖第三方权重、论文图片或受限 checkpoint。详细规则见 [模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
 
 ## MatCurvs：补丁、收益与负结果
 
@@ -269,35 +465,15 @@ Profile 是资产分组，不是准确率档位。模型缺失、大小不符或
 
 这些数字来自不同的固定集合、K 策略和坐标口径，不能直接横向相加，也不能外推到任意论文图。评测细节见 [MatCurvs 补丁、优化与遗留问题](docs/MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)。
 
-### 负结果与公开边界
-
-以下实验没有带来稳定净收益，因此**不随公开仓库分发**：
+### 未进入生产链路的负结果
 
 | 负结果 | 原因 |
 | --- | --- |
 | `crossing_repair` | 在估计交叉点交换尾段，只在局部样例有效，固定 Hold 子集未形成稳定收益 |
 | `trajectory_repair` | 缺口线性补点和平滑容易制造图里不存在的假结构，且指标回退 |
-| `centerline_tracer` | 多组中心线路径/实例分配方案未超过锁定基线，未进入生产路径 |
+| `centerline_tracer` | 多组中心线路径/实例分配方案未超过锁定基线 |
 
-`postprocess.py`、`foreground_engine.py`、`precision_engine.py`、`centerline_model.py` 和 `embedding_model.py` 仍被生产路由或公开工具引用，因此保留；默认行为继续受开关、质量门禁和降级规则约束。报告实验结果时必须同时说明数据、K 策略、缓存状态、checkpoint 和坐标口径。
-
-## 可信性与坐标边界
-
-典型结果同时保留：
-
-- `status`：`ok`、`degraded`、`insufficient_input`、`not_trained` 等；
-- `coordinate_space`：坐标是否为真实物理量；
-- `confidence` / rule-quality score：规则自检分，不是“正确概率”；
-- `warnings`、`caveat`、`review_required`：能力边界和人工复核原因；
-- `provenance`、trace、artifact：来源、调用链和可下载文件。
-
-```text
-pixel / normalized_manual   只能做形状、候选峰或相对比较
-x_real_y_pixel              x 轴已恢复真实物理量，y 仍是像素或相对值
-real / x_real_y_real        才允许进入要求双物理轴的定量计算
-```
-
-例如，峰高不等于峰面积；XPS 价态面积比需要背景、峰形和灵敏度约束；图谱不能替代 Rietveld 原始输出；Raman `I_D/I_G` 必须说明峰高比还是面积比及其基线、窗口；没有频率轴的 EIS 图不能做电路拟合。
+这些模块没有随公开仓库分发。报告实验结果时必须同时说明数据、K 策略、缓存状态、checkpoint 和坐标口径。
 
 ## 已知限制
 
@@ -317,7 +493,7 @@ Mat-AI/
 ├─ matcurvs_patch/           # 生产适配、规则、模型定义和上游 diff
 ├─ web/                      # Studio、Chat、工具实验室与前端资源
 ├─ deploy/                   # MCP 注册表、Compose、Dockerfile、模型资产 manifest
-├─ scripts/                  # 启动、验收、索引、训练/评测与发布检查（见 scripts/README.md）
+├─ scripts/                  # 启动、验收、索引、训练/评测与发布检查
 ├─ docs/                     # 可公开的架构、契约、运维和发布文档
 ├─ docs/assets/              # README 使用的架构图
 ├─ AGENTS.md                 # 通用代码 Agent 在本仓库的协作约束

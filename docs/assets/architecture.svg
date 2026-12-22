@@ -1,202 +1,281 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1280" viewBox="0 0 1440 1280" role="img" aria-labelledby="title desc">
-  <title id="title">Mat-AI 系统架构</title>
-  <desc id="desc">从 Studio、CLI 和 Codex Harness 经过 FastAPI、持久化任务队列、资源 Worker、Agent 编排、7 个 MCP Server 和 41 个工具，到材料运行时与可复核产物。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1396" viewBox="0 0 1600 1396" role="img" aria-labelledby="title desc">
+  <title id="title">Mat-AI 分层系统架构</title>
+  <desc id="desc">从 Studio、CLI、REST 和 Codex/MCP Harness，到 FastAPI、SQLite 任务队列、四类 Worker、Agent Core、七个 MCP Server、模型与数据适配层，以及可复核产物。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f8fbff"/>
-      <stop offset="1" stop-color="#f6f8fc"/>
+      <stop offset="1" stop-color="#f5f7fb"/>
     </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#26364a" flood-opacity="0.12"/>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#243449" flood-opacity="0.12"/>
     </filter>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#506176"/>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,5.5 L0,11 z" fill="#44566c"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,5.5 L0,11 z" fill="#7c3aed"/>
     </marker>
     <style>
-      .title { font: 700 34px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #142033; }
-      .subtitle { font: 500 15px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #5c6b7d; }
-      .layer-title { font: 700 17px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; }
-      .box-title { font: 700 17px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #172235; }
-      .box-sub { font: 500 13px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #526174; }
-      .chip { font: 600 13px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #1e2d42; }
-      .small { font: 500 12px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #64748b; }
-      .flow { stroke: #506176; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
-      .connector { stroke: #8da0b6; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+      .title { font: 700 38px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 15px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #64748b; }
+      .layer-title { font: 700 17px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #ffffff; }
+      .layer-note { font: 500 13px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #5d6b7c; }
+      .box-title { font: 700 16px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #172235; }
+      .box-title-sm { font: 700 14px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #172235; }
+      .box-sub { font: 500 12.5px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #536174; }
+      .chip { font: 700 14px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #1c2b40; }
+      .tiny { font: 500 11.5px 'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif; fill: #68768a; }
+      .flow { stroke: #44566c; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .flow-purple { stroke: #7c3aed; stroke-width: 2.6; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrow-purple); }
+      .rail-line { stroke: #7c3aed; stroke-width: 2; fill: none; stroke-dasharray: 7 6; }
     </style>
   </defs>
 
-  <rect width="1440" height="1280" rx="26" fill="url(#bg)"/>
+  <rect width="1600" height="1396" rx="28" fill="url(#bg)"/>
 
-  <text x="64" y="54" class="title">Mat-AI 系统架构</text>
-  <text x="64" y="80" class="subtitle">确定性工具优先 · 模型按需参与 · 来源、坐标、边界与复核全程保留</text>
+  <text x="56" y="58" class="title">Mat-AI 分层系统架构</text>
+  <text x="56" y="88" class="subtitle">确定性工具优先 · 模型按需参与 · 来源、坐标、边界、复核与产物全程保留</text>
 
-  <g transform="translate(1012 32)">
-    <rect width="364" height="54" rx="27" fill="#ffffff" stroke="#dbe5f0" filter="url(#shadow)"/>
-    <circle cx="34" cy="27" r="7" fill="#2f80ed"/>
-    <text x="50" y="33" class="chip">7 MCP Server</text>
-    <line x1="170" y1="15" x2="170" y2="39" stroke="#d7e0ea"/>
-    <circle cx="202" cy="27" r="7" fill="#27ae60"/>
-    <text x="218" y="33" class="chip">41 Tools</text>
+  <g transform="translate(1068 28)" filter="url(#shadow)">
+    <rect width="476" height="58" rx="29" fill="#ffffff" stroke="#dbe5f0"/>
+    <circle cx="32" cy="29" r="7" fill="#2f80ed"/>
+    <text x="48" y="35" class="chip">7 MCP Servers</text>
+    <line x1="172" y1="15" x2="172" y2="43" stroke="#d9e2ec"/>
+    <circle cx="198" cy="29" r="7" fill="#16a34a"/>
+    <text x="214" y="35" class="chip">41 Tools</text>
+    <line x1="308" y1="15" x2="308" y2="43" stroke="#d9e2ec"/>
+    <circle cx="334" cy="29" r="7" fill="#f59e0b"/>
+    <text x="350" y="35" class="chip">4 Worker 类</text>
   </g>
 
-  <!-- 1. Clients -->
+  <!-- 1. Entries -->
   <g>
-    <rect x="56" y="112" width="1328" height="118" rx="20" fill="#eaf3ff" stroke="#8ab8f5" stroke-width="2"/>
-    <rect x="78" y="126" width="148" height="30" rx="15" fill="#2f80ed"/>
-    <text x="152" y="147" text-anchor="middle" class="layer-title" fill="#ffffff">1 · 交互入口</text>
-    <text x="250" y="147" class="small">浏览器、命令行、编程调用和 MCP Harness</text>
+    <rect x="56" y="128" width="1488" height="120" rx="20" fill="#eef5ff" stroke="#9ec5f8" stroke-width="2"/>
+    <rect x="76" y="142" width="178" height="28" rx="14" fill="#2f80ed"/>
+    <text x="165" y="162" text-anchor="middle" class="layer-title">1 · 交互入口</text>
+    <text x="272" y="161" class="layer-note">浏览器、脚本、REST/SSE，以及外部 Codex/MCP Harness</text>
 
     <g filter="url(#shadow)">
-      <rect x="112" y="168" width="286" height="44" rx="12" fill="#ffffff" stroke="#b9d3f8"/>
-      <rect x="426" y="168" width="286" height="44" rx="12" fill="#ffffff" stroke="#b9d3f8"/>
-      <rect x="740" y="168" width="286" height="44" rx="12" fill="#ffffff" stroke="#b9d3f8"/>
-      <rect x="1054" y="168" width="286" height="44" rx="12" fill="#ffffff" stroke="#b9d3f8"/>
+      <rect x="76" y="176" width="368" height="52" rx="13" fill="#ffffff" stroke="#b8d6fb"/>
+      <rect x="464" y="176" width="368" height="52" rx="13" fill="#ffffff" stroke="#b8d6fb"/>
+      <rect x="852" y="176" width="368" height="52" rx="13" fill="#ffffff" stroke="#b8d6fb"/>
+      <rect x="1284" y="176" width="240" height="52" rx="13" fill="#f7f2ff" stroke="#8b5cf6" stroke-dasharray="6 4"/>
     </g>
-    <text x="255" y="196" text-anchor="middle" class="box-title">Studio / Chat / 工具实验室</text>
-    <text x="569" y="196" text-anchor="middle" class="box-title">CLI / Python</text>
-    <text x="883" y="196" text-anchor="middle" class="box-title">Codex / MCP Harness</text>
-    <text x="1197" y="196" text-anchor="middle" class="box-title">REST / OpenAPI 客户端</text>
+    <text x="260" y="199" text-anchor="middle" class="box-title">Studio / Chat / 工具实验室</text>
+    <text x="260" y="217" text-anchor="middle" class="box-sub">上传 · 进度 · 结果卡片 · 产物下载</text>
+    <text x="648" y="199" text-anchor="middle" class="box-title">CLI / Python</text>
+    <text x="648" y="217" text-anchor="middle" class="box-sub">本机脚本 · 批处理 · 调试验证</text>
+    <text x="1036" y="199" text-anchor="middle" class="box-title">REST / OpenAPI / SSE</text>
+    <text x="1036" y="217" text-anchor="middle" class="box-sub">自动化接口 · Job · 事件流</text>
+    <text x="1404" y="199" text-anchor="middle" class="box-title">Codex / MCP Harness</text>
+    <text x="1404" y="217" text-anchor="middle" class="box-sub">外部 Agent 客户端</text>
   </g>
 
-  <line x1="720" y1="232" x2="720" y2="274" class="flow"/>
+  <line x1="648" y1="248" x2="648" y2="286" class="flow"/>
+  <line x1="1404" y1="228" x2="1404" y2="286" class="flow-purple"/>
 
-  <!-- 2. API and task gateway -->
+  <!-- 2. API gateway -->
   <g>
-    <rect x="56" y="278" width="1328" height="122" rx="20" fill="#e8fbfb" stroke="#70cfd0" stroke-width="2"/>
-    <rect x="78" y="292" width="188" height="30" rx="15" fill="#0f9fa3"/>
-    <text x="172" y="313" text-anchor="middle" class="layer-title" fill="#ffffff">2 · API 与任务入口</text>
-    <text x="290" y="313" class="small">FastAPI · 鉴权 · 上传 · 异步任务 · Streamable HTTP MCP</text>
+    <rect x="56" y="286" width="1184" height="98" rx="20" fill="#eafafa" stroke="#6dcdd0" stroke-width="2"/>
+    <rect x="76" y="300" width="184" height="28" rx="14" fill="#0f9fa3"/>
+    <text x="168" y="320" text-anchor="middle" class="layer-title">2 · API 网关</text>
+    <text x="278" y="319" class="layer-note">FastAPI · local / api / dual 鉴权 · 上传 · REST/SSE · 任务提交</text>
 
     <g filter="url(#shadow)">
-      <rect x="112" y="336" width="284" height="44" rx="12" fill="#ffffff" stroke="#a6e3e3"/>
-      <rect x="426" y="336" width="284" height="44" rx="12" fill="#ffffff" stroke="#a6e3e3"/>
-      <rect x="740" y="336" width="284" height="44" rx="12" fill="#ffffff" stroke="#a6e3e3"/>
-      <rect x="1054" y="336" width="286" height="44" rx="12" fill="#ffffff" stroke="#a6e3e3"/>
+      <rect x="80" y="340" width="340" height="30" rx="9" fill="#ffffff" stroke="#a6e3e3"/>
+      <rect x="444" y="340" width="340" height="30" rx="9" fill="#ffffff" stroke="#a6e3e3"/>
+      <rect x="808" y="340" width="408" height="30" rx="9" fill="#ffffff" stroke="#a6e3e3"/>
     </g>
-    <text x="254" y="364" text-anchor="middle" class="box-title">REST / SSE / Poll</text>
-    <text x="568" y="364" text-anchor="middle" class="box-title">local / api / dual 鉴权</text>
-    <text x="882" y="364" text-anchor="middle" class="box-title">上传 / Artifact 下载</text>
-    <text x="1197" y="364" text-anchor="middle" class="box-title">MCP :8103–8109</text>
+    <text x="250" y="360" text-anchor="middle" class="chip">REST · SSE · OpenAPI</text>
+    <text x="614" y="360" text-anchor="middle" class="chip">鉴权 · 额度 · 上传校验</text>
+    <text x="1012" y="360" text-anchor="middle" class="chip">Job 提交 · Artifact 下载入口</text>
   </g>
 
-  <line x1="720" y1="402" x2="720" y2="444" class="flow"/>
+  <line x1="648" y1="384" x2="648" y2="402" class="flow"/>
 
-  <!-- 3. Persistence and workers -->
+  <!-- 3. Durable jobs and workers -->
   <g>
-    <rect x="56" y="448" width="1328" height="154" rx="20" fill="#f1ecff" stroke="#b79ce6" stroke-width="2"/>
-    <rect x="78" y="462" width="190" height="30" rx="15" fill="#7c4dcc"/>
-    <text x="173" y="483" text-anchor="middle" class="layer-title" fill="#ffffff">3 · 任务与资源调度</text>
-    <text x="292" y="483" class="small">SQLite 持久化状态，长连接中断后任务仍可恢复</text>
+    <rect x="56" y="402" width="1184" height="136" rx="20" fill="#eef9f2" stroke="#7fca98" stroke-width="2"/>
+    <rect x="76" y="416" width="252" height="28" rx="14" fill="#18a058"/>
+    <text x="202" y="436" text-anchor="middle" class="layer-title">3 · 任务与资源调度</text>
+    <text x="346" y="435" class="layer-note">SQLite 持久化状态机与四类资源 Worker</text>
 
     <g filter="url(#shadow)">
-      <rect x="112" y="508" width="310" height="66" rx="14" fill="#ffffff" stroke="#c8b5ec"/>
-      <rect x="450" y="508" width="280" height="66" rx="14" fill="#ffffff" stroke="#c8b5ec"/>
-      <rect x="758" y="508" width="566" height="66" rx="14" fill="#ffffff" stroke="#c8b5ec"/>
+      <rect x="80" y="458" width="512" height="58" rx="12" fill="#ffffff" stroke="#addfbb"/>
+      <rect x="620" y="458" width="596" height="58" rx="12" fill="#ffffff" stroke="#addfbb"/>
     </g>
-    <text x="267" y="535" text-anchor="middle" class="box-title">SQLite Job / Trace / Review / ELN</text>
-    <text x="267" y="557" text-anchor="middle" class="box-sub">状态 · 事件 · 幂等 · 重试 · 审批</text>
-    <text x="590" y="535" text-anchor="middle" class="box-title">资源任务队列</text>
-    <text x="590" y="557" text-anchor="middle" class="box-sub">按 resource_class 领取任务</text>
+    <text x="104" y="481" class="box-title">SQLite Job Store</text>
+    <text x="104" y="502" class="box-sub">queued / running / needs_review / succeeded / failed / cancelled · 幂等 · 重试 · 取消 · 心跳</text>
 
-    <g>
-      <rect x="782" y="522" width="118" height="38" rx="10" fill="#ede7fb" stroke="#b79ce6"/>
-      <rect x="914" y="522" width="118" height="38" rx="10" fill="#ede7fb" stroke="#b79ce6"/>
-      <rect x="1046" y="522" width="118" height="38" rx="10" fill="#ede7fb" stroke="#b79ce6"/>
-      <rect x="1178" y="522" width="118" height="38" rx="10" fill="#ede7fb" stroke="#b79ce6"/>
-    </g>
-    <text x="841" y="547" text-anchor="middle" class="chip">Worker · cpu</text>
-    <text x="973" y="547" text-anchor="middle" class="chip">Worker · model</text>
-    <text x="1105" y="547" text-anchor="middle" class="chip">Worker · vision</text>
-    <text x="1237" y="547" text-anchor="middle" class="chip">Worker · gpu</text>
+    <text x="644" y="481" class="box-title">资源 Worker</text>
+    <rect x="644" y="490" width="124" height="20" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <rect x="780" y="490" width="124" height="20" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <rect x="916" y="490" width="124" height="20" rx="10" fill="#ecfdf5" stroke="#bbf7d0"/>
+    <rect x="1052" y="490" width="140" height="20" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="706" y="504" text-anchor="middle" class="tiny">cpu</text>
+    <text x="842" y="504" text-anchor="middle" class="tiny">model</text>
+    <text x="978" y="504" text-anchor="middle" class="tiny">vision</text>
+    <text x="1122" y="504" text-anchor="middle" class="tiny">gpu</text>
   </g>
 
-  <line x1="720" y1="602" x2="720" y2="644" class="flow"/>
+  <line x1="648" y1="538" x2="648" y2="556" class="flow"/>
 
   <!-- 4. Agent core -->
   <g>
-    <rect x="56" y="648" width="1328" height="148" rx="20" fill="#fff3e2" stroke="#efb45d" stroke-width="2"/>
-    <rect x="78" y="662" width="170" height="30" rx="15" fill="#d97800"/>
-    <text x="163" y="683" text-anchor="middle" class="layer-title" fill="#ffffff">4 · Agent 编排</text>
-    <text x="272" y="683" class="small">确定性快路径优先；只有复杂任务才进入受限 ReAct / LLM 规划</text>
+    <rect x="56" y="556" width="1184" height="120" rx="20" fill="#f3f0ff" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="76" y="570" width="228" height="28" rx="14" fill="#7c3aed"/>
+    <text x="190" y="590" text-anchor="middle" class="layer-title">4 · Agent 编排与契约</text>
+    <text x="322" y="589" class="layer-note">路由、工具选择、证据校验、错误归一化与可追溯结果</text>
 
     <g filter="url(#shadow)">
-      <rect x="112" y="706" width="346" height="62" rx="14" fill="#ffffff" stroke="#f2cc96"/>
-      <rect x="492" y="706" width="346" height="62" rx="14" fill="#ffffff" stroke="#f2cc96"/>
-      <rect x="872" y="706" width="452" height="62" rx="14" fill="#ffffff" stroke="#f2cc96"/>
+      <rect x="80" y="614" width="340" height="44" rx="11" fill="#ffffff" stroke="#c4b5fd"/>
+      <rect x="444" y="614" width="380" height="44" rx="11" fill="#ffffff" stroke="#c4b5fd"/>
+      <rect x="848" y="614" width="368" height="44" rx="11" fill="#ffffff" stroke="#c4b5fd"/>
     </g>
-    <text x="285" y="732" text-anchor="middle" class="box-title">Request Router / 图型与任务识别</text>
-    <text x="285" y="754" text-anchor="middle" class="box-sub">实体校验 · 快路径 · 澄清 · 工具选择</text>
-    <text x="665" y="732" text-anchor="middle" class="box-title">Agent Core / 有界 ReAct</text>
-    <text x="665" y="754" text-anchor="middle" class="box-sub">计划 · 调用 · 证据融合 · 答案组织</text>
-    <text x="1098" y="732" text-anchor="middle" class="box-title">Contracts / Provenance / Readiness</text>
-    <text x="1098" y="754" text-anchor="middle" class="box-sub">坐标 · 单位 · 置信度 · 降级 · review_required</text>
+    <text x="250" y="633" text-anchor="middle" class="box-title">Request Router</text>
+    <text x="250" y="649" text-anchor="middle" class="box-sub">快路径 · 附件需求 · 资源类提示</text>
+    <text x="634" y="633" text-anchor="middle" class="box-title">Agent Core · 有界 ReAct</text>
+    <text x="634" y="649" text-anchor="middle" class="box-sub">计划 → 调用 → 证据校验 → 带限制作答</text>
+    <text x="1032" y="633" text-anchor="middle" class="box-title">Contracts · Trace · Review</text>
+    <text x="1032" y="649" text-anchor="middle" class="box-sub">坐标 · 单位 · confidence · caveat · review_required</text>
   </g>
 
-  <line x1="720" y1="796" x2="720" y2="838" class="flow"/>
+  <line x1="648" y1="676" x2="648" y2="716" class="flow"/>
 
-  <!-- 5. MCP tools -->
+  <!-- Codex rail -->
   <g>
-    <rect x="56" y="842" width="1328" height="164" rx="20" fill="#eaf8ee" stroke="#79c98e" stroke-width="2"/>
-    <rect x="78" y="856" width="194" height="30" rx="15" fill="#1f9d55"/>
-    <text x="175" y="877" text-anchor="middle" class="layer-title" fill="#ffffff">5 · MCP 工具层</text>
-    <text x="294" y="877" class="small">统一注册表与契约；stdio 和 Streamable HTTP 共用同一工具实现</text>
+    <rect x="1264" y="286" width="280" height="390" rx="20" fill="#fbf8ff" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="8 5"/>
+    <text x="1404" y="314" text-anchor="middle" class="box-title" fill="#5b21b6">Codex 接入边界</text>
+    <text x="1404" y="334" text-anchor="middle" class="box-sub">Codex 负责规划与回答</text>
 
     <g filter="url(#shadow)">
-      <rect x="88" y="904" width="166" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
-      <rect x="268" y="904" width="166" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
-      <rect x="448" y="904" width="166" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
-      <rect x="628" y="904" width="178" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
-      <rect x="820" y="904" width="178" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
-      <rect x="1012" y="904" width="160" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
-      <rect x="1186" y="904" width="164" height="74" rx="13" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="1280" y="352" width="248" height="104" rx="14" fill="#ffffff" stroke="#c4b5fd"/>
+      <rect x="1280" y="478" width="248" height="118" rx="14" fill="#ffffff" stroke="#8b5cf6"/>
     </g>
-    <text x="171" y="931" text-anchor="middle" class="box-title">literature</text>
-    <text x="171" y="952" text-anchor="middle" class="box-sub">:8106 · 2 tools</text>
-    <text x="351" y="931" text-anchor="middle" class="box-title">property</text>
-    <text x="351" y="952" text-anchor="middle" class="box-sub">:8107 · 3 tools</text>
-    <text x="531" y="931" text-anchor="middle" class="box-title">structure</text>
-    <text x="531" y="952" text-anchor="middle" class="box-sub">:8108 · 3 tools</text>
-    <text x="717" y="931" text-anchor="middle" class="box-title">materials-calc</text>
-    <text x="717" y="952" text-anchor="middle" class="box-sub">:8103 · 13 tools</text>
-    <text x="909" y="931" text-anchor="middle" class="box-title">document</text>
-    <text x="909" y="952" text-anchor="middle" class="box-sub">:8104 · 10 tools</text>
-    <text x="1092" y="931" text-anchor="middle" class="box-title">matcurvs</text>
-    <text x="1092" y="952" text-anchor="middle" class="box-sub">:8105 · 6 tools</text>
-    <text x="1268" y="931" text-anchor="middle" class="box-title">ELN</text>
-    <text x="1268" y="952" text-anchor="middle" class="box-sub">:8109 · 4 tools</text>
+    <text x="1404" y="378" text-anchor="middle" class="box-title-sm">A · 调用完整 Mat-AI Agent</text>
+    <text x="1404" y="402" text-anchor="middle" class="box-sub">REST · /v1/chat</text>
+    <text x="1404" y="425" text-anchor="middle" class="box-sub">经过 Job → Worker → Trace</text>
+    <text x="1404" y="443" text-anchor="middle" class="tiny">可用终端 curl 或自定义薄 bridge</text>
+
+    <text x="1404" y="504" text-anchor="middle" class="box-title-sm">B · 直接调用 MCP 工具层</text>
+    <text x="1404" y="528" text-anchor="middle" class="box-sub">7 个 Server · 41 个 Tools</text>
+    <text x="1404" y="551" text-anchor="middle" class="box-sub">不经过 Mat-AI Agent / Job</text>
+    <text x="1404" y="574" text-anchor="middle" class="box-sub">stdio 或 Streamable HTTP</text>
+    <text x="1294" y="648" class="tiny">MCP 配置只加载工具层，不等于加载完整 Agent</text>
+
+    <path d="M 1284 398 C 1258 398 1258 350 1242 350" class="flow-purple"/>
+    <path d="M 1404 596 L 1404 680 L 1512 680 L 1512 716" class="flow-purple"/>
   </g>
 
-  <line x1="720" y1="1006" x2="720" y2="1048" class="flow"/>
+  <!-- 5. MCP tool platform -->
+  <g>
+    <rect x="56" y="716" width="1488" height="316" rx="22" fill="#eaf8ee" stroke="#62bd7e" stroke-width="2"/>
+    <rect x="78" y="730" width="212" height="30" rx="15" fill="#15803d"/>
+    <text x="184" y="751" text-anchor="middle" class="layer-title">5 · MCP 工具平台</text>
+    <text x="310" y="749" class="layer-note">统一注册表 deploy/mcp_registry.json · 7 个 Server / 41 个工具 · 两种 transport 共用同一实现</text>
+
+    <g filter="url(#shadow)">
+      <rect x="82" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="289" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="496" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="703" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="910" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="1117" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+      <rect x="1324" y="794" width="192" height="154" rx="14" fill="#ffffff" stroke="#a8dfb6"/>
+    </g>
+
+    <text x="178" y="822" text-anchor="middle" class="box-title-sm">materials-calc</text>
+    <text x="178" y="846" text-anchor="middle" class="tiny">:8103 · 13 tools</text>
+    <line x1="102" y1="858" x2="254" y2="858" stroke="#e2efe6"/>
+    <text x="178" y="884" text-anchor="middle" class="box-sub">pymatgen / ASE</text>
+    <text x="178" y="906" text-anchor="middle" class="box-sub">XRD · 图像 · 曲线计算</text>
+
+    <text x="385" y="822" text-anchor="middle" class="box-title-sm">materials-document</text>
+    <text x="385" y="846" text-anchor="middle" class="tiny">:8104 · 10 tools</text>
+    <line x1="309" y1="858" x2="461" y2="858" stroke="#e2efe6"/>
+    <text x="385" y="884" text-anchor="middle" class="box-sub">PDF 解析 · Figure</text>
+    <text x="385" y="906" text-anchor="middle" class="box-sub">panel · 摘要 · 批处理</text>
+
+    <text x="592" y="822" text-anchor="middle" class="box-title-sm">matcurvs</text>
+    <text x="592" y="846" text-anchor="middle" class="tiny">:8105 · 6 tools</text>
+    <line x1="516" y1="858" x2="668" y2="858" stroke="#e2efe6"/>
+    <text x="592" y="884" text-anchor="middle" class="box-sub">曲线提取 · 计数</text>
+    <text x="592" y="906" text-anchor="middle" class="box-sub">图型分类 · 降级链</text>
+
+    <text x="799" y="822" text-anchor="middle" class="box-title-sm">materials-literature</text>
+    <text x="799" y="846" text-anchor="middle" class="tiny">:8106 · 2 tools</text>
+    <line x1="723" y1="858" x2="875" y2="858" stroke="#e2efe6"/>
+    <text x="799" y="884" text-anchor="middle" class="box-sub">本地混合检索</text>
+    <text x="799" y="906" text-anchor="middle" class="box-sub">显式在线检索</text>
+
+    <text x="1006" y="822" text-anchor="middle" class="box-title-sm">materials-property</text>
+    <text x="1006" y="846" text-anchor="middle" class="tiny">:8107 · 3 tools</text>
+    <line x1="930" y1="858" x2="1082" y2="858" stroke="#e2efe6"/>
+    <text x="1006" y="884" text-anchor="middle" class="box-sub">性质预测 · 对比</text>
+    <text x="1006" y="906" text-anchor="middle" class="box-sub">MP 查询 / 筛选</text>
+
+    <text x="1213" y="822" text-anchor="middle" class="box-title-sm">materials-structure</text>
+    <text x="1213" y="846" text-anchor="middle" class="tiny">:8108 · 3 tools</text>
+    <line x1="1137" y1="858" x2="1289" y2="858" stroke="#e2efe6"/>
+    <text x="1213" y="884" text-anchor="middle" class="box-sub">成分 · 材料解析</text>
+    <text x="1213" y="906" text-anchor="middle" class="box-sub">价态 / 可行性筛查</text>
+
+    <text x="1420" y="822" text-anchor="middle" class="box-title-sm">materials-eln</text>
+    <text x="1420" y="846" text-anchor="middle" class="tiny">:8109 · 4 tools</text>
+    <line x1="1344" y1="858" x2="1496" y2="858" stroke="#e2efe6"/>
+    <text x="1420" y="884" text-anchor="middle" class="box-sub">实验记录 · 查询</text>
+    <text x="1420" y="906" text-anchor="middle" class="box-sub">人工审批</text>
+
+    <text x="82" y="986" class="layer-note">Codex 直连只调用本层工具；完整 Agent 路径还会经过 Request Router、Job Store、Worker、Trace 与 Review。</text>
+    <text x="1518" y="986" text-anchor="end" class="layer-note">stdio</text>
+    <text x="1464" y="986" text-anchor="end" class="layer-note">Streamable HTTP ·</text>
+  </g>
+
+  <line x1="648" y1="1032" x2="648" y2="1064" class="flow"/>
 
   <!-- 6. Runtime and data -->
   <g>
-    <rect x="56" y="1052" width="1328" height="102" rx="20" fill="#fff8cf" stroke="#e3c857" stroke-width="2"/>
-    <rect x="78" y="1066" width="190" height="30" rx="15" fill="#c08a00"/>
-    <text x="173" y="1087" text-anchor="middle" class="layer-title" fill="#ffffff">6 · 运行时与数据</text>
-    <text x="292" y="1087" class="small">缺失时显式降级；不把未加载或未校验的能力写成可用</text>
+    <rect x="56" y="1064" width="1488" height="132" rx="20" fill="#fff9de" stroke="#dfc04d" stroke-width="2"/>
+    <rect x="78" y="1078" width="270" height="28" rx="14" fill="#b77900"/>
+    <text x="213" y="1098" text-anchor="middle" class="layer-title">6 · 模型、计算与数据适配</text>
+    <text x="370" y="1097" class="layer-note">缺失或未校验时显式降级，不把不可用能力写成 ready</text>
 
     <g filter="url(#shadow)">
-      <rect x="88" y="1110" width="296" height="30" rx="9" fill="#ffffff" stroke="#eadb92"/>
-      <rect x="398" y="1110" width="296" height="30" rx="9" fill="#ffffff" stroke="#eadb92"/>
-      <rect x="708" y="1110" width="296" height="30" rx="9" fill="#ffffff" stroke="#eadb92"/>
-      <rect x="1018" y="1110" width="332" height="30" rx="9" fill="#ffffff" stroke="#eadb92"/>
+      <rect x="80" y="1118" width="348" height="54" rx="12" fill="#ffffff" stroke="#ead992"/>
+      <rect x="444" y="1118" width="348" height="54" rx="12" fill="#ffffff" stroke="#ead992"/>
+      <rect x="808" y="1118" width="348" height="54" rx="12" fill="#ffffff" stroke="#ead992"/>
+      <rect x="1172" y="1118" width="348" height="54" rx="12" fill="#ffffff" stroke="#ead992"/>
     </g>
-    <text x="236" y="1130" text-anchor="middle" class="chip">pymatgen · ASE · Pint · SciPy</text>
-    <text x="546" y="1130" text-anchor="middle" class="chip">Qwen / VLM · OCR · Plottracer</text>
-    <text x="856" y="1130" text-anchor="middle" class="chip">本地文献 · CIF · 相库 · ELN</text>
-    <text x="1184" y="1130" text-anchor="middle" class="chip">Materials Project · 在线文献（显式）</text>
+    <text x="254" y="1141" text-anchor="middle" class="box-title-sm">pymatgen · ASE · Pint · SciPy</text>
+    <text x="254" y="1160" text-anchor="middle" class="box-sub">公式 · 单位 · 结构 · 确定性指标</text>
+    <text x="618" y="1141" text-anchor="middle" class="box-title-sm">llama-server / Ollama</text>
+    <text x="618" y="1160" text-anchor="middle" class="box-sub">Qwen3-14B 文本规划与问答</text>
+    <text x="982" y="1141" text-anchor="middle" class="box-title-sm">PaddleOCR · Plottracer · VLM</text>
+    <text x="982" y="1160" text-anchor="middle" class="box-sub">常驻 OCR · 曲线追踪 · 视觉分析</text>
+    <text x="1346" y="1141" text-anchor="middle" class="box-title-sm">本地文献 · CIF/相库 · ELN</text>
+    <text x="1346" y="1160" text-anchor="middle" class="box-sub">可选 Materials Project · 在线来源</text>
   </g>
 
-  <line x1="720" y1="1154" x2="720" y2="1188" class="flow"/>
+  <line x1="648" y1="1196" x2="648" y2="1232" class="flow"/>
 
-  <!-- 7. Artifacts and governance -->
+  <!-- 7. Evidence and outputs -->
   <g>
-    <rect x="56" y="1192" width="1328" height="64" rx="18" fill="#ffecef" stroke="#ed91a3" stroke-width="2"/>
-    <rect x="78" y="1208" width="190" height="30" rx="15" fill="#d94a62"/>
-    <text x="173" y="1229" text-anchor="middle" class="layer-title" fill="#ffffff">7 · 可复核产物</text>
-    <text x="300" y="1229" class="box-title">Trace · Provenance · Review · JSON · CSV · XLSX · overlay PNG · ZIP</text>
+    <rect x="56" y="1232" width="1488" height="112" rx="20" fill="#fff0f3" stroke="#eb9cac" stroke-width="2"/>
+    <rect x="78" y="1246" width="214" height="28" rx="14" fill="#d94a62"/>
+    <text x="185" y="1266" text-anchor="middle" class="layer-title">7 · 可复核产物</text>
+    <text x="314" y="1265" class="layer-note">结果不是一个裸答案，而是答案、证据、边界与可下载文件的组合</text>
+
+    <g filter="url(#shadow)">
+      <rect x="80" y="1282" width="348" height="42" rx="11" fill="#ffffff" stroke="#f1b6c2"/>
+      <rect x="444" y="1282" width="348" height="42" rx="11" fill="#ffffff" stroke="#f1b6c2"/>
+      <rect x="808" y="1282" width="348" height="42" rx="11" fill="#ffffff" stroke="#f1b6c2"/>
+      <rect x="1172" y="1282" width="348" height="42" rx="11" fill="#ffffff" stroke="#f1b6c2"/>
+    </g>
+    <text x="254" y="1308" text-anchor="middle" class="box-title-sm">Trace · Provenance</text>
+    <text x="618" y="1308" text-anchor="middle" class="box-title-sm">Review · review_required</text>
+    <text x="982" y="1308" text-anchor="middle" class="box-title-sm">JSON · CSV · XLSX</text>
+    <text x="1346" y="1308" text-anchor="middle" class="box-title-sm">overlay PNG · ZIP bundle</text>
   </g>
 
-  <!-- Side labels -->
-  <text x="1402" y="72" text-anchor="end" class="small">来源 · 单位 · 坐标 · 假设 · 限制</text>
+  <text x="800" y="1374" text-anchor="middle" class="tiny">状态 · 坐标空间 · 单位 · confidence/规则分 · warnings · caveat · 来源 · artifact SHA-256</text>
 </svg>
