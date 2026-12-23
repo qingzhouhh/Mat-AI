@@ -5219,6 +5219,137 @@ class MaterialsAgent:
             return "\n".join(lines)
         return self._final_answer(evidence[0].get("args", {}).get("question", ""), evidence)
 
+    @staticmethod
+    def _spectrum_template_families(text: str) -> list[str]:
+        """Return requested illustrative spectrum families, if any.
+
+        This path is deliberately limited to presentation requests such as
+        "输出典型 XPS/XRD 图".  Real data analysis and CIF-based XRD
+        prediction are routed before it and never receive synthetic spectra.
+        """
+        value = str(text or "")
+        if len(value) > 160 or not re.search(
+            r"(?:输出|生成|绘制|画出|画一|给出|展示|提供).{0,32}(?:图|谱)",
+            value,
+            flags=re.IGNORECASE,
+        ):
+            return []
+        lower = value.lower()
+        xps_tokens = ("xps", "光电子能谱", "x射线光电子")
+        xrd_tokens = ("xrd", "x射线衍射", "粉末衍射")
+        positions: list[tuple[int, str]] = []
+        for family, tokens in (("xps", xps_tokens), ("xrd", xrd_tokens)):
+            hits = [lower.find(token) for token in tokens if token in lower]
+            if hits:
+                positions.append((min(hits), family))
+        return [family for _, family in sorted(positions)]
+
+    def _render_spectrum_templates(self, families: list[str]) -> list[str]:
+        """Render clearly labelled illustrative XPS/XRD templates as PNG files."""
+        import numpy as np
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from matplotlib.figure import Figure
+
+        if self.current_context is None:
+            raise RuntimeError("spectrum template rendering requires task context")
+        output_root = (
+            ROOT
+            / str(_load_config().get("paths", {}).get("outputs_dir", "data/outputs"))
+            / self.current_context.user_id
+            / self.current_context.task_id
+            / "spectrum_templates"
+        )
+        output_root.mkdir(parents=True, exist_ok=True)
+        rendered: list[str] = []
+
+        def new_figure(title: str, xlabel: str):
+            fig = Figure(figsize=(7.2, 4.2), dpi=160, facecolor="white")
+            FigureCanvasAgg(fig)
+            ax = fig.add_subplot(111)
+            ax.set_facecolor("#ffffff")
+            ax.set_title(title, fontsize=12, fontweight="bold", pad=12)
+            ax.set_xlabel(xlabel, fontsize=10)
+            ax.set_ylabel("Relative intensity (a.u.)", fontsize=10)
+            ax.grid(axis="y", color="#e5e7eb", linewidth=0.7)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.text(
+                0.5,
+                0.96,
+                "ILLUSTRATIVE TEMPLATE - NOT MEASURED DATA",
+                transform=ax.transAxes,
+                ha="center",
+                va="top",
+                fontsize=8,
+                color="#b42318",
+                bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.88, "pad": 2},
+            )
+            return fig, ax
+
+        for family in families:
+            if family == "xrd":
+                x = np.linspace(10.0, 80.0, 2400)
+                y = 0.035 + 0.00025 * (x - 10.0)
+                for center, amplitude, width in (
+                    (18.2, 0.45, 0.22),
+                    (30.0, 0.82, 0.18),
+                    (35.5, 1.00, 0.20),
+                    (37.1, 0.56, 0.17),
+                    (43.2, 0.72, 0.20),
+                    (53.6, 0.34, 0.24),
+                    (57.1, 0.27, 0.25),
+                    (62.8, 0.38, 0.23),
+                    (74.2, 0.20, 0.28),
+                ):
+                    y += amplitude * np.exp(
+                        -0.5 * ((x - center) / width) ** 2
+                    )
+                y /= y.max()
+                fig, ax = new_figure(
+                    "Illustrative powder XRD pattern",
+                    "Diffraction angle, 2θ (degree)",
+                )
+                ax.plot(x, y, color="#1d4ed8", linewidth=1.35)
+                ax.set_xlim(10, 80)
+                ax.set_ylim(0, 1.08)
+                ax.set_yticks([])
+                path = output_root / "typical_xrd_pattern.png"
+                fig.tight_layout()
+                fig.savefig(path, bbox_inches="tight", facecolor="white")
+                rendered.append(str(path))
+            elif family == "xps":
+                x = np.linspace(1100.0, 0.0, 2400)
+                y = 0.035 + 0.000025 * (1100.0 - x)
+                for center, amplitude, width in (
+                    (285.0, 1.00, 4.0),
+                    (400.0, 0.44, 4.8),
+                    (532.0, 0.86, 5.0),
+                    (1010.0, 0.18, 11.0),
+                ):
+                    y += amplitude * np.exp(
+                        -0.5 * ((x - center) / width) ** 2
+                    )
+                y /= y.max()
+                fig, ax = new_figure(
+                    "Illustrative XPS survey spectrum",
+                    "Binding energy (eV)",
+                )
+                ax.plot(x, y, color="#0f766e", linewidth=1.35)
+                for center, label in (
+                    (285.0, "C 1s"),
+                    (400.0, "N 1s"),
+                    (532.0, "O 1s"),
+                ):
+                    ax.axvline(center, color="#94a3b8", linewidth=0.7, linestyle="--")
+                    ax.text(center + 8, 0.24, label, fontsize=8, rotation=90, color="#475569")
+                ax.set_xlim(1100, -20)
+                ax.set_ylim(0, 1.08)
+                ax.set_yticks([])
+                path = output_root / "typical_xps_survey.png"
+                fig.tight_layout()
+                fig.savefig(path, bbox_inches="tight", facecolor="white")
+                rendered.append(str(path))
+        return rendered
+
     def run(
         self,
         question: str,
@@ -5308,6 +5439,55 @@ class MaterialsAgent:
                 "answer": answer,
                 "evidence": evidence,
                 "trace": self.trace,
+                "verification": self._verify(answer, evidence),
+            }
+
+        template_families = (
+            self._spectrum_template_families(request_text)
+            if not image_path and not pdf_path
+            else []
+        )
+        if template_families:
+            self._emit_progress(
+                "spectrum_templates",
+                "正在生成示意谱图模板",
+                0.32,
+            )
+            figure_files = self._render_spectrum_templates(template_families)
+            family_names = "、".join(family.upper() for family in template_families)
+            answer = (
+                f"已生成 {family_names} 示意谱图模板，可在下方产物卡片直接打开或下载。\n\n"
+                "适用：展示常见坐标轴、连续峰形和界面排版。\n"
+                "边界：所有图片均为清晰标注的示意模板，不是实测数据，也不对应特定样品或物相；"
+                "不能用于物相鉴定、标准卡片匹配、价态判断或定量分析。\n"
+                "分析真实谱图时，请上传图片或 PDF；计算指定晶型的衍射峰时，请给出化学式和晶型。\n\n"
+                "[来源: spectrum_template_generator]"
+            )
+            evidence.append({
+                "tool": "spectrum_template_generator",
+                "args": {"families": template_families},
+                "result": {
+                    "status": "ok",
+                    "illustrative_only": True,
+                    "figure_files": figure_files,
+                },
+            })
+            self.trace.append({
+                "step": 1,
+                "thought": "请求为典型 XPS/XRD 示意图展示，生成带非实测标注的模板图",
+                "tool": "spectrum_template_generator",
+                "args": {"families": template_families},
+            })
+            return {
+                "trace_id": self.current_trace_id,
+                "question": question,
+                "answer_mode": answer_mode,
+                "outcome_class": "success",
+                "answer": answer,
+                "evidence": evidence,
+                "trace": self.trace,
+                "illustrative_only": True,
+                "figure_files": figure_files,
                 "verification": self._verify(answer, evidence),
             }
         # ##20261218 qing.zhou [PROJECT-ONLY] [API-INTEGRATION]

@@ -114,6 +114,39 @@ class ApiErrorHandlingTests(unittest.TestCase):
             payload["request_id"],
         )
 
+    def test_validation_errors_return_readable_detail_and_structured_errors(self) -> None:
+        response = self.client.post(
+            "/v1/chat",
+            headers={"X-User-Id": "api-reliability"},
+            json={"message": {}, "answer_mode": "auto"},
+        )
+
+        self.assertEqual(response.status_code, 422)
+        payload = response.json()
+        self.assertEqual(payload["error_code"], "request_validation_failed")
+        self.assertFalse(payload["retryable"])
+        self.assertIsInstance(payload["detail"], str)
+        self.assertIn("问题内容", payload["detail"])
+        self.assertNotIn("[object Object]", payload["detail"])
+        self.assertEqual(payload["errors"][0]["loc"], "问题内容")
+
+    def test_chat_accepts_long_pdf_summary_history_for_follow_up(self) -> None:
+        response = self.client.post(
+            "/v1/chat",
+            headers={"X-User-Id": "api-reliability"},
+            json={
+                "message": "概述电池领域的主要体系、组成部件和常见研究方向。",
+                "answer_mode": "auto",
+                "conversation": [{
+                    "role": "assistant",
+                    "content": "长摘要" * 1500,
+                }],
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["job"]["operation"], "agent.chat")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 # Agent 工具注册表与调用边界
 
-Mat-AI 当前通过 **7 个 MCP Server 提供 41 个工具**。本页帮助使用者理解每个入口做什么、
-如何选择；参数、Schema、超时、重试和只读属性的唯一权威来源是
+Mat-AI 当前通过 **7 个 MCP Server 提供 41 个工具**。本页说明每个入口的用途与选择规则；
+参数、Schema、超时、重试和只读属性的唯一权威来源是
 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json)。部署与 Codex 接入见
 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，统一返回格式见
 [工具契约与追踪](TOOL_CONTRACTS_AND_TRACING.md)。
@@ -15,7 +15,7 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 ```
 
 浏览器“工具实验室”中的中文名称来自 `display_name`，说明来自 `description_zh`。修改工具
-参数时，应同时更新注册表和对应测试，不要只改页面或提示词。
+参数时，需同时更新注册表和对应测试，不能只改页面或提示词。
 
 ## 2. 七个 MCP Server
 
@@ -116,7 +116,7 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 | `search_experiments` | 检索实验记录 | 在结构化实验 JSON 中检索并返回摘要 | 不是全文语义检索，结果以结构化条件为准 |
 | `record_approval` | 记录人工审批结论 | 保存批准或拒绝及审批人和说明 | 写操作；审批针对明确实验/动作，不应自动重放 |
 
-## 4. 任务如何选择工具
+## 4. 任务与工具的选择规则
 
 ```text
 PDF / 论文

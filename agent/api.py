@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.responses import Response, StreamingResponse
@@ -129,20 +130,93 @@ def _error_response(
     error_code: str,
     retryable: bool,
     retry_after: int | None = None,
+    errors: list[dict[str, Any]] | None = None,
 ) -> JSONResponse:
     request_id = getattr(request.state, "request_id", None) or _request_id(request)
     headers = {"X-Request-ID": request_id}
     if retry_after is not None:
         headers["Retry-After"] = str(retry_after)
+    content: dict[str, Any] = {
+        "detail": redact_text(detail),
+        "error_code": error_code,
+        "request_id": request_id,
+        "retryable": retryable,
+    }
+    if errors:
+        content["errors"] = errors
     return JSONResponse(
         status_code=status_code,
         headers=headers,
-        content={
-            "detail": redact_text(detail),
-            "error_code": error_code,
-            "request_id": request_id,
-            "retryable": retryable,
-        },
+        content=content,
+    )
+
+
+_VALIDATION_FIELD_LABELS = {
+    "message": "问题内容",
+    "attachment_path": "附件路径",
+    "conversation": "会话历史",
+    "role": "消息角色",
+    "content": "消息内容",
+    "answer_mode": "回答模式",
+    "session_id": "会话编号",
+    "tool_name": "工具名称",
+    "arguments": "工具参数",
+}
+
+
+def _validation_error_text(item: dict[str, Any]) -> tuple[str, str]:
+    raw_loc = [part for part in item.get("loc", ()) if part != "body"]
+    location = ".".join(
+        _VALIDATION_FIELD_LABELS.get(str(part), str(part))
+        for part in raw_loc
+    )
+    kind = str(item.get("type") or "validation_error")
+    context = item.get("ctx") if isinstance(item.get("ctx"), dict) else {}
+    if kind == "string_too_long":
+        message = f"长度超过 {context.get('max_length', '上限')} 个字符"
+    elif kind == "string_too_short":
+        message = f"长度少于 {context.get('min_length', '下限')} 个字符"
+    elif kind == "string_type":
+        message = "必须是字符串"
+    elif kind == "missing":
+        message = "为必填项"
+    elif kind == "literal_error":
+        message = "取值不在允许范围内"
+    elif kind == "list_too_long":
+        message = f"条目数超过 {context.get('max_length', '上限')}"
+    elif kind == "list_type":
+        message = "必须是列表"
+    else:
+        message = str(item.get("msg") or kind)
+    return location or "请求参数", message
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_exception(
+    request: Request,
+    exc: RequestValidationError,
+) -> JSONResponse:
+    errors: list[dict[str, Any]] = []
+    for raw_item in exc.errors():
+        item = raw_item if isinstance(raw_item, dict) else {}
+        location, message = _validation_error_text(item)
+        errors.append({
+            "loc": location,
+            "type": str(item.get("type") or "validation_error"),
+            "message": message,
+        })
+    summary = "请求参数校验失败"
+    if errors:
+        summary += "：" + "；".join(
+            f"{item['loc']}{item['message']}" for item in errors[:3]
+        )
+    return _error_response(
+        request,
+        status_code=422,
+        detail=summary,
+        error_code="request_validation_failed",
+        retryable=False,
+        errors=errors,
     )
 
 
@@ -261,7 +335,9 @@ class ArtifactRegister(BaseModel):
 
 class ChatTurn(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(min_length=1, max_length=4000)
+    # Worker 只保留历史前 1200 字符用于指代解析；接口放宽上限可避免长 PDF
+    # 或文献摘要作为历史再次提交时触发 422。前端仍会先做历史压缩。
+    content: str = Field(min_length=1, max_length=12000)
 
 
 class ChatCreate(BaseModel):

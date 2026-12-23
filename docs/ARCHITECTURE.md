@@ -155,6 +155,10 @@ MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Gi
   -> 证据不足时标注通用知识或未找到本地证据
 ```
 
+仅请求“输出典型 XPS/XRD 图”且未提供原始数据时，Agent Core 生成带
+`ILLUSTRATIVE TEMPLATE - NOT MEASURED DATA` 标识的 PNG 模板并注册为 Artifact。
+该路径只用于坐标轴和峰形示意，不进入实测谱定量、价态判断或物相鉴定。
+
 ## 4. 可信性与数据边界
 
 - 所有坐标空间必须显式：`pixel`、`normalized_manual`、`x_real_y_pixel`、`real`、`x_real_y_real`。

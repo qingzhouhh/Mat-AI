@@ -56,7 +56,7 @@ python scripts/scan_secrets.py \
   --exclude 'agent/tests/*' --fail-on-findings
 ```
 
-不要用 `git add -f` 强制添加被忽略的配置、模型、数据、日志、缓存或密钥。
+不得用 `git add -f` 强制添加被忽略的配置、模型、数据、日志、缓存或密钥。
 
 ## Codex / MCP 说明
 

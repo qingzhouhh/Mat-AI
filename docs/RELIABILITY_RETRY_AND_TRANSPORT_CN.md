@@ -1,16 +1,16 @@
 # 降级策略、Max Try 与通讯策略
 
-本文按“整个项目如何可靠运行”来梳理三件容易混淆的事：
+本文说明项目可靠运行涉及的三项独立机制：
 
-1. **降级**：某个模型、服务或算法不可用时，系统还能做什么，以及如何把限制说清楚。
-2. **Max Try**：失败后到底在哪一层重试、最多几次、什么错误才值得重试。
-3. **通讯**：浏览器、API、Worker、MCP、模型和常驻 OCR/Plottracer 之间分别怎么通信。
+1. **降级**：模型、服务或算法不可用时保留哪些能力，以及限制的表达方式。
+2. **Max Try**：重试发生在哪一层、次数上限和可重试错误类型。
+3. **通讯**：浏览器、API、Worker、MCP、模型和常驻 OCR/Plottracer 之间的传输方式。
 
-三者不是同一个机制：重试解决“短暂失败能否恢复”；降级解决“能力缺失时如何继续”；通讯定义“请求如何到达执行单元”。任何一层都不能静默伪造成功。
+三者是独立机制：重试处理短暂失败恢复；降级处理能力缺失时的可执行路径；通讯定义请求到执行单元的传输。任何一层均不得静默伪造成功。
 
 ## 0. 一页速查
 
-| 你遇到的情况 | 系统会做什么 | 你应该看什么 | 不应据此得出什么结论 |
+| 触发情况 | 系统行为 | 检查字段与入口 | 结论边界 |
 | --- | --- | --- | --- |
 | 模型权重、OCR、Plottracer 或 GPU 资产缺失 | 核心服务可启动，对应能力标记 `unavailable` / `degraded`；确定性计算继续 | `/ready`、`verify_model_assets.py`、`degradation_reasons` | “进程在跑”不等于完整视觉能力已就绪 |
 | 对话模型临时连接失败 | 在 `agent.max_tries` 内重试；仍失败则返回 `model_unavailable` | `error_code`、`attempts`、日志 | 图片/PDF/结构/单位/XRD 的确定性结果不会因此全部失效 |
@@ -33,7 +33,7 @@
 
 关键原则：**Worker 生命周期成功不等于证据质量成功**。一个 Job 可以在队列层是 `succeeded`，但它的结果仍是 `result.status=degraded`、`review_required=true`，并带有 `review_ids`。页面和调用方必须同时读取 Job 状态与证据状态。
 
-### 1.2 状态字段怎么理解
+### 1.2 状态字段含义
 
 | 字段 | 含义 |
 | --- | --- |
@@ -275,7 +275,7 @@ Codex / 其他 MCP Harness
 | Worker/工具 → 外部数据 | HTTPS | 仅在显式请求时访问 Materials Project、OpenAlex、Crossref、arXiv、Europe PMC | 保留来源和失败信息；默认不联网 |
 | Artifact/用户文件/日志 | 本地文件系统 | 内容寻址、SHA-256、下载与审计 | 不跨主机；多机部署需替换为共享对象存储 |
 
-### 3.3 SSE、Streamable HTTP 与 stdio 不要混为一谈
+### 3.3 SSE、Streamable HTTP 与 stdio 的协议边界
 
 - **SSE**：本项目里主要用于 `GET /v1/jobs/{job_id}/events`，是 FastAPI 向浏览器推送任务进度的事件流，不是工具调用协议。
 - **MCP Streamable HTTP**：Agent/Codex 调用 `8103-8109/mcp` 的工具协议，使用 JSON-RPC 请求/响应和会话；不是页面进度流。
@@ -295,14 +295,14 @@ Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSP
 - `MATERIAL_AGENT_TOOL_TRANSPORT` 支持 `inprocess`、`mcp_http`、`auto`。`auto` 优先 Streamable HTTP；`materials-literature`、`matcurvs` 在 `MATERIAL_AGENT_SHARED_ONLY_SERVERS` 中默认只允许共享常驻服务，避免每个 Worker 重复加载模型。
 - 只有用户显式要求联网、或调用 Materials Project/在线文献工具时才访问外部 HTTPS；本地默认是离线快照。
 
-### 3.5 通讯层如何避免“重复工作”
+### 3.5 通讯层的去重边界
 
 - 常驻 OCR/Plottracer 通过 Unix socket 复用进程内模型。
 - `service_queue.py` 使用文件锁槽位限制 OCR、Plottracer、检索和 VLM 的并发，并记录等待/运行时间；等待超时返回可重试错误。
 - 共享 MCP Server 的 `materials-literature` 和 `matcurvs` 不回退到 Worker 进程内加载，避免重复占用显存和 CPU。
 - 用户文件、Artifact 和 Trace 都走本地可审计存储；服务重启后任务状态和产物仍可恢复。
 
-## 4. 如何验证
+## 4. 验证方法
 
 ### 4.1 验证降级与就绪
 
@@ -312,7 +312,7 @@ curl -fsS http://127.0.0.1:8090/ready
 "$MATERIAL_AGENT_PYTHON" scripts/check_agent_readiness.py
 ```
 
-重点看 `/ready` 中各能力的 `ok/degraded/unavailable`，不要只看进程 PID。结果接口中检查 `status`、`source`、`fallback_used`、`degradation_reasons`、`review_required` 和 `coordinate_space`。
+能力状态以 `/ready` 中的 `ok/degraded/unavailable` 为准，进程 PID 只表示进程存活。结果接口需检查 `status`、`source`、`fallback_used`、`degradation_reasons`、`review_required` 和 `coordinate_space`。
 
 ### 4.2 验证 MCP 与通讯
 
@@ -336,9 +336,9 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 - 用 `GET /v1/traces/{trace_id}` 查看每次工具 attempt 的重试原因。
 - 通过 `debug.transient` 作业或 `scripts/verify_single_host_runtime.py` 验证瞬时失败后的重新入队。
 
-### 4.4 一次失败怎么定位
+### 4.4 失败定位顺序
 
-按“进程 → 能力 → 传输 → Job → 证据”的顺序排查，不要看到页面“失败”就立刻重启全部服务：
+按“进程 → 能力 → 传输 → Job → 证据”的顺序定位。页面显示“失败”不足以直接重启全部服务：
 
 1. **进程是否在运行**：`./scripts/local_stack.sh status`。如果主 API、Worker 或对应 MCP 不在，先看 `data/logs/`。
 2. **能力是否就绪**：`curl -fsS http://127.0.0.1:8090/ready`。区分 `chat=unavailable`、OCR/Plottracer 缺失、GPU 完整性失败和部分能力降级。
@@ -346,7 +346,7 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 4. **浏览器读不到进度还是任务没跑完**：浏览器 Network 中看到 `/v1/jobs/{id}/events` 断了、超时或在不支持隧道的网络环境下无法流式传输，通常不是 Job 失败；观察是否出现 `/v1/jobs/{id}?include_result=false` 轮询，以及轮询响应中的 `status/progress`。
 5. **工具层有没有重试或切换**：查看 `GET /v1/traces/{trace_id}` 的 `attempt/max_attempts`、`retry_reason`、`error_code`、`fallback_tool`；如果共享 MCP Server 不可用，检查 8103-8109 的 `/mcp` 探测结果，`auto` 不会把共享服务偷偷改成 inprocess。
 6. **Job 是否耗尽预算**：查看 Job 的 `error_code`、`error_detail` 和 `attempt_count`。`total_deadline_exceeded` 表示总截止预算用完，不是可以继续无限重试。
-7. **结果是否只是证据降级**：即使 Job 为 `succeeded`，也要读取结果的 `status`、`source`、`fallback`、`degradation_reasons`、`coordinate_space` 和 `review_required`。如果只是 `degraded`/`needs_review`，不要把它改成 `error`，也不要当成 `ok`。
+7. **结果是否只是证据降级**：即使 Job 为 `succeeded`，仍需读取结果的 `status`、`source`、`fallback`、`degradation_reasons`、`coordinate_space` 和 `review_required`。`degraded`/`needs_review` 既不记为 `error`，也不记为 `ok`。
 
 几个常见的快速判断：
 
@@ -355,7 +355,7 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 | 页面显示 `SSE 连接失败`，但 Job 仍在变化 | 浏览器 Network、轮询接口 | 后台 Job 未丢；属于前端传输恢复 |
 | `/ready` 显示 `chat=unavailable` | `llama-server`/Ollama 端口和健康接口 | 只有需要模型的开放问答受影响，确定性工具仍可测 |
 | 图谱结果 `status=degraded` | `source`、`fallback`、`coordinate_space` | 曲线可能可用，但不能当作官方完整精度或定量物理结果 |
-| Job `failed` 且 `attempt_count=max_attempts` | `error_code` 与 trace | 已到重试上限；先修根因，不要绕过安全边界加无限重试 |
+| Job `failed` 且 `attempt_count=max_attempts` | `error_code` 与 trace | 已到重试上限；修复根因，不得绕过安全边界增加无限重试 |
 
 ## 5. 代码与配置来源
 

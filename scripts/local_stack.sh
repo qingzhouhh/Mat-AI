@@ -22,8 +22,36 @@ if [[ "$require_runtime_deps" == "1" ]]; then
   mkdir -p "$ROOT/data/runtime"
   printf '%s\n' "$PYTHON" >"$ROOT/data/runtime/python.path"
 fi
-PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-$ROOT/.venv-paddle/bin/python}"
-PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-$ROOT/.venv-plottracer/bin/python}"
+
+configured_matcurvs_python() {
+  local key="$1"
+  [[ -f "$ROOT/config.json" ]] || return 0
+  "$PYTHON" - "$ROOT" "$key" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+key = sys.argv[2]
+try:
+    config = json.loads((root / "config.json").read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    raise SystemExit(0)
+value = str((config.get("matcurvs") or {}).get(key) or "").strip()
+if not value:
+    raise SystemExit(0)
+path = Path(value).expanduser()
+print(path if path.is_absolute() else (root / path))
+PY
+}
+
+configured_paddle_python="$(configured_matcurvs_python paddle_ocr_python 2>/dev/null || true)"
+configured_plottracer_python="$(configured_matcurvs_python plottracer_python 2>/dev/null || true)"
+if [[ -z "$configured_plottracer_python" ]]; then
+  configured_plottracer_python="$(configured_matcurvs_python rapid_ocr_python 2>/dev/null || true)"
+fi
+PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-${configured_paddle_python:-$ROOT/.venv-paddle/bin/python}}"
+PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-${configured_plottracer_python:-$ROOT/.venv-plottracer/bin/python}}"
 PLOTTRACER_CPUS="${MATERIAL_AGENT_PLOTTRACER_CPUS:-0-3}"
 PLOTTRACER_THREADS="${MATERIAL_AGENT_PLOTTRACER_THREADS:-4}"
 CPU_THREADS="${MATERIAL_AGENT_CPU_THREADS:-8}"

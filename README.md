@@ -308,6 +308,6 @@ SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端�
 
 ## 安全与许可
 
-不要提交 `config.json`、`security.env`、API Key、模型权重、训练数据、用户论文或运行数据库。发现凭据泄露时，应先在对应平台吊销并轮换。更多说明见 [SECURITY.md](SECURITY.md)。
+`config.json`、`security.env`、API Key、模型权重、训练数据、用户论文和运行数据库不得提交到 Git。发现凭据泄露时，先在对应平台吊销并轮换。更多说明见 [SECURITY.md](SECURITY.md)。
 
 项目源码采用 Apache License 2.0。第三方代码、模型、数据库和论文资源的许可证与引用要求见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

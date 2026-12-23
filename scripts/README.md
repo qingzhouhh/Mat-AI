@@ -69,7 +69,7 @@ python scripts/build_index.py
 python scripts/build_semantic_index.py   # 已安装并配置 embedding 模型时执行
 ```
 
-`prepare_local_papers.py` 是“PDF 直接转 Markdown 全文”的轻量入口，不生成问答条目；不要与上面的三阶段链路对同一批 PDF 重复写入同一索引。
+`prepare_local_papers.py` 是“PDF 直接转 Markdown 全文”的轻量入口，不生成问答条目；同一批 PDF 不得同时经该入口与上面的三阶段链路写入同一索引。
 
 ## 6. 数据准备、评测与训练
 

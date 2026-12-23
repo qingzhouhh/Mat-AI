@@ -1,7 +1,7 @@
 # Agent 设计背景与能力边界
 
 本文保留 Mat-AI 早期的设计原则和能力路线图，便于理解为什么系统把规划、工具、证据和人工
-复核分层。它不是当前接口规范；当前实现请以 [系统架构](ARCHITECTURE.md)、
+复核分层。它不是当前接口规范；当前实现以 [系统架构](ARCHITECTURE.md)、
 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)、[Agent 工具注册表](AGENT_TOOL_REGISTRY.md)
 和 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。
 
@@ -73,7 +73,7 @@ review_required / provenance / artifact
   和任务队列，不能把当前本地路径当作分布式存储。
 - 重合成、相切和长遮挡曲线仍可能存在身份歧义；自动结果必须保留低置信和复核标志。
 
-## 6. 设计原则如何落地
+## 6. 设计原则的落地方式
 
 当前代码中，设计约束分别落在：
 
@@ -87,5 +87,5 @@ agent/analyzers/           图型专业分析
 matcurvs_patch/            MatCurvs 适配、规则、备援与评测
 ```
 
-后续增加能力时，优先新增明确工具、Schema、降级路径和测试，再接入 Agent 规划；不要把
-新计算藏进提示词或单个工具的无记录分支。
+后续增加能力时，优先新增明确工具、Schema、降级路径和测试，再接入 Agent 规划；新计算
+不得放入提示词或单个工具的无记录分支。

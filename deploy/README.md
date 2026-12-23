@@ -1,7 +1,7 @@
 # Docker Compose 部署说明
 
 本目录提供容器化迁移骨架，用于验证服务边界与前后的接口兼容性。它不是完整视觉资产的
-单命令安装包；首次本机部署请优先使用根目录的
+单命令安装包；首次本机部署优先使用根目录的
 [`docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md`](../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
 和 `scripts/local_stack.sh`。
 

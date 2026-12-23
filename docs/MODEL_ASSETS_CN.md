@@ -119,7 +119,7 @@ data/models/evidence_fusion_ranker_v3.json
 data/models/curve_connection_scorer_v1.json
 ```
 
-`config.json` 由 `config.example.json` 复制，不应提交到 Git。若 `models/` 是指向外部权重盘的符号链接，请把 `hf download --local-dir` 直接指向真实权重目录；仓库内校验和下载脚本可追加 `--external-models-dir /path/to/real/models`。
+`config.json` 由 `config.example.json` 复制，不应提交到 Git。若 `models/` 是指向外部权重盘的符号链接，`hf download --local-dir` 应直接指向真实权重目录；仓库内校验和下载脚本可追加 `--external-models-dir /path/to/real/models`。
 
 ## 5. 校验
 

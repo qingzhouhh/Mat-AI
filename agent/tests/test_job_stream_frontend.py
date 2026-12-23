@@ -185,6 +185,40 @@ console.log(JSON.stringify({attachment, model, custom}));
     assert output["custom"] == "可复核的原始错误说明"
 
 
+def test_job_stream_formats_structured_validation_errors_without_object_strings() -> None:
+    output = _run_node(
+        r"""
+const detail = [
+  {
+    type: "string_too_long",
+    loc: ["body", "conversation", 2, "content"],
+    msg: "String should have at most 4000 characters",
+    ctx: {max_length: 4000},
+  },
+];
+const message = context.MatAIJobStream.errorMessage(
+  "request_validation_failed",
+  detail
+);
+const nested = context.MatAIJobStream.errorMessage(
+  {code: "custom_error"},
+  {error: {detail: "上游返回可读说明"}}
+);
+const objectOnly = context.MatAIJobStream.errorMessage(
+  "server_error",
+  {unknown: true},
+  "服务返回未知错误"
+);
+console.log(JSON.stringify({message, nested, objectOnly}));
+"""
+    )
+    assert "会话历史.2.消息内容" in output["message"]
+    assert "String should have at most 4000 characters" in output["message"]
+    assert "[object Object]" not in output["message"]
+    assert output["nested"] == "上游返回可读说明"
+    assert output["objectOnly"] == "服务返回未知错误"
+
+
 def test_job_stream_does_not_misreport_dead_tunnel_as_missing_job() -> None:
     output = _run_node(
         r"""

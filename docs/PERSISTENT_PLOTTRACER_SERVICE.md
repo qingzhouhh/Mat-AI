@@ -1,7 +1,7 @@
 # 常驻 Plottracer 曲线追踪服务
 
-本页说明 Plottracer 常驻服务如何减少重复启动和模型加载、如何限制资源，以及服务故障时
-的降级方式。部署步骤见 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，MatCurvs 模块
+本页说明 Plottracer 常驻服务对重复启动、模型加载和资源的限制，以及服务故障时的
+降级方式。部署步骤见 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，MatCurvs 模块
 说明见 [MatCurvs 生产适配层](../matcurvs_patch/README.md)。
 
 ## 1. 解决什么问题

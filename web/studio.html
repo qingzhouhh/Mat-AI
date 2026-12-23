@@ -8,7 +8,7 @@
   <link rel="preload" href="/assets/mat-ai-rich-text.js" as="script">
   <link rel="preload" href="/assets/mat-ai-research-readiness.js" as="script">
   <script src="/assets/mat-ai-access-bootstrap.js"></script>
-  <script src="/assets/mat-ai-job-stream.js"></script>
+  <script src="/assets/mat-ai-job-stream.js?v=20261223"></script>
   <style>
     :root {
       --bg: #eeeae0;
@@ -2289,8 +2289,12 @@
     });
     class ApiError extends Error {
       constructor(status, data) {
-        const code = data?.error_code || data?.detail || "";
-        const detail = data?.error_detail || data?.detail || "";
+        const stream = window.MatAIJobStream;
+        const code = stream?.errorCode?.(data) ||
+          (typeof data?.error_code === "string" ? data.error_code : "");
+        const detail = stream?.formatErrorDetail?.(
+          data?.error_detail ?? data?.detail ?? data?.message ?? data
+        ) || "";
         const friendly = window.MatAIJobStream?.errorMessage?.(
           code,
           detail,
@@ -2301,6 +2305,24 @@
         this.code = code;
         this.data = data || {};
       }
+    }
+    function uiErrorMessage(error, fallback = "请求失败，请稍后重试。") {
+      const stream = window.MatAIJobStream;
+      const source = error?.data && typeof error.data === "object"
+        ? error.data
+        : error;
+      const code = stream?.errorCode?.(source) ||
+        (typeof error?.code === "string" ? error.code : "") ||
+        error?.status || "";
+      const detail = stream?.formatErrorDetail?.(
+        error?.data?.error_detail ??
+        error?.data?.detail ??
+        error?.error_detail ??
+        error?.detail ??
+        error?.message ??
+        error
+      ) || "";
+      return stream?.errorMessage?.(code, detail, fallback) || detail || fallback;
     }
     function headers(json = false) {
       const result = { "X-User-Id": userId, "X-Session-Id": sessionId };
@@ -2329,6 +2351,20 @@
         headers: headers(false)
       });
     }
+    function compactConversation(messages, maxTurns = 8, maxChars = 1800) {
+      const list = Array.isArray(messages) ? messages : [];
+      return list
+        .filter((turn) => turn && ["user", "assistant"].includes(turn.role))
+        .slice(-maxTurns)
+        .map((turn) => {
+          const normalized = String(turn.content || "").trim();
+          const content = normalized.length > maxChars
+            ? `${normalized.slice(0, Math.max(1, maxChars - 1))}…`
+            : normalized;
+          return { role: turn.role, content };
+        })
+        .filter((turn) => turn.content);
+    }
     async function submitChat(message, attachmentPath, answerMode) {
       return api("/v1/chat", {
         method: "POST",
@@ -2337,7 +2373,7 @@
           message,
           attachment_path: attachmentPath || null,
           answer_mode: answerMode,
-          conversation: state.messages.slice(-8),
+          conversation: compactConversation(state.messages),
           session_id: sessionId
         })
       });
@@ -2364,25 +2400,29 @@
       });
     }
     function parseJobFailure(status, result) {
-      let code = status?.error_code || "";
+      const stream = window.MatAIJobStream;
+      let code = typeof status?.error_code === "string" ? status.error_code : "";
       let detail = "";
       const raw = status?.error_detail;
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
-          detail = parsed?.result?.detail || parsed?.error?.detail ||
-            parsed?.detail || parsed?.message || "";
-          if (!code) code = parsed?.error?.code || parsed?.result?.error || "";
+          detail = stream?.formatErrorDetail?.(
+            parsed?.result?.detail || parsed?.error?.detail ||
+            parsed?.detail || parsed?.message || parsed
+          ) || "";
+          if (!code) code = stream?.errorCode?.(parsed) ||
+            (typeof parsed?.result?.error === "string" ? parsed.result.error : "");
         } catch {
-          detail = String(raw);
+          detail = stream?.formatErrorDetail?.(raw) || String(raw);
         }
       }
       if (!detail) {
         const candidate = result?.error?.detail || result?.result?.detail ||
-          result?.result?.message || result?.detail;
-        if (typeof candidate === "string") detail = candidate;
+          result?.result?.message || result?.detail || result;
+        detail = stream?.formatErrorDetail?.(candidate) || "";
       }
-      if (!code) code = result?.error?.code || result?.result?.error || "";
+      if (!code) code = stream?.errorCode?.(result) || "";
       return { code, detail };
     }
     async function streamJob(jobId, onProgress = () => {}) {
@@ -2705,7 +2745,7 @@
           `计算完成：${data.n_peaks} 个峰，来源 ${data.provenance?.source || envelope.source || "local"}`
         );
       } catch (error) {
-        setStatus($("xrdStatus"), error.message, true);
+        setStatus($("xrdStatus"), uiErrorMessage(error), true);
       } finally {
         $("xrdRun").disabled = false;
       }
@@ -2830,7 +2870,7 @@
           `匹配完成：${(data.candidates || []).length} 个候选；状态 ${data.identification_status || envelope.status || "unknown"}`
         );
       } catch (error) {
-        setStatus($("phaseMatchStatus"), error.message, true);
+        setStatus($("phaseMatchStatus"), uiErrorMessage(error), true);
       } finally {
         $("phaseMatchRun").disabled = false;
       }
@@ -3026,7 +3066,7 @@
         const button = document.createElement("button");
         button.textContent = "下载";
         button.onclick = () => downloadArtifact(artifact.artifact_id, filename)
-          .catch((error) => alert(error.message));
+          .catch((error) => alert(uiErrorMessage(error)));
         tile.appendChild(button);
         grid.appendChild(tile);
       }
@@ -3855,10 +3895,10 @@
       } catch (error) {
         const envelope = {
           status: "error",
-          result: { error: error.code || "studio_request_failed", detail: error.message }
+          result: { error: error.code || "studio_request_failed", detail: uiErrorMessage(error) }
         };
         $("discoveryResults").replaceChildren(buildMaterialErrorCard("材料发现失败", envelope));
-        setStatus($("discoveryStatus"), error.message, true);
+        setStatus($("discoveryStatus"), uiErrorMessage(error), true);
       } finally {
         button.disabled = false;
       }
@@ -4030,10 +4070,10 @@
       } catch (error) {
         const envelope = {
           status: "error",
-          result: { error: error.code || "studio_request_failed", detail: error.message }
+          result: { error: error.code || "studio_request_failed", detail: uiErrorMessage(error) }
         };
         container.replaceChildren(buildMaterialErrorCard("材料对比失败", envelope));
-        setStatus($("discoveryStatus"), error.message, true);
+        setStatus($("discoveryStatus"), uiErrorMessage(error), true);
       } finally {
         button.disabled = state.discoverySelected.size < 2 || state.discoverySelected.size > 10;
       }
@@ -4162,7 +4202,7 @@
       try {
         limit = requiredMaterialInteger("archiveLimit", "最多返回晶型数", 1, 50);
       } catch (error) {
-        setStatus($("archiveStatus"), error.message, true);
+        setStatus($("archiveStatus"), uiErrorMessage(error), true);
         return;
       }
       const button = $("archiveRun");
@@ -4190,10 +4230,10 @@
       } catch (error) {
         const envelope = {
           status: "error",
-          result: { error: error.code || "studio_request_failed", detail: error.message }
+          result: { error: error.code || "studio_request_failed", detail: uiErrorMessage(error) }
         };
         $("archiveResults").replaceChildren(buildMaterialErrorCard("材料档案查询失败", envelope));
-        setStatus($("archiveStatus"), error.message, true);
+        setStatus($("archiveStatus"), uiErrorMessage(error), true);
       } finally {
         button.disabled = false;
       }
@@ -4377,7 +4417,7 @@
       if (tab === "tools") loadRegistry();
       if (tab === "xrd") {
         loadXrdCatalog().catch((error) =>
-          setStatus($("xrdStatus"), error.message, true)
+          setStatus($("xrdStatus"), uiErrorMessage(error), true)
         );
       }
     }
@@ -4713,21 +4753,25 @@
         );
         renderInlineDelivery(pending, result);
         state.messages.push({ role: "user", content: shown });
-        state.messages.push({ role: "assistant", content: result.answer || "" });
+        state.messages.push({
+          role: "assistant",
+          content: result.answer || "任务完成，但没有文字结果。"
+        });
         setStatus($("chatStatus"), "完成");
       } catch (error) {
         if (pendingTimer) {
           clearInterval(pendingTimer);
           pendingTimer = null;
         }
+        const message = uiErrorMessage(error);
         if (pending) {
           pending.classList.remove("working");
           pending.classList.add("error");
-          pending.textContent = `失败：${error.message}`;
+          pending.textContent = `失败：${message}`;
         } else {
-          appendChat("assistant", `失败：${error.message}`);
+          appendChat("assistant", `失败：${message}`);
         }
-        setStatus($("chatStatus"), error.message, true);
+        setStatus($("chatStatus"), message, true);
       } finally {
         if (pendingTimer) clearInterval(pendingTimer);
         $("chatSend").disabled = false;
@@ -4782,7 +4826,7 @@
         );
         setStatus($("batchStatus"), "批量处理完成");
       } catch (error) {
-        setStatus($("batchStatus"), error.message, true);
+        setStatus($("batchStatus"), uiErrorMessage(error), true);
       } finally {
         $("batchRun").disabled = false;
       }
@@ -4821,7 +4865,7 @@
         );
         setStatus($("imageStatus"), "图片分析完成");
       } catch (error) {
-        setStatus($("imageStatus"), error.message, true);
+        setStatus($("imageStatus"), uiErrorMessage(error), true);
       } finally {
         $("imageRun").disabled = false;
       }
@@ -4909,7 +4953,7 @@
           `检索完成：${hits.length} 条 · 实际路径 ${mode}${degraded ? "（降级）" : ""}`
         );
       } catch (error) {
-        setStatus($("litStatus"), error.message, true);
+        setStatus($("litStatus"), uiErrorMessage(error), true);
       } finally {
         $("litRun").disabled = false;
       }
@@ -4969,7 +5013,7 @@
         $("expResult").innerHTML = `<pre class="json-output">${esc(JSON.stringify(result.result || result, null, 2))}</pre>`;
         setStatus($("expStatus"), "计算完成");
       } catch (error) {
-        setStatus($("expStatus"), error.message, true);
+        setStatus($("expStatus"), uiErrorMessage(error), true);
       } finally {
         $("expRun").disabled = false;
       }
@@ -5197,7 +5241,7 @@
         $("toolOutput").textContent = JSON.stringify(result, null, 2);
         setStatus($("toolStatus"), "工具执行完成");
       } catch (error) {
-        setStatus($("toolStatus"), error.message, true);
+        setStatus($("toolStatus"), uiErrorMessage(error), true);
       } finally {
         $("toolRun").disabled = false;
       }
@@ -5290,7 +5334,7 @@
       } catch (error) {
         $("serviceBadge").textContent = "服务状态不可用";
         $("serviceBadge").className = "pill error";
-        $("systemMeta").textContent = error.message;
+        $("systemMeta").textContent = uiErrorMessage(error);
         $("statusModel").textContent = "Planner: unavailable";
         $("statusRetrieval").textContent = "RAG: unavailable";
         $("statusServers").textContent = "MCP: unavailable";

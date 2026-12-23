@@ -62,9 +62,9 @@ curl -fsS http://127.0.0.1:8090/ready
 ```
 
 `status` 应显示 `ocr-paddle` 正在监听对应 socket。如果只有进程 PID 而 `/ready` 或实际
-工具返回显示 OCR 不可用，应查看 `data/logs/ocr-paddle.log`，不要只看 PID 文件。
+工具返回 OCR 不可用时，检查 `data/logs/ocr-paddle.log`；PID 文件本身不足以证明服务可用。
 
-## 6. 异常时怎么判断
+## 6. 异常判定依据
 
 | 现象 | 可能原因 | 处理 |
 | --- | --- | --- |

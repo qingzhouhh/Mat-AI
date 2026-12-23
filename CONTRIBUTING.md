@@ -1,6 +1,6 @@
 # Contributing to Mat-AI
 
-感谢参与 Mat-AI。提交前请先确认：本项目优先使用确定性工具，不把模型猜测当作计算结果；
+Mat-AI 贡献规范。提交前确认：本项目优先使用确定性工具，不把模型猜测当作计算结果；
 模型权重、训练数据、用户私有文件和密钥不能进入 Git。
 
 ## 开发环境
@@ -27,8 +27,8 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 | `deploy/requirements-dev.txt` | 完整 Agent 加 `pytest` |
 | `deploy/requirements-model-download.txt` | 可选的模型资产下载客户端 |
 
-当前依赖使用主版本范围和上限，防止跨大版本漂移；如果需要部署级完全锁定，请在目标
-平台安装后生成并审计自己的约束或 lock 文件，不要提交包含本机绝对路径的 `pip freeze`。
+当前依赖使用主版本范围和上限，防止跨大版本漂移；如需部署级完全锁定，在目标
+平台安装后生成并审计约束或 lock 文件，不提交包含本机绝对路径的 `pip freeze`。
 
 ## 提交前验证
 
@@ -59,7 +59,7 @@ MatCurvs 源码、模型资产、OCR 和 Plottracer 隔离环境。
 3. 在 `deploy/mcp_registry.json` 中注册或更新工具、参数、只读属性和重试策略。
 4. 增加正常路径、缺失依赖、降级路径和错误输入的测试。
 5. 更新 `docs/AGENT_TOOL_REGISTRY.md`、`docs/MATERIALS_ANALYSIS_CONTRACT.md` 或对应
-   专项文档；不要只改 README。
+   专项文档；不能只改 README。
 6. 工具数或 Server 数变化时，同步更新 README、架构图、文档和测试中的固定口径。
 
 ## 文档边界

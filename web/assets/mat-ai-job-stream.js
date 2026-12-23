@@ -23,12 +23,88 @@
     service_unavailable: "依赖服务暂不可用，请稍后重试；图片或 PDF 的确定性分析通常不依赖模型。",
   });
 
+  const FIELD_LABELS = Object.freeze({
+    body: "请求体",
+    message: "问题内容",
+    attachment_path: "附件路径",
+    conversation: "会话历史",
+    role: "消息角色",
+    content: "消息内容",
+    answer_mode: "回答模式",
+    session_id: "会话编号",
+    tool_name: "工具名称",
+    arguments: "工具参数",
+  });
+
+  function detailText(value, depth = 0) {
+    if (value === null || value === undefined || depth > 5) return "";
+    if (typeof value === "string") return value.trim();
+    if (typeof value === "number" || typeof value === "boolean") return String(value);
+    if (Array.isArray(value)) {
+      return value
+        .map((item) => detailText(item, depth + 1))
+        .filter(Boolean)
+        .join("；");
+    }
+    if (typeof value !== "object") return String(value || "").trim();
+
+    // FastAPI/Pydantic validation items: {loc: ["body", "conversation", 2, "content"], msg, type}
+    if (Array.isArray(value.loc) || value.loc || value.msg || value.type) {
+      const loc = Array.isArray(value.loc)
+        ? value.loc.map((part) => FIELD_LABELS[String(part)] || String(part)).join(".")
+        : String(value.loc || "");
+      const message = detailText(value.msg || value.message || value.type || "", depth + 1);
+      return [loc, message].filter(Boolean).join("：");
+    }
+
+    const candidates = [
+      value.detail,
+      value.error_detail,
+      value.message,
+      value.msg,
+      value.payload?.detail,
+      value.payload?.message,
+      value.error?.detail,
+      value.error?.message,
+      value.error,
+      value.cause?.message,
+    ];
+    for (const candidate of candidates) {
+      if (candidate === undefined || candidate === value) continue;
+      const text = detailText(candidate, depth + 1);
+      if (text) return text;
+    }
+    return "";
+  }
+
+  function errorCode(value) {
+    if (typeof value === "string") return value.trim();
+    if (!value || typeof value !== "object") return "";
+    for (const candidate of [
+      value.error_code,
+      value.code,
+      value.error?.code,
+      value.detail,
+    ]) {
+      if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+    }
+    return "";
+  }
+
   function errorMessage(code, detail = "", fallback = "") {
-    const normalizedCode = String(code || "").trim();
+    const normalizedCode = errorCode(code);
     if (FRIENDLY_ERRORS[normalizedCode]) {
       return FRIENDLY_ERRORS[normalizedCode];
     }
-    return String(detail || fallback || "").trim();
+    const normalizedDetail = detailText(detail);
+    if (normalizedDetail && normalizedDetail !== "[object Object]") {
+      return normalizedDetail;
+    }
+    const normalizedFallback = detailText(fallback);
+    if (normalizedFallback && normalizedFallback !== "[object Object]") {
+      return normalizedFallback;
+    }
+    return normalizedCode ? `请求失败（${normalizedCode}）。` : "请求失败，请稍后重试。";
   }
 
   class JobStreamError extends Error {
@@ -62,7 +138,7 @@
     const isJson = responseMeta.isJson !== false;
     const tunnelDomainLost = /no matching tunnelmole domain/i.test(rawText);
     const nonJsonGateway404 = status === 404 && !isJson;
-    let code = payload?.error_code || payload?.detail || `http_${status}`;
+    let code = errorCode(payload) || `http_${status}`;
     let message = `任务状态查询失败（HTTP ${status}/${code}）。`;
     if (status === 401 || status === 403) message = "访问凭证已失效或无权限，请重新打开分享链接。";
     if (tunnelDomainLost) {
@@ -330,6 +406,8 @@
   globalThis.MatAIJobStream = Object.freeze({
     wait,
     errorMessage,
+    formatErrorDetail: (value) => detailText(value),
+    errorCode,
     JobStreamError,
   });
 })();

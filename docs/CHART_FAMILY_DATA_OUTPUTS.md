@@ -87,7 +87,7 @@ agent/analyzers/eis.py       gcd.py        cv.py
 agent/analyzers/uvvis.py     micrograph.py
 ```
 
-## 6. 结果如何用于科研
+## 6. 科研场景中的结果使用边界
 
 - `ok`：当前输入和规则满足该工具的边界，可按 caveat 使用。
 - `degraded`：结果可辅助分析，但存在备用算法、标定不足或图型边界。

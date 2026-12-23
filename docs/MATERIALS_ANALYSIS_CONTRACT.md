@@ -24,8 +24,8 @@ schema_version = "materials-analysis/v1"
 1. **先看坐标空间，再决定能不能算物理量**：`pixel`、`normalized_manual` 不能
    冒充真实 eV、degree、cm⁻¹、Ω 或 μm。
 2. **每个指标必须带单位、公式、方法和置信度**：不能只给一个裸数字。
-3. **缺必要条件就拒绝计算**：返回 `status=insufficient_input`，不要用默认值
-   硬凑一个看似专业的数。
+3. **缺必要条件就拒绝计算**：返回 `status=insufficient_input`，默认值不得用于
+   补造看似专业的数值。
 4. **行业标准做法与当前工具能力分开写**：例如 EIS 只有在提供频率轴与阻抗
    数据时才运行 Randles-CPE 候选拟合；没有频率轴时只输出 Nyquist 几何近似，
    不会把它说成正式拟合。

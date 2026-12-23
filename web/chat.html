@@ -8,7 +8,7 @@
   <link rel="preload" href="/assets/mat-ai-rich-text.js" as="script">
   <link rel="preload" href="/assets/mat-ai-research-readiness.js" as="script">
   <script src="/assets/mat-ai-access-bootstrap.js"></script>
-  <script src="/assets/mat-ai-job-stream.js"></script>
+  <script src="/assets/mat-ai-job-stream.js?v=20261223"></script>
   <style>
     :root {
       --bg: #e8efeb;
@@ -723,8 +723,10 @@
       }
 
       get errorCode() {
-        return this.data.error_code || this.data.detail ||
-          (this.network ? "network_error" : `http_${this.status}`);
+        const streamCode = window.MatAIJobStream?.errorCode?.(this.data);
+        if (streamCode) return streamCode;
+        if (this.network) return "network_error";
+        return `http_${this.status}`;
       }
 
       get requestId() {
@@ -733,21 +735,31 @@
     }
 
     function apiErrorMessage(error) {
+      const stream = window.MatAIJobStream;
       if (!(error instanceof ApiError)) {
-        const code = error?.code || error?.data?.error_code ||
-          error?.data?.detail || "";
-        const detail = error?.data?.error_detail || error?.message ||
-          String(error);
-        return window.MatAIJobStream?.errorMessage?.(code, detail) || detail;
+        const code = stream?.errorCode?.(error?.data || error) || error?.code || "";
+        const detail = stream?.formatErrorDetail?.(
+          error?.data?.error_detail ??
+          error?.data?.detail ??
+          error?.error_detail ??
+          error?.detail ??
+          error?.message ??
+          error
+        ) || "";
+        return stream?.errorMessage?.(code, detail, "请求失败，请稍后重试。") ||
+          detail || "请求失败，请稍后重试。";
       }
       const code = error.errorCode;
       const request = error.requestId ? `，请求号 ${error.requestId}` : "";
       if (error.network) {
         return `网络连接中断，已保留当前任务和附件，请稍后重试${request}。`;
       }
-      const friendly = window.MatAIJobStream?.errorMessage?.(
+      const detail = stream?.formatErrorDetail?.(
+        error.data?.error_detail ?? error.data?.detail ?? error.data?.message ?? error.data
+      ) || "";
+      const friendly = stream?.errorMessage?.(
         code,
-        error.data?.error_detail || error.data?.detail || ""
+        detail
       );
       if (friendly) {
         if (!error.requestId) return friendly;
@@ -763,6 +775,21 @@
         return `服务内部错误（${code}），已停止自动重试${request}。`;
       }
       return `请求失败（${error.status}/${code}）${request}。`;
+    }
+
+    function compactConversation(history, maxTurns = 8, maxChars = 1800) {
+      const list = Array.isArray(history) ? history : [];
+      return list
+        .filter((turn) => turn && ["user", "assistant"].includes(turn.role))
+        .slice(-maxTurns)
+        .map((turn) => {
+          const normalized = String(turn.content || "").trim();
+          const content = normalized.length > maxChars
+            ? `${normalized.slice(0, Math.max(1, maxChars - 1))}…`
+            : normalized;
+          return { role: turn.role, content };
+        })
+        .filter((turn) => turn.content);
     }
 
     async function api(path, options = {}) {
@@ -1925,7 +1952,7 @@
           lastUploadedItems = uploadedItems;
           lastAttachmentInfos = effectiveAttachmentInfos;
         }
-        const conversation = messages.slice(-8);
+        const conversation = compactConversation(messages);
         const created = uploadedItems.length > 1
           ? await api("/v1/chat/batch", {
               method: "POST",
@@ -2007,7 +2034,10 @@
         pending.appendChild(meta);
         addAssistantDetails(pending, result);
         messages.push({role: "user", content: question || "[附件分析]"});
-        messages.push({role: "assistant", content: answer});
+        messages.push({
+          role: "assistant",
+          content: answer || "任务完成，但没有文字结果。"
+        });
         $("jobStatus").textContent = (
           result.outcome_class === "degraded" || result.outcome_class === "partial"
             ? "完成（降级）"
