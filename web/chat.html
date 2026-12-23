@@ -702,6 +702,9 @@
     let lastUploadedItems = [];
     let lastAttachmentInfos = [];
     const objectUrls = new Set();
+    // Reuse an earlier upload only when the user explicitly refers to it.
+    // Technique names such as XRD/XPS must never imply an attachment.
+    const CHAT_ATTACHMENT_REFERENCE_RE = /(?:(?:这个|这张|那张|该|此|这幅|那幅|上述|以上|刚才|上一(?:轮|次|张|个|份|幅)|前一张|同一张|原图|当前图|当前附件|图中|图上|附件(?:里|中|内)|上传|这份|这篇|那份|那篇)(?:的)?(?:\s*(?:xrd|xps|raman|rietveld|eels|els))?\s*(?:图|图片|图谱|谱图|曲线|峰位|峰值|数据|附件|文件|论文|文献|pdf|figure|fig\.))/i;
 
     function headers(json = false) {
       const value = {};
@@ -1895,8 +1898,7 @@
       const reusePrevious = (
         selectedFiles.length === 0 &&
         lastUploadedItems.length > 0 &&
-        /(?:这个|该|这张|这幅|这份|上述|刚才|上一(?:个|张|份)|附件|上传(?:的)?(?:图谱|图|图片|pdf|谱图)?|图谱|图中|图上|pdf|figure|fig\.|xrd|raman|xps|曲线|谱图)/i
-          .test(question)
+        CHAT_ATTACHMENT_REFERENCE_RE.test(question)
       );
       const effectiveUploadedItems = reusePrevious
         ? lastUploadedItems

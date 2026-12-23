@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from unittest import mock
 
@@ -206,13 +207,41 @@ def test_previous_image_context_requires_an_actual_image_analysis() -> None:
     assert MaterialsAgent._is_inherited_image_followup(question) is False
 
 
-def test_chat_and_studio_reuse_previous_attachment_for_plot_followups() -> None:
+def test_chat_and_studio_reuse_previous_attachment_only_for_explicit_references() -> None:
     root = Path(__file__).resolve().parents[2]
     chat = (root / "web" / "chat.html").read_text(encoding="utf-8")
     studio = (root / "web" / "studio.html").read_text(encoding="utf-8")
 
-    assert "上传(?:的)?(?:图谱|图|图片|pdf|谱图)?" in chat
     assert "lastChatUpload" in studio
     assert "shouldReuseChatAttachment" in studio
     assert "canInheritPreviousPlotAnalysis" in studio
     assert "attachmentPath = canInheritPreviousPlotAnalysis()" in studio
+
+    explicit_references = (
+        "分析这张图",
+        "结合刚才的 XRD 谱图",
+        "读取图中曲线和峰位",
+        "解析附件里的数据",
+        "概述这篇 PDF",
+        "结合知识库解释上传图谱的物理意义",
+    )
+    independent_requests = (
+        "输出典型的 XRD、XPS、EELS 图",
+        "画一张典型 XRD 示意图",
+        "XRD 是什么",
+        "分析 XRD 和 XPS 的区别",
+        "给我一份 XRD 曲线图模板",
+        "概述常见固体电解质体系",
+    )
+
+    for page in (chat, studio):
+        match = re.search(
+            r"const CHAT_ATTACHMENT_REFERENCE_RE = /(.+)/i;",
+            page,
+        )
+        assert match is not None
+        pattern = re.compile(match.group(1), re.IGNORECASE)
+        for message in explicit_references:
+            assert pattern.search(message), message
+        for message in independent_requests:
+            assert not pattern.search(message), message
