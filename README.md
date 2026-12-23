@@ -131,7 +131,7 @@ PaddleOCR 环境、Plottracer 环境和可选外部 MatCurvs 源码。
 
 ## 系统架构
 
-![Mat-AI 分层架构图](docs/assets/architecture.svg)
+![Mat-AI 横向系统架构图](docs/assets/architecture.svg)
 
 ```text
 完整 Agent 路径
