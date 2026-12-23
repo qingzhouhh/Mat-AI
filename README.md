@@ -25,8 +25,8 @@ Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库�
 
 首次部署按以下顺序完成。只使用页面、REST/MCP 或确定性工具时，可以跳过模型、GPU 和 OCR 部分。`git clone` 不包含 `.venv/`、`models/`、`data/`、`config.json`、`training_runs/` 或 `bundle/`，这些内容必须在本机准备，且不要提交回 Git。
 
-1. **选择运行层级。** 最小模式只运行页面、REST/MCP 和确定性工具；文本 Agent 增加 `chat` 模型；完整图谱与 PDF 演示再增加视觉模型、项目模型包、PaddleOCR 和 Plottracer。
-2. **确认机器资源。** 最小环境预留约 15 GiB 磁盘；完整演示建议 50 GiB 以上磁盘和 24 GiB 显存级 CUDA GPU。首次安装依赖和下载资产需要联网。
+1. **选择运行层级。** 最小模式只运行页面、REST/MCP 和确定性工具；文本 Agent 增加 `chat` 模型；完整图谱与 PDF 模式再增加视觉模型、项目模型包、PaddleOCR 和 Plottracer。
+2. **确认机器资源。** 最小环境预留约 15 GiB 磁盘；完整模式建议 50 GiB 以上磁盘和 24 GiB 显存级 CUDA GPU。首次安装依赖和下载资产需要联网。
 3. **安装基础软件并创建主环境。** 安装 Git、Python 3.12+；文本 Agent 另需 `llama-server` 或 Ollama；只有使用 Tunnelmole 外网分享时才需要 Node.js/npx。按 [1.2 节](#12-获取源码并安装主环境) 创建 `.venv`、复制 `config.json` 并设置 `$PY`。
 4. **准备模型与运行组件。** 公开模型从 Hugging Face 按清单固定 revision 下载；Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型统一放在项目模型仓库 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz` 中；OCR、Plottracer 和 PDF 解析后端按 [1.3 节](#13-选择并准备模型)及[部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)安装。
 5. **按需准备数据和密钥。** 仓库自带样例数据，自备论文与语料见 [1.4 节](#14-准备数据)。Materials Project、在线文献检索以及 `api`/`dual` 外网鉴权需要的密钥写入环境变量或 `data/runtime/security.env`，不要提交到 Git。
@@ -77,7 +77,7 @@ Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库�
 | **Crossref** | `https://api.crossref.org/works` | 无需 Key | DOI 与文献元数据检索 | 文献证据与材料问答；`search_online_literature` |
 | **arXiv** | `https://export.arxiv.org/api/query` | 无需 Key | 预印本检索 | 文献证据与材料问答；`search_online_literature` |
 | **Europe PMC** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search` | 无需 Key | 生命科学与交叉领域文献检索 | 文献证据与材料问答；`search_online_literature` |
-| **Hugging Face Hub** | `https://huggingface.co`；项目仓库：[qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) | 公开模型匿名下载；项目模型仓库按访问权限登录 | 下载公开模型与项目模型包 | 准备阶段资产管理；`scripts/download_model_assets.py`、`scripts/upload_model_assets.py` |
+| **Hugging Face Hub** | `https://huggingface.co`；项目仓库：[qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) | 公开模型匿名下载；项目模型仓库按访问权限登录 | 下载公开模型与项目模型包 | 准备阶段资产管理；`scripts/download_model_assets.py` |
 
 Qwen3-14B 需要由本机 `llama-server` 或 Ollama 加载；它们是本地模型服务，不是外部 API。`llama-server` 默认监听 `127.0.0.1:8080`，Ollama 默认监听 `127.0.0.1:11434`。`search_literature_tool` 默认只读取 Agent 服务器本地静态文献快照；只有 `search_online_literature` 会访问上表的在线文献 API。
 
@@ -122,13 +122,13 @@ fi
   --profile full_demo "${MODEL_ARGS[@]}" --dry-run --json
 ```
 
-看到 `status=planned`、`already_present` 或 `unavailable` 后再按结果决定是否正式下载；`unavailable` 表示受许可证或授权边界限制，未取得私有包前不能把它当作已安装。`verify_model_assets.py` 会直接读取项目中的软链接，不需要这个参数。
+看到 `status=planned`、`already_present` 或 `unavailable` 后再按结果决定是否正式下载；`unavailable` 表示受许可证或授权边界限制，未取得项目模型包前不能把它当作已安装。`verify_model_assets.py` 会直接读取项目中的软链接，不需要这个参数。
 
-只运行确定性工具时可以跳过模型；要运行对话或完整图谱演示时，按需选择下面的一条主线（`full_demo` 已包含 `chat` 所需的 Qwen3-14B，不要重复下载）：
+只运行确定性工具时可以跳过模型；要运行对话或完整图谱链路时，按需选择下面的一条主线（`full_demo` 已包含 `chat` 所需的 Qwen3-14B，不要重复下载）：
 
 ```bash
 # 文本 Agent：从 Hugging Face 固定 revision 下载 Qwen3-14B
-hf auth login   # 仅私有模型包或受限速时需要；公开模型通常可匿名下载
+hf auth login   # 仅受权限控制的项目模型包或受限速时需要；公开模型通常可匿名下载
 "$PY" scripts/download_model_assets.py \
   --profile chat "${MODEL_ARGS[@]}" --json
 
@@ -136,7 +136,7 @@ hf auth login   # 仅私有模型包或受限速时需要；公开模型通常�
 "$PY" scripts/download_model_assets.py \
   --profile rag "${MODEL_ARGS[@]}" --json
 
-# 完整视觉演示：公开模型 + 私有 v2 项目模型包
+# 完整视觉链路：公开模型 + 项目 v2 模型包
 RELEASE_COMMIT="replace-with-verified-commit"
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
@@ -144,7 +144,7 @@ RELEASE_COMMIT="replace-with-verified-commit"
   --release-revision "$RELEASE_COMMIT" \
   --allow-missing --json
 
-# 若已拿到本地私有包，优先用本地 archive 安装，不依赖远端仓库权限
+# 若已拿到本地项目模型包，优先用本地 archive 安装，不依赖远端仓库权限
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
   --local-release-archive /path/to/Mat-AI-model-assets-v2.tar.gz \
@@ -226,7 +226,7 @@ MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
   ./scripts/local_stack.sh start local
 ```
 
-降级模式下进程可以启动，但 `status` 的 `agent-readiness` 可能不是 `ready`，应结合 `/ready` 返回的 `capabilities` 判断；这表示完整视觉演示尚未完成，不代表确定性工具不能使用。GPU 不可用或显存探针失败时，保留 `CUDA_VISIBLE_DEVICES=''`，不要用进程存活冒充视觉能力可用。
+降级模式下进程可以启动，但 `status` 的 `agent-readiness` 可能不是 `ready`，应结合 `/ready` 返回的 `capabilities` 判断；这表示完整视觉能力尚未就绪，不代表确定性工具不能使用。GPU 不可用或显存探针失败时，保留 `CUDA_VISIBLE_DEVICES=''`，不要用进程存活冒充视觉能力可用。
 
 ### 1.7 验收网页版、命令版与工具层
 
@@ -291,7 +291,7 @@ Mat-AI 的四种入口共用同一套 Agent 能力、工具注册表和结果契
 
 - **Studio**：上传文件、选择任务、查看进度和结果卡片、下载产物。
 - **Chat**：对话式问答，可附带图片或 PDF，并在结果中查看工具证据、限制和复核状态。
-- **工具实验室**：逐项查看 41 个工具的用途、参数、样例和输出，适合做单工具验证与演示。
+- **工具实验室**：逐项查看 41 个工具的用途、参数、样例和输出，适合做单工具验证与调试。
 - 长任务进入 SQLite 持久化队列；SSE 中断时会切换为短轮询，不会把“连接断开”误判为任务失败。
 
 ### 2.2 命令版：CLI / Python
@@ -624,7 +624,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 | Profile | 用途 | 典型资产 |
 | --- | --- | --- |
 | `chat` | 文本规划与问答 | Qwen3-14B GGUF |
-| `full_demo` | 完整演示：视觉、图谱、PDF 与本地材料属性预测 | Qwen3-VL、Qwen2.5-VL、Axis/Legend、前景/实例模型、两个 JSON 线性模型、band-gap 随机森林 |
+| `full_demo` | 完整模式：视觉、图谱、PDF 与本地材料属性预测 | Qwen3-VL、Qwen2.5-VL、Axis/Legend、前景/实例模型、两个 JSON 线性模型、band-gap 随机森林 |
 | `rag` | 可选 dense 检索与重排 | Qwen3-Embedding、BGE reranker |
 
 ```bash
@@ -654,7 +654,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 
 | 模型/运行组件 | 任务 | 输入 → 输出 | 在生产链路中的作用 | 对应入口/配置 | 下载源或发布方式 | 缺失或失败时 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Qwen3-14B Q4_K_M** `Qwen3-14B-Q4_K_M.gguf` | 任务规划、材料问答和答案组织 | 用户问题、对话历史、文献/工具证据 → 自然语言答案或工具计划 | Agent Core 的语义规划与解释层；确定性计算、峰位、单位和数据库值仍由工具提供 | Agent Core、CLI、`POST /v1/chat`、`llama-server` | [Hugging Face · Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF)；固定 revision，不进入私有包 | 纯开放问答返回 `model_unavailable`；图片/PDF/结构/单位/XRD 等确定性路径继续 |
+| **Qwen3-14B Q4_K_M** `Qwen3-14B-Q4_K_M.gguf` | 任务规划、材料问答和答案组织 | 用户问题、对话历史、文献/工具证据 → 自然语言答案或工具计划 | Agent Core 的语义规划与解释层；确定性计算、峰位、单位和数据库值仍由工具提供 | Agent Core、CLI、`POST /v1/chat`、`llama-server` | [Hugging Face · Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF)；固定 revision，不进入项目模型包 | 纯开放问答返回 `model_unavailable`；图片/PDF/结构/单位/XRD 等确定性路径继续 |
 | **Qwen3-VL-4B-Instruct** | 面板与图型分类、曲线计数第二意见、图谱语义复核 | 图谱或 panel 裁剪图 + 分类/计数提示 → 类别、计数候选或文字说明 | 给 `classify_chart_panel` 和 `count_chart_curves_consensus` 提供第二视觉意见；计数仍需共识与追踪门禁 | `classify_chart_panel`、`count_chart_curves_consensus`、`process_pdf_chart_workflow`；`panel_classifier_model` / `count_verifier_model` | [Hugging Face · Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)；固定 revision | 对应 VLM 阶段标记不可用，使用 CV/确定性计数或复核，不伪造 VLM 结果 |
 | **Qwen2.5-VL-7B-Instruct** | 主曲线计数与视觉一致性判断 | 图片或裁剪图 + 计数提示 → 曲线数候选、文本判断 | `count_chart_curves` 的主视觉计数来源，也可作为共识计数的主模型或 PDF 曲线工作流输入 | `count_chart_curves`、`count_chart_curves_consensus`、`extract_pdf_figure_curves`；`count_primary_model` | [Hugging Face · Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)；固定 revision | 回退缓存、silhouette/CV 或其它已登记候选；K 冲突时要求复核 |
 | **Qwen3-Embedding-0.6B** | 本地文献语义向量化 | 查询文本、文献片段 → dense embedding 向量 | 生成/查询本地语义索引，供 BM25 + dense 召回和 RRF 融合；不直接生成科学结论 | `search_literature_tool`、`scripts/build_semantic_index.py`；`retrieval.embedding_model` | [Hugging Face · Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)；可选公开模型 | 回退 `bm25_only`，结果保留检索来源并标明未使用 dense |
@@ -675,9 +675,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 
 生产链路可以概括为三层：**模型/运行组件层**（上表）→ **工具与证据层**（Axis/OCR、前景、Plottracer、曲线数/峰位、PDF、材料和文献工具）→ **结果契约层**（`status`、`source`、`fallback`、`coordinate_space`、`confidence`、`review_required`、`degradation_reasons` 和 artifact）。模型只负责它擅长的语义或像素任务；没有模型证据时，系统宁可返回 `degraded` / `needs_review`，也不会编造峰位、坐标或物相。
 
-**私有 v2 包的 8 个成员**：`models/axisLine.pt`、`models/legend.pt`、`models/mask2foremer_l1_q12_d3_h256_best.pt`、`models/instance_router_best.pt`、`data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json`、`models/band_gap_rf.pkl`、`models/band_gap_meta.json`。Axis/Legend 与其他 `UNVERIFIED` 资产只允许在私有仓库中流转；必须完成许可证、训练谱系和再分发审查后才能公开。
-
-本机若还留有 `Qwen3-4B-Q4_K_M.gguf`、`qwen2.5-1.5b-instruct-q4_k_m.gguf`、`dots.mocr-svg/` 或 `OllamaSetup.exe` 等实验资产，当前生产代码不引用它们，因此不写入 manifest，也不打入模型包。
+**项目 v2 包的 8 个成员**：`models/axisLine.pt`、`models/legend.pt`、`models/mask2foremer_l1_q12_d3_h256_best.pt`、`models/instance_router_best.pt`、`data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json`、`models/band_gap_rf.pkl`、`models/band_gap_meta.json`。Axis/Legend 与其他 `UNVERIFIED` 资产只允许在受控仓库中流转；必须完成许可证、训练谱系和再分发审查后才能公开。
 
 #### 7.3.2 外部 API、本地模型服务与工具边界
 
@@ -690,7 +688,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 | **Crossref** | `https://api.crossref.org/works` | 无 Key | DOI/元数据检索与交叉验证 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索 |
 | **arXiv** | `https://export.arxiv.org/api/query` | 无 Key | 预印本检索 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索 |
 | **Europe PMC** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search` | 无 Key | 生命科学与交叉领域文献检索 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索 |
-| **Hugging Face Hub** | `https://huggingface.co` | 公开模型下载无需 Key；私有包需 `hf auth login` | 下载公开上游模型、上传/下载私有项目模型包 | 部署与资产管理，不是科研 Skill | `scripts/download_model_assets.py`、`scripts/upload_model_assets.py` | 上传只允许官方域名；`HF_ENDPOINT=https://hf-mirror.com` 只用于匿名公开下载，不传 token |
+| **Hugging Face Hub** | `https://huggingface.co` | 公开模型匿名下载；项目模型包按访问权限登录 | 下载公开上游模型与项目模型包 | 部署与资产管理，不是科研 Skill | `scripts/download_model_assets.py` | 仅在下载资产时联网；`HF_ENDPOINT=https://hf-mirror.com` 只用于公开模型下载，不传 token |
 
 默认行为补充：
 
@@ -700,7 +698,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 
 ### 7.4 下载模型资产
 
-下载器把“公开上游模型”和“项目模型包”分开处理。公开上游 Qwen/BGE 模型直接按 manifest 中的固定 commit 拉取，不重复打包上传；项目 v2 包包含 Axis/Legend、前景/实例 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据，共 8 个文件，从 Hugging Face 仓库 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 一次下载，完成压缩包与成员校验后再安装。下载器不会把缺失或未授权的资产伪装成可用状态。
+下载器把“公开上游模型”和“项目模型包”分开处理。公开上游 Qwen/BGE 模型直接按 manifest 中的固定 commit 拉取；项目 v2 包包含 Axis/Legend、前景/实例 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据，共 8 个文件，从 Hugging Face 仓库 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 一次下载，完成压缩包与成员校验后再安装。下载器不会把缺失或未授权的资产伪装成可用状态。
 
 项目权重不保存在源码 Git 中。普通使用者从 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz` 按固定 commit 下载；没有仓库访问权限或离线部署时，使用受控本地压缩包配合 `--local-release-archive`。两种方式都必须校验压缩包和 8 个成员的 SHA-256。
 
@@ -724,7 +722,7 @@ hf auth login
 "$PY" scripts/download_model_assets.py \
   --profile chat "${MODEL_ARGS[@]}" --json
 
-# 完整演示：公开模型 + 私有项目模型包；<commit> 使用私有仓库已核验的提交号
+# 完整模式：公开模型 + 项目模型包；<commit> 使用已核验的固定提交号
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
   --release-repo qingzhouhh/Mat-AI-model \
@@ -732,41 +730,28 @@ hf auth login
   --allow-missing \
   --json
 
-# 推荐：直接从本地 tar.gz 项目模型包安装（v2 包内为 8 个私有发布资产）
+# 推荐：直接从本地 tar.gz 项目模型包安装（v2 包内为 8 个项目资产）
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
   --local-release-archive /path/to/Mat-AI-model-assets-v2.tar.gz \
   --allow-missing --verify-hash --json
 
-# 人工展开并核对过的私有发布目录；仍需逐个核对 manifest 路径与哈希
+# 人工展开并核对过的项目模型目录；仍需逐个核对 manifest 路径与哈希
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
   --local-release-dir /path/to/release-package \
   --allow-missing --verify-hash --json
 ```
 
-公开模型下载如无法连接 `huggingface.co`，可临时使用 `HF_ENDPOINT=https://hf-mirror.com`；该镜像只用于下载，不用于登录、私有包或上传，也不要把 token 发给镜像。轴/图例权重若没有获得许可，只能保留在本机或私有模型仓库，不得提交到源码仓库或公开模型仓库。`--force` 只有在确认需要替换损坏文件时才使用；远端项目包会先按 `SHA256SUMS` 校验压缩包，再拒绝路径穿越、链接和重复 member，解压后逐个核对 manifest 的大小与 SHA-256，全部通过才替换目标。
+公开模型下载如无法连接 `huggingface.co`，可临时使用 `HF_ENDPOINT=https://hf-mirror.com`；该镜像只用于公开模型下载，不能用于私有仓库登录，也不要向镜像发送 token。轴/图例权重若没有获得许可，只能保留在受控目录或私有模型仓库，不得提交到源码仓库或公开模型仓库。`--force` 只有在确认需要替换损坏文件时才使用；远端项目包会先按 `SHA256SUMS` 校验压缩包，再拒绝路径穿越、链接和重复 member，解压后逐个核对 manifest 的大小与 SHA-256，全部通过才替换目标。
 
-`--local-release-archive` 只替代私有 v2 包的远端下载；如果同一个 profile 里的公开上游模型尚未安装，下载器仍会按 manifest 从 Hugging Face 获取。完全离线部署时，应先预置公开模型及其缓存，或使用只包含私有资产的清单执行本地安装。
+`--local-release-archive` 只替代项目 v2 包的远端下载；如果同一个 profile 里的公开上游模型尚未安装，下载器仍会按 manifest 从 Hugging Face 获取。完全离线部署时，应先预置公开模型及其缓存，或使用只包含项目资产的清单执行本地安装。
 
-manifest 批准的私有发布资产可先预演、再批量上传；上传前需在本机能访问官方 Hugging Face 端点并完成 `hf auth login`：
+模型包的构建与发布属于部署维护流程，不属于普通使用步骤；维护说明见[模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。普通使用者完成上面的下载、校验和安装即可。
 
-```bash
-"$PY" scripts/upload_model_assets.py "${MODEL_ARGS[@]}" --dry-run --json
-hf auth login
-hf auth whoami
-"$PY" scripts/upload_model_assets.py "${MODEL_ARGS[@]}" --execute --json
-```
+### 7.5 完整视觉/PDF 模式的额外依赖
 
-`MODEL_ARGS` 只映射 manifest 中的 `models/` 路径；`data/models/`、`training_runs/` 等仍留在项目根目录。上传前可以先用 `readlink -f models/axisLine.pt` 核对实际文件位置。
-
-脚本只选择 manifest 中私有包的 8 个成员，把它们打成确定性 `tar.gz` 后与 `MODEL_CARD.md`、`LICENSE_AND_PROVENANCE.md`、`RELEASE_MANIFEST.json`、`README.md` 和 `SHA256SUMS` 作为一个 commit 上传；不上传公开 Qwen/BGE 模型或实验 runs，并强制保持仓库私有。使用 `--bundle-output bundle/Mat-AI-model-assets-v2.tar.gz` 可在不上传时先生成同一个压缩包做离线验收。`hf_R****` 这类脱敏文本不能用于登录，也不要向下载镜像发送 token。完整排查步骤见[模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md#33-hugging-face-登录与网络排查)。
-
-如果已经从 Hugging Face 或其他渠道下载了 `Mat-AI-model-assets-v2.tar.gz`（也可能命名为 `mat-ai-models-v2.tar.gz`），需要手动上传到私有模型仓库或安装到服务器，按[模型包手动上传与安装说明](docs/MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md)逐步操作；其中包含 8 个模型的用途、输入输出、SHA-256 和网页上传路径要求。
-
-### 7.5 完整视觉/PDF 演示的额外依赖
-
-核心源码和确定性工具可以只靠主环境运行；完整视觉与曲线演示还需要：
+核心源码和确定性工具可以只靠主环境运行；完整视觉与曲线链路还需要：
 
 1. 主环境 `.venv/`（不在 Git 中，由 Python 3.12+ 在仓库根目录创建）。
 2. `full_demo` 模型资产（对话、视觉、Axis/Legend、前景/实例、JSON 线性模型和 band-gap 模型）。
@@ -803,7 +788,7 @@ test -x .venv/bin/python || echo '主环境尚未创建，请回到 1.2 节'
 # curl -fsS http://127.0.0.1:8090/ready
 ```
 
-`verify_model_assets.py` 的 `missing` 表示资产尚未安装，不等于脚本失败；`bundle/Mat-AI-model-assets-v2.tar.gz` 是本机构建物且被 `.gitignore` 忽略。只有在干净部署机上完成下载、SHA-256、加载和推理验收后，才能把“完整演示已复现”作为结论。
+`verify_model_assets.py` 的 `missing` 表示资产尚未安装，不等于脚本失败；`bundle/Mat-AI-model-assets-v2.tar.gz` 是本机构建物且被 `.gitignore` 忽略。只有在干净部署机上完成下载、SHA-256、加载和推理验收后，才能把“完整模式已复现”作为结论。
 
 ---
 
