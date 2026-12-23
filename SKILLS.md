@@ -2,8 +2,8 @@
 
 本文件是 Mat-AI 的 **Skill 目录与使用说明**，面向两类读者：
 
-1. 使用 Codex、Claude Code 或 MCP Harness 的外部 Agent：了解遇到某类材料任务时应调用哪些 Tool，以及哪些结论不能直接输出。
-2. 维护 Mat-AI 的开发者：了解项目里的 Skill 策略实际落在哪些代码和配置中，怎样安全扩展。
+1. 使用 Studio、CLI、REST 或 Codex/MCP 的科研使用者：了解某类材料任务会调用哪些工具，以及哪些结论不能直接输出。
+2. 部署者和开发者：了解项目里的 Skill 策略实际落在哪些代码和配置中，怎样安全扩展。
 
 ## 先分清四个概念
 
@@ -20,7 +20,7 @@
 
 ### 1. 图谱分析（Chart Analysis）
 
-**触发**：上传 XRD、Raman、XPS、FTIR、UV-Vis、EIS、GCD/CV、SEM 等图像，或要求提取曲线、候选峰、坐标和可靠性。
+**触发**：提交 XRD、Raman、XPS、FTIR、UV-Vis、EIS、GCD/CV、SEM 等图像，或要求提取曲线、候选峰、坐标和可靠性。
 
 **推荐工具顺序**：
 
@@ -42,7 +42,7 @@ detect_image_type / classify_chart_panel
 
 ### 2. 论文与 PDF 工作流（Paper Workflow）
 
-**触发**：上传论文 PDF，要求摘要、提取 Figure/panel、曲线、实验条件或配方草稿。
+**触发**：提交论文 PDF，要求摘要、提取 Figure/panel、曲线、实验条件或配方草稿。
 
 **推荐工具顺序**：
 
@@ -142,6 +142,26 @@ search_experiments / get_experiment
 - 不把未审核的 AI 结论写成已批准实验事实。
 
 **代码落点**：`mcp_servers/eln.py`、`agent/review_store.py`、`agent/review_revision.py`。
+
+## 6 类 Skill 与 7 个 MCP Server 的关系
+
+Skill 是“任务分类、工具顺序与证据边界”，MCP Server 是“独立进程、协议接口与部署边界”。
+二者不是一一对应关系；当前 7 个 MCP Server 为六类任务提供工具，其中 `materials-calc`
+同时服务于图谱分析和结构计算，`materials-structure` 也被材料发现流程复用。
+
+| Skill | MCP Server | 对应职责 |
+| --- | --- | --- |
+| 图谱分析 | `matcurvs`、`materials-calc` | `matcurvs` 提取/计数曲线并分类图型；`materials-calc` 做图型识别、XRD 分析与曲线计算 |
+| 论文与 PDF 工作流 | `materials-document` | PDF 正文、Figure/panel、曲线工作流与论文摘要 |
+| 材料发现与材料档案 | `materials-property`、`materials-structure` | 材料名称/组成解析、Materials Project 查询/筛选和多材料性质对比 |
+| 结构与确定性材料计算 | `materials-structure`、`materials-calc` | 名称/组成解析、电荷/单位校验、晶体/XRD 计算和任务模板 |
+| 文献证据与材料问答 | `materials-literature` | 本地静态文献检索与显式在线文献检索 |
+| 实验记录与人工复核 | `materials-eln` | 实验记录、查询、修订与人工审批 |
+
+因此目前保持 **6 类 Skill、7 个 MCP Server、41 个工具**，不需要为了数量一致另造第七类
+Skill。除六个直接对应任务领域的 Server 外，跨图谱分析与结构计算的 `materials-calc`
+是通用计算层；没有无归属的多余服务。新增 Skill 的依据应是出现了新的科研任务边界，
+而不是新增了一个服务进程。
 
 ## 外部 Agent 怎样使用这些 Skill
 

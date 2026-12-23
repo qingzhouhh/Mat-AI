@@ -304,7 +304,7 @@ reference 命中、强参考峰覆盖和位置残差排序，返回候选物相�
 分数、top1-top2 margin 和歧义原因。
 
 当前本地静态库只有 **3 个可用真 CIF**：`NaCl`、`Si` 和
-`SiO2(alpha-quartz)`；通过审核的 CIF 上传可合并到本地检索。零候选、低分或
+`SiO2(alpha-quartz)`；通过审核的 CIF 提交可合并到本地检索。零候选、低分或
 候选接近时返回 `needs_review`，不声称唯一物相。匹配只针对理想峰位，不包含
 固溶体、择优取向、仪器展宽和应变；不默认查询 Materials Project。
 

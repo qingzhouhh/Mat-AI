@@ -17,7 +17,7 @@ Mat-AI 是材料科研分析与证据管理项目。Agent 的任务是把用户�
 4. 输出分析结果时保留 `status`、`coordinate_space`、`confidence`、`warnings`、`caveat`、`provenance` 和 `review_required`（如工具提供）。
 5. `confidence` 或质量分是规则/模型自检分，不是统计正确概率；不得改写成“准确率”。
 6. 工具返回 `degraded`、`insufficient_input`、`not_trained`、`unavailable` 或 `needs_review` 时，必须保留边界，不得补写看似完整的确定结论。
-7. 不输出、复制或提交密钥、令牌、本机绝对路径、私有上传文件、论文附件、模型权重、训练集或 SQLite 运行数据。
+7. 不输出、复制或提交密钥、令牌、本机绝对路径、用户私有文件、论文附件、模型权重、训练集或 SQLite 运行数据。
 8. 不把静态本地文献快照说成实时数据库；在线检索仅在明确调用相应工具时发生。
 9. 修改算法时保留缓存版本、坐标口径、checkpoint 条件、降级路径和回归测试；不得按文件名或样本 hash 写特判规则。
 10. 上游 MatCurvs checkpoint 缺失时，不得宣称复现官方精度；`official_hybrid_enabled=false` 的结果必须标为替代路径。

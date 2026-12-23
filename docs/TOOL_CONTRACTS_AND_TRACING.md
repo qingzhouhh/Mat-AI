@@ -1,5 +1,10 @@
 # MCP Tool Contracts, Policies and Tracing
 
+> 读者定位：本文件面向需要核对 41 个工具统一输出、超时、Max Try、降级和 Trace 字段的
+> 使用者与运维人员，不是启动教程。启动与验收见
+> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，逐工具中文说明见
+> [Agent 工具注册表](AGENT_TOOL_REGISTRY.md)。
+
 ## Communication scope
 
 Communication is not only JSON transport. The runtime now treats it as:

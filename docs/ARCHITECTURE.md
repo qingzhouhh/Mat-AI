@@ -12,7 +12,7 @@ Mat-AI 把“Agent 编排、确定性科学工具、模型推理、任务持久�
 
 ```text
 Studio / CLI / REST
-  -> FastAPI：鉴权、上传、REST/SSE、请求校验
+  -> FastAPI：鉴权、文件提交、REST/SSE、请求校验
   -> SQLite Job Store：状态、幂等、重试、心跳、取消
   -> 4 类资源 Worker：cpu / model / vision / gpu
   -> Agent Core + Request Router + Tool Registry
@@ -42,7 +42,7 @@ Codex / MCP Harness
 
 | 入口 | 作用 |
 | --- | --- |
-| Studio / Chat / 工具实验室 | 浏览器上传、进度展示、结果卡片、artifact 下载 |
+| Studio / Chat / 工具实验室 | 浏览器选择并提交文件、进度展示、结果卡片、artifact 下载 |
 | CLI | 本机一次性或交互式验证完整 Agent |
 | REST / OpenAPI / SSE | 自动化、外部系统和自定义客户端接入 |
 | Codex / MCP Harness | 由外部 Agent 直接调用 7 个 MCP Server |
@@ -51,7 +51,7 @@ Codex / MCP Harness
 
 | 模块 | 职责 |
 | --- | --- |
-| `agent/api.py` | FastAPI 路由、鉴权、上传、Job 提交、SSE、Artifact 下载 |
+| `agent/api.py` | FastAPI 路由、鉴权、文件提交、Job 提交、SSE、Artifact 下载 |
 | `agent/request_router.py` | 不打开附件、不调用模型的保守资源路由提示 |
 | `agent/job_store.py` | SQLite Job 状态机、幂等、重试、心跳、取消和事件 |
 | `agent/worker.py` | 按 `cpu/model/vision/gpu` 领取并执行任务 |
@@ -99,7 +99,7 @@ MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Gi
 | vLLM | 当前未内置独立 backend；需新增并验证兼容适配或网关 | 不应配置为已验证能力；`/ready` 不能宣称可用 |
 | 视觉模型 | Qwen-VL、Axis/Legend YOLO、前景/实例 checkpoint | 视觉链路降级，走已登记的替代路径 |
 | OCR 与轨迹服务 | PaddleOCR、Plottracer | 常驻 socket 不可用时按策略回退 |
-| 本地数据 | 文献静态快照、CIF/相库、ELN、上传目录 | 检索不到时明确报告，不编造来源 |
+| 本地数据 | 文献静态快照、CIF/相库、ELN、用户文件目录 | 检索不到时明确报告，不编造来源 |
 | 可选外部源 | Materials Project、开放在线文献 | 仅显式调用时联网，并保留来源 |
 
 ### 2.6 追溯与产物层
@@ -118,7 +118,7 @@ MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Gi
 ### 3.1 图片分析
 
 ```text
-上传 -> /v1/chat -> Job -> vision/model Worker
+文件提交 -> /v1/chat -> Job -> vision/model Worker
   -> 图型判定 -> MatCurvs 或确定性分析器
   -> 曲线/峰位/单位/可靠性 -> Trace -> Artifact -> 答案
 ```
@@ -126,7 +126,7 @@ MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Gi
 ### 3.2 PDF 处理
 
 ```text
-PDF 上传 -> paper.process -> 正文/页码解析
+提交 PDF -> paper.process -> 正文/页码解析
   -> Figure caption 与 panel 切分
   -> 图型识别 -> 曲线提取或视觉降级
   -> 摘要、实验条件、配方草稿 -> JSON/Markdown/CSV/XLSX/ZIP
@@ -148,7 +148,7 @@ PDF 上传 -> paper.process -> 正文/页码解析
 - `confidence`/规则质量分不是统计意义上的“正确概率”。
 - 官方 MatCurvs 权重缺失时，当前替代链路必须标记为替代路径，不能宣称复现官方精度。
 - GPU 完整性检查失败时，视觉能力必须降级或停用。
-- 模型权重、checkpoint、训练数据、上传文件、SQLite 和运行缓存都不进入 Git。
+- 模型权重、checkpoint、训练数据、用户文件、SQLite 和运行缓存都不进入 Git。
 - 论文图片、数据库和第三方模型的许可证需要分别确认，项目 Apache-2.0 许可证不自动覆盖第三方资产。
 
 ## 5. 降级、Max Try 与通讯的总关系
@@ -165,6 +165,6 @@ PDF 上传 -> paper.process -> 正文/页码解析
 
 - **降级**分为能力就绪、路由、工具内部、作业恢复和证据复核五层；降级结果必须保留 `source`、`fallback`、`degradation_reasons` 和 caveat。Job 的 `succeeded` 不等于证据 `ok`。
 - **Max Try** 分为四层：`agent.max_tries` 管对话模型；`deploy/mcp_registry.json` 的 ToolPolicy 管单工具；`agent/job_store.py` 的 JobPolicy 管 Worker 作业；`matcurvs.max_tries` 管官方 `run_chart.py` 子进程。各层只重试明确可重试的短暂错误。
-- **通讯**以 FastAPI 为外部边界：REST 上传与查询、SSE 推送任务进度；MCP 工具使用 Streamable HTTP 或 stdio；Worker 通过 SQLite 共享队列；OCR/Plottracer 走 Unix socket；外部数据源仅在显式请求时走 HTTPS。
+- **通讯**以 FastAPI 为外部边界：REST 文件提交与查询、SSE 推送任务进度；MCP 工具使用 Streamable HTTP 或 stdio；Worker 通过 SQLite 共享队列；OCR/Plottracer 走 Unix socket；外部数据源仅在显式请求时走 HTTPS。
 
 完整规则、当前数值、退避/截止时间和验证命令见 [降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。

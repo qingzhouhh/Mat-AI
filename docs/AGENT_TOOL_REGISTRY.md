@@ -1,5 +1,10 @@
 # Agent Tool Registry and Integration
 
+> 读者定位：本文件说明 7 个 MCP Server、41 个工具的注册表结构、调用入口与认证边界。
+> 参数的权威来源是 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json)；其中
+> `display_name` 和 `description_zh` 会显示在浏览器“工具实验室”中。部署和 Codex 接入步骤见
+> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+
 ## Registry
 
 Single source of truth:
@@ -40,8 +45,8 @@ GET /v1/mcp/registry
 GET /v1/traces/{trace_id}
 ```
 
-All tools publish the common strict `ToolResultEnvelope` output schema.
-Details are in `TOOL_CONTRACTS_AND_TRACING.md`.
+所有工具统一返回严格的 `ToolResultEnvelope`；字段、策略和 Trace 见
+[工具契约与追踪](TOOL_CONTRACTS_AND_TRACING.md)。
 
 ## Tool routing
 
@@ -207,7 +212,7 @@ Do not expose unauthenticated MCP. Use:
 - TLS reverse proxy;
 - VPN/Tailscale for internal users;
 - per-user quotas;
-- upload and artifact limits.
+- file-submission and artifact limits.
 
 ## Frontend chat
 
@@ -227,7 +232,7 @@ POST /v1/chat
 -> answer + evidence + trace_id
 ```
 
-The page supports text, optional image/PDF upload and a bounded conversation
+The page supports text, an optional image/PDF attachment and a bounded conversation
 history. PDF, MatCurvs and model work stay asynchronous:
 
 ```text
@@ -250,6 +255,6 @@ Literature query -> BM25 30 + dense 30 -> RRF 20 -> BGE rerank
 Missing team query -> filtered semantic neighbours + entity_not_in_local_corpus
 Known author query -> metadata author grounding + reference-only hit filtered
 PDF recipe query -> extract_pdf_recipe -> human review -> record_experiment
-CIF upload -> pending_review -> approve -> predict_xrd_peaks
+CIF submission -> pending_review -> approve -> predict_xrd_peaks
 Freshness query -> search_online_literature (explicit online sources only)
 ```

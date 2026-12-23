@@ -1,5 +1,10 @@
 # Materials AI Agent System Design
 
+> 读者定位：本文件保留早期设计思路和能力路线图，是设计背景，不是当前部署或使用手册。
+> 当前运行边界以 [系统架构](ARCHITECTURE.md) 为准，部署步骤以
+> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) 为准，工具清单以
+> [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。
+
 > Status: architecture rationale and capability map. For the current runtime
 > boundaries see [`ARCHITECTURE.md`](ARCHITECTURE.md), and for the authoritative
 > tool list see [`deploy/mcp_registry.json`](../deploy/mcp_registry.json).
@@ -167,7 +172,7 @@ calculates material properties and records evidence.
 
 The supported reference workflows cover four scenarios:
 
-1. Upload a paper, locate Figure N, extract multiple curves and export
+1. Submit a paper, locate Figure N, extract multiple curves and export
    JSON/CSV/XLSX.
 2. Perform a material calculation such as Raman ID/IG, XRD Scherrer size or EIS
    intercept, with unit/calibration checks.

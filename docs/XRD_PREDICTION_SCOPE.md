@@ -1,5 +1,9 @@
 # XRD Prediction Scope
 
+> 读者定位：本文件说明 `predict_xrd_peaks` 支持哪些物相、如何校验 CIF、哪些结果不能外推，
+> 不是启动教程。部署与调用示例见 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，图型分析
+> 边界见 [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)。
+
 `predict_xrd_peaks` does not infer a crystal from a chemical formula.
 
 The previous implementation reused a fixed cubic `a=5.64 Å` cell and two

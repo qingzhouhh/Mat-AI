@@ -1,5 +1,9 @@
 # Provenance and Asset Boundaries
 
+> 读者定位：本文件说明代码、依赖、模型、用户文件和结果的来源及发布边界。部署与模型目录
+> 准备见 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) 和
+> [模型资产说明](MODEL_ASSETS_AND_RELEASE_CN.md)。
+
 Mat-AI combines project-specific Agent code with external scientific libraries,
 public model weights, and optional local datasets. The public Git repository
 contains source code, configuration templates, tests, deployment skeletons, and
@@ -23,7 +27,7 @@ license; see `THIRD_PARTY_NOTICES.md` and the package metadata for details.
 
 ## Models and local data
 
-Model weights, private checkpoints, uploaded files, local literature indexes,
+Model weights, private checkpoints, user-supplied files, local literature indexes,
 training data, evaluation caches, and runtime databases are not tracked in Git.
 They are resolved from deployment-specific directories or environment
 configuration and are checked by `scripts/verify_model_assets.py`.

@@ -1,5 +1,9 @@
 # Persistent PaddleOCR Calibration Service
 
+> 读者定位：本文件说明常驻 OCR 服务的作用、启动方式、降级顺序和验收方法。建议由
+> `scripts/local_stack.sh` 统一启动，不需要在每次任务中手动启动。完整部署步骤见
+> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+
 ## Why
 
 The cold Raman benchmark spent about 13.3 seconds in axis calibration because
@@ -57,6 +61,10 @@ The PID and log are:
 data/runtime/pids/ocr-paddle.pid
 data/logs/ocr-paddle.log
 ```
+
+验收时先确认 `./scripts/local_stack.sh status` 显示 `ocr-paddle running`，再通过
+`GET /ready` 或一次图谱分析检查 OCR 能力状态。服务不可用时仍会按上述 Fallback 顺序
+降级，但结果必须保留对应限制。
 
 ## Measured warm request
 

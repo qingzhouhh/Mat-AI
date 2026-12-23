@@ -1,5 +1,9 @@
 # Persistent Plottracer Service
 
+> 读者定位：本文件说明常驻 Plottracer 服务的作用、资源限制、降级顺序和性能验收方法。
+> 推荐通过 `scripts/local_stack.sh` 统一启动；完整部署步骤见
+> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+
 ## Purpose
 
 `matcurvs_patch.plottracer_adapter.extract_with_plottracer` previously started
@@ -62,6 +66,10 @@ curves had IoU 1.000 against each other.
 - compare service and subprocess CSV coordinates on known images;
 - stop the service and verify subprocess fallback;
 - confirm `plottracer` is listed by `scripts/local_stack.sh status`.
+
+若未安装 Plottracer 隔离环境，文本 Agent 和确定性工具仍可使用，但曲线能力会显式降级。
+不要把进程存在等同于完整曲线追踪已经就绪，应同时检查 `/ready` 和工具返回的 `status`、`fallback`
+与 `caveat`。
 
 ## Measured result
 

@@ -62,7 +62,7 @@
       <rect x="1284" y="176" width="240" height="52" rx="13" fill="#f7f2ff" stroke="#8b5cf6" stroke-dasharray="6 4"/>
     </g>
     <text x="260" y="199" text-anchor="middle" class="box-title">Studio / Chat / 工具实验室</text>
-    <text x="260" y="217" text-anchor="middle" class="box-sub">上传 · 进度 · 结果卡片 · 产物下载</text>
+    <text x="260" y="217" text-anchor="middle" class="box-sub">文件提交 · 进度 · 结果卡片 · 产物下载</text>
     <text x="648" y="199" text-anchor="middle" class="box-title">CLI / Python</text>
     <text x="648" y="217" text-anchor="middle" class="box-sub">本机脚本 · 批处理 · 调试验证</text>
     <text x="1036" y="199" text-anchor="middle" class="box-title">REST / OpenAPI / SSE</text>
@@ -79,7 +79,7 @@
     <rect x="56" y="286" width="1184" height="98" rx="20" fill="#eafafa" stroke="#6dcdd0" stroke-width="2"/>
     <rect x="76" y="300" width="184" height="28" rx="14" fill="#0f9fa3"/>
     <text x="168" y="320" text-anchor="middle" class="layer-title">2 · API 网关</text>
-    <text x="278" y="319" class="layer-note">FastAPI · local / api / dual 鉴权 · 上传 · REST/SSE · 任务提交</text>
+    <text x="278" y="319" class="layer-note">FastAPI · local / api / dual 鉴权 · 文件提交 · REST/SSE · 任务提交</text>
 
     <g filter="url(#shadow)">
       <rect x="80" y="340" width="340" height="30" rx="9" fill="#ffffff" stroke="#a6e3e3"/>
@@ -87,7 +87,7 @@
       <rect x="808" y="340" width="408" height="30" rx="9" fill="#ffffff" stroke="#a6e3e3"/>
     </g>
     <text x="250" y="360" text-anchor="middle" class="chip">REST · SSE · OpenAPI</text>
-    <text x="614" y="360" text-anchor="middle" class="chip">鉴权 · 额度 · 上传校验</text>
+    <text x="614" y="360" text-anchor="middle" class="chip">鉴权 · 额度 · 文件校验</text>
     <text x="1012" y="360" text-anchor="middle" class="chip">Job 提交 · Artifact 下载入口</text>
   </g>
 

@@ -1,6 +1,9 @@
 # Mat-AI 本地部署、使用与 Codex 接入指南
 
-本文从使用者视角说明三件事：怎样在本机把 Mat-AI 跑起来、怎样使用完整 Agent、怎样把 Mat-AI 接入 Codex 或其他 MCP 客户端。
+本文面向首次部署和使用 Mat-AI 的科研人员与运维人员，按“选部署方式 → 准备环境 → 启动 →
+验收 → 使用 → 接入 Codex → 排障”的顺序编写。每项操作都给出可直接复制的命令。
+
+首次使用建议先读第 0 节确定目标，再跳到对应路线；完成启动后，用第 11 节的清单做最终验收。
 
 ---
 
@@ -24,6 +27,39 @@ Mat-AI 有两层可以独立使用：
 - 它不会让 Codex 自动进入 Mat-AI 的 `agent/core.py`、SQLite Job 或 Worker；
 - 仓库目前没有“完整 Agent MCP Server”。要让 Codex 以 MCP 方式调用完整 Agent，需要增加一个把 `ask_mat_ai` 转发到 `POST /v1/chat` 的薄 bridge。
 
+### 0.1 最短部署路线
+
+根据目标选择一条路线，不必一次配置全部可选能力：
+
+| 你的目标 | 依次完成 | 完成标志 |
+| --- | --- | --- |
+| 先跑通文本 Agent、材料计算和 MCP | 1.1 → 2 → 3.2 → 3.4 → 3.5 | 页面可打开，`/ready` 可访问，7 个 MCP Server 共 41 个工具可初始化 |
+| 体验完整图谱与 PDF 分析 | 1.1-1.7 → 2 → 3.1-3.5 → 4 | `/ready` 中对话、视觉、OCR、Plottracer 等已准备能力均为 `ok` |
+| 让 Codex 直接使用材料工具 | 先完成文本 Agent 路线，再执行 5.1 | Codex 能看到 7 个 MCP Server、41 个工具 |
+| 让 Codex 使用完整 Agent | 完成文本或完整部署，再执行 5.3 | Codex 可通过 REST 提交任务并读取 Job/SSE/Artifact |
+
+如果暂时没有模型或完整视觉资产，先用第 1.7 节的降级启动方式验证确定性能力。降级模式会明确
+显示缺失能力，不会把未加载的模型伪装成可用。
+
+### 0.2 6 类 Skill 与 7 个 MCP Server 如何对应
+
+Skill 是科研任务分类、调用顺序和证据边界；MCP Server 是工具所在的独立进程和协议边界。
+两者不是一一对应：`materials-calc` 同时承载图谱曲线计算与材料结构计算，
+`materials-structure` 也同时服务于材料发现与结构计算：
+
+| Skill | 对应 MCP Server | 覆盖能力 |
+| --- | --- | --- |
+| 图谱分析 | `matcurvs`、`materials-calc` | 曲线提取/计数、图型分类、XRD 与曲线指标计算 |
+| 论文与 PDF 工作流 | `materials-document` | 正文解析、Figure/panel、曲线工作流和论文摘要 |
+| 材料发现与材料档案 | `materials-property`、`materials-structure` | 名称/组成解析、Materials Project 查询/筛选和多材料性质对比 |
+| 结构与确定性材料计算 | `materials-structure`、`materials-calc` | 组成解析、电荷/单位、晶体/XRD 和任务模板 |
+| 文献证据与材料问答 | `materials-literature` | 本地静态文献和显式在线检索 |
+| 实验记录与人工复核 | `materials-eln` | 实验记录、查询、修订与审批 |
+
+因此当前是 **6 类 Skill、7 个 MCP Server、41 个工具**。除六个直接对应任务领域的
+Server 外，同时服务图谱分析和结构计算的 `materials-calc` 是通用计算层；没有“多出来但
+无归属”的服务。完整任务边界见 [`SKILLS.md`](../SKILLS.md)。
+
 ---
 
 ## 1. 环境准备
@@ -41,7 +77,7 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | `training_runs/` | 可选的原始训练归档/checkpoint 回退路径 | 仅在取得项目训练归档时准备 | 否 |
 | `data/cache/paddlex/` | PP-OCRv5 推理模型缓存 | 首次联网下载，或离线预置 | 否 |
 | `data/literature/`、`data/index.json` | 本地文献与 BM25 索引 | 放真实语料后运行 `build_index.py` | 否 |
-| `data/` 其他目录 | 上传、输出、artifact、SQLite、日志和 socket | 运行服务时创建 | 否 |
+| `data/` 其他目录 | 用户文件、输出、artifact、SQLite、日志和 socket | 运行服务时创建 | 否 |
 | `matcurvs_repo/` | 可选外部 MatCurvs/MatDeplot 上游 checkout | 单独 clone 并固定提交 | 否 |
 | `config.json` | 当前机器的模型地址、路径和参数 | 从 `config.example.json` 复制 | 否 |
 | `data/runtime/security.env` | `api/dual` 入口 API Key 等凭据 | 受控生成并 `chmod 600` | 否 |
@@ -200,7 +236,7 @@ data/models/curve_connection_scorer_v1.json
 - `docs/MODEL_ASSETS_AND_RELEASE_CN.md` 中登记的模型资产；
 - PaddleOCR 独立 Python 环境，默认路径 `.venv-paddle/bin/python`；
 - Plottracer 独立 Python 环境，默认路径 `.venv-plottracer/bin/python`；
-- 本地文献、CIF/相库和用户上传目录。
+- 本地文献、CIF/相库和用户文件目录。
 
 如果完整依赖没有全部准备好，使用降级启动；这不会把缺失能力伪装成已加载：
 
@@ -419,7 +455,7 @@ http://127.0.0.1:8090/demo/tools  工具实验室
 http://127.0.0.1:8090/docs        OpenAPI
 ```
 
-浏览器上传文件后，页面通过 `/v1/uploads` 或 `/v1/uploads/archive` 提交文件，再创建 Job、读取 SSE/轮询并下载 artifact。
+浏览器选择文件后，页面通过 `/v1/uploads` 或 `/v1/uploads/archive` 提交文件，再创建 Job、读取 SSE/轮询并下载 artifact。
 
 ---
 
@@ -438,7 +474,7 @@ CLI 会构建完整 `MaterialsAgent`，并检查 `config.json` 中的模型服�
 
 # 图片分析
 "$MATERIAL_AGENT_PYTHON" scripts/demo_cli.py \
-  --question "分析上传的图谱，提取曲线、峰值和可靠性" \
+  --question "分析这份图谱，提取曲线、峰值和可靠性" \
   --image /path/to/spectrum.png \
   --answer-mode auto
 
@@ -471,20 +507,20 @@ curl -sS http://127.0.0.1:8090/v1/chat \
   }'
 ```
 
-上传图片再分析：
+提交图片再分析：
 
 ```bash
 curl -sS http://127.0.0.1:8090/v1/uploads \
   -F 'file=@/path/to/spectrum.png'
 ```
 
-上传响应会返回 `path`。把它填入 `attachment_path`：
+文件提交接口会返回 `path`。把它填入 `attachment_path`：
 
 ```bash
 curl -sS http://127.0.0.1:8090/v1/chat \
   -H 'Content-Type: application/json' \
   -d '{
-    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "message": "分析这份图谱，提取曲线、峰值和可靠性",
     "attachment_path": "upload_xxx.png",
     "session_id": "demo",
     "answer_mode": "auto"
@@ -527,7 +563,7 @@ curl -sS http://127.0.0.1:8090/v1/papers/process \
   }'
 ```
 
-其中 `upload_xxx.pdf` 是上传接口响应里的 `path`，不是主机绝对路径；`paper.process` 要求附件为 PDF。
+其中 `upload_xxx.pdf` 是文件提交接口响应里的 `path`，不是主机绝对路径；`paper.process` 要求附件为 PDF。
 
 ### 4.3 鉴权
 
@@ -657,17 +693,17 @@ Codex 可以运行 shell 命令，因此可以直接提交 Job：
 curl -sS http://127.0.0.1:8090/v1/chat \
   -H 'Content-Type: application/json' \
   -d '{
-    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "message": "分析这份图谱，提取曲线、峰值和可靠性",
     "attachment_path": "upload_xxx.png",
     "session_id": "codex-demo",
     "answer_mode": "auto"
   }'
 ```
 
-完整顺序是：先上传文件取得 `path`，再提交 `/v1/chat` 取得 `job_id`，最后读取 `GET /v1/jobs/{job_id}`、`GET /v1/jobs/{job_id}/events` 或 `GET /v1/jobs/{job_id}/result`：
+完整顺序是：先提交文件取得 `path`，再提交 `/v1/chat` 取得 `job_id`，最后读取 `GET /v1/jobs/{job_id}`、`GET /v1/jobs/{job_id}/events` 或 `GET /v1/jobs/{job_id}/result`：
 
 ```bash
-# 1) 上传附件
+# 1) 提交待分析文件
 curl -sS http://127.0.0.1:8090/v1/uploads \
   -F 'file=@/path/to/sample.png'
 
@@ -675,7 +711,7 @@ curl -sS http://127.0.0.1:8090/v1/uploads \
 curl -sS http://127.0.0.1:8090/v1/chat \
   -H 'Content-Type: application/json' \
   -d '{
-    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "message": "分析这份图谱，提取曲线、峰值和可靠性",
     "attachment_path": "upload_xxx.png",
     "session_id": "codex-demo",
     "answer_mode": "auto"
@@ -719,7 +755,7 @@ Codex
 
 | 模块 | 是什么 | 处理什么逻辑 |
 | --- | --- | --- |
-| `agent/api.py` | API 入口 | 鉴权、上传、REST/SSE、Job 提交、Artifact 下载、readiness |
+| `agent/api.py` | API 入口 | 鉴权、文件提交、REST/SSE、Job 提交、Artifact 下载、readiness |
 | `agent/request_router.py` | 快路由 | 根据附件类型、公式和问题语义给出资源队列提示；不打开图片、不调用模型 |
 | `agent/job_store.py` | 持久化 Job | `queued → running → succeeded/failed/cancelled/needs_review`、幂等、重试、心跳和取消 |
 | `agent/worker.py` | 资源 Worker | 按 `cpu/model/vision/gpu` 领取 Job，执行 Agent、工具、PDF、MatCurvs 或维护任务 |
@@ -748,10 +784,10 @@ Codex
       不负责队列、重试、权限和最终证据。
 
 [2] 入口：Studio / Chat / CLI / REST / 自动化脚本
-      上传附件 -> 提交 agent.chat、paper.process 或 tool.run。
+      提交附件 -> 提交 agent.chat、paper.process 或 tool.run。
 
 [3] FastAPI + Request Router + SQLite Job Store
-      API 只做参数校验、鉴权、上传和 Job 创建；
+      API 只做参数校验、鉴权、文件提交和 Job 创建；
       request_router.py 根据后缀、关键词和 answer_mode 给出保守的资源类提示；
       Job Store 立即持久化，返回 job_id，后续由 Worker 异步完成。
 
@@ -784,7 +820,7 @@ Codex
 
 ```text
 POST /v1/chat + attachment_path
-  -> agent/api.py 保存上传记录并调用 request_router.py
+  -> agent/api.py 保存文件记录并调用 request_router.py
   -> 生成 job（agent.chat，资源类由附件/问题给出提示）
   -> SQLite Job Store 排队
   -> 对应资源 Worker 领取任务
@@ -801,7 +837,7 @@ POST /v1/chat + attachment_path
 ### 6.4 一次 PDF 请求的完整逻辑
 
 ```text
-POST /v1/papers/process 或页面 PDF 上传
+POST /v1/papers/process 或页面提交 PDF
   -> paper.process
   -> PDF 正文/页码解析
   -> Figure caption 定位与 panel 切分
@@ -829,7 +865,7 @@ POST /v1/papers/process 或页面 PDF 上传
 
 ### 6.6 Skill 在本仓库中的实际落点
 
-仓库根目录提供 [`SKILLS.md`](../SKILLS.md) 作为项目级 Skill 目录和任务→工具映射；它面向使用者和代码 Agent，不是运行时插件市场，也不会让模型绕过工具直接产出数值。运行时 Skill 策略与说明的落点如下：
+仓库根目录提供 [`SKILLS.md`](../SKILLS.md) 作为项目级 Skill 目录和任务→工具映射；它面向使用者和代码 Agent，不是运行时插件市场，也不会让模型绕过工具直接产出数值。六类 Skill 与七个 MCP Server 的对应关系先看第 0.2 节；运行时 Skill 策略与说明的落点如下：
 
 | 落点 | 作用 |
 | --- | --- |
@@ -950,7 +986,7 @@ git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
 
 1. 仓库策略是源码与权分离；`.gitignore` 排除了 `models/`、`training_runs/`、`matcurvs_repo/` 和所有模型后缀，防止权重进入 Git 历史。
 2. 公开上游仓库没有提供论文使用的完整 foreground/subfigure checkpoint 与 raw40k 数据；相关文件登记在 `deploy/model_assets.manifest.json` 的 `not_bundled` 中。
-3. 第三方预训练权重和项目训练 checkpoint 的许可证、训练数据谱系及再分发权限尚未逐项确认，不能只凭代码 MIT 许可上传权重。
+3. 第三方预训练权重和项目训练 checkpoint 的许可证、训练数据谱系及再分发权限尚未逐项确认，不能只凭代码 MIT 许可随发布包分发权重。
 4. 大体量权重应使用版本化模型包、对象存储或 Hugging Face Release；推荐发布 `matcurvs-visual-assets-vX`，附 `SHA256SUMS`、固定 revision、许可证、依赖版本和降级说明，再由 manifest 登记。
 
 因此当前公开仓库能复现适配层、工具接口、轻量/OpenCV/Plottracer 降级路径和验证规则；不包含完整视觉权重，也不承诺复现论文官方精度。需要完整视觉演示时，部署者必须从授权渠道取得对应模型包，并让 `config.json` 指向实际文件。
@@ -966,7 +1002,7 @@ data/logs/               各服务日志
 data/runtime/            PID、Unix socket、部署模式、GPU 完整性报告
 data/jobs/               SQLite Job 和事件
 data/artifacts/          可下载产物
-data/uploads/            用户上传文件
+data/uploads/            用户文件（接口名保持不变）
 data/literature/         本地文献静态快照
 data/semantic_index_*/   可选 dense 索引
 ```
@@ -1009,7 +1045,7 @@ tail -n 100 data/logs/plottracer.log
 
 ## 10. 安全、能力边界与发布
 
-- 不在 Git、README、截图或命令历史中保存 `config.json`、`security.env`、API Key、模型权重、上传文件或数据库；
+- 不在 Git、README、截图或命令历史中保存 `config.json`、`security.env`、API Key、模型权重、用户文件或数据库；
 - MCP 8103-8109 默认只监听 `127.0.0.1`；外部访问必须经过 `api/dual` 模式、鉴权代理或受控隧道；
 - `confidence` 和规则质量分不是统计正确概率，不能改写成“准确率”；
 - `pixel`、`normalized_manual`、`x_real_y_pixel`、`real` 必须保留原样，不能把像素 y 轴包装成绝对强度；
@@ -1043,7 +1079,7 @@ curl -fsS http://127.0.0.1:8090/ready
   --question "SiO2 的摩尔质量是多少？" \
   --answer-mode deterministic --json
 
-# 5. 上传一张图谱并走 /v1/chat 或 Studio
+# 5. 选择一张图谱并通过 /v1/chat 或 Studio 分析
 ```
 
 完成后再启动 Codex：

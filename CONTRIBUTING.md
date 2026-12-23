@@ -1,7 +1,7 @@
 # Contributing to Mat-AI
 
 感谢参与 Mat-AI。提交前请先确认：本项目优先使用确定性工具，不把模型猜测当作计算结果；
-模型权重、训练数据、私有上传文件和密钥不能进入 Git。
+模型权重、训练数据、用户私有文件和密钥不能进入 Git。
 
 ## 开发环境
 
@@ -74,7 +74,7 @@ MatCurvs 源码、模型资产、OCR 和 Plottracer 隔离环境。
 
 ## 安全与资产规则
 
-- 不提交 `config.json`、`.env`、`security.env`、密钥、Token、私有论文、上传文件、SQLite
+- 不提交 `config.json`、`.env`、`security.env`、密钥、Token、私有论文、用户文件、SQLite
   运行库、训练数据、模型权重或 checkpoint。
 - 不用 `git add -f` 绕过 `.gitignore`。
 - 第三方权重、论文图片和数据库必须单独核对许可证；项目 Apache-2.0 不自动覆盖它们。

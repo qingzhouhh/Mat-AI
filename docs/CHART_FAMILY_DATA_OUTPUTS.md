@@ -1,5 +1,9 @@
 # Chart-Family Data Outputs
 
+> 读者定位：本文件是图型分析结果的字段与边界参考，不是部署教程。部署与首次使用请先看
+> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)；输入契约见
+> [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)。下文保留实现术语，便于核对 Tool 输出。
+
 MatCurvs produces coordinates and peak candidates first. The deterministic
 `ChartAnalyzer` then dispatches to the `agent/analyzers/` family modules and
 returns a unified `family_analysis` contract. It does not generate the same

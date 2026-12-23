@@ -1,31 +1,23 @@
-# Container Deployment Skeleton
+# Docker Compose 部署说明
 
-This Compose file defines the service boundaries needed by the local Agent
-prototype. It is not yet the final production deployment.
+本目录提供容器化迁移骨架，用于验证服务边界与前后的接口兼容性。它不是完整视觉资产的
+单命令安装包；首次本机部署请优先使用根目录的
+[`docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md`](../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
+和 `scripts/local_stack.sh`。
 
-Current services:
+当前 Compose 骨架包含：
 
-- `agent-api`;
-- CPU `agent-worker-cpu`;
-- model `agent-worker-model`;
-- vision `agent-worker-vision`;
-- GPU `agent-worker-gpu` (legacy single-worker compatibility remains in the Compose skeleton);
-- materials-calc, document and MatCurvs Streamable HTTP MCP;
-- optional PostgreSQL, Redis and MinIO profiles.
+- `agent-api`；
+- `agent-worker-cpu`、`agent-worker-model`、`agent-worker-vision`、`agent-worker-gpu`；
+- `materials-calc`、`materials-document`、`matcurvs` 等 Streamable HTTP MCP 服务；
+- 可选的 PostgreSQL、Redis 和 MinIO profile。
 
-The host-side `scripts/local_stack.sh` deployment already runs the four
-resource-specific workers. MCP servers and the OCR/Plottracer Unix-socket
-services are shared resident processes; `materials-literature` and `matcurvs`
-are marked shared-only by default so workers cannot silently duplicate their
-model weights in-process. The Compose file is still a migration skeleton and
-has not yet been converted to production service discovery for separate
-worker/MCP containers.
+宿主机部署脚本已经按四类资源 Worker 启动，并把 MCP、OCR 和 Plottracer 作为共享常驻进程。
+其中 `materials-literature` 和 `matcurvs` 默认 shared-only，避免 Worker 在进程内重复加载
+模型。当前任务库仍使用 SQLite，Artifact 仍使用本地内容寻址文件系统；PostgreSQL、Redis
+和 MinIO 只在迁移配置中使用，不会被自动替换为当前实现。
 
-The current application code still uses SQLite for jobs and the local
-content-addressed filesystem for artifacts. PostgreSQL, Redis and MinIO are
-reserved for the migration phase and are not silently substituted.
-
-Validate YAML:
+检查 YAML：
 
 ```bash
 python - <<'PY'
@@ -35,17 +27,17 @@ print("ok")
 PY
 ```
 
-Start local services:
+启动 Compose：
 
 ```bash
 docker compose -f deploy/docker-compose.yml up --build
 ```
 
-Production exposure still requires:
+正式对外部署前还需要：
 
-- authenticated reverse proxy;
-- secrets management;
-- pinned image digests;
-- PostgreSQL/MinIO code migration;
-- worker resource queues;
-- backup and retention policy.
+- 带鉴权的反向代理；
+- 密钥管理；
+- 固定镜像 digest；
+- PostgreSQL/MinIO 相关代码迁移；
+- Worker 资源队列；
+- 备份与数据保留策略。

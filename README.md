@@ -14,6 +14,7 @@ Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库�
 `degraded`、`needs_review` 或 `insufficient_input`。
 
 **快速入口：** [5 分钟快速开始](#快速开始) · [系统架构](#系统架构) ·
+[Skill 与 MCP](#6-类-skill-与-7-个-mcp-server) ·
 [MCP 工具](#7-个-mcp-server--41-个工具) · [Codex 接入](#codex-接入) ·
 [文档索引](docs/README.md) · [完整部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
 
@@ -115,7 +116,7 @@ PaddleOCR 环境、Plottracer 环境和可选外部 MatCurvs 源码。
 
 | 你想怎么用 | 推荐入口 | 经过完整 Agent/Job/Worker | 说明 |
 | --- | --- | --- | --- |
-| 浏览器体验完整工作台 | Studio / Chat / 工具实验室 | 是 | 上传、进度、结果卡片和产物下载最方便 |
+| 浏览器体验完整工作台 | Studio / Chat / 工具实验室 | 是 | 选择文件、查看进度和结果卡片、下载产物最方便 |
 | 脚本、自动化或受控服务 | CLI / REST / SSE | 是 | 复用 Agent、持久化队列、Worker 和复核链 |
 | 让 Codex 直接调用材料工具 | Codex + MCP | 否 | Codex 自己规划并调用 7 个 MCP Server、41 个工具 |
 | 让 Codex 调用完整 Mat-AI Agent | Codex 调用 REST，或新增薄 MCP bridge | 是 | 当前没有把完整 Agent 直接暴露为 MCP 的 Server |
@@ -130,7 +131,7 @@ PaddleOCR 环境、Plottracer 环境和可选外部 MatCurvs 源码。
 ```text
 完整 Agent 路径
 Studio / CLI / REST
-  -> FastAPI（鉴权、上传、REST、SSE）
+  -> FastAPI（鉴权、文件提交、REST、SSE）
   -> SQLite Job Store（幂等、重试、取消、状态）
   -> 资源 Worker（cpu / model / vision / gpu）
   -> Agent Core + Request Router + Tool Registry
@@ -202,7 +203,7 @@ Job 的 `succeeded` 不等于科学证据的 `ok`。最终能否用于定量结�
 
 | 链路 | 方式 | 作用 |
 | --- | --- | --- |
-| Studio/CLI → API | HTTP REST + SSE | 上传、提交 Job、进度事件、结果和 Artifact |
+| Studio/CLI → API | HTTP REST + SSE | 提交文件与 Job、接收进度事件、读取结果和 Artifact |
 | Agent/Codex → MCP | Streamable HTTP（8103-8109）或 stdio | 调用 7 个 MCP Server、41 个工具 |
 | API/Worker → Job Store | 本机 SQLite WAL | 持久化队列、状态、事件、心跳和重试计划 |
 | Worker → OCR/Plottracer | Unix domain socket | 复用常驻进程，减少重复加载和资源竞争 |
@@ -228,6 +229,26 @@ Job 的 `succeeded` 不等于科学证据的 `ok`。最终能否用于定量结�
 为准；逐工具说明见 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。工具输出应保留
 `status`、`coordinate_space`、`confidence`、`warnings`、`caveat`、`review_required` 和 provenance。
 
+## 6 类 Skill 与 7 个 MCP Server
+
+Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要检查哪些证据”，MCP Server
+描述“哪些工具在同一个独立进程中通过 MCP 协议提供”。两者是不同层次，不必一一对应。
+
+| Skill | 对应 MCP Server | 说明 |
+| --- | --- | --- |
+| 图谱分析 | `matcurvs` + `materials-calc` | `matcurvs` 负责曲线追踪与图型分类；`materials-calc` 负责图型识别、XRD 分析和曲线计算 |
+| 论文与 PDF 工作流 | `materials-document` | 正文、Figure/panel、曲线工作流和论文摘要 |
+| 材料发现与材料档案 | `materials-property` + `materials-structure` | 结构与组成解析、Materials Project 查询/筛选和多材料性质对比 |
+| 结构与确定性材料计算 | `materials-structure` + `materials-calc` | 名称/组成解析、电荷与单位校验、晶体/XRD 和任务模板 |
+| 文献证据与材料问答 | `materials-literature` | 本地静态文献快照检索与显式在线检索 |
+| 实验记录与人工复核 | `materials-eln` | 实验记录、查询、修订和人工审批 |
+
+因此 7 个 MCP Server 并不需要凑成 7 类 Skill。除六个直接对应任务领域的 Server
+（`matcurvs`、`materials-document`、`materials-property`、`materials-structure`、
+`materials-literature`、`materials-eln`）外，`materials-calc` 是同时服务图谱分析和
+结构计算的通用计算 Server；此外 `materials-structure` 也会被材料发现流程复用。没有
+“多出来但无归属”的 Server。完整说明见 [`SKILLS.md`](SKILLS.md)。
+
 ## 安装目录与模型资产
 
 `git clone` 只获得源码、配置模板、资产清单、依赖清单和验证脚本。模型权重、OCR 环境和
@@ -244,7 +265,7 @@ Job 的 `succeeded` 不等于科学证据的 `ok`。最终能否用于定量结�
 | `training_runs/` | 可选的原始训练归档与 checkpoint 回退路径 | 只有取得项目训练归档时准备 | 否 |
 | `data/cache/paddlex/` | PaddleOCR PP-OCRv5 推理缓存 | 首次联网下载或离线预置 | 否 |
 | `data/literature/`、`data/index.json` | 本地静态语料与 BM25 索引 | 放入真实语料后运行 `scripts/build_index.py` | 否 |
-| `data/` 其余目录 | 上传、artifact、SQLite Job/ELN/Review、日志、socket、PID | 服务运行时创建 | 否 |
+| `data/` 其余目录 | 用户文件、artifact、SQLite Job/ELN/Review、日志、socket、PID | 服务运行时创建 | 否 |
 | `matcurvs_repo/` | 可选外部 MatCurvs/MatDeplot 源码 checkout | `git clone` 后固定提交；缺失时显式降级 | 否 |
 | `config.json` | 当前机器的模型地址、路径和工具参数 | 从 `config.example.json` 复制并 `chmod 600` | 否 |
 | `data/runtime/security.env` | `api/dual` 模式 API Key 等运行凭据 | `scripts/init_api_key.py` 或受控密钥管理 | 否 |
@@ -283,7 +304,7 @@ Job 的 `succeeded` 不等于科学证据的 `ok`。最终能否用于定量结�
 
 ### 浏览器 Studio
 
-Studio 负责上传、进度、结果卡片和 Artifact 下载。长任务进入 SQLite 持久化队列；SSE 中断
+Studio 负责文件选择与提交、进度展示、结果卡片和 Artifact 下载。长任务进入 SQLite 持久化队列；SSE 中断
 时会切换为短轮询，不会把连接断开误判为任务失败。
 
 ### CLI
@@ -293,7 +314,7 @@ Studio 负责上传、进度、结果卡片和 Artifact 下载。长任务进入
   --question "SiO2 的摩尔质量是多少？" --answer-mode deterministic --show-trace
 
 "$MATERIAL_AGENT_PYTHON" scripts/demo_cli.py \
-  --question "分析上传的图谱，提取曲线、峰值和可靠性" \
+  --question "分析这份图谱，提取曲线、峰值和可靠性" \
   --image /path/to/spectrum.png --answer-mode auto
 
 "$MATERIAL_AGENT_PYTHON" scripts/demo_cli.py \
@@ -306,11 +327,11 @@ Studio 负责上传、进度、结果卡片和 Artifact 下载。长任务进入
 ```bash
 curl -sS http://127.0.0.1:8090/v1/uploads -F 'file=@/path/to/spectrum.png'
 
-# 将上传响应中的 path 填入 attachment_path
+# 将文件提交接口返回的 path 填入 attachment_path
 curl -sS http://127.0.0.1:8090/v1/chat \
   -H 'Content-Type: application/json' \
   -d '{
-    "message": "分析上传的图谱，提取曲线、峰值和可靠性",
+    "message": "分析这份图谱，提取曲线、峰值和可靠性",
     "attachment_path": "upload_xxx.png",
     "session_id": "demo",
     "answer_mode": "auto"
@@ -364,7 +385,7 @@ Job、Worker、Trace 和复核链，可在 Codex 中通过终端调用 REST，�
 转发到 `POST /v1/chat` 的薄 MCP bridge。
 
 ```text
-POST /v1/uploads                    上传待分析文件
+POST /v1/uploads                    文件提交入口（接口名保持不变）
 POST /v1/chat                       提交完整 Agent 任务
 POST /v1/tools/run                  显式调用单个 Tool
 POST /v1/papers/process             提交论文 PDF 工作流
@@ -499,7 +520,7 @@ Mat-AI/
 
 ## 安全与许可
 
-不要提交凭据、私有数据、模型权重或用户上传文件。发现疑似泄露时，应立即在对应平台吊销
+不要提交凭据、私有数据、模型权重或用户私有文件。发现疑似泄露时，应立即在对应平台吊销
 并轮换；仅删除文件或写入 `.gitignore` 不能使已泄露密钥失效。漏洞报告方式见
 [SECURITY.md](SECURITY.md)。
 

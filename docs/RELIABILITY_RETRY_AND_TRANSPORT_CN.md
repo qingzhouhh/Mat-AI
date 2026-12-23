@@ -187,7 +187,7 @@ Worker 层面的关键限制：
 
 ```text
 浏览器 / CLI / REST 客户端 / 自动化脚本
-        │  HTTPS 或本机 HTTP：JSON、multipart 上传、REST
+        │  HTTPS 或本机 HTTP：JSON、multipart 文件提交、REST
         │  GET /v1/jobs/{id}/events：SSE；断开时 GET 轮询
         ▼
 FastAPI Agent API（local 8090；dual 模式 8090 + 受控 8091）
@@ -214,7 +214,7 @@ Codex / 其他 MCP Harness
 
 | 链路 | 协议/传输 | 用途 | 失败或降级方式 |
 | --- | --- | --- | --- |
-| Studio/Chat → FastAPI | HTTP REST/JSON、multipart 上传 | 上传附件、提交 Job、读取结果、下载 Artifact | 返回明确 HTTP 错误；任务不会因前端断开而丢失 |
+| Studio/Chat → FastAPI | HTTP REST/JSON、multipart 文件提交 | 提交附件、创建 Job、读取结果、下载 Artifact | 返回明确 HTTP 错误；任务不会因前端断开而丢失 |
 | FastAPI → 浏览器任务进度 | SSE（`text/event-stream`） | 单向推送 `status/result/done` 事件 | SSE 断开、浏览器不支持或公共隧道不稳定时改用 `GET /v1/jobs/{id}` 轮询 |
 | API/Worker → Job Store | 本机 SQLite WAL + `BEGIN IMMEDIATE` | 持久化状态、事件、心跳、重试计划和取消标志 | 事务重试或返回持久化错误；不依赖内存队列 |
 | Agent → MCP 工具 | MCP Streamable HTTP JSON-RPC | 调用 7 个常驻 MCP Server、41 个工具 | `MATERIAL_AGENT_TOOL_TRANSPORT=auto` 可对只读、非共享工具回退 inprocess；共享服务和写操作失败则显式上报 |
@@ -222,7 +222,7 @@ Codex / 其他 MCP Harness
 | Worker → 对话模型 | HTTP | 规划、语义判断、答案组织 | 模型连接类错误有限重试；不可用则返回 `model_unavailable`，确定性工具仍可运行 |
 | MatCurvs → OCR/Plottracer | Linux `AF_UNIX` Unix domain socket，换行分隔 JSON | 复用常驻 OCR 和轨迹服务，减少冷启动 | 服务不可用时按工具降级链接管；跨进程用文件槽位避免并发压垮 |
 | Worker/工具 → 外部数据 | HTTPS | 仅在显式请求时访问 Materials Project、OpenAlex、Crossref、arXiv、Europe PMC | 保留来源和失败信息；默认不联网 |
-| Artifact/上传/日志 | 本地文件系统 | 内容寻址、SHA-256、下载与审计 | 不跨主机；多机部署需替换为共享对象存储 |
+| Artifact/用户文件/日志 | 本地文件系统 | 内容寻址、SHA-256、下载与审计 | 不跨主机；多机部署需替换为共享对象存储 |
 
 ### 3.3 SSE、Streamable HTTP 与 stdio 不要混为一谈
 
@@ -245,7 +245,7 @@ Codex / 其他 MCP Harness
 - 常驻 OCR/Plottracer 通过 Unix socket 复用进程内模型。
 - `service_queue.py` 使用文件锁槽位限制 OCR、Plottracer、检索和 VLM 的并发，并记录等待/运行时间；等待超时返回可重试错误。
 - 共享 MCP Server 的 `materials-literature` 和 `matcurvs` 不回退到 Worker 进程内加载，避免重复占用显存和 CPU。
-- 上传文件、Artifact 和 Trace 都走本地可审计存储；服务重启后任务状态和产物仍可恢复。
+- 用户文件、Artifact 和 Trace 都走本地可审计存储；服务重启后任务状态和产物仍可恢复。
 
 ## 4. 如何验证
 

@@ -3,13 +3,25 @@
 本页说明公开文档的阅读顺序和权威边界。遇到文档之间表述不一致时，按本页给出的
 权威关系判断，不把设计草稿当成当前运行状态。
 
+## 第一次使用，按这三步走
+
+1. **先部署**：按 [`README.md`](../README.md#快速开始) 完成最小环境安装，再按
+   [`OPERATIONS_AND_HARNESS_GUIDE_CN.md`](OPERATIONS_AND_HARNESS_GUIDE_CN.md) 启动、验收和接入。
+2. **再使用**：浏览器打开 Studio/Chat/工具实验室，或按操作指南第 4 节使用 CLI、REST 和 SSE。
+3. **接 Codex 或排查问题**：按操作指南第 5 节配置 MCP；排障时查看第 8-9 节，并对照
+   [`RELIABILITY_RETRY_AND_TRANSPORT_CN.md`](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
+
+如果只想了解“六类 Skill 为什么对应七个 MCP Server”，直接看
+[`SKILLS.md`](../SKILLS.md#6-类-skill-与-7-个-mcp-server-的关系) 和操作指南第 0.2 节。
+
 ## 首次阅读
 
 | 文档 | 解决的问题 |
 | --- | --- |
-| [`README.md`](../README.md) | 项目概览、5 分钟快速开始和主要入口 |
+| [`README.md`](../README.md) | 项目概览、5 分钟快速开始、Skill/MCP 关系和主要入口 |
 | [`OPERATIONS_AND_HARNESS_GUIDE_CN.md`](OPERATIONS_AND_HARNESS_GUIDE_CN.md) | 全新 clone 后的环境、模型、启动、验收、REST/SSE 和 Codex 接入 |
 | [`MODEL_ASSETS_AND_RELEASE_CN.md`](MODEL_ASSETS_AND_RELEASE_CN.md) | 模型安装位置、资产清单、校验、许可证和发布边界 |
+| [`SKILLS.md`](../SKILLS.md) | 六类科研任务的触发条件、推荐工具、边界及与七个 MCP Server 的对应关系 |
 
 ## 权威内容归属
 
