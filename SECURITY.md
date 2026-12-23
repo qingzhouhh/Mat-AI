@@ -21,7 +21,7 @@
 - 自动化验收不要把真实 API Key 放进命令行参数；可通过进程环境变量并传入 `--api-key-env`，避免出现在 shell 历史、进程列表和异常堆栈中。
 - 免费隧道地址和生命周期由第三方服务决定；演示结束后应停止隧道，避免长期暴露。
 
-## 发布前检查
+## 提交前检查
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/release_security_check.py

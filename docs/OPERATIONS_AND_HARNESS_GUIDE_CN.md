@@ -68,14 +68,14 @@ Server 外，同时服务图谱分析和结构计算的 `materials-calc` 是通�
 
 Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档和验证脚本。直接 `git clone` 后，下面这些内容仍需按仓库根目录的固定位置准备：
 
-> **重要：`git clone` 后不存在 `.venv/`、`.venv-paddle/`、`.venv-plottracer/`、`models/`、`data/`、`training_runs/`、`config.json` 和 `bundle/`，这是设计如此。** 仓库中的 `.gitignore` 已排除这些目录；可复现指的是按本文命令能够创建环境、下载公开模型、登记私有资产并运行验证，不是把某台机器的虚拟环境和数据一起复制给别人。首次 clone 后直接运行 `local_stack.sh` 前，至少要先完成 1.1 的主环境创建。
+> **重要：`git clone` 后不存在 `.venv/`、`.venv-paddle/`、`.venv-plottracer/`、`models/`、`data/`、`training_runs/` 或 `config.json`。** 这些内容由部署者按本文在本机创建或放置，`.gitignore` 已排除它们。首次运行 `local_stack.sh` 前，至少先完成 1.1 的主环境创建。
 
 | 路径 | 内容 | 准备方式 | Git |
 | --- | --- | --- | --- |
 | `.venv/` | 主 Agent、API、Worker、MCP Python 3.12+ 环境 | 在根目录创建并安装 `deploy/requirements-agent.txt`（汇总三份依赖） | 否 |
 | `.venv-paddle/` | PaddleOCR/PP-OCRv5 隔离环境 | Python 3.12；依赖见 1.2 | 否 |
 | `.venv-plottracer/` | Plottracer + RapidOCR 隔离环境 | Linux + Python 3.14；依赖见 1.3 | 否 |
-| `models/` | 对话 GGUF、视觉模型、Axis/Legend、项目 checkpoint | Hugging Face、授权 Release 或对象存储 | 否 |
+| `models/` | 对话 GGUF、视觉模型、Axis/Legend、项目 checkpoint 与带隙模型 | 上游 Hugging Face 仓库或项目模型页面 | 否 |
 | `training_runs/` | 可选的原始训练归档/checkpoint 回退路径 | 仅在取得项目训练归档时准备 | 否 |
 | `data/cache/paddlex/` | PP-OCRv5 推理模型缓存 | 首次联网下载，或离线预置 | 否 |
 | `data/literature/`、`data/index.json` | 本地文献与 BM25 索引 | 放真实语料后运行 `build_index.py` | 否 |
@@ -100,11 +100,11 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | 本地带隙模型 | `models/band_gap_rf.pkl`、`models/band_gap_meta.json` | `predict_property` 使用；模型与元数据必须成对存在 |
 | 可选 RAG 模型 | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | 缺失时显式使用 `bm25_only` |
 
-`models/` 放权重和 checkpoint，不放 `llama-server`、Ollama 可执行程序。统一资产清单位于 `deploy/model_assets.manifest.json`。清单已固定 5 个公开上游模型的 Hugging Face commit revision，并登记各资产的作用、许可证和发布边界；每个模型的任务、输入输出、生产链路作用、Skill/工具映射和降级行为见 [README 第 7.3 节](../README.md#73-模型与外部服务总表)。公开 Qwen/BGE 不进入私有包；Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型/元数据共 8 个文件进入私有 v2 模型包，完成许可证、训练来源和文件完整性核验后再决定是否公开。
+`models/` 放权重和 checkpoint，不放 `llama-server`、Ollama 可执行程序。统一资产清单位于 `deploy/model_assets.manifest.json`。公开上游模型按清单记录的仓库和 revision 获取；项目模型文件统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。每个资产的任务、输入输出、生产链路作用和降级行为见 [模型资产说明](MODEL_ASSETS_CN.md)。
 
 不要通过创建空文件或伪造权重来绕过 readiness 检查。缺失的资产必须保留为 `unavailable`、`degraded` 或 `partial`，这样调用者才能知道结果边界。
 
-仓库提供 4 个可公开的轻量样例，位于 `examples/sample_data/`：显微图、XRD 图、合成峰位曲线和合成 Raman D/G 曲线。它们用于验证文件选择、图型分析、曲线计算和 Artifact 下载，不依赖私有模型、论文库或第三方样例。
+仓库提供 4 个轻量样例，位于 `examples/sample_data/`：显微图、XRD 图、合成峰位曲线和合成 Raman D/G 曲线。它们用于验证文件选择、图型分析、曲线计算和 Artifact 下载，不依赖外部模型、论文库或第三方样例。
 
 | 目标 | clone 后需要补齐 | 启动方式 | 验收口径 |
 | --- | --- | --- | --- |
@@ -227,73 +227,42 @@ models/band_gap_rf.pkl
 models/band_gap_meta.json
 ```
 
-上游 MatCurvs checkpoint、项目训练 checkpoint 和 band-gap 模型需从已授权的 Release 包、对象存储或项目模型仓库获取。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint`、`instance_router_checkpoint` 等必须指向实际存在的路径。公开上游 Qwen/BGE 模型按固定 revision 从 Hugging Face 下载，不重复打包；Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型/元数据共 8 个文件打包为 `bundle/Mat-AI-model-assets-v2.tar.gz`，发布在 `qingzhouhh/Mat-AI-model`。**当前账号没有访问权限时，直接使用本地 `--local-release-archive` 安装，不要假设远端已经公开可下载。** Axis/Legend 许可仍为 `UNVERIFIED`，随模型包分发不代表允许公开。完成以下核验后才可考虑公开：
+公开上游 Qwen/BGE 模型按 `deploy/model_assets.manifest.json` 中的仓库与 revision 获取。Axis/Legend、foreground、instance router、两个 JSON 模型和带隙模型共 8 个文件直接从 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 下载，并按 [模型资产说明](MODEL_ASSETS_CN.md) 放入 `models/` 与 `data/models/`。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint`、`instance_router_checkpoint` 等必须指向实际存在的文件。
 
-1. 私有仓库中的文件与 `SHA256SUMS` 全部一致；
-2. 预训练骨干、训练数据、合成标签与训练产物的再分发要求已确认；
-3. 测试部署机使用固定提交号完成下载、加载和推理验收。
-
-项目提供的下载入口先下载或读取模型包，核对 `SHA256SUMS`，在临时目录安全解压并逐个检查 manifest 大小与 SHA-256，最后替换目标路径。它拒绝 `../`、绝对路径、重复 member、符号链接、硬链接和设备文件，也拒绝指向项目根目录外的路径；如果 `models/` 有意指向外部权重盘，使用 `--external-models-dir` 显式映射该目录。需要替换现有文件时必须显式使用 `--force`。下载私有模型包前，在 Shell 中完成 Hugging Face 登录，不要把访问令牌写进 `config.json`、命令行参数或仓库文件。
+使用 `huggingface_hub` 命令行时，可以按文件和目标目录下载：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
+mkdir -p models data/models
 
-MODEL_STORE="$(dirname "$(readlink -f models/Qwen3-14B-Q4_K_M.gguf)")"
+hf download qingzhouhh/Mat-AI-model \
+  axisLine.pt legend.pt \
+  mask2foremer_l1_q12_d3_h256_best.pt \
+  instance_router_best.pt \
+  band_gap_rf.pkl band_gap_meta.json \
+  --local-dir models
 
-# 只查看计划，不写文件、不联网下载
-"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile full_demo --external-models-dir "$MODEL_STORE" --dry-run --json
-
-# 下载文本模型；首次使用先完成 hf auth login
-"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile chat --json
-
-# 下载完整演示资产；项目模型包 revision 应填写已经核验的提交号
-"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile full_demo \
-  --release-repo qingzhouhh/Mat-AI-model \
-  --release-revision <verified-commit> \
-  --allow-missing --json
-
-# 推荐：直接安装本地 tar.gz 项目模型包；安全解压并逐个核对成员摘要
-"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile full_demo \
-  --local-release-archive /path/to/Mat-AI-model-assets-v2.tar.gz \
-  --allow-missing --verify-hash --json
-
-# 仅在已经人工展开并核对 manifest 的私有发布目录中使用
-"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile full_demo \
-  --local-release-dir /path/to/release-package \
-  --allow-missing --verify-hash --json
+hf download qingzhouhh/Mat-AI-model \
+  evidence_fusion_ranker_v3.json \
+  curve_connection_scorer_v1.json \
+  --local-dir data/models
 ```
 
-Axis/Legend 已包含在私有 v2 包中，但许可证和再分发条款仍是 `UNVERIFIED`；在许可确认前不得把模型仓库改为公开。私有包缺失或校验失败时，下载器会报告 `missing_source`、`unavailable` 或 `error`，不会把它们标成完成。
-
-`--local-release-archive` 只替代私有包 8 个成员的远端下载；所选 profile 中尚未安装的公开上游模型仍会从 Hugging Face 获取。完全离线部署时，应先预置公开模型及缓存，或使用只包含私有资产的清单执行本地安装。
-
-manifest 批准的私有发布资产可通过 `scripts/upload_model_assets.py` 打成一个确定性 `tar.gz` 并发布到私有模型包；默认只做计划，确认后显式执行 `--execute`：
+只准备文本 Agent 时，可以直接下载公开对话模型：
 
 ```bash
-"$MATERIAL_AGENT_PYTHON" scripts/upload_model_assets.py --dry-run --json
-"$MATERIAL_AGENT_PYTHON" scripts/upload_model_assets.py \
-  --bundle-output bundle/Mat-AI-model-assets-v2.tar.gz --json
-hf auth login
-hf auth whoami
-"$MATERIAL_AGENT_PYTHON" scripts/upload_model_assets.py --execute --json
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile chat --json
 ```
 
-普通项目目录无需额外参数；若 `models/` 是外部权重盘软链接，给上述命令追加
-`--external-models-dir /path/to/real/models`。
+下载或放置完成后执行校验：
 
-如果已经下载了 `Mat-AI-model-assets-v2.tar.gz`（或 `mat-ai-models-v2.tar.gz`），准备手动
-上传到 Hugging Face 私有仓库或安装到当前服务器，见
-[模型包手动上传与安装说明](MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md)。其中包含每个
-模型的任务、输入输出、生产链路作用、SHA-256 和手工上传后的目录结构。
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
+  --profile full_demo --verify-hash --json
+```
 
-上传脚本只选择 manifest 项目模型包中的 8 个成员，不上传公开 Qwen/BGE、数据集或实验 runs，并在上传前检查目标仓库可见性。远端仓库保存 `bundle/Mat-AI-model-assets-v2.tar.gz`、`README.md`、`MODEL_CARD.md`、`LICENSE_AND_PROVENANCE.md`、`RELEASE_MANIFEST.json` 和 `SHA256SUMS`。Axis/Legend 进入模型包由 `include_unverified_upstream_weights=true` 显式授权，但许可证仍为 `UNVERIFIED`。Hugging Face 官方域名不可达时，`hf-mirror.com` 只用于公开模型下载，不用于登录或上传；完整排查见[模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md#33-hugging-face-登录与网络排查)。
-
-上游仓库是 code-only，未包含论文使用的 `mask2foremer_q12_d3_h256_best.pt`、`subfigure_yolo11x_best.pt` 与 raw40k 数据；这两项在 manifest 的 `not_bundled` 中登记。项目提供的是 `matcurvs_patch/` 适配层、替代 checkpoint 路径、轻量/OCR/Plottracer 降级链和验证规则，不是官方完整 checkpoint 资产包。
+若 `models/` 指向外部权重盘，校验和下载脚本可追加 `--external-models-dir /path/to/real/models`。不要用空文件绕过就绪检查。上游仓库是 code-only，未提供论文使用的完整官方 foreground/subfigure checkpoint 与 raw40k 数据；这些缺失项登记在 manifest 的 `not_bundled` 中，缺失时应保留降级状态。
 
 ### 1.6 本地文献、索引和可选外部数据
 
@@ -326,7 +295,7 @@ cp /path/to/*.pdf data/papers/
 
 完整视觉和曲线演示还需要：
 
-- `docs/MODEL_ASSETS_AND_RELEASE_CN.md` 中登记的模型资产；
+- [模型资产说明](MODEL_ASSETS_CN.md) 中登记的模型资产；
 - PaddleOCR 独立 Python 环境，默认路径 `.venv-paddle/bin/python`；
 - Plottracer 独立 Python 环境，默认路径 `.venv-plottracer/bin/python`；
 - 本地文献、CIF/相库和用户文件目录。
@@ -450,7 +419,7 @@ ollama        -> /api/chat, /api/tags, /api/embed
   --profile rag --allow-missing --json
 ```
 
-`ok=true` 只说明文件存在且大小/已登记哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。公开上游模型按固定 commit revision 获取；项目模型包需固定提交号并核对 `SHA256SUMS`，才能声称权重级可复现。
+`ok=true` 只说明文件存在且大小/已登记哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。公开上游模型按清单中的固定 revision 获取；项目模型文件从 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 获取，并通过 manifest 校验大小与已登记 SHA-256。
 
 如尚未准备资产，可用下载器生成仅含路径和来源的计划：
 
@@ -872,7 +841,7 @@ Codex
 | `matcurvs_patch/` | 曲线提取链路 | 轴/图例/前景/实例路由、Plottracer、候选分离、标定和降级 |
 | `web/` | 前端页面 | Studio、Chat、工具实验室、任务轮询和结果展示 |
 | `deploy/` | 部署契约 | MCP 注册表、Compose、镜像、依赖和模型资产清单 |
-| `scripts/` | 运行和验收入口 | 启停、健康检查、索引、模型校验、训练和发布检查 |
+| `scripts/` | 运行和验收入口 | 启停、健康检查、索引、模型校验、训练和安全检查 |
 
 ### 6.2 从一次请求到 SSE 的总链路
 
@@ -1082,14 +1051,13 @@ git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
 
 当前 `official_hybrid_enabled=false`，原因是完整官方 checkpoint 和 raw40k 数据没有随 code-only 上游公开。项目仍可通过 `matcurvs_patch` 的替代链路进行曲线提取，但任何数字都必须附带 `coordinate_space`、`status`、`confidence` 和 `caveat`，并明确它不是官方 checkpoint 结果。
 
-#### 为什么没有完整视觉资产
+#### 权重为何不随源码仓库提供
 
-1. 仓库策略是源码与权分离；`.gitignore` 排除了 `models/`、`training_runs/`、`matcurvs_repo/` 和所有模型后缀，防止权重进入 Git 历史。
-2. 公开上游仓库没有提供论文使用的完整 foreground/subfigure checkpoint 与 raw40k 数据；相关文件登记在 `deploy/model_assets.manifest.json` 的 `not_bundled` 中。
-3. 第三方预训练权重和项目训练 checkpoint 的许可证、训练数据谱系及再分发权限尚未逐项确认，不能只凭代码 MIT 许可随发布包分发权重。
-4. 大体量权重应使用版本化模型包、对象存储或 Hugging Face Release；推荐发布 `matcurvs-visual-assets-vX`，附 `SHA256SUMS`、固定 revision、许可证、依赖版本和降级说明，再由 manifest 登记。
+1. 源码与权重分离：`.gitignore` 排除了 `models/`、`training_runs/`、`matcurvs_repo/` 和模型后缀，避免权重进入 Git 历史。
+2. 公开上游 MatCurvs 仓库是 code-only，没有提供论文使用的完整 foreground/subfigure checkpoint 与 raw40k 数据；相关文件登记在 `deploy/model_assets.manifest.json` 的 `not_bundled` 中。
+3. 项目使用的 8 个模型文件统一放在 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，安装位置见 [模型资产说明](MODEL_ASSETS_CN.md)。第三方权重仍受各自许可和引用要求约束。
 
-因此当前公开仓库能复现适配层、工具接口、轻量/OpenCV/Plottracer 降级路径和验证规则；不包含完整视觉权重，也不承诺复现论文官方精度。需要完整视觉演示时，部署者必须从授权渠道取得对应模型包，并让 `config.json` 指向实际文件。
+因此当前源码仓库可以复现适配层、工具接口、轻量/OpenCV/Plottracer 降级路径和验证规则；完整视觉能力需要下载对应模型，并让 `config.json` 指向实际文件。缺少官方 checkpoint 时，不得承诺复现论文官方精度。
 
 ### 7.4 降级、Max Try 与通讯的现场速查
 
@@ -1168,7 +1136,7 @@ tail -n 100 data/logs/plottracer.log
 
 ---
 
-## 10. 安全、能力边界与发布
+## 10. 安全与能力边界
 
 - 不在 Git、README、截图或命令历史中保存 `config.json`、`security.env`、API Key、模型权重、用户文件或数据库；
 - MCP 8103-8109 默认只监听 `127.0.0.1`；外部访问必须经过 `api/dual` 模式、鉴权代理或受控隧道；
@@ -1178,7 +1146,7 @@ tail -n 100 data/logs/plottracer.log
 - 官方 MatCurvs 权重缺失时，不得宣称当前替代链路复现了官方精度；
 - GPU 进程存活不等于显存健康，完整性失败必须降级或更换节点。
 
-详细契约见 [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)、[工具契约与追踪](TOOL_CONTRACTS_AND_TRACING.md)、[Provenance 与资产边界](PROVENANCE.md) 和 [模型资产与发布](MODEL_ASSETS_AND_RELEASE_CN.md)。
+详细契约见 [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)、[工具契约与追踪](TOOL_CONTRACTS_AND_TRACING.md)、[Provenance 与资产边界](PROVENANCE.md) 和 [模型资产说明](MODEL_ASSETS_CN.md)。
 
 ---
 
@@ -1227,6 +1195,6 @@ codex
 - [降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)
 - [Agent 工具注册表](AGENT_TOOL_REGISTRY.md)
 - [MatCurvs 生产链路、补丁与收益](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)
-- [模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md)
+- [模型资产准备与校验](MODEL_ASSETS_CN.md)
 - [MCP 配置示例](mcp-config.example.toml)
 - [配置示例](../config.example.json)

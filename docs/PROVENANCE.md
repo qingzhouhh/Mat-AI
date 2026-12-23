@@ -1,70 +1,34 @@
-# Provenance and Asset Boundaries
+# 来源与资产边界
 
-> 读者定位：本文件说明代码、依赖、模型、用户文件和结果的来源及发布边界。部署与模型目录
-> 准备见 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) 和
-> [模型资产说明](MODEL_ASSETS_AND_RELEASE_CN.md)。
+本文件说明 Mat-AI 中代码、依赖、模型、数据和输出结果的来源，以及哪些内容不随源码仓库提供。模型准备步骤见 [模型资产说明](MODEL_ASSETS_CN.md)。
 
-Mat-AI combines project-specific Agent code with external scientific libraries,
-public model weights, and optional local datasets. The public Git repository
-contains source code, configuration templates, tests, deployment skeletons, and
-public documentation only.
+## 代码来源
 
-## Code provenance
+- Mat-AI 的 Agent、API、MCP Server、网页界面、部署脚本和测试位于本仓库。
+- 上游 MatCurvs 是独立项目，需按 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) 单独获取需要的版本。
+- 项目对上游的适配、规则、降级路径和补丁位于 `matcurvs_patch/`，说明见 [MatCurvs 补丁与优化](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)。
 
-- The upstream chart digitisation project is pinned in deployment notes and
-  adapted through `matcurvs_patch/`.
-- The Agent, API, MCP servers, web UI, and deployment scripts are part of this
-  repository.
-- Project-specific fixes to upstream MatCurvs are recorded as patch files under
-  `matcurvs_patch/upstream/`.
+## 外部依赖
 
-## External libraries and tools
+运行时会使用 PaddleOCR、RapidOCR、Plottracer、PyMuPDF、Docling/MinerU、pymatgen、ASE、PyTorch、Transformers、FastAPI、MCP SDK 等独立组件。它们各自保留上游许可证，汇总说明见 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)。
 
-Runtime capabilities rely on separately installed open-source components,
-including PaddleOCR, RapidOCR, Plottracer, PyMuPDF, Docling, pymatgen, ASE,
-PyTorch, Transformers, FastAPI, and the MCP SDK. Each dependency keeps its own
-license; see `THIRD_PARTY_NOTICES.md` and the package metadata for details.
+## 模型与本地数据
 
-## Models and local data
+- 公开上游模型按 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json) 记录的上游仓库和 revision 获取。
+- 项目模型文件统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，本地安装位置见 [模型资产说明](MODEL_ASSETS_CN.md)。
+- 模型权重、checkpoint、训练数据、用户论文、本地文献索引、运行数据库和日志不提交到 Git。
+- `examples/sample_data/` 只包含 4 个轻量样例和对应 `SHA256SUMS`，用于验证软件链路，不代表实验测量数据。
+- 缺少、损坏或不匹配的模型资产必须显示为 `degraded`、`partial`、`unavailable` 或 `missing`，不能生成伪造结果。
 
-Model weights, private checkpoints, user-supplied files, local literature indexes,
-training data, evaluation caches, and runtime databases are not tracked in Git.
-They are resolved from deployment-specific directories or environment
-configuration and are checked by `scripts/verify_model_assets.py`. Public
-upstream models are downloaded from the fixed commit revisions recorded in the
-manifest, while project-trained assets, the band-gap model, and Axis/Legend
-weights with `UNVERIFIED` redistribution terms are packed into
-`bundle/Mat-AI-model-assets-v2.tar.gz` and served from a private versioned model
-repository until redistribution terms are confirmed. `scripts/download_model_assets.py`
-downloads the bundle once, verifies `SHA256SUMS`, safely extracts regular files,
-checks every manifest member and then installs it. `scripts/upload_model_assets.py`
-validates only manifest-approved private release assets, builds the deterministic archive,
-writes a model card and checksum manifest, creates a private repository commit, and
-keeps that repository private unless license and provenance review has completed.
-Public Qwen/BGE models are not duplicated in the project bundle. Axis/Legend may be
-delivered only through the private bundle while their redistribution terms remain
-`UNVERIFIED`.
+## 结果来源
 
-The machine-readable asset list is
-[`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json).
-Missing or mismatched assets must be reported as `degraded` or `unavailable`;
-they must not trigger fabricated results.
+一次分析结果应保留：
 
-The public `examples/sample_data/` directory contains only two project smoke-test
-images and two synthetic calibrated curves. Third-party papers, user files, and
-restricted benchmark images stay outside Git; the sample checksums are recorded
-in `examples/sample_data/SHA256SUMS`.
+- 使用的工具、输入文件和关键参数；
+- 坐标空间、标定状态、单位和适用范围；
+- 公式、假设、阈值和拒绝条件；
+- confidence/质量分及其“非统计概率”说明；
+- 降级原因、复核要求和 artifact 路径或哈希；
+- 文献页码、数据库来源、模型来源或本地快照边界。
 
-## Output provenance
-
-Every analysis result should retain:
-
-- source tool and input file;
-- coordinate space and axis-calibration status;
-- units, formulas, assumptions, and rejection conditions;
-- confidence or rule-quality score, plus its non-probabilistic meaning;
-- degradation reasons, review requirements, and artifact hashes.
-
-Project source is licensed under Apache-2.0. Third-party code, datasets,
-pre-trained weights, and publication figures retain their own licenses and
-redistribution terms.
+项目源码采用 Apache-2.0 许可证。第三方代码、模型、数据集和论文内容保留各自许可证与引用要求。

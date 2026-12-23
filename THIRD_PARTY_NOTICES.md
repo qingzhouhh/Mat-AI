@@ -5,7 +5,7 @@
 ## 软件组件
 
 - **MatCurvs**：官方仓库及其衍生补丁参考项目位于独立目录 `matcurvs_repo/` 或 `matcurvs_patch/`。上游 MatCurvs 许可证为 MIT License，Copyright (c) 2026 The MatCurvs Authors。再分发时请保留其许可证和版权声明。
-- **Python 依赖**：运行时依赖列在 `deploy/requirements-agent.txt` 和 `deploy/requirements-api.txt`，包括 FastAPI、Uvicorn、Pydantic、NumPy、OpenCV、SciPy、scikit-learn、Matplotlib、PyMuPDF、PyYAML、Pint、pymatgen、ASE、PyTorch、Transformers、segmentation-models-pytorch、scikit-image、Pandas、openpyxl、MCP、httpx/httpx2 等。各包的许可证以对应上游发布包为准。
+- **Python 依赖**：运行时依赖列在 `deploy/requirements-agent.txt` 和 `deploy/requirements-api.txt`，包括 FastAPI、Uvicorn、Pydantic、NumPy、OpenCV、SciPy、scikit-learn、Matplotlib、PyMuPDF、PyYAML、Pint、pymatgen、ASE、PyTorch、Transformers、segmentation-models-pytorch、scikit-image、Pandas、openpyxl、MCP、httpx/httpx2 等。各包的许可证以对应上游发行物为准。
 - **PaddleOCR / RapidOCR / Plottracer**：作为可选运行组件使用，其模型、二进制和许可证不属于本仓库；部署时请核对上游版本和分发条款。
 
 ## 模型与数据

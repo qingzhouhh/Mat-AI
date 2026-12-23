@@ -30,77 +30,50 @@ Agent Core / CLI / REST / Codex
 
 `matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会显式标记来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md#73-matcurvs-与-matcurvs_patch-如何一起工作)。
 
-### 0.2 哪些资产可得，哪些没有随源码提供
+### 0.2 资产来源与可得范围
 
-| 资产 | 当前状态 | 使用与发布方式 |
+| 资产 | 来源与状态 | 本地使用方式 |
 | --- | --- | --- |
 | 上游 MatCurvs 代码 | MIT，固定提交 `ee46694` | 单独 `git clone`，不复制进本仓库 |
-| 公开预训练模型 | Qwen3-14B、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker | 按 `deploy/model_assets.manifest.json` 的固定 revision 下载；不提交 Git |
+| 公开预训练模型 | Qwen3-14B、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker | 按 `deploy/model_assets.manifest.json` 的仓库与 revision 下载 |
 | 官方 foreground checkpoint | `mask2foremer_q12_d3_h256_best.pt` 未随上游 code-only 仓库提供 | 登记在 manifest 的 `not_bundled`；当前使用项目替代 checkpoint 并标明降级 |
 | 官方 subfigure checkpoint | `subfigure_yolo11x_best.pt` 未随上游 code-only 仓库提供 | 登记在 `not_bundled`；当前使用面板切分和绘图区规则替代 |
-| Axis / Legend 权重 | 上游源码仓库未包含；项目部署目录中有另取的本地副本 | 验证过大小与 SHA-256；进入私有 v2 包，许可证仍为 `UNVERIFIED`，确认再分发权限前不得公开 |
-| 训练数据、raw40k 与上游 base weights | 不在源码仓库中；上游 README 提供数据集页 | 使用者需自行获取并确认访问、许可和训练谱系；本仓库不附带 |
-| 项目生产 checkpoint、小模型与带隙模型 | manifest 中的前景、实例、两个 JSON 线性模型和 band-gap 模型/元数据 | 与 Axis/Legend 一起打为 `bundle/Mat-AI-model-assets-v2.tar.gz`，发布到 Hugging Face 模型仓库 `qingzhouhh/Mat-AI-model`，核验后再决定仓库可见性 |
-| 实验训练产物 | `training_runs/` 和上游训练 runs | 不作为默认发布资产；只上传 manifest 指定的最终候选 |
+| Axis / Legend 与项目模型 | [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 页面根目录列出 | 下载到 `models/` 与 `data/models/`，通过 manifest 校验 |
+| 训练数据、raw40k 与上游 base weights | 不在源码仓库中；上游 README 提供数据集信息 | 使用者自行获取并确认访问、许可和训练谱系 |
+| 训练与实验产物 | `training_runs/` 不随 Git 提供 | 仅在本机训练或评测时使用 |
 
-发布策略不是把 `models/` 全量打包：**能从 Hugging Face 按固定 revision 下载的公开上游模型
-不重复上传；没有稳定公开上游的项目生产资产、带隙模型以及许可证未确认的 Axis/Legend
-打成私有 v2 包；官方未公开的 foreground/subfigure checkpoint 仍不进入包。** 这样既避免
-重复几十 GB 的公开权重，也能把项目权重的 SHA-256、训练来源和再分发边界单独审计。
+权重和数据集不进入源码 Git，是因为体积、来源追踪和再分发许可应由独立模型资产承担。具体文件、输入输出、生产链路作用和缺失时的降级行为见 [模型资产准备与校验](MODEL_ASSETS_CN.md)。
 
-权重和数据集不进入 Git，是因为体积和再分发许可都不适合由源码仓库承担。模型包应同时包含固定 revision、`SHA256SUMS`、许可证和训练来源；具体流程见 [模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md)。
-
-### 0.3 模型目录、批量下载与批量上传
+### 0.3 模型目录与校验
 
 模型目录以项目相对路径为准：`models/` 可指向外部权重盘，`training_runs/` 存放实验 checkpoint，`data/models/` 存放小型 JSON 模型。部署时不需要移动推理程序到 `models/`。
 
-批量下载会按 manifest 选择 profile，并校验大小与已登记 SHA-256。若 `models/` 是外部软链接，显式传入真实权重目录，避免把软链接误判为路径越界：
+项目模型文件直接从 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 获取：
 
 ```bash
-MODEL_STORE="$(dirname "$(readlink -f models/Qwen3-14B-Q4_K_M.gguf)")"
+mkdir -p models data/models
 
-python scripts/download_model_assets.py \
-  --profile full_demo \
-  --external-models-dir "$MODEL_STORE" \
-  --dry-run --json
+hf download qingzhouhh/Mat-AI-model \
+  axisLine.pt legend.pt \
+  mask2foremer_l1_q12_d3_h256_best.pt \
+  instance_router_best.pt \
+  band_gap_rf.pkl band_gap_meta.json \
+  --local-dir models
+
+hf download qingzhouhh/Mat-AI-model \
+  evidence_fusion_ranker_v3.json \
+  curve_connection_scorer_v1.json \
+  --local-dir data/models
 ```
 
-下载公开上游模型时，如果当前网络无法连接 Hugging Face 官方域名，可临时使用下载镜像；镜像只用于下载，不用于登录或上传：
+下载完成后校验路径、大小和已登记 SHA-256：
 
 ```bash
-HF_ENDPOINT=https://hf-mirror.com python scripts/download_model_assets.py \
-  --profile chat \
-  --external-models-dir "$MODEL_STORE" \
-  --json
+python scripts/verify_model_assets.py \
+  --profile full_demo --verify-hash --json
 ```
 
-批量上传只选择 manifest 中 `project-trained-checkpoint`、`project-trained-json-model`、`project-trained-model-artifact` 和在开关显式启用后的 `project-adapted-upstream-checkpoint`，打包为确定性 `tar.gz`，不包含公开 Qwen/BGE 或实验 runs。脚本默认只生成计划；`--bundle-output` 可在不上传时生成本地压缩包；必须显式加 `--execute` 才会上传，并且始终先创建私有仓库、生成 `MODEL_CARD.md`、`LICENSE_AND_PROVENANCE.md`、`RELEASE_MANIFEST.json` 和 `SHA256SUMS`：
-
-```bash
-python scripts/upload_model_assets.py --dry-run --json
-python scripts/upload_model_assets.py \
-  --bundle-output bundle/Mat-AI-model-assets-v2.tar.gz --json
-hf auth login
-hf auth whoami
-python scripts/upload_model_assets.py --execute --json
-```
-
-普通项目目录无需额外参数；若 `models/` 是外部权重盘软链接，需追加
-`--external-models-dir /path/to/real/models`。
-
-当前本地已经生成并核验 `bundle/Mat-AI-model-assets-v2.tar.gz`：共 `8` 个成员，
-`718,249,792` bytes，压缩包 SHA-256 为
-`8d9f7d7942eaf596920ebde8da61a3413fedc7e8337548459455acfc8f6e4413`。成员包括 Axis/Legend、
-两个项目训练 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据；压缩包及成员摘要见
-[模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md#51-项目模型包)。`bundle/` 被 Git 忽略，
-项目模型包的发布地址为 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model)。部署时使用固定 commit 下载并校验 `SHA256SUMS` 与 8 个成员摘要；没有访问权限或需要离线部署时，使用本地 `--local-release-archive`。
-
-Hugging Face 连接与登录注意：
-
-1. `hf_R****` 只是脱敏占位符，不能作为 token 登录；使用浏览器交互登录，不要把真实 token 写入命令、README 或仓库。
-2. `--add-to-git-credential` 只对后续 `git` 访问有用，使用 Python/HF API 上传时不需要添加。
-3. `huggingface.co` 不可达时，`hf-mirror.com` 可用于公开模型下载；不要把 token 发给镜像，也不要把 `HF_ENDPOINT` 指向镜像后执行上传，上传脚本会直接拒绝。
-4. 上传应在本机能访问 `huggingface.co` 的环境执行，或配置可信的代理/VPN；仅能访问镜像时先在本机完成 `--dry-run` 和 `SHA256SUMS` 校验，再到可联网环境执行 `--execute`。
+若 `models/` 是指向外部权重盘的软链接，下载或校验时追加 `--external-models-dir /path/to/real/models`。公开上游模型由 manifest 固定 repository 与 revision；如果当前网络无法访问 `huggingface.co`，可把 `HF_ENDPOINT=https://hf-mirror.com` 仅用于公开模型下载。模型文件缺失或校验失败时，应显示 `missing`、`degraded`、`unavailable` 或 `not_trained`，不能生成伪造结果。
 
 ## 1. 当前可复现范围与指标口径
 
@@ -110,7 +83,7 @@ Hugging Face 连接与登录注意：
 | --- | --- | --- |
 | API、MCP、任务编排、降级与人工复核 | 是 | 安装依赖并准备配置；缺失模型时显式 `degraded` / `unavailable` |
 | 公开预训练模型推理 | 是（模型可取得时） | 从固定 revision 下载模型；网络不可达时使用可信镜像下载 |
-| 项目自有 checkpoint 推理 | 是（可取得项目模型包时） | 从 `qingzhouhh/Mat-AI-model` 按固定 commit 下载，或通过 `--local-release-archive` 安装；均校验 `SHA256SUMS` 与成员摘要 |
+| 项目模型推理 | 是（取得对应模型文件时） | 从 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 下载并放入上节路径，运行 manifest 校验 |
 | 官方 MatCurvs checkpoint 精度 | 否 | 需取得官方 foreground/subfigure、Axis/Legend 授权权重及相应训练数据 |
 | 图中可见的候选峰位、相对趋势和像素域曲线 | 是 | 保留 `coordinate_space`、`confidence`、`status` 和降级原因 |
 | Rwp/GOF、相含量、价态面积比或绝对元素含量 | 否（仅凭渲染图） | 需要原始谱、完整精修输出或额外实验条件 |
@@ -386,7 +359,7 @@ data/synthetic/foreground_v5_mn733_mix793_seed20261217_v2
 
 该集包含 `793` 张图和 `2329` 条曲线实例。生成时从真实或已验证曲线的形状池采样，再随机组合成每张含 1–6 条曲线的图表；形状池审计 `733` 个，可用 `725` 个（L1 `203` + Mn `522`）。这里的 `725` 是形状池数量，不是每张合成图都使用 725 个形状。按生成标注统计，样式分布为：`normal` 153 张、`mixed` 170 张、`same_color` 142 张、`markers` 162 张、`stacked` 166 张，合计 793 张。
 
-训练前先固定随机种子与标注，再由 `train_l1_foreground.py` 做颜色 alpha/beta/gamma、色相/亮度、模糊、噪声、JPEG、翻转、±2° 旋转和 `0.94–1.06` 缩放。训练图、原图和 mask 均不进入 Git 或模型压缩包；发布包只含训练后的最终权重。
+训练前先固定随机种子与标注，再由 `train_l1_foreground.py` 做颜色 alpha/beta/gamma、色相/亮度、模糊、噪声、JPEG、翻转、±2° 旋转和 `0.94–1.06` 缩放。训练图、原图和 mask 均不进入 Git；外部模型资产只保存训练后的最终权重。
 
 **Mn PDF 伪标签。** `mine_mn_pseudolabels.py` 先对指定 PDF 运行文档图表链，再逐条曲线计算 x 单调性、最小 x span 比例、最少点数、最大 y 跳变、突跳次数、路径长度比和图像墨迹命中率。当前门禁为：`x_monotonic ≥ 0.80`、`min_span_ratio ≥ 0.15`、每条曲线至少 `10` 点、总点数至少 `20`、`max_y_jump_ratio ≤ 0.65`、突跳不超过 `3`、`max_path_ratio ≤ 6.0`、墨迹命中率至少 `0.55`。全部通过的标为 `A_union`，部分通过且墨迹率至少 `0.35` 的标为 `B`，其余为 `C`。`build_union_dataset.py` 只把 `A_union` 轨迹转为 `thickness=3` 的并集监督，并保留图像 SHA 去重和来源记录；B/C 不进入默认训练。
 
