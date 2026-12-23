@@ -4492,6 +4492,7 @@
     }
     const CHAT_STAGE_TITLES = Object.freeze({
       accepted: "已接收任务",
+      submitting: "正在提交任务",
       pdf_routing: "正在识别 PDF 任务",
       paper_processing: "正在处理论文",
       paper_parse: "正在解析 PDF 正文与页面结构",
@@ -4619,7 +4620,12 @@
       let pendingJob = {
         status: "queued",
         progress: 0.02,
-        checkpoint: {stage: "pdf_routing", detail: "正在提交任务并等待 worker"}
+        checkpoint: {
+          stage: "submitting",
+          detail: effectiveFile
+            ? "正在上传附件并创建任务"
+            : "正在创建任务并等待 worker"
+        }
       };
       const pendingStartedAt = Date.now();
       let pendingTimer = null;

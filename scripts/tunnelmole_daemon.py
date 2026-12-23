@@ -319,6 +319,12 @@ def main(argv: list[str] | None = None) -> int:
                     "next_retry_seconds": round(backoff_seconds, 2),
                 },
             )
+            _append_log(
+                args.log_file,
+                "[mat-ai] Tunnelmole client exited "
+                f"(code={int(exit_code)}, reason={reconnect_reason or 'client_exited'}); "
+                f"reconnecting in {backoff_seconds:.1f}s",
+            )
             _sleep_interruptible(backoff_seconds)
             backoff_seconds = min(30.0, backoff_seconds * 1.6)
     finally:

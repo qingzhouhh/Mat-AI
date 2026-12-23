@@ -22,6 +22,7 @@ URL_FILE="$TUNNEL_DIR/public-url.txt"
 STATE_FILE="$TUNNEL_DIR/state.json"
 ENABLED_FILE="$TUNNEL_DIR/enabled"
 LEGACY_PID_FILE="$PID_DIR/tunnelmole.pid"
+SHARE_LOCK_FILE="$TUNNEL_DIR/share.lock"
 LOG_FILE="$LOG_DIR/tunnelmole.log"
 ENV_FILE="${MATERIAL_AGENT_ENV_FILE:-$ROOT/data/runtime/security.env}"
 MODE_FILE="$ROOT/data/runtime/stack.mode"
@@ -45,47 +46,88 @@ for argument in "$@"; do
   esac
 done
 
+acquire_share_lock() {
+  if ! command -v flock >/dev/null 2>&1; then
+    printf 'warning: flock is unavailable; concurrent share operations are not serialized\n' >&2
+    return 0
+  fi
+  exec 9>"$SHARE_LOCK_FILE"
+  if ! flock -w 75 9; then
+    printf 'timed out waiting for another tunnel operation to finish\n' >&2
+    exit 1
+  fi
+}
+
+project_tunnel_pids() {
+  local port_filter="${1:-}" proc pid cmdline
+  for proc in /proc/[0-9]*/cmdline; do
+    [[ -r "$proc" ]] || continue
+    pid="${proc#/proc/}"
+    pid="${pid%/cmdline}"
+    cmdline="$(tr '\0' ' ' <"$proc" 2>/dev/null || true)"
+    [[ "$cmdline" == *"$TUNNEL_SCRIPT"* ]] || continue
+    if [[ -n "$port_filter" && "$cmdline" != *"--port $port_filter "* ]]; then
+      continue
+    fi
+    printf '%s\n' "$pid"
+  done
+}
+
 stop_tunnel() {
   local stopped=0
-  local pid_file pid
-  for pid_file in "$PID_FILE" "$LEGACY_PID_FILE"; do
-    [[ -f "$pid_file" ]] || continue
-    pid="$(tr -d '[:space:]' <"$pid_file" 2>/dev/null || true)"
-    if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
-      local cmdline=""
-      cmdline="$(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null || true)"
-      if [[ "$cmdline" == *tunnelmole_daemon.py* || "$cmdline" == *tmole* ]]; then
-        kill "$pid" 2>/dev/null || true
-        for _ in {1..30}; do
-          if ! kill -0 "$pid" 2>/dev/null; then break; fi
-          sleep 0.2
-        done
-        if kill -0 "$pid" 2>/dev/null; then kill -KILL "$pid" 2>/dev/null || true; fi
-        stopped=1
-      fi
-    fi
-    rm -f "$pid_file"
-  done
-  # If a previous daemon died without cleaning its child, terminate only a
-  # process that is demonstrably a tmole client before starting a replacement.
+  local pid_file pid child_pid candidate cmdline
+  local -a candidates=()
+  local -A seen=()
+
   if [[ -f "$STATE_FILE" ]]; then
-    local child_pid
     child_pid="$("$PYTHON" -c \
       'import json,sys; p=sys.argv[1]; d=json.load(open(p)); print(d.get("child_pid") or "")' \
       "$STATE_FILE" 2>/dev/null || true)"
-    if [[ "$child_pid" =~ ^[0-9]+$ ]] && kill -0 "$child_pid" 2>/dev/null; then
-      local child_cmd=""
-      child_cmd="$(tr '\0' ' ' <"/proc/$child_pid/cmdline" 2>/dev/null || true)"
-      if [[ "$child_cmd" == *tmole* ]]; then
-        kill "$child_pid" 2>/dev/null || true
-      fi
-    fi
+    [[ "$child_pid" =~ ^[0-9]+$ ]] && candidates+=("$child_pid")
   fi
-  rm -f "$URL_FILE"
+  for pid_file in "$PID_FILE" "$LEGACY_PID_FILE"; do
+    [[ -f "$pid_file" ]] || continue
+    pid="$(tr -d '[:space:]' <"$pid_file" 2>/dev/null || true)"
+    [[ "$pid" =~ ^[0-9]+$ ]] && candidates+=("$pid")
+  done
+  while IFS= read -r pid; do
+    [[ "$pid" =~ ^[0-9]+$ ]] && candidates+=("$pid")
+  done < <(project_tunnel_pids)
+
+  for candidate in "${candidates[@]}"; do
+    [[ -n "${seen[$candidate]:-}" ]] && continue
+    seen["$candidate"]=1
+    kill -0 "$candidate" 2>/dev/null || continue
+    cmdline="$(tr '\0' ' ' <"/proc/$candidate/cmdline" 2>/dev/null || true)"
+    if [[ "$cmdline" == *tunnelmole_daemon.py* || "$cmdline" == *tmole* ]]; then
+      kill "$candidate" 2>/dev/null || true
+      stopped=1
+    fi
+  done
+  for candidate in "${!seen[@]}"; do
+    for _ in {1..30}; do
+      kill -0 "$candidate" 2>/dev/null || break
+      sleep 0.1
+    done
+    if kill -0 "$candidate" 2>/dev/null; then
+      kill -KILL "$candidate" 2>/dev/null || true
+    fi
+  done
+  for pid_file in "$PID_FILE" "$LEGACY_PID_FILE"; do
+    rm -f "$pid_file"
+  done
   if [[ "$stopped" -eq 1 ]]; then
     printf 'tunnelmole stopped\n'
   fi
+  # Old daemon snapshots must not leak into the next share attempt (for
+  # example restart_count=15 or an already-dead public URL).  Keep the lock
+  # itself; only remove per-run state after all tunnel processes are gone.
+  rm -f "$URL_FILE" "$STATE_FILE"
 }
+
+case "$ACTION" in
+  stop|share|resume) acquire_share_lock ;;
+esac
 
 if [[ "$ACTION" == "stop" ]]; then
   stop_tunnel
@@ -113,6 +155,12 @@ daemon_pid() {
       fi
     fi
   done
+  local discovered=""
+  discovered="$(project_tunnel_pids "${SHARE_PORT:-}" | head -n 1 || true)"
+  if [[ -n "$discovered" ]]; then
+    printf '%s\n' "$discovered"
+    return 0
+  fi
   return 1
 }
 
@@ -213,6 +261,16 @@ fi
 
 reuse=0
 existing_pid="$(daemon_pid || true)"
+duplicate_count=0
+while IFS= read -r discovered_pid; do
+  [[ "$discovered_pid" =~ ^[0-9]+$ ]] && duplicate_count=$((duplicate_count + 1))
+done < <(project_tunnel_pids "$SHARE_PORT")
+if [[ "$duplicate_count" -gt 1 ]]; then
+  printf 'detected %s project tunnel daemons on port %s; cleaning duplicates\n' \
+    "$duplicate_count" "$SHARE_PORT" >&2
+  stop_tunnel
+  existing_pid=""
+fi
 requested_subdomain="${MATERIAL_AGENT_TMOLE_SUBDOMAIN:-}"
 requested_subdomain="${requested_subdomain,,}"
 requested_subdomain="${requested_subdomain%.tunnelmole.net}"
@@ -248,7 +306,7 @@ if [[ "$reuse" -eq 0 ]]; then
     --state-file "$STATE_FILE" \
     --pid-file "$PID_FILE" \
     --log-file "$LOG_FILE" \
-    >>"$LOG_FILE" 2>&1 </dev/null &
+    >>"$LOG_FILE" 2>&1 </dev/null 9>&- &
   pid="$!"
   printf '%s\n' "$pid" >"$PID_FILE"
   : >"$ENABLED_FILE"

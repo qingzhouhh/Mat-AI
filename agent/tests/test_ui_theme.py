@@ -105,6 +105,9 @@ def test_studio_and_chat_load_shared_theme_assets() -> None:
         "完整 PDF / 论文图表提取可能需要数分钟",
     ):
         assert marker in studio.text
+    assert 'checkpoint: {stage: "submitting"' not in studio.text
+    assert 'stage: "submitting"' in studio.text
+    assert 'checkpoint: {stage: "pdf_routing"' not in studio.text
     assert "规则质量分" in chat.text
     assert "MatAIJobStream?.errorMessage" in chat.text
     assert "MatAIJobStream?.errorMessage" in studio.text
