@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from mcp_servers._compat import make_server, register_tools, run_stdio
+from agent.numeric import trapezoid
 from agent.service_queue import service_slot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1803,7 +1804,7 @@ def _fit_peak_curve(
             + (1.0 - eta) * 2.354820045 * width
         )
         baseline = float(parameters[4])
-    area = float(np.trapezoid(fitted - baseline, local_x))
+    area = float(trapezoid(fitted - baseline, local_x))
     return {
         "model": model,
         "center": round(position, 6),
@@ -1941,7 +1942,6 @@ def _analyze_curve_file_impl(
     }
 
     if task == "summary":
-        trapezoid = getattr(np, "trapezoid", np.trapz)
         result = {
             **base,
             "start": [float(xs[0]), float(ys[0])],
@@ -2196,7 +2196,7 @@ def _analyze_curve_file_impl(
             corrected = window_y - baseline
             peak = max(0.0, float(corrected.max()))
             area = float(
-                getattr(np, "trapezoid", np.trapz)(
+                trapezoid(
                     np.maximum(corrected, 0.0),
                     window_x,
                 )
@@ -2806,7 +2806,7 @@ def _analyze_curve_file_impl(
                 )
             energy_j = abs(
                 float(
-                    getattr(np, "trapezoid", np.trapz)(
+                    trapezoid(
                         selected_y * voltage_scale,
                         selected_x * time_scale,
                     )

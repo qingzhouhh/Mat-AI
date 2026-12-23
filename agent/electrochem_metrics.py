@@ -13,6 +13,8 @@ from typing import Any, Iterable
 import numpy as np
 from scipy.optimize import least_squares
 
+from agent.numeric import trapezoid
+
 
 EIS_SCHEMA_VERSION = "materials-agent/eis-circuit-fit/v1"
 GCD_SCHEMA_VERSION = "materials-agent/gcd-branch-metrics/v1"
@@ -247,8 +249,15 @@ def _segment_metrics(
     capacity = abs(current) * duration_s / (3.6 * mass_g)
     energy = None
     if voltage_scale is not None:
-        trapz = getattr(np, "trapezoid", np.trapz)
-        energy = abs(float(trapz(selected_y * voltage_scale, selected_x * time_scale)) * current) / (3.6 * mass_g)
+        energy = abs(
+            float(
+                trapezoid(
+                    selected_y * voltage_scale,
+                    selected_x * time_scale,
+                )
+            )
+            * current
+        ) / (3.6 * mass_g)
     return {
         "branch": branch,
         "duration_s": round(duration_s, 6),

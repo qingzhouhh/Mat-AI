@@ -16,3 +16,6 @@ mcp>=2.0,<3
 python-multipart>=0.0.9,<1
 httpx>=0.28,<1
 httpx2>=2.18,<3
+smact>=4,<5
+pypdf>=5,<8
+requests>=2.32,<3

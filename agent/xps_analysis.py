@@ -16,6 +16,8 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.signal import find_peaks
 
+from agent.numeric import trapezoid
+
 
 SCHEMA_VERSION = "materials-agent/xps-fit/v1"
 BASELINE_METHODS = {
@@ -69,7 +71,6 @@ def estimate_background(
         fraction = (xs - xs[0]) / max(float(xs[-1] - xs[0]), 1e-12)
         return y0 + (y1 - y0) * fraction, {**metadata, "anchored": True}
 
-    trapz = getattr(np, "trapezoid", np.trapz)
     if normalized == "shirley":
         # Start from the endpoint line, then iteratively distribute the
         # inelastic step using the cumulative positive signal on each side.
@@ -80,7 +81,7 @@ def estimate_background(
         delta = 0.0
         for iteration in range(1, 41):
             residual = np.maximum(ys - background, 0.0)
-            total_area = float(trapz(residual, xs))
+            total_area = float(trapezoid(residual, xs))
             if total_area <= 1e-12:
                 break
             right_area = np.zeros_like(xs)
@@ -193,8 +194,7 @@ def _initial_ranges(
 
 
 def _peak_area(x: np.ndarray, values: np.ndarray) -> float:
-    trapz = getattr(np, "trapezoid", np.trapz)
-    return float(max(0.0, trapz(values, x)))
+    return float(max(0.0, trapezoid(values, x)))
 
 
 def fit_xps_spectrum(
@@ -329,7 +329,6 @@ def fit_xps_spectrum(
     total_variance = float(np.sum(np.square(ys - ys.mean())))
     r2 = 1.0 - float(np.sum(np.square(residual))) / max(total_variance, 1e-12)
     rmse = float(np.sqrt(np.mean(np.square(residual))))
-    trapz = getattr(np, "trapezoid", np.trapz)
     component_output = []
     areas = []
     for index, (amplitude, center, width, eta) in enumerate(components):
