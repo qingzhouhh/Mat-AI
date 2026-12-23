@@ -1,7 +1,7 @@
 # `scripts/` 说明
 
-`scripts/` 只保留运行、验收、数据索引、模型校验和受保护运维任务实际使用的
-入口，共 46 个脚本（不含本文件）。普通使用者不需要运行全部脚本。
+`scripts/` 只保留运行、验收、数据索引、模型下载/校验和受保护运维任务实际使用的
+入口，共 47 个脚本（不含本文件）。普通使用者不需要运行全部脚本。
 
 ## 1. 日常启动与调用
 
@@ -15,6 +15,7 @@
 | `demo_cli.py` | 用 CLI 验证文本、图片或 PDF 任务 | `python scripts/demo_cli.py --question "SiO2 的摩尔质量是多少？"` |
 | `pdf_chart_workflow_demo.py` | 验证 PDF Figure、曲线和 Artifact 链路 | `python scripts/pdf_chart_workflow_demo.py --help` |
 | `self_test.py` | clone-safe 冒烟检查；默认验证模型缺失时的 `not_trained` 边界，完整环境可强制要求模型 | `python scripts/self_test.py`、`python scripts/self_test.py --require-models` |
+| `download_model_assets.py` | 按 manifest 下载公开上游模型或私有项目模型包，支持预演、路径保护与 SHA-256 校验 | `python scripts/download_model_assets.py --profile full_demo --dry-run --json` |
 | `share_studio.sh` / `tunnelmole_daemon.py` | 创建和回收临时公网分享地址 | `./scripts/share_studio.sh share`；地址不是永久域名 |
 
 ## 2. 验收、安全与发布
@@ -25,6 +26,7 @@ check_mcp_stack.py
 check_gpu_memory_integrity.py
 check_gpu_full_vram.py
 verify_model_assets.py
+download_model_assets.py
 verify_single_host_runtime.py
 mcp_client_demo.py
 mcp_reliability_demo.py
@@ -35,6 +37,7 @@ maintenance_cleanup.py
 
 - `check_*`：检查配置、7 个 MCP/41 个工具、单机任务链和 GPU 显存完整性。
 - `verify_model_assets.py`：按 `deploy/model_assets.manifest.json` 检查路径、大小和 SHA-256，不加载权重。
+- `download_model_assets.py`：从固定上游 revision 或本地发布目录准备资产；先写临时目录，通过大小/哈希校验后再安装，拒绝越出项目根目录的路径。
 - `release_security_check.py`、`scan_secrets.py`：检查 Git 发布边界与疑似密钥，不打印真实值。
 - `maintenance_cleanup.py`：清理过期运行产物；执行前使用 dry-run。
 

@@ -25,6 +25,7 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 | `deploy/requirements-vision.txt` | PyTorch、Transformers 等视觉依赖 |
 | `deploy/requirements-agent.txt` | 组合 API、核心和视觉依赖，用于完整 Agent |
 | `deploy/requirements-dev.txt` | 完整 Agent 加 `pytest` |
+| `deploy/requirements-model-download.txt` | 可选的模型资产下载客户端 |
 
 当前依赖使用主版本范围和上限，防止跨大版本漂移；如果需要部署级完全锁定，请在目标
 平台安装后生成并审计自己的约束或 lock 文件，不要提交包含本机绝对路径的 `pip freeze`。

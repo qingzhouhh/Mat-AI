@@ -11,6 +11,9 @@
 3. **接 Codex 或排查问题**：按操作指南第 5 节配置 MCP；排障时查看第 8-9 节，并对照
    [`RELIABILITY_RETRY_AND_TRANSPORT_CN.md`](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
 
+没有真实图谱或论文时，可先使用 [`examples/sample_data/`](../examples/sample_data/README.md)
+中的 4 个公开轻量样例验证文件选择、XRD 分析、曲线计算和 Artifact 下载。
+
 如果只想了解“六类 Skill 为什么对应七个 MCP Server”，直接看
 [`SKILLS.md`](../SKILLS.md#6-类-skill-与-7-个-mcp-server-的关系) 和操作指南第 0.2 节。
 
@@ -21,6 +24,7 @@
 | [`README.md`](../README.md) | 项目概览、5 分钟快速开始、Skill/MCP 关系和主要入口 |
 | [`OPERATIONS_AND_HARNESS_GUIDE_CN.md`](OPERATIONS_AND_HARNESS_GUIDE_CN.md) | 全新 clone 后的环境、模型、启动、验收、REST/SSE 和 Codex 接入 |
 | [`MODEL_ASSETS_AND_RELEASE_CN.md`](MODEL_ASSETS_AND_RELEASE_CN.md) | 模型安装位置、资产清单、校验、许可证和发布边界 |
+| [`examples/sample_data/README.md`](../examples/sample_data/README.md) | 随源码提供的 4 个公开测试样例及完整性校验 |
 | [`SKILLS.md`](../SKILLS.md) | 六类科研任务的触发条件、推荐工具、边界及与七个 MCP Server 的对应关系 |
 
 ## 权威内容归属

@@ -97,9 +97,11 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | 小型排序模型 | `data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json` | 可选，缺失时使用确定性内置权重 |
 | 可选 RAG 模型 | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | 缺失时显式使用 `bm25_only` |
 
-`models/` 放权重和 checkpoint，不放 `llama-server`、Ollama 可执行程序。统一资产清单位于 `deploy/model_assets.manifest.json`。当前部分公开模型的 revision 仍为 `unrecorded-local-snapshot`，哈希也未全部登记，因此当前承诺的是“源码、接口、降级行为可复现”；若要做权重级 bit-exact 复现，还需由独立模型包固定 revision、SHA-256、训练谱系与再分发许可。
+`models/` 放权重和 checkpoint，不放 `llama-server`、Ollama 可执行程序。统一资产清单位于 `deploy/model_assets.manifest.json`。清单已固定 5 个公开上游模型的 Hugging Face commit revision，并登记 Qwen3-14B Q4_K_M 的大小与 SHA-256；目录型模型的内容一致性由固定 revision 和 Hugging Face 提交校验保证。项目训练 checkpoint 先进入私有模型包，完成许可证、训练来源和文件完整性核验后再决定是否公开。
 
 不要通过创建空文件或伪造权重来绕过 readiness 检查。缺失的资产必须保留为 `unavailable`、`degraded` 或 `partial`，这样调用者才能知道结果边界。
+
+仓库提供 4 个可公开的轻量样例，位于 `examples/sample_data/`：显微图、XRD 图、合成峰位曲线和合成 Raman D/G 曲线。它们用于验证文件选择、图型分析、曲线计算和 Artifact 下载，不依赖私有模型、论文库或第三方样例。
 
 | 目标 | clone 后需要补齐 | 启动方式 | 验收口径 |
 | --- | --- | --- | --- |
@@ -210,7 +212,40 @@ data/models/evidence_fusion_ranker_v3.json
 data/models/curve_connection_scorer_v1.json
 ```
 
-上游 MatCurvs checkpoint 和项目训练 checkpoint 需从已授权的 Release 包、对象存储或模型包获取。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint` 等必须指向实际存在的路径。当前 manifest 中部分公开预训练模型的 revision 仍为 `unrecorded-local-snapshot`，且未记录全部 SHA-256；因此当前只保证源码与降级契约可复现，不声称不同时间下载的权重可以 bit-exact 复现。
+上游 MatCurvs checkpoint 和项目训练 checkpoint 需从已授权的 Release 包、对象存储或模型包获取。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint` 等必须指向实际存在的路径。公开上游模型已固定 revision；项目训练 checkpoint 和小型模型由私有 Hugging Face 仓库 `qingzhouhh/Mat-AI-model-assets` 提供，初始保持私有，完成以下核验后才可公开：
+
+1. 私有仓库中的文件与 `SHA256SUMS` 全部一致；
+2. 预训练骨干、训练数据、合成标签与训练产物的再分发要求已确认；
+3. 测试部署机使用固定提交号完成下载、加载和推理验收。
+
+项目提供的下载入口会先写临时目录，再检查大小和已登记 SHA-256，最后替换目标路径。它拒绝 `../`、绝对路径和指向项目根目录外的符号链接；需要替换现有文件时必须显式使用 `--force`。下载远端模型前，在 Shell 中完成 Hugging Face 登录，不要把访问令牌写进 `config.json`、命令行参数或仓库文件。
+
+```bash
+"$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
+
+# 只查看计划，不写文件、不联网下载
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo --dry-run --json
+
+# 下载文本模型；首次使用先完成 hf auth login
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile chat --json
+
+# 下载完整演示资产；项目模型包 revision 应填写已经核验的提交号
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo \
+  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-revision <verified-commit> \
+  --allow-missing --json
+
+# 从本地授权模型包离线复制并校验
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo \
+  --local-release-dir /path/to/release-package \
+  --allow-missing --verify-hash --json
+```
+
+`full_demo` 中仍有两项 MatCurvs 上游 Axis/Legend 权重没有已批准的公开下载端点；下载器会报告 `unavailable` 或 `missing_source`，而不是把它们标成完成。确认上游许可后，可将权重加入本地发布目录，再通过 `--local-release-dir` 安装。
 
 上游仓库是 code-only，未包含论文使用的 `mask2foremer_q12_d3_h256_best.pt`、`subfigure_yolo11x_best.pt` 与 raw40k 数据；这两项在 manifest 的 `not_bundled` 中登记。项目提供的是 `matcurvs_patch/` 适配层、替代 checkpoint 路径、轻量/OCR/Plottracer 降级链和验证规则，不是官方完整 checkpoint 资产包。
 
@@ -357,7 +392,14 @@ ollama        -> /api/chat, /api/tags, /api/embed
   --profile rag --allow-missing --json
 ```
 
-`ok=true` 只说明文件存在且大小/哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。当前 manifest 中部分公开模型尚未记录固定 revision 和 SHA-256，因此不能把检查通过等同于权重级可复现。
+`ok=true` 只说明文件存在且大小/已登记哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。公开上游模型按固定 commit revision 获取；项目模型包需固定提交号并核对 `SHA256SUMS`，才能声称权重级可复现。
+
+如尚未准备资产，可用下载器生成仅含路径和来源的计划：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo --dry-run --allow-missing --json
+```
 
 ### 3.2 启动服务栈
 

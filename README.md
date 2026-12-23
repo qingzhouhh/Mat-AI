@@ -99,6 +99,11 @@ http://127.0.0.1:8090/docs        OpenAPI
 预期看到 `7` 个 MCP Server、共 `41` 个工具。完整视觉链路还需要 `full_demo` 模型资产、
 PaddleOCR 环境、Plottracer 环境和可选外部 MatCurvs 源码。
 
+仓库自带 4 个可直接使用的轻量样例，位于
+[`examples/sample_data/`](examples/sample_data/README.md)，包含显微图、XRD 图和两条合成
+已标定曲线。它们用于确认文件选择、图型分析、曲线计算和 Artifact 下载链路，不需要
+私有模型或第三方论文数据。
+
 ## 能做什么
 
 | 方向 | 能力 |
@@ -296,9 +301,46 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 | 层级 | 能否仅凭 Git clone 复现 | 说明 |
 | --- | --- | --- |
 | 源码、API、MCP 接口、确定性算法和降级行为 | 可以 | 安装依赖、复制 `config.json` 后可运行；缺模型时显式标记状态 |
-| 对话模型行为 | 需要模型权重与推理程序 | 模型需使用者准备，部分公开模型的 revision 尚未固定 |
-| 完整视觉/曲线演示 | 还需要授权模型包、OCR/Plottracer 和外部源码 | 仓库不包含训练 checkpoint、官方 MatCurvs 完整权重或 raw40k 数据 |
-| 权重级 bit-exact 复现 | 当前不承诺 | 需要固定 revision、SHA-256、训练来源和授权模型包 |
+| 对话模型行为 | 下载固定版本模型并运行推理程序 | `download_model_assets.py` 可从固定上游 revision 拉取；仓库不提交权重 |
+| 完整视觉/曲线演示 | 需要公开上游模型、项目模型包、OCR/Plottracer 和外部源码 | 项目 checkpoint 从私有模型包取得；Axis/Legend 与官方 MatCurvs 权重需确认授权 |
+| 权重级 bit-exact 复现 | 固定上游 revision 和项目模型包提交号后可以 | 需要核对 `SHA256SUMS`；部分目录型上游模型由 Hugging Face commit ID 保证内容一致性 |
+
+### 下载模型资产
+
+下载器把“公开上游模型”和“项目自有模型包”分开处理。公开上游模型直接按 manifest 中
+的固定 commit 拉取；项目训练 checkpoint 从私有 Hugging Face 仓库
+`qingzhouhh/Mat-AI-model-assets` 拉取，初始保持私有，完成许可证、来源和文件校验后才可
+改为公开。下载器不会把缺失或未授权的资产伪装成可用状态。
+
+```bash
+"$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
+
+# 只预览将下载的资产
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo --dry-run --json
+
+# 下载文本对话资产；统一使用 Hugging Face 令牌登录，不把令牌写进命令或仓库
+hf auth login
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py --profile chat --json
+
+# 完整演示：公开模型 + 私有项目模型包；<commit> 使用私有仓库已核验的提交号
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo \
+  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-revision <commit> \
+  --allow-missing \
+  --json
+
+# 离线校验或复制已经准备好的授权模型包
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo \
+  --local-release-dir /path/to/release-package \
+  --allow-missing --json
+```
+
+`--profile full_demo` 会明确报告尚不能下载的 Axis/Legend 权重；这些权重只有在确认
+上游再分发许可后，才应加入独立本地发布目录。`--force` 只有在确认需要替换损坏文件
+时才使用，下载内容会先写入临时目录，通过大小与已登记 SHA-256 校验后再替换目标。
 
 ## 使用方式
 
@@ -474,7 +516,7 @@ Mat-AI/
 4. **本地文献是静态快照**；在线检索只在明确调用时发生，通用模型知识必须与本地证据分开标注。
 5. **官方 MatCurvs 权重缺失**，当前替代链路的数字不能宣称为官方 checkpoint 结果。
 6. **GPU 显存完整性必须单独验证**。探针失败时视觉能力应降级，不能把进程存活当作硬件健康。
-7. **公开模型的 revision 与校验和尚未全部固定**，当前不承诺权重级 bit-exact 复现。
+7. **项目模型包仍需固定提交号并确认许可证**；公开上游模型已固定 revision，目录型模型以 Hugging Face 提交内容作为一致性边界。
 8. **`deploy/docker-compose.yml` 是迁移骨架**，不是完整视觉资产的单命令交付包。
 
 ## 依赖与开发环境
@@ -486,6 +528,7 @@ Mat-AI/
 | `deploy/requirements-vision.txt` | PyTorch、Transformers 和视觉分割依赖 |
 | `deploy/requirements-agent.txt` | 组合 API、核心和视觉依赖，用于完整 Agent |
 | `deploy/requirements-dev.txt` | 完整 Agent 加 `pytest`，用于开发和 CI |
+| `deploy/requirements-model-download.txt` | 可选的 Hugging Face 模型资产下载客户端 |
 
 依赖设置了主版本上限以减少跨大版本漂移；当前还不是哈希锁定文件。部署级完全复现可在
 目标平台安装后生成并审计自己的约束文件。贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。

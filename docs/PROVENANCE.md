@@ -30,12 +30,22 @@ license; see `THIRD_PARTY_NOTICES.md` and the package metadata for details.
 Model weights, private checkpoints, user-supplied files, local literature indexes,
 training data, evaluation caches, and runtime databases are not tracked in Git.
 They are resolved from deployment-specific directories or environment
-configuration and are checked by `scripts/verify_model_assets.py`.
+configuration and are checked by `scripts/verify_model_assets.py`. Public
+upstream models are downloaded from the fixed commit revisions recorded in the
+manifest, while project-trained checkpoints come from a private versioned model
+package until their redistribution terms are confirmed. `scripts/download_model_assets.py`
+stages downloads in a temporary directory and verifies size and SHA-256 before
+installing them.
 
 The machine-readable asset list is
 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json).
 Missing or mismatched assets must be reported as `degraded` or `unavailable`;
 they must not trigger fabricated results.
+
+The public `examples/sample_data/` directory contains only two project smoke-test
+images and two synthetic calibrated curves. Third-party papers, user files, and
+restricted benchmark images stay outside Git; the sample checksums are recorded
+in `examples/sample_data/SHA256SUMS`.
 
 ## Output provenance
 

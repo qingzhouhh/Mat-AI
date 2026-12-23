@@ -1,0 +1,2 @@
+# Optional client for downloading model assets from Hugging Face.
+huggingface_hub>=0.36,<1

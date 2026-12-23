@@ -7,10 +7,10 @@ Mat-AI 的 Git 仓库只保存模型加载代码、配置模板、资产清单�
 
 | 类型 | 示例 | 发布方式 | 缺失时的行为 |
 | --- | --- | --- | --- |
-| 公开预训练模型 | Qwen3-14B GGUF、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker | 从 Hugging Face 下载；发布包应固定 revision 并登记 SHA-256 | 对应能力标记 `unavailable` 或 `degraded` |
+| 公开预训练模型 | Qwen3-14B GGUF、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker | 从 Hugging Face 按清单固定 commit revision 下载；单文件另核 SHA-256 | 对应能力标记 `unavailable` 或 `degraded` |
 | 上游 MatCurvs 权重 | Axis YOLO、Legend YOLO | 确认上游来源、许可证和再分发条款后放 Release/Hugging Face/对象存储 | 使用明确标注的备用路径，不冒充官方精度 |
-| 项目训练 checkpoint | foreground hybrid、instance router | 私有对象存储或版本化模型包，并附 SHA-256 和训练来源 | 对应视觉阶段降级 |
-| 小型线性规则模型 | evidence ranker、connection scorer | GitHub Release 或独立模型包；许可证清晰后再决定是否进入源码目录 | 使用确定性回退规则 |
+| 项目训练 checkpoint | foreground hybrid、instance router | 先进入私有 Hugging Face 模型包，附 SHA-256 和训练来源；许可确认后再决定是否公开 | 对应视觉阶段降级 |
+| 小型线性规则模型 | evidence ranker、connection scorer | 随项目模型包版本化发布；缺失时使用确定性规则 | 使用确定性回退规则 |
 | RAG 可选模型 | Qwen3-Embedding-0.6B、BGE reranker | 独立下载；索引由使用者构建 | 显式回退为 BM25 |
 
 模型权重不要使用 `git add -f` 加入主仓库。大文件建议放 Hugging Face 或对象存储；
@@ -32,10 +32,10 @@ Mat-AI 的 Git 仓库只保存模型加载代码、配置模板、资产清单�
 | 小型线性模型 | `data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json` | 可选；缺失时用确定性默认权重 |
 | RAG | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | 可选；缺失时使用 BM25 |
 
-当前 manifest 中部分公开模型的 `revision` 仍为 `unrecorded-local-snapshot`，且未登记全部
-文件大小与 SHA-256。因此当前仓库可复现代码、接口、工具契约和显式降级行为，但不能
-承诺不同时间下载的模型权重产生完全相同的推理结果。达到 bit-exact 复现需要先补齐固定
-revision、SHA-256 和模型包发布记录。
+manifest 已固定 5 个公开上游模型的 Hugging Face commit revision，并登记 Qwen3-14B
+Q4_K_M 的大小与 SHA-256。目录型模型由固定 revision 和 Hugging Face 提交内容保证一致性；
+项目训练 checkpoint 和小型模型由同一版本化模型包提供。达到权重级 bit-exact 复现仍需在
+部署配置中写入私有模型包的不可变提交号，并保留 `SHA256SUMS`。
 
 ## 2. 资产清单
 
@@ -74,6 +74,46 @@ python scripts/verify_model_assets.py --profile rag --allow-missing --json
 
 `--profile chat` 检查清单中声明的本地 GGUF 资产；使用 Ollama 时应以模型服务的 `/api/tags`
 和 `/ready` 为准。`--profile full_demo` 检查完整视觉演示所需的本地模型包。
+
+### 3.1 下载模型资产
+
+下载器读取同一份 manifest，区分公开上游仓库与项目模型包：
+
+```bash
+# 可选的轻量依赖，不影响最小 API 环境
+python -m pip install -r deploy/requirements-model-download.txt
+
+# 只打印计划和固定 revision，不写文件、不下载
+python scripts/download_model_assets.py --profile full_demo --dry-run --json
+
+# 下载文本对话模型
+python scripts/download_model_assets.py --profile chat --json
+
+# 下载完整演示资产；release revision 使用已核验的私有模型包提交号
+python scripts/download_model_assets.py \
+  --profile full_demo \
+  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-revision <verified-commit> \
+  --allow-missing --json
+
+# 使用本地授权模型包，适合离线部署或先完成内部验收
+python scripts/download_model_assets.py \
+  --profile full_demo \
+  --local-release-dir /path/to/release-package \
+  --allow-missing --verify-hash --json
+```
+
+安全与完整性规则：
+
+- 所有目标路径必须是项目根目录内的相对路径；绝对路径、`..` 和解析后指向根目录外的符号链接都会被拒绝。
+- 下载内容先进入临时目录，确认大小与已登记 SHA-256 通过后才替换最终路径；失败时保留原文件。
+- 已存在且校验通过的资产默认跳过；只有确认需要替换损坏文件时才使用 `--force`。
+- `--dry-run` 只校验清单、profile 和来源，不访问网络，也不创建目录。
+- `unrecorded-local-snapshot` 不会被当成有效 revision；公开上游和私有模型包都必须使用明确版本。
+- `--allow-missing` 只接受没有批准下载端点的 `missing_source` 或 `unavailable`，不会掩盖哈希错误、路径错误或下载失败。
+
+远端下载前先在本机完成 `hf auth login` 或配置 Hugging Face 官方客户端凭据。不要把访问令牌
+写入 manifest、`config.json`、命令历史或仓库文件。`full_demo` 中的 Axis/Legend 权重尚无已批准的公开下载端点，下载器会明确报告这两项未就绪；取得上游许可后可加入本地发布目录。
 
 ## 4. 配置与加载
 
@@ -128,6 +168,42 @@ data/cache/paddlex/                 PP-OCRv5 模型缓存
 项目源码的 Apache-2.0 许可证不会自动覆盖第三方预训练权重、训练图片、论文数据或
 受限 checkpoint。对外发布前必须逐项确认。
 
+### 5.1 项目模型包
+
+当前项目模型包目标仓库为：
+
+```text
+qingzhouhh/Mat-AI-model-assets
+```
+
+模型包目录与 manifest 中的相对路径保持一致，包含：
+
+```text
+models/mask2foremer_l1_q12_d3_h256_best.pt
+models/instance_router_best.pt
+data/models/evidence_fusion_ranker_v3.json
+data/models/curve_connection_scorer_v1.json
+README.md
+MODEL_CARD.md
+LICENSE_AND_PROVENANCE.md
+RELEASE_MANIFEST.json
+SHA256SUMS
+```
+
+该包只放项目自有生产资产。公开上游 Qwen/BGE 模型仍从各自上游仓库按 manifest 中的
+revision 下载；官方 MatCurvs checkpoint 与未确认许可的 Axis/Legend 权重不进入此包。
+
+### 5.2 私有发布与公开前检查
+
+1. 在本机完成 `hf auth login`，创建或确认私有模型仓库 `qingzhouhh/Mat-AI-model-assets`。
+2. 在模型包目录执行 `sha256sum -c SHA256SUMS`，全部通过后再推送到私有仓库。
+3. 从私有仓库拉取到一台干净的测试部署机，以远端提交号运行下载器，并验证模型加载和检索/图谱推理。
+4. 确认 `MODEL_CARD.md` 和 `LICENSE_AND_PROVENANCE.md` 中列出的骨干许可证、训练数据谱系和再分发要求。
+5. 将已核验的不可变提交号写入部署配置；此后才可由仓库所有者手动调整可见性。
+
+下载器不会自动把私有仓库改为公开。完成许可确认并记录不可变 revision 后，公开仓库中的
+README 应明确标注模型包版本、适用依赖和降级行为。
+
 ## 6. MatCurvs 完整视觉资产为何不随 Git 发布
 
 `matcurvs_patch/` 是本项目的生产适配与规则层；外部 `matcurvs_repo/` 是可选上游源码；
@@ -140,7 +216,7 @@ data/cache/paddlex/                 PP-OCRv5 模型缓存
 4. 缺少权重时必须走已登记的 Plottracer/轻量/OCR/OpenCV 降级路径，并标明
    `degraded` 或 `review_required`，不能冒充官方 checkpoint 结果。
 
-推荐的完整视觉发布物是一个独立的 `matcurvs-visual-assets-vX` 模型包，包含
-`deploy/model_assets.manifest.json` 所需的路径、固定 revision、`SHA256SUMS`、
-许可证、依赖版本和降级说明。使用者取得授权模型包后放入 `models/`，再由
-`config.json` 指向实际路径；主 Git 仓库保持轻量和可审计。
+项目自有生产资产使用 `Mat-AI-model-assets-v1` 模型包；上游 Axis/Legend 或经确认的
+MatCurvs 视觉权重如需分发，应另建独立发布包，不能与项目资产混淆。所有模型包都应包含
+`SHA256SUMS`、固定 revision、许可证、依赖版本和降级说明。使用者通过下载器或放入手工
+授权目录完成安装，再由 `config.json` 指向实际路径；主 Git 仓库保持轻量和可审计。
