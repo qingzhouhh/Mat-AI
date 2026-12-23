@@ -1,213 +1,341 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320" role="img" aria-labelledby="title desc">
-  <title id="title">MatCurvs 官方链路与当前 Mat-AI 生产链路对比</title>
-  <desc id="desc">按任务入口、轴与图例、K 与轨迹、标定与领域门禁、输出与可追溯、缺口与收益六层对照官方 MatCurvs 与当前生产链路。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1264" viewBox="0 0 2000 1264" role="img" aria-labelledby="title desc">
+  <title id="title">MatCurvs 官方链路与 Mat-AI 生产链路：逐阶段痛点、方法、收益与边界</title>
+  <desc id="desc">从左到右展示官方 MatCurvs/MatDeplot 链路与当前 Mat-AI 生产链路。上方标出未随官方源码提供的 checkpoint、训练数据和基础设施缺口；下方在每个生产阶段直接给出痛点、解决方法、已记录收益、许可与复现边界。</desc>
+
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f8fbff"/>
       <stop offset="1" stop-color="#f5f7fb"/>
     </linearGradient>
-    <filter id="shadow" x="-12%" y="-12%" width="124%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#243449" flood-opacity="0.12"/>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="145%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#243449" flood-opacity="0.11"/>
     </filter>
-    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L11,5.5 L0,11 z" fill="#44566c"/>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
     </marker>
     <style>
-      .title { font: 700 38px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #0f172a; }
-      .subtitle { font: 500 15px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #64748b; }
-      .layer-title { font: 700 17px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #ffffff; }
-      .layer-note { font: 500 13px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #5d6b7c; }
-      .box-title { font: 700 15px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #172235; }
-      .box-sub { font: 500 12.4px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #536174; }
-      .tag { font: 700 12px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #ffffff; }
-      .card-title { font: 700 14.5px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #172235; }
-      .card-body { font: 500 12.3px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #44546a; }
-      .card-gain { font: 700 12.3px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #0b7a5f; }
-      .card-ref { font: 500 11.2px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #6b7a8f; }
-      .flow { stroke: #44566c; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .title { font: 700 38px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 15px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #64748b; }
+      .legend { font: 600 12px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #475569; }
+      .lane-title { font: 700 16px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #ffffff; }
+      .lane-note { font: 500 12.5px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #64748b; }
+      .node-title { font: 700 15px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #ffffff; }
+      .text { font: 500 11.7px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #334155; }
+      .text-sm { font: 500 10.7px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #475569; }
+      .mono-sm { font: 500 10.4px 'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace; fill: #7f1d1d; }
+      .tag-text { font: 700 10.5px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #ffffff; }
+      .pain-text { fill: #9f1239; }
+      .solution-text { fill: #1d4ed8; }
+      .gain-text { fill: #0f766e; font-weight: 700; }
+      .boundary-text { fill: #92400e; }
+      .pill { font: 700 11.5px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #9a3412; }
+      .footer-title { font: 700 13px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #78350f; }
+      .footer-text { font: 500 11.6px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Droid Sans Fallback',Arial,sans-serif; fill: #713f12; }
+      .flow-blue { stroke: #2563eb; stroke-width: 3.2; fill: none; marker-end: url(#arrow-blue); }
+      .flow-green { stroke: #0f766e; stroke-width: 3.2; fill: none; marker-end: url(#arrow-green); }
+      .flow-amber { stroke: #d97706; stroke-width: 2.6; stroke-dasharray: 7 6; fill: none; marker-end: url(#arrow-amber); }
     </style>
   </defs>
 
-  <rect width="1600" height="1320" rx="28" fill="url(#bg)"/>
+  <rect width="2000" height="1264" rx="28" fill="url(#bg)"/>
 
-  <text x="54" y="54" class="title">MatCurvs 官方链路 vs 当前 Mat-AI 生产链路</text>
-  <text x="54" y="84" class="subtitle">同一行纵向读流程，左右对照官方原链与生产增强；每层都保留来源、限制与可追溯边界</text>
+  <text x="58" y="57" class="title">MatCurvs 官方链路 vs Mat-AI 生产链路</text>
+  <text x="58" y="87" class="subtitle">每个生产节点直接写出“痛点 → 解法 → 已记录收益 → 边界”；官方节点标出未随源码提供的权重、数据和生产能力</text>
 
-  <rect x="1094" y="31" width="448" height="40" rx="20" fill="#ffffff" stroke="#dbe5f1"/>
-  <circle cx="1120" cy="51" r="6" fill="#2563eb"/>
-  <text x="1136" y="56" class="box-sub">官方原链</text>
-  <circle cx="1240" cy="51" r="6" fill="#0f9f7a"/>
-  <text x="1256" y="56" class="box-sub">生产增强 / 降级</text>
-  <circle cx="1418" cy="51" r="6" fill="#be123c"/>
-  <text x="1434" y="56" class="box-sub">缺口与收益</text>
+  <rect x="1354" y="32" width="588" height="40" rx="20" fill="#ffffff" stroke="#dbe5f1"/>
+  <circle cx="1374" cy="52" r="6" fill="#2563eb"/>
+  <text x="1388" y="57" class="legend">官方源码 / 协议</text>
+  <circle cx="1508" cy="52" r="6" fill="#0f766e"/>
+  <text x="1522" y="57" class="legend">生产实现 / 收益</text>
+  <circle cx="1642" cy="52" r="6" fill="#e11d48"/>
+  <text x="1656" y="57" class="legend">上游缺口 / 边界</text>
+  <circle cx="1776" cy="52" r="6" fill="#d97706"/>
+  <text x="1790" y="57" class="legend">适配与许可限制</text>
 
-  <!-- Layer 1 -->
-  <rect x="48" y="112" width="1504" height="142" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="72" y="122" width="190" height="28" rx="14" fill="#2563eb"/>
-  <text x="167" y="142" text-anchor="middle" class="layer-title">1 · 任务入口</text>
-  <text x="284" y="141" class="layer-note">官方是单图 CLI；生产链增加持久化任务、资源 Worker 与进度流</text>
+  <!-- Official lane -->
+  <rect x="48" y="122" width="1904" height="252" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="70" y="136" width="196" height="34" rx="17" fill="#2563eb"/>
+  <text x="168" y="158" text-anchor="middle" class="lane-title">1 · 官方 MatCurvs 链路</text>
+  <text x="286" y="159" class="lane-note">code-only 源码与训练配方可得；完整 checkpoint、训练数据和生产编排不随仓库提供</text>
 
-  <rect x="76" y="162" width="716" height="78" rx="16" fill="#ffffff" stroke="#bfdbfe"/>
-  <rect x="92" y="176" width="56" height="22" rx="11" fill="#2563eb"/>
-  <text x="120" y="192" text-anchor="middle" class="tag">官方</text>
-  <text x="162" y="193" class="box-title">MatCurvs / MatDeplot 单图 CLI</text>
-  <text x="94" y="216" class="box-sub">scripts/run_chart.py --image ... --output ...；可选 MinerU PDF 工作流</text>
+  <!-- Official node 1 -->
+  <rect x="286" y="184" width="290" height="166" rx="14" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <rect x="286" y="184" width="290" height="38" rx="14" fill="#2563eb"/>
+  <rect x="286" y="206" width="290" height="16" fill="#2563eb"/>
+  <text x="302" y="209" class="node-title">输入 / 官方 CLI</text>
+  <text x="302" y="247" class="text">MatCurvs / MatDeplot · run_chart.py</text>
+  <text x="302" y="267" class="text-sm">可选 MinerU 文档流程；MIT 源码</text>
+  <rect x="296" y="292" width="270" height="48" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <rect x="306" y="300" width="54" height="18" rx="9" fill="#e11d48"/>
+  <text x="333" y="313" text-anchor="middle" class="tag-text">缺口</text>
+  <text x="370" y="313" class="text-sm">仅单图命令行入口</text>
+  <text x="306" y="331" class="text-sm">无持久化 Job / SSE / Review 生命周期</text>
 
-  <rect x="812" y="162" width="716" height="78" rx="16" fill="#ffffff" stroke="#99f6e4"/>
-  <rect x="828" y="176" width="56" height="22" rx="11" fill="#0f9f7a"/>
-  <text x="856" y="192" text-anchor="middle" class="tag">当前</text>
-  <text x="898" y="193" class="box-title">多入口 + Durable Job + Worker + SSE</text>
-  <text x="830" y="216" class="box-sub">Studio / REST / MCP / Codex → FastAPI → SQLite Job → 4 类 Worker</text>
-  <text x="830" y="232" class="box-sub">持久化状态、取消、重试、心跳、Artifact 与 Trace；页面通过 SSE 或轮询接收进度</text>
+  <!-- Official node 2 -->
+  <rect x="620" y="184" width="290" height="166" rx="14" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <rect x="620" y="184" width="290" height="38" rx="14" fill="#2563eb"/>
+  <rect x="620" y="206" width="290" height="16" fill="#2563eb"/>
+  <text x="636" y="209" class="node-title">子图与轴 / 图例</text>
+  <text x="636" y="247" class="text">YOLO 检测子图、Axis 与 Legend</text>
+  <text x="636" y="267" class="text-sm">按 matdeplot schema 输出检测框</text>
+  <rect x="630" y="292" width="270" height="48" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <rect x="640" y="300" width="54" height="18" rx="9" fill="#e11d48"/>
+  <text x="667" y="313" text-anchor="middle" class="tag-text">未提供</text>
+  <text x="704" y="313" class="mono-sm">subfigure_yolo11x_best.pt</text>
+  <text x="640" y="331" class="text-sm">Axis / Legend 权重也未随源码分发</text>
 
-  <path d="M800 254 L800 276" class="flow"/>
+  <!-- Official node 3 -->
+  <rect x="954" y="184" width="290" height="166" rx="14" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <rect x="954" y="184" width="290" height="38" rx="14" fill="#2563eb"/>
+  <rect x="954" y="206" width="290" height="16" fill="#2563eb"/>
+  <text x="970" y="209" class="node-title">前景与曲线分离</text>
+  <text x="970" y="247" class="text">Foreground + LAB / XY KMeans</text>
+  <text x="970" y="267" class="text-sm">论文配置；可接本地 Qwen 曲线计数</text>
+  <rect x="964" y="292" width="270" height="48" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <rect x="974" y="300" width="54" height="18" rx="9" fill="#e11d48"/>
+  <text x="1001" y="313" text-anchor="middle" class="tag-text">未提供</text>
+  <text x="1038" y="313" class="mono-sm">mask2foremer_q12_d3_h256_best.pt</text>
+  <text x="974" y="331" class="text-sm">training / raw40k 不随源码仓库提供</text>
 
-  <!-- Layer 2 -->
-  <rect x="48" y="276" width="1504" height="142" rx="22" fill="#effdf9" stroke="#99f6e4" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="72" y="286" width="210" height="28" rx="14" fill="#0f766e"/>
-  <text x="177" y="306" text-anchor="middle" class="layer-title">2 · 轴与图例定位</text>
-  <text x="304" y="305" class="layer-note">原链单步失败容易终止；生产链增加绘图区救援、双 OCR 与质量检查</text>
+  <!-- Official node 4 -->
+  <rect x="1288" y="184" width="290" height="166" rx="14" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <rect x="1288" y="184" width="290" height="38" rx="14" fill="#2563eb"/>
+  <rect x="1288" y="206" width="290" height="16" fill="#2563eb"/>
+  <text x="1304" y="209" class="node-title">坐标标定</text>
+  <text x="1304" y="247" class="text">OCR 刻度 → AxisMapping</text>
+  <text x="1304" y="267" class="text-sm">输出 pixel 坐标或标定后的真实坐标</text>
+  <rect x="1298" y="292" width="270" height="48" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <rect x="1308" y="300" width="66" height="18" rx="9" fill="#e11d48"/>
+  <text x="1341" y="313" text-anchor="middle" class="tag-text">需自备</text>
+  <text x="1384" y="313" class="text-sm">训练数据与上游 base weights</text>
+  <text x="1308" y="331" class="text-sm">从数据集页/上游获取，并确认访问与许可</text>
 
-  <rect x="76" y="326" width="716" height="78" rx="16" fill="#ffffff" stroke="#99f6e4"/>
-  <rect x="92" y="340" width="56" height="22" rx="11" fill="#2563eb"/>
-  <text x="120" y="356" text-anchor="middle" class="tag">官方</text>
-  <text x="162" y="357" class="box-title">Axis YOLO → Legend YOLO</text>
-  <text x="94" y="380" class="box-sub">Axis 失败时：CV + VLM 单次救援；仍无有效 Axis 则主链终止</text>
-  <text x="94" y="396" class="box-sub">图例缺失可以继续，但曲线身份和坐标系来源有限</text>
+  <!-- Official node 5 -->
+  <rect x="1622" y="184" width="290" height="166" rx="14" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <rect x="1622" y="184" width="290" height="38" rx="14" fill="#2563eb"/>
+  <rect x="1622" y="206" width="290" height="16" fill="#2563eb"/>
+  <text x="1638" y="209" class="node-title">结果导出</text>
+  <text x="1638" y="247" class="text">extraction.json + curve_*.xlsx</text>
+  <text x="1638" y="267" class="text-sm">单图文件级输出与可选像素坐标</text>
+  <rect x="1632" y="292" width="270" height="48" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <rect x="1642" y="300" width="54" height="18" rx="9" fill="#e11d48"/>
+  <text x="1669" y="313" text-anchor="middle" class="tag-text">边界</text>
+  <text x="1706" y="313" class="text-sm">无 Task / Trace / Review / Artifact</text>
+  <text x="1642" y="331" class="text-sm">完整复现需授权 checkpoint + 数据 + 环境</text>
 
-  <rect x="812" y="326" width="716" height="78" rx="16" fill="#ffffff" stroke="#7dd3fc"/>
-  <rect x="828" y="340" width="56" height="22" rx="11" fill="#0f9f7a"/>
-  <text x="856" y="356" text-anchor="middle" class="tag">当前</text>
-  <text x="898" y="357" class="box-title">绘图区救援 + Axis/Legend + PaddleOCR / RapidOCR</text>
-  <text x="830" y="380" class="box-sub">预检 OCR → Axis YOLO → 局部绘图区 / OCR ticks 救援 → 刻度单调性与线性残差</text>
-  <text x="830" y="396" class="box-sub">标定失败保留 pixel 或 x_real_y_pixel，并记录 calibration 来源与复核标志</text>
+  <path d="M576 267 H612" class="flow-blue"/>
+  <path d="M910 267 H946" class="flow-blue"/>
+  <path d="M1244 267 H1280" class="flow-blue"/>
+  <path d="M1578 267 H1614" class="flow-blue"/>
 
-  <path d="M800 418 L800 440" class="flow"/>
+  <!-- Stage transfer arrows -->
+  <path d="M431 350 V463" class="flow-amber"/>
+  <rect x="356" y="398" width="150" height="30" rx="15" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="431" y="418" text-anchor="middle" class="pill">入口包装</text>
 
-  <!-- Layer 3 -->
-  <rect x="48" y="440" width="1504" height="162" rx="22" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="72" y="450" width="214" height="28" rx="14" fill="#15803d"/>
-  <text x="179" y="470" text-anchor="middle" class="layer-title">3 · K 与轨迹追踪</text>
-  <text x="308" y="469" class="layer-note">官方单链难处理重合/交叉；当前把 K 仲裁、多引擎候选、证据门禁串成可降级链</text>
+  <path d="M765 350 V463" class="flow-amber"/>
+  <rect x="680" y="398" width="170" height="30" rx="15" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="765" y="418" text-anchor="middle" class="pill">检测适配 / 救援</text>
 
-  <rect x="76" y="490" width="716" height="96" rx="16" fill="#ffffff" stroke="#86efac"/>
-  <rect x="92" y="504" width="56" height="22" rx="11" fill="#2563eb"/>
-  <text x="120" y="520" text-anchor="middle" class="tag">官方</text>
-  <text x="162" y="521" class="box-title">Foreground（Mask2Former）→ LAB-XY KMeans → K</text>
-  <text x="94" y="545" class="box-sub">K 来源：explicit / cached CSV / Gemini / silhouette fallback；缓存只提供 K</text>
-  <text x="94" y="563" class="box-sub">主要输出单条 polylines；同色、相切、交叉和长遮挡轨迹缺少多候选融合</text>
+  <path d="M1099 350 V463" class="flow-amber"/>
+  <rect x="1009" y="398" width="180" height="30" rx="15" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="1099" y="418" text-anchor="middle" class="pill">替代模型与降级</text>
 
-  <rect x="812" y="490" width="716" height="96" rx="16" fill="#ffffff" stroke="#86efac"/>
-  <rect x="828" y="504" width="56" height="22" rx="11" fill="#0f9f7a"/>
-  <text x="856" y="520" text-anchor="middle" class="tag">当前</text>
-  <text x="898" y="521" class="box-title">K 仲裁 + 官方 stage/schema + 多级轨迹救援</text>
-  <text x="830" y="545" class="box-sub">K：Qwen2.5-VL / Qwen3-VL + count cache + CV 图例/颜色证据仲裁</text>
-  <text x="830" y="563" class="box-sub">主链：cached / silhouette → run_chart.py → 轨迹缓存 → Plottracer → lite / adaptive graph → OpenCV</text>
-  <text x="830" y="580" class="box-sub">每步写入 source / status / degradation_reasons / caveat；质量门禁不通过继续下一级</text>
+  <path d="M1433 350 V463" class="flow-amber"/>
+  <rect x="1339" y="398" width="188" height="30" rx="15" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="1433" y="418" text-anchor="middle" class="pill">坐标与领域门禁</text>
 
-  <path d="M800 602 L800 624" class="flow"/>
+  <path d="M1767 350 V463" class="flow-amber"/>
+  <rect x="1682" y="398" width="170" height="30" rx="15" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="1767" y="418" text-anchor="middle" class="pill">产物与人工复核</text>
 
-  <!-- Layer 4 -->
-  <rect x="48" y="624" width="1504" height="162" rx="22" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="72" y="634" width="214" height="28" rx="14" fill="#7c3aed"/>
-  <text x="179" y="654" text-anchor="middle" class="layer-title">4 · 标定与领域规则</text>
-  <text x="308" y="653" class="layer-note">官方聚焦通用曲线提取；当前增加真实/像素坐标强制分离、图例角色和材料表征门禁</text>
+  <!-- Production lane -->
+  <rect x="48" y="468" width="1904" height="596" rx="22" fill="#effcf9" stroke="#99f6e4" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="70" y="482" width="196" height="34" rx="17" fill="#0f766e"/>
+  <text x="168" y="504" text-anchor="middle" class="lane-title">2 · Mat-AI 生产链路</text>
+  <text x="286" y="505" class="lane-note">每个节点直接给出痛点、解决方法、已记录收益和不能越过的边界；缺失模型或证据时显式 degraded / review</text>
 
-  <rect x="76" y="674" width="716" height="96" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
-  <rect x="92" y="688" width="56" height="22" rx="11" fill="#2563eb"/>
-  <text x="120" y="704" text-anchor="middle" class="tag">官方</text>
-  <text x="162" y="705" class="box-title">PaddleOCR 轴标定 + pixel polyline 保留</text>
-  <text x="94" y="729" class="box-sub">OCR 不可用或标定失败时保留像素折线，并标记 calibration 失败</text>
-  <text x="94" y="747" class="box-sub">synthetic ticks 标记为像素派生；无 XRD / XPS / EIS 等领域语义门禁</text>
+  <!-- Production node 1 -->
+  <rect x="286" y="550" width="290" height="466" rx="14" fill="#ffffff" stroke="#5eead4" filter="url(#shadow)"/>
+  <rect x="286" y="550" width="290" height="42" rx="14" fill="#0f766e"/>
+  <rect x="286" y="574" width="290" height="18" fill="#0f766e"/>
+  <text x="302" y="577" class="node-title">1 · 多入口与任务编排</text>
 
-  <rect x="812" y="674" width="716" height="96" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
-  <rect x="828" y="688" width="56" height="22" rx="11" fill="#0f9f7a"/>
-  <text x="856" y="704" text-anchor="middle" class="tag">当前</text>
-  <text x="898" y="705" class="box-title">坐标空间分离 + 图例角色绑定 + 材料领域规则</text>
-  <text x="830" y="729" class="box-sub">x_real_y_pixel 与 real 强制分离；不允许将像素 y 当作绝对强度或面积</text>
-  <text x="830" y="747" class="box-sub">XRD / Raman / XPS / EIS / FTIR / UV-Vis / 显微图图型规则；evidence_ranker / ink_router 保守选择</text>
-  <text x="830" y="764" class="box-sub">raster 原点与半像素修正、双 OCR 选择、科研可用性与人工复核记录</text>
+  <rect x="302" y="604" width="38" height="18" rx="9" fill="#e11d48"/>
+  <text x="321" y="617" text-anchor="middle" class="tag-text">痛点</text>
+  <text x="350" y="617" class="text pain-text">官方是单图 CLI</text>
+  <text x="302" y="640" class="text pain-text">断线、重启或并发任务难恢复</text>
 
-  <path d="M800 786 L800 808" class="flow"/>
+  <rect x="302" y="678" width="38" height="18" rx="9" fill="#2563eb"/>
+  <text x="321" y="691" text-anchor="middle" class="tag-text">解法</text>
+  <text x="350" y="691" class="text solution-text">Studio / CLI / REST / MCP / Codex</text>
+  <text x="302" y="714" class="text solution-text">→ FastAPI → SQLite Job</text>
+  <text x="302" y="735" class="text solution-text">→ 4 类 Worker → SSE / 轮询</text>
 
-  <!-- Layer 5 -->
-  <rect x="48" y="808" width="1504" height="142" rx="22" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="72" y="818" width="214" height="28" rx="14" fill="#b45309"/>
-  <text x="179" y="838" text-anchor="middle" class="layer-title">5 · 输出与可追溯</text>
-  <text x="308" y="837" class="layer-note">官方输出单图结果表；生产链把曲线、峰位、可靠性、产物和审计信息一起交付</text>
+  <rect x="302" y="774" width="38" height="18" rx="9" fill="#0f766e"/>
+  <text x="321" y="787" text-anchor="middle" class="tag-text">收益</text>
+  <text x="350" y="787" class="text gain-text">可取消、重试、恢复、续跑</text>
+  <text x="302" y="810" class="text gain-text">多入口共用同一工具与结果层</text>
 
-  <rect x="76" y="858" width="716" height="78" rx="16" fill="#ffffff" stroke="#fde68a"/>
-  <rect x="92" y="872" width="56" height="22" rx="11" fill="#2563eb"/>
-  <text x="120" y="888" text-anchor="middle" class="tag">官方</text>
-  <text x="162" y="889" class="box-title">extraction.json + curve_xxx.xlsx</text>
-  <text x="94" y="912" class="box-sub">每曲线一张 XLSX：pixel_x / pixel_y / x / y；无统一 CSV、overlay、峰位或 Review</text>
+  <line x1="302" y1="838" x2="560" y2="838" stroke="#e2e8f0"/>
+  <rect x="302" y="854" width="50" height="18" rx="9" fill="#d97706"/>
+  <text x="327" y="867" text-anchor="middle" class="tag-text">依据</text>
+  <text x="364" y="867" class="text-sm boundary-text">agent/api · job_store · worker</text>
+  <text x="302" y="892" class="text-sm">输入：问题 / 图片 / PDF / CSV / JSON</text>
+  <text x="302" y="914" class="text-sm">批次、取消、重试与断线恢复可审计</text>
 
-  <rect x="812" y="858" width="716" height="78" rx="16" fill="#ffffff" stroke="#fde68a"/>
-  <rect x="828" y="872" width="56" height="22" rx="11" fill="#0f9f7a"/>
-  <text x="856" y="888" text-anchor="middle" class="tag">当前</text>
-  <text x="898" y="889" class="box-title">Curve / Peak / Reliability / Artifact / Trace / Review</text>
-  <text x="830" y="912" class="box-sub">extraction.json + 逐曲线 CSV/XLSX + curve_overlay.png + 候选峰与可靠性摘要</text>
-  <text x="830" y="928" class="box-sub">Artifact Store + jobs / job_events / tool_invocations + Review DB + logs；SSE 可重连</text>
+  <!-- Production node 2 -->
+  <rect x="620" y="550" width="290" height="466" rx="14" fill="#ffffff" stroke="#5eead4" filter="url(#shadow)"/>
+  <rect x="620" y="550" width="290" height="42" rx="14" fill="#0f766e"/>
+  <rect x="620" y="574" width="290" height="18" fill="#0f766e"/>
+  <text x="636" y="577" class="node-title">2 · 面板、轴与自动 K</text>
 
-  <path d="M800 950 L800 972" class="flow"/>
+  <rect x="636" y="604" width="38" height="18" rx="9" fill="#e11d48"/>
+  <text x="655" y="617" text-anchor="middle" class="tag-text">痛点</text>
+  <text x="684" y="617" class="text pain-text">子图权重缺失；轴漏检、网格误判</text>
+  <text x="636" y="640" class="text pain-text">自动 K 受 marker、图例与同色线干扰</text>
 
-  <!-- Layer 6 -->
-  <rect x="48" y="972" width="1504" height="246" rx="22" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="72" y="982" width="214" height="28" rx="14" fill="#be123c"/>
-  <text x="179" y="1002" text-anchor="middle" class="layer-title">6 · 缺口 → 解决 → 收益</text>
-  <text x="308" y="1001" class="layer-note">数字均来自固定数据集、K 策略或阶段口径，不代表与官方 45.8% 的直接比较</text>
+  <rect x="636" y="678" width="38" height="18" rx="9" fill="#2563eb"/>
+  <text x="655" y="691" text-anchor="middle" class="tag-text">解法</text>
+  <text x="684" y="691" class="text solution-text">官方 stage/schema + 绘图区救援</text>
+  <text x="636" y="714" class="text solution-text">Axis YOLO / OCR、Qwen2.5-VL + Qwen3-VL</text>
+  <text x="636" y="735" class="text solution-text">+ CV 图例/颜色信号与计数缓存</text>
 
-  <rect x="76" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
-  <rect x="92" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
-  <text x="111" y="1054" text-anchor="middle" class="tag">01</text>
-  <text x="142" y="1055" class="card-title">权重 code-only</text>
-  <text x="94" y="1080" class="card-body">解决：Plottracer / lite / L1 /</text>
-  <text x="94" y="1098" class="card-body">OpenCV 替代链；缺权重时显式降级</text>
-  <text x="94" y="1124" class="card-gain">收益：无权重也能完成像素域</text>
-  <text x="94" y="1142" class="card-gain">曲线提取；绘图区救援 29/29</text>
-  <text x="94" y="1167" class="card-ref">对应：lite_engine / plottracer_adapter</text>
+  <rect x="636" y="774" width="38" height="18" rx="9" fill="#0f766e"/>
+  <text x="655" y="787" text-anchor="middle" class="tag-text">收益</text>
+  <text x="684" y="787" class="text gain-text">面板恢复 29/29</text>
+  <text x="636" y="810" class="text gain-text">固定验证 LR@0.5 38.50% → 45.75%</text>
+  <text x="636" y="831" class="text gain-text">Test exact K 21% → 94%</text>
 
-  <rect x="364" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
-  <rect x="380" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
-  <text x="399" y="1054" text-anchor="middle" class="tag">02</text>
-  <text x="430" y="1055" class="card-title">单一主链失败即终止</text>
-  <text x="382" y="1080" class="card-body">解决：_degrade() 多级救援 +</text>
-  <text x="382" y="1098" class="card-body">证据门禁 + source/status 记录</text>
-  <text x="382" y="1124" class="card-gain">收益：Plottracer-first LR@0.5</text>
-  <text x="382" y="1142" class="card-gain">39.81% → 41.33%；adaptive 26.67→30.74</text>
-  <text x="382" y="1167" class="card-ref">对应：matcurvs_tool / curve_tracer</text>
+  <line x1="636" y1="849" x2="894" y2="849" stroke="#e2e8f0"/>
+  <rect x="636" y="862" width="50" height="18" rx="9" fill="#d97706"/>
+  <text x="661" y="875" text-anchor="middle" class="tag-text">边界</text>
+  <text x="700" y="875" class="text-sm boundary-text">Hold90 auto-K 55/90 = 61.11%</text>
+  <text x="636" y="899" class="text-sm">不同集合不可拼成一个准确率</text>
+  <text x="636" y="921" class="text-sm">Axis / Legend 权重许可仍待核</text>
 
-  <rect x="652" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
-  <rect x="668" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
-  <text x="687" y="1054" text-anchor="middle" class="tag">03</text>
-  <text x="718" y="1055" class="card-title">自动曲线数 K 不稳</text>
-  <text x="670" y="1080" class="card-body">解决：Qwen2.5-VL / Qwen3-VL</text>
-  <text x="670" y="1098" class="card-body">+ count cache + CV 图例/颜色仲裁</text>
-  <text x="670" y="1124" class="card-gain">收益：Test exact K 21% → 94%</text>
-  <text x="670" y="1142" class="card-gain">Hold90：63/90 = 70.00%，MAE 0.4333</text>
-  <text x="670" y="1167" class="card-ref">对应：curve_count_cv / 多模型计数链</text>
+  <!-- Production node 3 -->
+  <rect x="954" y="550" width="290" height="466" rx="14" fill="#ffffff" stroke="#5eead4" filter="url(#shadow)"/>
+  <rect x="954" y="550" width="290" height="42" rx="14" fill="#0f766e"/>
+  <rect x="954" y="574" width="290" height="18" fill="#0f766e"/>
+  <text x="970" y="577" class="node-title">3 · 轨迹提取与救援</text>
 
-  <rect x="940" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
-  <rect x="956" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
-  <text x="975" y="1054" text-anchor="middle" class="tag">04</text>
-  <text x="1006" y="1055" class="card-title">坐标与材料语义不足</text>
-  <text x="958" y="1080" class="card-body">解决：raster 修正、双 OCR、</text>
-  <text x="958" y="1098" class="card-body">图例绑定、领域规则与真/像素分离</text>
-  <text x="958" y="1124" class="card-gain">收益：LR@0.5 38.50% → 45.75%</text>
-  <text x="958" y="1142" class="card-gain">x-real 20/20（RapidOCR 16/20）</text>
-  <text x="958" y="1167" class="card-ref">对应：characterization_priors</text>
+  <rect x="970" y="604" width="38" height="18" rx="9" fill="#e11d48"/>
+  <text x="989" y="617" text-anchor="middle" class="tag-text">痛点</text>
+  <text x="1018" y="617" class="text pain-text">官方 foreground checkpoint 未开放</text>
+  <text x="970" y="640" class="text pain-text">同色、相切、交叉、长遮挡无唯一解</text>
 
-  <rect x="1228" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
-  <rect x="1244" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
-  <text x="1263" y="1054" text-anchor="middle" class="tag">05</text>
-  <text x="1294" y="1055" class="card-title">只有单图 CLI</text>
-  <text x="1246" y="1080" class="card-body">解决：API + Worker + SQLite +</text>
-  <text x="1246" y="1098" class="card-body">SSE + Artifact + Trace + Review</text>
-  <text x="1246" y="1124" class="card-gain">收益：Studio/REST/MCP/Codex 多入口</text>
-  <text x="1246" y="1142" class="card-gain">可取消、重试、诊断和人工复核</text>
-  <text x="1246" y="1167" class="card-ref">对应：agent/api / job_store / worker</text>
+  <rect x="970" y="678" width="38" height="18" rx="9" fill="#2563eb"/>
+  <text x="989" y="691" text-anchor="middle" class="tag-text">解法</text>
+  <text x="1018" y="691" class="text solution-text">Plottracer-first + project foreground L1</text>
+  <text x="970" y="714" class="text solution-text">+ curve_tracer DP + ink-support router</text>
+  <text x="970" y="735" class="text solution-text">+ lite / OpenCV 显式降级路径</text>
 
-  <text x="54" y="1252" class="card-ref">边界：官方论文参考值 45.8% 与项目 Hold90 / 阶段 A-B 的评测集、K 策略、坐标口径和 checkpoint 不同，不能直接比较或宣称“超过官方”。</text>
-  <text x="54" y="1276" class="card-ref">当前定位：官方 stage / schema 适配 + 项目替代引擎 + 生产编排；official_hybrid_enabled=false，不是官方 checkpoint 的精确复现。</text>
-  <text x="54" y="1300" class="card-ref">官方提供“可复现研究主链”；当前项目增加“多引擎救援、证据门禁、持久化任务、产物审计与科研复核”。</text>
+  <rect x="970" y="774" width="38" height="18" rx="9" fill="#0f766e"/>
+  <text x="989" y="787" text-anchor="middle" class="tag-text">收益</text>
+  <text x="1018" y="787" class="text gain-text">固定阶段 hybrid LR@0.5</text>
+  <text x="970" y="810" class="text gain-text">39.81% → 41.33%</text>
+  <text x="970" y="831" class="text gain-text">router 48.17% → 49.28%</text>
+
+  <line x1="970" y1="849" x2="1228" y2="849" stroke="#e2e8f0"/>
+  <rect x="970" y="862" width="50" height="18" rx="9" fill="#d97706"/>
+  <text x="995" y="875" text-anchor="middle" class="tag-text">边界</text>
+  <text x="1034" y="875" class="text-sm boundary-text">替代模型链，不是官方复现</text>
+  <text x="970" y="899" class="text-sm">完全重合、长遮挡仍须人工复核</text>
+  <text x="970" y="921" class="text-sm">历史数字依赖固定 K 与冷缓存</text>
+
+  <!-- Production node 4 -->
+  <rect x="1288" y="550" width="290" height="466" rx="14" fill="#ffffff" stroke="#5eead4" filter="url(#shadow)"/>
+  <rect x="1288" y="550" width="290" height="42" rx="14" fill="#0f766e"/>
+  <rect x="1288" y="574" width="290" height="18" fill="#0f766e"/>
+  <text x="1304" y="577" class="node-title">4 · 坐标标定与材料规则</text>
+
+  <rect x="1304" y="604" width="38" height="18" rx="9" fill="#e11d48"/>
+  <text x="1323" y="617" text-anchor="middle" class="tag-text">痛点</text>
+  <text x="1352" y="617" class="text pain-text">OCR 漏刻度会放大坐标误差</text>
+  <text x="1304" y="640" class="text pain-text">像素值容易被误报为强度、面积或含量</text>
+
+  <rect x="1304" y="678" width="38" height="18" rx="9" fill="#2563eb"/>
+  <text x="1323" y="691" text-anchor="middle" class="tag-text">解法</text>
+  <text x="1352" y="691" class="text solution-text">PaddleOCR 优先 + RapidOCR 对照</text>
+  <text x="1304" y="714" class="text solution-text">刻度单调性 / 线性残差校验</text>
+  <text x="1304" y="735" class="text solution-text">XRD/XPS/EIS 规则 + source/status/caveat</text>
+
+  <rect x="1304" y="774" width="38" height="18" rx="9" fill="#0f766e"/>
+  <text x="1323" y="787" text-anchor="middle" class="tag-text">收益</text>
+  <text x="1352" y="787" class="text gain-text">双 OCR 选择器 x-real 20/20</text>
+  <text x="1304" y="810" class="text gain-text">低置信或坐标不足进入 review</text>
+  <text x="1304" y="831" class="text gain-text">不把 pixel 值写成绝对物理量</text>
+
+  <line x1="1304" y1="849" x2="1562" y2="849" stroke="#e2e8f0"/>
+  <rect x="1304" y="862" width="50" height="18" rx="9" fill="#d97706"/>
+  <text x="1329" y="875" text-anchor="middle" class="tag-text">边界</text>
+  <text x="1368" y="875" class="text-sm boundary-text">多数仍为 x_real_y_pixel</text>
+  <text x="1304" y="899" class="text-sm">无 y 轴刻度：不报绝对强度、含量</text>
+  <text x="1304" y="921" class="text-sm">Rwp/GOF 需原始精修输出</text>
+
+  <!-- Production node 5 -->
+  <rect x="1622" y="550" width="290" height="466" rx="14" fill="#ffffff" stroke="#5eead4" filter="url(#shadow)"/>
+  <rect x="1622" y="550" width="290" height="42" rx="14" fill="#0f766e"/>
+  <rect x="1622" y="574" width="290" height="18" fill="#0f766e"/>
+  <text x="1638" y="577" class="node-title">5 · 产物、追溯与复核</text>
+
+  <rect x="1638" y="604" width="38" height="18" rx="9" fill="#e11d48"/>
+  <text x="1657" y="617" text-anchor="middle" class="tag-text">痛点</text>
+  <text x="1686" y="617" class="text pain-text">只给图片结果，过程无法追溯</text>
+  <text x="1638" y="640" class="text pain-text">降级或失败时容易被伪装成完整结论</text>
+
+  <rect x="1638" y="678" width="38" height="18" rx="9" fill="#2563eb"/>
+  <text x="1657" y="691" text-anchor="middle" class="tag-text">解法</text>
+  <text x="1686" y="691" class="text solution-text">JSON / CSV / XLSX / overlay</text>
+  <text x="1638" y="714" class="text solution-text">+ Trace + review_required + 降级原因</text>
+  <text x="1638" y="735" class="text solution-text">+ artifact hash + 鉴权下载与持久化</text>
+
+  <rect x="1638" y="774" width="38" height="18" rx="9" fill="#0f766e"/>
+  <text x="1657" y="787" text-anchor="middle" class="tag-text">收益</text>
+  <text x="1686" y="787" class="text gain-text">Test100：100/100 valid、0 errors</text>
+  <text x="1638" y="810" class="text gain-text">degraded 34 项显式标出</text>
+  <text x="1638" y="831" class="text gain-text">失败原因、坐标空间与来源可查</text>
+
+  <line x1="1638" y1="849" x2="1896" y2="849" stroke="#e2e8f0"/>
+  <rect x="1638" y="862" width="50" height="18" rx="9" fill="#d97706"/>
+  <text x="1663" y="875" text-anchor="middle" class="tag-text">边界</text>
+  <text x="1702" y="875" class="text-sm boundary-text">valid / 质量分是规则自检</text>
+  <text x="1638" y="899" class="text-sm">不等于准确率，也不是正确概率</text>
+  <text x="1638" y="921" class="text-sm">异常和冲突仍须人工复核</text>
+
+  <path d="M576 786 H612" class="flow-green"/>
+  <path d="M910 786 H946" class="flow-green"/>
+  <path d="M1244 786 H1280" class="flow-green"/>
+  <path d="M1578 786 H1614" class="flow-green"/>
+
+  <rect x="286" y="1028" width="1626" height="28" rx="14" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="1099" y="1047" text-anchor="middle" class="text-sm">当前前提：official_hybrid_enabled=false；所有收益均依赖固定数据、K 策略、冷缓存与对应 checkpoint，不跨实验拼成统一“准确率”</text>
+
+  <!-- Bottom boundary strip -->
+  <rect x="48" y="1086" width="1904" height="140" rx="22" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="70" y="1104" width="114" height="30" rx="15" fill="#b45309"/>
+  <text x="127" y="1124" text-anchor="middle" class="lane-title">统一边界</text>
+
+  <text x="214" y="1118" class="footer-title">复现状态</text>
+  <text x="214" y="1142" class="footer-text">当前是“官方 stage / schema 适配 + 项目替代引擎</text>
+  <text x="214" y="1164" class="footer-text">+ 生产编排”，不是官方 checkpoint 精确复现。</text>
+
+  <line x1="714" y1="1106" x2="714" y2="1182" stroke="#fcd34d"/>
+  <text x="748" y="1118" class="footer-title">指标口径</text>
+  <text x="748" y="1142" class="footer-text">每个数字对应明确的数据集、K 策略、坐标空间与阶段；</text>
+  <text x="748" y="1164" class="footer-text">冷缓存和热命中必须分开报告，历史结果不能外推。</text>
+
+  <line x1="1282" y1="1106" x2="1282" y2="1182" stroke="#fcd34d"/>
+  <text x="1316" y="1118" class="footer-title">对外表述</text>
+  <text x="1316" y="1142" class="footer-text">不得把替代链结果称为官方 checkpoint 复现，</text>
+  <text x="1316" y="1164" class="footer-text">也不能把不同口径的数字说成“超过官方 45.8%”。</text>
+
+  <text x="70" y="1206" class="text-sm">读图：两条链路均从左到右；纵向虚线表示逐阶段适配或替代。红色 = 上游缺口，绿色 = 生产收益，琥珀 = 许可与复现限制。</text>
 </svg>

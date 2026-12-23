@@ -19,11 +19,32 @@ Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库�
 
 ## 1. 快速开始
 
-这一节给出首次 clone 后在本机运行文本 Agent、网页版、命令版和核心工具的最短路径。完整视觉/曲线演示所需的模型包、OCR 与 Plottracer 环境见[第 7 节](#7-安装目录与模型资产)和[完整部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+这一节给出从干净 clone 到本机可用文本 Agent、网页版、命令版和核心工具的最短路径。先判断自己要运行的层级，不需要一开始就下载全部模型。完整模型清单、OCR 和 Plottracer 安装见[第 7 节](#7-安装目录与模型资产)和[完整部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-### 1.1 安装主环境
+### 1.1 运行前准备
 
-要求 Python 3.12+。完整 Agent 依赖包含 PyTorch，首次安装需要足够的磁盘和网络时间。
+先确认本机条件和要启用的能力：
+
+| 目标 | 需要准备 | 说明 |
+| --- | --- | --- |
+| 确定性工具 / 页面冒烟 | Python 3.12+、主环境、`config.json` | 不需要模型权重或 GPU；公式、结构、单位、本地 CIF、XRD 规则和 HTTP/MCP 可用；开放问答和完整视觉能力会明确标记为不可用 |
+| 文本 Agent | 主环境 + `chat` 模型 + `llama-server` 或 Ollama | 支持 CLI、网页 Chat、REST/SSE 和知识问答；不要求 OCR/Plottracer |
+| 完整图谱 / PDF 视觉演示 | `full_demo` 模型 + 私有 v2 模型包 + PaddleOCR + Plottracer | 推荐使用 NVIDIA CUDA GPU；CPU 可运行部分确定性后备链，但视觉模型会明显变慢或不可用 |
+| 本地文献语义检索 | 本地语料/索引 + `rag` 模型 | 可选；不准备时仍可使用 BM25 或明确返回“本地库未找到证据” |
+
+资源建议：
+
+- **磁盘**：不含模型的 Agent 主环境建议预留约 15 GiB；`full_demo` 的公开模型和私有 v2 包约 33 GiB，再加虚拟环境、OCR 缓存和运行产物，建议至少预留 50 GiB。
+- **内存 / GPU**：文本模型可用 `llama-server` 在 CPU 或 GPU 推理；完整视觉链路建议使用 CUDA GPU（24 GiB 显存级更稳妥），并在启动前运行 GPU 完整性探针。
+- **网络**：Python 依赖、公开模型和私有模型包首次准备时需要网络；模型和数据准备完成后，本地确定性工具与本地文件分析可在无外网环境运行。Materials Project 和在线文献检索只有在显式调用时才联网。
+- **目录边界**：`models/`、`data/`、`.venv/`、`training_runs/` 和 `config.json` 都不进入 Git；不要把它们提交到源码仓库。
+
+### 1.2 获取源码并安装主环境
+
+完整 Agent 依赖包含 PyTorch；首次安装需要下载较多软件包。
+
+> **Git 仓库中没有 `.venv/`、`.venv-paddle/`、`.venv-plottracer/`、`models/`、`data/`、`training_runs/`、`config.json` 或 `bundle/`。**
+> `git clone` 只得到源码、配置模板、依赖清单、资产清单、文档和测试。虚拟环境必须在本机创建；模型权重、OCR 缓存、文献库和运行数据库也必须单独准备。这是正常的发布方式，不代表仓库缺少生成这些文件的脚本。
 
 ```bash
 git clone https://github.com/qingzhouhh/Mat-AI.git
@@ -34,6 +55,9 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r deploy/requirements-agent.txt
 
+# 只有在使用 download_model_assets.py 下载模型时才需要
+python -m pip install -r deploy/requirements-model-download.txt
+
 cp config.example.json config.json
 chmod 600 config.json
 
@@ -41,15 +65,100 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 export PY="$MATERIAL_AGENT_PYTHON"
 ```
 
-### 1.2 启动对话模型
+### 1.3 选择并准备模型
 
-`scripts/local_stack.sh` 会启动 API、Worker、MCP、OCR 和 Plottracer，但**不会自动启动对话模型**。模型推理程序需要单独安装。
-
-使用 `llama-server` 时，在另一个终端执行（CPU 节点去掉 `-ngl 99`）：
+先把模型目录参数准备好。普通 clone 默认使用项目内 `models/`；如果 `models/` 是指向外部权重盘的安全软链接，下面的参数会自动显式声明外部目录，避免路径越界校验失败：
 
 ```bash
-llama-server \
-  -m /path/to/Qwen3-14B-Q4_K_M.gguf \
+MODEL_ARGS=()
+if [ -L models ]; then
+  MODEL_STORE="$(dirname "$(readlink -f models/Qwen3-14B-Q4_K_M.gguf)")"
+  MODEL_ARGS=(--external-models-dir "$MODEL_STORE")
+fi
+
+"$PY" scripts/download_model_assets.py \
+  --profile full_demo "${MODEL_ARGS[@]}" --dry-run --json
+```
+
+看到 `status=planned`、`already_present` 或 `unavailable` 后再按结果决定是否正式下载；`unavailable` 表示受许可证或授权边界限制，未取得私有包前不能把它当作已安装。`verify_model_assets.py` 会直接读取项目中的软链接，不需要这个参数。
+
+只运行确定性工具时可以跳过模型；要运行对话或完整图谱演示时，按需选择下面的一条主线（`full_demo` 已包含 `chat` 所需的 Qwen3-14B，不要重复下载）：
+
+```bash
+# 文本 Agent：从 Hugging Face 固定 revision 下载 Qwen3-14B
+hf auth login   # 仅私有模型包或受限速时需要；公开模型通常可匿名下载
+"$PY" scripts/download_model_assets.py \
+  --profile chat "${MODEL_ARGS[@]}" --json
+
+# 可选：本地文献 dense 检索与重排
+"$PY" scripts/download_model_assets.py \
+  --profile rag "${MODEL_ARGS[@]}" --json
+
+# 完整视觉演示：公开模型 + 私有 v2 项目模型包
+RELEASE_COMMIT="replace-with-verified-commit"
+"$PY" scripts/download_model_assets.py \
+  --profile full_demo "${MODEL_ARGS[@]}" \
+  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-revision "$RELEASE_COMMIT" \
+  --allow-missing --json
+
+# 若已拿到本地私有包，优先用本地 archive 安装，不依赖远端仓库权限
+"$PY" scripts/download_model_assets.py \
+  --profile full_demo "${MODEL_ARGS[@]}" \
+  --local-release-archive /path/to/Mat-AI-model-assets-v2.tar.gz \
+  --allow-missing --json
+```
+
+这里 `chat` 只需要 Qwen3-14B；`full_demo` 会同时准备 Qwen3-14B、Qwen3-VL-4B、Qwen2.5-VL-7B 以及 Axis/Legend、前景、实例路由、排序 JSON 和带隙模型。完整视觉链路还必须在单独的隔离环境中准备 PaddleOCR 与 Plottracer，不能只靠下载模型完成。模型来源和每个文件的作用见[第 7.3 节](#73-模型与外部服务总表)。
+
+下载或放入模型后做一次校验；`--allow-missing` 允许把缺少的授权资产报告出来，不会把缺失资产伪装成完成：
+
+```bash
+"$PY" scripts/verify_model_assets.py \
+  --profile full_demo --allow-missing --json
+```
+
+如果只使用确定性工具、没有模型服务或没有隔离 OCR 环境，可以先按 [1.6 节](#16-启动服务栈) 的降级方式启动；此时 `/ready` 会明确显示哪些能力不可用。
+
+### 1.4 准备数据
+
+**样例数据无需下载。** 仓库自带 4 个轻量样例，位于 [`examples/sample_data/`](examples/sample_data/README.md)：显微图、XRD 图、已标定峰位曲线和 Raman D/G 曲线。首次校验：
+
+```bash
+(cd examples/sample_data && sha256sum -c SHA256SUMS)
+```
+
+**自己的论文或文献库需要手动放入。** 仓库不会自动下载真实论文或实验数据：
+
+```bash
+mkdir -p data/papers
+cp /path/to/*.pdf data/papers/
+
+"$PY" scripts/pdf_to_text.py
+"$PY" scripts/extract_knowledge.py --rule-only
+"$PY" scripts/build_index.py
+```
+
+`--rule-only` 是纯确定性抽取，不依赖对话模型；如果已经启动对话模型，也可以去掉 `--rule-only` 使用混合抽取。已有 `.md`/`.txt` 语料时，把它们放入 `data/literature/` 后直接运行 `scripts/build_index.py`。如果使用 `rag` 模型，再生成 dense 索引：
+
+```bash
+"$PY" scripts/build_semantic_index.py
+```
+
+如果需要 Materials Project 查询或在线文献检索，再单独配置 `MATERIALS_PROJECT_API_KEY`：可写入当前 shell 环境变量，或写入被 `.gitignore` 排除的 `data/runtime/security.env`（权限 `600`）。不要把 Key 写入仓库、答案或日志；只做本地计算时不需要该 Key。`data/papers/`、`data/literature/` 和索引均不进入 Git。
+
+### 1.5 启动对话模型
+
+`scripts/local_stack.sh` 会启动 API、Worker、MCP、OCR 和 Plottracer，但**不会自动启动对话模型**。模型推理程序需要单独安装：`llama-server` 来自 llama.cpp，Ollama 从官网安装；不要把可执行程序放进 `models/`。模型后端的作用和下载源见[第 7.3 节](#73-模型与外部服务总表)。
+
+使用 `llama-server` 时，在另一个终端执行。`LLAMA_BIN` 可以是 PATH 中的 `llama-server`，也可以是本机 llama.cpp 的编译产物绝对路径（CPU 节点去掉 `-ngl 99`）：
+
+```bash
+export LLAMA_BIN="${LLAMA_BIN:-llama-server}"
+export MODEL_FILE="${MODEL_FILE:-$PWD/models/Qwen3-14B-Q4_K_M.gguf}"
+
+"$LLAMA_BIN" \
+  -m "$MODEL_FILE" \
   --host 127.0.0.1 --port 8080 \
   -c 8192 -b 1024 -ub 512 -ngl 99 \
   --cache-type-k q8_0 --cache-type-v q8_0 \
@@ -60,7 +169,7 @@ curl -fsS http://127.0.0.1:8080/health
 
 也可以安装 Ollama 后执行 `ollama pull qwen3:14b`，并把 `config.json` 的 backend 改为 `ollama`、端口改为 `11434`。不要把 `llama-server` 或 Ollama 可执行程序复制进 `models/`。
 
-### 1.3 启动服务栈
+### 1.6 启动服务栈
 
 ```bash
 ./scripts/local_stack.sh start local
@@ -68,16 +177,16 @@ curl -fsS http://127.0.0.1:8080/health
 curl -fsS http://127.0.0.1:8090/ready
 ```
 
-没有模型或完整视觉资产时，可以使用显式降级模式先验证确定性能力：
+没有模型、OCR 或 Plottracer 隔离环境时，可以使用显式降级模式先验证源码、API、MCP 和确定性工具：
 
 ```bash
 MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
   ./scripts/local_stack.sh start local
 ```
 
-降级模式下进程可以启动，但 `status` 可能返回 `partial`，表示部分能力没有就绪，不代表完整视觉演示已完成。
+降级模式下进程可以启动，但 `status` 的 `agent-readiness` 可能不是 `ready`，应结合 `/ready` 返回的 `capabilities` 判断；这表示完整视觉演示尚未完成，不代表确定性工具不能使用。GPU 不可用或显存探针失败时，保留 `CUDA_VISIBLE_DEVICES=''`，不要用进程存活冒充视觉能力可用。
 
-### 1.4 验收网页版、命令版与工具层
+### 1.7 验收网页版、命令版与工具层
 
 **网页版入口：**
 
@@ -88,7 +197,17 @@ http://127.0.0.1:8090/demo/tools  工具实验室
 http://127.0.0.1:8090/docs        OpenAPI
 ```
 
-**命令版入口：** `scripts/demo_cli.py` 会在本机进程内构建完整 `MaterialsAgent` 并检查模型服务是否就绪。它既支持一次性命令，也支持直接进入交互式会话；它不经过 FastAPI、SQLite Job 或 Worker。
+**基础验收（不下载模型也可先执行）：**
+
+```bash
+./scripts/local_stack.sh check-http
+"$PY" scripts/self_test.py
+curl -sS http://127.0.0.1:8090/ready
+```
+
+`check-http` 应列出 `7` 个 MCP Server、共 `41` 个工具；`self_test.py` 在没有模型时会验证 `not_trained` 降级边界。`scripts/check_agent_readiness.py` 是**完整环境**检查，包含本地索引、dense/RAG 模型、视觉模型和对话服务；缺少其中任一项时它返回非零是预期行为。
+
+**命令版入口：** `scripts/demo_cli.py` 会在本机进程内构建完整 `MaterialsAgent` 并检查模型服务是否就绪。它既支持一次性命令，也支持直接进入交互式会话；它不经过 FastAPI、SQLite Job 或 Worker。先完成 [1.5](#15-启动对话模型)，再运行：
 
 ```bash
 "$PY" scripts/demo_cli.py \
@@ -99,18 +218,17 @@ http://127.0.0.1:8090/docs        OpenAPI
 
 > 化学式建议使用标准大小写，例如 `NaCl`；`demo_cli.py` 会对常见材料写法做实体归一化。上面的 `--answer-mode auto` 会优先把材料组成/价态问题送入确定性解析，而不是直接让大模型自由回答。
 
-**MCP 工具层验收：**
+用仓库自带 XRD 样例验证图片链路（仍需模型服务就绪）：
 
 ```bash
-"$PY" scripts/check_mcp_stack.py --host 127.0.0.1
-"$PY" scripts/check_agent_readiness.py
+"$PY" scripts/demo_cli.py \
+  --question "分析这份图谱，提取曲线、峰值和可靠性。" \
+  --image examples/sample_data/02_xrd_pattern.png \
+  --answer-mode deterministic \
+  --json
 ```
 
-预期看到 `7` 个 MCP Server、共 `41` 个工具。完整视觉链路还需要 `full_demo` 模型资产、PaddleOCR 环境、Plottracer 环境和可选外部 MatCurvs 源码。
-
-### 1.5 轻量样例数据
-
-仓库自带 4 个可直接使用的轻量样例，位于 [`examples/sample_data/`](examples/sample_data/README.md)，包含显微图、XRD 图和两条合成已标定曲线。它们用于确认网页版文件选择、图型分析、曲线计算和 Artifact 下载链路，不需要私有模型或第三方论文数据。
+完整视觉链路还需要 `full_demo` 模型资产、PaddleOCR 环境、Plottracer 环境和可选外部 MatCurvs 源码；模型与环境的边界见第 7 节。
 
 ---
 
@@ -329,6 +447,19 @@ Codex / MCP Harness
 - **GPU 显存完整性检查失败**：视觉能力必须停用或降级，CPU 确定性工具不受影响；进程存活不等于 GPU 健康。
 - **证据冲突**：即使 Job 已完成，只要标签、曲线数、坐标或物理规则冲突，结果仍进入 `needs_review`，不能直接用于定量结论。
 
+常见能力的后备顺序可以按下面理解（实际执行结果以返回的 `source`、`fallback` 和 `degradation_reasons` 为准）：
+
+| 能力 | 主路径 | 失败后的后备路径 | 结果如何标注 |
+| --- | --- | --- | --- |
+| 文本 Agent | `llama-server` / Ollama | 确定性工具路径继续；纯开放问答返回 `model_unavailable` | `mode`、`source`、`error_code`；不伪造模型回答 |
+| 图谱曲线 | matcurvs 官方链路 / Plottracer | lite 轨迹、L1 前景或传统视觉、OCR/OpenCV 像素域提取 | `status=degraded/partial`、`source`、`fallback_used`、`coordinate_space` |
+| PDF 文档 | MinerU / Docling（显式请求时） | PyMuPDF 与规则提取；Figure/panel/曲线按可用性保留 | `partial`、保留页/图来源，缺失项不补写 |
+| 本地文献检索 | Qwen3-Embedding + BGE reranker | BM25-only；空库时返回无证据 | `source`、`degradation_reasons`、空结果原因 |
+| 本地带隙预测 | `band_gap_rf.pkl` + 元数据 | Materials Project 查询仍可用；预测缺失返回 `model_missing` / `not_trained` | `status`、`source`、模型元数据与误差说明 |
+| GPU 视觉推理 | CUDA/GPU | 受控转 CPU 或跳过依赖 GPU 的分支；确定性计算不受影响 | `inference_device`、CPU fallback 和 GPU 健康状态 |
+
+降级结果不一定意味着任务失败：它表示**当前答案的能力边界变小了**。例如只有像素坐标时，峰位可作为候选相对位置，不能换算成绝对结合能、绝对强度或定量相含量；只有 BM25 时，检索结果仍可读，但不能声称完成了 dense 语义召回。
+
 **关键边界：网页版/REST 中 Job 的 `succeeded` 不等于科学证据的 `ok`；命令版没有 Job，同样以结果中的 `status` 和 `review_required` 为准。** 调用方必须同时读取任务状态与结果中的 `status`、`coordinate_space`、`confidence`、`warnings`、`review_required` 与 `degradation_reasons`。
 
 常用状态字段：
@@ -354,7 +485,18 @@ Codex / MCP Harness
 | Worker 作业 | `agent/job_store.py` 的 JobPolicy | Job 租约、重新入队和最大尝试次数 |
 | MatCurvs 子进程 | `config.json` 的 `matcurvs.max_tries` | 官方 `run_chart.py` 子进程重试 |
 
-各层只重试明确可重试的短暂错误，不重试非法输入、无权限、确定性物理规则失败或已耗尽预算的任务。详细数值和验证命令见[降级策略、Max Try 与通讯策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
+这里的 `max_tries` / `max_attempts` 表示**总尝试次数**，不是“首次之外再重试 N 次”：
+
+| 配置/层 | 仓库默认或示例值 | 实际含义（按总次数计算） | 只对哪些情况生效 |
+| --- | --- | --- | --- |
+| `agent.max_tries` | 示例 `3` | 一次模型回答最多调用模型 3 次 | 超时、连接失败、暂不可用等瞬时错误；退避从 `1s` 指数增长，单次约封顶 `30s` 并带少量抖动 |
+| 单工具 ToolPolicy | 模型/只读类一般 `2`；确定性类一般 `1` | `2` 代表首次加一次重试，共两次调用 | 只读且类别为检索、属性、图像、文档、图表、视觉等，或显式幂等的写工具；默认只对 `model_failure` 重试 |
+| Worker JobPolicy | 例如图谱 `2`、`agent.chat` `1`、`document.extract` `2` | `matcurvs.extract` 最多入队执行 2 次；`agent.chat` 不做作业级重放 | 仅限该 operation 明确列出的错误类（如 `timeout`、`model_unavailable`），并受总截止时间约束 |
+| `matcurvs.max_tries` | 示例 `3`，`timeout_sec=300`，`backoff_sec=2` | 每个曲线数候选源调用上游 `run_chart.py` 最多 3 次 | 子进程超时、暂不可用、连接重置、OOM、CUDA error、被 kill 等；指数退避并带抖动 |
+
+例如一次图谱请求可能同时经过 Worker 作业、工具调用和 MatCurvs 子进程三层，但这不表示会无限重跑：每层只处理自己负责的短暂故障，非幂等写操作不会自动重放，达到 `max_attempts` 或总截止时间后会显式失败并保留错误原因。非法输入、路径越权、缺少必要字段、确定性物理规则失败、低置信冲突以及已经耗尽预算的任务都不会盲目重试。
+
+查看一次请求到底重试了几次，不要只看前端“正在分析”：网页/SSE 会显示 `attempt_count/max_attempts`，完整 Tool 结果带 `attempts`，Trace 还会记录 `error_code`、`retryable`、`retry_reason` 和 `fallback_tool`。完整参数表、计算方式和验证命令见[降级策略、Max Try 与通讯策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
 
 ### 5.4 通信方式与端口边界
 
@@ -367,6 +509,13 @@ Codex / MCP Harness
 | Worker → OCR / Plottracer | Unix domain socket | 复用常驻进程，减少重复加载和资源竞争 |
 | Agent → 本地模型 | HTTP | `llama-server:8080` 或 Ollama `11434` |
 | 外部数据 | 显式 HTTPS | Materials Project、在线开放文献等仅在明确调用时联网 |
+
+通讯的实际行为：
+
+- **网页任务进度**：本机和普通域名优先连接 `GET /v1/jobs/{job_id}/events` 的 SSE 事件流；连接超时 `6s`、空闲超时 `45s`，流中断或事件不完整时会转 HTTP 状态轮询。`*.tunnelmole.net` 这类公网隧道默认直接优先轮询，轮询间隔 `2s`，遇到网络/5xx/429 等瞬态错误时逐次退避，连续失败达到 `24` 次后报错，但后台 Job 仍可恢复；`401/403/404` 不会重试或降级。
+- **Agent 调用工具**：`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSPORT=auto`，先走 MCP Streamable HTTP JSON-RPC；失败时只对只读且非共享的 Server 回退 `inprocess`。默认共享服务为 `materials-literature,matcurvs`，它们不回退到 Worker 内加载模型；`mcp_http` 可强制 HTTP，`inprocess` 仅适合测试和本地脚本。写工具不会自动走回退路径。
+- **模型调用**：API/Worker 通过 HTTP 访问 `llama-server`（默认 `127.0.0.1:8080`）或 Ollama（默认 `11434`）。模型请求由 `agent.max_tries` 控制重试；模型不可用不影响确定性工具。
+- **常驻 OCR/Plottracer**：通过本机 Unix socket（`data/runtime/*.sock`）通信，不占 TCP 端口；服务不可用时按工具降级链继续，而不是把 socket 连接错误伪装成分析成功。
 
 `local` 模式使用仅回环的 `8090` 免鉴权入口；`dual` 模式同时启动本机 `8090` 和必须鉴权的 `8091` 入口。`8103-8109` 默认只监听回环地址，不应直接暴露到公网。
 
@@ -416,7 +565,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 | `.venv/` | 主 Agent、API、Worker、MCP 的 Python 3.12+ 环境 | 安装 `deploy/requirements-agent.txt` | 否 |
 | `.venv-paddle/` | PaddleOCR/PP-OCRv5 隔离环境 | Python 3.12，见部署指南 | 否 |
 | `.venv-plottracer/` | Plottracer + RapidOCR 隔离环境 | Linux + Python 3.14，见部署指南 | 否 |
-| `models/` | 对话 GGUF、视觉 VLM、Axis/Legend、项目 checkpoint | Hugging Face、授权模型包、Release 或对象存储 | 否 |
+| `models/` | 对话 GGUF、视觉 VLM、Axis/Legend、前景/实例/带隙模型 | Hugging Face 公开模型、私有模型包或对象存储 | 否 |
 | `training_runs/` | 可选的原始训练归档与 checkpoint 回退路径 | 只有取得项目训练归档时准备 | 否 |
 | `data/cache/paddlex/` | PaddleOCR PP-OCRv5 推理缓存 | 首次联网下载或离线预置 | 否 |
 | `data/literature/`、`data/index.json` | 本地静态语料与 BM25 索引 | 放入真实语料后运行 `scripts/build_index.py` | 否 |
@@ -433,7 +582,7 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 | Profile | 用途 | 典型资产 |
 | --- | --- | --- |
 | `chat` | 文本规划与问答 | Qwen3-14B GGUF |
-| `full_demo` | 完整视觉/图谱演示 | Qwen3-VL、Qwen2.5-VL、Axis/Legend YOLO、前景与实例模型 |
+| `full_demo` | 完整演示：视觉、图谱、PDF 与本地材料属性预测 | Qwen3-VL、Qwen2.5-VL、Axis/Legend、前景/实例模型、两个 JSON 线性模型、band-gap 随机森林 |
 | `rag` | 可选 dense 检索与重排 | Qwen3-Embedding、BGE reranker |
 
 ```bash
@@ -446,58 +595,173 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 
 `ok=true` 只表示清单中的路径、大小和已登记哈希通过，不代表 GPU 显存健康、许可证允许再分发或模型精度。完整规则见[模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md)。
 
-### 7.3 下载模型资产
+### 7.3 模型与外部服务总表
 
-下载器把“公开上游模型”和“项目自有模型包”分开处理。公开上游模型直接按 manifest 中的固定 commit 拉取；项目训练 checkpoint 从私有 Hugging Face 仓库 `qingzhouhh/Mat-AI-model-assets` 拉取，初始保持私有，完成许可证、来源和文件校验后才可改为公开。下载器不会把缺失或未授权的资产伪装成可用状态。
+机器可读的唯一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)。下表区分四类资产：
+
+- **公开上游模型**：从 Hugging Face 固定 revision 下载，体积大且上游会独立版本化，不重复放入项目包。
+- **私有模型包**：`qingzhouhh/Mat-AI-model-assets` 中的 `bundle/Mat-AI-model-assets-v2.tar.gz`，默认保持私有；包含项目模型以及许可证仍为 `UNVERIFIED` 的 Axis/Legend。
+- **可选运行组件**：OCR、曲线追踪和 PDF 解析程序，由隔离 Python 环境或系统安装，不进入模型包。
+- **默认不联网的数据源**：Materials Project 和在线文献只在显式调用时访问网络；本地文献检索只查本机静态快照。
+
+> 仓库没有 `.jsonl` 形式的运行时模型；本地可见的 `.jsonl` 是数据、伪标签或训练清单，不会被当作推理模型加载。两个小型线性模型实际是 JSON 文件（`data/models/*.json`），`band_gap_meta.json` 是带隙模型元数据；三者都按版本化模型资产校验。
+
+#### 7.3.1 模型与运行组件
+
+下表不只列“模型名称”，还把每个模型放回生产链路。`输入 → 输出`描述算法边界：视觉模型输出的是候选分类或计数，不会绕过 OCR、追踪、坐标标定和质量门禁直接变成最终科研结论。
+
+| 模型/运行组件 | 任务 | 输入 → 输出 | 在生产链路中的作用 | 对应入口/配置 | 下载源或发布方式 | 缺失或失败时 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Qwen3-14B Q4_K_M** `Qwen3-14B-Q4_K_M.gguf` | 任务规划、材料问答和答案组织 | 用户问题、对话历史、文献/工具证据 → 自然语言答案或工具计划 | Agent Core 的语义规划与解释层；确定性计算、峰位、单位和数据库值仍由工具提供 | Agent Core、CLI、`POST /v1/chat`、`llama-server` | [Hugging Face · Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF)；固定 revision，不进入私有包 | 纯开放问答返回 `model_unavailable`；图片/PDF/结构/单位/XRD 等确定性路径继续 |
+| **Qwen3-VL-4B-Instruct** | 面板与图型分类、曲线计数第二意见、图谱语义复核 | 图谱或 panel 裁剪图 + 分类/计数提示 → 类别、计数候选或文字说明 | 给 `classify_chart_panel` 和 `count_chart_curves_consensus` 提供第二视觉意见；计数仍需共识与追踪门禁 | `classify_chart_panel`、`count_chart_curves_consensus`、`process_pdf_chart_workflow`；`panel_classifier_model` / `count_verifier_model` | [Hugging Face · Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)；固定 revision | 对应 VLM 阶段标记不可用，使用 CV/确定性计数或复核，不伪造 VLM 结果 |
+| **Qwen2.5-VL-7B-Instruct** | 主曲线计数与视觉一致性判断 | 图片或裁剪图 + 计数提示 → 曲线数候选、文本判断 | `count_chart_curves` 的主视觉计数来源，也可作为共识计数的主模型或 PDF 曲线工作流输入 | `count_chart_curves`、`count_chart_curves_consensus`、`extract_pdf_figure_curves`；`count_primary_model` | [Hugging Face · Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)；固定 revision | 回退缓存、silhouette/CV 或其它已登记候选；K 冲突时要求复核 |
+| **Qwen3-Embedding-0.6B** | 本地文献语义向量化 | 查询文本、文献片段 → dense embedding 向量 | 生成/查询本地语义索引，供 BM25 + dense 召回和 RRF 融合；不直接生成科学结论 | `search_literature_tool`、`scripts/build_semantic_index.py`；`retrieval.embedding_model` | [Hugging Face · Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)；可选公开模型 | 回退 `bm25_only`，结果保留检索来源并标明未使用 dense |
+| **BAAI/bge-reranker-v2-m3** | 文献候选重排 | 查询 + top-k 候选片段 → 相关性分数、重排顺序 | 在召回/融合后做 cross-encoder 精排，提升有限上下文的证据密度 | `search_literature_tool`；`retrieval.reranker_model` | [Hugging Face · bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3)；可选公开模型 | 保留召回顺序并记录 reranker 缺失，不阻断 BM25/dense 检索 |
+| **Axis YOLO** `axisLine.pt` / `axis_yolo11_best.pt` | 绘图区与坐标轴检测 | 图谱图像 → 坐标轴/绘图区候选框、类别与置信度 | 为 OCR 裁切、坐标标定和区域隔离提供候选框；框本身不是刻度值 | `extract_curves`、`extract_curves_precision`、`count_chart_curves_cv`；`matcurvs.axis_checkpoint` | MatCurvs 上游权重，进入**私有 v2 包**；许可证 `UNVERIFIED` | 回退整图 OCR、局部绘图区探测和规则定位；坐标标定降级或标记复核 |
+| **Legend YOLO** `legend.pt` / `legend_yolo11_best.pt` | 图例区域检测 | 图谱图像 → 图例框、置信度 | 裁出图例区域供 OCR 读取标签，再与曲线颜色/顺序绑定；不直接输出标签文本 | `extract_curves`、`extract_curves_precision`、PDF 曲线工作流；`matcurvs.legend_checkpoint` | 同上，**私有 v2 包**成员；许可证 `UNVERIFIED` | 图例绑定保持未确认（`legend binding unconfirmed`），结果需复核 |
+| **Foreground hybrid** `mask2foremer_l1_q12_d3_h256_best.pt` | 曲线墨迹前景分割 | 归一化绘图区 RGB 图像 → 像素级前景概率/二值 mask | 为受保护的 hybrid/L1 曲线候选、墨迹分离和缺失区域救援提供前景；隶属曲线追踪，不直接输出峰或物相 | `extract_curves`、`extract_curves_precision`；`matcurvs.foreground_checkpoint`；示例中 `official_hybrid_enabled=false` | 项目训练 checkpoint，**私有 v2 包**；许可证 `UNVERIFIED` | 走 Plottracer、lite、传统视觉或 OCR/OpenCV；结果保留 `source` 和降级原因 |
+| **Instance router** `instance_router_best.pt` | 实例可分离性判断与候选路由 | 绘图区图像 + 候选曲线数 K + 前景阈值 → query 前景概率、归一化像素 embedding、K 个候选 polyline、置信/元数据 | 在配置启用时生成实例候选，与 Plottracer/基线候选按 ink support、K 一致性和 margin 比较；不能绕过门禁 | `extract_curves`、`extract_curves_precision`；`instance_router_enabled`、`instance_router_checkpoint` | 项目训练 checkpoint，**私有 v2 包**；许可证 `UNVERIFIED` | 保留基线候选；异常写入路由错误并继续；示例配置为 `true`，代码内建默认值为 `false`，以实际配置为准 |
+| **Evidence fusion ranker v3** `evidence_fusion_ranker_v3.json` | 候选轨迹证据融合排序 | 候选特征（覆盖、跨度、文字/图例冲突、间隙、墨迹解释率等）→ 0～1 质量分和排序 | 在启用 `use_evidence_ranker=true` 时，对多个候选轨迹做确定性加权排序；不是生成新轨迹 | `extract_curves`、PDF 曲线工作流；`matcurvs.use_evidence_ranker`、`evidence_ranker_model` | 项目小型 JSON 模型，**私有 v2 包**成员；示例配置默认关闭 | 使用内置确定性规则权重；不会因为模型缺失停止曲线提取 |
+| **Curve connection scorer v1** `curve_connection_scorer_v1.json` | 轨迹连接评分 | 相邻候选端点/轨迹的颜色、间隙、方向、曲率、宽度和重叠特征 → 0～1 连接分数 | 为跨列、遮挡、交叉和相切区域的连接决策提供概率，辅助轨迹分配；不等于独立曲线数 | `extract_curves`、`extract_curves_precision`；`matcurvs.curve_connection_scorer_model` | 项目小型 JSON 模型，**私有 v2 包**成员 | 使用内置默认连接权重；仍保留不确定性和复核提示 |
+| **Band-gap Random Forest** `band_gap_rf.pkl` + `band_gap_meta.json` | 本地带隙近似预测 | 化学式解析出的 11 维成分统计特征 → 带隙预测值、单位、R²/MAE 和模型元数据 | `predict_property_tool` 的快速本地预测；不替代 Materials Project 真值，也不代表可合成 | `predict_property_tool`、`mcp_servers/property.py`；`models/band_gap_*` | 以 [materials-bandgap-prediction](https://huggingface.co/datasets/vinven7/materials-bandgap-prediction) 数据训练；模型与元数据进入**私有 v2 包** | 返回 `not_trained` 或 `model_missing`；Materials Project 查询仍可用 |
+| **PaddleOCR PP-OCRv5** `server_det` / `server_rec` | 图谱刻度、标题、图例和注释 OCR | 图像或 ROI → 文本检测框、识别文字、OCR 置信度 | 为 x/y 轴标定、图例角色绑定和峰标注提取真实文字证据；OCR 文本仍须经规则校验 | 常驻 OCR 服务（`data/runtime/ocr-paddle.sock`）→ `extract_curves`、PDF 工作流；`.venv-paddle/` | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)；[PP-OCRv5 det](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det) / [rec](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec)；缓存 `data/cache/paddlex/` | 尝试 RapidOCR 或保守的规则/Tick 后备；无法确认的轴、标签保持未标定或 `needs_review` |
+| **RapidOCR** | 轻量 OCR 后备 | 图像或 ROI → 文本框、文本、置信度 | PaddleOCR 不可用、超时或小注释漏检时的第二 OCR 来源，特别适合常驻进程的轻量恢复 | `scripts/rapid_ocr_json.py`；`.venv-plottracer/` | [RapidOCR](https://github.com/RapidAI/RapidOCR)；[SWHL/RapidOCR](https://huggingface.co/SWHL/RapidOCR) | 继续走启发式刻度检测；若仍失败则保留像素坐标并降低质量标记 |
+| **Plottracer 0.2.0** | 曲线几何追踪与坐标回映 | 图谱图像或绘图区 → 坐标轴/曲线折线、像素点和追踪元数据 | 常驻的几何追踪主链/后备引擎之一；把像素点交给坐标标定与后续证据融合 | 常驻服务/CLI（`data/runtime/plottracer.sock`、`.venv-plottracer/`）；`extract_curves`、PDF 工作流 | [PyPI · plottracer](https://pypi.org/project/plottracer/)；Linux + Python 3.14 | 走 matcurvs lite、前景/实例候选或 OpenCV 像素域提取；结果标注来源 |
+| **MinerU（可选）** | 复杂 PDF 版面解析 | PDF → 页面正文、版面块、图片/表格和页码结构 | 论文正文与 Figure/panel 定位的高精度可选后端；结果仍保留页码和来源 | `extract_pdf_document_mineru`、`process_paper`；`.venv-mineru/` | [MinerU](https://github.com/opendatalab/MinerU) 独立环境 | 回退 PyMuPDF/规则解析；部分页面或 Figure 失败保留 `partial` |
+| **Docling（可选）** | 结构化文档解析 | PDF → Markdown、版面块、表格和图片引用 | 另一种 PDF 结构化后端，适合提取章节、表格与图表上下文 | `extract_pdf_document_docling`、`process_paper`；`.venv-docling/` | [Docling](https://github.com/docling-project/docling) 独立环境 | 回退本地规则解析；不补写不存在的页、图或数值 |
+| **nomic-embed-text（可选）** | Ollama 文本嵌入 | 文本批次 → embedding 向量 | 只在 Ollama 后端调用 `/api/embed`；主文献语义索引仍使用 Qwen3-Embedding，`llama-server` 路径使用本地哈希嵌入 | `agent/ollama.py::embed` / `embed_many`；`ollama.embed_model` | [Ollama · nomic-embed-text](https://ollama.com/library/nomic-embed-text) | Ollama embedding 失败时返回明确错误；不冒充 dense 索引已就绪 |
+
+生产链路可以概括为三层：**模型/运行组件层**（上表）→ **工具与证据层**（Axis/OCR、前景、Plottracer、曲线数/峰位、PDF、材料和文献工具）→ **结果契约层**（`status`、`source`、`fallback`、`coordinate_space`、`confidence`、`review_required`、`degradation_reasons` 和 artifact）。模型只负责它擅长的语义或像素任务；没有模型证据时，系统宁可返回 `degraded` / `needs_review`，也不会编造峰位、坐标或物相。
+
+**私有 v2 包的 8 个成员**：`models/axisLine.pt`、`models/legend.pt`、`models/mask2foremer_l1_q12_d3_h256_best.pt`、`models/instance_router_best.pt`、`data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json`、`models/band_gap_rf.pkl`、`models/band_gap_meta.json`。Axis/Legend 与其他 `UNVERIFIED` 资产只允许在私有仓库中流转；必须完成许可证、训练谱系和再分发审查后才能公开。
+
+本机若还留有 `Qwen3-4B-Q4_K_M.gguf`、`qwen2.5-1.5b-instruct-q4_k_m.gguf`、`dots.mocr-svg/` 或 `OllamaSetup.exe` 等实验资产，当前生产代码不引用它们，因此不写入 manifest，也不打入模型包。
+
+#### 7.3.2 外部 API、本地模型服务与工具边界
+
+| 服务/API | 官方地址 | 认证或配置 | 在 Agent 中的功能 | 对应 Skill | 对应工具/入口 | 网络边界 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **llama-server** | `http://127.0.0.1:8080` | 默认无 Key；`config.json` 的 `ollama.base_url` | OpenAI-compatible 对话与规划推理 | 全部 Agent 任务 | Agent Core、CLI、`POST /v1/chat` | 仅本机回环，不把数据发送到第三方 |
+| **Ollama（可选）** | `http://127.0.0.1:11434` | 默认无 Key；`backend=ollama` | `/api/chat`、`/api/tags`、`/api/embed` | 全部 Agent 任务 | Agent Core、CLI | 仅本机回环 |
+| **Materials Project REST v2** | `https://api.materialsproject.org/materials/summary/` | 必需 `MATERIALS_PROJECT_API_KEY`；可用 `MATERIALS_PROJECT_API_URL` 覆盖地址 | 按 mp-id/化学式查询、条件筛选、多性质矩阵对比 | 材料发现与材料档案 | `discover_materials`、`compare_materials`；`predict_xrd_peaks` 仅在显式传入 mp-id 时使用 | 显式调用才联网；结果记录来源与缓存状态 |
+| **OpenAlex** | `https://api.openalex.org/works` | 无 Key | 在线开放文献检索 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索；按 provider 隔离 |
+| **Crossref** | `https://api.crossref.org/works` | 无 Key | DOI/元数据检索与交叉验证 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索 |
+| **arXiv** | `https://export.arxiv.org/api/query` | 无 Key | 预印本检索 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索 |
+| **Europe PMC** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search` | 无 Key | 生命科学与交叉领域文献检索 | 文献证据与材料问答 | `search_online_literature` | 仅显式在线检索 |
+| **Hugging Face Hub** | `https://huggingface.co` | 公开模型下载无需 Key；私有包需 `hf auth login` | 下载公开上游模型、上传/下载私有项目模型包 | 部署与资产管理，不是科研 Skill | `scripts/download_model_assets.py`、`scripts/upload_model_assets.py` | 上传只允许官方域名；`HF_ENDPOINT=https://hf-mirror.com` 只用于匿名公开下载，不传 token |
+
+默认行为补充：
+
+- `search_literature_tool` 只读取 Agent 服务器本地静态快照，不联网，也不代表实时最新；只有 `search_online_literature` 会访问上面四个在线文献源。
+- `MATERIALS_PROJECT_API_KEY` 只写入本机环境变量、`config.json` 或受控的 `data/runtime/security.env`，不写入仓库、日志或回答。
+- 本地 CIF 库默认优先读取内置或 `agent/resources/xrd/cif/`、`data/cif_library/` 的已审核相。`agent/cif_library.py` 来源登记中包含 COD、AFLOW、OQMD、JARVIS-DFT、Materials Project 和 ICSD，但默认不联网抓取；其中 MP 需要 Key，ICSD 是未内置的订阅源。
+
+### 7.4 下载模型资产
+
+下载器把“公开上游模型”和“私有项目模型包”分开处理。公开上游 Qwen/BGE 模型直接按 manifest 中的固定 commit 拉取，不重复打包上传；私有 v2 包包含 Axis/Legend、前景/实例 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据，共 8 个文件，从私有 Hugging Face 仓库 `qingzhouhh/Mat-AI-model-assets` 一次下载，完成压缩包与成员校验后再安装。下载器不会把缺失或未授权的资产伪装成可用状态。
+
+维护者需先完成 `--execute` 上传并在干净部署机复验私有仓库；若尚未完成这一步，请使用本地包配合 `--local-release-archive`。
+
+普通项目目录部署可直接运行下面命令。如果 `models/` 或单个权重文件是指向外部盘的软链接，下载器需要显式指定真实物理目录；否则软链接会被安全的越界保护拒绝。
 
 ```bash
+MODEL_ARGS=()
+if [ -L models ]; then
+  MODEL_STORE="$(dirname "$(readlink -f models/Qwen3-14B-Q4_K_M.gguf)")"
+  MODEL_ARGS=(--external-models-dir "$MODEL_STORE")
+fi
+
 "$PY" -m pip install -r deploy/requirements-model-download.txt
 
 # 只预览将下载的资产
 "$PY" scripts/download_model_assets.py \
-  --profile full_demo --dry-run --json
+  --profile full_demo "${MODEL_ARGS[@]}" --dry-run --json
 
 # 下载文本对话资产；统一使用 Hugging Face 令牌登录，不把令牌写进命令或仓库
 hf auth login
-"$PY" scripts/download_model_assets.py --profile chat --json
+"$PY" scripts/download_model_assets.py \
+  --profile chat "${MODEL_ARGS[@]}" --json
 
 # 完整演示：公开模型 + 私有项目模型包；<commit> 使用私有仓库已核验的提交号
 "$PY" scripts/download_model_assets.py \
-  --profile full_demo \
+  --profile full_demo "${MODEL_ARGS[@]}" \
   --release-repo qingzhouhh/Mat-AI-model-assets \
   --release-revision <commit> \
   --allow-missing \
   --json
 
-# 离线校验或复制已经准备好的授权模型包
+# 推荐：直接从本地 tar.gz 项目模型包安装（v2 包内为 8 个私有发布资产）
 "$PY" scripts/download_model_assets.py \
-  --profile full_demo \
+  --profile full_demo "${MODEL_ARGS[@]}" \
+  --local-release-archive /path/to/Mat-AI-model-assets-v2.tar.gz \
+  --allow-missing --verify-hash --json
+
+# 人工展开并核对过的私有发布目录；仍需逐个核对 manifest 路径与哈希
+"$PY" scripts/download_model_assets.py \
+  --profile full_demo "${MODEL_ARGS[@]}" \
   --local-release-dir /path/to/release-package \
-  --allow-missing --json
+  --allow-missing --verify-hash --json
 ```
 
-`--profile full_demo` 会明确报告尚不能下载的 Axis/Legend 权重；这些权重只有在确认上游再分发许可后，才应加入独立本地发布目录。`--force` 只有在确认需要替换损坏文件时才使用，下载内容会先写入临时目录，通过大小与已登记 SHA-256 校验后再替换目标。
+公开模型下载如无法连接 `huggingface.co`，可临时使用 `HF_ENDPOINT=https://hf-mirror.com`；该镜像只用于下载，不用于登录、私有包或上传，也不要把 token 发给镜像。轴/图例权重若没有获得许可，只能保留在本机或私有模型仓库，不得提交到源码仓库或公开模型仓库。`--force` 只有在确认需要替换损坏文件时才使用；远端项目包会先按 `SHA256SUMS` 校验压缩包，再拒绝路径穿越、链接和重复 member，解压后逐个核对 manifest 的大小与 SHA-256，全部通过才替换目标。
 
-### 7.4 完整视觉/PDF 演示的额外依赖
+`--local-release-archive` 只替代私有 v2 包的远端下载；如果同一个 profile 里的公开上游模型尚未安装，下载器仍会按 manifest 从 Hugging Face 获取。完全离线部署时，应先预置公开模型及其缓存，或使用只包含私有资产的清单执行本地安装。
+
+manifest 批准的私有发布资产可先预演、再批量上传；上传前需在本机能访问官方 Hugging Face 端点并完成 `hf auth login`：
+
+```bash
+"$PY" scripts/upload_model_assets.py "${MODEL_ARGS[@]}" --dry-run --json
+hf auth login
+hf auth whoami
+"$PY" scripts/upload_model_assets.py "${MODEL_ARGS[@]}" --execute --json
+```
+
+`MODEL_ARGS` 只映射 manifest 中的 `models/` 路径；`data/models/`、`training_runs/` 等仍留在项目根目录。上传前可以先用 `readlink -f models/axisLine.pt` 核对实际文件位置。
+
+脚本只选择 manifest 中私有包的 8 个成员，把它们打成确定性 `tar.gz` 后与 `MODEL_CARD.md`、`LICENSE_AND_PROVENANCE.md`、`RELEASE_MANIFEST.json`、`README.md` 和 `SHA256SUMS` 作为一个 commit 上传；不上传公开 Qwen/BGE 模型或实验 runs，并强制保持仓库私有。使用 `--bundle-output bundle/Mat-AI-model-assets-v2.tar.gz` 可在不上传时先生成同一个压缩包做离线验收。`hf_R****` 这类脱敏文本不能用于登录，也不要向下载镜像发送 token。完整排查步骤见[模型资产与发布说明](docs/MODEL_ASSETS_AND_RELEASE_CN.md#33-hugging-face-登录与网络排查)。
+
+如果已经从 Hugging Face 或其他渠道下载了 `Mat-AI-model-assets-v2.tar.gz`（也可能命名为 `mat-ai-models-v2.tar.gz`），需要手动上传到私有模型仓库或安装到服务器，按[模型包手动上传与安装说明](docs/MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md)逐步操作；其中包含 8 个模型的用途、输入输出、SHA-256 和网页上传路径要求。
+
+### 7.5 完整视觉/PDF 演示的额外依赖
 
 核心源码和确定性工具可以只靠主环境运行；完整视觉与曲线演示还需要：
 
-1. `full_demo` 模型资产（对话、视觉、Axis/Legend 和曲线追踪模型）。
-2. PaddleOCR 隔离环境 `.venv-paddle/`。
-3. Plottracer + RapidOCR 隔离环境 `.venv-plottracer/`。
-4. 可选的 `matcurvs_repo/` 上游源码 checkout（用于对照和完整链路）。
-5. 可选的本地文献语料与 `data/index.json` 索引。
+1. 主环境 `.venv/`（不在 Git 中，由 Python 3.12+ 在仓库根目录创建）。
+2. `full_demo` 模型资产（对话、视觉、Axis/Legend、前景/实例、JSON 线性模型和 band-gap 模型）。
+3. PaddleOCR 隔离环境 `.venv-paddle/`（不在 Git 中）。
+4. Plottracer + RapidOCR 隔离环境 `.venv-plottracer/`（不在 Git 中；需要 Python 3.14）。
+5. 可选的 `matcurvs_repo/` 上游源码 checkout（用于对照和完整上游链路）。
+6. 可选的本地文献语料与 `data/index.json` 索引（不在 Git 中）。
 
 具体安装步骤、环境变量和降级模式见[操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-### 7.5 可复现边界
+### 7.6 可复现边界
 
-| 层级 | 仅凭 Git clone 能否复现 | 说明 |
-| --- | --- | --- |
-| 源码、API、MCP 接口、确定性算法和降级行为 | 可以 | 安装依赖、复制 `config.json` 后可运行；缺模型时显式标记状态 |
-| 对话模型行为 | 下载固定版本模型并运行推理程序 | `download_model_assets.py` 可从固定上游 revision 拉取；仓库不提交权重 |
-| 完整视觉/曲线演示 | 需要公开上游模型、项目模型包、OCR/Plottracer 和外部源码 | 项目 checkpoint 从私有模型包取得；Axis/Legend 与官方 MatCurvs 权重需确认授权 |
-| 权重级 bit-exact 复现 | 固定上游 revision 和项目模型包提交号后可以 | 需要核对 `SHA256SUMS`；目录型上游模型由 Hugging Face commit ID 保证内容一致性 |
+**结论先说清：** 公开 Git 仓库可以复现源码、接口、配置、资产清单、依赖、测试和确定性算法；它不是“权重和环境的镜像包”。直接 `git clone` 后不会出现 `.venv/`，也不会自动出现模型或运行数据。按下表补齐后，源码和公开模型链路可以按 README 复现；完整视觉/曲线结果还取决于是否能取得授权模型包。
+
+| 资产/层级 | Git 中是否包含 | `git clone` 后需要做什么 | 复现范围与边界 |
+| --- | --- | --- | --- |
+| 源码、API、MCP 接口、确定性算法、降级和重试逻辑 | 是 | 创建 `.venv`，安装 requirements，复制 `config.json` | 可复现；无需模型即可运行确定性工具和接口验收 |
+| 主环境 `.venv/` | **否** | `python3.12 -m venv .venv` 并安装 `deploy/requirements-agent.txt` | 虚拟环境不进 Git，必须在使用者的机器创建 |
+| OCR / Plottracer 隔离环境 | **否** | 分别创建 `.venv-paddle/`、`.venv-plottracer/`，按操作指南安装 | 缺失时对应能力 `unavailable` 或降级 |
+| `config.json`、运行数据库、日志和输出 | **否** | 复制 `config.example.json`，按本机路径修改 | 避免把本机路径、Key 或用户数据提交到仓库 |
+| 公开上游模型（Qwen3-14B、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker） | **否** | 使用 `scripts/download_model_assets.py` 固定 revision 下载，或自行放入 `models/` | 有网络和磁盘即可复现公开模型行为；版本需固定 |
+| 私有 v2 模型包（Axis/Legend、foreground、instance router、两个 JSON 模型、band-gap） | **否** | 先取得授权包，再用 `--local-release-archive` 安装；或完成私有仓库上传后用固定 commit 下载 | 当前仓库不包含这些权重；未取得授权时不能宣称复现完整视觉精度，只能走已标注的降级路径 |
+| 官方 MatCurvs 未发布 checkpoint（如论文版 foreground/subfigure） | **否** | 只能按上游授权和发布状态单独取得 | 官方上游是 code-only；项目提供的是自己的适配层和替代 checkpoint，不能声称等价于官方权重 |
+| 训练数据、合成标签、`training_runs/` 和重新训练 | **否** | 需另行取得数据、标注和训练归档，并按训练脚本配置 | 不能仅凭 Git clone 完整重训；公开仓库只提供训练/校验代码和模型发布边界 |
+
+首次 clone 后可用下面的命令确认自己处在哪一层：
+
+```bash
+test -x .venv/bin/python || echo '主环境尚未创建，请回到 1.2 节'
+"$PY" scripts/verify_model_assets.py --profile full_demo --allow-missing --json
+./scripts/local_stack.sh status || true
+# 启动服务后，再验证 MCP 与 HTTP 就绪：
+# "$PY" scripts/check_mcp_stack.py --host 127.0.0.1
+# curl -fsS http://127.0.0.1:8090/ready
+```
+
+`verify_model_assets.py` 的 `missing` 表示资产尚未安装，不等于脚本失败；`bundle/Mat-AI-model-assets-v2.tar.gz` 是本机构建物且被 `.gitignore` 忽略。只有在干净部署机上完成下载、SHA-256、加载和推理验收后，才能把“完整演示已复现”作为结论。
 
 ---
 

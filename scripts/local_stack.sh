@@ -5,7 +5,23 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # 让 config.json 中的相对路径和 Worker/MCP 子进程始终以项目根目录为工作目录，
 # 这样从任意目录调用脚本或把仓库克隆到其他路径都能得到一致结果。
 cd "$ROOT"
-PYTHON="${MATERIAL_AGENT_PYTHON:-$ROOT/.venv/bin/python}"
+ACTION="${1:-start}"
+REQUESTED_MODE="${2:-local}"
+# A checkout does not contain .venv.  Resolve an explicit interpreter first,
+# then a local .venv, a previously recorded runtime, or the interpreter used by
+# an already-running project service.  Runtime dependencies are verified
+# before starting the stack so a bare system Python fails with a clear message.
+# shellcheck source=scripts/lib_runtime_python.sh
+source "$ROOT/scripts/lib_runtime_python.sh"
+require_runtime_deps=1
+case "$ACTION" in
+  status|stop) require_runtime_deps=0 ;;
+esac
+PYTHON="$(mat_ai_resolve_python "$ROOT" "$require_runtime_deps")"
+if [[ "$require_runtime_deps" == "1" ]]; then
+  mkdir -p "$ROOT/data/runtime"
+  printf '%s\n' "$PYTHON" >"$ROOT/data/runtime/python.path"
+fi
 PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-$ROOT/.venv-paddle/bin/python}"
 PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-$ROOT/.venv-plottracer/bin/python}"
 PLOTTRACER_CPUS="${MATERIAL_AGENT_PLOTTRACER_CPUS:-0-3}"
@@ -499,9 +515,6 @@ stop_stack() {
   done
   rm -f "$MODE_FILE"
 }
-
-ACTION="${1:-start}"
-REQUESTED_MODE="${2:-local}"
 
 case "$ACTION" in
   start)

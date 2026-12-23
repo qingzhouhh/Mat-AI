@@ -24,6 +24,7 @@
 | [`README.md`](../README.md) | 项目概览、5 分钟快速开始、Skill/MCP 关系和主要入口 |
 | [`OPERATIONS_AND_HARNESS_GUIDE_CN.md`](OPERATIONS_AND_HARNESS_GUIDE_CN.md) | 全新 clone 后的环境、模型、启动、验收、REST/SSE 和 Codex 接入 |
 | [`MODEL_ASSETS_AND_RELEASE_CN.md`](MODEL_ASSETS_AND_RELEASE_CN.md) | 模型安装位置、资产清单、校验、许可证和发布边界 |
+| [`MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md`](MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md) | v2 模型包 8 个文件的用途、手动网页上传 Hugging Face、服务器安装和校验 |
 | [`examples/sample_data/README.md`](../examples/sample_data/README.md) | 随源码提供的 4 个公开测试样例及完整性校验 |
 | [`SKILLS.md`](../SKILLS.md) | 六类科研任务的触发条件、推荐工具、边界及与七个 MCP Server 的对应关系 |
 
@@ -66,6 +67,7 @@
 
 - [MatCurvs 补丁、优化、收益与遗留问题](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)
 - [模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md)
+- [v2 模型包手动上传与安装](MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md)
 - [`scripts/` 脚本说明](../scripts/README.md)
 
 ### 协作与发布

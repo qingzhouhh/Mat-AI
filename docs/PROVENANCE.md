@@ -32,10 +32,18 @@ training data, evaluation caches, and runtime databases are not tracked in Git.
 They are resolved from deployment-specific directories or environment
 configuration and are checked by `scripts/verify_model_assets.py`. Public
 upstream models are downloaded from the fixed commit revisions recorded in the
-manifest, while project-trained checkpoints come from a private versioned model
-package until their redistribution terms are confirmed. `scripts/download_model_assets.py`
-stages downloads in a temporary directory and verifies size and SHA-256 before
-installing them.
+manifest, while project-trained assets, the band-gap model, and Axis/Legend
+weights with `UNVERIFIED` redistribution terms are packed into
+`bundle/Mat-AI-model-assets-v2.tar.gz` and served from a private versioned model
+repository until redistribution terms are confirmed. `scripts/download_model_assets.py`
+downloads the bundle once, verifies `SHA256SUMS`, safely extracts regular files,
+checks every manifest member and then installs it. `scripts/upload_model_assets.py`
+validates only manifest-approved private release assets, builds the deterministic archive,
+writes a model card and checksum manifest, creates a private repository commit, and
+keeps that repository private unless license and provenance review has completed.
+Public Qwen/BGE models are not duplicated in the project bundle. Axis/Legend may be
+delivered only through the private bundle while their redistribution terms remain
+`UNVERIFIED`.
 
 The machine-readable asset list is
 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json).

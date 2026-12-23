@@ -39,6 +39,7 @@ security.env
 /dist/
 /eval/
 /training_runs/
+/bundle/
 
 # Local model assets, external checkouts and downloaded runtimes
 /models

@@ -594,7 +594,7 @@ async def _build_readiness_report() -> dict[str, Any]:
         vision_models = {}
     vision_model_path = resolve_runtime_path(
         ROOT,
-        vision_models.get("qwen3-vl-4b"),
+        vision_models.get("qwen3-vl-4b") or "models/Qwen3-VL-4B-Instruct",
     )
     vision_model_present = bool(
         vision_model_path

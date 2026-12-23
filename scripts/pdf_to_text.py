@@ -13,11 +13,10 @@
   5. 连字符换行合并、页眉页脚简单过滤
 
 用法：python scripts/pdf_to_text.py
-输入：data/papers/*.pdf（从 D:/AI-material 去重入库的 18 篇论文，项目自包含）
-      也支持额外放入 data/papers/ 的教材/中文文献/英文文献
+输入：data/papers/*.pdf（项目内的论文、教材、中文文献或英文文献）
 输出：data/literature/raw_text/*.txt
 
-注意：不再扫描 D:/AI-material 的 html/md/txt 等杂项，只用入库 PDF。
+注意：只扫描 data/papers/ 下的 PDF，不读取项目外的其他文件。
 """
 from __future__ import annotations
 

@@ -135,12 +135,12 @@ def main() -> None:
         (
             "qwen3-vl",
             vision_models.get("qwen3-vl-4b")
-            or "",
+            or "models/Qwen3-VL-4B-Instruct",
         ),
         (
             "qwen2.5-vl",
             vision_models.get("qwen2.5-vl-7b")
-            or "",
+            or "models/Qwen2.5-VL-7B-Instruct",
         ),
         (
             "embedding",

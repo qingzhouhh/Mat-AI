@@ -8,6 +8,17 @@
 
 三者不是同一个机制：重试解决“短暂失败能否恢复”；降级解决“能力缺失时如何继续”；通讯定义“请求如何到达执行单元”。任何一层都不能静默伪造成功。
 
+## 0. 一页速查
+
+| 你遇到的情况 | 系统会做什么 | 你应该看什么 | 不应据此得出什么结论 |
+| --- | --- | --- | --- |
+| 模型权重、OCR、Plottracer 或 GPU 资产缺失 | 核心服务可启动，对应能力标记 `unavailable` / `degraded`；确定性计算继续 | `/ready`、`verify_model_assets.py`、`degradation_reasons` | “进程在跑”不等于完整视觉能力已就绪 |
+| 对话模型临时连接失败 | 在 `agent.max_tries` 内重试；仍失败则返回 `model_unavailable` | `error_code`、`attempts`、日志 | 图片/PDF/结构/单位/XRD 的确定性结果不会因此全部失效 |
+| MatCurvs/Plottracer/PDF 后端失败 | 按登记的后备链继续，并标明使用了替代引擎 | `status`、`source`、`fallback`、`caveat` | `degraded` 结果不能冒充官方 checkpoint 或完整精度 |
+| 页面 SSE 断开或隧道不支持流式 | 后台 Job 不取消；浏览器转 HTTP 状态轮询 | Network 中的 `/events` 与 `/v1/jobs/{id}` | 页面显示中断不等于后台任务失败 |
+| 证据低置信、曲线数/图例冲突 | 不盲目重跑模型；标记 `needs_review` / `review_required` | `review_ids`、冲突项、`coordinate_space` | Job `succeeded` 不等于科研结果 `ok` |
+| 输入非法、越权路径、401/403/404 | 直接报错，不重试、不换引擎掩盖 | HTTP 状态、`error_class`、`detail` | 不应通过重试把权限或输入问题掩盖掉 |
+
 ## 1. 降级策略：从“服务能启动”到“结果可解释”
 
 ### 1.1 五个降级层级
@@ -76,6 +87,36 @@
 - 低置信、曲线数或图例冲突：不盲目重跑模型，直接标记复核。
 - 非幂等写操作且没有幂等键：不自动重放，避免重复写入。
 - 没有真实坐标、比例尺或原始谱表：保留相对/像素结果，但禁止报告绝对物理量。
+- 认证失败、越权路径、404、参数错误：直接返回错误，不靠重试或换后端掩盖。
+- GPU 显存完整性失败：停止使用该 GPU 的视觉推理或走明确降级，不把随机损坏结果当成模型输出。
+
+### 1.5 一次请求的状态变化示例
+
+下面是一次图谱请求可能出现的完整过程（不是每次都会触发所有分支）：
+
+```text
+1. 浏览器 POST 创建 Job
+   -> Job: queued，attempt_count=0
+
+2. Worker 领取 Job，开始执行
+   -> Job: running，attempt_count=1
+   -> Agent 调用 extract_curves
+
+3. MatCurvs 子进程暂时超时
+   -> matcurvs 在 timeout_sec=300 内最多尝试 max_tries=3 次
+   -> 若短暂恢复：继续主链；若仍失败：进入 Plottracer/lite/OpenCV 后备链
+
+4. 后备链产出曲线，但坐标只恢复到 x 轴、y 轴仍是像素
+   -> 科学结果: status=degraded，coordinate_space=x_real_y_pixel，
+      source=实际引擎，fallback 记录切换原因，review_required=true
+   -> Job: succeeded（队列层完成）
+
+5. 浏览器读取结果
+   -> 如果 SSE 正常：收到 status/result/done
+   -> 如果 SSE 断开：改用 GET /v1/jobs/{id} 轮询，不重跑 Job
+```
+
+如果第 3 步不是即时降级，而是依赖服务暂时不可用，Job 可能按 JobPolicy 重新入队，`attempt_count` 变为 2，并出现 `retry_scheduled` 事件；一旦达到 `max_attempts` 或总截止时间，Job 才进入 `failed`。因此用户应先区分“队列失败”“科学证据降级”和“浏览器连接方式变化”，再判断链路状态。
 
 ## 2. Max Try：四层独立的重试控制
 
@@ -97,6 +138,8 @@
 
 四层可能叠加。例如一次图片分析可以由 `agent.chat` Job 进入 Agent，再调用 `extract_curves` 工具，工具内部再启动官方 `run_chart.py`。每层只重试自己负责的短暂故障；不是把一个错误在四层里无上限放大，因为每层都有 `max_attempts`、可重试条件、总截止时间和降级出口。
 
+所有 `max_tries` / `max_attempts` 都是**总尝试次数**：`max_attempts=2` 表示首次尝试加最多一次重试，共两次；`max_tries=3` 表示最多三次调用，不是三次额外重试。每层的预算、错误分类和降级出口相互独立；前端从 SSE 切到轮询也不增加 Job 的 `attempt_count`。
+
 ### 2.2 第 1 层：对话模型请求
 
 配置在 `config.json`：
@@ -109,7 +152,8 @@
 }
 ```
 
-`agent/core.py::_chat_with_retry` 只对模型连接类瞬时错误重试，例如 `timeout`、`connection`、`temporar*`、`unavailable`。退避为指数增长，并带少量随机抖动，单次等待上限约 30 秒。输入错误、工具错误或模型返回的无效内容不会被当成模型连接错误反复调用。
+`agent/core.py::_chat_with_retry` 只对模型连接类瞬时错误重试，例如 `timeout`、`connection`、`temporar*`、`unavailable`。默认 `max_tries=3` 表示最多三次模型请求；第 `attempt` 次失败后等待
+`min(30, retry_backoff_sec * 2^(attempt-1)) + random(0, min(1, delay * 0.2))`，随后再进行下一次尝试。输入错误、工具错误、权限错误或模型返回的无效内容不会被当成模型连接错误反复调用；预算耗尽后才能返回 `model_unavailable`。
 
 ### 2.3 第 2 层：Agent 工具调用
 
@@ -133,6 +177,8 @@ idempotent
 - `matcurvs.extract_curves` / `extract_curves_precision` 这类非只读入口：工具层默认 1 次；内部官方子进程和后续降级链另算。
 
 每次尝试都会写入 `tool_invocations`，包含 `attempt`、`max_attempts`、`duration_ms`、`status`、`error_code`、`retryable`、`retry_reason` 和 `fallback_tool`，可通过 `GET /v1/traces/{trace_id}` 查询。`GET /v1/mcp/registry` 也会返回每个工具的实时 `input_schema`、`output_schema` 和 `policy`。
+
+工具层重试发生在拿到 ToolEnvelope 之后：只有 `outcome_class` 在 `retryable_outcomes` 中（默认 `model_failure`）且还有尝试额度时，才按 `retry_backoff_seconds` 的指数退避再次调用；非只读工具如果调用参数里没有幂等键，会自动把实际尝试次数限制为 1，即使注册表误配了更大的值。重试耗尽后仍返回最后一次结构化失败，不会被改成“成功”。
 
 ### 2.4 第 3 层：Worker 作业
 
@@ -161,15 +207,20 @@ Worker 层面的关键限制：
 - 超过 `total_deadline_seconds` 或剩余时间不足一次退避等待时，直接失败，不再重试。
 - Worker 心跳超时形成 stale lease：还有尝试额度时重新入队，已经用尽则记为 `stale_attempts_exhausted`。
 
+Worker 重新入队的退避是 `base_delay + random(0, min(2, base_delay * 0.25))`，其中 `base_delay=max(1, retry_backoff_seconds)`；它和对话模型层的指数退避、MatCurvs 子进程的指数退避不是同一个算法。表中显式给出的 `total_deadline_seconds` 优先；没有显式值时才按 `timeout_seconds * max_attempts + retry_backoff_seconds * (max_attempts - 1)` 估算。达到截止时间后不再因为“也许下一次能行”而继续占用 Worker。
+
 ### 2.5 第 4 层：MatCurvs 官方子进程
 
-`config.json` 中的 `matcurvs.max_tries=3`、`matcurvs.backoff_sec=2` 只控制对官方 `scripts/run_chart.py` 子进程的重试，不是整个 Agent 的重试次数：
+`config.json` 中的 `matcurvs.timeout_sec=300`、`matcurvs.max_tries=3`、`matcurvs.backoff_sec=2` 只控制对上游脚本（默认 `scripts/run_chart.py`，可通过 `matcurvs.script` 覆盖）子进程的单次超时和重复启动，不是整个 Agent 的重试次数：
 
 - 对每个 `curve_count_chain` 来源分别执行；
-- 只对超时、资源暂时不可用、连接重置、OOM、CUDA error、进程被杀等可重试错误继续；
+- 单次 `subprocess.run` 超时为 `timeout_sec=300` 秒；`max_tries=3` 是每个来源的总调用次数；
+- 只对超时、`temporarily unavailable`、`resource temporarily unavailable`、连接重置、OOM、CUDA error、进程被 kill 等可重试错误继续；返回码非零但错误不属于这些类别时不会盲目重跑；
 - 退避为 `min(30, 2 * 2^(attempt-1))` 再加少量抖动；
 - 一个来源失败后进入下一个 K 来源或 `_degrade()` 多引擎救援；
 - 返回值保留累计 `attempts` 和失败原因，避免把“降级成功”写成“官方主链成功”。
+
+例如 `curve_count_chain=["cached","silhouette"]` 时，两个来源各自都有最多 3 次子进程调用机会；因此 `attempts` 是实际累计值，而不是单一固定值。某次上游子进程失败后，结果必须继续显示真实来源和降级原因，不能再写回 `engine=matcurvs_official`。
 
 ### 2.6 Max Try 的可见位置
 
@@ -230,7 +281,11 @@ Codex / 其他 MCP Harness
 - **MCP Streamable HTTP**：Agent/Codex 调用 `8103-8109/mcp` 的工具协议，使用 JSON-RPC 请求/响应和会话；不是页面进度流。
 - **MCP stdio**：Harness 为一次会话启动 MCP 子进程，通过标准输入输出交换 JSON-RPC；不监听端口，适合本地隔离测试。
 
-前端 `web/assets/mat-ai-job-stream.js` 的默认连接策略是：本机或普通域名优先 SSE，遇到网络中断、流提前结束、浏览器不支持或 HTTP 可重试错误时切到短轮询。对 `*.tunnelmole.net` 这类公共隧道域名直接优先轮询，避免隧道缓冲/断开 SSE 造成“后台任务已运行、页面却显示链接失败”的假象。
+前端 `web/assets/mat-ai-job-stream.js` 的默认连接策略是：本机或普通域名优先 SSE；连接超时 `6000ms`、空闲超时 `45000ms`、单次状态请求超时 `15000ms`。遇到网络中断、流提前结束、浏览器不支持、解析不完整或 `408/425/429/5xx` 等可重试 HTTP 错误时切到短轮询。对 `*.tunnelmole.net` 这类公共隧道域名直接优先轮询，避免隧道缓冲/断开 SSE 造成“后台任务已运行、页面却显示链接失败”的假象。
+
+轮询间隔为 `2000ms`；网络或服务暂时失败时，等待时间按 `min(4000, 600 * 2^(failures-1))` 增长，连续瞬态失败达到 `24` 次后报错并停止等待（“网络持续中断，任务仍在后台运行，恢复后可继续查询”）。`401/403/404` 不重试，直接提示凭证、权限或任务不存在。SSE 失败后切轮询是**浏览器恢复读取方式**，不会重新提交任务，也不会改变 Worker 的 `attempt_count`。
+
+Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSPORT=auto`：先尝试 Streamable HTTP；仅当失败的是只读且不属于共享服务的工具时才回退 `inprocess`。默认共享服务为 `materials-literature,matcurvs`（可用 `MATERIAL_AGENT_SHARED_ONLY_SERVERS` 调整）。`mcp_http` 强制 HTTP、失败不回退；`inprocess` 不经过 MCP 服务进程，仅适合本地测试和脚本，不代表生产部署已配置好 MCP。
 
 ### 3.4 端口与安全边界
 
@@ -281,6 +336,27 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 - 用 `GET /v1/traces/{trace_id}` 查看每次工具 attempt 的重试原因。
 - 通过 `debug.transient` 作业或 `scripts/verify_single_host_runtime.py` 验证瞬时失败后的重新入队。
 
+### 4.4 一次失败怎么定位
+
+按“进程 → 能力 → 传输 → Job → 证据”的顺序排查，不要看到页面“失败”就立刻重启全部服务：
+
+1. **进程是否在运行**：`./scripts/local_stack.sh status`。如果主 API、Worker 或对应 MCP 不在，先看 `data/logs/`。
+2. **能力是否就绪**：`curl -fsS http://127.0.0.1:8090/ready`。区分 `chat=unavailable`、OCR/Plottracer 缺失、GPU 完整性失败和部分能力降级。
+3. **文件请求能否到达**：确认上传接口已返回 `job_id`。如果返回 `401/403`，检查 API Key/分享令牌；如果 `404`，检查 Job ID 和当前入口；这两类错误不会被自动重试。
+4. **浏览器读不到进度还是任务没跑完**：浏览器 Network 中看到 `/v1/jobs/{id}/events` 断了、超时或在不支持隧道的网络环境下无法流式传输，通常不是 Job 失败；观察是否出现 `/v1/jobs/{id}?include_result=false` 轮询，以及轮询响应中的 `status/progress`。
+5. **工具层有没有重试或切换**：查看 `GET /v1/traces/{trace_id}` 的 `attempt/max_attempts`、`retry_reason`、`error_code`、`fallback_tool`；如果共享 MCP Server 不可用，检查 8103-8109 的 `/mcp` 探测结果，`auto` 不会把共享服务偷偷改成 inprocess。
+6. **Job 是否耗尽预算**：查看 Job 的 `error_code`、`error_detail` 和 `attempt_count`。`total_deadline_exceeded` 表示总截止预算用完，不是可以继续无限重试。
+7. **结果是否只是证据降级**：即使 Job 为 `succeeded`，也要读取结果的 `status`、`source`、`fallback`、`degradation_reasons`、`coordinate_space` 和 `review_required`。如果只是 `degraded`/`needs_review`，不要把它改成 `error`，也不要当成 `ok`。
+
+几个常见的快速判断：
+
+| 现象 | 优先检查 | 结论 |
+| --- | --- | --- |
+| 页面显示 `SSE 连接失败`，但 Job 仍在变化 | 浏览器 Network、轮询接口 | 后台 Job 未丢；属于前端传输恢复 |
+| `/ready` 显示 `chat=unavailable` | `llama-server`/Ollama 端口和健康接口 | 只有需要模型的开放问答受影响，确定性工具仍可测 |
+| 图谱结果 `status=degraded` | `source`、`fallback`、`coordinate_space` | 曲线可能可用，但不能当作官方完整精度或定量物理结果 |
+| Job `failed` 且 `attempt_count=max_attempts` | `error_code` 与 trace | 已到重试上限；先修根因，不要绕过安全边界加无限重试 |
+
 ## 5. 代码与配置来源
 
 | 主题 | 文件和配置 |
@@ -288,9 +364,9 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 | 对话模型重试 | `config.json` 的 `agent.max_tries` / `retry_backoff_sec`；`agent/core.py` |
 | 单工具策略 | `deploy/mcp_registry.json`；`agent/tool_contracts.py`；`agent/tool_registry.py` |
 | Job 状态与重试 | `agent/job_store.py`；`agent/worker.py` |
-| API、SSE、鉴权 | `agent/api.py`；`web/assets/mat-ai-job-stream.js` |
+| API、SSE、鉴权 | `agent/api.py`；`web/assets/mat-ai-job-stream.js` 的 `DEFAULTS`、`preferPolling` 与 HTTP 重试集合 |
 | MCP 服务端点 | `deploy/mcp_registry.json`；`scripts/run_mcp_http.py`；`mcp_servers/` |
-| MatCurvs 降级与子进程重试 | `config.json` 的 `matcurvs`；`mcp_servers/matcurvs_tool.py`；`matcurvs_patch/` |
+| MatCurvs 降级与子进程重试 | `config.example.json` 的 `matcurvs`；`mcp_servers/matcurvs_tool.py`；`matcurvs_patch/` |
 | OCR/Plottracer 常驻服务 | `scripts/ocr_calibration_service.py`；`scripts/plottracer_service.py`；`data/runtime/*.sock` |
 | 共享槽位与等待遥测 | `agent/service_queue.py`；`data/runtime/service_queue.db` |
 

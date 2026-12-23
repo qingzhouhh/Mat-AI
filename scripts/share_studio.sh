@@ -7,7 +7,12 @@ set -euo pipefail
 # token 不会发送给服务端或出现在 HTTP 日志中。
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON="${MATERIAL_AGENT_PYTHON:-$ROOT/.venv/bin/python}"
+# Tunnelmole helpers only need the Python standard library.  Prefer the
+# explicitly configured project interpreter, then a local .venv, a previously
+# recorded runtime, or the system Python 3 instead of assuming .venv exists.
+# shellcheck source=scripts/lib_runtime_python.sh
+source "$ROOT/scripts/lib_runtime_python.sh"
+PYTHON="$(mat_ai_resolve_python "$ROOT" 0)"
 PID_DIR="$ROOT/data/runtime/pids"
 TUNNEL_DIR="$ROOT/data/runtime/tunnel"
 LOG_DIR="$ROOT/data/logs"

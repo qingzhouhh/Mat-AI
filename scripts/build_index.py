@@ -1,7 +1,7 @@
 """把本地文献切片，建立 TF-IDF/BM25 稀疏索引，生成 data/index.json。
 
 用法：python scripts/build_index.py
-数据源：仅 data/literature/**/*.md（项目自包含语料；D:/AI-material 的 html/md/txt 不入索引）
+数据源：仅 data/literature/**/*.md（项目自包含语料；不扫描外部杂项目录）
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def main() -> None:
     overlap = CFG["retrieval"]["chunk_overlap"]
 
     sources: list[Path] = []
-    # 只用项目自包含语料：D:/AI-material 的 html/md/txt 杂项一律不入索引。
+    # 只用项目自包含语料，不扫描项目外的杂项文件。
     # PDF 论文经 pdf_to_text.py → extract_knowledge.py 转成 knowledge/*.md 后入索引。
     sources.extend(sorted((ROOT / "data/literature").rglob("*.md")))
 

@@ -10,9 +10,23 @@
     "revision": "main",
     "visibility": "private-until-verified",
     "artifact_root": ".",
+    "bundle": {
+      "format": "tar.gz",
+      "archive_path": "bundle/Mat-AI-model-assets-v2.tar.gz",
+      "members_from_source_kinds": [
+        "project-trained-checkpoint",
+        "project-trained-json-model",
+        "project-trained-model-artifact",
+        "project-adapted-upstream-checkpoint"
+      ],
+      "include_public_upstream_models": false,
+      "include_unverified_upstream_weights": true
+    },
     "included_source_kinds": [
       "project-trained-checkpoint",
-      "project-trained-json-model"
+      "project-trained-json-model",
+      "project-trained-model-artifact",
+      "project-adapted-upstream-checkpoint"
     ],
     "verification_rule": "Publish the production package to a private Hugging Face model repository first, verify every SHA256SUMS entry, and only then change visibility. Pin an immutable commit SHA in this field for bit-exact deployments."
   },
@@ -332,6 +346,61 @@
         "recommended": "release-asset-or-versioned-source-after-provenance-review"
       },
       "fallback": "Caller uses deterministic default connection costs"
+    },
+    {
+      "id": "band-gap-rf-model",
+      "role": "Composition-feature Random Forest band-gap regressor",
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "training_script": "scripts/train_bandgap.py",
+        "training_dataset": "vinven7/materials-bandgap-prediction",
+        "training_samples": 13658
+      },
+      "paths": [
+        "models/band_gap_rf.pkl"
+      ],
+      "bytes": 25112002,
+      "sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before publishing."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "scikit-learn Random Forest loaded by mcp_servers/property.py",
+      "distribution": {
+        "in_git": false,
+        "recommended": "private-model-bundle-until-dataset-and-model-terms-are-confirmed"
+      },
+      "fallback": "predict_property reports model_missing or not_trained; Materials Project lookup remains available"
+    },
+    {
+      "id": "band-gap-rf-metadata",
+      "role": "Metadata and validation metrics for the band-gap random forest",
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "training_script": "scripts/train_bandgap.py",
+        "training_dataset": "vinven7/materials-bandgap-prediction"
+      },
+      "paths": [
+        "models/band_gap_meta.json"
+      ],
+      "bytes": 388,
+      "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Metadata inherits the provenance and redistribution review of the trained band-gap model."
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "runtime": "JSON metadata read before band_gap_rf.pkl prediction",
+      "distribution": {
+        "in_git": false,
+        "recommended": "private-model-bundle-with-band-gap-rf-model"
+      },
+      "fallback": "predict_property reports the local model metadata as unavailable"
     }
   ],
   "not_bundled": [

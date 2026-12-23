@@ -14,6 +14,21 @@ sys.path.insert(0, str(ROOT))
 from agent.semantic_retrieval import Qwen3Embedder, build_dense_index  # noqa: E402
 
 
+def _default_embedding_model() -> Path:
+    """Resolve the embedding model from env/config without leaking local paths."""
+
+    configured = os.environ.get("MATERIAL_AGENT_EMBEDDING_MODEL", "").strip()
+    if not configured:
+        config_file = ROOT / "config.json"
+        if config_file.is_file():
+            config = json.loads(config_file.read_text(encoding="utf-8"))
+            configured = str(
+                (config.get("retrieval") or {}).get("embedding_model") or ""
+            ).strip()
+    path = Path(configured or "models/Qwen3-Embedding-0.6B").expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -24,12 +39,7 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=Path,
-        default=Path(
-            os.environ.get(
-                "MATERIAL_AGENT_EMBEDDING_MODEL",
-                str(ROOT / "models" / "Qwen3-Embedding-0.6B"),
-            )
-        ),
+        default=_default_embedding_model(),
     )
     parser.add_argument(
         "--output",

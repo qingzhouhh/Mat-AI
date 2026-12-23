@@ -3,7 +3,7 @@
 这不是单元测试，而是可现场运行的工程验收：
   ① 通讯：真·MCP stdio 启动独立 server 进程（非进程内函数调用）+ JSON-RPC 往返
   ② 降级：主路径失败 → lite 引擎 → OpenCV，三级链逐级退让但始终给可用证据
-  ③ Max Try：工具连续失败时，重试次数被 max_tries 硬上限锁死 + 指数退避
+  ③ Max Try：显式声明的瞬时故障按 max_attempts 有界重试 + 指数退避
 
 用法：
     python scripts/mcp_reliability_demo.py              # 全部三项
@@ -73,44 +73,64 @@ def demo_degrade() -> None:
         print("  ⚠️ 找不到测试图，跳过。请把 100 张测试图放到 data/datasets/matcurvs/test/")
         return
 
-    # 主路径 MatCurvs 权重不在仓库 → 必然失败 → 触发降级链
+    # 根据模型与运行环境选择生产主路径，或在主路径不可用时逐级降级。
     r = extract_curves(str(imgs[0]))
     d = r.get("result", {})
     print(f"  测试图: {imgs[0].name[:40]}...")
     print(f"  最终状态: {r['status']}  |  实际来源: {r['source']}  |  尝试次数: {r['attempts']}")
     print(f"  降级工具: {d.get('fallback_tool')}  |  曲线数: {d.get('n_curves')}  |  平均置信度: {d.get('mean_confidence')}")
-    print(f"  caveat: {r.get('caveat', '')[:100]}")
-    print("\n  ✅ 要点：主路径失败不中断——降级结果带 status/source/caveat 回灌给 LLM，")
-    print("         LLM 知道'用了轻量引擎、无真实单位'，不会把像素坐标当真实坐标编造。")
+    print(f"  caveat: {r.get('caveat', '')[:180]}")
+    print("\n  ✅ 要点：主路径不可用时不直接中断；结果保留 status/source/caveat 与坐标边界，")
+    print("         上层可据此判断哪些量可用于定量分析，哪些只能作相对趋势。")
 
 
 # ---------------------------------------------------------------- ③ Max Try
 def demo_retry() -> None:
-    banner(3, "Max Try：连续失败被硬上限锁死 + 指数退避")
+    banner(3, "Max Try：显式瞬时故障有界重试 + 指数退避")
     from agent.core import MaterialsAgent
+    from agent.tool_contracts import ToolCallPolicy
 
     agent = MaterialsAgent()
-    agent.max_tries = 3
-    agent.retry_backoff_sec = 0.05   # 演示时缩短等待，生产用 config 里的 1 秒
+    # 单工具重试由 ToolCallPolicy 控制。生产环境中只有声明为只读/幂等、
+    # 且 outcome 属于 retryable_outcomes 的故障才会重放。
+    policy = ToolCallPolicy(
+        timeout_seconds=5,
+        max_attempts=3,
+        retry_backoff_seconds=0.05,
+        retryable_outcomes=frozenset({"model_failure"}),
+        read_only=True,
+        idempotent=True,
+    )
 
     calls = {"n": 0}
 
     def always_fail(**kwargs):
         calls["n"] += 1
-        print(f"    第 {calls['n']} 次调用 → 抛异常（模拟工具临时故障）")
-        raise RuntimeError("simulated_tool_failure")
+        print(f"    第 {calls['n']} 次调用 → 模拟瞬时模型服务不可用")
+        return {
+            "status": "error",
+            "result": {"error": "temporarily_unavailable"},
+            "error_class": "model_unavailable",
+            "retryable": True,
+        }
 
-    agent.register("flaky_tool", always_fail)
+    agent.register("flaky_tool", always_fail, policy=policy)
     t0 = time.time()
     result = agent._call_tool("flaky_tool", dummy=1)
     dt = time.time() - t0
 
-    print(f"\n  配置 max_tries={agent.max_tries}, backoff={agent.retry_backoff_sec}s")
+    print(
+        f"\n  配置 max_attempts={policy.max_attempts}, "
+        f"retryable_outcomes={sorted(policy.retryable_outcomes)}, "
+        f"backoff={policy.retry_backoff_seconds}s"
+    )
     print(f"  实际调用次数: {calls['n']}  |  总耗时: {dt:.2f}s")
     print(f"  最终返回: {result}")
-    assert calls["n"] == agent.max_tries, "重试次数必须等于 max_tries"
-    print("\n  ✅ 要点：失败被限制在 3 次内，不会死循环烧 token；退避间隔 1s/2s 给服务恢复窗口。")
-    print("         注意：status=degraded 不重试——降级是可用结果，不是失败。")
+    assert calls["n"] == policy.max_attempts, "总调用次数必须等于 max_attempts"
+    assert result["attempts"] == policy.max_attempts
+    assert result["outcome_class"] == "model_failure"
+    print("\n  ✅ 要点：只有显式声明的瞬时故障会重试，总调用次数受 max_attempts 限制。")
+    print("         普通参数错误、内部异常和 status=degraded 都不会被盲目重放。")
 
 
 def main() -> None:
