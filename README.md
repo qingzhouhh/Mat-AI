@@ -21,23 +21,26 @@ Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库�
 
 这一节给出从干净 clone 到本机可用文本 Agent、网页版、命令版和核心工具的最短路径。先判断自己要运行的层级，不需要一开始就下载全部模型。完整模型清单、OCR 和 Plottracer 安装见[第 7 节](#7-安装目录与模型资产)和[完整部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-### 1.1 运行前准备
+### 1.1 准备工作清单
 
-先确认本机条件和要启用的能力：
+按顺序完成；只使用页面、MCP 或确定性工具时，标记“按需”的步骤可以跳过。
 
-| 目标 | 需要准备 | 说明 |
-| --- | --- | --- |
-| 确定性工具 / 页面冒烟 | Python 3.12+、主环境、`config.json` | 不需要模型权重或 GPU；公式、结构、单位、本地 CIF、XRD 规则和 HTTP/MCP 可用；开放问答和完整视觉能力会明确标记为不可用 |
-| 文本 Agent | 主环境 + `chat` 模型 + `llama-server` 或 Ollama | 支持 CLI、网页 Chat、REST/SSE 和知识问答；不要求 OCR/Plottracer |
-| 完整图谱 / PDF 视觉演示 | `full_demo` 模型 + 私有 v2 模型包 + PaddleOCR + Plottracer | 推荐使用 NVIDIA CUDA GPU；CPU 可运行部分确定性后备链，但视觉模型会明显变慢或不可用 |
-| 本地文献语义检索 | 本地语料/索引 + `rag` 模型 | 可选；不准备时仍可使用 BM25 或明确返回“本地库未找到证据” |
+> `git clone` 不包含 `.venv/`、`models/`、`data/`、`config.json`、`training_runs/` 或 `bundle/`。这些目录必须在本机创建，且不要提交回 Git。
 
-资源建议：
-
-- **磁盘**：不含模型的 Agent 主环境建议预留约 15 GiB；`full_demo` 的公开模型和私有 v2 包约 33 GiB，再加虚拟环境、OCR 缓存和运行产物，建议至少预留 50 GiB。
-- **内存 / GPU**：文本模型可用 `llama-server` 在 CPU 或 GPU 推理；完整视觉链路建议使用 CUDA GPU（24 GiB 显存级更稳妥），并在启动前运行 GPU 完整性探针。
-- **网络**：Python 依赖、公开模型和私有模型包首次准备时需要网络；模型和数据准备完成后，本地确定性工具与本地文件分析可在无外网环境运行。Materials Project 和在线文献检索只有在显式调用时才联网。
-- **目录边界**：`models/`、`data/`、`.venv/`、`training_runs/` 和 `config.json` 都不进入 Git；不要把它们提交到源码仓库。
+- [ ] **1. 选择运行层级**
+  最小验证只需页面、REST/MCP 和确定性工具；文本 Agent 增加 `chat` 模型；完整图谱与 PDF 演示还需 `full_demo` 模型、PaddleOCR 和 Plottracer。
+- [ ] **2. 确认机器资源**
+  最小环境预留约 15 GiB 磁盘；完整演示建议 50 GiB 以上磁盘和 24 GiB 显存级 CUDA GPU。首次安装依赖和下载资产需要联网。
+- [ ] **3. 安装基础软件**
+  安装 Git、Python 3.12+；文本 Agent 另需 `llama-server` 或 Ollama；只有使用 Tunnelmole 外网分享时才需要 Node.js/npx。
+- [ ] **4. 创建主环境与配置**
+  按 [1.2 节](#12-获取源码并安装主环境) 创建 `.venv`、安装 `deploy/requirements-agent.txt`、复制 `config.json` 并设置 `$PY`。
+- [ ] **5. 按需准备模型与数据**
+  模型按 [1.3 节](#13-选择并准备模型) 和第 7 节准备；样例数据已内置，自备论文与语料按 [1.4 节](#14-准备数据) 导入。OCR 与 Plottracer 只在完整视觉链路中需要。
+- [ ] **6. 按需配置外部密钥**
+  只有 Materials Project、在线文献检索或 `api`/`dual` 外网鉴权需要密钥；写入环境变量或 `data/runtime/security.env`，不要提交到 Git。
+- [ ] **7. 启动并验收**
+  按 [1.5 节](#15-启动对话模型) 启动对话模型，按 [1.6 节](#16-启动服务栈) 启动服务，再按 [1.7 节](#17-验收网页版命令版与工具层) 检查网页、CLI、`/ready` 和 7 个 MCP Server 的 41 个工具。
 
 ### 1.2 获取源码并安装主环境
 
