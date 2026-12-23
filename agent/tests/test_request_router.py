@@ -27,6 +27,34 @@ def test_router_assigns_deterministic_image_and_pdf_to_vision() -> None:
     assert pdf["requires_model"] is False
 
 
+def test_router_keeps_illustrative_templates_off_vision_and_model_queues() -> None:
+    template = route_request(
+        "输出典型的xps,xrd，els图",
+        "test_xrd_pattern.png",
+        "deterministic",
+    )
+    assert template["route"] == "illustrative_spectrum_template"
+    assert template["resource_class"] == "cpu"
+    assert template["requires_model"] is False
+    assert template["requires_vision"] is False
+    assert template["families"] == ["xps", "xrd", "eels"]
+
+    negative_analysis = route_request(
+        "输出典型XPS图，不要分析附件",
+        "test_xrd_pattern.png",
+        "deterministic",
+    )
+    assert negative_analysis["route"] == "illustrative_spectrum_template"
+
+    measured = route_request(
+        "分析上传的XRD图，提取曲线和峰位",
+        "test_xrd_pattern.png",
+        "deterministic",
+    )
+    assert measured["route"] == "deterministic_image"
+    assert measured["resource_class"] == "vision"
+
+
 def test_router_keeps_model_needed_routes_off_cpu_queue() -> None:
     explanation = route_request(
         "解释上传图谱的机理",
@@ -84,6 +112,14 @@ def test_batch_router_requires_all_attachments_for_vision() -> None:
         "deterministic",
     )
     assert mixed["resource_class"] == "model"
+
+    templates = route_batch(
+        [{"attachment_path": "a.jpg"}],
+        "deterministic",
+        "输出典型XPS示意图",
+    )
+    assert templates["route"] == "illustrative_spectrum_template_batch"
+    assert templates["resource_class"] == "cpu"
 
 
 def test_chat_submission_persists_vision_resource_hint(

@@ -1342,7 +1342,7 @@ def submit_chat_batch(
 ) -> dict[str, Any]:
     session_id = x_session_id or payload.session_id
     items = [item.model_dump() for item in payload.items]
-    route = route_batch(items, payload.answer_mode)
+    route = route_batch(items, payload.answer_mode, payload.message)
     job_payload = JobCreate(
         operation="agent.batch",
         workflow_id=f"batch_{uuid.uuid4().hex[:12]}",

@@ -10,6 +10,12 @@ import re
 from pathlib import Path
 from typing import Any
 
+from .spectrum_intent import (
+    attachment_analysis_requested,
+    has_illustrative_spectrum_cue,
+    spectrum_template_families,
+)
+
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 PDF_SUFFIXES = {".pdf"}
@@ -74,6 +80,26 @@ def route_request(
         Path(str(attachment_path)).suffix.lower()
         if attachment_path else ""
     )
+    template_families = spectrum_template_families(text)
+    attachment_analysis = attachment_analysis_requested(
+        text,
+        has_attachment=bool(attachment_path),
+    )
+    template_requested = (
+        bool(template_families)
+        and not attachment_analysis
+        and (not attachment_path or has_illustrative_spectrum_cue(text))
+    )
+    if template_requested:
+        return {
+            "route": "illustrative_spectrum_template",
+            "resource_class": "cpu",
+            "requires_model": False,
+            "requires_vision": False,
+            "reason": "explicit_illustrative_spectrum_request",
+            "confidence": 0.98,
+            "families": template_families,
+        }
     if suffix in IMAGE_SUFFIXES:
         if _wants_knowledge(text, answer_mode):
             return {
@@ -163,6 +189,7 @@ def route_request(
 def route_batch(
     items: list[dict[str, Any]],
     answer_mode: str = "deterministic",
+    message: str = "",
 ) -> dict[str, Any]:
     """Classify a batch conservatively from its attachment suffixes."""
     suffixes = [
@@ -170,6 +197,25 @@ def route_batch(
         for item in items
         if isinstance(item, dict)
     ]
+    template_families = spectrum_template_families(message)
+    attachment_analysis = attachment_analysis_requested(
+        message,
+        has_attachment=bool(suffixes),
+    )
+    if (
+        template_families
+        and not attachment_analysis
+        and (not suffixes or has_illustrative_spectrum_cue(message))
+    ):
+        return {
+            "route": "illustrative_spectrum_template_batch",
+            "resource_class": "cpu",
+            "requires_model": False,
+            "requires_vision": False,
+            "reason": "explicit_illustrative_spectrum_batch",
+            "confidence": 0.98,
+            "families": template_families,
+        }
     if suffixes and all(
         suffix in IMAGE_SUFFIXES | PDF_SUFFIXES for suffix in suffixes
     ) and answer_mode == "deterministic":

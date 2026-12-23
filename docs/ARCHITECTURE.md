@@ -182,9 +182,12 @@ MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Gi
   -> 证据不足时标注通用知识或未找到本地证据
 ```
 
-仅请求“输出典型 XPS/XRD 图”且未提供原始数据时，Agent Core 生成带
-`ILLUSTRATIVE TEMPLATE - NOT MEASURED DATA` 标识的 PNG 模板并注册为 Artifact。
-该路径只用于坐标轴和峰形示意，不进入实测谱定量、价态判断或物相鉴定。
+当当前问题明确要求“典型/示例/示意/模板”形式的 XPS、XRD 或 EELS 图时，
+Agent Core 生成带 `ILLUSTRATIVE TEMPLATE - NOT MEASURED DATA` 标识的 PNG
+模板并注册为 Artifact。即使消息中误带了附件，只要没有明确要求分析该附件，
+示意模板仍按模板意图执行；真正的实测分析仍走图片/PDF 工具。若请求同时明确
+要求分析附件并生成典型示意图，两类结果会分别保留证据与边界，不把模板混入
+实测结论。模板只用于坐标轴、峰形和排版示意，不进入定量分析、价态判断或物相鉴定。
 
 ## 4. 可信性与数据边界
 

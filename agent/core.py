@@ -27,6 +27,11 @@ from .entity_grounding import (
 )
 from .errors import AgentError
 from .llm_provider import ChatProvider, build_chat_provider
+from .spectrum_intent import (
+    attachment_analysis_requested,
+    has_illustrative_spectrum_cue,
+    spectrum_template_families,
+)
 from .tool_contracts import (
     ToolCallPolicy,
     hash_tool_input,
@@ -5224,28 +5229,28 @@ class MaterialsAgent:
         """Return requested illustrative spectrum families, if any.
 
         This path is deliberately limited to presentation requests such as
-        "输出典型 XPS/XRD 图".  Real data analysis and CIF-based XRD
+        "输出典型 XPS/XRD/EELS 图".  Real data analysis and CIF-based XRD
         prediction are routed before it and never receive synthetic spectra.
         """
-        value = str(text or "")
-        if len(value) > 160 or not re.search(
-            r"(?:输出|生成|绘制|画出|画一|给出|展示|提供).{0,32}(?:图|谱)",
-            value,
-            flags=re.IGNORECASE,
-        ):
-            return []
-        lower = value.lower()
-        xps_tokens = ("xps", "光电子能谱", "x射线光电子")
-        xrd_tokens = ("xrd", "x射线衍射", "粉末衍射")
-        positions: list[tuple[int, str]] = []
-        for family, tokens in (("xps", xps_tokens), ("xrd", xrd_tokens)):
-            hits = [lower.find(token) for token in tokens if token in lower]
-            if hits:
-                positions.append((min(hits), family))
-        return [family for _, family in sorted(positions)]
+        return spectrum_template_families(text)
+
+    @staticmethod
+    def _spectrum_template_is_illustrative(text: str) -> bool:
+        return has_illustrative_spectrum_cue(text)
+
+    @staticmethod
+    def _attachment_analysis_requested(
+        text: str,
+        *,
+        has_attachment: bool,
+    ) -> bool:
+        return attachment_analysis_requested(
+            text,
+            has_attachment=has_attachment,
+        )
 
     def _render_spectrum_templates(self, families: list[str]) -> list[str]:
-        """Render clearly labelled illustrative XPS/XRD templates as PNG files."""
+        """Render clearly labelled illustrative XPS/XRD/EELS PNG templates."""
         import numpy as np
         from matplotlib.backends.backend_agg import FigureCanvasAgg
         from matplotlib.figure import Figure
@@ -5348,7 +5353,106 @@ class MaterialsAgent:
                 fig.tight_layout()
                 fig.savefig(path, bbox_inches="tight", facecolor="white")
                 rendered.append(str(path))
+            elif family == "eels":
+                x = np.linspace(0.0, 800.0, 3200)
+                y = 0.025 + 0.060 * np.exp(-x / 360.0)
+                y += 1.00 * np.exp(-0.5 * ((x - 1.2) / 2.4) ** 2)
+                y += 0.24 * np.exp(-0.5 * ((x - 24.0) / 7.0) ** 2)
+                for edge, amplitude, decay in (
+                    (285.0, 0.20, 110.0),
+                    (401.0, 0.12, 95.0),
+                    (532.0, 0.16, 85.0),
+                ):
+                    delta = np.maximum(x - edge, 0.0)
+                    y += (
+                        amplitude
+                        * (1.0 - np.exp(-delta / 4.0))
+                        * np.exp(-delta / decay)
+                        * (x >= edge)
+                    )
+                y /= y.max()
+                fig, ax = new_figure(
+                    "Illustrative EELS spectrum",
+                    "Energy loss (eV)",
+                )
+                ax.plot(x, y, color="#7c3aed", linewidth=1.35)
+                for edge, label in (
+                    (24.0, "plasmon"),
+                    (285.0, "C K"),
+                    (401.0, "N K"),
+                    (532.0, "O K"),
+                ):
+                    ax.axvline(
+                        edge,
+                        color="#94a3b8",
+                        linewidth=0.7,
+                        linestyle="--",
+                    )
+                    ax.text(
+                        edge + 7,
+                        0.24,
+                        label,
+                        fontsize=8,
+                        rotation=90,
+                        color="#475569",
+                    )
+                ax.set_xlim(0, 800)
+                ax.set_ylim(0, 1.08)
+                ax.set_yticks([])
+                path = output_root / "typical_eels_spectrum.png"
+                fig.tight_layout()
+                fig.savefig(path, bbox_inches="tight", facecolor="white")
+                rendered.append(str(path))
         return rendered
+
+    def _append_spectrum_templates(
+        self,
+        result: dict[str, Any],
+        families: list[str],
+    ) -> dict[str, Any]:
+        """Attach requested illustrative templates to an analysis result."""
+        if not families:
+            return result
+        figure_files = self._render_spectrum_templates(families)
+        family_names = "、".join(family.upper() for family in families)
+        combined = dict(result)
+        combined["answer"] = (
+            str(result.get("answer") or "").rstrip()
+            + f"\n\n另已生成 {family_names} 示意谱图模板，可在下方产物卡片打开。"
+            "模板均标注为非实测数据，不替代对上传附件的定量分析结果。\n"
+            "[来源: spectrum_template_generator]"
+        ).strip()
+        existing_figures = list(result.get("figure_files") or [])
+        combined["figure_files"] = [*existing_figures, *figure_files]
+        combined["spectrum_templates"] = {
+            "families": list(families),
+            "figure_files": figure_files,
+            "illustrative_only": True,
+        }
+        evidence = list(result.get("evidence") or [])
+        evidence.append({
+            "tool": "spectrum_template_generator",
+            "args": {"families": list(families)},
+            "result": {
+                "status": "ok",
+                "illustrative_only": True,
+                "figure_files": figure_files,
+            },
+        })
+        combined["evidence"] = evidence
+        trace = list(result.get("trace") or [])
+        trace.append({
+            "step": 2,
+            "thought": "请求同时包含附件分析和典型谱图模板生成，分别保留两类证据",
+            "tool": "spectrum_template_generator",
+            "args": {"families": list(families)},
+        })
+        combined["trace"] = trace
+        combined["verification"] = self._verify(
+            combined["answer"],
+            evidence,
+        )
+        return combined
 
     def run(
         self,
@@ -5442,12 +5546,31 @@ class MaterialsAgent:
                 "verification": self._verify(answer, evidence),
             }
 
+        requested_template_families = self._spectrum_template_families(request_text)
+        has_attachment = bool(image_path or pdf_path)
+        template_is_illustrative = self._spectrum_template_is_illustrative(
+            request_text
+        )
+        attachment_analysis = self._attachment_analysis_requested(
+            request_text,
+            has_attachment=has_attachment,
+        )
+        # With an attachment, only an explicitly illustrative request may use
+        # the template path.  Explicit measured-data analysis keeps ownership,
+        # and a mixed request produces both outputs with separate provenance.
         template_families = (
-            self._spectrum_template_families(request_text)
-            if not image_path and not pdf_path
+            requested_template_families
+            if requested_template_families
+            and (not has_attachment or template_is_illustrative)
             else []
         )
-        if template_families:
+        template_only = bool(template_families) and not attachment_analysis
+        mixed_template_families = (
+            template_families
+            if has_attachment and attachment_analysis
+            else []
+        )
+        if template_only:
             self._emit_progress(
                 "spectrum_templates",
                 "正在生成示意谱图模板",
@@ -5474,7 +5597,7 @@ class MaterialsAgent:
             })
             self.trace.append({
                 "step": 1,
-                "thought": "请求为典型 XPS/XRD 示意图展示，生成带非实测标注的模板图",
+                "thought": "请求为典型 XPS/XRD/EELS 示意图展示，生成带非实测标注的模板图",
                 "tool": "spectrum_template_generator",
                 "args": {"families": template_families},
             })
@@ -6154,7 +6277,7 @@ class MaterialsAgent:
                     "args": {},
                 }
             )
-            return {
+            direct_result = {
                 "trace_id": self.current_trace_id,
                 "question": question,
                 "answer_mode": answer_mode,
@@ -6165,6 +6288,10 @@ class MaterialsAgent:
                 "knowledge_expansion": knowledge_expansion,
                 "verification": self._verify(answer, evidence),
             }
+            return self._append_spectrum_templates(
+                direct_result,
+                mixed_template_families,
+            )
 
         if pdf_direct:
             self._emit_progress(
@@ -6181,7 +6308,7 @@ class MaterialsAgent:
                     "args": {},
                 }
             )
-            return {
+            direct_result = {
                 "trace_id": self.current_trace_id,
                 "question": question,
                 "answer_mode": answer_mode,
@@ -6190,6 +6317,10 @@ class MaterialsAgent:
                 "trace": self.trace,
                 "verification": self._verify(answer, evidence),
             }
+            return self._append_spectrum_templates(
+                direct_result,
+                mixed_template_families,
+            )
 
         # A knowledge follow-up can legitimately omit the attachment because
         # the immediately preceding assistant turn already contains the
