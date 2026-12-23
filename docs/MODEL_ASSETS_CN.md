@@ -8,6 +8,16 @@ Mat-AI 的 Git 仓库只保存源码、配置模板、资产清单、依赖清�
 2. **项目模型文件**：统一放在 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，该页面根目录直接列出全部文件。
 3. **可选运行组件**：`llama-server`/Ollama、PaddleOCR、Plottracer、PDF 解析后端等，不是模型权重文件，应按部署指南分别安装。
 
+仓库脚本使用以下 profile：
+
+| profile | 下载内容 |
+| --- | --- |
+| `chat` | Qwen3-14B 文本模型 |
+| `project_models` | 本项目的 8 个模型文件 |
+| `full_demo` | 文本模型、两个视觉模型和 8 个项目模型文件 |
+| `rag` | 可选的 embedding 与 reranker 模型 |
+| `all` | 清单中的全部模型 |
+
 ## 1. 公开上游模型
 
 | 模型 | 上游仓库 | 本地位置 | 作用 | 输入 → 输出 | 缺失时 |
@@ -35,12 +45,14 @@ hf download Qwen/Qwen3-VL-4B-Instruct \
   --local-dir models/Qwen3-VL-4B-Instruct
 ```
 
-使用仓库内置脚本时，最简单的文本模型下载方式为：
+推荐使用仓库脚本按清单固定 revision 下载：
 
 ```bash
-python -m pip install -r deploy/requirements-model-download.txt
-python scripts/download_model_assets.py --profile chat --json
+"$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py --profile chat --json
 ```
+
+需要完整文本和视觉能力时使用 `--profile full_demo`；也可在命令末尾加 `--dry-run` 查看下载计划。
 
 ## 2. 项目模型文件
 
@@ -50,7 +62,14 @@ python scripts/download_model_assets.py --profile chat --json
 https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 ```
 
-页面根目录直接列出以下文件，不需要拼接不存在的压缩包路径。
+推荐使用仓库脚本一次完成固定 revision 下载和本地放置：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile project_models --json
+```
+
+也可以直接打开 [Mat-AI-model 页面根目录](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 手动下载，再按下表放置。页面根目录列出以下 8 个文件。
 
 | 页面文件 | 本地位置 | 任务 | 输入 → 输出 | 生产链路作用 | 缺失或失败时 |
 | --- | --- | --- | --- | --- | --- |
@@ -66,28 +85,8 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 ### 2.1 网页下载
 
 1. 打开 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。
-2. 在文件列表中选择所需文件并下载。
+2. 在根目录选择所需文件并下载。
 3. 按上表放入 `models/` 或 `data/models/`。
-
-### 2.2 命令行下载
-
-已安装 `huggingface_hub`（`python -m pip install -r deploy/requirements-model-download.txt`）时，可以按文件下载：
-
-```bash
-mkdir -p models data/models
-
-hf download qingzhouhh/Mat-AI-model \
-  axisLine.pt legend.pt \
-  mask2foremer_l1_q12_d3_h256_best.pt \
-  instance_router_best.pt \
-  band_gap_rf.pkl band_gap_meta.json \
-  --local-dir models
-
-hf download qingzhouhh/Mat-AI-model \
-  evidence_fusion_ranker_v3.json \
-  curve_connection_scorer_v1.json \
-  --local-dir data/models
-```
 
 如果只需要部分能力，可以只下载对应文件。缺失资产必须保留为未就绪或降级状态。
 
@@ -126,21 +125,21 @@ data/models/curve_connection_scorer_v1.json
 
 ```bash
 # 文本模型
-python scripts/verify_model_assets.py --profile chat --json
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py --profile chat --json
 
 # 完整视觉与曲线模型
-python scripts/verify_model_assets.py \
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
   --profile full_demo --verify-hash --json
 
 # 可选 RAG 模型；缺失时允许返回报告
-python scripts/verify_model_assets.py \
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
   --profile rag --allow-missing --json
 ```
 
 `ok=true` 表示清单中的路径、大小或已登记摘要通过，不代表 GPU 显存健康、模型精度或上游许可证允许任意再分发。GPU 显存还需单独检查：
 
 ```bash
-python scripts/check_gpu_memory_integrity.py --json
+"$MATERIAL_AGENT_PYTHON" scripts/check_gpu_memory_integrity.py --json
 ```
 
 ## 6. 资产边界

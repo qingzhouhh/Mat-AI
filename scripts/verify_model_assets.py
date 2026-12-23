@@ -35,6 +35,20 @@ def _safe_project_relative(value: Any) -> str | None:
     return relative.as_posix()
 
 
+def _resolve_candidate(
+    root: str | Path,
+    relative: str,
+    *,
+    external_models_dir: str | Path | None = None,
+) -> Path | None:
+    parts = Path(relative).parts
+    if external_models_dir is not None and parts and parts[0] == "models":
+        if len(parts) == 1:
+            return None
+        return Path(external_models_dir).joinpath(*parts[1:])
+    return Path(root) / relative
+
+
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -63,6 +77,7 @@ def verify_asset(
     asset: dict[str, Any],
     root: str | Path = ROOT,
     *,
+    external_models_dir: str | Path | None = None,
     verify_hash: bool = False,
 ) -> dict[str, Any]:
     """Resolve the first existing project-relative path and verify metadata."""
@@ -80,7 +95,14 @@ def verify_asset(
             invalid_paths.append(str(raw_value))
             continue
         checked_paths.append(relative)
-        candidate = root_path / relative
+        candidate = _resolve_candidate(
+            root_path,
+            relative,
+            external_models_dir=external_models_dir,
+        )
+        if candidate is None:
+            invalid_paths.append(str(raw_value))
+            continue
         if candidate.exists():
             resolved_relative = relative
             resolved = candidate
@@ -163,6 +185,7 @@ def verify_manifest(
     *,
     profile: str = "all",
     root: str | Path = ROOT,
+    external_models_dir: str | Path | None = None,
     verify_hash: bool = False,
 ) -> dict[str, Any]:
     profiles = manifest.get("profiles") or {}
@@ -170,7 +193,12 @@ def verify_manifest(
         raise ValueError(f"unknown model profile: {profile}")
     assets = select_assets(manifest, profile)
     results = [
-        verify_asset(asset, root, verify_hash=verify_hash)
+        verify_asset(
+            asset,
+            root,
+            external_models_dir=external_models_dir,
+            verify_hash=verify_hash,
+        )
         for asset in assets
     ]
     summary: dict[str, int] = {}
@@ -180,6 +208,7 @@ def verify_manifest(
     return {
         "schema_version": "materials-agent/model-assets-check/v1",
         "profile": profile,
+        "external_models_dir": str(external_models_dir) if external_models_dir else None,
         "verify_hash": bool(verify_hash),
         "asset_count": len(results),
         "ok": all(result.get("status") == "ok" for result in results),
@@ -218,6 +247,14 @@ def main() -> int:
         default=ROOT,
         help="project root used to resolve relative asset paths",
     )
+    parser.add_argument(
+        "--external-models-dir",
+        type=Path,
+        help=(
+            "external directory used in place of project paths under models/; "
+            "other paths remain relative to --root"
+        ),
+    )
     args = parser.parse_args()
 
     manifest_path = args.manifest if args.manifest.is_absolute() else ROOT / args.manifest
@@ -226,6 +263,7 @@ def main() -> int:
         manifest,
         profile=args.profile,
         root=args.root,
+        external_models_dir=args.external_models_dir,
         verify_hash=args.verify_hash,
     )
     if args.json:

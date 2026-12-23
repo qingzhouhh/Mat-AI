@@ -15,7 +15,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 | 图谱分析 | 图型识别、面板分类、曲线提取、曲线计数、峰位与相对强度分析、守恒和损耗检查 | `extract_curves`、`classify_chart_panel`、`analyze_xrd_image` |
 | 实验曲线计算 | XRD、Raman、XPS、EIS、UV-Vis、显微图等按图型输出指标与能力边界 | `analyze_curve_file`、`materials-calc` |
 | 论文与 PDF | 正文抽取、论文概览、Figure/panel 定位、曲线工作流和结果包 | `process_paper`、`process_pdf_chart_workflow` |
-| 材料发现与档案 | Materials Project 查询、带隙/稳定性筛选、多材料性质矩阵、批量材料信息汇总 | `discover_materials`、`get_material`、`compare_materials` |
+| 材料发现与性质对比 | Materials Project 单材料查询与条件筛选、多材料性质矩阵 | `discover_materials`、`compare_materials` |
 | 结构与确定性计算 | 化学式解析、单位/电荷校验、晶体构建、理想粉末 XRD、相数据库匹配 | `parse_composition`、`validate_units`、`build_crystal` |
 | 文献与证据 | 本地静态文献检索、可选在线开放文献检索、PDF 证据定位 | `search_literature`、`search_online_literature` |
 | 实验记录与复核 | 实验记录、查询、修订与人工审批 | `record_experiment`、`record_approval`、`search_experiments` |
@@ -67,7 +67,7 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 
 ### 2. 准备模型资产
 
-模型分为三类，具体任务、输入输出和降级行为见 [模型资产说明](docs/MODEL_ASSETS_CN.md)。
+模型准备分为“可下载模型”和“独立运行组件”两部分，具体任务、输入输出和降级行为见 [模型资产说明](docs/MODEL_ASSETS_CN.md)。
 
 **公开上游模型**由 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 固定来源和 revision：
 
@@ -79,12 +79,17 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 | Qwen3-Embedding-0.6B | [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | `models/Qwen3-Embedding-0.6B/` | 可选 dense 文献检索 |
 | BGE reranker v2-m3 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | `models/BAAI-bge-reranker-v2-m3/` | 可选文献重排 |
 
-文本模型也可通过仓库脚本按固定 revision 下载：
+安装下载依赖后，可按用途准备模型：
 
 ```bash
-python -m pip install -r deploy/requirements-model-download.txt
-"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py --profile chat --json
+"$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
+
+# 文本模型、视觉模型和全部项目模型
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile full_demo --json
 ```
+
+只运行文本 Agent 时改用 `--profile chat`；只补项目模型时使用 `--profile project_models`；可选检索模型使用 `--profile rag`。脚本按 manifest 中的固定 revision 下载，可在命令末尾加 `--dry-run` 先查看计划。
 
 **项目模型文件**统一从以下 Hugging Face 页面获取，页面根目录直接列出文件：
 
@@ -92,7 +97,7 @@ python -m pip install -r deploy/requirements-model-download.txt
 https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 ```
 
-下载后按本地配置放置：
+可以打开页面手动选择文件，也可以使用上面的脚本下载。文件在本地配置中的放置位置如下：
 
 | 页面中的文件 | 本地位置 | 作用 |
 | --- | --- | --- |
@@ -144,6 +149,14 @@ curl -fsS http://127.0.0.1:8080/health
 ./scripts/local_stack.sh status
 curl -fsS http://127.0.0.1:8090/ready
 ```
+
+三种部署模式按入口和鉴权方式区分：
+
+| 模式 | `8090` 入口 | `8091` 入口 | 适用场景 |
+| --- | --- | --- | --- |
+| `local` | 仅本机、免鉴权 | 不启动 | 本机页面、CLI 与同机 Codex |
+| `api` | 强制鉴权 | 不启动 | 单一受控 API 入口 |
+| `dual` | 仅本机、免鉴权 | 强制鉴权 | 本机页面体验 + 外部受控访问 |
 
 服务栈包含 API、CPU/model/vision/GPU Worker、7 个 MCP Server、常驻 PaddleOCR 和 Plottracer。若当前环境只验证源码、API 和确定性工具，可以使用显式降级启动：
 

@@ -28,7 +28,7 @@ Agent Core / CLI / REST / Codex
   -> ToolEnvelope + JSON/CSV/XLSX/overlay artifact
 ```
 
-`matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会显式标记来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md#73-matcurvs-与-matcurvs_patch-如何一起工作)。
+`matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会显式标记来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
 ### 0.2 资产来源与可得范围
 
@@ -48,28 +48,17 @@ Agent Core / CLI / REST / Codex
 
 模型目录以项目相对路径为准：`models/` 可指向外部权重盘，`training_runs/` 存放实验 checkpoint，`data/models/` 存放小型 JSON 模型。部署时不需要移动推理程序到 `models/`。
 
-项目模型文件直接从 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 获取：
+项目模型文件列在 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，推荐由仓库脚本按固定 revision 下载并放置：
 
 ```bash
-mkdir -p models data/models
-
-hf download qingzhouhh/Mat-AI-model \
-  axisLine.pt legend.pt \
-  mask2foremer_l1_q12_d3_h256_best.pt \
-  instance_router_best.pt \
-  band_gap_rf.pkl band_gap_meta.json \
-  --local-dir models
-
-hf download qingzhouhh/Mat-AI-model \
-  evidence_fusion_ranker_v3.json \
-  curve_connection_scorer_v1.json \
-  --local-dir data/models
+"$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
+  --profile project_models --json
 ```
 
 下载完成后校验路径、大小和已登记 SHA-256：
 
 ```bash
-python scripts/verify_model_assets.py \
+"$MATERIAL_AGENT_PYTHON" scripts/verify_model_assets.py \
   --profile full_demo --verify-hash --json
 ```
 

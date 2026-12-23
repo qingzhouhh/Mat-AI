@@ -2,6 +2,8 @@
 
 `scripts/` 提供启动、验收、模型校验、索引构建、数据准备和安全检查入口。普通使用不需要逐个运行；按下面的场景选择即可。
 
+下面命令中的 `python` 指已安装项目依赖的解释器；按 README 创建 `.venv` 后，也可统一写成 `"$MATERIAL_AGENT_PYTHON"`。
+
 ## 1. 日常启动与调用
 
 | 脚本 | 作用 | 常用命令 |
@@ -20,7 +22,7 @@
 | 脚本 | 作用 | 示例 |
 | --- | --- | --- |
 | `verify_model_assets.py` | 按 manifest 校验路径、大小和已登记 SHA-256 | `python scripts/verify_model_assets.py --profile full_demo --verify-hash --json` |
-| `download_model_assets.py` | 下载 manifest 中带公开上游端点的模型 | `python scripts/download_model_assets.py --profile chat --json` |
+| `download_model_assets.py` | 按 manifest 的固定 revision 下载公开上游模型或项目模型，支持 `chat`、`project_models`、`full_demo`、`rag`、`all` | `python scripts/download_model_assets.py --profile project_models --json` |
 | `self_test.py` | clone-safe 冒烟检查；默认允许缺失模型并验证降级边界 | `python scripts/self_test.py` |
 | `check_mcp_stack.py` | 初始化 7 个 MCP Server 并确认 41 个工具 | `python scripts/check_mcp_stack.py --host 127.0.0.1` |
 | `check_agent_readiness.py` | 完整环境检查；缺少索引、RAG、视觉模型或模型服务时列出缺失项 | `python scripts/check_agent_readiness.py` |

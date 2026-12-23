@@ -180,12 +180,14 @@ export MATERIAL_AGENT_PADDLE_PYTHON="/path/to/paddle-env/bin/python"
 
 ### 1.3 Plottracer 隔离环境（完整曲线链路）
 
-当前 Plottracer `0.2.0` 要求 Linux + Python 3.14，`ocr` extra 会安装 RapidOCR 和 ONNX Runtime：
+当前 Plottracer `0.2.0` 要求 Linux + Python 3.14，且未发布到 PyPI，需要从 GitHub 固定标签安装。`ocr` extra 会安装 RapidOCR 和 ONNX Runtime：
 
 ```bash
+git clone --branch v0.2.0 --depth 1 \
+  https://github.com/SMTG-Bham/plottracer.git .venv-plottracer-src
 python3.14 -m venv .venv-plottracer
 .venv-plottracer/bin/python -m pip install --upgrade pip
-.venv-plottracer/bin/python -m pip install "plottracer[ocr]==0.2.0"
+.venv-plottracer/bin/python -m pip install "./.venv-plottracer-src[ocr]"
 ```
 
 安装后 CLI 位于 `.venv-plottracer/bin/plottracer`，与 `config.example.json` 中的 `plottracer_bin` 一致；常驻服务仍由 `local_stack.sh` 使用 `.venv-plottracer/bin/python` 启动。
@@ -227,33 +229,18 @@ models/band_gap_rf.pkl
 models/band_gap_meta.json
 ```
 
-公开上游 Qwen/BGE 模型按 `deploy/model_assets.manifest.json` 中的仓库与 revision 获取。Axis/Legend、foreground、instance router、两个 JSON 模型和带隙模型共 8 个文件直接从 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 下载，并按 [模型资产说明](MODEL_ASSETS_CN.md) 放入 `models/` 与 `data/models/`。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint`、`instance_router_checkpoint` 等必须指向实际存在的文件。
+公开上游 Qwen 模型和项目模型都登记在 `deploy/model_assets.manifest.json` 中。项目模型共 8 个文件，统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，也可以由仓库脚本按固定 revision 下载到正确位置。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint`、`instance_router_checkpoint` 等必须指向实际存在的文件。
 
-使用 `huggingface_hub` 命令行时，可以按文件和目标目录下载：
+安装下载依赖后，完整演示使用 `full_demo`；只准备文本 Agent 时使用 `chat`：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
-mkdir -p models data/models
 
-hf download qingzhouhh/Mat-AI-model \
-  axisLine.pt legend.pt \
-  mask2foremer_l1_q12_d3_h256_best.pt \
-  instance_router_best.pt \
-  band_gap_rf.pkl band_gap_meta.json \
-  --local-dir models
-
-hf download qingzhouhh/Mat-AI-model \
-  evidence_fusion_ranker_v3.json \
-  curve_connection_scorer_v1.json \
-  --local-dir data/models
-```
-
-只准备文本 Agent 时，可以直接下载公开对话模型：
-
-```bash
 "$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile chat --json
+  --profile full_demo --json
 ```
+
+只补 8 个项目模型时使用 `--profile project_models`；可选检索模型使用 `--profile rag`；需要先检查计划时加 `--dry-run`。也可以直接打开 [Mat-AI-model 页面根目录](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 手动下载，再按 [模型资产说明](MODEL_ASSETS_CN.md) 放置。
 
 下载或放置完成后执行校验：
 
@@ -421,12 +408,14 @@ ollama        -> /api/chat, /api/tags, /api/embed
 
 `ok=true` 只说明文件存在且大小/已登记哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。公开上游模型按清单中的固定 revision 获取；项目模型文件从 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 获取，并通过 manifest 校验大小与已登记 SHA-256。
 
-如尚未准备资产，可用下载器生成仅含路径和来源的计划：
+如下载器确认公开上游模型的路径、版本和来源计划，可运行：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
-  --profile full_demo --dry-run --allow-missing --json
+  --profile chat --dry-run --allow-missing --json
 ```
+
+项目模型文件同样由 `scripts/download_model_assets.py` 按清单中的固定 revision 下载到正确位置。
 
 ### 3.2 启动服务栈
 

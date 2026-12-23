@@ -5,37 +5,15 @@
     "resolution_rule": "Use the first existing project-relative path, then verify size and SHA-256 when a digest is recorded.",
     "availability_rule": "A missing, mismatched, or unreadable asset must be reported as unavailable or degraded; it must not be replaced by fabricated output."
   },
-  "release_package": {
-    "repository": "qingzhouhh/Mat-AI-model",
-    "revision": "main",
-    "visibility": "private-until-verified",
-    "artifact_root": ".",
-    "bundle": {
-      "format": "tar.gz",
-      "archive_path": "bundle/Mat-AI-model-assets-v2.tar.gz",
-      "members_from_source_kinds": [
-        "project-trained-checkpoint",
-        "project-trained-json-model",
-        "project-trained-model-artifact",
-        "project-adapted-upstream-checkpoint"
-      ],
-      "include_public_upstream_models": false,
-      "include_unverified_upstream_weights": true
-    },
-    "included_source_kinds": [
-      "project-trained-checkpoint",
-      "project-trained-json-model",
-      "project-trained-model-artifact",
-      "project-adapted-upstream-checkpoint"
-    ],
-    "verification_rule": "Publish the production package to a private Hugging Face model repository first, verify every SHA256SUMS entry, and only then change visibility. Pin an immutable commit SHA in this field for bit-exact deployments."
-  },
   "profiles": {
     "chat": {
       "description": "Local text model for Agent planning and conversation"
     },
     "full_demo": {
       "description": "Local vision, hybrid chart extraction, coordinate detection, and ranking assets"
+    },
+    "project_models": {
+      "description": "Project-adapted and project-trained model files hosted individually at qingzhouhh/Mat-AI-model"
     },
     "rag": {
       "description": "Optional dense embedding and reranking assets for local literature search"
@@ -190,6 +168,14 @@
         "manifest_artifact": "axis_yolo11_best.pt",
         "matching_sha256_in_upstream_manifest": true
       },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "axisLine.pt"
+        ]
+      },
       "paths": [
         "models/axisLine.pt",
         "models/axis_yolo11_best.pt"
@@ -198,15 +184,16 @@
       "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
       "license": {
         "spdx": "UNVERIFIED",
-        "verification": "The MatCurvs source code is MIT, but the published model manifest marks weights as separate artifacts. Confirm acquisition and redistribution terms before publishing the weight."
+        "verification": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "CPU-pinned small-object detector",
       "distribution": {
         "in_git": false,
-        "recommended": "approved-upstream-download-or-release-asset-after-license-review"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "local plot-area and OCR fallback with explicit source metadata"
     },
@@ -219,6 +206,14 @@
         "manifest_artifact": "legend_yolo11_best.pt",
         "matching_sha256_in_upstream_manifest": true
       },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "legend.pt"
+        ]
+      },
       "paths": [
         "models/legend.pt",
         "models/legend_yolo11_best.pt"
@@ -227,15 +222,16 @@
       "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
       "license": {
         "spdx": "UNVERIFIED",
-        "verification": "The MatCurvs source code is MIT, but the published model manifest marks weights as separate artifacts. Confirm acquisition and redistribution terms before publishing the weight."
+        "verification": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "CPU-pinned small-object detector",
       "distribution": {
         "in_git": false,
-        "recommended": "approved-upstream-download-or-release-asset-after-license-review"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "legend binding remains unconfirmed and review is requested"
     },
@@ -247,6 +243,14 @@
         "training_run": "l1_foreground_20261210",
         "checkpoint": "mask2foremer_l1_q12_d3_h256_best.pt"
       },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "mask2foremer_l1_q12_d3_h256_best.pt"
+        ]
+      },
       "paths": [
         "models/mask2foremer_l1_q12_d3_h256_best.pt",
         "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
@@ -255,15 +259,16 @@
       "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
       "license": {
         "spdx": "UNVERIFIED",
-        "verification": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before release."
+        "verification": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before deployment."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "PyTorch checkpoint used only when the guarded hybrid branch is available",
       "distribution": {
         "in_git": false,
-        "recommended": "private-object-storage-or-release-asset-after-license-review"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "Plottracer or lightweight deterministic extraction; official hybrid is not claimed"
     },
@@ -275,6 +280,14 @@
         "training_run": "embedding_mix725_v2_1e",
         "checkpoint": "embedding_best.pt"
       },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "instance_router_best.pt"
+        ]
+      },
       "paths": [
         "models/instance_router_best.pt",
         "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
@@ -283,15 +296,16 @@
       "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
       "license": {
         "spdx": "UNVERIFIED",
-        "verification": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before release."
+        "verification": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before deployment."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "Optional candidate generator guarded by deterministic ink-support scoring",
       "distribution": {
         "in_git": false,
-        "recommended": "private-object-storage-or-release-asset-after-license-review"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "Keep the baseline candidate whenever the candidate score is below threshold or errors"
     },
@@ -300,7 +314,15 @@
       "role": "Small linear evidence-ranking model",
       "source": {
         "kind": "project-trained-json-model",
-        "training_provenance": "private-research-run-not-in-public-source-tree"
+        "training_provenance": "project-training-run-not-in-public-source-tree"
+      },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "evidence_fusion_ranker_v3.json"
+        ]
       },
       "paths": [
         "data/models/evidence_fusion_ranker_v3.json"
@@ -312,12 +334,13 @@
         "verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "JSON-loaded deterministic linear scorer",
       "distribution": {
         "in_git": false,
-        "recommended": "release-asset-or-versioned-source-after-provenance-review"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "Caller uses built-in rule weights and records the missing model"
     },
@@ -326,7 +349,15 @@
       "role": "Small linear trajectory-connection scorer",
       "source": {
         "kind": "project-trained-json-model",
-        "training_provenance": "private-research-run-not-in-public-source-tree"
+        "training_provenance": "project-training-run-not-in-public-source-tree"
+      },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "curve_connection_scorer_v1.json"
+        ]
       },
       "paths": [
         "data/models/curve_connection_scorer_v1.json"
@@ -338,12 +369,13 @@
         "verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "JSON-loaded deterministic trajectory scorer",
       "distribution": {
         "in_git": false,
-        "recommended": "release-asset-or-versioned-source-after-provenance-review"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "Caller uses deterministic default connection costs"
     },
@@ -356,6 +388,14 @@
         "training_dataset": "vinven7/materials-bandgap-prediction",
         "training_samples": 13658
       },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "band_gap_rf.pkl"
+        ]
+      },
       "paths": [
         "models/band_gap_rf.pkl"
       ],
@@ -363,15 +403,16 @@
       "sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
       "license": {
         "spdx": "UNVERIFIED",
-        "verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before publishing."
+        "verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before deployment."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "scikit-learn Random Forest loaded by mcp_servers/property.py",
       "distribution": {
         "in_git": false,
-        "recommended": "private-model-bundle-until-dataset-and-model-terms-are-confirmed"
+        "recommended": "download-from-approved-model-repository-after-license-review"
       },
       "fallback": "predict_property reports model_missing or not_trained; Materials Project lookup remains available"
     },
@@ -383,6 +424,14 @@
         "training_script": "scripts/train_bandgap.py",
         "training_dataset": "vinven7/materials-bandgap-prediction"
       },
+      "download": {
+        "kind": "huggingface-model",
+        "repository": "qingzhouhh/Mat-AI-model",
+        "revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "artifacts": [
+          "band_gap_meta.json"
+        ]
+      },
       "paths": [
         "models/band_gap_meta.json"
       ],
@@ -393,12 +442,13 @@
         "verification": "Metadata inherits the provenance and redistribution review of the trained band-gap model."
       },
       "profiles": [
-        "full_demo"
+        "full_demo",
+        "project_models"
       ],
       "runtime": "JSON metadata read before band_gap_rf.pkl prediction",
       "distribution": {
         "in_git": false,
-        "recommended": "private-model-bundle-with-band-gap-rf-model"
+        "recommended": "download-with-band-gap-rf-model-from-approved-model-repository"
       },
       "fallback": "predict_property reports the local model metadata as unavailable"
     }

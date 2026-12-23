@@ -309,7 +309,7 @@ Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSP
 ```bash
 curl -fsS http://127.0.0.1:8090/ready
 ./scripts/local_stack.sh status
-./scripts/check_agent_readiness.py
+"$MATERIAL_AGENT_PYTHON" scripts/check_agent_readiness.py
 ```
 
 重点看 `/ready` 中各能力的 `ok/degraded/unavailable`，不要只看进程 PID。结果接口中检查 `status`、`source`、`fallback_used`、`degradation_reasons`、`review_required` 和 `coordinate_space`。
