@@ -13,8 +13,10 @@
 | `demo_cli.py` | 命令行调用完整 Agent，支持文本、图片和 PDF | `python scripts/demo_cli.py --help` |
 | `generate_codex_mcp_config.py` | 生成项目级 `.codex/config.toml` | `python scripts/generate_codex_mcp_config.py --host 127.0.0.1 --no-auth --output .codex/config.toml` |
 | `init_api_key.py` | 为 `api`/`dual` 模式生成本地 API Key | `python scripts/init_api_key.py` |
+| `run_api.py` | 以显式 `local` 或 `public` profile 启动 HTTP 服务；两个 profile 共用同一应用与启动链 | 通常由 `local_stack.sh` 调用 |
 | `run_mcp_http.py` | 启动单个 MCP Streamable HTTP 服务 | 通常由 `local_stack.sh` 调用 |
-| `run_public_api.py` | 启动 `dual` 模式下带鉴权的 8091 入口 | 通常由 `local_stack.sh` 调用 |
+| `run_public_api.py` | `run_api.py --profile public` 的兼容包装，保留已有部署命令 | 新部署优先使用 `run_api.py` 或 `local_stack.sh` |
+| `check_api_consistency.py` | 校验本地与公开入口的源码、配置、OpenAPI、静态资源和错误协议是否一致 | `python scripts/check_api_consistency.py --summary` |
 | `share_studio.sh` / `tunnelmole_daemon.py` | 创建和回收临时公网地址 | `./scripts/share_studio.sh share`；临时域名会变化 |
 
 ## 2. 模型与验收

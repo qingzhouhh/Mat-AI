@@ -261,6 +261,8 @@ Codex / 其他 MCP Harness
         └── Streamable HTTP（8103-8109 /mcp）或 stdio 子进程
 ```
 
+`local` 与 `public` 入口使用同一 `agent.api:app`、配置、路由契约和持久化后端；区别只在监听端口、鉴权要求和按身份执行的授权。两个进程在导入时记录源码、配置和 OpenAPI 指纹，并由 `check_api_consistency.py` 与当前工作区及彼此比较。业务请求、重试、降级和错误语义不在入口层复制。
+
 ### 3.2 通讯方式对照
 
 | 链路 | 协议/传输 | 用途 | 失败或降级方式 |
@@ -290,6 +292,7 @@ Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSP
 ### 3.4 端口与安全边界
 
 - 对外体验入口统一走 FastAPI 的 `8090`（local/dual 本机）或 `8091`（dual 的受控 API 入口），并配合 API Key。
+- 8090 与 8091 仅是不同暴露 profile；二者共用 API 实现、SQLite Job、Worker、MCP 注册表和 Artifact。`dual` 模式启动与状态检查都会执行跨入口一致性门禁。
 - `8103-8109` 是内部 MCP 端口，默认只监听 `127.0.0.1`，不建议直接暴露到公网。
 - OCR 和 Plottracer 使用本机 Unix socket，权限设为 `0600`；不开放 TCP 端口。
 - `MATERIAL_AGENT_TOOL_TRANSPORT` 支持 `inprocess`、`mcp_http`、`auto`。`auto` 优先 Streamable HTTP；`materials-literature`、`matcurvs` 在 `MATERIAL_AGENT_SHARED_ONLY_SERVERS` 中默认只允许共享常驻服务，避免每个 Worker 重复加载模型。

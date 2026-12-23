@@ -467,6 +467,17 @@ mcp-*                  7 个 Streamable HTTP MCP Server
 
 `init_api_key.py` 会写入 `data/runtime/security.env`，权限为 `600`，该文件已被 Git 忽略。
 
+`api` 与 `dual` 的公开入口使用 `public` profile，`local` 和 `dual` 的 8090 使用 `local` profile；两种 profile 均由 `scripts/run_api.py` 启动同一个 `agent.api:app`。它们共享同一份配置、请求校验、OpenAPI、SQLite Job、Worker、MCP 注册表和 Artifact 目录。profile 只控制监听边界、鉴权要求、身份授权和单进程限流计数，不复制业务路由。
+
+`dual` 模式的启动过程和 `status` 会自动运行一致性门禁。门禁比较两个进程与当前工作区的源码和配置指纹，并核对 OpenAPI、健康状态、业务版本、网页资源、确定性接口和错误协议。排查时可单独运行：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py
+"$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
+```
+
+`aligned` 表示两个入口来自同一运行快照；`mismatch` 表示至少一个入口仍运行旧代码/旧配置或路由契约不同，应执行 `./scripts/local_stack.sh restart dual`。
+
 ### 3.4 启动后验收
 
 ```bash
@@ -475,6 +486,11 @@ curl -fsS http://127.0.0.1:8090/ready
 
 # 进程与模式
 ./scripts/local_stack.sh status
+
+# dual 模式：独立检查本地与公开入口是否来自同一发布快照
+if [[ "$(cat data/runtime/stack.mode)" == "dual" ]]; then
+  "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
+fi
 
 # 7 个 MCP Server 初始化并列出工具
 "$MATERIAL_AGENT_PYTHON" scripts/check_mcp_stack.py --host 127.0.0.1
@@ -1153,6 +1169,9 @@ export MATERIAL_AGENT_PYTHON="${MATERIAL_AGENT_PYTHON:-$PWD/.venv/bin/python}"
 # 1. API 与服务栈
 curl -fsS http://127.0.0.1:8090/ready
 ./scripts/local_stack.sh status
+if [[ "$(cat data/runtime/stack.mode)" == "dual" ]]; then
+  "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
+fi
 
 # 2. 7 个 MCP Server / 41 个工具
 "$MATERIAL_AGENT_PYTHON" scripts/check_mcp_stack.py --host 127.0.0.1

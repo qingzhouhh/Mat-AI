@@ -43,6 +43,21 @@ Codex / 其他 MCP Harness
 
 网页版和 REST 走完整任务队列；CLI 在进程内直接运行 Agent；Codex/MCP 由外部 Agent 规划并直接调用工具。架构和模块职责见 [系统架构说明](docs/ARCHITECTURE.md)。
 
+### 本地与公开入口的一致性边界
+
+`local` 与 `public` 不是两套 API 实现，而是同一运行时的两个暴露配置：
+
+```text
+local launcher  -> 8090 ─┐
+                         ├─> 同一 agent.api:app
+public launcher -> 8091 ─┘   -> 同一配置、请求校验、OpenAPI、Job DB
+                              -> 同一 Worker、MCP 注册表和 Artifact 存储
+```
+
+两者必须保持一致：源码与网页资源、`config.json`、OpenAPI 路由契约、确定性计算、任务协议、错误 envelope 和产物路径。仅允许三项边界差异：监听地址、公开入口强制鉴权、基于身份的权限过滤及独立进程限流计数。两个入口统一由 `scripts/run_api.py` 启动，旧 `run_public_api.py` 只是兼容包装。
+
+`/version.runtime_contract` 返回进程启动时计算的源码、配置和 OpenAPI 指纹。`dual` 模式在启动和 `status` 时自动运行 `scripts/check_api_consistency.py`，同时比较两个入口及当前工作区指纹；源码、契约、静态资源或确定性接口不一致会直接判定失败，防止两个入口停留在旧版本或只重启其中一个。
+
 ## 快速开始
 
 ### 1. 准备基础环境
@@ -166,6 +181,12 @@ MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
 ```
 
 降级启动时，`status` 或 `/ready` 会显示缺失能力；进程存活不等于视觉模型、OCR、Plottracer 或 GPU 已就绪。部署模式 `local`、`api`、`dual`、鉴权方式和外部访问见 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+
+`dual` 模式下，`./scripts/local_stack.sh status` 会同时验证 8090/8091 的运行时指纹和接口契约。也可单独执行：
+
+```bash
+"$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
+```
 
 ### 5. 打开页面
 

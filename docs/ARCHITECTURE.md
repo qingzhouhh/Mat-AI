@@ -73,6 +73,33 @@ Codex / MCP Harness
 
 重要边界：API 中的 `request_router.py` 只给出队列提示；Worker 领取任务后，Agent 仍会做权威判断，避免仅凭文件名或问题关键词误路由。
 
+#### 2.2.1 本地与公开入口共用一条执行链
+
+本地入口和公开入口可以处于不同进程，但不能维护不同版本的业务实现：
+
+```text
+local launcher  --profile local  --> :8090 ─┐
+                                            ├─> agent.api:app
+public launcher --profile public --> :8091 ─┘
+       -> 同一请求模型与校验器
+       -> 同一路由、Request Router、错误 envelope
+       -> 同一 SQLite Job DB、Worker 池、MCP 注册表
+       -> 同一 uploads / outputs / artifacts
+```
+
+`scripts/run_api.py` 是两个 profile 的唯一启动器；`scripts/run_public_api.py` 仅保留兼容入口。`agent/runtime_contract.py` 负责解析 profile、清理或加载 API 凭据，并在进程导入应用时锁定源码、网页资源、配置和 OpenAPI 指纹。`agent/security.py` 只根据显式 profile 决定是否开放鉴权边界，业务路由不按部署模式分叉。
+
+| 维度 | 必须一致 | 允许的边界差异 |
+| --- | --- | --- |
+| API 实现 | FastAPI 应用、路由、请求模型、错误协议、OpenAPI | 无 |
+| 运行配置 | `config.json`、MCP 注册表、工具策略、资源类 | 无 |
+| 状态与产物 | Job DB、事件、Worker、uploads、outputs、artifacts | 无 |
+| 确定性结果 | 查询、校验、工具结果、降级字段 | 由 API Key 身份和角色决定的授权过滤 |
+| 网络边界 | 内部 MCP 地址、模型和 OCR 地址 | 监听端口、TLS/隧道和是否要求 API Key |
+| 进程状态 | 运行版本指纹、启动时间对应同一发布快照 | `process_id`、独立限流计数 |
+
+`/version.runtime_contract` 暴露非敏感指纹：`source_fingerprint`、`configuration_fingerprint` 和 `openapi_fingerprint`。`scripts/check_api_consistency.py` 读取两个入口的指纹，与当前工作区的源码和配置指纹比较，并比较 `/health`、`/ready`、业务版本信息、完整 OpenAPI、网页/静态资源、确定性接口和 422 错误 envelope。`dual` 模式的 `start` 与 `status` 都执行该门禁；两个入口彼此不同，或二者都停留在旧工作区快照时，部署状态失败。
+
 ### 2.3 Agent 与工具注册层
 
 | 模块 | 职责 |

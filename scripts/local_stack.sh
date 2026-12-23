@@ -95,6 +95,7 @@ load_api_environment() {
   fi
   export MATERIAL_AGENT_REQUIRE_AUTH=true
   export MATERIAL_AGENT_DEPLOYMENT_MODE=api
+  export MATERIAL_AGENT_RUNTIME_PROFILE=public
 }
 
 load_runtime_secrets() {
@@ -135,6 +136,7 @@ configure_mode() {
         MATERIAL_AGENT_API_KEY_USER \
         MATERIAL_AGENT_API_KEY_ROLE
       export MATERIAL_AGENT_DEPLOYMENT_MODE=local
+      export MATERIAL_AGENT_RUNTIME_PROFILE=local
       return
       ;;
   esac
@@ -147,6 +149,7 @@ configure_mode() {
     MATERIAL_AGENT_API_KEY_USER \
     MATERIAL_AGENT_API_KEY_ROLE
   export MATERIAL_AGENT_DEPLOYMENT_MODE=local
+  export MATERIAL_AGENT_RUNTIME_PROFILE=local
 }
 
 start_ocr_service() {
@@ -401,22 +404,56 @@ raise SystemExit(0 if data.get("core_ready") or data.get("ready") else 1)
   return 1
 }
 
+check_api_consistency() {
+  local summary=""
+  if summary="$("$PYTHON" "$ROOT/scripts/check_api_consistency.py" \
+    --local-url "http://127.0.0.1:8090" \
+    --public-url "http://127.0.0.1:${PUBLIC_API_PORT}" \
+    --env-file "$ENV_FILE" \
+    --summary 2>/dev/null)"; then
+    printf '%-20s %s\n' "api-consistency" "$summary"
+    return 0
+  fi
+  printf '%-20s mismatch\n' "api-consistency" >&2
+  "$PYTHON" "$ROOT/scripts/check_api_consistency.py" \
+    --local-url "http://127.0.0.1:8090" \
+    --public-url "http://127.0.0.1:${PUBLIC_API_PORT}" \
+    --env-file "$ENV_FILE" >&2 || true
+  return 1
+}
+
 start_stack() {
   local mode="$1"
   printf '%s\n' "$mode" >"$MODE_FILE"
   case "$mode" in
     dual)
       start_process agent-api \
-        -m uvicorn agent.api:app --host 127.0.0.1 --port 8090
+        "$ROOT/scripts/run_api.py" \
+        --profile local \
+        --host 127.0.0.1 \
+        --port 8090
       start_process agent-api-public \
-        "$ROOT/scripts/run_public_api.py" \
+        "$ROOT/scripts/run_api.py" \
+        --profile public \
+        --require-env-file \
         --env-file "$ENV_FILE" \
         --host 127.0.0.1 \
         --port "$PUBLIC_API_PORT"
       ;;
+    api)
+      start_process agent-api \
+        "$ROOT/scripts/run_api.py" \
+        --profile public \
+        --env-file "$ENV_FILE" \
+        --host 127.0.0.1 \
+        --port 8090
+      ;;
     *)
       start_process agent-api \
-        -m uvicorn agent.api:app --host 127.0.0.1 --port 8090
+        "$ROOT/scripts/run_api.py" \
+        --profile local \
+        --host 127.0.0.1 \
+        --port 8090
       ;;
   esac
   start_process agent-worker-cpu \
@@ -447,6 +484,9 @@ start_stack() {
   start_mcp document 8104
   start_mcp eln 8109
   wait_for_core_readiness
+  if [[ "$mode" == "dual" ]]; then
+    check_api_consistency || return 1
+  fi
 
   # A shared demo tunnel is intentionally decoupled from the local stack.  If a
   # tunnel was previously enabled, resume it only after the application is up;
@@ -508,6 +548,7 @@ status_stack() {
       printf '%-20s unreachable\n' "public-api-readiness"
       failed=1
     fi
+    check_api_consistency || failed=1
   fi
   return "$failed"
 }

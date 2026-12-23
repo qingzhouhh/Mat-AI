@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 import os
@@ -13,6 +14,7 @@ import time
 import uuid
 import zipfile
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
@@ -62,6 +64,10 @@ from agent.security import (
 from agent.request_router import route_batch, route_request
 from agent.review_store import decide_review, get_review, list_reviews
 from agent.review_revision import ReviewRevisionError, materialize_review_corrections
+from agent.runtime_contract import (
+    boot_runtime_fingerprints,
+    runtime_identity,
+)
 from agent.secret_safety import redact_text
 from agent.service_queue import queue_summary
 from agent.tool_registry import build_runtime_registry
@@ -109,6 +115,11 @@ STATIC_ASSET_HEADERS = {
 }
 RATE_LIMITER = RateLimiter()
 LOGGER = logging.getLogger("agent.api")
+
+# Capture a process-local source/config snapshot when the server imports the
+# application.  A process that survives a code update keeps the older value,
+# allowing the deployment consistency gate to detect stale local/public peers.
+BOOT_RUNTIME_FINGERPRINTS = boot_runtime_fingerprints()
 
 
 def _request_id(request: Request) -> str:
@@ -783,6 +794,18 @@ async def readiness_diagnostics(request: Request) -> dict[str, Any]:
     return await _build_readiness_report()
 
 
+@lru_cache(maxsize=1)
+def _openapi_contract_fingerprint() -> str:
+    schema = app.openapi()
+    canonical = json.dumps(
+        schema,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
 @app.get("/version")
 def version() -> dict[str, Any]:
     retrieval = CONFIG.get("retrieval", {})
@@ -803,6 +826,10 @@ def version() -> dict[str, Any]:
         # retrieval_mode/dense_available/reranker 和降级原因。
         "retrieval_algorithm": " + ".join(configured),
         "retrieval_runtime_note": "actual path is reported per search_literature result",
+        "runtime_contract": runtime_identity(
+            service_version=app.version,
+            contract_fingerprint=_openapi_contract_fingerprint(),
+        ),
     }
 
 

@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Mapping
 
 from agent.contracts import safe_identifier
+from agent.runtime_contract import runtime_profile
 
 
 @dataclass(frozen=True)
@@ -99,22 +100,25 @@ def authenticate(
     *,
     requested_user: str = "local-user",
 ) -> Identity:
+    # Runtime profile is the authoritative access boundary.  Local mode is
+    # always credential-free even if a developer shell leaks public tokens;
+    # public mode is always authenticated even if a launcher omits the legacy
+    # REQUIRE_AUTH flag.  Business routes below this layer remain identical.
+    profile = runtime_profile()
+    if profile == "local":
+        return Identity(
+            user_id=safe_identifier(requested_user, "user_id"),
+            role="local",
+            requests_per_minute=int(
+                os.environ.get("MATERIAL_AGENT_RATE_LIMIT_PER_MIN", "120")
+            ),
+        )
+
     keys = _keys()
-    require_auth = os.environ.get(
-        "MATERIAL_AGENT_REQUIRE_AUTH", ""
-    ).strip().lower() in {"1", "true", "yes"}
-    if keys:
-        token = bearer_token(headers)
-        identity = keys.get(token)
-        if identity is None:
-            raise PermissionError("invalid_api_key")
-        return identity
-    if require_auth:
+    if not keys:
         raise PermissionError("authentication_required")
-    return Identity(
-        user_id=safe_identifier(requested_user, "user_id"),
-        role="local",
-        requests_per_minute=int(
-            os.environ.get("MATERIAL_AGENT_RATE_LIMIT_PER_MIN", "120")
-        ),
-    )
+    token = bearer_token(headers)
+    identity = keys.get(token)
+    if identity is None:
+        raise PermissionError("invalid_api_key")
+    return identity

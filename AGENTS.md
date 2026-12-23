@@ -21,6 +21,7 @@ Mat-AI 是材料科研分析与证据管理项目。Agent 的任务是把用户�
 8. 不把静态本地文献快照说成实时数据库；在线检索仅在明确调用相应工具时发生。
 9. 修改算法时保留缓存版本、坐标口径、checkpoint 条件、降级路径和回归测试；不得按文件名或样本 hash 写特判规则。
 10. 上游 MatCurvs checkpoint 缺失时，不得宣称复现官方精度；`official_hybrid_enabled=false` 的结果必须标为替代路径。
+11. `local` 与 `public` API 必须共用 `agent.api:app`、业务路由、请求模型和错误协议；入口差异只能放在 `scripts/run_api.py`、`agent/runtime_contract.py` 与鉴权边界。修改接口后必须运行 API 一致性检查，不得为某一入口单独复制或修补业务逻辑。
 
 ## 推荐执行顺序
 
