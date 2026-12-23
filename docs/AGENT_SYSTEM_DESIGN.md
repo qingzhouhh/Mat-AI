@@ -1,5 +1,9 @@
 # Materials AI Agent System Design
 
+> Status: architecture rationale and capability map. For the current runtime
+> boundaries see [`ARCHITECTURE.md`](ARCHITECTURE.md), and for the authoritative
+> tool list see [`deploy/mcp_registry.json`](../deploy/mcp_registry.json).
+
 ## Principle
 
 A materials Agent must operate as a closed loop:
@@ -33,12 +37,13 @@ Current parsers:
 - PyMuPDF default;
 - Docling native optional.
 
-Docling native currently provides: page text, picture boxes, embedded images
-and page provenance. Its advanced layout model is not yet available because the
-model download is blocked by network access.
+Docling native can provide page text, picture boxes, embedded images and page
+provenance when its optional layout assets are installed. Missing assets must
+degrade to the available parser output rather than inventing structure.
 
-Entity linking to Materials Project/OQMD/ICSD is not implemented yet and should
-be a separate deterministic service.
+Materials Project lookup, discovery and comparison are implemented through the
+`materials-property` MCP service and keep their query source in the result.
+OQMD and ICSD entity linking are not integrated.
 
 ### Multimodal routing
 
@@ -65,7 +70,7 @@ classification can be enabled without changing the pipeline.
 
 ## Layer 2: reasoning
 
-Near-term deterministic validators:
+Current deterministic validators:
 
 - charge balance;
 - chemical formula validity;
@@ -158,9 +163,9 @@ segmentation, curve counting, separation, calibration and export. The Agent is
 the higher-level orchestrator that selects backends, checks quality, retries,
 calculates material properties and records evidence.
 
-## Demo MVP
+## Current reference workflows
 
-The reference demo should show four scenarios:
+The supported reference workflows cover four scenarios:
 
 1. Upload a paper, locate Figure N, extract multiple curves and export
    JSON/CSV/XLSX.
@@ -171,16 +176,26 @@ The reference demo should show four scenarios:
 4. Propose a next experiment or calculation, require approval, and record the
    approved result.
 
-## Features to add after the MVP
+## Implemented capabilities and remaining roadmap
 
-- Materials Project/OQMD/ICSD entity linking.
-- Structured recipe and process-property extraction.
-- ELN database and cross-session memory.
-- Batch paper ingestion and asynchronous jobs.
-- experiment/HPC connectors with approval.
-- Bayesian optimization for next-experiment selection.
-- SEM/TEM and crystal-structure specialist tools.
-- multi-Agent separation after task/memory contracts stabilize.
+Implemented:
+
+- Materials Project lookup, discovery and deterministic comparison through the
+  `materials-property` MCP service;
+- structured recipe extraction as a page-cited draft that requires human review;
+- SQLite ELN records, search, review and human approval;
+- batch paper endpoints and persistent asynchronous Worker jobs;
+- DFT/MD task-specification interfaces that stop before execution.
+
+Not yet implemented:
+
+- OQMD and ICSD entity linking;
+- learned process-property extraction beyond reviewable draft extraction;
+- cross-session semantic memory built on top of ELN records;
+- real experiment/HPC execution connectors with approval gates;
+- Bayesian optimization for next-experiment selection;
+- full specialist SEM/TEM and crystal-structure workflows;
+- multi-Agent separation after task and memory contracts stabilize.
 
 ## Synthetic-data strategy
 

@@ -70,7 +70,7 @@ Codex / MCP Harness
 | `agent/chart_analyzer.py`、`agent/analyzers/` | 图型判定与 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图分析 |
 | `agent/paper_processor.py` | PDF 正文、Figure/panel、曲线、摘要和结果包 |
 
-`Skill` 在本项目中是策略与领域先验层，不是绕过 Tool 的数值计算层。它分布在 `agent/request_router.py`（保守资源提示）、`agent/core.py`（`answer_mode`、确定性快路径、规划与证据校验）、`agent/chart_analyzer.py` 与 `agent/analyzers/`（图型和表征规则）、`matcurvs_patch/characterization_priors.py`（XPS/EIS 等领域先验）以及 `AGENTS.md`（Codex/代码 Agent 协作约束）。真正的公式、解析、曲线追踪和数据库查询仍由 Tool 完成。
+`Skill` 在本项目中是策略与领域先验层，不是绕过 Tool 的数值计算层。它分布在 `agent/request_router.py`（保守资源提示）、`agent/core.py`（`answer_mode`、确定性快路径、规划与证据校验）、`agent/chart_analyzer.py` 与 `agent/analyzers/`（图型和表征规则）、`matcurvs_patch/characterization_priors.py`（XPS/EIS 等领域先验）以及 `AGENTS.md` / `SKILLS.md`（代码 Agent 协作约束、任务→工具映射和边界目录）。真正的公式、解析、曲线追踪和数据库查询仍由 Tool 完成。
 
 ### 2.4 MCP 工具平台
 
@@ -150,3 +150,21 @@ PDF 上传 -> paper.process -> 正文/页码解析
 - GPU 完整性检查失败时，视觉能力必须降级或停用。
 - 模型权重、checkpoint、训练数据、上传文件、SQLite 和运行缓存都不进入 Git。
 - 论文图片、数据库和第三方模型的许可证需要分别确认，项目 Apache-2.0 许可证不自动覆盖第三方资产。
+
+## 5. 降级、Max Try 与通讯的总关系
+
+```text
+外部入口（Studio / REST / CLI / Codex MCP）
+  -> HTTP REST、SSE 或 MCP Streamable HTTP / stdio
+  -> FastAPI + SQLite Job Store + 资源 Worker
+  -> Agent Core + 按工具 policy 重试
+  -> 7 个 MCP Server / 同一批工具实现
+  -> 常驻 OCR / Plottracer（Unix socket）、对话模型（HTTP）、科学计算库
+  -> status / source / fallback / attempts / review / artifact
+```
+
+- **降级**分为能力就绪、路由、工具内部、作业恢复和证据复核五层；降级结果必须保留 `source`、`fallback`、`degradation_reasons` 和 caveat。Job 的 `succeeded` 不等于证据 `ok`。
+- **Max Try** 分为四层：`agent.max_tries` 管对话模型；`deploy/mcp_registry.json` 的 ToolPolicy 管单工具；`agent/job_store.py` 的 JobPolicy 管 Worker 作业；`matcurvs.max_tries` 管官方 `run_chart.py` 子进程。各层只重试明确可重试的短暂错误。
+- **通讯**以 FastAPI 为外部边界：REST 上传与查询、SSE 推送任务进度；MCP 工具使用 Streamable HTTP 或 stdio；Worker 通过 SQLite 共享队列；OCR/Plottracer 走 Unix socket；外部数据源仅在显式请求时走 HTTPS。
+
+完整规则、当前数值、退避/截止时间和验证命令见 [降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。

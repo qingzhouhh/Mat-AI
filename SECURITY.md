@@ -26,7 +26,7 @@
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/release_security_check.py
 "$MATERIAL_AGENT_PYTHON" scripts/scan_secrets.py \
-  README.md AGENTS.md agent mcp_servers matcurvs_patch scripts deploy docs web \
+  README.md AGENTS.md SKILLS.md CONTRIBUTING.md CHANGELOG.md agent mcp_servers matcurvs_patch scripts deploy docs web \
   --exclude 'agent/tests/*' \
   --fail-on-findings
 ```

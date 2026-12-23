@@ -318,6 +318,7 @@ def test_deterministic_curve_count_yolo_detectors_stay_on_cpu(
     tmp_path,
 ) -> None:
     """小型检测模型不得在共享 GPU 上留下常驻显存碎片。"""
+    pytest.importorskip("matdeplot")
     image_path = tmp_path / "chart.png"
     cv2.imwrite(str(image_path), np.zeros((64, 96, 3), dtype=np.uint8))
     axis_calls: list[dict] = []

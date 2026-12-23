@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320" role="img" aria-labelledby="title desc">
+  <title id="title">MatCurvs 官方链路与当前 Mat-AI 生产链路对比</title>
+  <desc id="desc">按任务入口、轴与图例、K 与轨迹、标定与领域门禁、输出与可追溯、缺口与收益六层对照官方 MatCurvs 与当前生产链路。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#f5f7fb"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#243449" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,5.5 L0,11 z" fill="#44566c"/>
+    </marker>
+    <style>
+      .title { font: 700 38px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 15px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #64748b; }
+      .layer-title { font: 700 17px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #ffffff; }
+      .layer-note { font: 500 13px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #5d6b7c; }
+      .box-title { font: 700 15px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #172235; }
+      .box-sub { font: 500 12.4px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #536174; }
+      .tag { font: 700 12px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #ffffff; }
+      .card-title { font: 700 14.5px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #172235; }
+      .card-body { font: 500 12.3px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #44546a; }
+      .card-gain { font: 700 12.3px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #0b7a5f; }
+      .card-ref { font: 500 11.2px 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif; fill: #6b7a8f; }
+      .flow { stroke: #44566c; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1320" rx="28" fill="url(#bg)"/>
+
+  <text x="54" y="54" class="title">MatCurvs 官方链路 vs 当前 Mat-AI 生产链路</text>
+  <text x="54" y="84" class="subtitle">同一行纵向读流程，左右对照官方原链与生产增强；每层都保留来源、限制与可追溯边界</text>
+
+  <rect x="1094" y="31" width="448" height="40" rx="20" fill="#ffffff" stroke="#dbe5f1"/>
+  <circle cx="1120" cy="51" r="6" fill="#2563eb"/>
+  <text x="1136" y="56" class="box-sub">官方原链</text>
+  <circle cx="1240" cy="51" r="6" fill="#0f9f7a"/>
+  <text x="1256" y="56" class="box-sub">生产增强 / 降级</text>
+  <circle cx="1418" cy="51" r="6" fill="#be123c"/>
+  <text x="1434" y="56" class="box-sub">缺口与收益</text>
+
+  <!-- Layer 1 -->
+  <rect x="48" y="112" width="1504" height="142" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="72" y="122" width="190" height="28" rx="14" fill="#2563eb"/>
+  <text x="167" y="142" text-anchor="middle" class="layer-title">1 · 任务入口</text>
+  <text x="284" y="141" class="layer-note">官方是单图 CLI；生产链增加持久化任务、资源 Worker 与进度流</text>
+
+  <rect x="76" y="162" width="716" height="78" rx="16" fill="#ffffff" stroke="#bfdbfe"/>
+  <rect x="92" y="176" width="56" height="22" rx="11" fill="#2563eb"/>
+  <text x="120" y="192" text-anchor="middle" class="tag">官方</text>
+  <text x="162" y="193" class="box-title">MatCurvs / MatDeplot 单图 CLI</text>
+  <text x="94" y="216" class="box-sub">scripts/run_chart.py --image ... --output ...；可选 MinerU PDF 工作流</text>
+
+  <rect x="812" y="162" width="716" height="78" rx="16" fill="#ffffff" stroke="#99f6e4"/>
+  <rect x="828" y="176" width="56" height="22" rx="11" fill="#0f9f7a"/>
+  <text x="856" y="192" text-anchor="middle" class="tag">当前</text>
+  <text x="898" y="193" class="box-title">多入口 + Durable Job + Worker + SSE</text>
+  <text x="830" y="216" class="box-sub">Studio / REST / MCP / Codex → FastAPI → SQLite Job → 4 类 Worker</text>
+  <text x="830" y="232" class="box-sub">持久化状态、取消、重试、心跳、Artifact 与 Trace；页面通过 SSE 或轮询接收进度</text>
+
+  <path d="M800 254 L800 276" class="flow"/>
+
+  <!-- Layer 2 -->
+  <rect x="48" y="276" width="1504" height="142" rx="22" fill="#effdf9" stroke="#99f6e4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="72" y="286" width="210" height="28" rx="14" fill="#0f766e"/>
+  <text x="177" y="306" text-anchor="middle" class="layer-title">2 · 轴与图例定位</text>
+  <text x="304" y="305" class="layer-note">原链单步失败容易终止；生产链增加绘图区救援、双 OCR 与质量检查</text>
+
+  <rect x="76" y="326" width="716" height="78" rx="16" fill="#ffffff" stroke="#99f6e4"/>
+  <rect x="92" y="340" width="56" height="22" rx="11" fill="#2563eb"/>
+  <text x="120" y="356" text-anchor="middle" class="tag">官方</text>
+  <text x="162" y="357" class="box-title">Axis YOLO → Legend YOLO</text>
+  <text x="94" y="380" class="box-sub">Axis 失败时：CV + VLM 单次救援；仍无有效 Axis 则主链终止</text>
+  <text x="94" y="396" class="box-sub">图例缺失可以继续，但曲线身份和坐标系来源有限</text>
+
+  <rect x="812" y="326" width="716" height="78" rx="16" fill="#ffffff" stroke="#7dd3fc"/>
+  <rect x="828" y="340" width="56" height="22" rx="11" fill="#0f9f7a"/>
+  <text x="856" y="356" text-anchor="middle" class="tag">当前</text>
+  <text x="898" y="357" class="box-title">绘图区救援 + Axis/Legend + PaddleOCR / RapidOCR</text>
+  <text x="830" y="380" class="box-sub">预检 OCR → Axis YOLO → 局部绘图区 / OCR ticks 救援 → 刻度单调性与线性残差</text>
+  <text x="830" y="396" class="box-sub">标定失败保留 pixel 或 x_real_y_pixel，并记录 calibration 来源与复核标志</text>
+
+  <path d="M800 418 L800 440" class="flow"/>
+
+  <!-- Layer 3 -->
+  <rect x="48" y="440" width="1504" height="162" rx="22" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="72" y="450" width="214" height="28" rx="14" fill="#15803d"/>
+  <text x="179" y="470" text-anchor="middle" class="layer-title">3 · K 与轨迹追踪</text>
+  <text x="308" y="469" class="layer-note">官方单链难处理重合/交叉；当前把 K 仲裁、多引擎候选、证据门禁串成可降级链</text>
+
+  <rect x="76" y="490" width="716" height="96" rx="16" fill="#ffffff" stroke="#86efac"/>
+  <rect x="92" y="504" width="56" height="22" rx="11" fill="#2563eb"/>
+  <text x="120" y="520" text-anchor="middle" class="tag">官方</text>
+  <text x="162" y="521" class="box-title">Foreground（Mask2Former）→ LAB-XY KMeans → K</text>
+  <text x="94" y="545" class="box-sub">K 来源：explicit / cached CSV / Gemini / silhouette fallback；缓存只提供 K</text>
+  <text x="94" y="563" class="box-sub">主要输出单条 polylines；同色、相切、交叉和长遮挡轨迹缺少多候选融合</text>
+
+  <rect x="812" y="490" width="716" height="96" rx="16" fill="#ffffff" stroke="#86efac"/>
+  <rect x="828" y="504" width="56" height="22" rx="11" fill="#0f9f7a"/>
+  <text x="856" y="520" text-anchor="middle" class="tag">当前</text>
+  <text x="898" y="521" class="box-title">K 仲裁 + 官方 stage/schema + 多级轨迹救援</text>
+  <text x="830" y="545" class="box-sub">K：Qwen2.5-VL / Qwen3-VL + count cache + CV 图例/颜色证据仲裁</text>
+  <text x="830" y="563" class="box-sub">主链：cached / silhouette → run_chart.py → 轨迹缓存 → Plottracer → lite / adaptive graph → OpenCV</text>
+  <text x="830" y="580" class="box-sub">每步写入 source / status / degradation_reasons / caveat；质量门禁不通过继续下一级</text>
+
+  <path d="M800 602 L800 624" class="flow"/>
+
+  <!-- Layer 4 -->
+  <rect x="48" y="624" width="1504" height="162" rx="22" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="72" y="634" width="214" height="28" rx="14" fill="#7c3aed"/>
+  <text x="179" y="654" text-anchor="middle" class="layer-title">4 · 标定与领域规则</text>
+  <text x="308" y="653" class="layer-note">官方聚焦通用曲线提取；当前增加真实/像素坐标强制分离、图例角色和材料表征门禁</text>
+
+  <rect x="76" y="674" width="716" height="96" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+  <rect x="92" y="688" width="56" height="22" rx="11" fill="#2563eb"/>
+  <text x="120" y="704" text-anchor="middle" class="tag">官方</text>
+  <text x="162" y="705" class="box-title">PaddleOCR 轴标定 + pixel polyline 保留</text>
+  <text x="94" y="729" class="box-sub">OCR 不可用或标定失败时保留像素折线，并标记 calibration 失败</text>
+  <text x="94" y="747" class="box-sub">synthetic ticks 标记为像素派生；无 XRD / XPS / EIS 等领域语义门禁</text>
+
+  <rect x="812" y="674" width="716" height="96" rx="16" fill="#ffffff" stroke="#c4b5fd"/>
+  <rect x="828" y="688" width="56" height="22" rx="11" fill="#0f9f7a"/>
+  <text x="856" y="704" text-anchor="middle" class="tag">当前</text>
+  <text x="898" y="705" class="box-title">坐标空间分离 + 图例角色绑定 + 材料领域规则</text>
+  <text x="830" y="729" class="box-sub">x_real_y_pixel 与 real 强制分离；不允许将像素 y 当作绝对强度或面积</text>
+  <text x="830" y="747" class="box-sub">XRD / Raman / XPS / EIS / FTIR / UV-Vis / 显微图图型规则；evidence_ranker / ink_router 保守选择</text>
+  <text x="830" y="764" class="box-sub">raster 原点与半像素修正、双 OCR 选择、科研可用性与人工复核记录</text>
+
+  <path d="M800 786 L800 808" class="flow"/>
+
+  <!-- Layer 5 -->
+  <rect x="48" y="808" width="1504" height="142" rx="22" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="72" y="818" width="214" height="28" rx="14" fill="#b45309"/>
+  <text x="179" y="838" text-anchor="middle" class="layer-title">5 · 输出与可追溯</text>
+  <text x="308" y="837" class="layer-note">官方输出单图结果表；生产链把曲线、峰位、可靠性、产物和审计信息一起交付</text>
+
+  <rect x="76" y="858" width="716" height="78" rx="16" fill="#ffffff" stroke="#fde68a"/>
+  <rect x="92" y="872" width="56" height="22" rx="11" fill="#2563eb"/>
+  <text x="120" y="888" text-anchor="middle" class="tag">官方</text>
+  <text x="162" y="889" class="box-title">extraction.json + curve_xxx.xlsx</text>
+  <text x="94" y="912" class="box-sub">每曲线一张 XLSX：pixel_x / pixel_y / x / y；无统一 CSV、overlay、峰位或 Review</text>
+
+  <rect x="812" y="858" width="716" height="78" rx="16" fill="#ffffff" stroke="#fde68a"/>
+  <rect x="828" y="872" width="56" height="22" rx="11" fill="#0f9f7a"/>
+  <text x="856" y="888" text-anchor="middle" class="tag">当前</text>
+  <text x="898" y="889" class="box-title">Curve / Peak / Reliability / Artifact / Trace / Review</text>
+  <text x="830" y="912" class="box-sub">extraction.json + 逐曲线 CSV/XLSX + curve_overlay.png + 候选峰与可靠性摘要</text>
+  <text x="830" y="928" class="box-sub">Artifact Store + jobs / job_events / tool_invocations + Review DB + logs；SSE 可重连</text>
+
+  <path d="M800 950 L800 972" class="flow"/>
+
+  <!-- Layer 6 -->
+  <rect x="48" y="972" width="1504" height="246" rx="22" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="72" y="982" width="214" height="28" rx="14" fill="#be123c"/>
+  <text x="179" y="1002" text-anchor="middle" class="layer-title">6 · 缺口 → 解决 → 收益</text>
+  <text x="308" y="1001" class="layer-note">数字均来自固定数据集、K 策略或阶段口径，不代表与官方 45.8% 的直接比较</text>
+
+  <rect x="76" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
+  <rect x="92" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
+  <text x="111" y="1054" text-anchor="middle" class="tag">01</text>
+  <text x="142" y="1055" class="card-title">权重 code-only</text>
+  <text x="94" y="1080" class="card-body">解决：Plottracer / lite / L1 /</text>
+  <text x="94" y="1098" class="card-body">OpenCV 替代链；缺权重时显式降级</text>
+  <text x="94" y="1124" class="card-gain">收益：无权重也能完成像素域</text>
+  <text x="94" y="1142" class="card-gain">曲线提取；绘图区救援 29/29</text>
+  <text x="94" y="1167" class="card-ref">对应：lite_engine / plottracer_adapter</text>
+
+  <rect x="364" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
+  <rect x="380" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
+  <text x="399" y="1054" text-anchor="middle" class="tag">02</text>
+  <text x="430" y="1055" class="card-title">单一主链失败即终止</text>
+  <text x="382" y="1080" class="card-body">解决：_degrade() 多级救援 +</text>
+  <text x="382" y="1098" class="card-body">证据门禁 + source/status 记录</text>
+  <text x="382" y="1124" class="card-gain">收益：Plottracer-first LR@0.5</text>
+  <text x="382" y="1142" class="card-gain">39.81% → 41.33%；adaptive 26.67→30.74</text>
+  <text x="382" y="1167" class="card-ref">对应：matcurvs_tool / curve_tracer</text>
+
+  <rect x="652" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
+  <rect x="668" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
+  <text x="687" y="1054" text-anchor="middle" class="tag">03</text>
+  <text x="718" y="1055" class="card-title">自动曲线数 K 不稳</text>
+  <text x="670" y="1080" class="card-body">解决：Qwen2.5-VL / Qwen3-VL</text>
+  <text x="670" y="1098" class="card-body">+ count cache + CV 图例/颜色仲裁</text>
+  <text x="670" y="1124" class="card-gain">收益：Test exact K 21% → 94%</text>
+  <text x="670" y="1142" class="card-gain">Hold90：63/90 = 70.00%，MAE 0.4333</text>
+  <text x="670" y="1167" class="card-ref">对应：curve_count_cv / 多模型计数链</text>
+
+  <rect x="940" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
+  <rect x="956" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
+  <text x="975" y="1054" text-anchor="middle" class="tag">04</text>
+  <text x="1006" y="1055" class="card-title">坐标与材料语义不足</text>
+  <text x="958" y="1080" class="card-body">解决：raster 修正、双 OCR、</text>
+  <text x="958" y="1098" class="card-body">图例绑定、领域规则与真/像素分离</text>
+  <text x="958" y="1124" class="card-gain">收益：LR@0.5 38.50% → 45.75%</text>
+  <text x="958" y="1142" class="card-gain">x-real 20/20（RapidOCR 16/20）</text>
+  <text x="958" y="1167" class="card-ref">对应：characterization_priors</text>
+
+  <rect x="1228" y="1024" width="276" height="164" rx="16" fill="#ffffff" stroke="#fecdd3"/>
+  <rect x="1244" y="1038" width="38" height="22" rx="11" fill="#be123c"/>
+  <text x="1263" y="1054" text-anchor="middle" class="tag">05</text>
+  <text x="1294" y="1055" class="card-title">只有单图 CLI</text>
+  <text x="1246" y="1080" class="card-body">解决：API + Worker + SQLite +</text>
+  <text x="1246" y="1098" class="card-body">SSE + Artifact + Trace + Review</text>
+  <text x="1246" y="1124" class="card-gain">收益：Studio/REST/MCP/Codex 多入口</text>
+  <text x="1246" y="1142" class="card-gain">可取消、重试、诊断和人工复核</text>
+  <text x="1246" y="1167" class="card-ref">对应：agent/api / job_store / worker</text>
+
+  <text x="54" y="1252" class="card-ref">边界：官方论文参考值 45.8% 与项目 Hold90 / 阶段 A-B 的评测集、K 策略、坐标口径和 checkpoint 不同，不能直接比较或宣称“超过官方”。</text>
+  <text x="54" y="1276" class="card-ref">当前定位：官方 stage / schema 适配 + 项目替代引擎 + 生产编排；official_hybrid_enabled=false，不是官方 checkpoint 的精确复现。</text>
+  <text x="54" y="1300" class="card-ref">官方提供“可复现研究主链”；当前项目增加“多引擎救援、证据门禁、持久化任务、产物审计与科研复核”。</text>
+</svg>

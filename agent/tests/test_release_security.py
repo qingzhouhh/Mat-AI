@@ -24,8 +24,12 @@ def test_release_security_baseline_files_exist() -> None:
     for relative in (
         "LICENSE",
         "AGENTS.md",
+        "SKILLS.md",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md",
         "SECURITY.md",
         "THIRD_PARTY_NOTICES.md",
+        "docs/README.md",
         ".github/workflows/ci.yml",
         "deploy/security.env.example",
     ):
@@ -70,5 +74,4 @@ def test_ci_runs_security_baseline_and_contract_tests() -> None:
     )
     assert "scripts/release_security_check.py" in workflow
     assert "scripts/scan_secrets.py" in workflow
-    assert "test_health_observability.py" in workflow
-    assert "test_release_security.py" in workflow
+    assert "pytest -q --tb=short agent/tests" in workflow

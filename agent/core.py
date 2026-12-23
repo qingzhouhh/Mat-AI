@@ -103,23 +103,26 @@ def _resolve_temperature_profiles(agent_cfg: dict[str, Any]) -> dict[str, float]
     return resolved
 
 
-_ENTITY_PRIORS_CACHE: tuple[float, list[dict[str, Any]]] | None = None
+_ENTITY_PRIORS_CACHE: tuple[str, float, list[dict[str, Any]]] | None = None
 
 
 def _load_material_entity_priors() -> list[dict[str, Any]]:
     """读取项目内置的材料实体先验表；文件变化时自动刷新缓存。"""
     global _ENTITY_PRIORS_CACHE
-    path = ROOT / "data/literature/materials-entity-priors.json"
+    runtime_path = ROOT / "data/literature/materials-entity-priors.json"
+    bundled_path = ROOT / "agent/resources/literature/materials-entity-priors.json"
+    path = runtime_path if runtime_path.is_file() else bundled_path
     try:
         mtime = path.stat().st_mtime
-        if _ENTITY_PRIORS_CACHE and _ENTITY_PRIORS_CACHE[0] == mtime:
-            return list(_ENTITY_PRIORS_CACHE[1])
+        cache_key = (str(path), mtime)
+        if _ENTITY_PRIORS_CACHE and _ENTITY_PRIORS_CACHE[:2] == cache_key:
+            return list(_ENTITY_PRIORS_CACHE[2])
         payload = json.loads(path.read_text(encoding="utf-8"))
         entities = [
             item for item in (payload.get("entities") or [])
             if isinstance(item, dict)
         ]
-        _ENTITY_PRIORS_CACHE = (mtime, entities)
+        _ENTITY_PRIORS_CACHE = (str(path), mtime, entities)
         return list(entities)
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         return []

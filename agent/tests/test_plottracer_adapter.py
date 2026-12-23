@@ -7,7 +7,9 @@ import threading
 
 import cv2
 import numpy as np
+import pytest
 
+pytest.importorskip("matdeplot")
 from matcurvs_patch.official_pipeline import PaddleOCRCalibrationBridge
 from matcurvs_patch.plottracer_adapter import (
     _run_plottracer_command,

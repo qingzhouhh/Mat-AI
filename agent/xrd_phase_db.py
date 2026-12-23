@@ -12,8 +12,18 @@ from typing import Any
 from pymatgen.core import Composition, Structure
 
 ROOT = Path(__file__).resolve().parents[1]
-STRUCTURES_ROOT = ROOT / "data" / "structures"
-CATALOG_PATH = STRUCTURES_ROOT / "phase_catalog.json"
+RUNTIME_STRUCTURES_ROOT = ROOT / "data" / "structures"
+BUNDLED_STRUCTURES_ROOT = ROOT / "agent" / "resources" / "xrd"
+# Backwards-compatible names for callers that inspect the runtime location.
+STRUCTURES_ROOT = RUNTIME_STRUCTURES_ROOT
+CATALOG_PATH = RUNTIME_STRUCTURES_ROOT / "phase_catalog.json"
+
+
+def _active_catalog_path() -> Path:
+    """Prefer an operator-provided catalog, then the bundled public baseline."""
+    if CATALOG_PATH.is_file():
+        return CATALOG_PATH
+    return BUNDLED_STRUCTURES_ROOT / "phase_catalog.json"
 
 
 class XRDPhaseError(ValueError):
@@ -24,12 +34,13 @@ class XRDPhaseError(ValueError):
 
 
 def load_phase_catalog() -> dict[str, Any]:
-    if not CATALOG_PATH.is_file():
+    catalog_path = _active_catalog_path()
+    if not catalog_path.is_file():
         raise XRDPhaseError(
             "phase_catalog_missing",
-            f"物相目录不存在：{CATALOG_PATH}",
+            f"物相目录不存在：{CATALOG_PATH} 或 {catalog_path}",
         )
-    payload = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    payload = json.loads(catalog_path.read_text(encoding="utf-8"))
     # Only approved uploads are merged into the default XRD catalog. Pending
     # and rejected CIFs remain visible in /v1/cif/library but cannot affect
     # predictions.
@@ -176,7 +187,7 @@ def load_local_structure(
 
         structure_root = active_library_root()
     else:
-        structure_root = STRUCTURES_ROOT
+        structure_root = _active_catalog_path().parent
     cif_path = (structure_root / str(cif_value)).resolve()
     try:
         cif_path.relative_to(structure_root.resolve())

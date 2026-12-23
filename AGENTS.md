@@ -48,13 +48,11 @@ Mat-AI 是材料科研分析与证据管理项目。Agent 的任务是把用户�
 
 ```bash
 python -m compileall -q agent mcp_servers matcurvs_patch scripts
-python -m pytest -q agent/tests/test_release_security.py \
-  agent/tests/test_model_asset_manifest.py \
-  agent/tests/test_tool_contracts.py \
-  agent/tests/test_worker_contracts.py
+python -m pytest -q agent/tests
 python scripts/release_security_check.py
 python scripts/scan_secrets.py \
-  README.md AGENTS.md agent mcp_servers matcurvs_patch scripts deploy docs web \
+  README.md AGENTS.md SKILLS.md CONTRIBUTING.md CHANGELOG.md \
+  agent mcp_servers matcurvs_patch scripts deploy docs web \
   --exclude 'agent/tests/*' --fail-on-findings
 ```
 
@@ -66,3 +64,9 @@ python scripts/scan_secrets.py \
 - 本机 Codex 项目配置可生成到 `.codex/config.toml`，该目录被 Git 忽略。
 - Codex 在此仓库中直接调用 MCP 工具即可；若需调用完整 Agent，应使用 REST `/v1/chat` 或 `/v1/tools/run`。
 - `.jsonl` 文件名、训练清单或日志不是 Codex/MCP 配置文件，也不需要为调用 Agent 创建 `.jsonl`。
+
+## Skill 与配套文档
+
+- `SKILLS.md` 是项目级 Skill 目录与任务→工具映射；它不替代运行时 Tool，也不会自动变成计算结果。
+- 运行时的 Skill 策略位于 `agent/request_router.py`、`agent/core.py`、`agent/analyzers/` 和 `matcurvs_patch/characterization_priors.py`。
+- 完整架构、降级/重试/通讯规则见 `docs/ARCHITECTURE.md` 与 `docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md`。

@@ -622,6 +622,7 @@ def test_plottracer_legend_mask_runs_small_detector_on_cpu(
     monkeypatch,
 ) -> None:
     """可选图例检测必须固定到 CPU，避免长驻进程的 GPU 推理阻塞。"""
+    pytest.importorskip("matdeplot")
     image = tmp_path / "chart.png"
     image.write_bytes(b"fake-image")
     checkpoint = tmp_path / "legend.pt"

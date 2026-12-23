@@ -1,7 +1,7 @@
 fastapi==0.115.14
-uvicorn>=0.30
-pydantic>=2.8
-PyYAML>=6
-python-multipart>=0.0.9
-mcp>=2.0
-httpx2>=2.18
+uvicorn>=0.56,<1
+pydantic>=2.14,<3
+PyYAML>=6,<7
+python-multipart>=0.0.9,<1
+mcp>=2.0,<3
+httpx2>=2.18,<3

@@ -15,7 +15,11 @@ from agent import cif_library, recipe_extractor, review_store, worker
 from agent.api import app
 from agent.contracts import sha256_file
 from agent.tool_contracts import wrap_tool_callable
-from agent.xrd_phase_db import load_phase_catalog, load_local_structure
+from agent.xrd_phase_db import (
+    BUNDLED_STRUCTURES_ROOT,
+    load_phase_catalog,
+    load_local_structure,
+)
 from mcp_servers import literature, materials_calc
 
 
@@ -314,7 +318,7 @@ def test_cif_upload_is_audited_and_only_approved_cif_is_used_by_xrd(
         "register_review",
         lambda **kwargs: {"review_id": "rev_fake_cif"},
     )
-    cif_bytes = (ROOT / "data/structures/cif/nacl_rock_salt.cif").read_bytes()
+    cif_bytes = (BUNDLED_STRUCTURES_ROOT / "cif/nacl_rock_salt.cif").read_bytes()
     uploaded = cif_library.ingest_cif_bytes(
         cif_bytes,
         original_filename="nacl.cif",
@@ -367,7 +371,7 @@ def test_cif_api_uploads_pending_then_approves(
     )
     monkeypatch.setattr(cif_library, "decide_review", lambda *args, **kwargs: {})
     client = TestClient(app)
-    cif_bytes = (ROOT / "data/structures/cif/si_diamond.cif").read_bytes()
+    cif_bytes = (BUNDLED_STRUCTURES_ROOT / "cif/si_diamond.cif").read_bytes()
     uploaded = client.post(
         "/v1/cif/upload",
         headers={"X-User-Id": "cif-api-user"},

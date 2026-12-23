@@ -1,0 +1,35 @@
+# Changelog
+
+本文件记录 Mat-AI 面向使用者的重要变化。格式参考 Keep a Changelog，版本号遵循语义化版本。
+
+## [Unreleased]
+
+### Added
+
+- 新增 [`SKILLS.md`](SKILLS.md)，说明六类任务的触发条件、推荐工具、硬边界和代码落点。
+- 新增 [`docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md`](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md)，统一降级、四层 Max Try 和 REST/SSE/MCP/stdio/Unix socket 通讯边界。
+- 新增 MatCurvs 官方链路与当前生产链路的纵向彩色对比图，并说明不同评测口径不能直接相加。
+- 新增 [`docs/README.md`](docs/README.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md) 和本变更记录。
+- 依赖拆分为 API、核心、视觉、完整 Agent 和开发五类清单。
+- 将最小公共 XRD 基线（NaCl、Si、α-SiO2）和静态实体先验放入源码资源包；干净 clone 可运行本地 XRD 与实体消歧，`data/` 中的运行时资产仍优先且不进入 Git。
+
+### Changed
+
+- README 改为面向首次使用者的入口页，突出 5 分钟快速开始，并把部署、架构和实验细节交给权威文档。
+- GitHub Actions 改为运行完整 `agent/tests` 测试集，并统一执行发布安全检查与 Secret 扫描。
+- 安全扫描范围加入 `SKILLS.md`、贡献指南、变更记录和文档索引。
+- Docker Agent 镜像显式复制依赖拆分后的全部 requirements 文件。
+- 更新早期 Agent 系统设计文档，明确哪些能力已经实现、哪些仍属于路线图。
+
+### Fixed
+
+- 缺少可选外部 MatCurvs 源码时，相关测试显式跳过；私有 Hold90 评估报告和 53 MB 本地文献索引不再造成公开 CI 失败。
+- 统一操作指南中的依赖安装命令，避免重复或遗漏 API/核心/视觉依赖。
+
+## [0.1.0] - 2026-12-22
+
+### Added
+
+- 首次公开 Mat-AI 源码快照：FastAPI/SSE、SQLite Job、四类资源 Worker、Agent Core、7 个 MCP Server 与 41 个工具。
+- 图谱、PDF、材料计算、Materials Project、本地文献和 ELN 工作流。
+- MatCurvs 生产适配层、模型资产清单、发布安全检查和完整部署文档。

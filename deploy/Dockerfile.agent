@@ -13,7 +13,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-COPY deploy/requirements-agent.txt /tmp/requirements-agent.txt
+COPY deploy/requirements*.txt /tmp/
 RUN pip install -r /tmp/requirements-agent.txt
 
 COPY . /app

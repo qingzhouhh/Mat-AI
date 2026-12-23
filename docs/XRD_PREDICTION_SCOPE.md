@@ -6,14 +6,20 @@ The previous implementation reused a fixed cubic `a=5.64 Å` cell and two
 placeholder sites for every formula. That produced false precision, including
 identical unphysical peak positions for SiO₂, NaCl and LiCoO₂.
 
-The current implementation uses a local CIF phase catalog:
+The current implementation uses a local CIF phase catalog. A compact public
+baseline is bundled with the source tree so a clean clone can run the XRD demo;
+an operator-provided catalog under `data/` takes precedence when present:
 
 ```text
-data/structures/phase_catalog.json
-data/structures/cif/nacl_rock_salt.cif
-data/structures/cif/si_diamond.cif
-data/structures/cif/sio2_alpha_quartz.cif
+agent/resources/xrd/phase_catalog.json   # bundled fallback
+agent/resources/xrd/cif/nacl_rock_salt.cif
+agent/resources/xrd/cif/si_diamond.cif
+agent/resources/xrd/cif/sio2_alpha_quartz.cif
 ```
+
+The same three files may also be installed under `data/structures/` for
+deployment-specific overrides; that runtime directory is intentionally ignored
+by Git.
 
 Each available entry records formula, phase, aliases, space group, conditions,
 source identifier, CIF path and SHA-256. The tool verifies the checksum before
@@ -58,13 +64,12 @@ The adapter requires:
 
 ```text
 MATERIALS_PROJECT_API_KEY=<key>
-mp-api installed in the runtime environment
 ```
 
-If either is absent, the tool returns
-`materials_project_not_configured` or
-`materials_project_client_missing` and makes no network request. A returned MP
-structure is marked `dft_relaxed`, not experimental.
+The adapter uses Materials Project REST v2 through the project's normal HTTP
+transport; it does not require the optional `mp-api` package. If the key is
+absent, the tool returns `materials_project_not_configured` and makes no network
+request. A returned MP structure is marked `dft_relaxed`, not experimental.
 
 ## Studio XRD page
 

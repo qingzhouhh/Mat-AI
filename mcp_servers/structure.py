@@ -209,8 +209,41 @@ def resolve_material(
             "basis": "common oxidation states heuristic",
         }
 
+    candidates: list[dict[str, Any]] = []
+    try:
+        from agent.xrd_phase_db import load_phase_catalog
+
+        for entry in load_phase_catalog().get("phases", []):
+            if entry.get("formula") != formula or not entry.get("available"):
+                continue
+            phase_name = str(entry.get("phase") or entry.get("id") or "未知晶型")
+            alias_text = "、".join(
+                str(item)
+                for item in [
+                    *aliases,
+                    entry.get("phase"),
+                    entry.get("id"),
+                    *(entry.get("aliases") or []),
+                ]
+                if item
+            )
+            candidates.append({
+                "title": f"{formula} 晶体结构：{phase_name}（本地已验证 CIF）",
+                "snippet": (
+                    f"本地已验证基准相；空间群 {entry.get('space_group') or '未登记'}；"
+                    f"别名：{alias_text}"
+                ),
+                "source": "mat-ai://local-phase-catalog",
+                "score": 100.0,
+                "chunk_id": entry.get("id"),
+                "phase_id": entry.get("id"),
+                "availability": "local_verified_cif",
+            })
+    except (ImportError, OSError, ValueError):
+        # Composition resolution remains useful when an optional phase catalog is unavailable.
+        pass
+
     index_file = ROOT / "data/index.json"
-    candidates = []
     candidate_limit = max(1, min(20, int(max_candidates)))
     if index_file.is_file():
         from agent.retriever import load_index_cached, search as bm25_search

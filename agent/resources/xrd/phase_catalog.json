@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "mat-ai-local-phases-v1",
+  "description": "Local verified CIF phases used by crystal-cell-based XRD calculation",
+  "default_source": "local",
+  "phases": [
+    {
+      "id": "nacl-rock-salt",
+      "formula": "NaCl",
+      "phase": "rock-salt",
+      "aliases": ["rock-salt", "rocksalt", "halite", "岩盐", "岩盐型"],
+      "available": true,
+      "cif_file": "cif/nacl_rock_salt.cif",
+      "sha256": "5474bf233a84cda3c1941b74ab0cebb597ad2adec59c3dcbc4e3f4cc2cc27335",
+      "source": "local-reviewed",
+      "source_id": "mat-ai-local:NaCl:rock-salt",
+      "structure_type": "reference_crystal",
+      "conditions": "ambient pressure/temperature reference",
+      "space_group": "Fm-3m (225)"
+    },
+    {
+      "id": "si-diamond",
+      "formula": "Si",
+      "phase": "diamond",
+      "aliases": ["diamond", "diamond-cubic", "金刚石结构"],
+      "available": true,
+      "cif_file": "cif/si_diamond.cif",
+      "sha256": "09411c086ac3b3b5d5ab50b14338781e06ff848d68d37c608b4aae9a8320b359",
+      "source": "local-reviewed",
+      "source_id": "mat-ai-local:Si:diamond",
+      "structure_type": "reference_crystal",
+      "conditions": "ambient pressure/temperature reference",
+      "space_group": "Fd-3m (227)"
+    },
+    {
+      "id": "sio2-alpha-quartz",
+      "formula": "SiO2",
+      "phase": "alpha-quartz",
+      "aliases": ["alpha-quartz", "α-quartz", "quartz", "α-石英", "石英"],
+      "available": true,
+      "cif_file": "cif/sio2_alpha_quartz.cif",
+      "sha256": "f6085615d942a4490d8cac39baff712880ef24c954f2ffc6ed5f7b64498f7a94",
+      "source": "local-reviewed",
+      "source_id": "mat-ai-local:SiO2:alpha-quartz",
+      "structure_type": "reference_crystal",
+      "conditions": "ambient crystalline alpha-quartz reference",
+      "space_group": "P3_221 (154)"
+    },
+    {
+      "id": "sio2-alpha-cristobalite",
+      "formula": "SiO2",
+      "phase": "alpha-cristobalite",
+      "aliases": ["alpha-cristobalite", "α-cristobalite", "方石英"],
+      "available": false,
+      "cif_file": null,
+      "sha256": null,
+      "source": "known-polymorph",
+      "source_id": null,
+      "structure_type": "not_indexed",
+      "conditions": "recognized but no local verified CIF",
+      "space_group": "P4_12_12 (92)"
+    },
+    {
+      "id": "sio2-tridymite",
+      "formula": "SiO2",
+      "phase": "tridymite",
+      "aliases": ["tridymite", "鳞石英"],
+      "available": false,
+      "cif_file": null,
+      "sha256": null,
+      "source": "known-polymorph",
+      "source_id": null,
+      "structure_type": "not_indexed",
+      "conditions": "recognized but temperature-dependent and no local verified CIF",
+      "space_group": null
+    },
+    {
+      "id": "sio2-amorphous",
+      "formula": "SiO2",
+      "phase": "amorphous-silica",
+      "aliases": ["amorphous", "amorphous-silica", "非晶", "无定形", "玻璃态"],
+      "available": false,
+      "cif_file": null,
+      "sha256": null,
+      "source": "non-crystalline-state",
+      "source_id": null,
+      "structure_type": "amorphous",
+      "conditions": "no periodic crystal cell",
+      "space_group": null,
+      "note": "无定形 SiO2 通常只有宽散射晕，没有可信的尖锐 Bragg 峰"
+    }
+  ]
+}

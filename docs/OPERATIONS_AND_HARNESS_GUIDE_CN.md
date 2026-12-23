@@ -84,12 +84,16 @@ cd Mat-AI
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r deploy/requirements-api.txt -r deploy/requirements-agent.txt
+python -m pip install -r deploy/requirements-agent.txt
 
 cp config.example.json config.json
 chmod 600 config.json
 export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 ```
+
+`deploy/requirements-agent.txt` 会组合 `requirements-api.txt`、`requirements-core.txt` 和
+`requirements-vision.txt`。只部署 API 时可单独安装 `requirements-api.txt`；本地开发和
+全量测试使用 `requirements-dev.txt`，它额外安装 `pytest`。
 
 这里的三个文件不要混淆：
 
@@ -825,11 +829,12 @@ POST /v1/papers/process 或页面 PDF 上传
 
 ### 6.6 Skill 在本仓库中的实际落点
 
-本仓库没有独立的 Skill 插件目录，也没有让模型绕过工具直接产出数值的“技能”。使用者需要关注的是下面这些真实代码落点：
+仓库根目录提供 [`SKILLS.md`](../SKILLS.md) 作为项目级 Skill 目录和任务→工具映射；它面向使用者和代码 Agent，不是运行时插件市场，也不会让模型绕过工具直接产出数值。运行时 Skill 策略与说明的落点如下：
 
 | 落点 | 作用 |
 | --- | --- |
 | `AGENTS.md` | 约束 Codex/其他代码 Agent 在本仓库协作时的行为；不是运行时计算模块 |
+| `SKILLS.md` | 列出六类任务 Skill、推荐工具链、边界和 Codex Skill 目录的接入方式 |
 | `agent/request_router.py` | 对附件类型、化学式、XRD 等做保守的队列提示；不打开文件、不调用模型 |
 | `agent/core.py` | `answer_mode`、确定性快路径、规划提示、工具选择、证据校验和答案限制 |
 | `agent/chart_analyzer.py`、`agent/analyzers/` | 图型识别和 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图领域规则 |
@@ -1058,6 +1063,7 @@ codex
 - [系统架构说明](ARCHITECTURE.md)
 - [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)
 - [工具契约、策略与追踪](TOOL_CONTRACTS_AND_TRACING.md)
+- [降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)
 - [Agent 工具注册表](AGENT_TOOL_REGISTRY.md)
 - [MatCurvs 生产链路、补丁与收益](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)
 - [模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md)

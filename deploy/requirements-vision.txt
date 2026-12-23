@@ -1,0 +1,4 @@
+# Optional visual models and GPU inference stack. Install core/API via requirements-agent.txt.
+torch>=2.5,<3
+transformers>=4.51,<5
+segmentation-models-pytorch>=0.4,<1

@@ -20,12 +20,17 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: deploy/requirements-agent.txt
+          cache-dependency-path: |
+            deploy/requirements-api.txt
+            deploy/requirements-core.txt
+            deploy/requirements-vision.txt
+            deploy/requirements-agent.txt
+            deploy/requirements-dev.txt
 
-      - name: Install runtime and test dependencies
+      - name: Install development dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r deploy/requirements-agent.txt pytest
+          python -m pip install -r deploy/requirements-dev.txt
 
       - name: Compile Python sources
         run: python -m compileall -q agent mcp_servers matcurvs_patch scripts
@@ -36,39 +41,31 @@ jobs:
       - name: Secret scan
         run: >-
           python scripts/scan_secrets.py
-          README.md AGENTS.md agent mcp_servers matcurvs_patch scripts deploy docs web
+          README.md AGENTS.md SKILLS.md CONTRIBUTING.md CHANGELOG.md
+          agent mcp_servers matcurvs_patch scripts deploy docs web
           --exclude 'agent/tests/*'
           --fail-on-findings
 
       - name: Prepare CI configuration
         run: install -m 600 config.example.json config.json
 
-      - name: Contract tests
+      - name: Full test suite
         shell: bash
         run: |
           set -o pipefail
-          pytest -q --tb=short \
-            agent/tests/test_health_observability.py \
-            agent/tests/test_release_security.py \
-            agent/tests/test_model_asset_manifest.py \
-            agent/tests/test_gpu_memory_integrity.py \
-            agent/tests/test_platform_reliability.py \
-            agent/tests/test_dual_mode_support.py \
-            agent/tests/test_worker_contracts.py \
-            agent/tests/test_tool_contracts.py \
-            2>&1 | tee contract-tests.log
+          pytest -q --tb=short agent/tests 2>&1 | tee tests.log
 
-      - name: Publish contract-test diagnostics
+      - name: Publish test diagnostics
         if: failure()
         shell: bash
         run: |
-          if [[ ! -f contract-tests.log ]]; then
+          if [[ ! -f tests.log ]]; then
             exit 0
           fi
           python - <<'PY'
           from pathlib import Path
 
-          excerpt = Path("contract-tests.log").read_text(encoding="utf-8", errors="replace")[-12000:]
+          excerpt = Path("tests.log").read_text(encoding="utf-8", errors="replace")[-12000:]
           escaped = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-          print(f"::error title=Contract tests failed::{escaped}")
+          print(f"::error title=Full test suite failed::{escaped}")
           PY

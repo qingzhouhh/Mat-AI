@@ -80,6 +80,19 @@ matcurvs_patch/upstream/trainer_amp_stability.patch
 -> 峰检测、可靠性/review、CSV/XLSX/JSON artifact
 ```
 
+### 3.1.1 官方链路与当前生产链路对比
+
+![MatCurvs 官方链路与当前 Mat-AI 生产链路对比](assets/matcurvs_official_vs_production.svg)
+
+读图顺序：
+
+- 左栏：官方 MatCurvs / MatDeplot 的单图 CLI 主链，以及 code-only 发布和主链失败边界。
+- 中栏：项目实际复用的 stage/schema、`matcurvs_patch` 生产适配层和 6 个 MCP 工具入口。
+- 右栏：当前 Mat-AI 的 Agent/Worker/SSE、图像路由、多引擎救援、领域门禁和 Artifact 链路。
+- 底部：6 类官方缺口的解决方式与已验证收益；图中数字是模块/阶段级证据，不是对官方 `45.8%` 的直接复现或超越声明。
+
+当前配置为 `official_hybrid_enabled=false`，因此生产链定位是“官方 stage/schema 适配 + 项目替代引擎 + 生产编排”；取得授权 checkpoint 后，才可进一步开启并验证官方混合链。
+
 主路径强调“尽力提取并诚实降级”，不是让 LLM 编造坐标或数值。
 
 ### 3.2 `plottracer_adapter.py`

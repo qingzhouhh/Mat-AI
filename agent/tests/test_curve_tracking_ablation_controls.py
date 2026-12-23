@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pytest
 
 from mcp_servers.curve_tracking_utils import (
     ABLATION_RULES_ENV,
+    CONNECTION_FEATURE_NAMES,
+    CONNECTION_MODEL_SCHEMA,
     assign_clusters_to_tracks,
     assign_labels_to_curves,
     arbitrate_curve_count_candidates,
@@ -51,8 +55,18 @@ def test_occlusion_and_tangent_rules_can_be_disabled(monkeypatch: pytest.MonkeyP
 
 def test_legacy_connection_and_cluster_paths_are_selectable(
     monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
 ) -> None:
-    model_path = "data/models/curve_connection_scorer_v1.json"
+    model_path = tmp_path / "curve_connection_scorer_v1.json"
+    model_path.write_text(
+        json.dumps({
+            "schema_version": CONNECTION_MODEL_SCHEMA,
+            "feature_names": list(CONNECTION_FEATURE_NAMES),
+            "weights": [0.0] * len(CONNECTION_FEATURE_NAMES),
+            "intercept": 0.0,
+        }),
+        encoding="utf-8",
+    )
     monkeypatch.delenv(ABLATION_RULES_ENV, raising=False)
     assert load_connection_model(model_path) is not None
 
