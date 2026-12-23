@@ -57,11 +57,23 @@
     };
   }
 
-  function httpError(status, payload = {}, jobId = "") {
-    const code = payload.error_code || payload.detail || `http_${status}`;
+  function httpError(status, payload = {}, jobId = "", responseMeta = {}) {
+    const rawText = String(responseMeta.rawText || "");
+    const isJson = responseMeta.isJson !== false;
+    const tunnelDomainLost = /no matching tunnelmole domain/i.test(rawText);
+    const nonJsonGateway404 = status === 404 && !isJson;
+    let code = payload?.error_code || payload?.detail || `http_${status}`;
     let message = `任务状态查询失败（HTTP ${status}/${code}）。`;
     if (status === 401 || status === 403) message = "访问凭证已失效或无权限，请重新打开分享链接。";
-    if (status === 404) message = "任务不存在，或当前账号无权访问该任务。";
+    if (tunnelDomainLost) {
+      code = "tunnel_route_unavailable";
+      message = "当前分享链接已失效，请重新打开最新分享链接；后台任务不会因此丢失。";
+    } else if (nonJsonGateway404) {
+      code = "tunnel_route_unavailable";
+      message = "当前访问入口已失效或不可达，请重新打开最新分享链接；后台任务不会因此丢失。";
+    } else if (status === 404) {
+      message = "任务不存在，或当前账号无权访问该任务。";
+    }
     return new JobStreamError(message, {
       status,
       code,
@@ -70,8 +82,21 @@
     });
   }
 
-  async function responseJson(response) {
-    try { return await response.json(); } catch (_error) { return {}; }
+  async function responseDetails(response) {
+    let rawText = "";
+    try { rawText = await response.text(); } catch (_error) { rawText = ""; }
+    let payload = {};
+    let isJson = false;
+    if (rawText.trim()) {
+      try {
+        payload = JSON.parse(rawText);
+        isJson = true;
+      } catch (_error) {
+        payload = {};
+        isJson = false;
+      }
+    }
+    return {payload, rawText, isJson};
   }
 
   async function requestJson(url, options) {
@@ -87,9 +112,11 @@
         cache: "no-store",
         signal: controller.signal,
       });
-      const payload = await responseJson(response);
-      if (!response.ok) throw httpError(response.status, payload, options.jobId);
-      return payload;
+      const details = await responseDetails(response);
+      if (!response.ok) {
+        throw httpError(response.status, details.payload, options.jobId, details);
+      }
+      return details.payload;
     } catch (error) {
       if (error instanceof JobStreamError) throw error;
       throw new JobStreamError(
@@ -135,7 +162,10 @@
         {headers: options.headers, cache: "no-store", signal: controller.signal}
       );
       clearTimeout(timer);
-      if (!response.ok) throw httpError(response.status, await responseJson(response), jobId);
+      if (!response.ok) {
+        const details = await responseDetails(response);
+        throw httpError(response.status, details.payload, jobId, details);
+      }
       if (!response.body?.getReader) {
         throw new JobStreamError("当前浏览器不支持流式读取。", {code: "sse_unavailable", retryable: true, jobId});
       }

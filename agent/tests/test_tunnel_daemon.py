@@ -5,7 +5,9 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
@@ -16,8 +18,10 @@ if str(ROOT / "scripts") not in sys.path:
 from tunnelmole_daemon import (  # noqa: E402
     build_client_command,
     extract_public_url,
+    health_failure_transition,
     is_tunnel_timeout_line,
     normalize_subdomain,
+    probe_ready_endpoint,
 )
 
 
@@ -59,6 +63,59 @@ def test_invalid_reserved_subdomain_is_rejected() -> None:
         except ValueError:
             continue
         raise AssertionError(f"accepted invalid subdomain: {value}")
+
+
+def test_public_ready_probe_distinguishes_live_and_expired_tunnel() -> None:
+    class Handler(BaseHTTPRequestHandler):
+        mode = "ready"
+
+        def do_GET(self) -> None:  # noqa: N802 - stdlib handler API
+            if self.path != "/ready":
+                self.send_response(404)
+                self.end_headers()
+                return
+            if self.mode == "ready":
+                body = b'{"ready": true, "core_ready": true}'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            body = b"No matching tunnelmole domain for expired-route.example"
+            self.send_response(404)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, _format: str, *_args: object) -> None:
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    base_url = f"http://127.0.0.1:{server.server_port}"
+    try:
+        assert probe_ready_endpoint(base_url, timeout=1.0) == (True, "ready")
+        Handler.mode = "expired"
+        assert probe_ready_endpoint(base_url, timeout=1.0) == (False, "http_404")
+    finally:
+        server.shutdown()
+        server.server_close()
+        server_thread.join(timeout=2.0)
+
+
+def test_health_failures_only_restart_tunnel_while_local_stack_is_ready() -> None:
+    assert health_failure_transition(
+        0, public_ok=True, local_ok=True, threshold=3
+    ) == (0, "healthy", False)
+    assert health_failure_transition(
+        2, public_ok=False, local_ok=False, threshold=3
+    ) == (0, "waiting_local_stack", False)
+    assert health_failure_transition(
+        2, public_ok=False, local_ok=True, threshold=3
+    ) == (3, "degraded", True)
 
 
 def test_daemon_persists_url_and_reconnects_after_client_exit(tmp_path: Path) -> None:

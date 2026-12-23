@@ -183,3 +183,41 @@ console.log(JSON.stringify({attachment, model, custom}));
     assert "模型服务暂不可用" in output["model"]
     assert "ConnectError" not in output["model"]
     assert output["custom"] == "可复核的原始错误说明"
+
+
+def test_job_stream_does_not_misreport_dead_tunnel_as_missing_job() -> None:
+    output = _run_node(
+        r"""
+async function capture(response) {
+  try {
+    await context.MatAIJobStream.wait("job_tunnel_route", {
+      preferPolling: true,
+      requestTimeoutMs: 1000,
+      fetchImpl: async () => response,
+    });
+    return null;
+  } catch (error) {
+    return {
+      message: error.message,
+      code: error.code,
+      status: error.status,
+      retryable: error.retryable,
+    };
+  }
+}
+const expiredTunnel = await capture(new Response(
+  "No matching tunnelmole domain for expired-route.tunnelmole.net",
+  {status: 404, headers: {"Content-Type": "text/plain"}}
+));
+const missingJob = await capture(new Response(
+  JSON.stringify({detail: "job not found"}),
+  {status: 404, headers: {"Content-Type": "application/json"}}
+));
+console.log(JSON.stringify({expiredTunnel, missingJob}));
+"""
+    )
+    assert "分享链接已失效" in output["expiredTunnel"]["message"]
+    assert "任务不存在" not in output["expiredTunnel"]["message"]
+    assert output["expiredTunnel"]["code"] == "tunnel_route_unavailable"
+    assert output["expiredTunnel"]["retryable"] is False
+    assert "任务不存在" in output["missingJob"]["message"]

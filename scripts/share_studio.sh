@@ -141,6 +141,23 @@ read_url() {
   fi
 }
 
+public_endpoint_ready() {
+  local public_base="${1%/}" payload=""
+  [[ -n "$public_base" ]] || return 1
+  for _ in 1 2; do
+    if payload="$(curl -fsS --max-time 8 "${public_base}/ready" 2>/dev/null)" \
+      && printf '%s' "$payload" | "$PYTHON" -c '
+import json, sys
+data = json.load(sys.stdin)
+raise SystemExit(0 if data.get("core_ready") or data.get("ready") else 1)
+' 2>/dev/null; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
 daemon_pid() {
   local pid_file pid
   for pid_file in "$PID_FILE" "$LEGACY_PID_FILE"; do
@@ -291,7 +308,14 @@ if [[ -n "$existing_pid" ]]; then
   } <<<"$state_info"
   if [[ "$state_port" == "$SHARE_PORT" \
     && "$state_subdomain" == "$requested_subdomain" ]]; then
-    reuse=1
+    existing_public_url="$(read_url || true)"
+    if public_endpoint_ready "$existing_public_url"; then
+      reuse=1
+    else
+      printf 'existing public endpoint is no longer reachable; creating a new tunnel\n' >&2
+      stop_tunnel
+      existing_pid=""
+    fi
   else
     stop_tunnel
   fi
