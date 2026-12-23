@@ -6,7 +6,7 @@
     "availability_rule": "A missing, mismatched, or unreadable asset must be reported as unavailable or degraded; it must not be replaced by fabricated output."
   },
   "release_package": {
-    "repository": "qingzhouhh/Mat-AI-model-assets",
+    "repository": "qingzhouhh/Mat-AI-model",
     "revision": "main",
     "visibility": "private-until-verified",
     "artifact_root": ".",

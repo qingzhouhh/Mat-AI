@@ -126,7 +126,7 @@ python scripts/download_model_assets.py --profile chat --json
 # 下载完整演示资产；release revision 使用已核验的私有模型包提交号
 python scripts/download_model_assets.py \
   --profile full_demo \
-  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-repo qingzhouhh/Mat-AI-model \
   --release-revision <verified-commit> \
   --allow-missing --json
 
@@ -285,10 +285,10 @@ data/cache/paddlex/                 PP-OCRv5 模型缓存
 
 ### 5.1 项目模型包
 
-当前项目模型包目标仓库为：
+项目模型包仓库为：
 
 ```text
-qingzhouhh/Mat-AI-model-assets
+qingzhouhh/Mat-AI-model
 ```
 
 模型仓库根目录保存压缩包和发布元信息：
@@ -322,7 +322,7 @@ models/band_gap_meta.json
 `RELEASE_MANIFEST.json` 记录压缩包内每个 member 的路径、大小和 SHA-256；`SHA256SUMS`
 记录压缩包和仓库元信息的摘要，部署端通过下载器完成两层校验。
 
-当前在开发机生成的 v2 包已经完成成员级核验，但**尚未真实上传 Hugging Face**。本地验收值：
+项目模型包位于 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz`。仓库中有包不等于部署验收完成，使用前仍应在干净部署机按固定 commit 下载、校验并加载。当前本地验收值：
 
 | 项目 | 值 |
 | --- | --- |
@@ -356,13 +356,12 @@ python scripts/download_model_assets.py \
 ```
 
 `bundle/` 已列入 `.gitignore`，压缩包不进入源码 Git。这里的摘要只证明本地构建物与 manifest
-一致；只有执行 `scripts/upload_model_assets.py --execute`、在干净部署机重新下载并完成加载
-测试后，才能把远端私有仓库标记为已发布验收通过。
+一致；远端仓库中的文件还应在干净部署机重新下载并完成加载测试后，才能标记为已发布验收通过。
 
 ### 5.2 私有发布与公开前检查
 
 1. 在本机运行 `python scripts/upload_model_assets.py --dry-run --json`，确认只选中私有包的 8 个成员及哈希。
-2. 在可访问 Hugging Face 官方端点的环境中执行 `hf auth login` 和 `hf auth whoami`，创建或确认私有模型仓库 `qingzhouhh/Mat-AI-model-assets`。
+2. 在可访问 Hugging Face 官方端点的环境中执行 `hf auth login` 和 `hf auth whoami`，确认模型仓库 `qingzhouhh/Mat-AI-model`。
 3. 执行 `python scripts/upload_model_assets.py --execute --json`；脚本以单个 commit 上传 `bundle/Mat-AI-model-assets-v2.tar.gz`、模型卡、来源说明、发布清单和 `SHA256SUMS`。
 4. 从私有仓库拉取到一台干净的测试部署机，执行 `sha256sum -c SHA256SUMS`，再用 `download_model_assets.py --release-revision <commit>` 下载一次压缩包，验证解压、成员摘要、模型加载和检索/图谱推理。
 5. 确认 `MODEL_CARD.md` 和 `LICENSE_AND_PROVENANCE.md` 中列出的骨干许可证、训练数据谱系和再分发要求。

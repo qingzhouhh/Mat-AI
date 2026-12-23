@@ -9,7 +9,7 @@
 - 新增 `examples/sample_data/`，随源码提供显微图、XRD 图、合成峰位曲线与 Raman D/G 曲线 4 个可公开样例及 `SHA256SUMS`。
 - 新增 `scripts/download_model_assets.py` 与可选依赖 `deploy/requirements-model-download.txt`，支持固定上游 revision、私有项目模型包、本地离线发布目录、`--dry-run` 和完整性校验。
 - 在模型资产清单中固定 5 个公开上游模型的 Hugging Face revision，并登记 Qwen3-14B Q4_K_M 的大小与 SHA-256。
-- 新增私有模型包发布约定 `qingzhouhh/Mat-AI-model-assets`：项目训练 checkpoint 与小模型先保持私有，完成校验和许可确认后再公开。
+- 新增项目模型仓库 `qingzhouhh/Mat-AI-model`：集中发布 Axis/Legend、foreground、instance router、两个 JSON 线性模型与 band-gap 模型；许可证确认前按受控资产处理。
 - 新增 [`SKILLS.md`](SKILLS.md)，说明六类任务的触发条件、推荐工具、硬边界和代码落点。
 - 新增 [`docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md`](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md)，统一降级、四层 Max Try 和 REST/SSE/MCP/stdio/Unix socket 通讯边界。
 - 新增 MatCurvs 官方链路与当前生产链路的纵向彩色对比图，并说明不同评测口径不能直接相加。

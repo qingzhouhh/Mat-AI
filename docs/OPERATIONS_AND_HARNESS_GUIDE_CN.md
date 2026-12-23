@@ -227,7 +227,7 @@ models/band_gap_rf.pkl
 models/band_gap_meta.json
 ```
 
-上游 MatCurvs checkpoint、项目训练 checkpoint 和 band-gap 模型需从已授权的 Release 包、对象存储或私有模型包获取。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint`、`instance_router_checkpoint` 等必须指向实际存在的路径。公开上游 Qwen/BGE 模型按固定 revision 从 Hugging Face 下载，不重复打包；Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型/元数据共 8 个文件打包为 `bundle/Mat-AI-model-assets-v2.tar.gz`，目标仓库是 `qingzhouhh/Mat-AI-model-assets`，初始保持私有。**本机若尚未执行上传或当前账号没有访问权限，直接使用本地 `--local-release-archive` 安装，不要假设远端已经公开可下载。** Axis/Legend 许可仍为 `UNVERIFIED`，随私有包分发不代表允许公开。完成以下核验后才可考虑公开：
+上游 MatCurvs checkpoint、项目训练 checkpoint 和 band-gap 模型需从已授权的 Release 包、对象存储或项目模型仓库获取。`config.json` 中的 `axis_checkpoint`、`legend_checkpoint`、`foreground_checkpoint`、`instance_router_checkpoint` 等必须指向实际存在的路径。公开上游 Qwen/BGE 模型按固定 revision 从 Hugging Face 下载，不重复打包；Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型/元数据共 8 个文件打包为 `bundle/Mat-AI-model-assets-v2.tar.gz`，发布在 `qingzhouhh/Mat-AI-model`。**当前账号没有访问权限时，直接使用本地 `--local-release-archive` 安装，不要假设远端已经公开可下载。** Axis/Legend 许可仍为 `UNVERIFIED`，随模型包分发不代表允许公开。完成以下核验后才可考虑公开：
 
 1. 私有仓库中的文件与 `SHA256SUMS` 全部一致；
 2. 预训练骨干、训练数据、合成标签与训练产物的再分发要求已确认；
@@ -251,7 +251,7 @@ MODEL_STORE="$(dirname "$(readlink -f models/Qwen3-14B-Q4_K_M.gguf)")"
 # 下载完整演示资产；项目模型包 revision 应填写已经核验的提交号
 "$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
   --profile full_demo \
-  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-repo qingzhouhh/Mat-AI-model \
   --release-revision <verified-commit> \
   --allow-missing --json
 
@@ -291,7 +291,7 @@ hf auth whoami
 [模型包手动上传与安装说明](MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md)。其中包含每个
 模型的任务、输入输出、生产链路作用、SHA-256 和手工上传后的目录结构。
 
-上传脚本只选择 manifest 私有包中的 8 个成员，不上传公开 Qwen/BGE、数据集或实验 runs，且强制目标仓库保持私有。远端仓库保存 `bundle/Mat-AI-model-assets-v2.tar.gz`、`README.md`、`MODEL_CARD.md`、`LICENSE_AND_PROVENANCE.md`、`RELEASE_MANIFEST.json` 和 `SHA256SUMS`。Axis/Legend 进入私有包由 `include_unverified_upstream_weights=true` 显式授权，但许可证仍为 `UNVERIFIED`。Hugging Face 官方域名不可达时，`hf-mirror.com` 只用于公开模型下载，不用于登录或上传；完整排查见[模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md#33-hugging-face-登录与网络排查)。
+上传脚本只选择 manifest 项目模型包中的 8 个成员，不上传公开 Qwen/BGE、数据集或实验 runs，并在上传前检查目标仓库可见性。远端仓库保存 `bundle/Mat-AI-model-assets-v2.tar.gz`、`README.md`、`MODEL_CARD.md`、`LICENSE_AND_PROVENANCE.md`、`RELEASE_MANIFEST.json` 和 `SHA256SUMS`。Axis/Legend 进入模型包由 `include_unverified_upstream_weights=true` 显式授权，但许可证仍为 `UNVERIFIED`。Hugging Face 官方域名不可达时，`hf-mirror.com` 只用于公开模型下载，不用于登录或上传；完整排查见[模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md#33-hugging-face-登录与网络排查)。
 
 上游仓库是 code-only，未包含论文使用的 `mask2foremer_q12_d3_h256_best.pt`、`subfigure_yolo11x_best.pt` 与 raw40k 数据；这两项在 manifest 的 `not_bundled` 中登记。项目提供的是 `matcurvs_patch/` 适配层、替代 checkpoint 路径、轻量/OCR/Plottracer 降级链和验证规则，不是官方完整 checkpoint 资产包。
 

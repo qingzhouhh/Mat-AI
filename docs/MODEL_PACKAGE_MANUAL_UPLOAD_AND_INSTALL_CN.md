@@ -155,10 +155,10 @@ MODEL_STORE="$(dirname "$(readlink -f models/Qwen3-14B-Q4_K_M.gguf)")"
 推荐的目标仓库：
 
 ```text
-<你的 Hugging Face 账号或组织>/Mat-AI-model-assets
+<你的 Hugging Face 账号或组织>/Mat-AI-model
 ```
 
-例如原项目约定的私有仓库是 `qingzhouhh/Mat-AI-model-assets`。创建时选择 **Model**、**Private**。
+项目模型仓库是 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model)。新仓库创建时选择 **Model**；在许可证与训练谱系核验完成前选择 **Private**。
 
 ### 5.2 在本地准备最小上传目录
 
@@ -194,8 +194,8 @@ RELEASE_MANIFEST.json
 ### 5.3 网页手动上传步骤
 
 1. 登录 Hugging Face，点击 **New → Model**。
-2. Repository name 填 `Mat-AI-model-assets`，选择目标账号或组织。
-3. Visibility 选择 **Private**，然后创建。
+2. Repository name 填 `Mat-AI-model`，选择目标账号或组织。
+3. 在许可证与训练谱系核验完成前，Visibility 选择 **Private**，然后创建。
 4. 进入仓库页面，点击 **Add file → Upload files**。
 5. 上传 `bundle/` 目录，确保仓库中的路径是 `bundle/Mat-AI-model-assets-v2.tar.gz`。
 6. 上传根目录的 `SHA256SUMS`；如有发布说明文件，也放到仓库根目录。
@@ -214,7 +214,7 @@ hf auth whoami
 
 "$PY" scripts/download_model_assets.py \
   --profile full_demo \
-  --release-repo <owner>/Mat-AI-model-assets \
+  --release-repo <owner>/Mat-AI-model \
   --release-revision <commit-sha> \
   --allow-missing --json
 ```

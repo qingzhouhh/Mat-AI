@@ -10,7 +10,7 @@ Mat-AI 是面向材料科研的多模态 Agent 工作台。它提供**网页版 
 
 Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库、文件解析或视觉追踪能完成的步骤优先交给确定性工具；模型负责规划、语义判断和结果组织；证据不足或能力缺失时，必须显式返回 `degraded`、`partial`、`needs_review` 或 `insufficient_input`，不能静默包装成成功。
 
-**快速入口：** [快速开始](#1-快速开始) · [网页版与命令版](#2-交互方式与功能入口) ·
+**快速入口：** [快速开始](#1-快速开始) · [模型与 API 准备](#11-准备工作) · [网页版与命令版](#2-交互方式与功能入口) ·
 [能做什么](#3-能做什么) · [系统架构](#4-系统架构) ·
 [降级与通信](#5-请求降级重试与通信) · [MCP 工具](#6-工具层7-个-mcp-server41-个工具与-6-类-skill) ·
 [Codex 接入](#8-codex-接入) · [文档索引](docs/README.md)
@@ -19,28 +19,67 @@ Mat-AI 不把“调用一次大模型”当作科研分析。公式、数据库�
 
 ## 1. 快速开始
 
-这一节给出从干净 clone 到本机可用文本 Agent、网页版、命令版和核心工具的最短路径。先判断自己要运行的层级，不需要一开始就下载全部模型。完整模型清单、OCR 和 Plottracer 安装见[第 7 节](#7-安装目录与模型资产)和[完整部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+这一节给出从干净 clone 到本机可用文本 Agent、网页版、命令版和核心工具的最短路径。先判断自己要运行的层级，不需要一开始就下载全部模型。模型与 API 总表见 [1.1](#11-准备工作)，安装目录、隔离环境和故障排查见[第 7 节](#7-安装目录与模型资产)与[完整部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-### 1.1 准备工作清单
+### 1.1 准备工作
 
-按顺序完成；只使用页面、MCP 或确定性工具时，标记“按需”的步骤可以跳过。
+首次部署按以下顺序完成。只使用页面、REST/MCP 或确定性工具时，可以跳过模型、GPU 和 OCR 部分。`git clone` 不包含 `.venv/`、`models/`、`data/`、`config.json`、`training_runs/` 或 `bundle/`，这些内容必须在本机准备，且不要提交回 Git。
 
-> `git clone` 不包含 `.venv/`、`models/`、`data/`、`config.json`、`training_runs/` 或 `bundle/`。这些目录必须在本机创建，且不要提交回 Git。
+1. **选择运行层级。** 最小模式只运行页面、REST/MCP 和确定性工具；文本 Agent 增加 `chat` 模型；完整图谱与 PDF 演示再增加视觉模型、项目模型包、PaddleOCR 和 Plottracer。
+2. **确认机器资源。** 最小环境预留约 15 GiB 磁盘；完整演示建议 50 GiB 以上磁盘和 24 GiB 显存级 CUDA GPU。首次安装依赖和下载资产需要联网。
+3. **安装基础软件并创建主环境。** 安装 Git、Python 3.12+；文本 Agent 另需 `llama-server` 或 Ollama；只有使用 Tunnelmole 外网分享时才需要 Node.js/npx。按 [1.2 节](#12-获取源码并安装主环境) 创建 `.venv`、复制 `config.json` 并设置 `$PY`。
+4. **准备模型与运行组件。** 公开模型从 Hugging Face 按清单固定 revision 下载；Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型统一放在项目模型仓库 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz` 中；OCR、Plottracer 和 PDF 解析后端按 [1.3 节](#13-选择并准备模型)及[部署指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)安装。
+5. **按需准备数据和密钥。** 仓库自带样例数据，自备论文与语料见 [1.4 节](#14-准备数据)。Materials Project、在线文献检索以及 `api`/`dual` 外网鉴权需要的密钥写入环境变量或 `data/runtime/security.env`，不要提交到 Git。
+6. **启动并验收。** 按 [1.5 节](#15-启动对话模型) 启动对话模型，按 [1.6 节](#16-启动服务栈) 启动服务，再按 [1.7 节](#17-验收网页版命令版与工具层) 检查网页、CLI、`/ready` 和 7 个 MCP Server 的 41 个工具。
 
-- [ ] **1. 选择运行层级**
-  最小验证只需页面、REST/MCP 和确定性工具；文本 Agent 增加 `chat` 模型；完整图谱与 PDF 演示还需 `full_demo` 模型、PaddleOCR 和 Plottracer。
-- [ ] **2. 确认机器资源**
-  最小环境预留约 15 GiB 磁盘；完整演示建议 50 GiB 以上磁盘和 24 GiB 显存级 CUDA GPU。首次安装依赖和下载资产需要联网。
-- [ ] **3. 安装基础软件**
-  安装 Git、Python 3.12+；文本 Agent 另需 `llama-server` 或 Ollama；只有使用 Tunnelmole 外网分享时才需要 Node.js/npx。
-- [ ] **4. 创建主环境与配置**
-  按 [1.2 节](#12-获取源码并安装主环境) 创建 `.venv`、安装 `deploy/requirements-agent.txt`、复制 `config.json` 并设置 `$PY`。
-- [ ] **5. 按需准备模型与数据**
-  模型按 [1.3 节](#13-选择并准备模型) 和第 7 节准备；样例数据已内置，自备论文与语料按 [1.4 节](#14-准备数据) 导入。OCR 与 Plottracer 只在完整视觉链路中需要。
-- [ ] **6. 按需配置外部密钥**
-  只有 Materials Project、在线文献检索或 `api`/`dual` 外网鉴权需要密钥；写入环境变量或 `data/runtime/security.env`，不要提交到 Git。
-- [ ] **7. 启动并验收**
-  按 [1.5 节](#15-启动对话模型) 启动对话模型，按 [1.6 节](#16-启动服务栈) 启动服务，再按 [1.7 节](#17-验收网页版命令版与工具层) 检查网页、CLI、`/ready` 和 7 个 MCP Server 的 41 个工具。
+#### 1.1.1 模型与权重
+
+公开模型直接从 Hugging Face 官方仓库下载，并按 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 固定 revision。Axis/Legend、foreground、instance router、两个 JSON 线性模型和 band-gap 模型统一放在项目模型仓库 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz` 中；若访问受限，先按管理员提供的权限执行 `hf auth login`。
+
+| 模型 / 权重 | 下载源 | 功能 | 对应 Skill / 工具 | Profile |
+| --- | --- | --- | --- | --- |
+| **Qwen3-14B Q4_K_M** `Qwen3-14B-Q4_K_M.gguf` | [Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | 任务规划、材料问答、答案组织 | 全部 Skill；Agent Core、CLI、`/v1/chat`、`llama-server` / Ollama | `chat`, `full_demo` |
+| **Qwen3-VL-4B-Instruct** | [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | 面板分类、曲线计数第二意见、图谱语义复核 | 图谱分析、论文与 PDF；`classify_chart_panel`、`count_chart_curves_consensus`、`process_pdf_chart_workflow` | `full_demo` |
+| **Qwen2.5-VL-7B-Instruct** | [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | 主曲线计数与视觉一致性判断 | 图谱分析、论文与 PDF；`count_chart_curves`、`count_chart_curves_consensus`、`extract_pdf_figure_curves` | `full_demo` |
+| **Qwen3-Embedding-0.6B** | [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | 本地文献语义向量化与 dense 召回 | 文献证据；`search_literature_tool`、`scripts/build_semantic_index.py` | `rag` |
+| **BAAI/bge-reranker-v2-m3** | [bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 文献候选重排 | 文献证据；`search_literature_tool` | `rag` |
+| **nomic-embed-text**（可选） | [Ollama · nomic-embed-text](https://ollama.com/library/nomic-embed-text) | Ollama 后端的文本嵌入 | 文献证据；`agent/ollama.py`、`search_literature_tool` | 可选 |
+| **Axis YOLO** `axisLine.pt` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 坐标轴与绘图区检测 | 图谱分析、论文与 PDF；`extract_curves`、`extract_curves_precision`、`count_chart_curves_cv` | `full_demo` |
+| **Legend YOLO** `legend.pt` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 图例区域检测 | 图谱分析、论文与 PDF；`extract_curves`、`extract_curves_precision`、`process_pdf_chart_workflow` | `full_demo` |
+| **Foreground hybrid** `mask2foremer_l1_q12_d3_h256_best.pt` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 曲线墨迹前景分割 | 图谱分析；`extract_curves`、`extract_curves_precision` | `full_demo` |
+| **Instance router** `instance_router_best.pt` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 实例可分离性判断与候选路由 | 图谱分析、论文与 PDF；`extract_curves`、`extract_curves_precision` | `full_demo` |
+| **Evidence fusion ranker v3** `evidence_fusion_ranker_v3.json` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 候选曲线证据融合与排序 | 图谱分析、论文与 PDF；`extract_curves`、`process_pdf_chart_workflow` | `full_demo` |
+| **Curve connection scorer v1** `curve_connection_scorer_v1.json` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 重合、遮挡和相切区域的轨迹连接评分 | 图谱分析、论文与 PDF；`extract_curves`、`extract_curves_precision` | `full_demo` |
+| **Band-gap Random Forest** `band_gap_rf.pkl` + `band_gap_meta.json` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz` | 基于化学式特征的本地带隙近似预测 | 材料发现与材料档案；`predict_property_tool` | `full_demo` |
+
+> 生产链路没有 `.jsonl` 运行时模型。`evidence_fusion_ranker_v3.json` 和 `curve_connection_scorer_v1.json` 是 JSON 线性模型；`.jsonl` 只用于训练数据、伪标签或批处理清单。Axis/Legend 的许可证状态仍为 `UNVERIFIED`，只能随受控模型包分发，不能当作可自由再分发权重。
+
+#### 1.1.2 运行组件
+
+这些组件由 PaddleOCR、RapidOCR、Plottracer 或 PDF 解析项目独立安装，不进入项目模型包。主环境 `.venv/` 不安装 PaddleOCR，完整视觉链路使用 `.venv-paddle/` 和 `.venv-plottracer/`。
+
+| 组件 | 安装来源 | 功能 | 对应 Skill / 工具 |
+| --- | --- | --- | --- |
+| **PaddleOCR PP-OCRv5** | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)；[PP-OCRv5 det](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det) / [rec](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec)；安装到 `.venv-paddle/` | 坐标刻度、标题、图例和峰注释 OCR | 图谱分析、论文与 PDF；常驻 OCR 服务、`extract_curves`、`process_paper` |
+| **RapidOCR** | [RapidOCR](https://github.com/RapidAI/RapidOCR)；[SWHL/RapidOCR](https://huggingface.co/SWHL/RapidOCR)；安装到 `.venv-plottracer/` | PaddleOCR 不可用时的轻量 OCR 后备 | 图谱分析、论文与 PDF；`scripts/rapid_ocr_json.py`、`extract_curves` |
+| **Plottracer 0.2.0** | [PyPI · plottracer](https://pypi.org/project/plottracer/)；安装到 `.venv-plottracer/` | 曲线几何追踪、坐标轴回映和轨迹导出 | 图谱分析、论文与 PDF；常驻 `plottracer.sock`、`extract_curves` |
+| **MinerU**（可选） | [MinerU](https://github.com/opendatalab/MinerU)；独立环境 `.venv-mineru/` | 复杂 PDF 版面、正文和图表解析 | 论文与 PDF；`extract_pdf_document_mineru`、`process_paper` |
+| **Docling**（可选） | [Docling](https://github.com/docling-project/docling)；独立环境 `.venv-docling/` | PDF 结构化正文、表格和图表引用提取 | 论文与 PDF；`extract_pdf_document_docling`、`process_paper` |
+
+#### 1.1.3 外部 API
+
+本地确定性工具、本地模型和本地文献检索默认不联网；下表 API 只在显式调用或下载资产时访问。
+
+| API / 服务 | 地址 | 认证 | 功能 | 对应 Skill / 工具 |
+| --- | --- | --- | --- | --- |
+| **Materials Project REST v2** | `https://api.materialsproject.org/materials/summary/` | `MATERIALS_PROJECT_API_KEY` | 按 mp-id/化学式查询、条件筛选、多性质比较 | 材料发现与材料档案；`discover_materials`、`compare_materials`、`predict_xrd_peaks`（传入 mp-id 时） |
+| **OpenAlex** | `https://api.openalex.org/works` | 无需 Key | 开放文献检索 | 文献证据与材料问答；`search_online_literature` |
+| **Crossref** | `https://api.crossref.org/works` | 无需 Key | DOI 与文献元数据检索 | 文献证据与材料问答；`search_online_literature` |
+| **arXiv** | `https://export.arxiv.org/api/query` | 无需 Key | 预印本检索 | 文献证据与材料问答；`search_online_literature` |
+| **Europe PMC** | `https://www.ebi.ac.uk/europepmc/webservices/rest/search` | 无需 Key | 生命科学与交叉领域文献检索 | 文献证据与材料问答；`search_online_literature` |
+| **Hugging Face Hub** | `https://huggingface.co`；项目仓库：[qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) | 公开模型匿名下载；项目模型仓库按访问权限登录 | 下载公开模型与项目模型包 | 准备阶段资产管理；`scripts/download_model_assets.py`、`scripts/upload_model_assets.py` |
+
+Qwen3-14B 需要由本机 `llama-server` 或 Ollama 加载；它们是本地模型服务，不是外部 API。`llama-server` 默认监听 `127.0.0.1:8080`，Ollama 默认监听 `127.0.0.1:11434`。`search_literature_tool` 默认只读取 Agent 服务器本地静态文献快照；只有 `search_online_literature` 会访问上表的在线文献 API。
 
 ### 1.2 获取源码并安装主环境
 
@@ -101,7 +140,7 @@ hf auth login   # 仅私有模型包或受限速时需要；公开模型通常�
 RELEASE_COMMIT="replace-with-verified-commit"
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
-  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-repo qingzhouhh/Mat-AI-model \
   --release-revision "$RELEASE_COMMIT" \
   --allow-missing --json
 
@@ -112,7 +151,7 @@ RELEASE_COMMIT="replace-with-verified-commit"
   --allow-missing --json
 ```
 
-这里 `chat` 只需要 Qwen3-14B；`full_demo` 会同时准备 Qwen3-14B、Qwen3-VL-4B、Qwen2.5-VL-7B 以及 Axis/Legend、前景、实例路由、排序 JSON 和带隙模型。完整视觉链路还必须在单独的隔离环境中准备 PaddleOCR 与 Plottracer，不能只靠下载模型完成。模型来源和每个文件的作用见[第 7.3 节](#73-模型与外部服务总表)。
+这里 `chat` 只需要 Qwen3-14B；`full_demo` 会同时准备 Qwen3-14B、Qwen3-VL-4B、Qwen2.5-VL-7B 以及 Axis/Legend、前景、实例路由、排序 JSON 和带隙模型。完整视觉链路还必须在单独的隔离环境中准备 PaddleOCR 与 Plottracer，不能只靠下载模型完成。模型来源和对应工具见 [1.1.1 模型与权重](#111-模型与权重)，包含输入输出和降级行为的文件说明见[模型包用途表](docs/MODEL_PACKAGE_MANUAL_UPLOAD_AND_INSTALL_CN.md#2-8-个文件分别做什么)。
 
 下载或放入模型后做一次校验；`--allow-missing` 允许把缺少的授权资产报告出来，不会把缺失资产伪装成完成：
 
@@ -152,7 +191,7 @@ cp /path/to/*.pdf data/papers/
 
 ### 1.5 启动对话模型
 
-`scripts/local_stack.sh` 会启动 API、Worker、MCP、OCR 和 Plottracer，但**不会自动启动对话模型**。模型推理程序需要单独安装：`llama-server` 来自 llama.cpp，Ollama 从官网安装；不要把可执行程序放进 `models/`。模型后端的作用和下载源见[第 7.3 节](#73-模型与外部服务总表)。
+`scripts/local_stack.sh` 会启动 API、Worker、MCP、OCR 和 Plottracer，但**不会自动启动对话模型**。模型推理程序需要单独安装：`llama-server` 来自 llama.cpp，Ollama 从官网安装；不要把可执行程序放进 `models/`。模型后端的作用和下载源见 [1.1.1 模型与权重](#111-模型与权重)。
 
 使用 `llama-server` 时，在另一个终端执行。`LLAMA_BIN` 可以是 PATH 中的 `llama-server`，也可以是本机 llama.cpp 的编译产物绝对路径（CPU 节点去掉 `-ngl 99`）：
 
@@ -600,10 +639,10 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 
 ### 7.3 模型与外部服务总表
 
-机器可读的唯一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)。下表区分四类资产：
+准备阶段的简明清单见 [1.1 准备工作](#11-准备工作)；本节补充资产边界和详细降级行为。机器可读的唯一清单是 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json)。下表区分四类资产：
 
 - **公开上游模型**：从 Hugging Face 固定 revision 下载，体积大且上游会独立版本化，不重复放入项目包。
-- **私有模型包**：`qingzhouhh/Mat-AI-model-assets` 中的 `bundle/Mat-AI-model-assets-v2.tar.gz`，默认保持私有；包含项目模型以及许可证仍为 `UNVERIFIED` 的 Axis/Legend。
+- **项目模型包**：[qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 中的 `bundle/Mat-AI-model-assets-v2.tar.gz`，包含项目模型以及许可证仍为 `UNVERIFIED` 的 Axis/Legend；仓库为私有时先 `hf auth login`。
 - **可选运行组件**：OCR、曲线追踪和 PDF 解析程序，由隔离 Python 环境或系统安装，不进入模型包。
 - **默认不联网的数据源**：Materials Project 和在线文献只在显式调用时访问网络；本地文献检索只查本机静态快照。
 
@@ -620,13 +659,13 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 | **Qwen2.5-VL-7B-Instruct** | 主曲线计数与视觉一致性判断 | 图片或裁剪图 + 计数提示 → 曲线数候选、文本判断 | `count_chart_curves` 的主视觉计数来源，也可作为共识计数的主模型或 PDF 曲线工作流输入 | `count_chart_curves`、`count_chart_curves_consensus`、`extract_pdf_figure_curves`；`count_primary_model` | [Hugging Face · Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)；固定 revision | 回退缓存、silhouette/CV 或其它已登记候选；K 冲突时要求复核 |
 | **Qwen3-Embedding-0.6B** | 本地文献语义向量化 | 查询文本、文献片段 → dense embedding 向量 | 生成/查询本地语义索引，供 BM25 + dense 召回和 RRF 融合；不直接生成科学结论 | `search_literature_tool`、`scripts/build_semantic_index.py`；`retrieval.embedding_model` | [Hugging Face · Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)；可选公开模型 | 回退 `bm25_only`，结果保留检索来源并标明未使用 dense |
 | **BAAI/bge-reranker-v2-m3** | 文献候选重排 | 查询 + top-k 候选片段 → 相关性分数、重排顺序 | 在召回/融合后做 cross-encoder 精排，提升有限上下文的证据密度 | `search_literature_tool`；`retrieval.reranker_model` | [Hugging Face · bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3)；可选公开模型 | 保留召回顺序并记录 reranker 缺失，不阻断 BM25/dense 检索 |
-| **Axis YOLO** `axisLine.pt` / `axis_yolo11_best.pt` | 绘图区与坐标轴检测 | 图谱图像 → 坐标轴/绘图区候选框、类别与置信度 | 为 OCR 裁切、坐标标定和区域隔离提供候选框；框本身不是刻度值 | `extract_curves`、`extract_curves_precision`、`count_chart_curves_cv`；`matcurvs.axis_checkpoint` | MatCurvs 上游权重，进入**私有 v2 包**；许可证 `UNVERIFIED` | 回退整图 OCR、局部绘图区探测和规则定位；坐标标定降级或标记复核 |
-| **Legend YOLO** `legend.pt` / `legend_yolo11_best.pt` | 图例区域检测 | 图谱图像 → 图例框、置信度 | 裁出图例区域供 OCR 读取标签，再与曲线颜色/顺序绑定；不直接输出标签文本 | `extract_curves`、`extract_curves_precision`、PDF 曲线工作流；`matcurvs.legend_checkpoint` | 同上，**私有 v2 包**成员；许可证 `UNVERIFIED` | 图例绑定保持未确认（`legend binding unconfirmed`），结果需复核 |
-| **Foreground hybrid** `mask2foremer_l1_q12_d3_h256_best.pt` | 曲线墨迹前景分割 | 归一化绘图区 RGB 图像 → 像素级前景概率/二值 mask | 为受保护的 hybrid/L1 曲线候选、墨迹分离和缺失区域救援提供前景；隶属曲线追踪，不直接输出峰或物相 | `extract_curves`、`extract_curves_precision`；`matcurvs.foreground_checkpoint`；示例中 `official_hybrid_enabled=false` | 项目训练 checkpoint，**私有 v2 包**；许可证 `UNVERIFIED` | 走 Plottracer、lite、传统视觉或 OCR/OpenCV；结果保留 `source` 和降级原因 |
-| **Instance router** `instance_router_best.pt` | 实例可分离性判断与候选路由 | 绘图区图像 + 候选曲线数 K + 前景阈值 → query 前景概率、归一化像素 embedding、K 个候选 polyline、置信/元数据 | 在配置启用时生成实例候选，与 Plottracer/基线候选按 ink support、K 一致性和 margin 比较；不能绕过门禁 | `extract_curves`、`extract_curves_precision`；`instance_router_enabled`、`instance_router_checkpoint` | 项目训练 checkpoint，**私有 v2 包**；许可证 `UNVERIFIED` | 保留基线候选；异常写入路由错误并继续；示例配置为 `true`，代码内建默认值为 `false`，以实际配置为准 |
-| **Evidence fusion ranker v3** `evidence_fusion_ranker_v3.json` | 候选轨迹证据融合排序 | 候选特征（覆盖、跨度、文字/图例冲突、间隙、墨迹解释率等）→ 0～1 质量分和排序 | 在启用 `use_evidence_ranker=true` 时，对多个候选轨迹做确定性加权排序；不是生成新轨迹 | `extract_curves`、PDF 曲线工作流；`matcurvs.use_evidence_ranker`、`evidence_ranker_model` | 项目小型 JSON 模型，**私有 v2 包**成员；示例配置默认关闭 | 使用内置确定性规则权重；不会因为模型缺失停止曲线提取 |
-| **Curve connection scorer v1** `curve_connection_scorer_v1.json` | 轨迹连接评分 | 相邻候选端点/轨迹的颜色、间隙、方向、曲率、宽度和重叠特征 → 0～1 连接分数 | 为跨列、遮挡、交叉和相切区域的连接决策提供概率，辅助轨迹分配；不等于独立曲线数 | `extract_curves`、`extract_curves_precision`；`matcurvs.curve_connection_scorer_model` | 项目小型 JSON 模型，**私有 v2 包**成员 | 使用内置默认连接权重；仍保留不确定性和复核提示 |
-| **Band-gap Random Forest** `band_gap_rf.pkl` + `band_gap_meta.json` | 本地带隙近似预测 | 化学式解析出的 11 维成分统计特征 → 带隙预测值、单位、R²/MAE 和模型元数据 | `predict_property_tool` 的快速本地预测；不替代 Materials Project 真值，也不代表可合成 | `predict_property_tool`、`mcp_servers/property.py`；`models/band_gap_*` | 以 [materials-bandgap-prediction](https://huggingface.co/datasets/vinven7/materials-bandgap-prediction) 数据训练；模型与元数据进入**私有 v2 包** | 返回 `not_trained` 或 `model_missing`；Materials Project 查询仍可用 |
+| **Axis YOLO** `axisLine.pt` / `axis_yolo11_best.pt` | 绘图区与坐标轴检测 | 图谱图像 → 坐标轴/绘图区候选框、类别与置信度 | 为 OCR 裁切、坐标标定和区域隔离提供候选框；框本身不是刻度值 | `extract_curves`、`extract_curves_precision`、`count_chart_curves_cv`；`matcurvs.axis_checkpoint` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz`；许可证 `UNVERIFIED` | 回退整图 OCR、局部绘图区探测和规则定位；坐标标定降级或标记复核 |
+| **Legend YOLO** `legend.pt` / `legend_yolo11_best.pt` | 图例区域检测 | 图谱图像 → 图例框、置信度 | 裁出图例区域供 OCR 读取标签，再与曲线颜色/顺序绑定；不直接输出标签文本 | `extract_curves`、`extract_curves_precision`、PDF 曲线工作流；`matcurvs.legend_checkpoint` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · `bundle/Mat-AI-model-assets-v2.tar.gz`；许可证 `UNVERIFIED` | 图例绑定保持未确认（`legend binding unconfirmed`），结果需复核 |
+| **Foreground hybrid** `mask2foremer_l1_q12_d3_h256_best.pt` | 曲线墨迹前景分割 | 归一化绘图区 RGB 图像 → 像素级前景概率/二值 mask | 为受保护的 hybrid/L1 曲线候选、墨迹分离和缺失区域救援提供前景；隶属曲线追踪，不直接输出峰或物相 | `extract_curves`、`extract_curves_precision`；`matcurvs.foreground_checkpoint`；示例中 `official_hybrid_enabled=false` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · 项目模型包 | 走 Plottracer、lite、传统视觉或 OCR/OpenCV；结果保留 `source` 和降级原因 |
+| **Instance router** `instance_router_best.pt` | 实例可分离性判断与候选路由 | 绘图区图像 + 候选曲线数 K + 前景阈值 → query 前景概率、归一化像素 embedding、K 个候选 polyline、置信/元数据 | 在配置启用时生成实例候选，与 Plottracer/基线候选按 ink support、K 一致性和 margin 比较；不能绕过门禁 | `extract_curves`、`extract_curves_precision`；`instance_router_enabled`、`instance_router_checkpoint` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · 项目模型包 | 保留基线候选；异常写入路由错误并继续；示例配置为 `true`，代码内建默认值为 `false`，以实际配置为准 |
+| **Evidence fusion ranker v3** `evidence_fusion_ranker_v3.json` | 候选轨迹证据融合排序 | 候选特征（覆盖、跨度、文字/图例冲突、间隙、墨迹解释率等）→ 0～1 质量分和排序 | 在启用 `use_evidence_ranker=true` 时，对多个候选轨迹做确定性加权排序；不是生成新轨迹 | `extract_curves`、PDF 曲线工作流；`matcurvs.use_evidence_ranker`、`evidence_ranker_model` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · 项目模型包；示例配置默认关闭 | 使用内置确定性规则权重；不会因为模型缺失停止曲线提取 |
+| **Curve connection scorer v1** `curve_connection_scorer_v1.json` | 轨迹连接评分 | 相邻候选端点/轨迹的颜色、间隙、方向、曲率、宽度和重叠特征 → 0～1 连接分数 | 为跨列、遮挡、交叉和相切区域的连接决策提供概率，辅助轨迹分配；不等于独立曲线数 | `extract_curves`、`extract_curves_precision`；`matcurvs.curve_connection_scorer_model` | [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) · 项目模型包 | 使用内置默认连接权重；仍保留不确定性和复核提示 |
+| **Band-gap Random Forest** `band_gap_rf.pkl` + `band_gap_meta.json` | 本地带隙近似预测 | 化学式解析出的 11 维成分统计特征 → 带隙预测值、单位、R²/MAE 和模型元数据 | `predict_property_tool` 的快速本地预测；不替代 Materials Project 真值，也不代表可合成 | `predict_property_tool`、`mcp_servers/property.py`；`models/band_gap_*` | 以 [materials-bandgap-prediction](https://huggingface.co/datasets/vinven7/materials-bandgap-prediction) 数据训练；模型与元数据见 [Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) | 返回 `not_trained` 或 `model_missing`；Materials Project 查询仍可用 |
 | **PaddleOCR PP-OCRv5** `server_det` / `server_rec` | 图谱刻度、标题、图例和注释 OCR | 图像或 ROI → 文本检测框、识别文字、OCR 置信度 | 为 x/y 轴标定、图例角色绑定和峰标注提取真实文字证据；OCR 文本仍须经规则校验 | 常驻 OCR 服务（`data/runtime/ocr-paddle.sock`）→ `extract_curves`、PDF 工作流；`.venv-paddle/` | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)；[PP-OCRv5 det](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det) / [rec](https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec)；缓存 `data/cache/paddlex/` | 尝试 RapidOCR 或保守的规则/Tick 后备；无法确认的轴、标签保持未标定或 `needs_review` |
 | **RapidOCR** | 轻量 OCR 后备 | 图像或 ROI → 文本框、文本、置信度 | PaddleOCR 不可用、超时或小注释漏检时的第二 OCR 来源，特别适合常驻进程的轻量恢复 | `scripts/rapid_ocr_json.py`；`.venv-plottracer/` | [RapidOCR](https://github.com/RapidAI/RapidOCR)；[SWHL/RapidOCR](https://huggingface.co/SWHL/RapidOCR) | 继续走启发式刻度检测；若仍失败则保留像素坐标并降低质量标记 |
 | **Plottracer 0.2.0** | 曲线几何追踪与坐标回映 | 图谱图像或绘图区 → 坐标轴/曲线折线、像素点和追踪元数据 | 常驻的几何追踪主链/后备引擎之一；把像素点交给坐标标定与后续证据融合 | 常驻服务/CLI（`data/runtime/plottracer.sock`、`.venv-plottracer/`）；`extract_curves`、PDF 工作流 | [PyPI · plottracer](https://pypi.org/project/plottracer/)；Linux + Python 3.14 | 走 matcurvs lite、前景/实例候选或 OpenCV 像素域提取；结果标注来源 |
@@ -661,9 +700,9 @@ Skill 描述“遇到哪类科研任务、应按什么顺序调用工具、要�
 
 ### 7.4 下载模型资产
 
-下载器把“公开上游模型”和“私有项目模型包”分开处理。公开上游 Qwen/BGE 模型直接按 manifest 中的固定 commit 拉取，不重复打包上传；私有 v2 包包含 Axis/Legend、前景/实例 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据，共 8 个文件，从私有 Hugging Face 仓库 `qingzhouhh/Mat-AI-model-assets` 一次下载，完成压缩包与成员校验后再安装。下载器不会把缺失或未授权的资产伪装成可用状态。
+下载器把“公开上游模型”和“项目模型包”分开处理。公开上游 Qwen/BGE 模型直接按 manifest 中的固定 commit 拉取，不重复打包上传；项目 v2 包包含 Axis/Legend、前景/实例 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据，共 8 个文件，从 Hugging Face 仓库 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 一次下载，完成压缩包与成员校验后再安装。下载器不会把缺失或未授权的资产伪装成可用状态。
 
-维护者需先完成 `--execute` 上传并在干净部署机复验私有仓库；若尚未完成这一步，请使用本地包配合 `--local-release-archive`。
+项目权重不保存在源码 Git 中。普通使用者从 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz` 按固定 commit 下载；没有仓库访问权限或离线部署时，使用受控本地压缩包配合 `--local-release-archive`。两种方式都必须校验压缩包和 8 个成员的 SHA-256。
 
 普通项目目录部署可直接运行下面命令。如果 `models/` 或单个权重文件是指向外部盘的软链接，下载器需要显式指定真实物理目录；否则软链接会被安全的越界保护拒绝。
 
@@ -688,7 +727,7 @@ hf auth login
 # 完整演示：公开模型 + 私有项目模型包；<commit> 使用私有仓库已核验的提交号
 "$PY" scripts/download_model_assets.py \
   --profile full_demo "${MODEL_ARGS[@]}" \
-  --release-repo qingzhouhh/Mat-AI-model-assets \
+  --release-repo qingzhouhh/Mat-AI-model \
   --release-revision <commit> \
   --allow-missing \
   --json
@@ -749,7 +788,7 @@ hf auth whoami
 | OCR / Plottracer 隔离环境 | **否** | 分别创建 `.venv-paddle/`、`.venv-plottracer/`，按操作指南安装 | 缺失时对应能力 `unavailable` 或降级 |
 | `config.json`、运行数据库、日志和输出 | **否** | 复制 `config.example.json`，按本机路径修改 | 避免把本机路径、Key 或用户数据提交到仓库 |
 | 公开上游模型（Qwen3-14B、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker） | **否** | 使用 `scripts/download_model_assets.py` 固定 revision 下载，或自行放入 `models/` | 有网络和磁盘即可复现公开模型行为；版本需固定 |
-| 私有 v2 模型包（Axis/Legend、foreground、instance router、两个 JSON 模型、band-gap） | **否** | 先取得授权包，再用 `--local-release-archive` 安装；或完成私有仓库上传后用固定 commit 下载 | 当前仓库不包含这些权重；未取得授权时不能宣称复现完整视觉精度，只能走已标注的降级路径 |
+| 项目 v2 模型包（Axis/Legend、foreground、instance router、两个 JSON 模型、band-gap） | **否** | 从 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model) 的 `bundle/Mat-AI-model-assets-v2.tar.gz` 按固定 commit 下载；访问受限时先 `hf auth login`，离线部署时用 `--local-release-archive` | 源码仓库不包含权重；按模型包许可证和访问权限分发，缺失时走显式降级，不能宣称复现完整视觉精度 |
 | 官方 MatCurvs 未发布 checkpoint（如论文版 foreground/subfigure） | **否** | 只能按上游授权和发布状态单独取得 | 官方上游是 code-only；项目提供的是自己的适配层和替代 checkpoint，不能声称等价于官方权重 |
 | 训练数据、合成标签、`training_runs/` 和重新训练 | **否** | 需另行取得数据、标注和训练归档，并按训练脚本配置 | 不能仅凭 Git clone 完整重训；公开仓库只提供训练/校验代码和模型发布边界 |
 

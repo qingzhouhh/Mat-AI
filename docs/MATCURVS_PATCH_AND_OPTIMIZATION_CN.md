@@ -40,7 +40,7 @@ Agent Core / CLI / REST / Codex
 | 官方 subfigure checkpoint | `subfigure_yolo11x_best.pt` 未随上游 code-only 仓库提供 | 登记在 `not_bundled`；当前使用面板切分和绘图区规则替代 |
 | Axis / Legend 权重 | 上游源码仓库未包含；项目部署目录中有另取的本地副本 | 验证过大小与 SHA-256；进入私有 v2 包，许可证仍为 `UNVERIFIED`，确认再分发权限前不得公开 |
 | 训练数据、raw40k 与上游 base weights | 不在源码仓库中；上游 README 提供数据集页 | 使用者需自行获取并确认访问、许可和训练谱系；本仓库不附带 |
-| 项目生产 checkpoint、小模型与带隙模型 | manifest 中的前景、实例、两个 JSON 线性模型和 band-gap 模型/元数据 | 与 Axis/Legend 一起打为 `bundle/Mat-AI-model-assets-v2.tar.gz`，发布到私有 Hugging Face 模型包 `qingzhouhh/Mat-AI-model-assets`，核验后再决定是否公开 |
+| 项目生产 checkpoint、小模型与带隙模型 | manifest 中的前景、实例、两个 JSON 线性模型和 band-gap 模型/元数据 | 与 Axis/Legend 一起打为 `bundle/Mat-AI-model-assets-v2.tar.gz`，发布到 Hugging Face 模型仓库 `qingzhouhh/Mat-AI-model`，核验后再决定仓库可见性 |
 | 实验训练产物 | `training_runs/` 和上游训练 runs | 不作为默认发布资产；只上传 manifest 指定的最终候选 |
 
 发布策略不是把 `models/` 全量打包：**能从 Hugging Face 按固定 revision 下载的公开上游模型
@@ -93,7 +93,7 @@ python scripts/upload_model_assets.py --execute --json
 `8d9f7d7942eaf596920ebde8da61a3413fedc7e8337548459455acfc8f6e4413`。成员包括 Axis/Legend、
 两个项目训练 checkpoint、两个 JSON 线性模型和 band-gap 模型/元数据；压缩包及成员摘要见
 [模型资产与发布说明](MODEL_ASSETS_AND_RELEASE_CN.md#51-项目模型包)。`bundle/` 被 Git 忽略，
-且当前尚未执行真实 Hugging Face 上传。
+项目模型包的发布地址为 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model)。部署时使用固定 commit 下载并校验 `SHA256SUMS` 与 8 个成员摘要；没有访问权限或需要离线部署时，使用本地 `--local-release-archive`。
 
 Hugging Face 连接与登录注意：
 
@@ -110,7 +110,7 @@ Hugging Face 连接与登录注意：
 | --- | --- | --- |
 | API、MCP、任务编排、降级与人工复核 | 是 | 安装依赖并准备配置；缺失模型时显式 `degraded` / `unavailable` |
 | 公开预训练模型推理 | 是（模型可取得时） | 从固定 revision 下载模型；网络不可达时使用可信镜像下载 |
-| 项目自有 checkpoint 推理 | 部署者提供模型包后 | 先上传私有模型包，或通过 `--local-release-archive` 安装并校验 `SHA256SUMS` 与成员摘要 |
+| 项目自有 checkpoint 推理 | 是（可取得项目模型包时） | 从 `qingzhouhh/Mat-AI-model` 按固定 commit 下载，或通过 `--local-release-archive` 安装；均校验 `SHA256SUMS` 与成员摘要 |
 | 官方 MatCurvs checkpoint 精度 | 否 | 需取得官方 foreground/subfigure、Axis/Legend 授权权重及相应训练数据 |
 | 图中可见的候选峰位、相对趋势和像素域曲线 | 是 | 保留 `coordinate_space`、`confidence`、`status` 和降级原因 |
 | Rwp/GOF、相含量、价态面积比或绝对元素含量 | 否（仅凭渲染图） | 需要原始谱、完整精修输出或额外实验条件 |

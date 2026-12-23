@@ -629,7 +629,7 @@ def test_remote_bundle_is_skipped_when_all_members_already_exist(tmp_path):
 
 def test_real_manifest_pins_public_revisions_and_release_repository():
     payload = json.loads((ROOT / "deploy" / "model_assets.manifest.json").read_text(encoding="utf-8"))
-    assert payload["release_package"]["repository"] == "qingzhouhh/Mat-AI-model-assets"
+    assert payload["release_package"]["repository"] == "qingzhouhh/Mat-AI-model"
     assert payload["release_package"]["revision"] == "main"
     assert payload["release_package"]["visibility"] == "private-until-verified"
     assert payload["release_package"]["bundle"]["format"] == "tar.gz"
