@@ -256,7 +256,6 @@ def main(argv: list[str] | None = None) -> int:
                     public_url = extract_public_url(line)
                     if public_url:
                         previous_url = public_url
-                        _atomic_write(args.url_file, public_url + "\n")
                         backoff_seconds = 1.0
                         _write_state(
                             args.state_file,
@@ -271,6 +270,10 @@ def main(argv: list[str] | None = None) -> int:
                                 "client_ready": True,
                             },
                         )
+                        # Publish the URL only after the state file reports
+                        # running, so observers that wait for the URL never
+                        # observe a stale connecting state in between.
+                        _atomic_write(args.url_file, public_url + "\n")
                     if is_tunnel_timeout_line(line):
                         reconnect_reason = "free_tunnel_lease_expired"
                         _append_log(
