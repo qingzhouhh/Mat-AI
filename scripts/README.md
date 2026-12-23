@@ -94,7 +94,7 @@ evaluate_agent_hybrid_hold90.py
 run_matcurvs_rule_ablation.py
 ```
 
-这些入口依赖本地数据和 checkpoint，目录不随 Git 提供。相关指标口径与结果说明见 [MatCurvs 补丁与优化](../docs/MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)。
+这些入口依赖本地数据和 checkpoint，目录不随 Git 提供。相关指标口径与结果说明见 [MatCurvs 模块说明](../matcurvs_patch/README.md) 与 [生产适配、优化与评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
 
 ## 7. 安全检查与维护
 

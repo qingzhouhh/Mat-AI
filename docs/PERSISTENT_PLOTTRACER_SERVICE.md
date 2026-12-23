@@ -1,142 +1,72 @@
-# Persistent Plottracer Service
+# 常驻 Plottracer 曲线追踪服务
 
-> 读者定位：本文件说明常驻 Plottracer 服务的作用、资源限制、降级顺序和性能验收方法。
-> 推荐通过 `scripts/local_stack.sh` 统一启动；完整部署步骤见
-> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+本页说明 Plottracer 常驻服务如何减少重复启动和模型加载、如何限制资源，以及服务故障时
+的降级方式。部署步骤见 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，MatCurvs 模块
+说明见 [MatCurvs 生产适配层](../matcurvs_patch/README.md)。
 
-## Purpose
+## 1. 解决什么问题
 
-`matcurvs_patch.plottracer_adapter.extract_with_plottracer` previously started
-the Plottracer Python environment for every image. That repeats interpreter
-startup, package imports and automatic-axis ONNX OCR initialization.
+单次子进程调用 Plottracer 时，每个图像都要重新启动隔离 Python 环境、导入依赖并初始化
+模型。图谱数量较多时，固定启动时间会明显超过实际追踪时间。常驻服务在隔离环境中加载一次
+运行环境，通过本机 Unix socket 顺序处理请求。
 
-The optional persistent service runs in the isolated Plottracer environment
-and listens on:
-
-```text
-data/runtime/plottracer.sock
-```
-
-The client sends image bytes and the same CLI arguments, except for input and
-output paths owned by the service. The service calls
-`plottracer.cli.main(argv)` in-process and returns CSV and metadata contents.
-The existing subprocess remains the automatic fallback.
-
-## Safety
-
-- local Unix socket only, mode `0600`;
-- bounded request and response sizes;
-- one process with sequential model use;
-- the caller cannot select output paths;
-- malformed or failed service calls fall back to the executable;
-- extraction and coordinate conventions are unchanged.
-
-## Smart automatic-axis skip
-
-Plottracer automatic axis OCR can only succeed when visible numeric y-axis
-ticks exist. Before starting it, semantic OCR counts numeric labels in the left
-and bottom margins. With fewer than three left numeric ticks, MatCurvs skips
-the known-failing automatic-axis attempt and goes directly to Axis YOLO
-normalized extraction. If the semantic probe is unavailable, the previous
-automatic-first order is preserved.
-
-## Runtime
-
-`./scripts/local_stack.sh` starts and stops `plottracer`, with:
+## 2. 服务边界
 
 ```text
-data/runtime/pids/plottracer.pid
-data/logs/plottracer.log
+进程脚本：scripts/plottracer_service.py
+Socket： data/runtime/plottracer.sock
+PID：    data/runtime/pids/plottracer.pid
+日志：   data/logs/plottracer.log
 ```
 
-The service is pinned to four CPUs by default:
+- 只监听本机 Unix socket，权限为 `0600`。
+- 一个服务进程顺序使用模型，避免多个请求同时占满显存。
+- 请求包含图像字节与等价 CLI 参数，但输入/输出路径由服务管理，调用方不能指定任意路径。
+- 请求、响应和单次执行时间均有界。服务只返回 CSV 与 metadata 内容。
+- 默认限制为四个 CPU 和四个线程：
+
+```bash
+export MATERIAL_AGENT_PLOTTRACER_CPUS=0-3
+export MATERIAL_AGENT_PLOTTRACER_THREADS=4
+```
+
+限制 CPU 可避免 ONNX Runtime 按宿主机全部核心创建线程，造成调度抖动。
+
+## 3. 自动轴探测跳过
+
+Plottracer 的自动轴 OCR 只有在图像中存在足够的 y 轴数字刻度时才可能成功。调用前先统计
+左侧和底部边缘的数字标签；当左侧可用数字刻度不足时，已知会失败的自动轴尝试会被跳过，
+直接进入 Axis YOLO 的归一化模式。
+
+如果语义探测本身不可用，系统保持原来的执行顺序，不凭猜测修改路径。跳过自动轴只节省一次
+无意义的尝试，不会把归一化坐标伪装成真实物理坐标。
+
+## 4. 降级顺序
 
 ```text
-MATERIAL_AGENT_PLOTTRACER_CPUS=0-3
-MATERIAL_AGENT_PLOTTRACER_THREADS=4
+常驻 Plottracer 服务
+  -> socket 不存在、超时或执行失败时，回退原 Plottracer 隔离 CLI 子进程
+  -> 仍未成功时，MatCurvs 适配层进入 lite_engine、adaptive graph 或传统视觉路径
+  -> 仍无可靠曲线时返回结构化 error，并保留失败阶段与原因
 ```
 
-Plottracer's ONNX OCR otherwise sees every container CPU and starts threads
-for all of them. On the Raman benchmark the default service took 4.375 seconds
-while the four-core service took 1.802 seconds; all three rasterized output
-curves had IoU 1.000 against each other.
+任何回退都应在结果中保留实际 `source`、`fallback`、`degradation_reasons`、曲线坐标空间和
+人工复核提示。缺少官方 checkpoint 或 GPU 能力时，不能宣称结果复现官方模型精度。
 
-## Checks
+## 5. 启停与验收
 
-- compare service and subprocess CSV coordinates on known images;
-- stop the service and verify subprocess fallback;
-- confirm `plottracer` is listed by `scripts/local_stack.sh status`.
-
-若未安装 Plottracer 隔离环境，文本 Agent 和确定性工具仍可使用，但曲线能力会显式降级。
-不要把进程存在等同于完整曲线追踪已经就绪，应同时检查 `/ready` 和工具返回的 `status`、`fallback`
-与 `caveat`。
-
-## Measured result
-
-On the cropped Raman image with no numeric y-axis ticks:
-
-```text
-automatic_axis_plausible = false
-mode                     = axis_yolo_normalized
-Plottracer tracking       = 4.878 s
-OCR calibration           = 0.346 s
-total extract_curves      = 14.496 s
+```bash
+./scripts/local_stack.sh start
+./scripts/local_stack.sh status
+./scripts/local_stack.sh check-http
+./scripts/local_stack.sh stop
 ```
 
-The same class of image previously spent roughly 19 seconds inside
-automatic-axis tracing and another 13 seconds on one-shot OCR initialization.
+验收包含三项：
 
-After pinning the Plottracer service to four CPUs and preloading Axis, legend
-and instance weights at MCP startup:
+1. 常驻服务与子进程对同一张图返回一致的曲线坐标和 metadata。
+2. 停止服务后，请求能回退到子进程或其他已登记路径，并在结果中显示降级。
+3. `/ready` 和工具结果反映真实能力，而不是只检查 PID 文件。
 
-```text
-fully isolated cold extraction   11.786 s
-  Plottracer tracking             1.767 s
-  persistent OCR calibration      0.365 s
-```
-
-With the MCP already warm, the first formal `/v1/tools/run` request took
-7.259 seconds end-to-end. A different fresh image took 9.129 seconds; its tool
-body was 4.141 seconds and included 3.771 seconds of Plottracer tracking.
-These figures depend on image complexity, while the removed costs were fixed
-startup and model-load overhead.
-
-The CPU worker now also reuses its persistent Agent service for `tool.run`
-instead of starting an isolated interpreter for every direct tool invocation.
-On an unprocessed image through formal `/v1/tools/run`:
-
-```text
-submit-to-artifact total       5.638 s
-tool body                      2.974 s
-Plottracer tracking            2.738 s
-persistent OCR calibration     0.130 s
-semantic OCR                   0.015 s
-export                         0.064 s
-```
-
-With the same trajectory cache already present, the full submit-to-result path
-was 0.895 seconds.
-
-After semantic OCR also moved onto the persistent OCR socket, a cold trajectory
-request through formal `/v1/tools/run` measured:
-
-```text
-submit-to-artifact total       4.164 s
-tool body                      3.246 s
-Plottracer tracking            1.842 s
-```
-
-## Worker and artifact cleanup
-
-Direct tool jobs now compact curves before writing `result_json`; complete point
-arrays remain in CSV/JSON artifacts. Artifact registration reuses the worker's
-content digest instead of hashing the same file three times.
-
-```text
-job result JSON              82.7 KB -> 21.5 KB
-same-trajectory cached task  0.895 s -> 0.348 s
-```
-
-The compact curve record still contains label, confidence, coordinate space,
-statistics and artifact paths. Full coordinates remain unchanged in the
-downloadable artifacts.
+服务运行依赖隔离环境中的 Plottracer 与相关 OCR 组件。未安装这些组件时，MCP 服务可以
+启动，但曲线能力应显示为降级或不可用，不能返回伪造的成功状态。

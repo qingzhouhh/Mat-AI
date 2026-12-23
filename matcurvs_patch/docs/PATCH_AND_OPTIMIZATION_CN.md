@@ -1,4 +1,4 @@
-# MatCurvs 项目补丁、优化、收益与遗留问题
+# MatCurvs 生产适配、优化与评测
 
 本文记录 `matcurvs_patch/` 的上游修改、生产适配、验证结果和遗留问题。这里的“补丁”有两类：
 
@@ -28,7 +28,7 @@ Agent Core / CLI / REST / Codex
   -> ToolEnvelope + JSON/CSV/XLSX/overlay artifact
 ```
 
-`matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会显式标记来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+`matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会显式标记来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](../../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
 ### 0.2 资产来源与可得范围
 
@@ -42,7 +42,7 @@ Agent Core / CLI / REST / Codex
 | 训练数据、raw40k 与上游 base weights | 不在源码仓库中；上游 README 提供数据集信息 | 使用者自行获取并确认访问、许可和训练谱系 |
 | 训练与实验产物 | `training_runs/` 不随 Git 提供 | 仅在本机训练或评测时使用 |
 
-权重和数据集不进入源码 Git，是因为体积、来源追踪和再分发许可应由独立模型资产承担。具体文件、输入输出、生产链路作用和缺失时的降级行为见 [模型资产准备与校验](MODEL_ASSETS_CN.md)。
+权重和数据集不进入源码 Git，是因为体积、来源追踪和再分发许可应由独立模型资产承担。具体文件、输入输出、生产链路作用和缺失时的降级行为见 [模型资产准备与校验](../../docs/MODEL_ASSETS_CN.md)。
 
 ### 0.3 模型目录与校验
 

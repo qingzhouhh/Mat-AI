@@ -6,7 +6,7 @@
 
 - Mat-AI 的 Agent、API、MCP Server、网页界面、部署脚本和测试位于本仓库。
 - 上游 MatCurvs 是独立项目，需按 [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) 单独获取需要的版本。
-- 项目对上游的适配、规则、降级路径和补丁位于 `matcurvs_patch/`，说明见 [MatCurvs 补丁与优化](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)。
+- 项目对上游的适配、规则、降级路径和补丁位于 `matcurvs_patch/`，说明见 [MatCurvs 模块说明](../matcurvs_patch/README.md) 与 [生产适配、优化与评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
 
 ## 外部依赖
 

@@ -1,103 +1,99 @@
-# Chart-Family Data Outputs
+# 不同图型的数据输出与科研边界
 
-> 读者定位：本文件是图型分析结果的字段与边界参考，不是部署教程。部署与首次使用请先看
-> [操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)；输入契约见
-> [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)。下文保留实现术语，便于核对 Tool 输出。
+本文说明图谱工具“先提取坐标，再按图型解释”的结果结构和边界。完整的输入参数与拒绝条件
+见 [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)，曲线置信度字段见
+[曲线提取与语义置信度](CURVE_CONFIDENCE.md)。
 
-MatCurvs produces coordinates and peak candidates first. The deterministic
-`ChartAnalyzer` then dispatches to the `agent/analyzers/` family modules and
-returns a unified `family_analysis` contract. It does not generate the same
-generic paragraph for every chart. Full input requirements, refusals and
-limits are in [MATERIALS_ANALYSIS_CONTRACT.md](MATERIALS_ANALYSIS_CONTRACT.md).
+## 1. 两层处理
 
-| Family | Deterministic output | Explicit boundary |
+```text
+图像 / PDF 面板
+  -> 图型与面板识别
+  -> MatCurvs / Plottracer / 备用视觉算法提取曲线坐标和候选峰
+  -> agent/analyzers/ 按图型做确定性专业分析
+  -> 统一输出 status、coordinate_space、confidence、caveat、review_required
+```
+
+MatCurvs 负责“图像中的轨迹是什么”；`agent/analyzers/` 负责“在当前坐标空间和输入条件下，
+哪些专业指标可以计算，哪些必须拒绝”。二者不能互相替代，也不能把像素 y 轴解释成绝对
+强度、面积或含量。
+
+## 2. 各图型能输出什么
+
+| 图型 | 确定性输出 | 关键限制 |
 | --- | --- | --- |
-| XRD | 2θ positions, d-spacing, relative peak intensity, Miller-index OCR, sample curve labels, optional reviewed-local-CIF `match_xrd_phases`, reference-card notice | Extracted curve peak heights are not measured structure factors; phase ID requires reference matching and the local CIF library is small |
-| Raman | Raman shift, detected D/G bands, relative ID/IG when both regions exist | Reports band maximum fallback when it is not a resolved fitted peak |
-| XPS | binding energy, spin-orbit doublet assignment, observed splitting, candidate oxidation-state window, optional Gaussian/Lorentzian/pseudo-Voigt deconvolution | Peak height is not peak area; valence fractions need background, line shape, sensitivity factors and chemical constraints; pixel-y fits remain `degraded` |
-| EIS | real-axis range, high-frequency impedance intercept, geometry summary, optional frequency-aligned Randles-CPE fit | Without a real frequency axis, circuit fitting is refused; a fitted circuit is a candidate model, not a unique mechanism |
-| GCD | duration, voltage/potential range, explicit charge/discharge branch capacity and efficiency when current, mass, time unit and branches are given | Missing current/mass/unit or branch intervals return `insufficient_input`; total-curve integration is not reported as reversible capacity |
-| CV | potential window, current and curve metrics | Reversibility claims require peak-pair fitting and scan-rate series |
-| Cycling | capacity/retention metrics available from calibrated axes | Cross-sample comparison requires comparable active mass and test conditions |
-| UV-Vis | wavelength range and detected absorption features | Bandgap claims require the appropriate Tauc transform and linear-fit validation |
-| Micrograph | particle/edge statistics and optional Frangi fiber count, length/width, aspect ratio and orientation | Real grain/fiber size needs reliable pixel-to-length calibration; the fiber path is approximate image geometry |
-| Generic | coordinate trace and peak statistics | No cross-family interpretation is added |
+| XRD | 2θ 峰位、d 间距、相对峰强、Miller 指数标注、样品曲线标签；可选用本地审核 CIF 做候选物相匹配 | 图中峰高不是结构因子；物相鉴定需要参考卡片和可靠输入，候匹配不等于最终定相 |
+| Raman | Raman shift、D/G 峰位；D、G 区域都存在时可给相对 ID/IG | 只有未分辨峰包时只能报告带最大值候选；ID/IG 必须说明峰高比或面积比、基线和窗口 |
+| XPS | 结合能、自旋轨道双峰位置与裂距、候选价态窗口；可选 Gaussian/Lorentzian/pseudo-Voigt 分峰 | 峰高不是峰面积；价态比例还受荷电校正、灵敏度因子、基线和化学约束影响；像素 y 拟合仍需复核 |
+| EIS | 真实坐标轴范围、高频轴截距、曲线形状摘要；有真实频率轴时可做 Randles-CPE 候选拟合 | 缺频率轴时拒绝电路拟合；拟合出的等效电路只是候选模型，不是唯一机理 |
+| GCD | 时间、电压范围和经明确支路得到的容量/库仑效率 | 必须提供电流、活性物质质量、时间单位和充放电支路；不能把整条曲线积分当作可逆比容量 |
+| CV | 电位窗口、电流和曲线几何指标 | 可逆性判断需要峰对拟合和不同扫速序列，单张 CV 不能直接下机理结论 |
+| Cycling | 有可靠坐标时可提取容量与保持率指标 | 跨样品比较要求活性物质质量和测试条件可比 |
+| UV-Vis | 波长范围、吸收/透过/反射特征；带隙候选 | 带隙结论需要合适的 Tauc 变换、光学模式和线性区验证；透过率/反射率与吸光度不能混用 |
+| SEM/TEM 显微图 | 颗粒/晶界统计；可选纤维数量、长度、宽度、长宽比、方向 | 真实微米/纳米尺寸需要可靠比例尺；图像几何统计不等于物相、缺陷浓度或成分定量 |
+| General | 曲线坐标、范围、候选峰与相对趋势 | 不补写跨图型机理、价态、物相或含量 |
 
-## XRD layout fallback
+## 3. 常见图谱规则
 
-The analyzer now recognizes XRD when OCR misses a literal `2θ` label but the
-image contains strong layout evidence:
+### 3.1 XRD
 
-- `JCPDS`, `ICDD`, `ICSD` or `PDF#` reference-card legend;
-- at least two three-index Miller labels with an intensity axis;
-- explicit `2θ` or `2 theta` axis text.
+- 仅当轴标签、刻度、参考卡片或 Miller 指数等证据成立时，才按 XRD 解释。
+- `101`、`113`、`024`、`220` 等三指数或合理 Miller 标签放 `miller_labels`，不能当作 2θ 数字。
+- JCPDS/PDF 参考卡片必须保留为参考谱或参考线，不能伪装成样品曲线，也不能把卡片强度当成实验峰强。
+- 候选物相匹配必须来自本地审核 CIF，并同时核对波长、容差、相对强度门槛和缺失峰范围。
 
-Miller labels such as `101`, `113`, `024` and `220` are stored as
-`miller_labels`; they are not reported as numeric 2θ annotations.
+### 3.2 XPS
 
-Legend labels are bound by line color when possible. A JCPDS reference card
-without an independently extracted blue curve remains a reference label and is
-not forcibly assigned to a sample curve.
+- 同色多行图例可以先合并为一个样品名，再通过颜色绑定曲线；不得只按垂直位置猜身份。
+- 只有实际检测到 d 轨道自旋轨道双峰时才给出裂距说明；单峰 `Al 2p` 包络不能套用 3:2 比例。
+- 结合能从左到右递减时，保留 `80→70 eV（从左到右递减）` 这样的方向描述。
+- 相邻峰合并或不合并必须服从能量窗口和峰分辨证据；窄扫、背景扣除和灵敏度校正前，不报告定量价态比例。
 
-For XPS and other stacked spectra, OCR labels may be split across multiple
-lines (for example `Delithiated` and `LIA`). Same-colour labels within a short
-vertical distance are merged before curve binding, so `Delithiated LIA` remains
-one series name instead of becoming an extra curve.
+### 3.3 堆叠或含参考卡片的谱图
 
-XPS stacked-curve labels are matched to traces by red/blue/green colour rather
-than vertical position. A single `Al 2p` envelope is not given a spin-orbit
-3:2 ratio note; that note is emitted only when a d-orbital doublet is actually
-resolved. Descending binding-energy axes are written as their plotting
-direction, such as `80→70 eV（从左到右递减）`.
+堆叠图谱允许按颜色与图例绑定，并保留曲线顺序。参考卡片、箭头、网格和标注文字不能作为
+样品曲线。弱峰阈值可以按图型调整，但降阈值只能增加候选峰，不能提升物理置信度。
 
-For coloured XPS envelopes, generic tracing is followed by full-span colour
-retracing. This prevents a two-curve Si 2p figure from losing one side of the
-red curve and reporting only three peaks. Adjacent local maxima within 1.5 eV
-on the same XPS envelope are merged into one broad candidate peak; resolved
-spin-orbit doublets are much farther apart and remain separate.
+## 4. 必须保留的字段
 
-For stacked XRD comparison figures with a JCPDS/PDF card, a family-specific
-postprocessor now:
+所有派生输出都必须保留实际状态，而不是由页面统一改写成“成功”：
 
-1. retains the longest valid dark sample trace;
-2. removes axis-text trajectories and duplicate dark fragments;
-3. restores missing red/green sample traces by colour;
-4. leaves the JCPDS reference card outside the sample curve count;
-5. uses a lower XRD peak-prominence threshold (0.08) so weak Bragg peaks are
-   not silently dropped.
+```text
+status
+coordinate_space
+confidence
+caveat / warnings
+review_required
+source / fallback / degradation_reasons
+analysis_contract（适用时）
+```
 
-XRD text output lists candidate peaks in ascending 2θ rather than calling one
-peak the “main peak” from an incomplete trace. Every XRD peak includes the
-Cu-Kα d-spacing when the x axis is calibrated in degrees.
+`pixel`、`normalized_manual`、`x_real_y_pixel` 和 `real` 必须原样传递。`x_real_y_pixel`
+只表示 x 轴已映射到物理量，仍不能把 y 像素值当作绝对物理量。
 
-## Reliability semantics
+## 5. 缓存与一致性
 
-Family-specific output is still conditional on extraction quality:
+轨迹缓存键需要包含影响结果的规则、源码版本、checkpoint、配置开关和相关输入指纹。缓存
+命中后仍重新执行语义绑定、峰检测、专业契约和 overlay 生成，避免把旧规则的结果与新规则
+说明混在一起。缓存只能减少重复追踪，不能绕过单位、坐标空间和人工复核门禁。
 
-- calibrated x axis and complete curve increase reliability;
-- OCR fallback or unresolved legend binding adds `review_required`;
-- y-axis normalization and peak height remain separate from peak area;
-- reversed XPS binding-energy axes are reported by direction, for example
-  `80→70 eV（从左到右递减）`, instead of only showing a sorted 70–80 range;
-- missing reference data prevents definitive phase or oxidation-state claims;
-- degraded status is preserved in the tool envelope and artifacts.
+具体图型实现位于：
 
-Every curve-export operation also writes `curve_overlay.png`: the source image
-with traced curves and yellow candidate-peak markers, plus a normalized
-physical-axis preview below it. The PNG is registered as an artifact and is
-shown inline by the Studio/chat artifact grid.
+```text
+agent/chart_analyzer.py
+agent/analyzers/base.py
+agent/analyzers/xrd.py       raman.py      xps.py
+agent/analyzers/eis.py       gcd.py        cv.py
+agent/analyzers/uvvis.py     micrograph.py
+```
 
-## Cross-family invariants and cache safety
+## 6. 结果如何用于科研
 
-Derived results can no longer silently diverge between the semantic,
-peak-analysis and UI layers:
+- `ok`：当前输入和规则满足该工具的边界，可按 caveat 使用。
+- `degraded`：结果可辅助分析，但存在备用算法、标定不足或图型边界。
+- `needs_review`：存在冲突、低置信或身份歧义，必须人工复核后才能定量。
+- `insufficient_input`：缺少必要输入，应补齐后重算，不把默认值包装成结论。
+- `error`：未形成有效结果，不应进入后续计算。
 
-- a curve-name lookup always uses `curve_index`, never display order;
-- before export, `_apply_analysis_contract` corrects mismatched series names,
-  removes peaks outside the calibrated x range, sorts peaks and detects
-  duplicate/unresolved series;
-- a failed contract marks `review_required`;
-- `matcurvs_tool.py` source fingerprint is part of both semantic and trajectory
-  cache keys, so algorithm changes invalidate stale derived caches;
-- on a trajectory-cache hit, semantic binding, peak analysis, the analysis
-  contract and overlay are recalculated with the current code.
+需要绝对峰强、积分面积、Rwp/GOF、相含量、价态比例或元素定量时，应补充原始谱表、仪器参数、
+参考卡片和完整拟合条件；这些量不能仅凭渲染后的截图可靠反算。

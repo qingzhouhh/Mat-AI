@@ -69,7 +69,7 @@ MatCurvs 源码、模型资产、OCR 和 Plottracer 隔离环境。
 - 部署和排障细节放 `docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md`；
 - 架构与边界放 `docs/ARCHITECTURE.md`；
 - 降级、重试和通讯放 `docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md`；
-- MatCurvs 规则与评测放 `docs/MATCURVS_PATCH_AND_OPTIMIZATION_CN.md`；
+- MatCurvs 模块说明与评测放 `matcurvs_patch/README.md` 和 `matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md`；
 - 任务到工具的映射放 `SKILLS.md`；
 - 早期方案只能作为设计背景，并明确区分已实现和未实现。
 

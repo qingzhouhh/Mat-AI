@@ -370,4 +370,4 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 | OCR/Plottracer 常驻服务 | `scripts/ocr_calibration_service.py`；`scripts/plottracer_service.py`；`data/runtime/*.sock` |
 | 共享槽位与等待遥测 | `agent/service_queue.py`；`data/runtime/service_queue.db` |
 
-相关文档：[系统架构](ARCHITECTURE.md)、[Tool 契约、策略与追踪](TOOL_CONTRACTS_AND_TRACING.md)、[操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)、[MatCurvs 补丁与优化](MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)。
+相关文档：[系统架构](ARCHITECTURE.md)、[Tool 契约、策略与追踪](TOOL_CONTRACTS_AND_TRACING.md)、[操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)、[MatCurvs 生产适配、优化与评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。

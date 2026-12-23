@@ -255,7 +255,7 @@ codex
 
 `matcurvs_repo/` 是可选的外部 MatCurvs 上游源码。`matcurvs_patch/` 是本项目维护的生产适配、确定性规则、降级路由、模型定义和回归保护。缺少上游源码时，工具仍可进入 Plottracer、轻量引擎、OCR 和 OpenCV 等替代路径，但结果会保留实际来源与降级原因，不会标记为官方 checkpoint 输出。
 
-完整组件、规则、训练数据生成、评测口径、有效改动和负结果见 [MatCurvs 补丁与优化说明](docs/MATCURVS_PATCH_AND_OPTIMIZATION_CN.md)。
+完整组件、规则、训练数据生成、评测口径、有效改动和负结果见 [MatCurvs 模块说明](matcurvs_patch/README.md) 与 [生产适配、优化与评测](matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
 
 ## 降级、重试与通信
 
@@ -293,18 +293,18 @@ SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端�
 
 ## 文档
 
-| 文档 | 内容 |
+完整目录、阅读顺序和每个文档的职责见 [文档索引](docs/README.md)。常用入口：
+
+| 使用目的 | 推荐文档 |
 | --- | --- |
-| [文档索引](docs/README.md) | 全部文档的阅读顺序与职责 |
-| [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md) | 环境、模型服务、启动、验收、REST/SSE、Codex/MCP 与排障 |
-| [系统架构](docs/ARCHITECTURE.md) | 调用路径、分层职责和数据流 |
-| [模型资产说明](docs/MODEL_ASSETS_CN.md) | 模型来源、安装位置、用途、校验和降级 |
-| [降级、Max Try 与通信](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md) | 重试边界、SSE/MCP/stdio/Unix socket 和错误处理 |
-| [MatCurvs 补丁与优化](docs/MATCURVS_PATCH_AND_OPTIMIZATION_CN.md) | 上游对比、生产链路增强、训练数据、指标与遗留问题 |
-| [材料分析契约](docs/MATERIALS_ANALYSIS_CONTRACT.md) | 图型指标、字段、单位和科研可用性边界 |
-| [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md) | 41 个工具及参数说明 |
-| [SKILLS.md](SKILLS.md) | 六类科研任务到工具和服务器的映射 |
-| [脚本说明](scripts/README.md) | 启动、索引、验收、评测与维护脚本 |
+| 第一次部署、启动、验收和接入 Codex | [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md) |
+| 理解调用路径、模块职责和数据流 | [系统架构](docs/ARCHITECTURE.md) |
+| 下载、放置和校验模型 | [模型资产说明](docs/MODEL_ASSETS_CN.md) |
+| 核对降级、重试与通讯方式 | [降级、重试与通讯策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md) |
+| 查看 7 个 MCP Server 与 41 个工具 | [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md) |
+| 理解图谱计算字段与科研边界 | [材料分析契约](docs/MATERIALS_ANALYSIS_CONTRACT.md)、[图型数据输出](docs/CHART_FAMILY_DATA_OUTPUTS.md) |
+| 了解 MatCurvs 适配、训练和收益 | [MatCurvs 模块说明](matcurvs_patch/README.md)、[生产适配、优化与评测](matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md) |
+| 查看示例、脚本和任务映射 | [样例说明](examples/sample_data/README.md)、[脚本说明](scripts/README.md)、[SKILLS.md](SKILLS.md) |
 
 ## 安全与许可
 
