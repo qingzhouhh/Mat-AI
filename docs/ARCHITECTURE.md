@@ -4,14 +4,14 @@ Mat-AI 把“Agent 编排、确定性科学工具、模型推理、任务持久�
 
 ![Mat-AI 横向系统架构](assets/architecture.svg)
 
-## 1. 两条入口路径
+## 1. 三条入口路径
 
-### 1.1 完整 Mat-AI Agent 路径
+### 1.1 网页版 / REST 完整任务路径
 
-适用于 Studio、Chat、CLI、Python 和 REST 调用：
+适用于 Studio、Chat 和 REST 调用：
 
 ```text
-Studio / CLI / REST
+Studio / Chat / REST
   -> FastAPI：鉴权、文件提交、REST/SSE、请求校验
   -> SQLite Job Store：状态、幂等、重试、心跳、取消
   -> 4 类资源 Worker：cpu / model / vision / gpu
@@ -23,7 +23,21 @@ Studio / CLI / REST
 
 这条路径由 Mat-AI 自己决定资源队列、执行顺序、降级策略、证据检查和产物保存。
 
-### 1.2 Codex/MCP 直连工具路径
+### 1.2 命令版 / Python 进程内路径
+
+适用于 `scripts/demo_cli.py` 和直接调用 `MaterialsAgent`：
+
+```text
+CLI / Python
+  -> 进程内 MaterialsAgent
+  -> Request Router + Tool Registry
+  -> 同一批 41 个工具与模型适配层
+  -> 同一份 status / source / fallback / caveat / artifact 契约
+```
+
+这条路径不经过 FastAPI、SQLite Job Store 或 Worker，适合本机单次问答、交互式会话、脚本调用和回归验证。它复用与网页版相同的 Agent Core、工具实现和结果契约；需要持久化任务、SSE 进度、取消/恢复或复核队列时，应使用网页版或 REST `/v1/chat`。
+
+### 1.3 Codex/MCP 直连工具路径
 
 适用于 Codex、Claude Code 或其他支持 MCP 的客户端：
 
@@ -43,7 +57,7 @@ Codex / MCP Harness
 | 入口 | 作用 |
 | --- | --- |
 | Studio / Chat / 工具实验室 | 浏览器选择并提交文件、进度展示、结果卡片、artifact 下载 |
-| CLI | 本机一次性或交互式验证完整 Agent |
+| CLI / Python | 本机进程内运行完整 Agent，支持单次与交互式验证，不经过 API/Job/Worker |
 | REST / OpenAPI / SSE | 自动化、外部系统和自定义客户端接入 |
 | Codex / MCP Harness | 由外部 Agent 直接调用 7 个 MCP Server |
 
@@ -154,17 +168,27 @@ MatCurvs 平台由三层组成：外部 `matcurvs_repo/` checkout（不进入 Gi
 ## 5. 降级、Max Try 与通讯的总关系
 
 ```text
-外部入口（Studio / REST / CLI / Codex MCP）
-  -> HTTP REST、SSE 或 MCP Streamable HTTP / stdio
+网页版 / REST
+  -> HTTP REST、SSE
   -> FastAPI + SQLite Job Store + 资源 Worker
   -> Agent Core + 按工具 policy 重试
   -> 7 个 MCP Server / 同一批工具实现
   -> 常驻 OCR / Plottracer（Unix socket）、对话模型（HTTP）、科学计算库
   -> status / source / fallback / attempts / review / artifact
+
+命令版 CLI / Python
+  -> 进程内 MaterialsAgent + Tool Registry
+  -> 同一批工具实现与模型适配层
+  -> status / source / fallback / caveat / artifact（不创建 Job）
+
+Codex / MCP Harness
+  -> Streamable HTTP 或 stdio
+  -> 7 个 MCP Server / 41 个工具
+  -> 同一批工具实现
 ```
 
-- **降级**分为能力就绪、路由、工具内部、作业恢复和证据复核五层；降级结果必须保留 `source`、`fallback`、`degradation_reasons` 和 caveat。Job 的 `succeeded` 不等于证据 `ok`。
+- **降级**分为能力就绪、路由、工具内部、作业恢复和证据复核五层；降级结果必须保留 `source`、`fallback`、`degradation_reasons` 和 caveat。网页版/REST 中 Job 的 `succeeded` 不等于证据 `ok`；命令版没有 Job，直接检查结果的 `status` 和 `review_required`。
 - **Max Try** 分为四层：`agent.max_tries` 管对话模型；`deploy/mcp_registry.json` 的 ToolPolicy 管单工具；`agent/job_store.py` 的 JobPolicy 管 Worker 作业；`matcurvs.max_tries` 管官方 `run_chart.py` 子进程。各层只重试明确可重试的短暂错误。
-- **通讯**以 FastAPI 为外部边界：REST 文件提交与查询、SSE 推送任务进度；MCP 工具使用 Streamable HTTP 或 stdio；Worker 通过 SQLite 共享队列；OCR/Plottracer 走 Unix socket；外部数据源仅在显式请求时走 HTTPS。
+- **通讯**以 FastAPI 为网页/REST 边界：REST 文件提交与查询、SSE 推送任务进度；命令版通过本机 Python 调用进程内 Agent；MCP 工具使用 Streamable HTTP 或 stdio；Worker 通过 SQLite 共享队列；OCR/Plottracer 走 Unix socket；外部数据源仅在显式请求时走 HTTPS。
 
 完整规则、当前数值、退避/截止时间和验证命令见 [降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。

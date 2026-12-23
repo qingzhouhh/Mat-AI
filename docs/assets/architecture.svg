@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1170" viewBox="0 0 1840 1170" role="img" aria-labelledby="title desc">
   <title id="title">Mat-AI 横向系统架构图</title>
-  <desc id="desc">从左到右展示交互入口、API 网关、SQLite 持久化任务与四类 Worker、Agent 编排、七个 MCP Server 与四十一个工具、运行时与数据，以及统一结果契约、产物和人工复核。另以虚线展示 Codex 通过 MCP 直接调用工具层的旁路。</desc>
+  <desc id="desc">从左到右展示网页版、命令版、REST 和 Codex 入口，API 网关，SQLite 持久化任务与四类 Worker，Agent 编排，七个 MCP Server 与四十一个工具，运行时与数据，以及统一结果契约、产物和人工复核。网页版与 REST 走 API/Job/Worker 主链路；命令版在进程内直连 Agent Core；Codex 通过 MCP 直连工具层。图中明确模型或 OCR 缺失、工具失败、作业异常与证据冲突时的显式降级。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -15,6 +15,9 @@
     </marker>
     <marker id="arrow-purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L11,5.5 L0,11 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,5.5 L0,11 z" fill="#0f766e"/>
     </marker>
     <marker id="arrow-rose" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L11,5.5 L0,11 z" fill="#be123c"/>
@@ -31,10 +34,14 @@
       .card-sub { font: 500 11.2px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #526174; }
       .card-sub-sm { font: 500 10.4px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #5b687a; }
       .section-label { font: 700 11px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #64748b; letter-spacing: 0.4px; }
+      .degrade-label { font: 700 11px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #b45309; letter-spacing: 0.3px; }
+      .degrade-text { font: 500 9.8px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #7c2d12; }
       .label-purple { font: 600 11.2px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #6d28d9; }
       .label-purple-sm { font: 600 10.4px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #6d28d9; }
+      .label-teal-sm { font: 600 10.4px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #0f766e; }
       .flow { stroke: #475569; stroke-width: 4; fill: none; marker-end: url(#arrow); }
       .flow-purple { stroke: #7c3aed; stroke-width: 3; fill: none; stroke-dasharray: 9 7; marker-end: url(#arrow-purple); }
+      .flow-cli { stroke: #0f766e; stroke-width: 3; fill: none; stroke-dasharray: 7 5; marker-end: url(#arrow-teal); }
       .flow-rose { stroke: #be123c; stroke-width: 3.5; fill: none; marker-end: url(#arrow-rose); }
       .inner-arrow { stroke: #94a3b8; stroke-width: 2; fill: none; marker-end: url(#arrow); }
       .legend-text { font: 500 11.5px 'Droid Sans Fallback Full','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Droid Sans Fallback',Arial,sans-serif; fill: #64748b; }
@@ -76,7 +83,7 @@
     <circle cx="70" cy="166" r="14" fill="#ffffff" fill-opacity="0.22"/>
     <text x="70" y="171" text-anchor="middle" class="stage-num">1</text>
     <text x="92" y="161" class="stage-title">交互入口</text>
-    <text x="92" y="182" class="stage-sub">Studio · CLI · REST · Codex</text>
+    <text x="92" y="182" class="stage-sub">网页版 · 命令版 · REST · Codex</text>
 
     <g filter="url(#shadow)">
       <rect x="68" y="214" width="228" height="100" rx="14" fill="#ffffff" stroke="#93c5fd"/>
@@ -84,13 +91,13 @@
       <rect x="68" y="440" width="228" height="94" rx="14" fill="#ffffff" stroke="#93c5fd"/>
       <rect x="68" y="580" width="228" height="114" rx="14" fill="#faf5ff" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="7 5"/>
     </g>
-    <text x="86" y="242" class="card-title">Studio / Chat / 工具实验室</text>
-    <text x="86" y="268" class="card-sub">文件选择 · 任务进度</text>
-    <text x="86" y="288" class="card-sub">结果卡片 · 产物下载</text>
+    <text x="86" y="242" class="card-title">网页版 · Studio / Chat</text>
+    <text x="86" y="268" class="card-sub">工具实验室 · 文件选择</text>
+    <text x="86" y="288" class="card-sub">进度/结果卡片 · 产物下载</text>
 
-    <text x="86" y="359" class="card-title">CLI / Python</text>
-    <text x="86" y="384" class="card-sub">本机脚本 · 批量处理</text>
-    <text x="86" y="403" class="card-sub">调试与回归验证</text>
+    <text x="86" y="359" class="card-title">命令版 · CLI / Python</text>
+    <text x="86" y="384" class="card-sub">进程内 Agent · 单次/交互</text>
+    <text x="86" y="403" class="card-sub">图谱/PDF · --json · Trace</text>
 
     <text x="86" y="469" class="card-title">REST / SSE / OpenAPI</text>
     <text x="86" y="494" class="card-sub">自动化调用 · 事件流</text>
@@ -191,11 +198,12 @@
     <text x="834" y="648" text-anchor="middle" class="card-sub-sm">视觉模型</text>
     <text x="834" y="664" text-anchor="middle" class="card-sub-sm">批量推理</text>
 
-    <rect x="660" y="706" width="228" height="116" rx="14" fill="#ffffff" fill-opacity="0.74" stroke="#c4b5fd" stroke-dasharray="5 5"/>
-    <text x="678" y="734" class="section-label">失败与降级</text>
-    <text x="678" y="759" class="card-sub">租约过期 · 超时 · 服务异常</text>
-    <text x="678" y="779" class="card-sub">有界重试后标记 failed / degraded</text>
-    <text x="678" y="799" class="card-sub">缺模型时不伪造成功结果</text>
+    <rect x="660" y="706" width="228" height="116" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-dasharray="5 5"/>
+    <text x="678" y="730" class="degrade-label">降级与恢复（逐层处理）</text>
+    <text x="678" y="752" class="degrade-text">模型/OCR 缺失 → 确定性路径继续</text>
+    <text x="678" y="770" class="degrade-text">工具失败 → 登记后备链；保留 source</text>
+    <text x="678" y="788" class="degrade-text">临时异常 → 有界重试；耗尽置 failed</text>
+    <text x="678" y="806" class="degrade-text">Job succeeded ≠ 证据 ok；禁止静默降级</text>
   </g>
 
   <!-- 4. Agent orchestration -->
@@ -297,7 +305,7 @@
     <text x="1270" y="748" class="section-label">统一通讯与实现</text>
     <text x="1270" y="773" class="card-sub">Streamable HTTP / stdio</text>
     <text x="1270" y="794" class="card-sub">共用同一批确定性实现</text>
-    <text x="1270" y="815" class="card-sub-sm">错误、来源与降级原样返回</text>
+    <text x="1270" y="815" class="card-sub-sm">保留 source / fallback / reasons</text>
   </g>
 
   <!-- 6. Runtime, data and artifacts -->
@@ -344,6 +352,10 @@
   </g>
 
   <!-- Codex direct MCP bypass -->
+  <path d="M296 377 L326 377 L326 108 L1070 108 L1070 132" class="flow-cli"/>
+  <rect x="632" y="96" width="236" height="24" rx="12" fill="#ecfdf5" stroke="#5eead4"/>
+  <text x="750" y="112" text-anchor="middle" class="label-teal-sm">命令版：进程内直连 Agent Core</text>
+
   <path d="M296 694 L330 694 L330 884 L1366 884 L1366 858" class="flow-purple"/>
   <rect x="592" y="862" width="598" height="36" rx="18" fill="#f3e8ff" stroke="#c4b5fd"/>
   <text x="891" y="885" text-anchor="middle" class="label-purple">Codex 直连旁路：MCP Streamable HTTP / stdio → 工具层（不经过 API / Job / Worker）</text>
@@ -353,7 +365,7 @@
     <rect x="48" y="928" width="1748" height="150" rx="18" fill="#fff1f2" stroke="#fda4af" stroke-width="2" filter="url(#shadow)"/>
     <rect x="68" y="944" width="226" height="30" rx="15" fill="#be123c"/>
     <text x="181" y="964" text-anchor="middle" class="stage-title">7 · 交付、契约与可追溯</text>
-    <text x="318" y="964" class="card-sub">所有路径共用同一份结果语义；失败与降级必须显式返回，不把 partial / degraded 写成成功</text>
+    <text x="318" y="964" class="card-sub">所有路径共用同一份结果语义；降级需保留 source / fallback / degradation_reasons，不能让 partial / degraded 伪装成功</text>
 
     <g filter="url(#shadow)">
       <rect x="68" y="990" width="492" height="68" rx="13" fill="#ffffff" stroke="#fda4af"/>
@@ -387,5 +399,8 @@
 
     <rect x="764" y="1111" width="44" height="26" rx="7" fill="#ffffff" stroke="#d97706" stroke-dasharray="5 4"/>
     <text x="820" y="1131" class="legend-text">外部 / 可选依赖（显式调用或降级）</text>
+
+    <line x1="1080" y1="1126" x2="1120" y2="1126" class="flow-cli"/>
+    <text x="1132" y="1131" class="legend-text">命令版直连 Agent（不经 API / Job）</text>
   </g>
 </svg>
