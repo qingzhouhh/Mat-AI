@@ -123,9 +123,9 @@
           "callable": "resolve_material",
           "category": "structure",
           "read_only": true,
-          "description": "Resolve a formula or common material name into normalized composition, charge plausibility, aliases and exact local phase candidates.",
+          "description": "Resolve a formula or controlled material alias into normalized composition, charge plausibility, verified local phase candidates and separately labeled literature mentions.",
           "display_name": "材料名称与物相解析",
-          "description_zh": "把化学式、常见材料名或别名解析为规范组成，并检查价态合理性、别名以及本地精确物相候选。找不到时不会把相近材料冒充目标。",
+          "description_zh": "把化学式或受控材料别名解析为规范组成；严格区分经验证的本地物相候选与仅作检索线索的文献命中。全大写缩写不会被直接拆成元素符号，找不到时不会把相近材料冒充目标。",
           "example_args": {
             "query": "LiFePO4",
             "max_candidates": 5

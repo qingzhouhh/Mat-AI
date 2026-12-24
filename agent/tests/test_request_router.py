@@ -80,6 +80,10 @@ def test_router_assigns_structured_material_requests_to_cpu() -> None:
     xrd = route_request("预测 SiO2 的XRD衍射峰位")
     assert xrd["resource_class"] == "cpu"
 
+    acronym = route_request("YSZ的摩尔质量是多少？")
+    assert acronym["resource_class"] == "model"
+    assert acronym["requires_model"] is True
+
 
 def test_router_requires_attachment_for_explicit_image_analysis() -> None:
     for message in (

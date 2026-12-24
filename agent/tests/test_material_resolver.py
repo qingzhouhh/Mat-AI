@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from mcp_servers.structure import (
     check_composition_feasibility,
+    find_material_alias,
+    is_ambiguous_uppercase_acronym,
     normalize_formula,
     parse_composition,
     resolve_material,
@@ -38,6 +40,41 @@ def test_material_resolver_flags_nonneutral_composition() -> None:
     assert result["canonical_formula"] == "Li2O3"
     assert result["charge_check"]["charge_neutral"] is False
     assert result["resolution"] == "composition_only"
+
+
+def test_bare_uppercase_acronym_is_not_partitioned_as_formula() -> None:
+    assert is_ambiguous_uppercase_acronym("YAG")
+    assert is_ambiguous_uppercase_acronym("YSZ")
+    assert normalize_formula("YAG") is None
+    assert parse_composition("YAG")["error"] == "ambiguous_uppercase_acronym"
+
+    # YAg is an explicitly cased formula candidate and must not silently
+    # become the YAG material abbreviation.
+    assert normalize_formula("YAg") == "YAg"
+    assert find_material_alias("YAg") is None
+    result = resolve_material("YAg")
+    assert result["canonical_formula"] == "YAg"
+    assert result["phase_candidates"] == []
+    assert result["literature_candidates"] == []
+
+
+def test_controlled_alias_keeps_literature_separate_from_phase_evidence() -> None:
+    assert find_material_alias("YAG材料是什么") == ("YAG", "Y3Al5O12")
+    result = resolve_material("YAG")
+    assert result["status"] == "ok"
+    assert result["matched_alias"] == "YAG"
+    assert result["canonical_formula"] == "Y3Al5O12"
+    assert result["resolution"] == "alias_composition_only"
+    assert result["phase_candidates"] == []
+    assert "钇铝石榴石" in result["common_names"]
+    assert all(
+        item.get("match_type") == "exact_case_sensitive_formula_token"
+        for item in result["literature_candidates"]
+    )
+    assert all(
+        item.get("title") != "s clear that"
+        for item in result["literature_candidates"]
+    )
 
 
 def test_smact_accepts_charge_neutral_compositions() -> None:

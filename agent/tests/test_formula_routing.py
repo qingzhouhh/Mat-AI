@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from agent.core import MaterialsAgent
 
 
@@ -28,6 +30,12 @@ def test_lowercase_or_uppercase_formula_is_normalized() -> None:
     assert MaterialsAgent._formula_from_question(
         "Co0.5Ni0.5O 的价态是否合理"
     ) == "Co0.5Ni0.5O"
+    assert MaterialsAgent._formula_from_question(
+        "YAG材料是什么"
+    ) is None
+    assert MaterialsAgent._formula_from_question(
+        "YSZ是什么材料"
+    ) is None
 
 
 def test_formula_answer_uses_composition_and_charge_plausibility() -> None:
@@ -159,6 +167,141 @@ def test_simple_identity_question_uses_material_resolver_without_llm() -> None:
     assert result["evidence"][0]["tool"] == "resolve_material"
     assert "氯化钠" in result["answer"]
     assert "LLM" not in result["answer"]
+
+
+def test_material_alias_open_question_uses_model_with_sanitized_evidence() -> None:
+    calls: list[list[dict[str, str]]] = []
+
+    class _ChatClient:
+        timeout = 10
+
+        def chat(self, messages, **kwargs):
+            calls.append(messages)
+            return (
+                "YAG 是钇铝石榴石（Y3Al5O12）的常用缩写。"
+                "[来源: resolve_material, Qwen3-14B 通用知识]"
+            )
+
+    class _TraceStore:
+        def new_trace_id(self):
+            return "trace_alias"
+
+        def record(self, **kwargs):
+            return None
+
+    def resolve_material(query: str, max_candidates: int = 5):
+        return {
+            "status": "ok",
+            "query": query,
+            "matched_alias": "YAG",
+            "canonical_formula": "Y3Al5O12",
+            "common_names": ["YAG", "钇铝石榴石", "yttrium aluminum garnet"],
+            "composition": {
+                "molar_mass_g_mol": 593.616,
+                "atom_fractions": {"Y": 0.15, "Al": 0.25, "O": 0.6},
+            },
+            "charge_check": None,
+            "phase_candidates": [],
+            "literature_candidates": [{
+                "title": "不应进入模型上下文的检索片段",
+                "snippet": "s clear that unrelated fragment",
+            }],
+            "resolution": "alias_composition_only",
+            "confidence": 0.82,
+            "source": "material_resolver",
+        }
+
+    agent = MaterialsAgent(_ChatClient())
+    agent.trace_store = _TraceStore()
+    agent.register("resolve_material", resolve_material)
+    result = agent.run("YAG材料是什么", answer_mode="auto")
+
+    assert len(calls) == 1
+    model_input = json.dumps(calls[0], ensure_ascii=False)
+    assert "Y3Al5O12" in model_input
+    assert "s clear that" not in model_input
+    assert "不应进入模型上下文" not in model_input
+    assert result["evidence"][0]["tool"] == "resolve_material"
+    assert "钇铝石榴石" in result["answer"]
+
+
+def test_material_alias_exact_fact_is_deterministic() -> None:
+    class _NoChatClient:
+        timeout = 10
+
+        def chat(self, *args, **kwargs):
+            raise AssertionError("exact alias composition must stay deterministic")
+
+    class _TraceStore:
+        def new_trace_id(self):
+            return "trace_alias_fact"
+
+        def record(self, **kwargs):
+            return None
+
+    def resolve_material(query: str, max_candidates: int = 5):
+        return {
+            "status": "ok",
+            "query": query,
+            "matched_alias": "YAG",
+            "canonical_formula": "Y3Al5O12",
+            "common_names": ["YAG", "钇铝石榴石"],
+            "composition": {
+                "molar_mass_g_mol": 593.616,
+                "atom_fractions": {"Y": 0.15, "Al": 0.25, "O": 0.6},
+            },
+            "charge_check": None,
+            "phase_candidates": [],
+            "literature_candidates": [],
+            "resolution": "alias_composition_only",
+            "source": "material_resolver",
+        }
+
+    agent = MaterialsAgent(_NoChatClient())
+    agent.trace_store = _TraceStore()
+    agent.register("resolve_material", resolve_material)
+    result = agent.run("YAG的摩尔质量是多少", answer_mode="auto")
+
+    assert result["evidence"][0]["tool"] == "resolve_material"
+    assert result["evidence"][0]["args"]["query"] == "YAG"
+    assert "593.616 g/mol" in result["answer"]
+
+
+def test_unknown_uppercase_acronym_definition_uses_general_model() -> None:
+    calls: list[list[dict[str, str]]] = []
+
+    class _ChatClient:
+        timeout = 10
+
+        def chat(self, messages, **kwargs):
+            calls.append(messages)
+            return "YSZ 通常指钇稳定氧化锆，是常见陶瓷电解质材料族。"
+
+    class _TraceStore:
+        def new_trace_id(self):
+            return "trace_acronym"
+
+        def record(self, **kwargs):
+            return None
+
+    assert MaterialsAgent._should_answer_acronym_definition_directly(
+        "YSZ是什么材料"
+    )
+    assert not MaterialsAgent._should_answer_acronym_definition_directly(
+        "本地文献里YSZ是什么材料"
+    )
+    assert not MaterialsAgent._should_answer_acronym_definition_directly(
+        "提取YSZ薄膜的XRD峰位"
+    )
+
+    agent = MaterialsAgent(_ChatClient())
+    agent.trace_store = _TraceStore()
+    result = agent.run("YSZ是什么材料", answer_mode="auto")
+
+    assert len(calls) == 1
+    assert result["evidence"] == []
+    assert "钇稳定氧化锆" in result["answer"]
+    assert "未经本地文献" in result["answer"]
 
 
 class _FeasibilityNoChat:

@@ -268,6 +268,25 @@ GENERAL_KNOWLEDGE_DIRECT_APPENDIX = (
     "或伪造论文引用。\n"
 )
 
+MATERIAL_ACRONYM_DIRECT_APPENDIX = (
+    "\n\n【材料缩写/术语定义直答，必须遵守】\n"
+    "1. 本次未检索本地文献或在线数据库。先直接回答该缩写最可能的材料或表征含义、"
+    "英文全称和典型适用范围；存在多种含义时并列常见义项并说明需结合上下文。\n"
+    "2. 不得把名称相近的论文片段归因给该缩写，也不得编造文献、作者或具体样品结论。\n"
+    "3. 仅作通用知识说明；若用户提供具体化学式、晶型、掺杂比例或附件，再按对应工具处理。\n"
+    "4. 通用知识内容以 [来源: Qwen3-14B 通用知识] 收尾，并注明未经本地文献核验。\n"
+)
+
+MATERIAL_ALIAS_EXPLANATION_APPENDIX = (
+    "\n\n【受控材料别名解释，必须遵守】\n"
+    "1. 缩写、全称、规范化学式、组成和已验证物相只能引用输入中的 resolve_material 结构化结果，"
+    "相应句子标 [来源: resolve_material]。\n"
+    "2. 典型用途、常见晶型语境、掺杂体系等扩展解释属于通用知识，必须改标 "
+    "[来源: Qwen3-14B 通用知识]，并说明未经本地文献核验。\n"
+    "3. 不得引用或猜测本地论文片段，不得把名称相近论文归因给该材料。\n"
+    "4. 回答简洁，先给定义和化学式，再给少量典型应用或边界；不输出未要求的参数和文献。\n"
+)
+
 
 class MaterialsAgent:
     def __init__(self, client: ChatProvider | None = None) -> None:
@@ -1007,6 +1026,48 @@ class MaterialsAgent:
         )
         return answer
 
+    def _answer_material_acronym_direct(self, question: str) -> str:
+        """Answer an unknown material/technique abbreviation with general Qwen."""
+        request_text = self._current_request_text(question)
+        freshness_requested = self._requires_freshness_check(question)
+        system = ANSWER_SYSTEM + MATERIAL_ACRONYM_DIRECT_APPENDIX
+        if freshness_requested:
+            system += FRESHNESS_SYSTEM_APPENDIX
+        freshness_note = (
+            "\n\n时效约束：本次没有执行在线检索，不能确认最新状态。"
+            if freshness_requested
+            else ""
+        )
+        messages = [
+            {"role": "system", "content": system},
+            {
+                "role": "user",
+                "content": (
+                    f"用户问题：{request_text}{freshness_note}\n\n"
+                    "路由说明：检测到全大写材料或表征缩写，系统未把它拆成化学式，"
+                    "也未检索本地文献。请直接给出最可能含义和必要边界；"
+                    "若有歧义，明确需要哪些上下文才能唯一确定。"
+                ),
+            },
+        ]
+        try:
+            answer = self._chat_with_retry(
+                messages,
+                temperature=self._temperature_for("general_knowledge"),
+                think=self.think,
+                max_tokens=320,
+            )
+        except Exception as exc:
+            return (
+                "本地模型服务暂不可用，未能生成材料缩写通用解释；"
+                "系统没有把该缩写拆成化学式，也没有用相近论文代替证据。"
+                f"（{type(exc).__name__}）[来源: 模型服务]"
+            )
+        answer = self._sanitize_general_knowledge_answer(str(answer or ""))
+        if "未经本地文献" not in answer:
+            answer += "\n说明：以上为通用知识解释，未经本地文献或在线数据库核验。"
+        return answer
+
     @staticmethod
     def _answer_material_entity_prior(question: str) -> str | None:
         """命中内置实体先验时直接作答，避免小模型凭姓名猜测机构或研究方向。"""
@@ -1646,6 +1707,8 @@ class MaterialsAgent:
     @staticmethod
     def _should_route_literature_directly(question: str) -> bool:
         """Route obvious text knowledge questions without a planner LLM call."""
+        if MaterialsAgent._should_answer_acronym_definition_directly(question):
+            return False
         if MaterialsAgent._should_use_general_knowledge_directly(question):
             return False
         text = MaterialsAgent._current_request_text(question).lower()
@@ -1665,6 +1728,37 @@ class MaterialsAgent:
             any(term in text for term in knowledge_terms)
             and not any(term in text for term in structured_terms)
         )
+
+    @staticmethod
+    def _should_answer_acronym_definition_directly(question: str) -> bool:
+        """Route bare all-caps material/technique definitions to general Qwen.
+
+        Known aliases still use the controlled material resolver first.  This
+        rule covers unknown or ambiguous abbreviations (for example YSZ),
+        preventing case-insensitive formula extraction and corpus neighbours
+        from turning an abbreviation into an unrelated compound or paper.
+        """
+        request = MaterialsAgent._current_request_text(question)
+        text = request.lower()
+        if any(term in text for term in (
+            "本地", "文献库", "检索", "查找", "搜索", "论文", "原文",
+            "出处", "引用", "pdf", "附件", "证据",
+        )):
+            return False
+        if any(term in text for term in (
+            "分析", "提取", "计算", "预测", "筛选", "查询", "对比", "比较",
+            "峰位", "曲线", "图谱", "谱图", "转化率", "带宽", "晶胞参数",
+        )):
+            return False
+        if not any(term in text for term in (
+            "是什么", "什么是", "是啥", "介绍", "全称", "缩写", "含义",
+            "代表什么", "指什么", "用途", "作用",
+        )):
+            return False
+        return bool(re.search(
+            r"(?<![A-Za-z0-9])[A-Z]{3,}(?![A-Za-z0-9])",
+            request,
+        ))
 
     @staticmethod
     def _literature_evidence_state(
@@ -2188,7 +2282,10 @@ class MaterialsAgent:
         from functools import lru_cache
 
         from pymatgen.core import Element
-        from mcp_servers.structure import normalize_formula as normalize_structure_formula
+        from mcp_servers.structure import (
+            is_ambiguous_uppercase_acronym,
+            normalize_formula as normalize_structure_formula,
+        )
 
         @lru_cache(maxsize=128)
         def partition_symbols(value: str) -> tuple[str, ...] | None:
@@ -2252,6 +2349,11 @@ class MaterialsAgent:
             if token.lower() in {
                 "id", "ids", "mp", "material", "materials", "project",
             }:
+                continue
+            if is_ambiguous_uppercase_acronym(token):
+                # Bare all-caps strings are commonly material abbreviations
+                # (YAG, YSZ, LLZO).  Known aliases use the controlled alias
+                # route; unknown aliases must not be partitioned into elements.
                 continue
             # 优先复用结构服务的正规化器，避免全小写分区把 LiFePO4
             # 误拆成 LiFePo4（Po=钋）。
@@ -2662,7 +2764,7 @@ class MaterialsAgent:
         candidates = resolver.get("phase_candidates") or []
         if candidates:
             lines.append(
-                f"本地精确物相候选 {len(candidates)} 条；最相关："
+                f"本地已验证物相候选 {len(candidates)} 条；最相关："
                 f"{candidates[0].get('title')}。"
             )
             lines.append(
@@ -2671,15 +2773,131 @@ class MaterialsAgent:
             )
         else:
             lines.append(
-                "本地库未找到该化学式的精确物相记录；"
-                "请结合组成、价态筛查和实验证据判断。"
+                "本地已验证物相库未找到该化学式的 CIF 记录；"
+                "以上组成信息不等同于物相鉴定。"
             )
+            literature_candidates = resolver.get("literature_candidates") or []
+            if literature_candidates:
+                lines.append(
+                    f"本地文献索引另有 {len(literature_candidates)} 条名称命中，"
+                    "仅作为检索线索，未计为精确物相候选。"
+                )
         feasibility_line = MaterialsAgent._composition_feasibility_answer_line(
             evidence or []
         )
         if feasibility_line:
             lines.append(feasibility_line)
         return "\n".join(lines)
+
+    @staticmethod
+    def _material_alias_route_mode(
+        question: str,
+        answer_mode: str,
+    ) -> str | None:
+        """Choose deterministic facts or model explanation for a material alias.
+
+        Exact composition questions remain deterministic.  Open definitions
+        such as "YAG材料是什么" use the model answer stage with sanitized
+        structured facts.  Explicit spectroscopy, database, PDF and local
+        literature tasks retain their dedicated routes.
+        """
+        text = MaterialsAgent._current_request_text(question).lower()
+        dedicated_task_terms = (
+            "xrd", "x射线", "衍射", "raman", "拉曼", "xps", "图谱", "谱图",
+            "曲线", "峰位", "峰形", "带隙", "筛选", "发现", "对比", "比较",
+            "预测", "晶胞参数", "空间群", "mp-", "materials project", "pdf",
+            "附件", "本地文献", "文献库", "原文", "出处", "引用", "检索",
+            "论文",
+        )
+        if any(term in text for term in dedicated_task_terms):
+            return None
+        exact_fact_terms = (
+            "摩尔质量", "分子量", "化学式", "元素组成", "原子分数",
+            "质量分数", "电荷", "分子式",
+        )
+        if answer_mode == "deterministic" or any(
+            term in text for term in exact_fact_terms
+        ):
+            return "deterministic"
+        return "general"
+
+    def _answer_material_alias_with_model(
+        self,
+        question: str,
+        resolved: dict[str, Any],
+        evidence: list[dict[str, Any]],
+    ) -> str:
+        """Use Qwen on sanitized resolver facts, with a deterministic fallback.
+
+        Raw BM25 literature snippets are deliberately excluded from this model
+        context.  They are retrieval clues, not verified identity or phase
+        evidence, and must not leak back into an alias definition.
+        """
+        safe_resolved = {
+            key: resolved.get(key)
+            for key in (
+                "status",
+                "query",
+                "matched_alias",
+                "canonical_formula",
+                "common_names",
+                "composition",
+                "charge_check",
+                "phase_candidates",
+                "resolution",
+                "confidence",
+                "limitations",
+                "source",
+            )
+        }
+        safe_resolved["literature_candidate_count"] = len(
+            resolved.get("literature_candidates") or []
+        )
+        model_evidence = [{
+            "tool": "resolve_material",
+            "args": {"query": resolved.get("query")},
+            "result": safe_resolved,
+        }]
+        request_text = self._current_request_text(question)
+        freshness_requested = self._requires_freshness_check(question)
+        system = ANSWER_SYSTEM + MATERIAL_ALIAS_EXPLANATION_APPENDIX
+        if freshness_requested:
+            system += FRESHNESS_SYSTEM_APPENDIX
+        messages = [
+            {"role": "system", "content": system},
+            {
+                "role": "user",
+                "content": (
+                    f"用户问题：{request_text}\n\n"
+                    "受控别名工具结果：\n"
+                    + json.dumps(model_evidence, ensure_ascii=False)
+                ),
+            },
+        ]
+        try:
+            answer = self._chat_with_retry(
+                messages,
+                temperature=self._temperature_for("general_knowledge"),
+                think=self.think,
+                max_tokens=320,
+            )
+        except Exception:
+            fallback = self._resolved_material_answer(resolved, evidence)
+            return (
+                fallback
+                + "\n本地模型服务暂不可用，当前仅返回受控别名和确定组成信息；"
+                "未把文献检索片段当作材料身份或物相结论。"
+                + "[来源: 模型服务]"
+            )
+        answer = str(answer or "").strip()
+        if "未经本地文献" not in answer:
+            answer += (
+                "\n说明：除明确标注 [来源: resolve_material] 的结构化事实外，"
+                "其余为通用知识解释，未经本地文献核验。"
+            )
+        if "[来源: Qwen3-14B 通用知识]" not in answer:
+            answer += "\n[来源: Qwen3-14B 通用知识]"
+        return answer
 
     def _translate_paper_brief(self, paper: dict[str, Any]) -> dict[str, Any]:
         """Translate only a compact, source-grounded paper brief with local Qwen.
@@ -5680,6 +5898,109 @@ class MaterialsAgent:
                     "trace": self.trace,
                     "verification": self._verify(answer, evidence),
                 }
+
+        material_alias_match = None
+        material_alias_mode = None
+        if not image_path and not pdf_path:
+            from mcp_servers.structure import find_material_alias
+
+            material_alias_match = find_material_alias(request_text)
+            material_alias_mode = self._material_alias_route_mode(
+                request_text,
+                answer_mode,
+            )
+        if (
+            material_alias_match
+            and material_alias_mode
+            and "resolve_material" in self.tools
+        ):
+            matched_alias, _ = material_alias_match
+            resolved = self._call_tool(
+                "resolve_material",
+                query=matched_alias,
+                max_candidates=5,
+            )
+            evidence.append({
+                "tool": "resolve_material",
+                "args": {
+                    "query": matched_alias,
+                    "max_candidates": 5,
+                },
+                "result": resolved,
+            })
+            resolved_data = resolved.get("result") or {}
+            charge_check = resolved_data.get("charge_check") or {}
+            if "check_composition_feasibility" in self.tools and (
+                self._composition_feasibility_requested(request_text)
+                or charge_check.get("charge_neutral") is False
+            ):
+                canonical_formula = str(
+                    resolved_data.get("canonical_formula") or ""
+                )
+                feasibility_args = {
+                    "formula": canonical_formula,
+                    "oxidation_states_set": "icsd24",
+                    "max_solutions": 8,
+                }
+                evidence.append({
+                    "tool": "check_composition_feasibility",
+                    "args": feasibility_args,
+                    "result": self._call_tool(
+                        "check_composition_feasibility",
+                        **feasibility_args,
+                    ),
+                })
+            if material_alias_mode == "deterministic":
+                answer = self._resolved_material_answer(
+                    resolved_data,
+                    evidence,
+                )
+                thought = (
+                    "受控材料别名命中，按确定性组成信息回答；"
+                    "未将文献片段冒充精确物相"
+                )
+            else:
+                self._emit_progress(
+                    "answer_formatting",
+                    "已解析材料缩写，正在调用通用模型解释",
+                    0.45,
+                )
+                answer = self._answer_material_alias_with_model(
+                    question,
+                    resolved_data,
+                    evidence,
+                )
+                thought = (
+                    "受控材料别名命中；仅向通用模型提供规范化组成和"
+                    "已验证物相，解释性内容由模型组织"
+                )
+            self.trace.append({
+                "step": 1,
+                "thought": thought,
+                "tool": "finish",
+                "args": {"alias": matched_alias},
+            })
+            freshness = (
+                {
+                    "requested": True,
+                    "verified": False,
+                    "reason": "general_knowledge_without_online_search",
+                    "online_search_available": False,
+                }
+                if self._requires_freshness_check(question)
+                else None
+            )
+            return {
+                "trace_id": self.current_trace_id,
+                "question": question,
+                "answer_mode": answer_mode,
+                "answer": answer,
+                "evidence": evidence,
+                "trace": self.trace,
+                "freshness": freshness,
+                "verification": self._verify(answer, evidence),
+            }
+
         formula = self._formula_from_question(request_text)
         if formula and "resolve_material" in self.tools:
             resolved = self._call_tool(
@@ -5797,6 +6118,46 @@ class MaterialsAgent:
                 "answer": answer,
                 "evidence": evidence,
                 "trace": self.trace,
+                "verification": self._verify(answer, evidence),
+            }
+        if (
+            not image_path
+            and not pdf_path
+            and self._should_answer_acronym_definition_directly(request_text)
+        ):
+            self._emit_progress(
+                "answer_formatting",
+                "识别为材料或表征缩写，正在调用通用模型解释",
+                0.35,
+            )
+            answer = self._answer_material_acronym_direct(question)
+            self.trace.append({
+                "step": 1,
+                "thought": (
+                    "全大写缩写定义题不拆成化学式，也不以相近文献代替证据；"
+                    "按通用知识直接解释"
+                ),
+                "tool": "finish",
+                "args": {},
+            })
+            freshness = (
+                {
+                    "requested": True,
+                    "verified": False,
+                    "reason": "general_knowledge_without_online_search",
+                    "online_search_available": False,
+                }
+                if self._requires_freshness_check(question)
+                else None
+            )
+            return {
+                "trace_id": self.current_trace_id,
+                "question": question,
+                "answer_mode": answer_mode,
+                "answer": answer,
+                "evidence": evidence,
+                "trace": self.trace,
+                "freshness": freshness,
                 "verification": self._verify(answer, evidence),
             }
         if pdf_path and (

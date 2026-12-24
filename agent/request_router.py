@@ -27,6 +27,7 @@ _KNOWLEDGE_TERMS = (
 _FORMULA_RE = re.compile(
     r"(?<![A-Za-z])(?:[A-Z][a-z]?\d*){1,8}(?![A-Za-z])"
 )
+_BARE_UPPERCASE_ACRONYM_RE = re.compile(r"^[A-Z]{3,}$")
 _ATTACHMENT_ANALYSIS_ACTION_RE = re.compile(
     r"(?:分析|提取|解析|识别|读取|处理|检查).{0,18}"
     r"(?:上传|附件|这张|该|此|当前|图谱|谱图|曲线|图表|图片|图像|pdf|figure)"
@@ -66,6 +67,15 @@ def _needs_attachment_analysis(message: str) -> bool:
     if _EXPLICIT_UPLOAD_ACTION_RE.search(text):
         return True
     return not bool(_ATTACHMENT_ANALYSIS_ADVICE_RE.search(text))
+
+
+def _contains_formula_token(text: str) -> bool:
+    """Return True when text contains a formula-like token that is not a bare acronym."""
+    for token in _FORMULA_RE.findall(text):
+        if _BARE_UPPERCASE_ACRONYM_RE.fullmatch(token):
+            continue
+        return True
+    return False
 
 
 def route_request(
@@ -159,7 +169,7 @@ def route_request(
             "confidence": 0.90,
         }
     has_formula = bool(
-        _FORMULA_RE.search(text)
+        _contains_formula_token(text)
         or re.search(r"\b(?:NaCl|LiCoO2|SiO2|LiFePO4)\b", text, re.I)
     )
     if has_formula and any(term in lowered for term in (

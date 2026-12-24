@@ -63,7 +63,73 @@ MATERIAL_ALIASES = {
     "aluminum oxide": "Al2O3",
     "二氧化硅": "SiO2",
     "silica": "SiO2",
+    "YAG": "Y3Al5O12",
+    "钇铝石榴石": "Y3Al5O12",
+    "yttrium aluminum garnet": "Y3Al5O12",
 }
+
+_AMBIGUOUS_UPPERCASE_ACRONYM = re.compile(r"^[A-Z]{3,}$")
+
+
+def is_ambiguous_uppercase_acronym(value: str) -> bool:
+    """Return True for bare all-caps abbreviations such as YAG or YSZ.
+
+    Element symbols are case-sensitive.  Treating every string that can be
+    partitioned into element symbols as a chemical formula turns common
+    material abbreviations into unrelated compounds (for example YAG into
+    YAg).  Three or more uppercase letters without stoichiometric digits are
+    therefore handled as possible abbreviations, not formulas.
+    """
+    token = re.sub(r"\s+", "", str(value or ""))
+    if _AMBIGUOUS_UPPERCASE_ACRONYM.fullmatch(token):
+        return True
+    return any(
+        _AMBIGUOUS_UPPERCASE_ACRONYM.fullmatch(alias)
+        and token == alias.lower()
+        for alias in MATERIAL_ALIASES
+    )
+
+
+def find_material_alias(query: str) -> tuple[str, str] | None:
+    """Return ``(matched_alias, canonical_formula)`` for a controlled alias.
+
+    Alias matching is exact first and then whole-token based.  This avoids
+    substring collisions such as ``YAG`` matching ``YAg`` or an unrelated
+    longer word.
+    """
+    value = str(query or "").strip()
+    if not value:
+        return None
+    lowered = value.lower()
+    for alias, target in MATERIAL_ALIASES.items():
+        if is_ambiguous_uppercase_acronym(alias):
+            if value in {alias, alias.lower()}:
+                return alias, target
+        elif alias.lower() == lowered:
+            return alias, target
+    for alias, target in sorted(
+        MATERIAL_ALIASES.items(),
+        key=lambda item: len(item[0]),
+        reverse=True,
+    ):
+        alias_lower = alias.lower()
+        if not alias_lower:
+            continue
+        if alias_lower.isascii() and alias_lower.replace(" ", "").isalnum():
+            alias_pattern = (
+                rf"(?:{re.escape(alias)}|{re.escape(alias_lower)})"
+                if is_ambiguous_uppercase_acronym(alias)
+                else re.escape(alias)
+            )
+            pattern = re.compile(
+                rf"(?<![A-Za-z0-9]){alias_pattern}(?![A-Za-z0-9])",
+                0 if is_ambiguous_uppercase_acronym(alias) else re.IGNORECASE,
+            )
+            if pattern.search(value):
+                return alias, target
+        elif alias_lower in lowered:
+            return alias, target
+    return None
 
 
 @lru_cache(maxsize=512)
@@ -86,7 +152,7 @@ def _partition_symbols(value: str) -> tuple[str, ...] | None:
 def normalize_formula(formula: str) -> str | None:
     """Normalize case and boundaries, including NaCL and decimal stoichiometries."""
     token = re.sub(r"\s+", "", str(formula or ""))
-    if not token:
+    if not token or is_ambiguous_uppercase_acronym(token):
         return None
     output = []
     matches = list(re.finditer(
@@ -111,7 +177,16 @@ def normalize_formula(formula: str) -> str | None:
 
 def parse_composition(formula: str) -> dict[str, Any]:
     """解析化学式，返回元素、原子数、原子分数、质量分数与摩尔质量。"""
-    formula = normalize_formula(formula) or formula
+    cleaned = re.sub(r"\s+", "", str(formula or ""))
+    if is_ambiguous_uppercase_acronym(cleaned):
+        return {
+            "status": "error",
+            "error": "ambiguous_uppercase_acronym",
+            "formula": cleaned,
+            "message": "全大写缩写不能直接按元素符号拆分；请提供化学式或先解析材料别名。",
+            "source": "local_parser",
+        }
+    formula = normalize_formula(cleaned) or str(formula or "")
     counts: OrderedDict[str, float] = OrderedDict()
     for sym, num in _TOKEN.findall(formula):
         if sym not in ATOMIC_MASS:
@@ -138,6 +213,26 @@ def parse_composition(formula: str) -> dict[str, Any]:
     }
 
 
+@lru_cache(maxsize=256)
+def _document_heading(source_path: str) -> str | None:
+    """Read a real Markdown document heading instead of guessing from a chunk."""
+    try:
+        path = Path(source_path)
+        if not path.is_file():
+            return None
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for _ in range(30):
+                line = handle.readline()
+                if not line:
+                    break
+                stripped = line.strip()
+                if stripped.startswith("# ") and len(stripped) > 2:
+                    return stripped[2:].strip()[:180]
+    except OSError:
+        return None
+    return None
+
+
 def resolve_material(
     query: str,
     max_candidates: int = 5,
@@ -150,24 +245,18 @@ def resolve_material(
             "error": "query_required",
             "source": "material_resolver",
         }
-    lookup = value.lower()
-    formula = next(
-        (
-            target for alias, target in MATERIAL_ALIASES.items()
-            if alias.lower() == lookup
-        ),
-        None,
-    )
+    alias_match = find_material_alias(value)
+    formula = alias_match[1] if alias_match else None
     formula = formula or normalize_formula(value)
     if formula is None:
-        formula = next(
-            (
-                target for alias, target in MATERIAL_ALIASES.items()
-                if alias.lower() in lookup
-            ),
-            None,
-        )
-    if formula is None:
+        if is_ambiguous_uppercase_acronym(value):
+            return {
+                "status": "needs_review",
+                "query": value,
+                "error": "ambiguous_material_acronym",
+                "message": "全大写缩写不能直接拆成元素符号；请补充材料全称、化学式或晶型。",
+                "source": "material_resolver",
+            }
         return {
             "status": "needs_review",
             "query": value,
@@ -209,7 +298,7 @@ def resolve_material(
             "basis": "common oxidation states heuristic",
         }
 
-    candidates: list[dict[str, Any]] = []
+    phase_candidates: list[dict[str, Any]] = []
     try:
         from agent.xrd_phase_db import load_phase_catalog
 
@@ -227,7 +316,7 @@ def resolve_material(
                 ]
                 if item
             )
-            candidates.append({
+            phase_candidates.append({
                 "title": f"{formula} 晶体结构：{phase_name}（本地已验证 CIF）",
                 "snippet": (
                     f"本地已验证基准相；空间群 {entry.get('space_group') or '未登记'}；"
@@ -243,15 +332,18 @@ def resolve_material(
         # Composition resolution remains useful when an optional phase catalog is unavailable.
         pass
 
+    literature_candidates: list[dict[str, Any]] = []
     index_file = ROOT / "data/index.json"
     candidate_limit = max(1, min(20, int(max_candidates)))
     if index_file.is_file():
         from agent.retriever import load_index_cached, search as bm25_search
 
         index = load_index_cached(index_file)
+        # Chemical formulas are case-sensitive (Co != CO).  Require token
+        # boundaries so a short formula cannot match inside a longer word or
+        # a different capitalization.
         formula_pattern = re.compile(
-            re.escape(formula),
-            re.IGNORECASE,
+            rf"(?<![A-Za-z]){re.escape(formula)}(?![A-Za-z0-9])"
         )
         for hit in bm25_search(
             formula,
@@ -259,27 +351,24 @@ def resolve_material(
             max(30, candidate_limit * 6),
         ):
             text = str(hit.get("text") or "")
-            if not formula_pattern.search(text):
+            match = formula_pattern.search(text)
+            if not match:
                 continue
-            title = next(
-                (
-                    line.lstrip("# ").strip()
-                    for line in text.splitlines()
-                    if line.strip()
-                ),
-                formula,
-            )
-            candidates.append({
-                "title": title[:180],
-                "snippet": text[:500],
+            source = str(hit.get("source") or "")
+            title = _document_heading(source) or f"{formula} 本地文献片段"
+            snippet_start = max(0, match.start() - 120)
+            literature_candidates.append({
+                "title": title,
+                "snippet": text[snippet_start: snippet_start + 500].strip(),
                 "source": hit.get("source"),
                 "score": hit.get("score"),
                 "chunk_id": hit.get("chunk_id"),
+                "match_type": "exact_case_sensitive_formula_token",
             })
-            if len(candidates) >= max(30, candidate_limit * 6):
+            if len(literature_candidates) >= max(30, candidate_limit * 6):
                 break
     alias_terms = [alias.lower() for alias in aliases]
-    candidates.sort(
+    phase_candidates.sort(
         key=lambda item: (
             any(
                 alias in (
@@ -299,40 +388,67 @@ def resolve_material(
         ),
         reverse=True,
     )
-    candidates = candidates[:candidate_limit]
+    phase_candidates = phase_candidates[:candidate_limit]
+    literature_candidates = sorted(
+        literature_candidates,
+        key=lambda item: (
+            str(item.get("title") or "").lower().startswith(
+                f"问：{formula.lower()}"
+            ),
+            float(item.get("score") or 0.0),
+        ),
+        reverse=True,
+    )[:candidate_limit]
 
     suspicious = bool(
         charge_check and not charge_check["charge_neutral"]
     )
+    matched_alias = alias_match[0] if alias_match else None
     status = (
         "degraded"
         if suspicious
         else "ok"
-        if candidates
+        if phase_candidates or matched_alias
         else "needs_review"
+    )
+    resolution = (
+        "local_exact_candidate"
+        if phase_candidates
+        else "alias_composition_only"
+        if matched_alias
+        else "literature_mentions_only"
+        if literature_candidates
+        else "composition_only"
+    )
+    confidence = (
+        0.9
+        if phase_candidates and not suspicious
+        else 0.65
+        if phase_candidates
+        else 0.82
+        if matched_alias and not suspicious
+        else 0.65
+        if matched_alias
+        else 0.55
+        if literature_candidates
+        else 0.45
     )
     return {
         "status": status,
         "query": value,
+        "matched_alias": matched_alias,
         "canonical_formula": formula,
         "common_names": aliases,
         "composition": composition,
         "charge_check": charge_check,
-        "phase_candidates": candidates,
-        "resolution": (
-            "local_exact_candidate"
-            if candidates
-            else
-            "composition_only"
-        ),
-        "confidence": (
-            0.9 if candidates and not suspicious
-            else 0.65 if candidates
-            else 0.45
-        ),
+        "phase_candidates": phase_candidates,
+        "literature_candidates": literature_candidates,
+        "resolution": resolution,
+        "confidence": confidence,
         "limitations": [
             "Local resolver does not contain a complete ICSD/COD phase database",
-            "No crystal structure is returned unless an exact local record exists",
+            "Literature mentions are retrieval clues and are not verified crystal phases",
+            "No crystal structure is returned unless an exact local phase record exists",
         ],
         "source": "material_resolver",
     }
