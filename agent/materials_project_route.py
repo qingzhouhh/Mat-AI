@@ -133,6 +133,39 @@ def _parse_elements(text: str) -> list[str]:
     return []
 
 
+def _parse_chemsys(text: str) -> str | None:
+    """Extract an explicitly named chemical system such as ``Li-Fe-P-O``.
+
+    ``elements`` answers "contains these elements" while ``chemsys`` answers
+    "within this chemical system".  Keeping the two contracts separate avoids
+    silently widening a system-scoped screening request.
+    """
+    from pymatgen.core import Element
+
+    element_list = r"[A-Z][a-z]?(?:\s*[-–—/,、，+]\s*[A-Z][a-z]?){1,}"
+    patterns = (
+        r"(?:化学体系|材料体系|组分体系|元素集合|chemical\s+system|"
+        r"chemsys)\s*(?:为|是|[:：=]|of)?\s*(" + element_list + r")",
+        r"(" + element_list + r")\s*(?:化学体系|材料体系|体系)",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text, flags=re.IGNORECASE)
+        if not match:
+            continue
+        values: list[str] = []
+        for token in re.findall(r"[A-Z][a-z]?", match.group(1)):
+            try:
+                symbol = Element(token).symbol
+            except ValueError:
+                values = []
+                break
+            if symbol not in values:
+                values.append(symbol)
+        if len(values) >= 2:
+            return "-".join(values)
+    return None
+
+
 def _parse_ranges(text: str) -> dict[str, float]:
     lower = text.lower()
     output: dict[str, float | int] = {}
@@ -281,18 +314,21 @@ def plan_materials_project_request(question: str) -> dict[str, Any] | None:
                 "args": {"identifiers": identifiers[:10]},
             }
 
-    elements = _parse_elements(text)
+    chemsys = _parse_chemsys(text)
+    elements = [] if chemsys else _parse_elements(text)
     ranges = _parse_ranges(text)
-    has_structured_criteria = bool(elements or ranges)
+    has_structured_criteria = bool(chemsys or elements or ranges)
     if screen_intent and has_structured_criteria and (
-        mp_mentioned or bool(ranges and elements)
+        mp_mentioned or chemsys or bool(ranges and elements)
     ):
         args: dict[str, Any] = {
             "limit": _parse_limit(text),
             "sort_by": "energy_above_hull",
             "descending": False,
         }
-        if elements:
+        if chemsys:
+            args["chemsys"] = chemsys
+        elif elements:
             args["elements"] = elements
         if ranges:
             args.update(ranges)

@@ -476,6 +476,26 @@ def test_compare_materials_builds_deterministic_matrix_and_tradeoffs(monkeypatch
             },
         ),
         (
+            "筛选化学体系为 Li-Fe-P-O、形成能在 -3 到 -1 eV/atom 之间的材料",
+            "discover_materials",
+            {
+                "chemsys": "Li-Fe-P-O",
+                "formation_energy_per_atom_min": -3.0,
+                "formation_energy_per_atom_max": -1.0,
+                "limit": 10,
+            },
+        ),
+        (
+            "查找化学体系：Li-Fe-P-O 且形成能在 -3 至 -1 eV/atom 的材料，列前 5 个",
+            "discover_materials",
+            {
+                "chemsys": "Li-Fe-P-O",
+                "formation_energy_per_atom_min": -3.0,
+                "formation_energy_per_atom_max": -1.0,
+                "limit": 5,
+            },
+        ),
+        (
             "对比 mp-1020122 和 mp-149 的带隙、形成能和稳定性",
             "compare_materials",
             {"identifiers": ["mp-1020122", "mp-149"]},
@@ -492,6 +512,15 @@ def test_deterministic_router_covers_core_materials_project_intents(
     assert plan["tool"] == tool
     for key, value in expected_args.items():
         assert plan["args"][key] == value
+
+
+def test_materials_project_system_scope_remains_chemsys_not_elements() -> None:
+    plan = plan_materials_project_request(
+        "筛选化学体系为 Li-Fe-P-O、形成能在 -3 到 -1 eV/atom 之间的材料"
+    )
+    assert plan is not None
+    assert plan["args"]["chemsys"] == "Li-Fe-P-O"
+    assert "elements" not in plan["args"]
 
 
 @pytest.mark.parametrize(
@@ -576,6 +605,65 @@ def test_agent_routes_mp_id_before_formula_parser_and_llm() -> None:
     assert "MgS2O7" in result["answer"]
     assert "5.5211 eV" in result["answer"]
     assert "[来源: discover_materials]" in result["answer"]
+    assert result["evidence"][0]["tool"] == "discover_materials"
+    assert result["verification"]["passed"] is True
+
+
+def test_agent_routes_chemsys_screen_before_llm_planner() -> None:
+    agent = MaterialsAgent(_NoChat())
+    agent.trace_store = _Trace()
+    calls: list[dict[str, Any]] = []
+
+    def fake_discover(**kwargs):
+        calls.append(kwargs)
+        return {
+            "status": "ok",
+            "source": "materials_project_rest_v2",
+            "result": {
+                "mode": "screen",
+                "criteria": {
+                    "chemsys": "Li-Fe-P-O",
+                    "formation_energy_per_atom_min_eV": -3.0,
+                    "formation_energy_per_atom_max_eV": -1.0,
+                },
+                "candidates": [{
+                    "material_id": "mp-example",
+                    "formula": "LiFePO4",
+                    "band_gap_eV": 3.2,
+                    "energy_above_hull_eV_per_atom": 0.0,
+                    "formation_energy_per_atom_eV": -2.1,
+                    "is_stable": True,
+                }],
+                "returned": 1,
+                "total_doc": 1,
+                "truncated": False,
+                "sort_by": "energy_above_hull",
+                "descending": False,
+                "provenance": {
+                    "source": "materials_project_rest_v2",
+                    "api_version": "test",
+                    "retrieved_at": "2026-12-24T00:00:00Z",
+                    "cache_hit": False,
+                },
+            },
+        }
+
+    agent.register("discover_materials", fake_discover)
+    result = agent.run(
+        "筛选化学体系为 Li-Fe-P-O、形成能在 -3 到 -1 eV/atom 之间的材料",
+        answer_mode="auto",
+    )
+
+    assert calls == [{
+        "limit": 10,
+        "sort_by": "energy_above_hull",
+        "descending": False,
+        "chemsys": "Li-Fe-P-O",
+        "formation_energy_per_atom_min": -3.0,
+        "formation_energy_per_atom_max": -1.0,
+    }]
+    assert "化学体系=Li-Fe-P-O" in result["answer"]
+    assert "形成能 -3–-1 eV/atom" in result["answer"]
     assert result["evidence"][0]["tool"] == "discover_materials"
     assert result["verification"]["passed"] is True
 
