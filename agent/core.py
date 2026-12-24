@@ -1187,7 +1187,11 @@ class MaterialsAgent:
             messages,
             temperature=self._temperature_for(answer_profile),
             think=self.think,
-            max_tokens=512 if broad_answer else 256,
+            # 256 tokens often ends multi-part Chinese explanations in the
+            # middle of a sentence.  The cap does not slow concise answers
+            # because generation still stops at EOS; it only prevents silent
+            # truncation when an answer actually needs more room.
+            max_tokens=512 if broad_answer else 384,
         )
         if general_knowledge_fallback:
             answer = self._sanitize_general_knowledge_answer(answer)

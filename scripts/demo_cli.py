@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -17,12 +18,28 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from agent import MaterialsAgent, build_chat_provider  # noqa: E402
+from agent.runtime_contract import load_env_file  # noqa: E402
 from agent.tool_registry import register_all  # noqa: E402
 
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
 
+def load_runtime_environment() -> None:
+    """Load the same non-secret file used by local services without overriding shell values."""
+    configured = str(os.environ.get("MATERIAL_AGENT_ENV_FILE", "")).strip()
+    env_file = (
+        Path(configured).expanduser()
+        if configured
+        else ROOT / "data/runtime/security.env"
+    )
+    if not env_file.is_file():
+        return
+    for key, value in load_env_file(env_file).items():
+        os.environ.setdefault(key, value)
+
+
 def build_agent() -> MaterialsAgent:
+    load_runtime_environment()
     client = build_chat_provider(CFG)
     if not client.is_ready():
         raise SystemExit(

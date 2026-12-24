@@ -85,6 +85,7 @@ _MATERIAL_BAD_MARKERS = (
     "课题", "团队", "老师", "教授", "制备", "合成", "性能", "应用",
     "分析", "说明", "介绍", "属于", "相关", "关于", "梳理", "总结",
     "概述", "归纳", "分类", "典型", "设计", "方法", "体系", "组成部件",
+    "解释", "概括", "阐述", "简述", "比较", "对比", "列出", "列举",
 )
 
 _ORG_SUFFIXES = (
@@ -125,8 +126,10 @@ _CASE_INSENSITIVE_FORMULAS = {
 }
 
 _INTRO_PREFIX = (
-    r"(?:请问|请|帮我|我想知道|了解一下|介绍一下|介绍|了解|查询|"
-    r"检索|搜索|查找|分析|总结|概述|说说|谈谈|关于|有关)"
+    r"(?:请问|请|帮我|我想知道|了解一下|介绍一下|解释一下|说明一下|"
+    r"概括一下|梳理一下|介绍|了解|解释|说明|概括|梳理|阐述|简述|"
+    r"归纳|比较|对比|列出|列举|查询|检索|搜索|查找|分析|总结|概述|"
+    r"说说|谈谈|关于|有关)"
 )
 
 
@@ -312,7 +315,10 @@ def extract_query_entities(question: str) -> list[EntityMention]:
 
     # Quoted terms are the strongest possible explicit entity marker.
     quoted_spans: list[tuple[int, int]] = []
-    for match in re.finditer(r"[\"“”『』「」]([^\"“”『』「」]{2,80})[\"“”『』「」]", text):
+    for match in re.finditer(
+        r"[\"“”‘’『』「」]([^\"“”‘’『』「」]{2,80})[\"“”‘’『』「」]",
+        text,
+    ):
         raw = _clean_entity(match.group(1))
         if not _is_generic(raw):
             mentions.append(EntityMention(raw, "quoted", (raw,), True))

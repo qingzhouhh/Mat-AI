@@ -55,6 +55,14 @@ def test_entity_extraction_covers_formulas_quotes_and_spectral_labels() -> None:
     assert quoted[0].kind == "quoted"
     assert quoted[0].text == "Co/Ni/Cu-BHT"
 
+    cjk_quoted = {
+        item.text: item
+        for item in extract_query_entities(
+            "请解释一下钙钛矿材料中‘容忍因子’的物理意义"
+        )
+    }
+    assert cjk_quoted["容忍因子"].kind == "quoted"
+
     label = _by_text("XPS Si 2p 的峰位")["Si 2p"]
     assert label.kind == "spectral_label"
     assert set(label.terms) == {"Si 2p", "Si2p"}
@@ -77,6 +85,29 @@ def test_overview_framing_words_are_not_material_entities() -> None:
         )
         assert len(kept) == 1, question
         assert grounding["action"] == "no_named_entity", question
+
+
+def test_generic_explanation_framing_is_not_part_of_material_entity() -> None:
+    question = "请解释一下钙钛矿材料中‘容忍因子’的物理意义及其对结构稳定性的影响"
+
+    entities = extract_query_entities(question)
+
+    materials = [item for item in entities if item.kind == "material"]
+    assert len(materials) == 1
+    assert materials[0].text == "钙钛矿材料"
+    assert "解释" not in materials[0].text
+    assert "钙钛矿" in materials[0].terms
+
+    kept, grounding = ground_results(
+        question,
+        [{
+            "source": "materials-fundamentals.md",
+            "text": "钙钛矿结构以 ABX3 为通式，其稳定性与离子半径匹配有关。",
+        }],
+    )
+    assert len(kept) == 1
+    assert grounding["action"] == "partial_entity_match"
+    assert grounding["missing_entities"] == ["容忍因子"]
 
 
 def test_reference_chunk_does_not_attribute_person_to_local_document() -> None:

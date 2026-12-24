@@ -381,3 +381,77 @@ def test_final_answer_prompt_declares_missing_online_freshness_check() -> None:
     assert "未连接在线论文" in system
     assert "不能确认最新状态" in user
     assert captured["kwargs"]["max_tokens"] == 512
+
+
+def test_final_answer_default_budget_allows_complete_conceptual_answer() -> None:
+    agent = MaterialsAgent.__new__(MaterialsAgent)
+    agent.temperature = 0.2
+    agent.think = False
+    captured = {}
+
+    def fake_chat(messages, **kwargs):
+        captured["kwargs"] = kwargs
+        return "容忍因子用于判断钙钛矿结构稳定性。[来源: search_literature]"
+
+    evidence = [{
+        "tool": "search_literature",
+        "result": {
+            "result": {
+                "results": [{
+                    "source": "local.md",
+                    "text": "容忍因子用于描述钙钛矿稳定性。",
+                }],
+            },
+        },
+    }]
+    with mock.patch.object(agent, "_chat_with_retry", side_effect=fake_chat):
+        agent._final_answer(
+            "请解释容忍因子的物理意义及其对结构稳定性的影响",
+            evidence,
+        )
+    assert captured["kwargs"]["max_tokens"] >= 384
+
+
+def test_partial_entity_match_uses_general_knowledge_disclaimer() -> None:
+    agent = MaterialsAgent.__new__(MaterialsAgent)
+    agent.temperature = 0.2
+    agent.think = False
+    captured = {}
+
+    def fake_chat(messages, **kwargs):
+        captured["messages"] = messages
+        return (
+            "本地文献库未检索到“容忍因子”的直接证据，以下为通用知识回答，"
+            "未经本地文献核验。钙钛矿容忍因子用于衡量离子半径匹配程度。"
+            "[来源: Qwen3-14B 通用知识]"
+        )
+
+    evidence = [{
+        "tool": "search_literature",
+        "result": {
+            "result": {
+                "results": [{
+                    "source": "materials-fundamentals.md",
+                    "text": "钙钛矿结构以 ABX3 为通式。",
+                }],
+                "meta": {
+                    "entity_grounding": {
+                        "action": "partial_entity_match",
+                        "matched_entities": ["钙钛矿材料"],
+                        "missing_entities": ["容忍因子"],
+                    },
+                },
+            },
+        },
+    }]
+    with mock.patch.object(agent, "_chat_with_retry", side_effect=fake_chat):
+        answer = agent._final_answer(
+            "请解释一下钙钛矿材料中‘容忍因子’的物理意义",
+            evidence,
+        )
+
+    system = captured["messages"][0]["content"]
+    user = captured["messages"][1]["content"]
+    assert "本地证据缺口与通用知识回退" in system
+    assert "容忍因子" in user
+    assert "Qwen3-14B 通用知识" in answer
