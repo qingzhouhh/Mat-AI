@@ -16,7 +16,7 @@
 
 | 文档 | 解决的问题 |
 | --- | --- |
-| [模型资产说明](MODEL_ASSETS_CN.md) | 公开上游模型、项目模型文件、安装目录、输入输出、缺失时行为和校验 |
+| [模型资产说明](MODEL_ASSETS_CN.md) | 公开上游模型、项目模型、独立运行组件、安装目录、输入输出、缺失时行为和校验 |
 | [常驻 PaddleOCR 服务](PERSISTENT_OCR_SERVICE.md) | OCR 模型复用、本机 socket、标定流程和故障降级 |
 | [常驻 Plottracer 服务](PERSISTENT_PLOTTRACER_SERVICE.md) | 曲线追踪服务复用、CPU 限制、自动轴跳过和备援链路 |
 | [脚本说明](../scripts/README.md) | 启动、索引、验收、评测、训练辅助和安全检查脚本 |

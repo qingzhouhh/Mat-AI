@@ -15,7 +15,7 @@
 ## 模型与本地数据
 
 - 公开上游模型按 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json) 记录的上游仓库和 revision 获取。
-- 项目模型文件统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，本地安装位置见 [模型资产说明](MODEL_ASSETS_CN.md)。
+- 项目模型统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，本地安装位置见 [模型资产说明](MODEL_ASSETS_CN.md)。
 - 模型权重、checkpoint、训练数据、用户论文、本地文献索引、运行数据库和日志不提交到 Git。
 - `examples/sample_data/` 只包含 4 个轻量样例和对应 `SHA256SUMS`，用于验证软件链路，不代表实验测量数据。
 - 缺少、损坏或不匹配的模型资产必须显示为 `degraded`、`partial`、`unavailable` 或 `missing`，不能生成伪造结果。

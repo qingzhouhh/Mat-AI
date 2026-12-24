@@ -2,23 +2,24 @@
 
 Mat-AI 的 Git 仓库只保存源码、配置模板、资产清单、依赖清单和校验工具。模型权重、训练数据、用户文件和运行数据库不会随源码提供。
 
-需要准备的资产分为三类：
+需要准备的资产分为两类：
 
-1. **公开上游模型**：从 Hugging Face 上游仓库获取，来源和 revision 固定在 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json)。
-2. **项目模型文件**：统一放在 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，该页面根目录直接列出全部文件。
-3. **可选运行组件**：`llama-server`/Ollama、PaddleOCR、Plottracer、PDF 解析后端等，不是模型权重文件，应按部署指南分别安装。
+1. **模型权重**：包括 **公开上游模型** 和 **项目模型**。公开上游模型的来源和 revision 固定在 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json)；项目模型统一放在 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，页面根目录直接列出全部文件。
+2. **独立运行组件**：`llama-server`/Ollama、PaddleOCR、Plottracer、PDF 解析后端等，不是模型权重，不放在 `models/` 中，应按部署指南分别安装。
 
 仓库脚本使用以下 profile：
 
 | profile | 下载内容 |
 | --- | --- |
 | `chat` | Qwen3-14B 文本模型 |
-| `project_models` | 本项目的 8 个模型文件 |
-| `full_demo` | 文本模型、两个视觉模型和 8 个项目模型文件 |
+| `project_models` | 8 个项目模型 |
+| `full_demo` | 文本模型、两个视觉模型和 8 个项目模型 |
 | `rag` | 可选的 embedding 与 reranker 模型 |
 | `all` | 清单中的全部模型 |
 
-## 1. 公开上游模型
+## 1. 模型权重
+
+### 1.1 公开上游模型
 
 | 模型 | 上游仓库 | 本地位置 | 作用 | 输入 → 输出 | 缺失时 |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +55,7 @@ hf download Qwen/Qwen3-VL-4B-Instruct \
 
 需要完整文本和视觉能力时使用 `--profile full_demo`；也可在命令末尾加 `--dry-run` 查看下载计划。
 
-## 2. 项目模型文件
+### 1.2 项目模型
 
 统一页面：
 
@@ -82,7 +83,7 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 | `band_gap_rf.pkl` | `models/band_gap_rf.pkl` | 基于成分特征的带隙近似预测 | 化学式解析出的 11 维成分特征 → 带隙预测值 | `predict_property` 的本地快速预测；不替代 Materials Project 真值 | 返回 `model_missing` 或 `not_trained` |
 | `band_gap_meta.json` | `models/band_gap_meta.json` | 带隙模型元数据 | 模型版本、特征、数据来源、指标和单位说明 → 解释信息 | 与随机森林模型成对加载，并写入结果来源 | 带隙模型视为不完整 |
 
-### 2.1 网页下载
+#### 1.2.1 网页下载
 
 1. 打开 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。
 2. 在根目录选择所需文件并下载。
@@ -90,7 +91,7 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 
 如果只需要部分能力，可以只下载对应文件。缺失资产必须保留为未就绪或降级状态。
 
-## 3. 可选运行组件
+## 2. 独立运行组件
 
 | 组件 | 本地位置 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
@@ -101,7 +102,7 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 
 安装步骤和启动命令见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-## 4. 目录与配置
+## 3. 目录与配置
 
 默认配置使用项目相对路径：
 
@@ -121,7 +122,7 @@ data/models/curve_connection_scorer_v1.json
 
 `config.json` 由 `config.example.json` 复制，不应提交到 Git。若 `models/` 是指向外部权重盘的符号链接，`hf download --local-dir` 应直接指向真实权重目录；仓库内校验和下载脚本可追加 `--external-models-dir /path/to/real/models`。
 
-## 5. 校验
+## 4. 校验
 
 ```bash
 # 文本模型
@@ -142,7 +143,7 @@ data/models/curve_connection_scorer_v1.json
 "$MATERIAL_AGENT_PYTHON" scripts/check_gpu_memory_integrity.py --json
 ```
 
-## 6. 资产边界
+## 5. 资产边界
 
 - 不把模型权重、训练数据或实验 checkpoint 提交到 Git。
 - 不从渲染图反推 Rwp/GOF、相含量、绝对强度或元素含量；这些指标需要原始谱表、精修输出或额外实验条件。

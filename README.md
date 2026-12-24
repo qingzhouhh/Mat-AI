@@ -226,48 +226,43 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 
 ### 2. 准备模型资产
 
-模型准备分为“可下载模型”和“独立运行组件”两部分，具体任务、输入输出和降级行为见 [模型资产说明](docs/MODEL_ASSETS_CN.md)。
+模型准备分为 **模型权重** 和 **独立运行组件**。模型权重包括 **公开上游模型** 和 **项目模型**；独立运行组件不放在 `models/` 中。完整输入输出、生产作用与降级行为见 [模型资产说明](docs/MODEL_ASSETS_CN.md)。
 
-**公开上游模型**由 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 固定来源和 revision：
+公开上游模型 5 个，仓库和 revision 由 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 固定；项目模型 8 个，统一由 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 提供。两类模型权重统一列在下表。
 
-| 模型 | 上游仓库 | 本地位置 | 用途 |
-| --- | --- | --- | --- |
-| Qwen3-14B Q4_K_M | [Qwen/Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | `models/Qwen3-14B-Q4_K_M.gguf` | 文本 Agent、规划与问答 |
-| Qwen3-VL-4B-Instruct | [Qwen/Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | `models/Qwen3-VL-4B-Instruct/` | 面板分类与视觉复核 |
-| Qwen2.5-VL-7B-Instruct | [Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | `models/Qwen2.5-VL-7B-Instruct/` | 曲线计数主模型 |
-| Qwen3-Embedding-0.6B | [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | `models/Qwen3-Embedding-0.6B/` | 可选 dense 文献检索 |
-| BGE reranker v2-m3 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | `models/BAAI-bge-reranker-v2-m3/` | 可选文献重排 |
+| 类型 | 模型 / 资产 | 来源 | 本地位置 | 作用 |
+| --- | --- | --- | --- | --- |
+| 公开上游模型 | Qwen3-14B Q4_K_M | [Qwen/Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | `models/Qwen3-14B-Q4_K_M.gguf` | 文本 Agent、规划与问答 |
+| 公开上游模型 | Qwen3-VL-4B-Instruct | [Qwen/Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | `models/Qwen3-VL-4B-Instruct/` | 面板分类与视觉复核 |
+| 公开上游模型 | Qwen2.5-VL-7B-Instruct | [Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | `models/Qwen2.5-VL-7B-Instruct/` | 曲线计数主模型 |
+| 公开上游模型 | Qwen3-Embedding-0.6B | [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | `models/Qwen3-Embedding-0.6B/` | 可选 dense 文献检索 |
+| 公开上游模型 | BGE reranker v2-m3 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | `models/BAAI-bge-reranker-v2-m3/` | 可选文献重排 |
+| 项目模型 | `axisLine.pt` | Mat-AI-model | `models/axisLine.pt` | 坐标轴与绘图区检测 |
+| 项目模型 | `legend.pt` | Mat-AI-model | `models/legend.pt` | 图例区域检测 |
+| 项目模型 | `mask2foremer_l1_q12_d3_h256_best.pt` | Mat-AI-model | `models/mask2foremer_l1_q12_d3_h256_best.pt` | 曲线墨迹前景分割 |
+| 项目模型 | `instance_router_best.pt` | Mat-AI-model | `models/instance_router_best.pt` | 实例可分离性判断与候选路由 |
+| 项目模型 | `evidence_fusion_ranker_v3.json` | Mat-AI-model | `data/models/evidence_fusion_ranker_v3.json` | 候选曲线证据融合排序 |
+| 项目模型 | `curve_connection_scorer_v1.json` | Mat-AI-model | `data/models/curve_connection_scorer_v1.json` | 遮挡、跨列与重合区域的轨迹连接评分 |
+| 项目模型 | `band_gap_rf.pkl` | Mat-AI-model | `models/band_gap_rf.pkl` | 按组成特征近似预测带隙 |
+| 项目模型 | `band_gap_meta.json` | Mat-AI-model | `models/band_gap_meta.json` | 带隙模型的来源、特征与验证信息 |
 
-安装下载依赖后，可按用途准备模型：
+安装下载依赖后，按运行需求选择 profile：
+
+| 运行目标 | profile | 下载内容 |
+| --- | --- | --- |
+| 文本 Agent 与规划 | `chat` | Qwen3-14B 文本模型 |
+| 完整图谱与 PDF 链路 | `full_demo` | 文本模型、两个视觉模型和全部项目模型 |
+| 只补项目模型 | `project_models` | 8 个项目模型 |
+| 可选 dense 文献检索 | `rag` | embedding 与 reranker 模型 |
+| 全部清单资产 | `all` | 清单内全部模型权重 |
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
-
-# 文本模型、视觉模型和全部项目模型
 "$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
   --profile full_demo --json
 ```
 
-只运行文本 Agent 时改用 `--profile chat`；只补项目模型时使用 `--profile project_models`；可选检索模型使用 `--profile rag`。脚本按 manifest 中的固定 revision 下载，可在命令末尾加 `--dry-run` 先查看计划。
-
-**项目模型文件**统一从以下 Hugging Face 页面获取，页面根目录直接列出文件：
-
-```text
-https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
-```
-
-可以打开页面手动选择文件，也可以使用上面的脚本下载。文件在本地配置中的放置位置如下：
-
-| 页面中的文件 | 本地位置 | 作用 |
-| --- | --- | --- |
-| `axisLine.pt` | `models/axisLine.pt` | 坐标轴与绘图区检测 |
-| `legend.pt` | `models/legend.pt` | 图例区域检测 |
-| `mask2foremer_l1_q12_d3_h256_best.pt` | `models/mask2foremer_l1_q12_d3_h256_best.pt` | 曲线墨迹前景分割 |
-| `instance_router_best.pt` | `models/instance_router_best.pt` | 实例可分离性判断与候选路由 |
-| `evidence_fusion_ranker_v3.json` | `data/models/evidence_fusion_ranker_v3.json` | 候选曲线证据融合排序 |
-| `curve_connection_scorer_v1.json` | `data/models/curve_connection_scorer_v1.json` | 遮挡、跨列与重合区域的轨迹连接评分 |
-| `band_gap_rf.pkl` | `models/band_gap_rf.pkl` | 按组成特征近似预测带隙 |
-| `band_gap_meta.json` | `models/band_gap_meta.json` | 带隙模型的来源、特征与验证信息 |
+脚本按 manifest 中的固定 revision 下载，可在命令末尾加 `--dry-run` 先查看计划。项目模型也可以从 [Mat-AI-model 页面](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 手动下载到表中位置。
 
 安装后执行完整性检查：
 
@@ -276,7 +271,16 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
   --profile full_demo --verify-hash --json
 ```
 
-只运行文本 Agent 时可先准备 `chat` profile；完整图谱与 PDF 链路还需要视觉模型、PaddleOCR、Plottracer 和项目模型文件。PaddleOCR 与 Plottracer 是独立运行组件，不放在 `models/`。
+**独立运行组件**用于加载模型或解析文件，不是模型权重，也不放在 `models/`：
+
+| 组件 | 安装 / 运行位置 | 用途 | 缺失时 |
+| --- | --- | --- | --- |
+| `llama-server` 或 Ollama | 系统可执行环境 | 运行 Qwen3-14B 文本模型 | 开放问答不可用；确定性工具继续工作 |
+| PaddleOCR | `.venv-paddle/` | 坐标轴与图例文字 OCR | 坐标轴 OCR 与部分视觉解析降级 |
+| Plottracer | `.venv-plottracer/` | 曲线追踪与 RapidOCR 常驻服务 | 曲线提取回退轻量引擎或 OpenCV |
+| MinerU / Docling | 独立 Python 环境 | 复杂 PDF 版式、表格与 Figure 解析 | PDF 结果可能为 `partial` |
+
+只运行文本 Agent 时准备 `chat` 模型和 `llama-server`/Ollama；完整图谱与 PDF 链路需要 `full_demo` 模型以及对应的独立运行组件。
 
 ### 3. 启动对话模型
 
@@ -403,16 +407,16 @@ codex
 | `materials-structure` | 8108 | 3 | 成分解析、材料解析和化学计量可行性检查 |
 | `materials-eln` | 8109 | 4 | 实验记录、查询与人工审批 |
 
-## 模型与数据目录
+## 运行目录与数据边界
 
 | 路径 | 内容 | 是否随 Git 提供 |
 | --- | --- | --- |
-| `models/` | 对话模型、视觉模型、YOLO、前景/实例模型、带隙模型 | 否 |
-| `data/models/` | 两个小型 JSON 排序/连接模型 | 否 |
+| `models/` | 公开上游模型与项目模型权重 | 否 |
+| `data/models/` | 项目模型中的两个 JSON 排序/连接模型 | 否 |
 | `data/papers/`、`data/literature/` | 用户论文与本地文献语料 | 否 |
 | `data/uploads/`、`data/artifacts/`、`data/jobs/` | 运行时文件、产物和任务库 | 否 |
-| `.venv-paddle/` | PaddleOCR 隔离环境 | 否 |
-| `.venv-plottracer/` | Plottracer/RapidOCR 隔离环境 | 否 |
+| `.venv-paddle/` | PaddleOCR 独立运行组件环境 | 否 |
+| `.venv-plottracer/` | Plottracer/RapidOCR 独立运行组件环境 | 否 |
 | `matcurvs_repo/` | 可选上游 MatCurvs 源码 checkout | 否 |
 | `examples/sample_data/` | 4 个公开轻量样例 | 是 |
 

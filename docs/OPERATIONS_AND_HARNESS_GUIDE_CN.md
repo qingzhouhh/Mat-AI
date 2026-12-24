@@ -75,7 +75,7 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | `.venv/` | 主 Agent、API、Worker、MCP Python 3.12+ 环境 | 在根目录创建并安装 `deploy/requirements-agent.txt`（汇总三份依赖） | 否 |
 | `.venv-paddle/` | PaddleOCR/PP-OCRv5 隔离环境 | Python 3.12；依赖见 1.2 | 否 |
 | `.venv-plottracer/` | Plottracer + RapidOCR 隔离环境 | Linux + Python 3.14；依赖见 1.3 | 否 |
-| `models/` | 对话 GGUF、视觉模型、Axis/Legend、项目 checkpoint 与带隙模型 | 上游 Hugging Face 仓库或项目模型页面 | 否 |
+| `models/` | 公开上游模型与项目模型权重 | 上游 Hugging Face 仓库或项目模型页面 | 否 |
 | `training_runs/` | 可选的原始训练归档/checkpoint 回退路径 | 仅在取得项目训练归档时准备 | 否 |
 | `data/cache/paddlex/` | PP-OCRv5 推理模型缓存 | 首次联网下载，或离线预置 | 否 |
 | `data/literature/`、`data/index.json` | 本地文献与 BM25 索引 | 放真实语料后运行 `build_index.py` | 否 |
@@ -100,7 +100,7 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | 本地带隙模型 | `models/band_gap_rf.pkl`、`models/band_gap_meta.json` | `predict_property` 使用；模型与元数据必须成对存在 |
 | 可选 RAG 模型 | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | 缺失时显式使用 `bm25_only` |
 
-`models/` 放权重和 checkpoint，不放 `llama-server`、Ollama 可执行程序。统一资产清单位于 `deploy/model_assets.manifest.json`。公开上游模型按清单记录的仓库和 revision 获取；项目模型文件统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。每个资产的任务、输入输出、生产链路作用和降级行为见 [模型资产说明](MODEL_ASSETS_CN.md)。
+`models/` 放模型权重，不放 `llama-server`、Ollama 等独立运行组件。统一资产清单位于 `deploy/model_assets.manifest.json`。公开上游模型按清单记录的仓库和 revision 获取；项目模型统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。每个模型权重的任务、输入输出、生产链路作用和降级行为见 [模型资产说明](MODEL_ASSETS_CN.md)。
 
 不得通过空文件或伪造权重绕过 readiness 检查。缺失资产必须保留为 `unavailable`、`degraded` 或 `partial`，以明确结果边界。
 
@@ -406,7 +406,7 @@ ollama        -> /api/chat, /api/tags, /api/embed
   --profile rag --allow-missing --json
 ```
 
-`ok=true` 只说明文件存在且大小/已登记哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。公开上游模型按清单中的固定 revision 获取；项目模型文件从 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 获取，并通过 manifest 校验大小与已登记 SHA-256。
+`ok=true` 只说明文件存在且大小/已登记哈希符合清单，不代表 GPU 显存健康，也不代表模型精度。资产缺失时脚本返回退出码 `2`；`--allow-missing` 只适用于可选资产组，不代表缺失的模型已加载。公开上游模型按清单中的固定 revision 获取；项目模型从 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 获取，并通过 manifest 校验大小与已登记 SHA-256。
 
 如下载器确认公开上游模型的路径、版本和来源计划，可运行：
 
@@ -415,7 +415,7 @@ ollama        -> /api/chat, /api/tags, /api/embed
   --profile chat --dry-run --allow-missing --json
 ```
 
-项目模型文件同样由 `scripts/download_model_assets.py` 按清单中的固定 revision 下载到正确位置。
+项目模型同样由 `scripts/download_model_assets.py` 按清单中的固定 revision 下载到正确位置。
 
 ### 3.2 启动服务栈
 
