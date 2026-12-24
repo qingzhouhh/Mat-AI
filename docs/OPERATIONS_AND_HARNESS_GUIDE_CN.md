@@ -1,15 +1,15 @@
-# Mat-AI 本地部署、使用与 Codex 接入指南
+# 本地部署、使用和 Codex 接入指南
 
-本文面向首次部署和使用 Mat-AI 的科研人员与运维人员，按“选部署方式 → 准备环境 → 启动 →
-验收 → 使用 → 接入 Codex → 排障”的顺序编写。每项操作都给出可直接复制的命令。
+本文写给第一次部署和使用 Mat-AI 的人，按“选部署方式 → 准备环境 → 启动 →
+验收 → 使用 → 接入 Codex → 排障”的顺序写。每步都给出可以直接复制的命令。
 
-首次部署先通过第 0 节确定目标，再进入对应路线；完成启动后，以第 11 节的清单做最终验收。
+第一次部署先看第 0 节选好目标，再按对应路线做；启动后用第 11 节的清单检查一遍。
 
 ---
 
-## 0. 部署目标与使用入口
+## 0. 先选怎么用
 
-Mat-AI 有两层可以独立使用：
+Mat-AI 可以分成两层单独使用：
 
 1. **完整 Agent**：包含 REST/SSE、SQLite Job、4 类 Worker、Agent Core、Request Router、Trace、Review 和 Artifact。
 2. **MCP 工具层**：包含 7 个 MCP Server、41 个工具，可以被 Codex、Claude Code 或其他 Harness 直接调用。
@@ -21,15 +21,15 @@ Mat-AI 有两层可以独立使用：
 | 让 Codex 调用材料工具 | Codex + 7 个 MCP Server | Codex | 否 | Codex 自己组织答案和调用顺序 |
 | 让 Codex 调用完整 Mat-AI Agent | Codex 终端调用 REST，或新增薄 MCP bridge | Mat-AI Agent | 是 | 完整任务队列、Trace、Review 和 Artifact |
 
-关键边界：
+要注意：
 
-- `.codex/config.toml` 只负责把 **MCP 工具**暴露给 Codex；
-- 它不会让 Codex 自动进入 Mat-AI 的 `agent/core.py`、SQLite Job 或 Worker；
-- 仓库目前没有“完整 Agent MCP Server”。要让 Codex 以 MCP 方式调用完整 Agent，需要增加一个把 `ask_mat_ai` 转发到 `POST /v1/chat` 的薄 bridge。
+- `.codex/config.toml` 只把 **MCP 工具**提供给 Codex；
+- 它不会让 Codex 进入 Mat-AI 的 `agent/core.py`、SQLite Job 或 Worker；
+- 仓库目前没有“完整 Agent MCP Server”。如果想让 Codex 通过 MCP 调用完整 Agent，需要加一个把 `ask_mat_ai` 转发到 `POST /v1/chat` 的简单 bridge。
 
-### 0.1 最短部署路线
+### 0.1 最省事的部署路线
 
-根据目标选择一条路线，不必一次配置全部可选能力：
+按目标选一条路线，不必一次把所有可选能力都配上：
 
 | 部署目标 | 依次完成 | 完成标志 |
 | --- | --- | --- |
@@ -38,35 +38,35 @@ Mat-AI 有两层可以独立使用：
 | 让 Codex 直接使用材料工具 | 先完成文本 Agent 路线，再执行 5.1 | Codex 能看到 7 个 MCP Server、41 个工具 |
 | 让 Codex 使用完整 Agent | 完成文本或完整部署，再执行 5.3 | Codex 可通过 REST 提交任务并读取 Job/SSE/Artifact |
 
-如果暂时没有模型或完整视觉资产，先用第 1.7 节的降级启动方式验证确定性能力。降级模式会明确
-显示缺失能力，不会把未加载的模型伪装成可用。
+如果暂时没有模型或完整的视觉文件，先用第 1.7 节的降级启动方式验证确定性能力。降级模式会
+明确列出缺了什么，不会把没加载的模型说成可用。
 
-### 0.2 6 类 Skill 与 7 个 MCP Server 的对应关系
+### 0.2 6 类任务和 7 个 MCP Server 怎么对应
 
-Skill 是科研任务分类、调用顺序和证据边界；MCP Server 是工具所在的独立进程和协议边界。
-两者不是一一对应：`materials-calc` 同时承载图谱曲线计算与材料结构计算，
-`materials-structure` 也同时服务于材料发现与结构计算：
+Skill 是任务分类、调用顺序和证据要求；MCP Server 是工具所在的独立进程。
+两者不是一一对应：`materials-calc` 同时承担图谱曲线计算和材料结构计算，
+`materials-structure` 也同时用于材料查询和结构计算：
 
-| Skill | 对应 MCP Server | 覆盖能力 |
+| 任务类别 | 对应 MCP Server | 覆盖能力 |
 | --- | --- | --- |
 | 图谱分析 | `matcurvs`、`materials-calc` | 曲线提取/计数、图型分类、XRD 与曲线指标计算 |
 | 论文与 PDF 工作流 | `materials-document` | 正文解析、Figure/panel、曲线工作流和论文摘要 |
 | 材料发现与材料档案 | `materials-property`、`materials-structure` | 名称/组成解析、Materials Project 查询/筛选和多材料性质对比 |
 | 结构与确定性材料计算 | `materials-structure`、`materials-calc` | 组成解析、电荷/单位、晶体/XRD 和任务模板 |
-| 文献证据与材料问答 | `materials-literature` | 本地静态文献和显式在线检索 |
+| 文献证据与材料问答 | `materials-literature` | 本地静态文献和在线检索 |
 | 实验记录与人工复核 | `materials-eln` | 实验记录、查询、修订与审批 |
 
-因此当前是 **6 类 Skill、7 个 MCP Server、41 个工具**。除六个直接对应任务领域的
-Server 外，同时服务图谱分析和结构计算的 `materials-calc` 是通用计算层；没有“多出来但
-无归属”的服务。完整任务边界见 [`SKILLS.md`](../SKILLS.md)。
+所以当前是 **6 类 Skill、7 个 MCP Server、41 个工具**。除六个对应任务领域的
+Server 外，同时用于图谱分析和结构计算的 `materials-calc` 是通用计算层，没有多出来
+却没人用的服务。完整说明见 [`SKILLS.md`](../SKILLS.md)。
 
 ---
 
-## 1. 环境准备
+## 1. 准备环境
 
-### 1.0 全新 clone 后先选部署目标
+### 1.0 clone 之后先确认要跑什么
 
-Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档和验证脚本。直接 `git clone` 后，下面这些内容仍需按仓库根目录的固定位置准备：
+Git 仓库里只有源码、配置模板、文件清单、依赖、文档和检查脚本。`git clone` 之后，下面这些内容还要放到仓库根目录的固定位置：
 
 > **重要：`git clone` 后不存在 `.venv/`、`.venv-paddle/`、`.venv-plottracer/`、`models/`、`data/`、`training_runs/` 或 `config.json`。** 这些内容由部署者按本文在本机创建或放置，`.gitignore` 已排除它们。首次运行 `local_stack.sh` 前，至少先完成 1.1 的主环境创建。
 
@@ -85,9 +85,9 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | `data/runtime/security.env` | `api/dual` 入口 API Key 等凭据 | 受控生成并 `chmod 600` | 否 |
 | 系统安装的 `llama-server` / Ollama | 对话模型推理程序 | 由 llama.cpp 或 Ollama 单独安装，不放 `models/` | 否 |
 
-关键资产的具体安装位置：
+模型和组件放在哪：
 
-| 模型/能力 | 安装位置 | 说明 |
+| 模型 / 能力 | 位置 | 说明 |
 | --- | --- | --- |
 | `llama-server` 文本模型 | `models/Qwen3-14B-Q4_K_M.gguf` | 来源 `Qwen/Qwen3-14B-GGUF`；服务监听 `127.0.0.1:8080` |
 | Ollama 文本模型 | Ollama 自己的模型库 | `ollama pull qwen3:14b`，不复制到仓库 `models/`；服务监听 `127.0.0.1:11434` |
@@ -98,15 +98,15 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | 项目 foreground / instance | `models/mask2foremer_l1_q12_d3_h256_best.pt`、`models/instance_router_best.pt`；也接受 `training_runs/` 下的原始路径 | 项目训练的替代 checkpoint；缺失时跳过对应分支 |
 | 小型排序模型 | `data/models/evidence_fusion_ranker_v3.json`、`data/models/curve_connection_scorer_v1.json` | 可选，缺失时使用确定性内置权重 |
 | 本地带隙模型 | `models/band_gap_rf.pkl`、`models/band_gap_meta.json` | `predict_property` 使用；模型与元数据必须成对存在 |
-| 可选 RAG 模型 | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | 缺失时显式使用 `bm25_only` |
+| 可选 RAG 模型 | `models/Qwen3-Embedding-0.6B/`、`models/BAAI-bge-reranker-v2-m3/` | 缺失时直接使用 `bm25_only` |
 
-`models/` 放模型权重，不放 `llama-server`、Ollama 等独立运行组件。统一资产清单位于 `deploy/model_assets.manifest.json`。公开上游模型按清单记录的仓库和 revision 获取；项目模型统一列在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。每个模型权重的任务、输入输出、生产链路作用和降级行为见 [模型资产说明](MODEL_ASSETS_CN.md)。
+`models/` 放模型权重，不放 `llama-server`、Ollama 这类独立运行组件。文件清单在 `deploy/model_assets.manifest.json`。公开上游模型按清单里的仓库和版本获取；项目模型都在 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)。每个模型的任务、输入输出、线上作用和缺失时的行为见 [模型准备与校验](MODEL_ASSETS_CN.md)。
 
-不得通过空文件或伪造权重绕过 readiness 检查。缺失资产必须保留为 `unavailable`、`degraded` 或 `partial`，以明确结果边界。
+不要用空文件或假权重绕过 readiness 检查。缺少文件时保持 `unavailable`、`degraded` 或 `partial`，把限制如实标出来。
 
 仓库提供 4 个轻量样例，位于 `examples/sample_data/`：显微图、XRD 图、合成峰位曲线和合成 Raman D/G 曲线。它们用于验证文件选择、图型分析、曲线计算和 Artifact 下载，不依赖外部模型、论文库或第三方样例。
 
-| 目标 | clone 后需要补齐 | 启动方式 | 验收口径 |
+| 目标 | clone 后要补什么 | 启动方式 | 怎么算通过 |
 | --- | --- | --- | --- |
 | 页面、REST、确定性与 MCP 工具 | 主 Python 环境、`config.json` | 降级模式 | 页面可打开，7 个 MCP Server 可列出 41 个工具 |
 | 文本 Agent / Chat | 上述环境 + 一个对话模型服务 | 缺少视觉资产时用降级模式 | `/ready` 的 `capabilities.chat=ok`，并完成一次真实 `/v1/chat` |
@@ -114,7 +114,7 @@ Git 仓库只包含源码、配置模板、资产清单、依赖清单、文档�
 | 完整部署 `ready=true` | 以上能力 + 真实本地文献及全部配置路径 | 正常启动并运行完整检查 | `/ready.ready=true` 且完整 readiness 脚本成功 |
 | 本地文献检索 / RAG | `data/literature/`、`data/index.json`；启用 dense 时再加 RAG 模型与语义索引 | 正常启动 | 检索结果带真实本地来源；空库明确返回无证据 |
 
-首次 clone 后先确认当前状态，再继续安装：
+clone 后先看一眼当前状态，再继续安装：
 
 ```bash
 git rev-parse --is-inside-work-tree
@@ -124,7 +124,7 @@ test -d models || echo '尚无模型目录；完成 1.5 或启用降级模式'
 ./scripts/local_stack.sh status || true
 ```
 
-### 1.1 主 Python 环境与配置
+### 1.1 创建主 Python 环境和配置
 
 要求 Python 3.12+。先克隆仓库，再在仓库根目录执行：
 
@@ -156,7 +156,7 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 
 `config.example.json` 中的路径是项目相对路径。部署机的绝对路径或密钥不得复制回公开仓库。
 
-### 1.2 PaddleOCR 隔离环境（完整视觉链路）
+### 1.2 PaddleOCR 独立环境（完整视觉需要）
 
 主 `.venv` 不安装 PaddleOCR，避免其依赖与 Agent、视觉模型和其他库冲突。当前 Linux CPU 部署验证过的组合是：
 
@@ -178,7 +178,7 @@ PaddleOCR 首次加载 PP-OCRv5 时可能需要联网下载模型到 `data/cache
 export MATERIAL_AGENT_PADDLE_PYTHON="/path/to/paddle-env/bin/python"
 ```
 
-### 1.3 Plottracer 隔离环境（完整曲线链路）
+### 1.3 Plottracer 独立环境（完整曲线分析需要）
 
 当前 Plottracer `0.2.0` 要求 Linux + Python 3.14，且未发布到 PyPI，需要从 GitHub 固定标签安装。`ocr` extra 会安装 RapidOCR 和 ONNX Runtime：
 
@@ -198,7 +198,7 @@ python3.14 -m venv .venv-plottracer
 export MATERIAL_AGENT_PLOTTRACER_PYTHON="/path/to/plottracer-env/bin/python"
 ```
 
-### 1.4 外部 MatCurvs 源码（完整上游链路）
+### 1.4 外部 MatCurvs 源码（可选）
 
 `matcurvs_patch/` 是项目自己的生产适配层；完整上游源码需要在仓库外单独 checkout：
 
@@ -209,7 +209,7 @@ git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
 
 项目按 `config.json`、`MATCURVS_REPO_DIR`、`MATCURVS_ROOT` 和默认 `matcurvs_repo/` 解析该源码。缺少它时保留轻量/降级链路，不复制上游源码进 `matcurvs_patch/`。
 
-### 1.5 模型资产与 checkpoint
+### 1.5 模型文件
 
 所有模型资产以 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json) 为准。Git 仓库不下载权重，也不会在首次启动时自动拉取。
 
@@ -251,7 +251,7 @@ models/band_gap_meta.json
 
 若 `models/` 指向外部权重盘，校验和下载脚本可追加 `--external-models-dir /path/to/real/models`。空文件不能通过就绪检查。上游仓库是 code-only，未提供论文使用的完整官方 foreground/subfigure checkpoint 与 raw40k 数据；这些缺失项登记在 manifest 的 `not_bundled` 中，缺失时保留降级状态。
 
-### 1.6 本地文献、索引和可选外部数据
+### 1.6 本地文献、索引和可选数据
 
 `data/` 不随 Git 提供；仓库只在 `examples/sample_data/` 提供 4 个轻量样例。只用确定性计算、文件解析或对话模型时，可以先保持本地文献为空；此时检索会明确返回“本地库未找到证据”。
 
@@ -276,31 +276,31 @@ cp /path/to/*.pdf data/papers/
 
 空的 `data/index.json` 不能通过 readiness 语义检查。增强检索模型、Materials Project API Key 和在线文献凭据都是独立可选配置，按需写入本机配置或 `data/runtime/security.env`。
 
-### 1.7 可选能力与降级边界
+### 1.7 缺组件时怎么降级运行
 
-最小文本 Agent 只需要 Python 环境、`config.json` 和一个可用的对话模型服务。
+只跑文本 Agent 时，只需要 Python 环境、`config.json` 和一个可用的对话模型服务。
 
 完整视觉和曲线演示还需要：
 
-- [模型资产说明](MODEL_ASSETS_CN.md) 中登记的模型资产；
+- [模型准备与校验](MODEL_ASSETS_CN.md) 里列出的模型文件；
 - PaddleOCR 独立 Python 环境，默认路径 `.venv-paddle/bin/python`；
 - Plottracer 独立 Python 环境，默认路径 `.venv-plottracer/bin/python`；
 - 本地文献、CIF/相库和用户文件目录。
 
-如果完整依赖没有全部准备好，使用降级启动；这不会把缺失能力伪装成已加载：
+如果组件还没备齐，可以允许降级启动；缺了哪些能力会在状态里显示：
 
 ```bash
 MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
   ./scripts/local_stack.sh start local
 ```
 
-降级模式下进程可以启动，但 OCR、Plottracer、视觉或本地索引可能显示 `unavailable`/`degraded`，`status` 也可能返回非零。具体能力以 `/ready` 的 `capabilities` 为准，进程存活本身不代表能力就绪。
+降级模式下进程能启动，但 OCR、Plottracer、视觉或本地索引会显示 `unavailable`/`degraded`，`status` 也可能返回非零。具体能力看 `/ready` 的 `capabilities`；进程在跑不代表能力就绪。
 
 ---
 
-## 2. 启动本地模型服务
+## 2. 启动对话模型
 
-`scripts/local_stack.sh` 不会安装或自动启动对话模型；`llama-server` 需要另外安装 llama.cpp，Ollama 也需要单独安装。模型服务必须先在 `config.json` 中的 `ollama.base_url` 地址就绪。
+`scripts/local_stack.sh` 不会安装或自动启动对话模型；`llama-server` 要另外安装 llama.cpp，Ollama 也要单独安装。模型服务要先在 `config.json` 里 `ollama.base_url` 指向的地址上启动。
 
 ### 2.1 方案 A：`llama-server`（默认）
 
@@ -363,30 +363,30 @@ curl -fsS http://127.0.0.1:11434/api/tags
 
 `llama-server` 适合单机 GPU 演示；Ollama 适合已经统一使用 Ollama 的部署环境。二者都只通过本地回环地址访问。
 
-### 2.3 vLLM：当前未内置为后端
+### 2.3 vLLM：当前没有内置后端
 
-当前代码正式识别的 `ollama.backend` 只有：
+当前代码支持的 `ollama.backend` 只有：
 
 ```text
 llama-server  -> OpenAI-compatible /v1/chat/completions, /v1/models, /health
 ollama        -> /api/chat, /api/tags, /api/embed
 ```
 
-`agent/llm_provider.py` 会拒绝未知 backend，`agent/health_probes.py` 也只按这两类后端探测。因此不建议把 `config.json` 的 backend 直接改成 `"vllm"`。如果已经部署 vLLM，要先做一项明确的兼容适配和回归：
+`agent/llm_provider.py` 会拒绝不认识的 backend，`agent/health_probes.py` 也只探测这两类后端。所以不要直接把 `config.json` 的 backend 改成 `"vllm"`。如果已经部署了 vLLM，要先做适配和验证：
 
 1. 增加 `vllm` backend，或验证一个固定版本的 OpenAI-compatible 网关；
 2. 验证 `/health`、`/v1/models` 和 `/v1/chat/completions`；
 3. 验证 `max_tokens`、`temperature`、`top_p`、`repeat_penalty` 与上下文长度行为；
 4. 验证 readiness 探测、模型名匹配、超时和错误回退；
-5. 在真实模型服务上跑一次图谱、PDF 和一般问答，再把它写成已验证能力。
+5. 在真实模型服务上跑一次图谱、PDF 和普通问答，再把它写成已验证能力。
 
-在这些步骤完成前，vLLM 不应写进 `config.json`，也不应在 `/ready` 或架构图中标记为可用。当前架构里的模型后端是 `llama-server` / Ollama。
+这些步骤做完之前，vLLM 不要写进 `config.json`，也不要在 `/ready` 或架构图里标为可用。当前支持的模型后端是 `llama-server` 和 Ollama。
 
 ---
 
-## 3. 验证模型资产并启动 Mat-AI
+## 3. 检查模型并启动 Mat-AI
 
-### 3.1 检查可选模型资产
+### 3.1 检查模型文件
 
 ```bash
 # 检查本地对话 GGUF；使用 Ollama 时改查模型服务
@@ -417,7 +417,7 @@ ollama        -> /api/chat, /api/tags, /api/embed
 
 项目模型同样由 `scripts/download_model_assets.py` 按清单中的固定 revision 下载到正确位置。
 
-### 3.2 启动服务栈
+### 3.2 启动服务
 
 最小 CPU 或降级模式：
 
@@ -450,7 +450,7 @@ plottracer             Unix socket 常驻轨迹提取
 mcp-*                  7 个 Streamable HTTP MCP Server
 ```
 
-### 3.3 部署模式
+### 3.3 三种部署模式
 
 | 模式 | `8090` | `8091` | 场景 |
 | --- | --- | --- | --- |
@@ -467,18 +467,18 @@ mcp-*                  7 个 Streamable HTTP MCP Server
 
 `init_api_key.py` 会写入 `data/runtime/security.env`，权限为 `600`，该文件已被 Git 忽略。
 
-`api` 与 `dual` 的公开入口使用 `public` profile，`local` 和 `dual` 的 8090 使用 `local` profile；两种 profile 均由 `scripts/run_api.py` 启动同一个 `agent.api:app`。它们共享同一份配置、请求校验、OpenAPI、SQLite Job、Worker、MCP 注册表和 Artifact 目录。profile 只控制监听边界、鉴权要求、身份授权和单进程限流计数，不复制业务路由。
+`api` 和 `dual` 的公开入口使用 `public` profile，`local` 和 `dual` 的 8090 使用 `local` profile；两种 profile 都由 `scripts/run_api.py` 启动同一个 `agent.api:app`，共用配置、请求校验、OpenAPI、SQLite Job、Worker、MCP 注册表和 Artifact 目录。profile 只控制监听地址、鉴权、身份授权和单进程限流，不复制业务路由。
 
-`dual` 模式的启动过程和 `status` 会自动运行一致性门禁。门禁比较两个进程与当前工作区的源码和配置指纹，并核对 OpenAPI、健康状态、业务版本、网页资源、确定性接口和错误协议。排查时可单独运行：
+`dual` 模式启动时和 `status` 时会自动检查两个入口是否一致：比较两个进程和当前工作区的源码、配置指纹，并核对 OpenAPI、健康状态、版本、网页资源、确定性接口和错误格式。排查时可单独运行：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py
 "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
 ```
 
-`aligned` 表示两个入口来自同一运行快照；`mismatch` 表示至少一个入口仍运行旧代码/旧配置或路由契约不同，应执行 `./scripts/local_stack.sh restart dual`。
+`aligned` 表示两个入口来自同一份运行快照；`mismatch` 表示至少一个入口还在跑旧代码、旧配置，或路由不同，这时执行 `./scripts/local_stack.sh restart dual`。
 
-### 3.4 启动后验收
+### 3.4 启动后检查
 
 ```bash
 # API 与能力状态
@@ -487,7 +487,7 @@ curl -fsS http://127.0.0.1:8090/ready
 # 进程与模式
 ./scripts/local_stack.sh status
 
-# dual 模式：独立检查本地与公开入口是否来自同一发布快照
+# dual 模式：单独检查本地和公开入口是否来自同一份代码
 if [[ "$(cat data/runtime/stack.mode)" == "dual" ]]; then
   "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
 fi
@@ -507,7 +507,7 @@ fi
 "$MATERIAL_AGENT_PYTHON" scripts/self_test.py --require-models
 ```
 
-`check_agent_readiness.py` 面向完整部署：缺少任何已配置模型资产或服务时会返回非零，并列出缺失项。降级模式主要用于确定性路径排障，不能据此宣称完整视觉能力可用。
+`check_agent_readiness.py` 用于完整部署检查：缺少任何已配置的模型文件或服务时会返回非零，并列出缺什么。降级模式主要用来排查确定性路径，不能据此说完整视觉能力可用。
 
 预期结果：
 
@@ -520,7 +520,7 @@ Agent 核心、配置路径、数据库和已声明资产符合预期
 
 公网 `/ready` 只返回最小状态，不暴露内部端口和完整工具拓扑；详细探针通过鉴权后的 `/v1/diagnostics/readiness` 获取。
 
-### 3.5 打开页面
+### 3.5 打开网页
 
 ```text
 http://127.0.0.1:8090/studio      总工作台
@@ -533,7 +533,7 @@ http://127.0.0.1:8090/docs        OpenAPI
 
 ---
 
-## 4. 使用完整 Mat-AI Agent
+## 4. 使用 Mat-AI
 
 ### 4.1 CLI
 
@@ -567,7 +567,7 @@ CLI 会构建完整 `MaterialsAgent`，并检查 `config.json` 中的模型服�
 | `deterministic` | 优先要求结构化计算或确定性分析，不主动扩展到开放式知识 |
 | `knowledge` | 明确需要知识解释和跨证据归纳，可调用模型组织答案 |
 
-### 4.2 REST + SSE 主链路
+### 4.2 REST 和 SSE 调用
 
 文本任务：
 
@@ -663,7 +663,7 @@ MCP HTTP 客户端使用：
 
 ---
 
-## 5. 将 Mat-AI 加载到 Codex
+## 5. 在 Codex 里使用 Mat-AI
 
 ### 5.1 方式 A：Codex 调用 7 个 MCP Server
 
@@ -755,9 +755,9 @@ max_two_theta=80。报告 source、status、caveat 和 2θ 峰位，
 如果返回 degraded，说明哪些量不能当作真实物理量使用。
 ```
 
-### 5.3 方式 B：在 Codex 中调用完整 Mat-AI Agent
+### 5.3 方式 B：在 Codex 中调用完整的 Mat-AI
 
-当前项目的 7 个 MCP Server 暴露的是工具层，不包括完整 Agent 的 `MaterialsAgent`、Job Store、Worker 和 Review 流程。要让 Codex 使用完整 Agent，有两种落地方式。
+当前项目的 7 个 MCP Server 只提供工具层，不包括完整 Agent 的 `MaterialsAgent`、Job Store、Worker 和 Review 流程。要让 Codex 用上完整 Agent，有两种做法。
 
 #### 方案 1：Codex 通过终端调用 REST
 
@@ -798,7 +798,7 @@ curl -N http://127.0.0.1:8090/v1/jobs/JOB_ID/events
 
 这条路径复用 Mat-AI 的完整任务和追溯链，但编排仍由 Codex 发起。若在 `api` 或 `dual` 的 `8091` 入口调用，在请求头中携带 `Authorization: Bearer ...`；真实 Key 不得写入 Codex 的 TOML。
 
-#### 方案 2：增加薄 MCP bridge（当前仓库未内置）
+#### 方案 2：加一个简单的 MCP bridge（当前仓库没有内置）
 
 如果希望 Codex 像调用其他 MCP 工具一样调用完整 Agent，可以新建一个轻量 MCP Server，只提供一个 `ask_mat_ai` 工具：
 
@@ -812,7 +812,7 @@ Codex
 
 这个 bridge 不复制计算逻辑，只做 HTTP 转发和状态读取。当前仓库尚未注册该 bridge，现有 7 个 MCP Server 仅表示工具层，不等同完整 Agent MCP。
 
-### 5.4 配置文件职责
+### 5.4 各配置文件管什么
 
 | 文件 | 作用 | 职责边界 |
 | --- | --- | --- |
@@ -823,9 +823,9 @@ Codex
 
 ---
 
-## 6. 模块说明与请求逻辑
+## 6. 模块和请求流程
 
-### 6.1 核心模块
+### 6.1 主要模块
 
 | 模块 | 是什么 | 处理什么逻辑 |
 | --- | --- | --- |
@@ -836,7 +836,7 @@ Codex
 | `agent/agent_service.py` | 常驻 Agent 服务 | 在 CPU Worker 中复用 Agent 和工具环境，减少重复导入与加载 |
 | `agent/core.py` | Agent 编排 | 有界规划、工具选择、调用、证据校验、限制过滤和答案组织 |
 | `agent/tool_registry.py` | 工具注册表 | 读取 `deploy/mcp_registry.json`，懒加载 41 个工具，路由 HTTP MCP 或进程内调用 |
-| `agent/contracts.py`、`agent/tool_contracts.py` | 共享契约 | 坐标空间、单位、状态、置信度、超时、重试、错误归一化和 provenance |
+| `agent/contracts.py`、`agent/tool_contracts.py` | 公共数据结构 | 坐标空间、单位、状态、置信度、超时、重试、错误归一化和 provenance |
 | `agent/chart_analyzer.py`、`agent/analyzers/` | 图型规则 | 区分 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图并调用对应分析器 |
 | `agent/paper_processor.py` | 论文处理 | PDF 正文、Figure/panel、曲线、结构化摘要、配方草稿和 ZIP 打包 |
 | `agent/artifacts.py` | Artifact 管理 | 用户隔离、内容寻址、SHA-256、配额和下载 |
@@ -845,10 +845,10 @@ Codex
 | `mcp_servers/` | MCP Server 实现 | 将同一批工具以 stdio 和 Streamable HTTP 暴露 |
 | `matcurvs_patch/` | 曲线提取链路 | 轴/图例/前景/实例路由、Plottracer、候选分离、标定和降级 |
 | `web/` | 前端页面 | Studio、Chat、工具实验室、任务轮询和结果展示 |
-| `deploy/` | 部署契约 | MCP 注册表、Compose、镜像、依赖和模型资产清单 |
+| `deploy/` | 部署文件 | MCP 注册表、Compose、镜像、依赖和模型文件清单 |
 | `scripts/` | 运行和验收入口 | 启停、健康检查、索引、模型校验、训练和安全检查 |
 
-### 6.2 从一次请求到 SSE 的总链路
+### 6.2 一次请求怎么走到 SSE
 
 把 vLLM/对话模型、SSE、Worker、Skill、MCP 和工具放在同一条线上，实际顺序是：
 
@@ -879,7 +879,7 @@ Codex
       优先经 Streamable HTTP MCP 调用 7 个常驻 Server 的 41 个工具，
       或按部署策略回退到 inprocess 同一实现；工具只产证据和数值。
 
-[7] 契约、追溯与产物
+[7] 返回格式、调用记录和产物
       工具输出统一为 ToolEnvelope；Agent Core 检查坐标、单位、状态和警告；
       Trace/Review/Artifact 落盘，答案只引用已返回证据。
 
@@ -890,7 +890,7 @@ Codex
 
 这张图解释了为什么只启动对话模型并不等于启动完整系统：模型服务是推理后端，Worker 和 Job Store 才是可靠执行层；Codex 通过 `.codex/config.toml` 直连 MCP 时，只使用第 [6] 层及以下，不会经过第 [3]–[5] 层的完整 Agent 流程。
 
-### 6.3 一次图片请求的完整逻辑
+### 6.3 一次图片请求怎么处理
 
 ```text
 POST /v1/chat + attachment_path
@@ -908,7 +908,7 @@ POST /v1/chat + attachment_path
 
 确定性图片路径不等于“无模型可启动”。它只是优先使用确定性规则和工具，不要求对话模型参与每一步；完整视觉演示仍可能需要视觉模型、OCR 或 Plottracer。
 
-### 6.4 一次 PDF 请求的完整逻辑
+### 6.4 一次 PDF 请求怎么处理
 
 ```text
 POST /v1/papers/process 或页面提交 PDF
@@ -922,7 +922,7 @@ POST /v1/papers/process 或页面提交 PDF
 
 扫描件、复杂跨栏 Figure、缺少 caption 或图表不可解析时，结果会保持 `partial` 或 `degraded`，而不是补写不存在的数值。
 
-### 6.5 材料问答与计算逻辑
+### 6.5 材料问答和计算怎么走
 
 ```text
 化学式/结构问题
@@ -944,21 +944,21 @@ Agent Core 会生成带“非实测数据”标识的示意 PNG 并注册为 Art
 两类产物分别标注来源，模板不参与实测定量。示例图只展示常见坐标轴和峰形，
 不用于物相鉴定、价态判断或定量分析。
 
-### 6.6 Skill 在本仓库中的实际落点
+### 6.6 Skill 在代码里对应哪里
 
-仓库根目录提供 [`SKILLS.md`](../SKILLS.md) 作为项目级 Skill 目录和任务→工具映射；它面向使用者和代码 Agent，不是运行时插件市场，也不会让模型绕过工具直接产出数值。六类 Skill 与七个 MCP Server 的对应关系先看第 0.2 节；运行时 Skill 策略与说明的落点如下：
+仓库根目录的 [`SKILLS.md`](../SKILLS.md) 是任务分类和“任务 → 工具”对照；它给使用者和代码 Agent 看，不是运行时插件，也不会让模型绕过工具直接给数值。六类任务和七个 MCP Server 的对应关系见第 0.2 节；具体落点如下：
 
 | 落点 | 作用 |
 | --- | --- |
-| `AGENTS.md` | 约束 Codex/其他代码 Agent 在本仓库协作时的行为；不是运行时计算模块 |
-| `SKILLS.md` | 列出六类任务 Skill、推荐工具链、边界和 Codex Skill 目录的接入方式 |
+| `AGENTS.md` | 约束 Codex 等代码 Agent 在本仓库里的行为；不是运行时计算模块 |
+| `SKILLS.md` | 列出六类任务、工具顺序、限制，以及怎么接成 Codex Skill 目录 |
 | `agent/request_router.py` | 对附件类型、化学式、XRD 等做保守的队列提示；不打开文件、不调用模型 |
-| `agent/core.py` | `answer_mode`、确定性快路径、规划提示、工具选择、证据校验和答案限制 |
+| `agent/core.py` | `answer_mode`、确定性快路径、规划提示、选工具、检查证据和限定答案 |
 | `agent/chart_analyzer.py`、`agent/analyzers/` | 图型识别和 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图领域规则 |
 | `matcurvs_patch/characterization_priors.py` | XPS/EIS 等表征先验，供曲线工具和 Agent 共用 |
-| `mcp_servers/` | 将 Skill 选中的能力包装为可审计 Tool；Skill 本身不替代 Tool 计算 |
+| `mcp_servers/` | 把 Skill 选中的能力包装成可追踪的 Tool；Skill 本身不做计算 |
 
-因此，增加“处理某类图表或材料问题”的 Skill 时，需要明确触发条件、允许调用的工具、必需参数、证据校验、失败降级路径和禁止输出的结论；计算数值不得硬编码在 Skill 中。
+所以新增“处理某类图表或材料问题”的 Skill 时，要写清触发条件、能用的工具、必需参数、证据检查、失败时的降级路径和不能下的结论；数值不能写死在 Skill 里。
 
 ### 6.7 资源类与状态
 
@@ -980,27 +980,27 @@ queued → running → succeeded
                  → cancelled
 ```
 
-`request_id` 用于幂等或冲突检测；同一个已提交任务重放时沿用原请求 ID。
+`request_id` 用来防止重复提交或冲突；重复提交同一个任务时沿用原来的请求 ID。
 
 ---
 
-## 7. MCP 工具层细节
+## 7. MCP 工具层
 
-### 7.1 7 个 Server
+### 7.1 7 个 Server 分别是做什么的
 
-| Server | 端口 | 工具数 | 能力边界 |
+| Server | 端口 | 工具数 | 能做什么 |
 | --- | ---: | ---: | --- |
 | `materials-calc` | `8103` | 13 | pymatgen/ASE、Pint、XRD、图像和曲线计算 |
 | `materials-document` | `8104` | 10 | PDF、Figure/panel、论文摘要和批处理 |
 | `matcurvs` | `8105` | 6 | 曲线提取、精提取、计数、共识计数、CV 计数和图型分类 |
-| `materials-literature` | `8106` | 2 | 本地混合检索和显式在线检索 |
+| `materials-literature` | `8106` | 2 | 本地混合检索和在线检索 |
 | `materials-property` | `8107` | 3 | 性质预测、Materials Project 查询/筛选、材料对比 |
 | `materials-structure` | `8108` | 3 | 成分解析、材料解析、化学计量可行性 |
 | `materials-eln` | `8109` | 4 | 实验记录、查询和人工审批 |
 
 工具的真实名称、参数、超时、重试和只读属性以 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。
 
-### 7.2 通讯方式
+### 7.2 通信方式
 
 ```text
 Streamable HTTP：常驻进程，多个客户端共享，经过超时/限流/可选鉴权
@@ -1016,15 +1016,15 @@ export MATERIAL_AGENT_TOOL_TRANSPORT=mcp_http   # 强制 HTTP MCP
 export MATERIAL_AGENT_TOOL_TRANSPORT=inprocess  # 进程内，适合测试
 ```
 
-`materials-literature` 和 `matcurvs` 默认作为共享常驻服务，避免多个 Worker 重复加载模型。限制共享服务回退时可设置：
+`materials-literature` 和 `matcurvs` 默认是共享常驻服务，避免多个 Worker 重复加载模型。想限制哪些服务不回退到进程内，可设置：
 
 ```bash
 export MATERIAL_AGENT_SHARED_ONLY_SERVERS=materials-literature,matcurvs
 ```
 
-### 7.3 MatCurvs 与 matcurvs_patch 的协同关系
+### 7.3 MatCurvs 和 matcurvs_patch 怎么配合
 
-两者是同一个曲线工具栈的不同层，职责不能互换：
+两者是同一个曲线工具栈的两层，职责不同：
 
 ```text
 matcurvs_repo/                 外部上游源码 checkout；不提交到主仓库
@@ -1036,7 +1036,7 @@ matcurvs_patch/                本项目公开的生产适配层
   ├─ ink_router/evidence_rank  候选轨迹选择和证据融合
   ├─ curve_count_cv            传统视觉计数与图型分类信号
   ├─ characterization_priors   XRD/XPS/EIS 等领域先验
-  └─ upstream/*.patch          两个上游训练稳定性 diff；不伪装成上游源码
+  └─ upstream/*.patch          两个上游训练稳定性 diff；不改写成上游源码
 mcp_servers/matcurvs_tool.py  面向 Agent 和 Codex 的 MCP 工具入口（6 个工具）
 scripts/plottracer_service.py 和 scripts/ocr_calibration_service.py
                                可选的常驻 OCR/Plottracer 服务
@@ -1049,7 +1049,7 @@ extract_curves / extract_curves_precision
   -> matcurvs_tool 校验参数、图型与坐标空间
   -> matcurvs_patch 选择轻量/前景/Plottracer/视觉路由
   -> 可选调用 matcurvs_repo 的上游阶段或通过适配器调用常驻服务
-  -> PaddleOCR/RapidOCR 做轴标定，失败时显式降级
+  -> PaddleOCR/RapidOCR 做轴标定，失败时直接降级
   -> ToolEnvelope 输出坐标、峰位、置信度、warnings、caveat
   -> JSON/CSV/XLSX/overlay 写入 Artifact
 ```
@@ -1071,9 +1071,9 @@ git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
 
 因此当前源码仓库可以复现适配层、工具接口、轻量/OpenCV/Plottracer 降级路径和验证规则；完整视觉能力需要下载对应模型，并让 `config.json` 指向实际文件。缺少官方 checkpoint 时，不得承诺复现论文官方精度。
 
-### 7.4 降级、Max Try 与通讯的现场速查
+### 7.4 降级、重试和通信速查
 
-这部分用于排障；完整规则、状态字段和参数来源见[降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。最重要的口径是：`max_attempts` / `max_tries` 表示**总尝试次数**，不是“首次之外再重试几次”。
+这部分用于排障；完整规则、状态字段和参数来源见[降级、重试和通信怎么工作](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。最关键的一点：`max_attempts` / `max_tries` 是**总尝试次数**，不是“首次之外再试几次”。
 
 | 控制层 | 仓库默认/示例值 | 重试条件 | 失败后检查字段 |
 | --- | --- | --- | --- |
@@ -1097,7 +1097,7 @@ MCP 传输由 `MATERIAL_AGENT_TOOL_TRANSPORT` 控制：`local_stack.sh` 默认�
 
 ---
 
-## 8. 常驻服务、日志与数据
+## 8. 常驻服务、日志和数据放哪
 
 常驻服务的目的是避免每个请求重复启动 Python、加载 OCR 或加载 Plottracer：
 
@@ -1127,7 +1127,7 @@ tail -n 100 data/logs/plottracer.log
 
 ---
 
-## 9. 常见问题与排障
+## 9. 常见问题和排查
 
 | 现象 | 常见原因 | 处理 |
 | --- | --- | --- |
@@ -1148,21 +1148,21 @@ tail -n 100 data/logs/plottracer.log
 
 ---
 
-## 10. 安全与能力边界
+## 10. 安全和使用限制
 
-- 不在 Git、README、截图或命令历史中保存 `config.json`、`security.env`、API Key、模型权重、用户文件或数据库；
+- 不要把 `config.json`、`security.env`、API Key、模型权重、用户文件或数据库提交到 Git、写进 README、截图或命令历史；
 - MCP 8103-8109 默认只监听 `127.0.0.1`；外部访问必须经过 `api/dual` 模式、鉴权代理或受控隧道；
-- `confidence` 和规则质量分不是统计正确概率，不能改写成“准确率”；
-- `pixel`、`normalized_manual`、`x_real_y_pixel`、`real` 必须保留原样，不能把像素 y 轴包装成绝对强度；
+- `confidence` 和规则质量分不是统计正确率，不要写成“准确率”；
+- `pixel`、`normalized_manual`、`x_real_y_pixel`、`real` 要原样保留，不能把像素 y 轴说成绝对强度；
 - 本地文献是静态快照，默认不联网；只有明确调用在线检索工具时才访问开放来源；
-- 官方 MatCurvs 权重缺失时，不得宣称当前替代链路复现了官方精度；
-- GPU 进程存活不等于显存健康，完整性失败必须降级或更换节点。
+- 缺少官方 MatCurvs 权重时，不能说当前替代链路复现了官方精度；
+- GPU 进程在跑不代表显存健康，完整性检查失败时必须降级或换节点。
 
-详细契约见 [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)、[工具契约与追踪](TOOL_CONTRACTS_AND_TRACING.md)、[Provenance 与资产边界](PROVENANCE.md) 和 [模型资产说明](MODEL_ASSETS_CN.md)。
+详细规则见 [图谱和曲线的计算规则](MATERIALS_ANALYSIS_CONTRACT.md)、[工具返回格式、重试和调用记录](TOOL_CONTRACTS_AND_TRACING.md)、[代码、模型和数据来源](PROVENANCE.md) 和 [模型准备与校验](MODEL_ASSETS_CN.md)。
 
 ---
 
-## 11. 使用者最小验证清单
+## 11. 最少要执行的验收步骤
 
 每个部署环境完成后，按顺序执行：
 
@@ -1198,19 +1198,19 @@ fi
 codex
 ```
 
-在 Codex 中先列出工具，再调用一个确定性工具和一个图片工具。若工具调用正确但回答中出现工具输出之外的数值，应检查 Harness 的工具回传和提示约束，而不是修改科学计算实现。
+在 Codex 里先列出工具，再调一个确定性工具和一个图片工具。如果工具调用正确，但回答里出现了工具没有给出的数值，先检查 Harness 的工具回传和提示约束，不要去改科学计算实现。
 
 ---
 
-## 12. 相关文档
+## 12. 其他文档
 
-- [系统架构说明](ARCHITECTURE.md)
-- [材料分析契约](MATERIALS_ANALYSIS_CONTRACT.md)
-- [工具契约、策略与追踪](TOOL_CONTRACTS_AND_TRACING.md)
-- [降级策略、Max Try 与通讯策略](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)
+- [系统架构](ARCHITECTURE.md)
+- [图谱和曲线的计算规则](MATERIALS_ANALYSIS_CONTRACT.md)
+- [工具返回格式、重试和调用记录](TOOL_CONTRACTS_AND_TRACING.md)
+- [降级、重试和通信怎么工作](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)
 - [Agent 工具注册表](AGENT_TOOL_REGISTRY.md)
-- [MatCurvs 模块说明](../matcurvs_patch/README.md)
-- [MatCurvs 生产适配、优化与评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)
-- [模型资产准备与校验](MODEL_ASSETS_CN.md)
+- [MatCurvs 适配模块](../matcurvs_patch/README.md)
+- [MatCurvs 适配、优化和评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)
+- [模型准备与校验](MODEL_ASSETS_CN.md)
 - [MCP 配置示例](mcp-config.example.toml)
 - [配置示例](../config.example.json)

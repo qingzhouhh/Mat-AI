@@ -1,11 +1,11 @@
-# 模型资产准备与校验
+# 模型准备与校验
 
-Mat-AI 的 Git 仓库只保存源码、配置模板、资产清单、依赖清单和校验工具。模型权重、训练数据、用户文件和运行数据库不会随源码提供。
+Git 仓库只包含源码、配置模板、清单、依赖和校验脚本。模型权重、训练数据、用户文件和运行数据库不会随源码提供。
 
-需要准备的资产分为两类：
+需要准备两类东西：
 
-1. **模型权重**：包括 **公开上游模型** 和 **项目模型**。公开上游模型的来源和 revision 固定在 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json)；项目模型统一放在 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，页面根目录直接列出全部文件。
-2. **独立运行组件**：`llama-server`/Ollama、PaddleOCR、Plottracer、PDF 解析后端等，不是模型权重，不放在 `models/` 中，应按部署指南分别安装。
+1. **模型权重**：包括 **公开上游模型** 和 **项目模型**。公开上游模型的来源和版本写在 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json)；项目模型都在 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，页面根目录直接列出全部文件。
+2. **独立运行组件**：`llama-server`/Ollama、PaddleOCR、Plottracer、PDF 解析后端等，不是模型权重，不放在 `models/` 中，按部署指南单独安装。
 
 仓库脚本使用以下 profile：
 
@@ -23,19 +23,19 @@ Mat-AI 的 Git 仓库只保存源码、配置模板、资产清单、依赖清�
 
 | 模型 | 上游仓库 | 本地位置 | 作用 | 输入 → 输出 | 缺失时 |
 | --- | --- | --- | --- | --- | --- |
-| Qwen3-14B Q4_K_M | [Qwen/Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | `models/Qwen3-14B-Q4_K_M.gguf` | Agent 规划、材料问答、答案组织 | 问题、上下文和工具证据 → 计划或自然语言答案 | 开放问答不可用；确定性工具继续工作 |
+| Qwen3-14B Q4_K_M | [Qwen/Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | `models/Qwen3-14B-Q4_K_M.gguf` | Agent 规划、材料问答、答案组织 | 问题、上下文和工具证据 → 计划或自然语言答案 | 只剩确定性工具可用，开放问答不可用 |
 | Qwen3-VL-4B-Instruct | [Qwen/Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | `models/Qwen3-VL-4B-Instruct/` | 面板分类、曲线计数复核和视觉一致性判断 | 图谱或面板图像 + 提示 → 类别、计数候选或说明 | 对应 VLM 阶段降级 |
 | Qwen2.5-VL-7B-Instruct | [Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | `models/Qwen2.5-VL-7B-Instruct/` | 曲线计数主模型和 PDF 曲线工作流输入 | 曲线图或面板图像 + 提示 → 曲线数候选 | 回退缓存、传统视觉或复核状态 |
-| Qwen3-Embedding-0.6B | [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | `models/Qwen3-Embedding-0.6B/` | 本地文献 dense embedding 与语义召回 | 文本 → 向量 | 检索显式回退为 `bm25_only` |
+| Qwen3-Embedding-0.6B | [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | `models/Qwen3-Embedding-0.6B/` | 本地文献 dense embedding 与语义召回 | 文本 → 向量 | 检索直接回退为 `bm25_only` |
 | BGE reranker v2-m3 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | `models/BAAI-bge-reranker-v2-m3/` | 候选文献片段重排 | 查询 + 候选片段 → 排序分数 | 保留基础检索结果并标记降级 |
 
-`deploy/model_assets.manifest.json` 为每个公开模型记录了固定 revision。安装命令行客户端后，按清单选择版本下载，例如：
+`deploy/model_assets.manifest.json` 为每个公开模型记录了固定版本。安装命令行客户端后，按清单下载：
 
 ```bash
 python -m pip install -r deploy/requirements-model-download.txt
 mkdir -p models
 
-# 文本模型；精确 revision 以 manifest 为准
+# 文本模型；精确版本以 manifest 为准
 hf download Qwen/Qwen3-14B-GGUF Qwen3-14B-Q4_K_M.gguf \
   --revision 530227a7d994db8eca5ab5ced2fb692b614357fd \
   --local-dir models
@@ -46,7 +46,7 @@ hf download Qwen/Qwen3-VL-4B-Instruct \
   --local-dir models/Qwen3-VL-4B-Instruct
 ```
 
-推荐使用仓库脚本按清单固定 revision 下载：
+推荐用仓库脚本按清单版本下载：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
@@ -63,7 +63,7 @@ hf download Qwen/Qwen3-VL-4B-Instruct \
 https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 ```
 
-推荐使用仓库脚本一次完成固定 revision 下载和本地放置：
+推荐用仓库脚本一次完成下载和放置：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
@@ -89,7 +89,7 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 2. 在根目录选择所需文件并下载。
 3. 按上表放入 `models/` 或 `data/models/`。
 
-如果只需要部分能力，可以只下载对应文件。缺失资产必须保留为未就绪或降级状态。
+只需要部分能力时，可以只下载对应文件。缺失的文件会显示为未就绪或降级。
 
 ## 2. 独立运行组件
 
@@ -102,7 +102,7 @@ https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main
 
 安装步骤和启动命令见 [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-## 3. 目录与配置
+## 3. 默认路径
 
 默认配置使用项目相对路径：
 
@@ -122,7 +122,7 @@ data/models/curve_connection_scorer_v1.json
 
 `config.json` 由 `config.example.json` 复制，不应提交到 Git。若 `models/` 是指向外部权重盘的符号链接，`hf download --local-dir` 应直接指向真实权重目录；仓库内校验和下载脚本可追加 `--external-models-dir /path/to/real/models`。
 
-## 4. 校验
+## 4. 检查是否就绪
 
 ```bash
 # 文本模型
@@ -137,16 +137,16 @@ data/models/curve_connection_scorer_v1.json
   --profile rag --allow-missing --json
 ```
 
-`ok=true` 表示清单中的路径、大小或已登记摘要通过，不代表 GPU 显存健康、模型精度或上游许可证允许任意再分发。GPU 显存还需单独检查：
+`ok=true` 只说明清单中的路径、大小或摘要检查通过，不代表 GPU 显存健康、模型精度，也不代表上游许可证允许再分发。GPU 显存还要单独检查：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/check_gpu_memory_integrity.py --json
 ```
 
-## 5. 资产边界
+## 5. 注意事项
 
-- 不把模型权重、训练数据或实验 checkpoint 提交到 Git。
-- 不从渲染图反推 Rwp/GOF、相含量、绝对强度或元素含量；这些指标需要原始谱表、精修输出或额外实验条件。
-- GPU 进程存在不等于 GPU 显存健康；完整性检查失败时应降级或更换节点。
+- 不要把模型权重、训练数据或实验 checkpoint 提交到 Git。
+- 不要从渲染图反推 Rwp/GOF、相含量、绝对强度或元素含量；这些指标需要原始谱表、精修输出或额外实验条件。
+- GPU 进程在跑不等于 GPU 显存健康；完整性检查失败时应降级或更换节点。
 - 第三方模型、数据集和论文资源保留各自许可与引用要求，详见 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)。
-- 机器可读的唯一资产清单位于 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json)。
+- 机器可读的资产清单在 [`deploy/model_assets.manifest.json`](../deploy/model_assets.manifest.json)。

@@ -1,12 +1,8 @@
-# Agent 工具注册表与调用边界
+# MCP 工具清单
 
-Mat-AI 当前通过 **7 个 MCP Server 提供 41 个工具**。本页说明每个入口的用途与选择规则；
-参数、Schema、超时、重试和只读属性的唯一权威来源是
-[`deploy/mcp_registry.json`](../deploy/mcp_registry.json)。部署与 Codex 接入见
-[操作指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，统一返回格式见
-[工具契约与追踪](TOOL_CONTRACTS_AND_TRACING.md)。
+Mat-AI 通过 **7 个 MCP Server 提供 41 个工具**。本页列出每个工具做什么、什么时候用、哪些结果不能直接下结论。参数、Schema、超时、重试和只读属性以 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。部署和 Codex 接入见 [部署指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，返回格式见 [工具返回格式、重试和调用记录](TOOL_CONTRACTS_AND_TRACING.md)。
 
-## 1. 注册表和查询方式
+## 1. 怎么查工具
 
 ```text
 deploy/mcp_registry.json     7 个 Server、41 个工具、显示名、示例参数和调用策略
@@ -14,14 +10,13 @@ agent/tool_registry.py       从注册表懒加载工具
 GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 ```
 
-浏览器“工具实验室”中的中文名称来自 `display_name`，说明来自 `description_zh`。修改工具
-参数时，需同时更新注册表和对应测试，不能只改页面或提示词。
+工具实验室里的中文名称来自 `display_name`，说明来自 `description_zh`。修改工具参数时，要同时更新注册表和测试，不要只改页面或提示词。
 
 ## 2. 七个 MCP Server
 
 | Server | 模块与端口 | 工具数 | 主要职责 |
 | --- | --- | --- | --- |
-| `materials-literature` | `mcp_servers.literature`，8106 | 2 | 本地静态文献检索、显式在线开放文献检索 |
+| `materials-literature` | `mcp_servers.literature`，8106 | 2 | 本地静态文献检索、在线开放文献检索 |
 | `materials-property` | `mcp_servers.property`，8107 | 3 | 性质模型、单材料/条件筛选、多材料性质矩阵 |
 | `materials-structure` | `mcp_servers.structure`，8108 | 3 | 化学式解析、名称/物相解析、化学计量可行性筛查 |
 | `materials-calc` | `mcp_servers.materials_calc`，8103 | 13 | 结构、单位、电荷、XRD、显微图和曲线文件计算 |
@@ -29,12 +24,11 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 | `matcurvs` | `mcp_servers.matcurvs_tool`，8105 | 6 | 曲线提取、曲线计数和面板图型分类 |
 | `materials-eln` | `mcp_servers.eln`，8109 | 4 | 实验记录、查询和人工审批 |
 
-这些 Server 默认只监听 `127.0.0.1`。网页、REST、CLI 和 Codex 通过受控入口调用它们，不应
-直接把 8103–8109 暴露到公网。
+这些 Server 默认只监听 `127.0.0.1`。网页、REST、CLI 和 Codex 通过统一入口调用它们，不要把 8103–8109 直接暴露到公网。
 
-## 3. 工具清单
+## 3. 各工具做什么
 
-下表列出 Agent 可调用的工具名；完整参数以实时注册表为准。
+下表列出 Agent 可以调用的工具，完整参数以运行中的注册表为准。
 
 ### 3.1 `materials-literature`
 
@@ -51,7 +45,7 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 | --- | --- | --- | --- |
 | `predict_property` | 材料性质模型预测 | 按化学式调用已训练模型，例如带隙 | 目标性质无模型时返回 `not_trained`，不猜数值 |
 | `discover_materials` | 材料发现与性质筛选 | 查单个 mp-id/化学式，或按元素、带隙、能量高于凸包等条件筛选 | Materials Project 需相应 API 配置；保留筛选条件、排序规则和来源 |
-| `compare_materials` | 多材料性质对比 | 将 2–10 个 mp-id 或化学式整理为数值/布尔性质矩阵 | 缺失项和字段兼容性会显式报告，不对不支持的指标硬算 |
+| `compare_materials` | 多材料性质对比 | 将 2–10 个 mp-id 或化学式整理为数值/布尔性质矩阵 | 缺失项和字段兼容性会明确报告，不支持的指标不会硬算 |
 
 远程 MCP 中 `predict_property` 的注册名为 `predict_property_tool`。
 
@@ -69,10 +63,10 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 | --- | --- | --- | --- |
 | `analyze_structure` | 晶体材料组成计算 | 计算摩尔质量、元素质量分数等组成指标 | 不推断未知晶体结构 |
 | `validate_units` | 单位与量纲校验 | 按目标量纲校验单位，并可换算目标单位 | 不接受无量纲或错误物理量混用 |
-| `validate_charge` | 氧化态与电荷中性校验 | 根据显式氧化态检查总电荷 | 结果依赖调用者给出的价态假设 |
-| `validate_recipe_record` | 实验配方记录校验 | 校验配方/ELN 预览结构、非负用量和工艺字段 | 契约检查不等于实验配方已核实 |
+| `validate_charge` | 氧化态与电荷中性校验 | 按调用者给出的氧化态检查总电荷 | 结果依赖调用者给出的价态假设 |
+| `validate_recipe_record` | 实验配方记录校验 | 校验配方/ELN 预览结构、非负用量和工艺字段 | 格式检查通过不等于实验配方已核实 |
 | `build_crystal` | 简单晶体结构构建 | 构建 NaCl、CsCl、FCC、BCC 等常见晶胞 | 只覆盖明确支持的结构原型 |
-| `predict_xrd_peaks` | 理想 XRD 衍射峰预测 | 从本地 CIF 或显式 Materials Project 结构计算 Cu Kα 峰位、d 间距和 HKL | 理想运动学谱，不能代替实测谱或 Rietveld；范围见 [XRD 预测](XRD_PREDICTION_SCOPE.md) |
+| `predict_xrd_peaks` | 理想 XRD 衍射峰预测 | 从本地 CIF 或指定的 Materials Project 结构计算 Cu Kα 峰位、d 间距和 HKL | 理想运动学谱，不能代替实测谱或 Rietveld；范围见 [XRD 预测](XRD_PREDICTION_SCOPE.md) |
 | `match_xrd_phases` | XRD 物相卡片匹配 | 将观测 2θ 峰与本地审核 CIF 的理想峰位比较并排序候选 | 输出候选，不是最终物相鉴定 |
 | `analyze_image` | 显微图像颗粒统计 | 对 SEM/TEM 等显微图做颗粒/边界统计，可选纤维几何分析 | 真实尺寸需要可靠比例尺；图像统计不等于成分或缺陷定量 |
 | `detect_image_type` | 图像类型自动识别 | 区分曲线图、谱图和显微图 | 分类为启发式，低置信时应复核 |
@@ -116,7 +110,7 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 | `search_experiments` | 检索实验记录 | 在结构化实验 JSON 中检索并返回摘要 | 不是全文语义检索，结果以结构化条件为准 |
 | `record_approval` | 记录人工审批结论 | 保存批准或拒绝及审批人和说明 | 写操作；审批针对明确实验/动作，不应自动重放 |
 
-## 4. 任务与工具的选择规则
+## 4. 什么任务用哪些工具
 
 ```text
 PDF / 论文
@@ -136,7 +130,7 @@ PDF / 论文
   -> build_crystal / predict_xrd_peaks / match_xrd_phases
 
 文献证据
-  -> search_literature；显式需要最新开放来源时再调用 search_online_literature
+  -> search_literature；确实需要最新开放来源时再调用 search_online_literature
 
 实验记录
   -> extract_pdf_recipe 生成草稿 -> 人工复核 -> record_experiment / record_approval
@@ -144,7 +138,7 @@ PDF / 论文
 
 六类科研任务与 Server 的完整映射见 [`SKILLS.md`](../SKILLS.md)。
 
-## 5. 验证
+## 5. 怎么检查
 
 ```bash
 ./scripts/local_stack.sh check-http
@@ -152,6 +146,4 @@ PDF / 论文
 "$MATERIAL_AGENT_PYTHON" scripts/check_agent_readiness.py
 ```
 
-也可以启动服务后打开 `GET /v1/mcp/registry`，核对每个工具的实时输入 Schema、输出 Schema、
-只读属性和策略。页面显示工具条目并不足以证明可调用，验收应覆盖 MCP 初始化、`tools/list`
-和至少一次真实工具调用。
+也可以启动服务后打开 `GET /v1/mcp/registry`，检查每个工具的输入、输出、只读属性和运行策略。页面里能看到工具，不代表一定能调用；检查时还应确认 MCP 初始化、`tools/list` 和至少一次真实调用。

@@ -1,6 +1,6 @@
 # `scripts/` 说明
 
-`scripts/` 提供启动、验收、模型校验、索引构建、数据准备和安全检查入口。普通使用不需要逐个运行；按下面的场景选择即可。
+`scripts/` 里是启动、检查、模型校验、建索引、数据准备和安全检查脚本。平时不需要全部运行，按场景选择即可。
 
 下面命令中的 `python` 指已安装项目依赖的解释器；按 README 创建 `.venv` 后，也可统一写成 `"$MATERIAL_AGENT_PYTHON"`。
 
@@ -9,26 +9,26 @@
 | 脚本 | 作用 | 常用命令 |
 | --- | --- | --- |
 | `local_stack.sh` | 启停 API、Worker、7 个 MCP Server、OCR 和 Plottracer | `./scripts/local_stack.sh start local`、`status`、`check-http`、`stop` |
-| `lib_runtime_python.sh` | 被启动脚本加载的解释器解析库，不直接运行 | 由 `local_stack.sh` 和 `share_studio.sh` 使用 |
+| `lib_runtime_python.sh` | 供启动脚本读取 Python 路径，不直接运行 | 由 `local_stack.sh` 和 `share_studio.sh` 使用 |
 | `demo_cli.py` | 命令行调用完整 Agent，支持文本、图片和 PDF | `python scripts/demo_cli.py --help` |
 | `generate_codex_mcp_config.py` | 生成项目级 `.codex/config.toml` | `python scripts/generate_codex_mcp_config.py --host 127.0.0.1 --no-auth --output .codex/config.toml` |
 | `init_api_key.py` | 为 `api`/`dual` 模式生成本地 API Key | `python scripts/init_api_key.py` |
-| `run_api.py` | 以显式 `local` 或 `public` profile 启动 HTTP 服务；两个 profile 共用同一应用与启动链 | 通常由 `local_stack.sh` 调用 |
+| `run_api.py` | 用 `local` 或 `public` 配置启动 HTTP 服务；两种入口共用同一应用和启动流程 | 通常由 `local_stack.sh` 调用 |
 | `run_mcp_http.py` | 启动单个 MCP Streamable HTTP 服务 | 通常由 `local_stack.sh` 调用 |
 | `run_public_api.py` | `run_api.py --profile public` 的兼容包装，保留已有部署命令 | 新部署优先使用 `run_api.py` 或 `local_stack.sh` |
-| `check_api_consistency.py` | 校验本地与公开入口的源码、配置、OpenAPI、静态资源和错误协议是否一致 | `python scripts/check_api_consistency.py --summary` |
+| `check_api_consistency.py` | 检查本地和公开入口的源码、配置、OpenAPI、网页资源和错误格式是否一致 | `python scripts/check_api_consistency.py --summary` |
 | `share_studio.sh` / `tunnelmole_daemon.py` | 创建和回收临时公网地址 | `./scripts/share_studio.sh share`；临时域名会变化 |
 
 ## 2. 模型与验收
 
 | 脚本 | 作用 | 示例 |
 | --- | --- | --- |
-| `verify_model_assets.py` | 按 manifest 校验路径、大小和已登记 SHA-256 | `python scripts/verify_model_assets.py --profile full_demo --verify-hash --json` |
-| `download_model_assets.py` | 按 manifest 的固定 revision 下载公开上游模型或项目模型，支持 `chat`、`project_models`、`full_demo`、`rag`、`all` | `python scripts/download_model_assets.py --profile project_models --json` |
-| `self_test.py` | clone-safe 冒烟检查；默认允许缺失模型并验证降级边界 | `python scripts/self_test.py` |
+| `verify_model_assets.py` | 按 manifest 检查路径、大小和 SHA-256 | `python scripts/verify_model_assets.py --profile full_demo --verify-hash --json` |
+| `download_model_assets.py` | 按 manifest 固定版本下载公开上游模型或项目模型，支持 `chat`、`project_models`、`full_demo`、`rag`、`all` | `python scripts/download_model_assets.py --profile project_models --json` |
+| `self_test.py` | 克隆后可运行的快速检查；默认允许模型缺失，并检查降级结果 | `python scripts/self_test.py` |
 | `check_mcp_stack.py` | 初始化 7 个 MCP Server 并确认 41 个工具 | `python scripts/check_mcp_stack.py --host 127.0.0.1` |
 | `check_agent_readiness.py` | 完整环境检查；缺少索引、RAG、视觉模型或模型服务时列出缺失项 | `python scripts/check_agent_readiness.py` |
-| `verify_single_host_runtime.py` | 验证单机 REST、Worker、重试、注册表和降级路径 | `python scripts/verify_single_host_runtime.py` |
+| `verify_single_host_runtime.py` | 检查单机 REST、Worker、重试、注册表和失败回退 | `python scripts/verify_single_host_runtime.py` |
 | `mcp_client_demo.py` | MCP 客户端连接示例 | `python scripts/mcp_client_demo.py --help` |
 | `mcp_reliability_demo.py` | 验证 MCP 失败与恢复场景 | `python scripts/mcp_reliability_demo.py --help` |
 
@@ -50,7 +50,7 @@ rapid_ocr_json.py
 plottracer_service.py
 ```
 
-这些脚本由 `local_stack.sh` 管理，用于避免每个请求重复启动 Python 和加载模型。缺少隔离环境或服务 socket 时，相关视觉能力应显式降级。
+这些脚本由 `local_stack.sh` 管理，避免每个请求重复启动 Python 和加载模型。缺少隔离环境或服务 socket 时，相关视觉能力会标记为降级。
 
 ## 5. 本地文献与索引
 
@@ -96,7 +96,7 @@ evaluate_agent_hybrid_hold90.py
 run_matcurvs_rule_ablation.py
 ```
 
-这些入口依赖本地数据和 checkpoint，目录不随 Git 提供。相关指标口径与结果说明见 [MatCurvs 模块说明](../matcurvs_patch/README.md) 与 [生产适配、优化与评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
+这些脚本依赖本地数据和 checkpoint，这些目录不随 Git 提供。指标和结果说明见 [MatCurvs 模块说明](../matcurvs_patch/README.md) 和 [适配、优化与评测](../matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
 
 ## 7. 安全检查与维护
 

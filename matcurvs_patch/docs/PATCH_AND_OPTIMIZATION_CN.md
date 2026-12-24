@@ -1,20 +1,20 @@
-# MatCurvs 生产适配、优化与评测
+# MatCurvs 适配、优化和评测
 
-本文记录 `matcurvs_patch/` 的上游修改、生产适配、验证结果和遗留问题。这里的“补丁”有两类：
+本文说明 `matcurvs_patch/` 对上游改了什么、在线上链路里加了什么、效果如何，以及还有哪些问题。这里的“补丁”有两类：
 
-1. 直接修改上游 MatCurvs 源码的 diff，位于 `matcurvs_patch/upstream/`；
-2. 项目新增的适配器、确定性规则、模型和运行保护，位于 `matcurvs_patch/`。
+1. 直接修改上游 MatCurvs 源码的 diff，在 `matcurvs_patch/upstream/`；
+2. 项目新增的适配器、确定性规则、模型和运行保护，在 `matcurvs_patch/`。
 
-公开仓库只分发生产链路可达的模块和被实际调用的依赖。没有进入生产链路的负结果只在本文保留结论，便于复现实验时重新评估。
+公开仓库只保留线上会用到的模块和被调用的依赖。试过但没有进入线上链路的方案，只在本文记录结论，方便以后复现实验时参考。
 
-## 0. 组件关系与资产清单
+## 0. 组件和模型文件
 
 ### 0.1 运行时组件
 
-| 组件 | 是否进入 Git | 职责 |
+| 组件 | 是否在 Git 中 | 做什么 |
 | --- | --- | --- |
 | `matcurvs_repo/` | 否 | 上游 MatCurvs / MatDeplot 源码 checkout，当前固定提交 `ee46694`；可选安装 |
-| `matcurvs_patch/` | 是 | 官方 stage / schema 适配、确定性规则、接口保护、模型定义和两个上游 diff |
+| `matcurvs_patch/` | 是 | 适配官方 stage/schema、确定性规则、接口保护、模型定义和两个上游 diff |
 | `mcp_servers/matcurvs_tool.py` | 是 | 对外提供 6 个 MatCurvs MCP 工具，负责降级路由和 artifact 返回 |
 | Agent Core / CLI / REST / Codex | 是 | 调用 MCP 工具并保存任务、Trace、结果与人工复核状态 |
 
@@ -23,32 +23,32 @@
 ```text
 Agent Core / CLI / REST / Codex
   -> mcp_servers/matcurvs_tool.py
-  -> matcurvs_patch（生产适配、规则、降级与门禁）
+  -> matcurvs_patch（线上适配、规则、降级和检查）
   -> 可选 matcurvs_repo / Plottracer / OCR / 本地视觉模型
   -> ToolEnvelope + JSON/CSV/XLSX/overlay artifact
 ```
 
-`matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会显式标记来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](../../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+`matcurvs_repo` 不在时，工具仍可走 Plottracer、轻量引擎、OCR 和 OpenCV 路径，但会标明来源和降级原因，不会把结果写成官方 checkpoint 输出。完整安装与启动命令见 [操作与 Harness 接入指南](../../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-### 0.2 资产来源与可得范围
+### 0.2 代码和模型的来源
 
-| 资产 | 来源与状态 | 本地使用方式 |
+| 文件 / 数据 | 来源与状态 | 本地怎么用 |
 | --- | --- | --- |
 | 上游 MatCurvs 代码 | MIT，固定提交 `ee46694` | 单独 `git clone`，不复制进本仓库 |
-| 公开预训练模型 | Qwen3-14B、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker | 按 `deploy/model_assets.manifest.json` 的仓库与 revision 下载 |
-| 官方 foreground checkpoint | `mask2foremer_q12_d3_h256_best.pt` 未随上游 code-only 仓库提供 | 登记在 manifest 的 `not_bundled`；当前使用项目替代 checkpoint 并标明降级 |
-| 官方 subfigure checkpoint | `subfigure_yolo11x_best.pt` 未随上游 code-only 仓库提供 | 登记在 `not_bundled`；当前使用面板切分和绘图区规则替代 |
+| 公开预训练模型 | Qwen3-14B、Qwen3-VL、Qwen2.5-VL、Qwen3-Embedding、BGE reranker | 按 `deploy/model_assets.manifest.json` 的仓库和版本下载 |
+| 官方 foreground checkpoint | `mask2foremer_q12_d3_h256_best.pt` 上游 code-only 仓库没有提供 | 在 manifest 里登记为 `not_bundled`；当前用项目训练的替代 checkpoint，并标明降级 |
+| 官方 subfigure checkpoint | `subfigure_yolo11x_best.pt` 上游 code-only 仓库没有提供 | 在 manifest 里登记为 `not_bundled`；当前用面板切分和绘图区规则替代 |
 | Axis / Legend 与项目模型 | [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 页面根目录列出 | 下载到 `models/` 与 `data/models/`，通过 manifest 校验 |
-| 训练数据、raw40k 与上游 base weights | 不在源码仓库中；上游 README 提供数据集信息 | 使用者自行获取并确认访问、许可和训练谱系 |
-| 训练与实验产物 | `training_runs/` 不随 Git 提供 | 仅在本机训练或评测时使用 |
+| 训练数据、raw40k 与上游 base weights | 不在源码仓库中；上游 README 有数据集信息 | 使用者自行获取，并确认访问、许可和训练来源 |
+| 训练与实验产物 | `training_runs/` 不进 Git | 只在本机训练或评测时使用 |
 
-权重和数据集不进入源码 Git，是因为体积、来源追踪和再分发许可应由独立模型资产承担。具体文件、输入输出、生产链路作用和缺失时的降级行为见 [模型资产准备与校验](../../docs/MODEL_ASSETS_CN.md)。
+权重和数据集不放进源码 Git，因为体积大，而且分发许可和来源要单独管理。每个文件的输入输出、在线上链路里的作用和缺失时的降级行为见 [模型准备与校验](../../docs/MODEL_ASSETS_CN.md)。
 
 ### 0.3 模型目录与校验
 
-模型目录以项目相对路径为准：`models/` 可指向外部权重盘，`training_runs/` 存放实验 checkpoint，`data/models/` 存放小型 JSON 模型。部署时不需要移动推理程序到 `models/`。
+路径以项目根目录为准：`models/` 可以指向外部权重盘，`training_runs/` 放实验 checkpoint，`data/models/` 放小型 JSON 模型。推理程序不需要放进 `models/`。
 
-项目模型文件列在 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，推荐由仓库脚本按固定 revision 下载并放置：
+项目模型文件列在 [Mat-AI-model main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main)，推荐用仓库脚本按固定版本下载并放好：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/download_model_assets.py \
@@ -62,35 +62,35 @@ Agent Core / CLI / REST / Codex
   --profile full_demo --verify-hash --json
 ```
 
-若 `models/` 是指向外部权重盘的软链接，下载或校验时追加 `--external-models-dir /path/to/real/models`。公开上游模型由 manifest 固定 repository 与 revision；如果当前网络无法访问 `huggingface.co`，可把 `HF_ENDPOINT=https://hf-mirror.com` 仅用于公开模型下载。模型文件缺失或校验失败时，应显示 `missing`、`degraded`、`unavailable` 或 `not_trained`，不能生成伪造结果。
+如果 `models/` 是指向外部权重盘的软链接，下载或校验时加 `--external-models-dir /path/to/real/models`。公开上游模型的仓库和版本由 manifest 固定；访问不了 `huggingface.co` 时，可以只对公开模型下载设置 `HF_ENDPOINT=https://hf-mirror.com`。模型缺失或校验失败时应显示 `missing`、`degraded`、`unavailable` 或 `not_trained`，不能编造结果。
 
-## 1. 当前可复现范围与指标口径
+## 1. 能复现什么，指标怎么看
 
-当前配置为 `official_hybrid_enabled=false`，生产链定位是“官方 stage / schema 适配 + 项目替代引擎 + 生产编排”。因此需要区分以下几类结果：
+当前配置是 `official_hybrid_enabled=false`，线上链路由“官方 stage/schema 适配 + 项目替代引擎 + 流程编排”组成。因此要区分下面几类结果：
 
-| 目标 | 当前是否可独立复现 | 前提 |
+| 目标 | 现在能否复现 | 前提 |
 | --- | --- | --- |
-| API、MCP、任务编排、降级与人工复核 | 是 | 安装依赖并准备配置；缺失模型时显式 `degraded` / `unavailable` |
-| 公开预训练模型推理 | 是（模型可取得时） | 从固定 revision 下载模型；网络不可达时使用可信镜像下载 |
-| 项目模型推理 | 是（取得对应模型文件时） | 从 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 下载并放入上节路径，运行 manifest 校验 |
-| 官方 MatCurvs checkpoint 精度 | 否 | 需取得官方 foreground/subfigure、Axis/Legend 授权权重及相应训练数据 |
-| 图中可见的候选峰位、相对趋势和像素域曲线 | 是 | 保留 `coordinate_space`、`confidence`、`status` 和降级原因 |
-| Rwp/GOF、相含量、价态面积比或绝对元素含量 | 否（仅凭渲染图） | 需要原始谱、完整精修输出或额外实验条件 |
+| API、MCP、任务编排、降级与人工复核 | 能 | 安装依赖并准备配置；缺模型时显示 `degraded` / `unavailable` |
+| 公开预训练模型推理 | 能（拿到模型时） | 按固定版本下载；网络不通时用可信镜像 |
+| 项目模型推理 | 能（拿到对应模型文件时） | 从 [qingzhouhh/Mat-AI-model](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 下载并放到上面的路径，再用 manifest 校验 |
+| 官方 MatCurvs checkpoint 精度 | 不能 | 需要官方 foreground/subfigure、Axis/Legend 授权权重和对应训练数据 |
+| 图中可见的候选峰位、相对趋势和像素域曲线 | 能 | 保留 `coordinate_space`、`confidence`、`status` 和降级原因 |
+| Rwp/GOF、相含量、价态面积比或绝对元素含量 | 不能（只有渲染图） | 需要原始谱、完整精修输出或额外实验条件 |
 
-指标解释统一遵守以下规则：
+看指标时注意：
 
-- `confidence`、质量分和 `valid` 是规则/模型自检结果，不是统计正确概率；
-- `x_real_y_pixel` 仅恢复了 x 轴物理量，y 轴仍是像素或相对值；
-- 历史数字分别来自不同数据集、K 策略、阶段和冷缓存条件，不能拼成一个总准确率；
-- 官方参考值 `45.8%` 与项目 Hold90 的 `48.17%`、`49.28%` 口径不同，不能直接比较或宣称超过官方。
+- `confidence`、质量分和 `valid` 是规则或模型的自检结果，不是统计正确率；
+- `x_real_y_pixel` 只恢复了 x 轴的物理量，y 轴仍是像素或相对值；
+- 不同数字来自不同数据集、K 策略、阶段和是否冷缓存，不能拼成一个总准确率；
+- 官方参考值 `45.8%` 和项目 Hold90 的 `48.17%`、`49.28%` 算法不同，不能直接对比，也不能说超过了官方。
 
 ## 2. 上游源码修改
 
-目前只有两个真正修改上游 MatCurvs 源码的 patch。它们解决训练和 checkpoint 契约问题，不直接提高曲线提取精度。
+目前只有两个直接改上游 MatCurvs 源码的 patch。它们解决训练和 checkpoint 校验问题，不直接提高曲线提取精度。
 
-| Patch | 文件与函数 | 触发问题 | 修改内容 | 验证结果 | 不解决的问题 |
+| Patch | 文件与函数 | 遇到的问题 | 改了什么 | 验证结果 | 没解决什么 |
 | --- | --- | --- | --- | --- | --- |
-| `UP-001` | `training/foreground/train.py::_validate_checkpoint_metrics_payload` | `_row_to_csv_strings()` 的标准化结果被丢弃，保存后重新加载时浮点/NaN 行可能被误判为不一致 | 使用标准化后的 `current_row` 和 `history` 行进行比较 | 修补后的 `best.pt`、`last.pt` 可通过严格校验；可复现旧版误报 | checkpoint 契约问题，不提升曲线精度 |
+| `UP-001` | `training/foreground/train.py::_validate_checkpoint_metrics_payload` | `_row_to_csv_strings()` 的标准化结果被丢弃，保存后重新加载时浮点/NaN 行可能被误判为不一致 | 使用标准化后的 `current_row` 和 `history` 行进行比较 | 修补后的 `best.pt`、`last.pt` 可通过严格校验；可复现旧版误报 | 属于 checkpoint 校验问题，不提升曲线精度 |
 | `UP-002` | `training/foreground/engine.py::train_one_epoch` | CUDA fp16 训练缺少 `GradScaler` 和梯度裁剪，warm-start 后可能产生 NaN | 增加 AMP scaler、梯度裁剪 `1.0` 和安全 step/update | 一轮训练 logits 有限；三轮 foreground IoU `0.5106`、F1 `0.6761` | 仅改善训练稳定性；官方风格混合链 LR@0.5 约 `10%`，未通过生产替换门槛 |
 
 对应 diff：
@@ -100,9 +100,9 @@ matcurvs_patch/upstream/trainer_metrics_history.patch
 matcurvs_patch/upstream/trainer_amp_stability.patch
 ```
 
-后续若继续修改上游 checkout，应保留独立 diff，并在本文记录条件、样本和回归结果。项目专属规则继续放在 `matcurvs_patch/`，不混入上游补丁。
+以后如果继续改上游 checkout，要保留独立 diff，并在本文记录条件、样本和回归结果。项目自己的规则继续放在 `matcurvs_patch/`，不混进上游补丁。
 
-## 3. 主运行链中实际生效的项目能力
+## 3. 线上链路实际用到的项目改动
 
 ### 3.1 总调用关系
 
@@ -112,7 +112,7 @@ matcurvs_patch/upstream/trainer_amp_stability.patch
 -> K 选择（缓存、Qwen-VL、CV 图例/颜色信号）
 -> 候选轨迹（Plottracer；必要时 foreground、adaptive graph、lightweight CV）
 -> 坐标回映与 OCR 标定（PaddleOCR 优先、RapidOCR 对照）
--> 证据融合、图例绑定、物理单位门禁和图型规则
+-> 证据融合、图例绑定、物理单位检查和图型规则
 -> 峰检测、可靠性/review、CSV/XLSX/JSON artifact
 ```
 
@@ -120,16 +120,16 @@ matcurvs_patch/upstream/trainer_amp_stability.patch
 
 ![MatCurvs 官方链路与当前 Mat-AI 生产链路对比](assets/matcurvs_official_vs_production.svg)
 
-读图顺序：
+怎么看这张图：
 
-- 上排从左到右：官方 MatCurvs / MatDeplot 的源码与单图处理流程，红色区域标出未随源码提供的 checkpoint、训练数据和生产能力。
-- 下排从左到右：当前 Mat-AI 的五段生产流程，每个节点直接对应“痛点 → 解法 → 已记录收益 → 边界”。
-- 中间虚线和胶囊：官方阶段到生产阶段的逐阶段适配、替代引擎或门禁；缺失资产不会静默伪装成官方能力。
-- 底部：复现状态、指标口径和对外表述的统一限制；图中数字来自固定集合/阶段，不是对官方 `45.8%` 的直接复现或超越声明。
+- 上排从左到右：官方 MatCurvs / MatDeplot 的源码和单图处理流程，红色区域是源码里没有提供的 checkpoint、训练数据和线上能力。
+- 下排从左到右：当前 Mat-AI 的五步线上流程，每步都标了“问题 → 做法 → 已有收益 → 限制”。
+- 中间的虚线和标签：官方阶段到线上阶段的对应关系，以及替代引擎或检查点；缺文件时不会悄悄说成官方能力。
+- 底部：复现状态、指标说明和对外表述的限制；图中的数字来自固定集合和阶段，不是对官方 `45.8%` 的复现，也不能说已经超过官方。
 
-当前配置为 `official_hybrid_enabled=false`，因此生产链定位是“官方 stage/schema 适配 + 项目替代引擎 + 生产编排”；取得授权 checkpoint 后，才可进一步开启并验证官方混合链。
+当前 `official_hybrid_enabled=false`，所以线上链路由“官方 stage/schema 适配 + 项目替代引擎 + 流程编排”组成；拿到授权 checkpoint 后，才能进一步开启并验证官方混合链。
 
-主路径强调“尽力提取并诚实降级”，不是让 LLM 编造坐标或数值。
+主路径的原则是“能提取就提取，需要降级就如实标注”，不允许模型编造坐标或数值。
 
 ### 3.2 `plottracer_adapter.py`
 
@@ -181,8 +181,8 @@ matcurvs_patch/upstream/trainer_amp_stability.patch
 **收益**
 
 - 官方 checkpoint 缺失时，系统仍能完成像素域曲线提取、候选峰位和结构化导出；
-- 无 GPU 的机器也能验证 API、工具契约和基础科研工作流；
-- 规则触发的失败、降级和复核原因可见，不会静默给出伪物理量。
+- 没有 GPU 的机器也能验证 API、工具调用和基础工作流；
+- 规则触发的失败、降级和复核原因都看得到，不会悄悄给出假的物理量。
 
 **遗留问题**
 
@@ -208,11 +208,11 @@ matcurvs_patch/upstream/trainer_amp_stability.patch
 - adaptive graph 独立路径在固定 Hold 上 LR@0.5 从 `26.67%` 提升到 `30.74%`；
 - 接入混合链后，在该阶段达到 `39.81%`，后续 Plottracer-first 与绘图区救援版本达到 `41.33%`。
 
-**边界**
+**限制**
 
 - 这是训练无关的结构先验，不是实例分割模型；
 - 两条曲线完全重合、多次交叉或共享长段时，图像本身可能缺少可判定身份的信息；
-- 不会把候选直接写入物理坐标，仍受 K、ink support 和标定门禁约束。
+- 不会把候选直接写成物理坐标，仍受 K、ink support 和标定检查约束。
 
 ### 3.5 `curve_count_cv.py`
 
@@ -261,7 +261,7 @@ VLM 计数容易把散点 marker 或多个拟合组分重复计数，也可能�
 - 在已记录的锁定 Hold 路由实验中，启用 guarded ink-support router 后：
   - panel LR@0.5：`48.17% -> 49.28%`；
   - curve-weighted LR@0.5：`53.69% -> 54.19%`；
-- 该实验只发生了 1 次实例切换，说明收益来自严格门禁而不是普遍替换。
+- 该实验只发生了 1 次实例切换，说明收益来自严格筛选而不是普遍替换。
 
 **限制**
 
@@ -294,15 +294,15 @@ VLM 计数容易把散点 marker 或多个拟合组分重复计数，也可能�
 
 ### 3.9 `runtime_paths.py`
 
-统一解析 `MATCURVS_REPO_DIR`、项目相对路径和候选 checkout，避免只有开发者机器绝对路径才能导入官方模块。它改善可移植性，但仓库内仍有研究脚本和评测文档保留开发机默认路径，需要在迁移环境时显式覆盖。
+统一解析 `MATCURVS_REPO_DIR`、项目相对路径和候选 checkout，避免只有开发者机器的绝对路径才能导入官方模块。这提高了可移植性，但仓库里仍有研究脚本和评测文档保留开发机路径，迁移环境时要手动覆盖。
 
-### 3.10 训练流水线、训练数据生成与生产指标口径
+### 3.10 训练流程、数据生成和指标
 
-本节统一说明模型训练方式、训练数据生成方式、当前指标和收益口径。这里有三类不能混写的数字：
+本节说明模型怎么训练、训练数据怎么来、当前指标怎么读。有三类数字不能混在一起：
 
 1. foreground 训练日志中的 IoU 是二值前景 mask IoU；
 2. 曲线结构评测中的 LR@τ 是按匈牙利匹配后的轨迹命中率，另有 `mean_matched_iou`；
-3. 端到端曲线数还要先经过自动 K，K 不对时不会进入 oracle-K 结构评测。
+3. 完整的曲线数还要先经过自动 K，K 不对时不会进入 oracle-K 结构评测。
 
 #### 3.10.1 Foreground checkpoint
 
@@ -317,9 +317,9 @@ sha256: 747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354
 
 | 配置 | 值 |
 | --- | --- |
-| 编码器 | `mit_b3`，ImageNet 初始化；默认冻结，显式 `--unfreeze-encoder` 才解冻 |
+| 编码器 | `mit_b3`，ImageNet 初始化；默认冻结，只有加 `--unfreeze-encoder` 才解冻 |
 | 解码器 | hidden dim `256`、`12` 个 query、`3` 层 decoder |
-| 训练输入 | L1 人工标注 + 持久化合成图或内存合成重渲染；可选接入质量门禁伪标签 |
+| 训练输入 | L1 人工标注 + 持久化合成图或内存合成重渲染；可选接入通过质量检查的伪标签 |
 | 损失 | 每个 query / aux 头使用 `0.5 × BCE + 0.3 × Dice + 0.2 × IoU`，再组合 objectness 与头权重 |
 | 优化 | AdamW（`weight_decay=0.05`）、warm-up 与余弦学习率、CUDA AMP `GradScaler`、梯度裁剪 `1.0` |
 | 选模 | 先比较验证集 `val_oracle_lr05`，再比较二值前景 IoU；即 `current_score=(validation_lr05, metrics["iou"])`，不是 IoU 优先于 LR@0.5。保存 `best.pt` 与 `last.pt` |
@@ -338,7 +338,7 @@ sha256: 747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354
 | validation | 20 | 45 | 17 |
 | locked hold | 89 | 201 | 71 |
 
-报告的 `paper_overlap` 为空。Curve 实例训练和最终门禁使用该论文级划分；foreground 训练使用 L1 calibration 与独立验证论文，最终 Hold90 用于统一报告。
+报告的 `paper_overlap` 为空。Curve 实例训练和最终检查使用这个按论文划分的集合；foreground 训练使用 L1 calibration 和独立验证论文，最终用 Hold90 统一报告。
 
 **合成图表。** 本轮实例训练使用的持久化合成集为：
 
@@ -350,7 +350,7 @@ data/synthetic/foreground_v5_mn733_mix793_seed20261217_v2
 
 训练前先固定随机种子与标注，再由 `train_l1_foreground.py` 做颜色 alpha/beta/gamma、色相/亮度、模糊、噪声、JPEG、翻转、±2° 旋转和 `0.94–1.06` 缩放。训练图、原图和 mask 均不进入 Git；外部模型资产只保存训练后的最终权重。
 
-**Mn PDF 伪标签。** `mine_mn_pseudolabels.py` 先对指定 PDF 运行文档图表链，再逐条曲线计算 x 单调性、最小 x span 比例、最少点数、最大 y 跳变、突跳次数、路径长度比和图像墨迹命中率。当前门禁为：`x_monotonic ≥ 0.80`、`min_span_ratio ≥ 0.15`、每条曲线至少 `10` 点、总点数至少 `20`、`max_y_jump_ratio ≤ 0.65`、突跳不超过 `3`、`max_path_ratio ≤ 6.0`、墨迹命中率至少 `0.55`。全部通过的标为 `A_union`，部分通过且墨迹率至少 `0.35` 的标为 `B`，其余为 `C`。`build_union_dataset.py` 只把 `A_union` 轨迹转为 `thickness=3` 的并集监督，并保留图像 SHA 去重和来源记录；B/C 不进入默认训练。
+**Mn PDF 伪标签。** `mine_mn_pseudolabels.py` 先对指定 PDF 运行文档图表链，再逐条曲线计算 x 单调性、最小 x span 比例、最少点数、最大 y 跳变、突跳次数、路径长度比和图像墨迹命中率。当前通过条件为：`x_monotonic ≥ 0.80`、`min_span_ratio ≥ 0.15`、每条曲线至少 `10` 点、总点数至少 `20`、`max_y_jump_ratio ≤ 0.65`、突跳不超过 `3`、`max_path_ratio ≤ 6.0`、墨迹命中率至少 `0.55`。全部通过的标为 `A_union`，部分通过且墨迹率至少 `0.35` 的标为 `B`，其余为 `C`。`build_union_dataset.py` 只把 `A_union` 轨迹转为 `thickness=3` 的并集监督，并保留图像 SHA 去重和来源记录；B/C 不进入默认训练。
 
 #### 3.10.3 Instance router checkpoint
 
@@ -363,7 +363,7 @@ sha256: 0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd
 
 该 checkpoint 从上一版 embedding 初始化，冻结编码器、训练独立 decoder；配置为 1 epoch、batch size `2`、输入 `640`、真实样本重复 `4` 次、学习率 `5e-6`。选模顺序为 `val_embedding_lr05 → instance_pixel_coverage → centerline_f1 → val_embedding_purity`。验证集记录 `val_embedding_lr05=40.17%`、实例像素覆盖率 `60.17%`、centerline F1 `24.38%`、foreground IoU `51.69%`。
 
-在锁定 Hold 上，该 checkpoint 的独立 `lr05` 为 `34.19%`，相对上一版 `31.84%` 提升 `2.35` 个百分点，foreground IoU `49.32%`。训练记录标记 `production_promoted=false`，因此它不会全局替换 Plottracer，而是只作为 `ink_router` 的候选，由 `precision² × recall` 与 margin 门禁决定是否切换；候选或评分出错时保留 baseline。
+在锁定 Hold 上，该 checkpoint 的独立 `lr05` 为 `34.19%`，相对上一版 `31.84%` 提升 `2.35` 个百分点，foreground IoU `49.32%`。训练记录标记 `production_promoted=false`，所以它不会全局替换 Plottracer，只作为 `ink_router` 的候选，由 `precision² × recall` 和 margin 决定是否切换；候选或评分出错时保留 baseline。
 
 #### 3.10.4 两个轻量 JSON 模型
 
@@ -374,18 +374,18 @@ sha256: 0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd
 
 上述分组交叉验证结果用于模型选择，不是最终 Hold90 指标，也不能与生产 hold 的 LR@0.5 混成同一数字。
 
-#### 3.10.5 Hold90 结构指标、门禁对比与收益
+#### 3.10.5 Hold90 结构指标、对比和收益
 
 `LR@τ` 的定义是：先按栅格曲线 IoU 做匈牙利匹配，再计算匹配 IoU 达到 `τ` 的 GT 曲线比例。`panel` 指标对每个面板等权，缺失或错误面板记 0；`curve-weighted` 按 GT 曲线数加权；`mean_matched_iou` 只统计成功匹配曲线。当前候选链路（v95 / `p0p1p2_hold90_final_20261221`）在 90 个面板、203 条 GT 曲线上评测，`oracle-K` 表示直接给出正确曲线数，用来隔离轨迹结构能力：
 
-| 坐标口径 | panel LR@0.5 | panel LR@0.6 | panel LR@0.7 | curve-weighted LR@0.5 / 0.6 / 0.7 | mean matched IoU |
+| 坐标方式 | panel LR@0.5 | panel LR@0.6 | panel LR@0.7 | curve-weighted LR@0.5 / 0.6 / 0.7 | mean matched IoU |
 | --- | ---: | ---: | ---: | --- | ---: |
 | native 原图像素 | `69.72%` | `49.57%` | `24.52%` | `71.92% / 52.22% / 29.06%` | `56.21%` |
 | range-aligned 512×512 | `58.59%` | `35.44%` | `9.26%` | `59.11% / 37.44% / 9.85%` | `50.75%` |
 
 `native` 保留原图绘图区和边距，是主要结构指标；`range-aligned` 把 GT 与预测共同映射到 512×512 图框，用于判断曲线形状与相对位置一致性，不代表真实物理坐标精度。当前记录的中位面板延迟约 `5.78 s`，平均约 `8.57 s`。
 
-与先前锁定门禁 v92（同为 Hold90、native 像素、oracle-K）对比，不能把当前候选写成全面晋升：
+与之前锁定的 v92（同为 Hold90、原生像素、oracle-K）对比，当前候选还不能说全面晋升：
 
 | 指标 | 锁定基线 v92 | 当前候选 v95 / p0p1p2 | 变化 |
 | --- | ---: | ---: | ---: |
@@ -397,7 +397,7 @@ sha256: 0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd
 | curve-weighted LR@0.7 | `30.54%` | `29.06%` | `-1.48` 个百分点 |
 | mean matched IoU | `56.45%` | `56.21%` | `-0.24` 个百分点 |
 
-自动 K 与 oracle-K 必须分列。`p0p1p2_hold90_final_20261221.json` 使用 `--no-auto-k`，不能拿它的 oracle-K 结果代替自动 K。可审计的冷启动自动 K 结果来自 `v93_hold90_final_20261220.json`：90 个面板中精确命中 `55/90 = 61.11%`，平均绝对误差 MAE `0.6000`，`preexisting_cache_panels=0`、`cold_cache_verified=true`，模式为 `automatic_curve_count_without_oracle_hint`。这组结果与 v95 oracle-K 是不同运行，不应拼成单一端到端准确率。
+自动 K 与 oracle-K 必须分列。`p0p1p2_hold90_final_20261221.json` 使用 `--no-auto-k`，不能拿它的 oracle-K 结果代替自动 K。可审计的冷启动自动 K 结果来自 `v93_hold90_final_20261220.json`：90 个面板中精确命中 `55/90 = 61.11%`，平均绝对误差 MAE `0.6000`，`preexisting_cache_panels=0`、`cold_cache_verified=true`，模式为 `automatic_curve_count_without_oracle_hint`。这组结果和 v95 oracle-K 是两次不同运行，不应拼成一个总的准确率。
 
 阶段性收益按各自固定集合和协议记录如下，不把这些数字拼成一个“总准确率”：
 
@@ -408,14 +408,14 @@ sha256: 0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd
 | guarded ink-support router | panel LR@0.5 `48.17% → 49.28%`；curve-weighted `53.69% → 54.19%` | `+1.11` / `+0.49` 个百分点，仅触发 1 次实例切换 |
 | 双 VLM 曲线计数 | 项目 Test 集 exact K `21% → 94%`，双模型约 `94%–96%` | 改善 K 选择；不代表实例轨迹精度 |
 
-因此，当前候选在 curve-weighted LR@0.5 上有 `+0.49` 个百分点收益，但 panel LR、LR@0.6/0.7 和 mean matched IoU 均较 v92 回退，不能表述为“已经全面晋升”。它的价值是可复现的结构与坐标评测、显式降级和可审计的模块收益；最终是否替换仍按预先定义的指标门禁决定。审计来源为 `eval/agent_hybrid_hold90_20261217/v92_hold90_merged_20261219.json`、`v93_hold90_final_20261220.json` 和 `p0p1p2_hold90_final_20261221.json`，这些评测产物不随 Git 发布。
+因此，当前候选在 curve-weighted LR@0.5 上提高了 `0.49` 个百分点，但 panel LR、LR@0.6/0.7 和 mean matched IoU 都比 v92 低，不能说“已经全面晋升”。它的价值在于可复现的结构与坐标评测、明确的降级标记和每个模块的收益记录；最终是否替换仍按事先定好的指标决定。审计来源为 `eval/agent_hybrid_hold90_20261217/v92_hold90_merged_20261219.json`、`v93_hold90_final_20261220.json` 和 `p0p1p2_hold90_final_20261221.json`，这些评测产物不随 Git 发布。
 
-## 4. 负结果与未进入生产链路的实验
+## 4. 试过但没进入线上链路的方案
 
-以下结果作为规则设计依据保留，但没有通过全量晋级门禁。
+下面这些实验供规则设计参考，但没有通过全量检查。
 `centerline_tracer.py`、`crossing_repair.py`、`trajectory_repair.py` 已从公开
 代码树移除；`postprocess.py`、`foreground_engine.py` 和 `precision_engine.py`
-仍被运行时工具或其依赖引用，因此保留代码，但继续受开关、质量门禁和降级规则
+仍被运行时工具或依赖引用，所以保留代码，但继续受开关、质量检查和降级规则约束
 约束。
 
 | 模块 | 实验内容 | 结果或状态 |
@@ -425,58 +425,58 @@ sha256: 0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd
 | `trajectory_repair.py`（不随仓库分发） | 缺口线性补点、median 平滑、轨迹质量评分 | 仅用于消融；无证据的线性补点可能制造假结构 |
 | `centerline_tracer.py`（不随仓库分发） | 中心线路径和实例分配实验 | 多个验证方案未带来稳定 LR 收益，未晋升为生产路径 |
 | `centerline_model.py`、`embedding_model.py` | 共享中心线和 embedding 网络定义 | 作为 `precision_engine` 的运行时依赖保留；不能把模型定义等同于已验证精度 |
-| `foreground_engine.py`、`precision_engine.py` | 前景微调、seed hysteresis、embedding 候选和严格 CUDA 容量控制 | 被受保护混合链或公开 precision 工具调用；必须遵守 K、墨迹、坐标和复核门禁 |
-| 陡直缺口补密 | 只在同色/同前景证据可连接时补点 | A/B 中 Mean IoU 和 LR@0.6 提升，但 LR@0.7 小幅回退，且未超过锁定基线，因此默认关闭，仅允许环境变量显式实验 |
+| `foreground_engine.py`、`precision_engine.py` | 前景微调、seed hysteresis、embedding 候选和严格 CUDA 容量控制 | 被受保护的混合链或公开 precision 工具调用；必须遵守 K、墨迹、坐标和复核条件 |
+| 陡直缺口补密 | 只在同色/同前景证据可连接时补点 | A/B 中 Mean IoU 和 LR@0.6 提升，但 LR@0.7 小幅下降，也没超过锁定的基线，所以默认关闭，只允许通过环境变量开启实验 |
 
 ## 5. 当前最有代表性的固定结果
 
-这些数字来自不同阶段和不同协议，必须连同口径阅读。
+这些数字来自不同阶段和不同测试方法，要连同前提一起看。
 
 | 项目 | 结果 | 正确解读 |
 | --- | --- | --- |
-| 双 OCR 选择器 | x-real `20/20`，full-real `3/20` | 解决多数 x 轴恢复，不等于 y 轴完整 |
+| 双 OCR 选择器 | x-real `20/20`，full-real `3/20` | 解决了多数 x 轴恢复，但不代表 y 轴完整 |
 | Raster 坐标修正 | LR@0.5 `38.50% -> 45.75%` | 单模块固定验证集收益 |
 | 绘图区救援 | 恢复 `29/29`，hybrid `39.81% -> 41.33%` | 收益来自恢复此前无法提取的面板 |
-| VLM 曲线计数 | exact K `21% -> 94%`，双模型约 `94%–96%` | 项目 Test 集口径，不能代替实例轨迹质量 |
-| Ink-support router | panel LR@0.5 `48.17% -> 49.28%`；curve-weighted `53.69% -> 54.19%` | 锁定 Hold、严格门禁、仅少量切换 |
-| Hold90 冷启动自动 K | exact K `55/90 = 61.11%`，MAE `0.6000`；`cold_cache_verified=true` | 与 oracle-K 分 Namespace 独立运行；不能与结构指标拼成单一准确率 |
-| Hold90 当前候选 oracle-K 结构 | panel LR@0.5/0.6/0.7 = `69.72% / 49.57% / 24.52%`，curve-weighted = `71.92% / 52.22% / 29.06%`；mean IoU `56.21%` | 仅 curve-weighted LR@0.5 高于 v92；panel LR、LR@0.6/0.7 和 mean IoU 均回退，因此整体不晋升 |
-| Test100 | `100/100` valid、0 errors、ok `66`、degraded `34`、K match `95/100`、family `94/100`、real-x `98/100` | 可验证运行健壮性；该集合没有像素轨迹 GT，不能报告 LR/IoU |
+| VLM 曲线计数 | exact K `21% -> 94%`，双模型约 `94%–96%` | 项目 Test 集结果，不能代替实例轨迹质量 |
+| Ink-support router | panel LR@0.5 `48.17% -> 49.28%`；curve-weighted `53.69% -> 54.19%` | 锁定 Hold、严格检查、只切换了少量样本 |
+| Hold90 冷启动自动 K | exact K `55/90 = 61.11%`，MAE `0.6000`；`cold_cache_verified=true` | 与 oracle-K 分 Namespace 独立运行；不能和结构指标拼成一个准确率 |
+| Hold90 当前候选 oracle-K 结构 | panel LR@0.5/0.6/0.7 = `69.72% / 49.57% / 24.52%`，curve-weighted = `71.92% / 52.22% / 29.06%`；mean IoU `56.21%` | 只有 curve-weighted LR@0.5 高于 v92；panel LR、LR@0.6/0.7 和 mean IoU 都下降，所以整体不晋升 |
+| Test100 | `100/100` valid、0 errors、ok `66`、degraded `34`、K 匹配 `95/100`、图型 `94/100`、真实 x 轴 `98/100` | 能验证运行稳定性；该集合没有像素轨迹 GT，不能报 LR/IoU |
 | 官方风格本地混合链 | 小样本 LR@0.5 约 `10%` | 远低于当前替代 hybrid，未替换生产链 |
 
-## 6. 仍然存在的问题
+## 6. 还没解决的问题
 
-### P0：直接影响科研结果可信度
+### P0：直接影响结果能不能信
 
-1. **同色、相切、交叉和长遮挡没有彻底解决。** 图像中有多处几何上自洽的连接方式时，仅凭像素无法唯一确定曲线身份。
-2. **自动 K 与图例绑定仍非 100%。** Test100 仍有 5 张 K 不一致、6 张图型不一致；图例角色和曲线身份可能需要人工确认。
-3. **真实坐标覆盖不完整。** 常见结果是 `x_real_y_pixel`，不能从 y 像素值直接报告绝对强度、积分面积或元素含量。
-4. **当前 GPU 节点存在显存完整性故障。** 探针失败后必须保持 VLM 降级；换节点或修复驱动/硬件前不能宣称完整视觉链路稳定。
+1. **同色、相切、交叉和长遮挡没有彻底解决。** 一张图里有多处都说得通的连接方式时，光看像素无法唯一确定哪条线是哪条。
+2. **自动 K 和图例绑定还不是 100%。** Test100 里仍有 5 张 K 不一致、6 张图型不一致；图例角色和曲线身份可能需要人工确认。
+3. **真实坐标覆盖不完整。** 常见结果是 `x_real_y_pixel`，不能拿 y 像素值直接报绝对强度、积分面积或元素含量。
+4. **当前 GPU 节点存在显存完整性故障。** 探针失败后必须保持 VLM 降级；换节点或修好驱动/硬件前，不能说完整视觉链路是稳定的。
 
-### P1：影响可维护性和可复现性
+### P1：影响维护和复现
 
-1. `lite_engine.py` 和 `mcp_servers/matcurvs_tool.py` 过大，规则与路由耦合；修改一个结构规则容易触发意外回归。
-2. 配置模板与代码内 fallback 默认值不完全一致，例如 `use_postprocess`、`instance_router_enabled` 和 `official_hybrid_enabled`。部署时应显式配置，不依赖隐式 fallback。
-3. 若干研究脚本和文档仍含开发机默认路径；干净的部署环境必须通过配置或环境变量覆盖。
-4. 部分实验规则在固定 Hold 上未触发。审计结果中的 `0` 是“没有进入该路由”或“没有触发”，不能写成“验证有效”。
-5. 缓存会显著缩短重复请求时间。验收准确率和首次延迟必须使用严格冷缓存；热命中只能说明重复调用体验。
+1. `lite_engine.py` 和 `mcp_servers/matcurvs_tool.py` 太大，规则和路由混在一起；改一个结构规则容易引起意外回归。
+2. 配置模板和代码里的默认值不完全一致，例如 `use_postprocess`、`instance_router_enabled` 和 `official_hybrid_enabled`。部署时应写明配置，不要依赖隐藏的默认值。
+3. 一些研究脚本和文档里还留着开发机路径；干净环境部署时必须用配置或环境变量覆盖。
+4. 部分实验规则在固定 Hold 上没有触发。审计结果里的 `0` 表示“没走到这条路由”或“没触发”，不能写成“验证有效”。
+5. 缓存能明显缩短重复请求的时间。验收准确率和首次延迟必须用冷缓存；热缓存只能说明重复调用时的体验。
 
-### P2：产品与研究能力边界
+### P2：产品和研究能力范围
 
-1. 官方 foreground/subfigure checkpoint、raw40k 数据和完整官方复现仍缺失。
-2. 本地文献默认是静态快照，不是实时数据库；RAG 结果必须区分本地证据、在线来源和通用模型知识。
-3. 图谱解析只能给出图中可见信息。Rwp/GOF、相含量、价态面积比、绝对强度等需要原始数据、完整精修输出或额外实验条件。
+1. 官方 foreground/subfigure checkpoint、raw40k 数据和完整的官方复现仍然缺少。
+2. 本地文献默认是静态快照，不是实时数据库；检索结果要区分本地证据、在线来源和模型通用知识。
+3. 图谱解析只能给出图中看得见的信息。Rwp/GOF、相含量、价态面积比、绝对强度等需要原始数据、完整精修输出或额外实验条件。
 
-## 7. 变更和回归原则
+## 7. 改动和回归的约定
 
-1. 新的通用规则必须说明触发条件、失败样例、扫描范围和关闭开关，不能按文件名或样本 hash 特判。
-2. 只有同时改善主指标且不让预先定义的核心指标回退，才允许默认启用。
-3. 实验规则用环境变量显式开启；缓存指纹必须包含规则开关、版本、源码指纹、checkpoint 和配置。
+1. 新的通用规则要写清触发条件、失败样例、扫描范围和关闭开关，不能按文件名或样本 hash 特判。
+2. 只有主指标改善，且预先定好的核心指标没有下降时，才允许默认启用。
+3. 实验规则用环境变量明确开启；缓存指纹要包含规则开关、版本、源码指纹、checkpoint 和配置。
 4. 上游代码修改必须保留 diff 和故障复现；项目适配继续放在 `matcurvs_patch/`。
-5. Test 集不用于调参；调参使用 train/validation，最终只在锁定 Hold 做一次门禁。
-6. 任何模型或规则结果都必须保留来源、坐标空间、置信度、降级/复核原因。
+5. Test 集不用于调参；调参用 train/validation，最终只在锁定的 Hold 上做一次检查。
+6. 任何模型或规则结果都要保留来源、坐标空间、置信度、降级或复核原因。
 
-## 8. 快速核对命令
+## 8. 快速检查命令
 
 ```bash
 python -m pytest agent/tests/test_matcurvs_p0_contracts.py \
@@ -492,4 +492,4 @@ python scripts/check_gpu_memory_integrity.py --json
 python scripts/check_agent_readiness.py
 ```
 
-`scripts/check_gpu_memory_integrity.py` 只能证明当前启动周期和当前显存的回环结果；`/ready` 中的模型文件存在也不等于 GPU 可安全推理。
+`scripts/check_gpu_memory_integrity.py` 只能说明当前启动周期和当前显存的读写检查结果；`/ready` 里模型文件存在，也不代表 GPU 可以安全推理。

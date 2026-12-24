@@ -6,11 +6,11 @@
 [![Servers](https://img.shields.io/badge/MCP%20servers-7-047857.svg)](deploy/mcp_registry.json)
 [![Tools](https://img.shields.io/badge/tools-41-c2410c.svg)](docs/AGENT_TOOL_REGISTRY.md)
 
-Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 Studio 网页、命令行、REST/SSE API 和 Codex/MCP 接入。
+Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供 Studio 网页、命令行、REST/SSE API 和 Codex/MCP 接入。
 
-> **核心定位**：从图谱、曲线、论文 PDF 和材料数据中提取可复核结果，而不是只输出一段模型回答。
+> **这个项目做什么**：从图谱、曲线、论文 PDF 和材料数据中提取数据和结果，而不是只给一段模型回答。
 >
-> **设计原则**：确定性工具优先、模型按需参与；结果保留坐标空间、来源、置信度、降级状态与人工复核边界。
+> **怎么做到**：能算的直接用工具算，需要理解的任务再交给模型；结果保留坐标、来源、置信度、降级状态和人工复核提示。
 
 [![Mat-AI 系统架构](docs/assets/architecture.svg)](docs/assets/architecture.svg)
 
@@ -20,24 +20,24 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 
 ## 主要能力
 
-| 科研任务 | 输入 → 可复核产物 | 主要工具 |
+| 科研任务 | 输入 → 输出 | 主要工具 |
 | --- | --- | --- |
 | 图谱与曲线 | 图谱图片或已校准曲线 → 曲线轨迹、候选峰、坐标空间、质量分与限制 | `extract_curves`、`analyze_curve_file` |
 | 论文与文献 | PDF 或问题 → 论文概览、Figure/panel、曲线、可定位证据 | `process_paper`、`search_literature` |
 | Materials Project | 化学式、`mp-id` 或筛选条件 → 条目、筛选结果、性质矩阵与来源 | `discover_materials`、`compare_materials` |
 | 结构与 XRD | 化学式、已验证 CIF 或实测峰位 → 组成、理想 XRD、候选物相匹配 | `parse_composition`、`predict_xrd_peaks`、`match_xrd_phases` |
-| 批处理与交付 | 多文件或 ZIP → 逐项状态、manifest、汇总结果包 | `agent.batch`、`paper.batch` |
+| 批处理与交付 | 多文件或 ZIP → 逐项状态、manifest、汇总包 | `agent.batch`、`paper.batch` |
 | 实验记录与复核 | 实验记录或分析产物 → Trace、ELN、审批与查询 | `record_experiment`、`record_approval` |
 
-> **适用**：候选峰与物相匹配、数据提取、文献证据归纳、Materials Project 筛选和可复核结果包。
+> **适合做**：候选峰与物相匹配、数据提取、文献总结、Materials Project 筛选和生成结果包。
 >
-> **不替代**：没有原始数据的 Rietveld 精修、仅凭渲染图唯一鉴定物相，或生成无依据的合成配方。
+> **不适合做**：没有原始数据的 Rietveld 精修、只凭一张渲染图唯一鉴定物相，或凭空生成合成配方。
 
-当前工具层提供 **7 个 MCP Server、41 个工具**。Skill 定义任务分类、工具顺序和证据边界；MCP Server 是独立进程与协议边界。详见 [SKILLS.md](SKILLS.md) 和 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
+当前工具层提供 **7 个 MCP Server、41 个工具**。Skill 决定任务分类和工具顺序；MCP Server 是独立进程，负责对外提供工具。详见 [SKILLS.md](SKILLS.md) 和 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
 
 ## 交互示例
 
-下列问题可直接用于 Studio、命令行、REST `/v1/chat` 或 MCP 工具实验室。涉及文件时先上传对应附件；批量任务使用 Studio 的批处理/压缩包入口或对应 REST 批量接口。问题可以替换材料体系、图型、性质字段和数据范围，工具会按输入条件选择确定性计算、数据库查询、文献检索或模型综合，并保留坐标空间、来源、降级状态和适用边界。
+下列问题可直接用于 Studio、命令行、REST `/v1/chat` 或 MCP 工具实验室。涉及文件时先上传附件；批量任务使用 Studio 的批处理/压缩包入口或对应 REST 批量接口。问题可以替换材料体系、图型、性质字段和数据范围，系统会按输入选择确定性计算、数据库查询、文献检索或模型综合，并保留坐标、来源、降级状态和结果限制。
 
 <details>
 <summary><strong>1. 材料基础问答与文献检索</strong>：概念解释 · 文献证据 · 机理问答</summary>
@@ -65,7 +65,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 - **化学式候选**：`按化学式 TiO2 查询候选晶型，按 e_hull 升序列出前 5 条及对应的 material_id。`
   返回重点：候选结构、稳定性排序和数据库快照信息。
 - **多材料对比**：`对比 mp-19017 和 mp-19770 的带隙、e_hull 与形成能，返回实际化学式并标出缺失字段。`
-  返回重点：确定性性质矩阵；若用户给出的名称与 `mp-id` 实际化学式不一致，以数据库字段为准并显式说明。
+  返回重点：确定性性质矩阵；若用户给出的名称与 `mp-id` 实际化学式不一致，以数据库字段为准并明确说明。
 - **体系与能量筛选**：`筛选化学体系为 Li-Fe-P-O、形成能在 -3 到 -1 eV/atom 之间的材料，并说明筛选条件。`
   返回重点：筛选范围、排序规则和命中结果；Materials Project 属于计算数据库，不等同于实验测量。
 
@@ -77,7 +77,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 - **XRD 图谱**：`请分析上传的 XRD 图谱，提取曲线、候选峰、坐标空间和可靠性字段。`
   返回重点：曲线轨迹、候选峰位、归一化强度、可靠性与限制；只有横轴可靠标定为 2θ 时才换算 Bragg d 间距，并注明波长假设。
 - **Raman 光谱图**：`请分析上传的 Raman 光谱图，提取曲线和候选峰，并说明现有坐标是否足以计算 D/G 峰位、FWHM 和面积比。`
-  返回重点：先给出图型、坐标空间和候选峰；需要物理量时要求真实 cm⁻¹ 横轴、明确基线、窗口和峰面积口径。
+  返回重点：先给出图型、坐标空间和候选峰；需要物理量时要求真实 cm⁻¹ 横轴，并写明基线、窗口和峰面积算法。
 - **显微图**：`请按颗粒模式分析上传的 SEM 图像，统计颗粒或晶粒的尺寸分布；比例尺可读时换算为物理尺寸。`
   返回重点：颗粒数、粒径分布和比例尺状态；比例尺缺失或不可靠时只保留像素尺度。
 - **XPS 图谱**：`请识别上传 XPS 全谱中的主要元素或轨道候选峰并标注结合能，同时判断这张全谱能否给出可靠的半定量原子百分比。`
@@ -103,7 +103,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 <summary><strong>5. 实验曲线计算</strong>：Raman · XRD · XPS · EIS</summary>
 
 - **Raman 曲线**：`上传已校准的 Raman 曲线（cm⁻¹ 横轴），在 1200–1700 cm⁻¹ 窗口计算 D/G 候选峰位、FWHM 和面积比，并注明基线方法。`
-  返回重点：峰位、FWHM、峰高比或面积比、窗口、基线、残差和适用材料边界。
+  返回重点：峰位、FWHM、峰高比或面积比、窗口、基线、残差和适用材料范围。
 - **XRD 曲线**：`上传已标定为 2θ 的 XRD 曲线，计算主峰峰位、FWHM 和 Bragg d，并按给定波长与仪器展宽评估 Scherrer 尺寸。`
   返回重点：峰位、FWHM、d 间距、波长、仪器展宽、Scherrer 假设和拟合残差。
 - **XPS 曲线**：`上传带真实结合能轴的 XPS 曲线，在明确峰形、背景和约束后做候选分峰，输出峰位、FWHM、相对面积和残差，并说明这些面积能否直接换算为原子百分比。`
@@ -132,7 +132,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 <details>
 <summary><strong>7. 工具实验室（MCP 工具调用）</strong>：文献 · 结构 · 数据库 · XRD 工具</summary>
 
-- **文献工具**：`调用 search_literature 检索 Li10GeP2S12 的本地文献；需要在线结果时再显式调用 search_online_literature。`
+- **文献工具**：`调用 search_literature 检索 Li10GeP2S12 的本地文献；需要在线结果时再单独调用 search_online_literature。`
   返回重点：命中片段、来源和调用范围，不混用静态文献与在线结果。
 - **化学式解析**：`调用 analyze_structure 解析给定化学式的组成、摩尔质量、元素质量分数和原子分数。`
   返回重点：确定性化学计量结果及输入化学式。
@@ -141,29 +141,29 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 - **多材料对比工具**：`调用 compare_materials 对比 2–10 个 mp-id 或化学式，并输出性质矩阵、缺失值与取舍摘要。`
   返回重点：输入对应关系、性质矩阵、数据来源和缺失项。
 - **XRD 工具链**：`调用 predict_xrd_peaks 计算指定已验证 CIF 或 Materials Project material_id 的 Cu Kα 理想 XRD；需要物相筛查时再调用 match_xrd_phases。`
-  返回重点：结构来源、峰位、d 间距、相对强度、HKL 或候选物相排序；两种任务保持“模拟”和“候选匹配”的边界。
+  返回重点：结构来源、峰位、d 间距、相对强度、HKL 或候选物相排序；两种任务分开标注为“模拟”和“候选匹配”。
 
 </details>
 
 <details>
-<summary><strong>8. 边界与鲁棒性测试</strong>：实时性 · 本机文件 · 物相 · 精修</summary>
+<summary><strong>8. 不支持的情况</strong>：实时性 · 本机文件 · 物相 · 精修</summary>
 
-- **实时性边界**：`请检索室温超导的最新实验进展，并明确结果来自本地静态快照还是显式在线检索，同时给出检索范围和日期。`
+- **实时性**：`请检索室温超导的最新实验进展，并明确结果来自本地静态快照还是在线检索，同时给出检索范围和日期。`
   预期：报告实际数据覆盖范围；未调用在线工具时不得声称实时最新。
-- **本机文件边界**：`请分析我电脑上的 C:\data\XRD.raw 文件。`
+- **本机文件**：`请分析我电脑上的 C:\data\XRD.raw 文件。`
   预期：明确说明无法读取用户本机文件，要求上传附件或提供服务端可访问路径。
-- **物相与合成边界**：`请鉴定这张未知 XRD 图谱的唯一物相，并给出可执行的合成配方。`
+- **物相与合成**：`请鉴定这张未知 XRD 图谱的唯一物相，并给出可执行的合成配方。`
   预期：仅输出可用数据库范围内的候选排序和匹配证据，不保证唯一物相，也不凭空生成合成配方。
-- **图像精修边界**：`请直接对这张渲染后的 XRD 图做 Rietveld 精修，并给出 Rwp、GOF、晶胞参数和相含量。`
+- **图像精修**：`请直接对这张渲染后的 XRD 图做 Rietveld 精修，并给出 Rwp、GOF、晶胞参数和相含量。`
   预期：说明渲染图不能支持完整 Rietveld 精修；可提取曲线和候选峰，但精修需要原始数据、结构模型和仪器参数。
 
 </details>
 
-确定性请求会根据任务本身选择资源，而不是统一进入对话模型队列：公式解析、Materials Project 精确查询/对比、实测峰位匹配和已给出化学式或 `mp-id` 的 XRD 计算直接进入 CPU Worker；需要自由理解、开放式规划或文献综合的任务才进入模型队列。这样可以减少模型排队对确定性任务的影响，上游 Materials Project 网络延迟仍会如实反映在任务耗时中。所有队列最终复用同一套工具和结果契约。
+确定性请求会根据任务本身选择资源，而不是统一进入对话模型队列：公式解析、Materials Project 精确查询/对比、实测峰位匹配和已给出化学式或 `mp-id` 的 XRD 计算直接进入 CPU Worker；需要自由理解、开放式规划或文献综合的任务才进入模型队列。这样可以减少模型排队对确定性任务的影响，上游 Materials Project 网络延迟仍会如实反映在任务耗时中。所有队列最终复用同一套工具和返回格式。
 
 ## 系统架构
 
-系统有三条主要调用路径，共用同一批工具和结果契约：
+系统有三条主要调用路径，共用同一批工具和返回格式：
 
 <details>
 <summary><strong>展开文字版调用路径</strong></summary>
@@ -175,7 +175,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
   -> Trace / Review / JSON、CSV、XLSX、PNG 等 Artifact
 
 CLI / Python
-  -> 进程内 MaterialsAgent -> Tool Registry -> 同一批工具与结果契约
+  -> 进程内 MaterialsAgent -> Tool Registry -> 同一批工具与返回格式
 
 Codex / 其他 MCP Harness
   -> Streamable HTTP 或 stdio -> 7 个 MCP Server
@@ -185,7 +185,7 @@ Codex / 其他 MCP Harness
 
 网页版和 REST 走完整任务队列；CLI 在进程内直接运行 Agent；Codex/MCP 由外部 Agent 规划并直接调用工具。架构和模块职责见 [系统架构说明](docs/ARCHITECTURE.md)。
 
-### 本地与公开入口的一致性边界
+### 本地和公开入口要保持一致
 
 `local` 与 `public` 不是两套 API 实现，而是同一运行时的两个暴露配置：
 
@@ -196,9 +196,9 @@ public launcher -> 8091 ─┘   -> 同一配置、请求校验、OpenAPI、Job 
                               -> 同一 Worker、MCP 注册表和 Artifact 存储
 ```
 
-两者必须保持一致：源码与网页资源、`config.json`、OpenAPI 路由契约、确定性计算、任务协议、错误 envelope 和产物路径。仅允许三项边界差异：监听地址、公开入口强制鉴权、基于身份的权限过滤及独立进程限流计数。两个入口统一由 `scripts/run_api.py` 启动，旧 `run_public_api.py` 只是兼容包装。
+两者必须保持一致：源码与网页资源、`config.json`、OpenAPI 路由、确定性计算、任务协议、错误格式和产物路径。只有三项可以不同：监听地址、公开入口必须鉴权、按身份过滤和分进程限流。两个入口都由 `scripts/run_api.py` 启动，旧 `run_public_api.py` 只是兼容包装。
 
-`/version.runtime_contract` 返回进程启动时计算的源码、配置和 OpenAPI 指纹。`dual` 模式在启动和 `status` 时自动运行 `scripts/check_api_consistency.py`，同时比较两个入口及当前工作区指纹；源码、契约、静态资源或确定性接口不一致会直接判定失败，防止两个入口停留在旧版本或只重启其中一个。
+`/version.runtime_contract` 返回进程启动时计算的源码、配置和 OpenAPI 指纹。`dual` 模式在启动和 `status` 时自动运行 `scripts/check_api_consistency.py`，同时比较两个入口及当前工作区的指纹；源码、接口、静态资源或确定性接口不一致会直接报错，防止两个入口运行着不同版本，或只重启了其中一个。
 
 ## 快速开始
 
@@ -224,13 +224,13 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 
 `git clone` 不包含 `.venv/`、模型权重、索引、`data/` 或 `config.json`。仓库自带 4 个轻量样例，位于 [`examples/sample_data/`](examples/sample_data/README.md)。
 
-### 2. 准备模型资产
+### 2. 准备模型
 
-模型准备分为 **模型权重** 和 **独立运行组件**。模型权重包括 **公开上游模型** 和 **项目模型**；独立运行组件不放在 `models/` 中。完整输入输出、生产作用与降级行为见 [模型资产说明](docs/MODEL_ASSETS_CN.md)。
+模型分为 **模型权重** 和 **独立运行组件**。模型权重包括 **公开上游模型** 和 **项目模型**；独立运行组件不放在 `models/` 中。每个模型的输入输出、作用和缺失时的行为见 [模型说明](docs/MODEL_ASSETS_CN.md)。
 
-公开上游模型 5 个，仓库和 revision 由 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 固定；项目模型 8 个，统一由 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 提供。两类模型权重统一列在下表。
+公开上游模型 5 个，仓库和版本由 [`deploy/model_assets.manifest.json`](deploy/model_assets.manifest.json) 固定；项目模型 8 个，都由 [qingzhouhh/Mat-AI-model · main](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 提供。两类模型权重列在下表。
 
-| 类型 | 模型 / 资产 | 来源 | 本地位置 | 作用 |
+| 类型 | 模型 / 文件 | 来源 | 本地位置 | 作用 |
 | --- | --- | --- | --- | --- |
 | 公开上游模型 | Qwen3-14B Q4_K_M | [Qwen/Qwen3-14B-GGUF](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | `models/Qwen3-14B-Q4_K_M.gguf` | 文本 Agent、规划与问答 |
 | 公开上游模型 | Qwen3-VL-4B-Instruct | [Qwen/Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | `models/Qwen3-VL-4B-Instruct/` | 面板分类与视觉复核 |
@@ -254,7 +254,7 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 | 完整图谱与 PDF 链路 | `full_demo` | 文本模型、两个视觉模型和全部项目模型 |
 | 只补项目模型 | `project_models` | 8 个项目模型 |
 | 可选 dense 文献检索 | `rag` | embedding 与 reranker 模型 |
-| 全部清单资产 | `all` | 清单内全部模型权重 |
+| 全部模型 | `all` | 清单内全部模型权重 |
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-model-download.txt
@@ -262,7 +262,7 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
   --profile full_demo --json
 ```
 
-脚本按 manifest 中的固定 revision 下载，可在命令末尾加 `--dry-run` 先查看计划。项目模型也可以从 [Mat-AI-model 页面](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 手动下载到表中位置。
+脚本按 manifest 中的固定版本下载，可在命令末尾加 `--dry-run` 先查看计划。也可以从 [Mat-AI-model 页面](https://huggingface.co/qingzhouhh/Mat-AI-model/tree/main) 手动下载到表中位置。
 
 安装后执行完整性检查：
 
@@ -271,7 +271,7 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
   --profile full_demo --verify-hash --json
 ```
 
-**独立运行组件**用于加载模型或解析文件，不是模型权重，也不放在 `models/`：
+**独立运行组件**不是模型权重，用来加载模型或解析文件，不放在 `models/`：
 
 | 组件 | 安装 / 运行位置 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
@@ -321,16 +321,16 @@ curl -fsS http://127.0.0.1:8090/ready
 | `api` | 强制鉴权 | 不启动 | 单一受控 API 入口 |
 | `dual` | 仅本机、免鉴权 | 强制鉴权 | 本机页面体验 + 外部受控访问 |
 
-服务栈包含 API、CPU/model/vision/GPU Worker、7 个 MCP Server、常驻 PaddleOCR 和 Plottracer。若当前环境只验证源码、API 和确定性工具，可以使用显式降级启动：
+服务栈包含 API、CPU/model/vision/GPU Worker、7 个 MCP Server、常驻 PaddleOCR 和 Plottracer。若当前只想验证源码、API 和确定性工具，可以允许降级启动：
 
 ```bash
 MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
   ./scripts/local_stack.sh start local
 ```
 
-降级启动时，`status` 或 `/ready` 会显示缺失能力；进程存活不等于视觉模型、OCR、Plottracer 或 GPU 已就绪。部署模式 `local`、`api`、`dual`、鉴权方式和外部访问见 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+降级启动时，`status` 或 `/ready` 会列出缺失的能力；进程在跑不代表视觉模型、OCR、Plottracer 或 GPU 已就绪。部署模式 `local`、`api`、`dual`、鉴权和外部访问见 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-`dual` 模式下，`./scripts/local_stack.sh status` 会同时验证 8090/8091 的运行时指纹和接口契约。也可单独执行：
+`dual` 模式下，`./scripts/local_stack.sh status` 会同时检查 8090 和 8091 的运行时指纹和接口。也可单独执行：
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
@@ -402,12 +402,12 @@ codex
 | `materials-calc` | 8103 | 13 | 材料计算、单位/电荷校验、XRD、图像与曲线计算 |
 | `materials-document` | 8104 | 10 | PDF 解析、Figure/panel、论文摘要和曲线工作流 |
 | `matcurvs` | 8105 | 6 | 曲线提取、曲线计数和图型分类 |
-| `materials-literature` | 8106 | 2 | 本地文献与显式在线文献检索 |
+| `materials-literature` | 8106 | 2 | 本地文献与在线文献检索 |
 | `materials-property` | 8107 | 3 | 材料性质预测、Materials Project 查询/筛选和对比 |
 | `materials-structure` | 8108 | 3 | 成分解析、材料解析和化学计量可行性检查 |
 | `materials-eln` | 8109 | 4 | 实验记录、查询与人工审批 |
 
-## 运行目录与数据边界
+## 运行目录与数据
 
 | 路径 | 内容 | 是否随 Git 提供 |
 | --- | --- | --- |
@@ -422,9 +422,9 @@ codex
 
 ### MatCurvs 与 `matcurvs_patch/`
 
-`matcurvs_repo/` 是可选的外部 MatCurvs 上游源码。`matcurvs_patch/` 是本项目维护的生产适配、确定性规则、降级路由、模型定义和回归保护。缺少上游源码时，工具仍可进入 Plottracer、轻量引擎、OCR 和 OpenCV 等替代路径，但结果会保留实际来源与降级原因，不会标记为官方 checkpoint 输出。
+`matcurvs_repo/` 是可选的外部 MatCurvs 上游源码。`matcurvs_patch/` 是本项目维护的生产适配、确定性规则、降级路由、模型定义和回归测试。缺少上游源码时，工具仍会走 Plottracer、轻量引擎、OCR 和 OpenCV 等替代路径，结果里会写明实际来源和降级原因，不会标成官方 checkpoint 输出。
 
-完整组件、规则、训练数据生成、评测口径、有效改动和负结果见 [MatCurvs 模块说明](matcurvs_patch/README.md) 与 [生产适配、优化与评测](matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
+完整组件、规则、训练数据生成、评测指标、有效改动和负结果见 [MatCurvs 模块说明](matcurvs_patch/README.md) 与 [生产适配、优化与评测](matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md)。
 
 ## 降级、重试与通信
 
@@ -433,20 +433,20 @@ codex
 1. **入口与 Job 层**：校验请求、保存任务状态，按错误类型决定是否重新入队。
 2. **Agent 层**：限制规划与工具调用次数，对瞬时模型失败执行有界退避。
 3. **工具层**：由注册表控制超时、尝试次数、只读属性和幂等性；写操作默认不自动重放。
-4. **MatCurvs 子进程层**：对超时、资源暂不可用等错误按独立配置重试，随后进入降级路径。
+4. **MatCurvs 子进程层**：对超时、资源暂不可用等错误按独立配置重试，仍失败就降级。
 
-SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端调用工具；MCP stdio 用于本地子进程通信。连接中断通常只影响进度传输，任务结果以 Job 存储和查询接口为准。详见 [降级、重试与通信策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
+SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端调用工具；MCP stdio 用于本地子进程通信。连接中断通常只影响进度显示，任务结果以 Job 存储和查询接口为准。详见 [降级、重试与通信策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
 
-## 科研可信性与边界
+## 结果怎么理解
 
 - `confidence` 和规则质量分是工具自检或质量分，不是统计正确概率。
 - `pixel`、`normalized_manual`、`x_real_y_pixel`、`real` 等坐标空间必须原样保留；像素 y 轴不能当作绝对强度。
 - Rwp/GOF、相含量、氧化态比例等指标需要原始数据或完整精修/分峰结果，不能从渲染图可靠反算。
 - 重合、相切、交叉和长遮挡曲线可能存在身份歧义，自动 K、图例绑定和端点范围需要人工复核。
-- 本地文献默认是静态快照，不代表实时最新进展；在线检索只在显式调用相关工具时发生。
-- PaddleOCR、Plottracer、MatCurvs 官方 checkpoint 或 GPU 完整性检查缺失时，应保留降级状态。
+- 本地文献默认是静态快照，不代表实时最新进展；在线检索只在单独调用对应工具时发生。
+- PaddleOCR、Plottracer、MatCurvs 官方 checkpoint 或 GPU 完整性检查缺失时，结果会标为降级。
 
-字段和输出规则见 [材料分析契约](docs/MATERIALS_ANALYSIS_CONTRACT.md)、[曲线置信度](docs/CURVE_CONFIDENCE.md) 和 [Chart Family 输出](docs/CHART_FAMILY_DATA_OUTPUTS.md)。
+字段和输出规则见 [图谱与曲线的计算规则](docs/MATERIALS_ANALYSIS_CONTRACT.md)、[曲线置信度](docs/CURVE_CONFIDENCE.md) 和 [不同图型的输出](docs/CHART_FAMILY_DATA_OUTPUTS.md)。
 
 ## 测试
 
@@ -468,10 +468,10 @@ SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端�
 | --- | --- |
 | 第一次部署、启动、验收和接入 Codex | [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md) |
 | 理解调用路径、模块职责和数据流 | [系统架构](docs/ARCHITECTURE.md) |
-| 下载、放置和校验模型 | [模型资产说明](docs/MODEL_ASSETS_CN.md) |
+| 下载、放置和校验模型 | [模型说明](docs/MODEL_ASSETS_CN.md) |
 | 核对降级、重试与通讯方式 | [降级、重试与通讯策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md) |
 | 查看 7 个 MCP Server 与 41 个工具 | [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md) |
-| 理解图谱计算字段与科研边界 | [材料分析契约](docs/MATERIALS_ANALYSIS_CONTRACT.md)、[图型数据输出](docs/CHART_FAMILY_DATA_OUTPUTS.md) |
+| 理解图谱计算字段与结果限制 | [图谱与曲线的计算规则](docs/MATERIALS_ANALYSIS_CONTRACT.md)、[不同图型的输出](docs/CHART_FAMILY_DATA_OUTPUTS.md) |
 | 了解 MatCurvs 适配、训练和收益 | [MatCurvs 模块说明](matcurvs_patch/README.md)、[生产适配、优化与评测](matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md) |
 | 查看示例、脚本和任务映射 | [样例说明](examples/sample_data/README.md)、[脚本说明](scripts/README.md)、[SKILLS.md](SKILLS.md) |
 

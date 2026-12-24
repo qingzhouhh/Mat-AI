@@ -1,21 +1,15 @@
-# Docker Compose 部署说明
+# Docker Compose 说明
 
-本目录提供容器化迁移骨架，用于验证服务边界与前后的接口兼容性。它不是完整视觉资产的
-单命令安装包；首次本机部署优先使用根目录的
-[`docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md`](../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
-和 `scripts/local_stack.sh`。
+这里的 Compose 配置用于测试容器化部署和接口兼容性，不是安装完整视觉能力的单条命令。第一次在本机部署，优先使用 [部署指南](../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md) 和 `scripts/local_stack.sh`。
 
 当前 Compose 骨架包含：
 
 - `agent-api`；
 - `agent-worker-cpu`、`agent-worker-model`、`agent-worker-vision`、`agent-worker-gpu`；
 - `materials-calc`、`materials-document`、`matcurvs` 等 Streamable HTTP MCP 服务；
-- 可选的 PostgreSQL、Redis 和 MinIO profile。
+- 可选的 PostgreSQL、Redis 和 MinIO。
 
-宿主机部署脚本已经按四类资源 Worker 启动，并把 MCP、OCR 和 Plottracer 作为共享常驻进程。
-其中 `materials-literature` 和 `matcurvs` 默认 shared-only，避免 Worker 在进程内重复加载
-模型。当前任务库仍使用 SQLite，Artifact 仍使用本地内容寻址文件系统；PostgreSQL、Redis
-和 MinIO 只在迁移配置中使用，不会被自动替换为当前实现。
+宿主机部署脚本会启动四类 Worker，并把 MCP、OCR 和 Plottracer 作为共享常驻进程。其中 `materials-literature` 和 `matcurvs` 默认只作为共享服务，避免每个 Worker 重复加载模型。当前任务仍保存在 SQLite，结果文件仍放在本地；PostgreSQL、Redis 和 MinIO 只用于后续迁移测试，不会自动接管现有实现。
 
 检查 YAML：
 
