@@ -7,7 +7,7 @@ import pytest
 from pymatgen.core import Lattice, Structure
 
 import agent.materials_project as mp
-from agent.core import MaterialsAgent
+from agent.core import MaterialsAgent, _compact_structured_tool_result
 from agent.materials_project_route import (
     format_materials_project_answer,
     plan_materials_project_request,
@@ -622,6 +622,117 @@ def test_materials_project_router_does_not_route_retired_vacancy_requests(
     question: str,
 ) -> None:
     assert plan_materials_project_request(question) is None
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "mp-19017的带隙",
+        "mp-19017带隙是多少",
+    ],
+)
+def test_materials_project_router_accepts_mp_id_adjacent_to_chinese(
+    question: str,
+) -> None:
+    assert plan_materials_project_request(question) == {
+        "tool": "discover_materials",
+        "args": {"material_id": "mp-19017"},
+    }
+
+
+def test_compact_tool_evidence_preserves_nested_profile_scalars() -> None:
+    result = {
+        "verbose_metadata": ["metadata"] * 80,
+        "profile": {
+            "material_id": "mp-19017",
+            "formula": "LiFePO4",
+            "band_gap_eV": 3.9224,
+            "energy_above_hull_eV_per_atom": 0.0,
+        },
+    }
+    compact = json.loads(_compact_structured_tool_result(
+        result,
+        question="mp-19017的带隙",
+        max_chars=500,
+    ))
+    assert compact["profile.band_gap_eV"] == 3.9224
+    assert compact["profile.formula"] == "LiFePO4"
+
+
+def test_final_answer_keeps_nested_mp_profile_in_model_evidence(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    agent = MaterialsAgent.__new__(MaterialsAgent)
+    agent.temperature = 0.2
+    agent.think = False
+    captured: dict[str, object] = {}
+
+    def fake_chat(messages, **kwargs):
+        captured["messages"] = messages
+        return "LiFePO4 的带隙为 3.9224 eV。[来源: discover_materials]"
+
+    monkeypatch.setattr(agent, "_chat_with_retry", fake_chat)
+    evidence = [{
+        "tool": "discover_materials",
+        "result": {
+            "status": "ok",
+            "result": {
+                "verbose_metadata": ["metadata"] * 80,
+                "profile": {
+                    "material_id": "mp-19017",
+                    "formula": "LiFePO4",
+                    "band_gap_eV": 3.9224,
+                },
+            },
+        },
+    }]
+    agent._final_answer("mp-19017的带隙", evidence)
+    user_prompt = captured["messages"][1]["content"]
+    compact = json.loads(user_prompt.split("工具证据：\n", 1)[1])
+    structured = json.loads(compact[0]["evidence"])
+    assert structured["profile.band_gap_eV"] == 3.9224
+
+
+def test_agent_routes_chinese_adjacent_mp_id_to_deterministic_lookup() -> None:
+    agent = MaterialsAgent(_NoChat())
+    agent.trace_store = _Trace()
+    calls: list[dict[str, Any]] = []
+
+    def fake_discover(**kwargs):
+        calls.append(kwargs)
+        return {
+            "status": "ok",
+            "source": "materials_project_rest_v2",
+            "result": {
+                "mode": "lookup",
+                "profile": {
+                    "material_id": "mp-19017",
+                    "formula": "LiFePO4",
+                    "band_gap_eV": 3.9224,
+                    "energy_above_hull_eV_per_atom": 0.0,
+                    "formation_energy_per_atom_eV": -2.479896,
+                    "is_stable": True,
+                    "is_metal": False,
+                    "crystal_system": "Orthorhombic",
+                    "space_group_symbol": "Pnma",
+                    "space_group_number": 62,
+                    "density_g_cm3": 3.6831458,
+                },
+                "polymorphs": [],
+                "provenance": {
+                    "source": "materials_project_rest_v2",
+                    "api_version": "test",
+                    "cache_hit": False,
+                },
+            },
+        }
+
+    agent.register("discover_materials", fake_discover)
+    result = agent.run("mp-19017的带隙", answer_mode="auto")
+    assert calls == [{"material_id": "mp-19017"}]
+    assert "3.9224 eV" in result["answer"]
+    assert "[来源: discover_materials]" in result["answer"]
+    assert result["evidence"][0]["tool"] == "discover_materials"
 
 
 def test_agent_routes_mp_id_before_formula_parser_and_llm() -> None:

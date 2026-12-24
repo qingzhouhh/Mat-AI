@@ -289,6 +289,54 @@ def test_structured_calculation_is_not_forced_to_literature() -> None:
     assert MaterialsAgent._should_route_literature_directly(
         "解释Rietveld精修的基本原理"
     )
+    assert MaterialsAgent._should_route_literature_directly(
+        "梳理催化剂的常见体系、设计方法和典型材料。"
+    )
+
+
+def test_curated_overview_is_answered_without_model_generation() -> None:
+    class _NoModelClient(_Client):
+        def chat(self, messages, **kwargs):
+            raise AssertionError("curated overview must not call the model")
+
+    client = _NoModelClient()
+    agent = MaterialsAgent(client)
+    agent.trace_store = _TraceStore()
+
+    def _overview_search(query: str, top_k: int = 3):
+        return {
+            "results": [
+                {
+                    "source": "data/literature/materials-domain-overviews.md",
+                    "score": 0.99,
+                    "text": (
+                        "## 问：电池领域主要有哪些体系？\n\n"
+                        "答：常见体系包括锂离子电池、钠离子电池和固态电池；"
+                        "组成部件包括正极、负极、电解质和隔膜。"
+                    ),
+                },
+                {
+                    "source": "data/literature/materials-domain-overviews.md",
+                    "score": 0.90,
+                    "text": (
+                        "## 问：电池研究热点有哪些？\n\n"
+                        "答：常见研究方向包括高镍正极、硅基负极和固态电池。"
+                    ),
+                },
+            ],
+            "meta": {"retrieval_mode": "bm25_only"},
+        }
+
+    agent.register("search_literature", _overview_search)
+    result = agent.run(
+        "概述电池领域的主要体系、组成部件和常见研究方向。",
+        answer_mode="auto",
+    )
+    assert client.planner_calls == 0
+    assert client.answer_calls == 0
+    assert "锂离子电池" in result["answer"]
+    assert "常见研究方向" in result["answer"]
+    assert "[来源: materials-domain-overviews.md]" in result["answer"]
 
 
 def test_freshness_question_is_downgraded_to_static_knowledge_scope() -> None:

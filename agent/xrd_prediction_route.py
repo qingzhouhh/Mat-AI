@@ -31,7 +31,10 @@ _MP_SOURCE_RE = re.compile(
     r"mp\s*(?:数据库|资料库|库|数据源)|材料项目(?:数据库|资料库|库|数据源)?)",
     flags=re.IGNORECASE,
 )
-_MP_ID_RE = re.compile(r"\bmp-[A-Za-z0-9]+\b", flags=re.IGNORECASE)
+_MP_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9])mp-[A-Za-z0-9]+(?![A-Za-z0-9])",
+    flags=re.IGNORECASE,
+)
 _RADIATION_RE = re.compile(
     r"(?:Cu|Co|Mo|Cr|Fe|Ag|copper)\s*[- ]?\s*"
     r"(?:K|L)\s*[- ]?(?:α|β|alpha|beta|a|b|1|2)\b",

@@ -38,6 +38,12 @@ from agent.xrd_prediction_route import (
             "mp-19306",
         ),
         (
+            "用Materials Project模拟mp-19306的XRD",
+            None,
+            "materials_project",
+            "mp-19306",
+        ),
+        (
             "使用 Cu Kα 输出 SiO2 的 XRD",
             "SiO2",
             "local",
@@ -98,6 +104,7 @@ def test_xrd_plan_does_not_capture_knowledge_or_ambiguous_requests(
         "模拟 Fe3O4 的 XRD，明确使用 Materials Project。",
         "用 MP库查 Fe3O4 的 XRD 衍射峰",
         "用 Materials Project 模拟 mp-19306 的 XRD",
+        "用Materials Project模拟mp-19306的XRD",
         "输出SIO2 alpha-quartz的XRD",
         "使用 Cu Kα 模拟 Fe3O4 的 XRD",
     ],

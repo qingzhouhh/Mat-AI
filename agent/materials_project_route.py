@@ -12,6 +12,19 @@ import re
 from typing import Any
 
 
+# Materials Project IDs are ASCII tokens embedded in Chinese or English text.
+# Word boundaries do not work when the ID is followed directly by CJK text,
+# e.g. "mp-19017的带隙"; use explicit ASCII alphanumeric lookarounds instead.
+_MP_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9])mp-[A-Za-z0-9]+(?![A-Za-z0-9])",
+    flags=re.IGNORECASE,
+)
+_MP_ID_CONCEPT_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:mp|material)[-_\s]?ids?(?![A-Za-z0-9])",
+    flags=re.IGNORECASE,
+)
+
+
 def _current_text(question: str) -> str:
     return str(question or "").rsplit("当前问题：", 1)[-1].strip()
 
@@ -26,7 +39,7 @@ def _dedupe(values: list[str]) -> list[str]:
 
 def _mp_id_mentions(text: str) -> list[tuple[str, int, int]]:
     """Return canonical mp-id mentions with source spans."""
-    found = list(re.finditer(r"\bmp-[A-Za-z0-9]+\b", text, flags=re.IGNORECASE))
+    found = list(_MP_ID_RE.finditer(text))
     # `mp-id` 是 Materials Project 编号字段的概念名，不是真实材料 ID。
     # 真实 ID 至少含一个数字后缀（如 mp-149、mp-1020122）。
     concept_tokens = {"id", "material", "materials", "identifier", "code"}
@@ -43,11 +56,7 @@ def _mp_ids(text: str) -> list[str]:
 
 def _is_mp_id_concept_question(lowered: str) -> bool:
     """识别在询问 mp-id 概念而非查询具体材料的语句。"""
-    concept_patterns = (
-        r"\bmp[-_\s]?ids?\b",
-        r"\bmaterial[-_\s]?ids?\b",
-    )
-    if not any(re.search(pattern, lowered) for pattern in concept_patterns):
+    if not _MP_ID_CONCEPT_RE.search(lowered):
         return False
     definition_patterns = (
         "是什么",

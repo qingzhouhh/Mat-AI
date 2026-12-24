@@ -60,6 +60,25 @@ def test_entity_extraction_covers_formulas_quotes_and_spectral_labels() -> None:
     assert set(label.terms) == {"Si 2p", "Si2p"}
 
 
+def test_overview_framing_words_are_not_material_entities() -> None:
+    questions = (
+        "梳理催化剂的常见体系、设计方法和典型材料。",
+        "概述电池领域的主要体系、组成部件和常见研究方向。",
+    )
+    for question in questions:
+        entities = extract_query_entities(question)
+        assert not any(item.kind == "material" for item in entities), question
+        kept, grounding = ground_results(
+            question,
+            [{
+                "source": "materials-domain-overviews.md",
+                "text": "## 问：常见材料体系有哪些？\n\n答：这是领域概览。",
+            }],
+        )
+        assert len(kept) == 1, question
+        assert grounding["action"] == "no_named_entity", question
+
+
 def test_reference_chunk_does_not_attribute_person_to_local_document() -> None:
     reference_only = {
         "source": "paper.md",

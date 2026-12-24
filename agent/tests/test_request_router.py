@@ -99,6 +99,12 @@ def test_router_assigns_structured_material_requests_to_cpu() -> None:
     assert mp_compare["requires_model"] is False
     assert mp_compare["planned_tool"] == "compare_materials"
 
+    mp_lookup = route_request("mp-19017的带隙")
+    assert mp_lookup["route"] == "structured_materials_project"
+    assert mp_lookup["resource_class"] == "cpu"
+    assert mp_lookup["requires_model"] is False
+    assert mp_lookup["planned_tool"] == "discover_materials"
+
 
 def test_router_requires_attachment_for_explicit_image_analysis() -> None:
     for message in (

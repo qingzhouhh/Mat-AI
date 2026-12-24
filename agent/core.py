@@ -169,6 +169,139 @@ def _truncate_text(value: str, limit: int) -> str:
     return text[: max(0, limit - 1)].rstrip() + "…"
 
 
+_COMPACT_SKIP_SEQUENCE_KEYS = frozenset({
+    "points", "curve_points", "pixels", "coordinates", "x_real_y_pixel",
+    "reference_points", "samples", "embeddings", "image_b64", "base64",
+    "data_url",
+})
+_COMPACT_FIELD_ALIASES = (
+    ("band_gap", ("band_gap", "band gap", "bandgap", "带隙")),
+    ("energy_above_hull", ("energy_above_hull", "e_hull", "凸包")),
+    ("formation_energy", ("formation_energy", "形成能")),
+    ("density", ("density", "密度")),
+    ("volume", ("volume", "体积")),
+    ("crystal_system", ("crystal_system", "晶系", "晶体体系")),
+    ("space_group", ("space_group", "空间群")),
+    ("molar_mass", ("molar_mass", "摩尔质量")),
+    ("n_curves", ("n_curves", "曲线", "curve")),
+    ("confidence", ("confidence", "置信")),
+    ("coordinate_space", ("coordinate_space", "坐标空间")),
+)
+
+
+def _compact_structured_tool_result(
+    result: Any,
+    *,
+    question: str = "",
+    max_chars: int = 900,
+) -> str:
+    """Keep scalar tool evidence intact instead of truncating ``str(result)``.
+
+    Large tool results often put the useful numeric fields inside nested
+    dictionaries (for example ``profile.band_gap_eV``) after verbose metadata.
+    A raw string prefix therefore loses the exact value while still spending
+    most of the model context on irrelevant text.  This helper walks a bounded
+    number of nodes, flattens scalar leaves with their field path, prioritises
+    fields requested by the question, and only then applies the character cap.
+    """
+    if result is None:
+        return "{}"
+    if not isinstance(result, (dict, list)):
+        return _truncate_text(str(result), max_chars)
+
+    entries: list[tuple[str, Any, int]] = []
+    visited = 0
+    query_text = str(question or "").casefold()
+
+    def walk(value: Any, path: str, depth: int) -> None:
+        nonlocal visited
+        if visited >= 220 or depth > 5:
+            return
+        visited += 1
+        if isinstance(value, dict):
+            # Visit high-value containers before verbose arrays and metadata.
+            priority = {
+                "profile": 0,
+                "metrics": 0,
+                "values": 0,
+                "properties": 0,
+                "summary": 0,
+                "result": 0,
+                "calibration": 1,
+                "status": 1,
+                "source": 1,
+                "candidates": 2,
+                "matrix": 2,
+                "curves": 2,
+                "rows": 2,
+            }
+            ordered = sorted(
+                value.items(),
+                key=lambda item: priority.get(str(item[0]).lower(), 3),
+            )
+            for key, child in ordered:
+                key_text = str(key)
+                child_path = f"{path}.{key_text}" if path else key_text
+                walk(child, child_path, depth + 1)
+            return
+        if isinstance(value, list):
+            if not value:
+                return
+            leaf_key = path.rsplit(".", 1)[-1].casefold()
+            if leaf_key in _COMPACT_SKIP_SEQUENCE_KEYS:
+                return
+            if all(
+                isinstance(item, (str, int, float, bool)) or item is None
+                for item in value
+            ):
+                if len(value) <= 12:
+                    entries.append((path, value, len(entries)))
+                else:
+                    entries.append((path, value[:12] + ["…"], len(entries)))
+                return
+            for index, child in enumerate(value[:3]):
+                walk(child, f"{path}[{index}]", depth + 1)
+            return
+        if isinstance(value, str):
+            if max_chars > 0 and len(value) > 240:
+                value = _truncate_text(value, 240)
+        entries.append((path, value, len(entries)))
+
+    walk(result, "", 0)
+    if not entries:
+        return "{}"
+
+    def relevance(item: tuple[str, Any, int]) -> tuple[int, int, int]:
+        path, _, order = item
+        lowered = path.casefold()
+        leaf = lowered.rsplit(".", 1)[-1]
+        score = 0
+        if leaf in {
+            "status", "source", "answer", "message", "error", "value",
+        }:
+            score += 35
+        if "profile" in lowered or "metrics" in lowered:
+            score += 20
+        for canonical, aliases in _COMPACT_FIELD_ALIASES:
+            if canonical in lowered and any(
+                alias in query_text for alias in aliases
+            ):
+                score += 100
+        for token in re.findall(r"[a-z][a-z0-9_]{2,}", lowered):
+            if token in query_text:
+                score += 15
+        return (-score, order, len(path))
+
+    compact: dict[str, Any] = {}
+    for path, value, _ in sorted(entries, key=relevance):
+        compact[path] = value
+        encoded = json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
+        if len(encoded) > max_chars:
+            compact.pop(path, None)
+            break
+    return json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
+
+
 # ##20261210 qing.zhou [SIMPLIFY]
 # 工具清单只从 deploy/mcp_registry.json 动态注入，避免这里维护第二份过期列表。
 TOOL_DESCRIPTIONS = (
@@ -742,6 +875,111 @@ class MaterialsAgent:
             return "chart_answer"
         return "tool_explanation"
 
+    @staticmethod
+    def _direct_overview_answer(
+        question: str,
+        evidence: list[dict[str, Any]],
+    ) -> str | None:
+        """Answer curated domain-overview questions directly from local evidence.
+
+        Broad “体系、组成部件、研究方法、典型材料” questions are static taxonomy
+        questions, not free-form generation tasks.  When the first-ranked local
+        hit comes from the curated overview corpus, returning the matched
+        question/answer sections preserves the exact evidence and avoids a slow
+        14B rewrite that can add irrelevant details.
+        """
+        if MaterialsAgent._requires_freshness_check(question):
+            return None
+        request = MaterialsAgent._current_request_text(question)
+        overview_intents = (
+            "概述", "梳理", "总结", "归纳", "分类", "常见体系", "主要体系",
+            "组成部件", "主要组成", "研究方向", "研究热点", "设计方法",
+            "典型材料", "常见材料", "有哪些体系", "有哪些方法",
+        )
+        if not any(term in request.lower() for term in overview_intents):
+            return None
+        if not evidence or any(
+            not isinstance(item, dict)
+            or item.get("tool") != "search_literature"
+            for item in evidence
+        ):
+            return None
+
+        ranked: list[tuple[dict[str, Any], str]] = []
+        for item in evidence:
+            envelope = item.get("result") or {}
+            payload = (
+                envelope.get("result", envelope)
+                if isinstance(envelope, dict)
+                else {}
+            )
+            if not isinstance(payload, dict):
+                continue
+            for result in payload.get("results") or []:
+                if not isinstance(result, dict):
+                    continue
+                source_name = Path(str(result.get("source") or "")).name
+                ranked.append((result, source_name))
+        if not ranked:
+            return None
+
+        first, first_source = ranked[0]
+        if first_source != "materials-domain-overviews.md":
+            return None
+        first_text = str(first.get("text") or "")
+        if not re.search(r"##\s*问[：:].*?\n+\s*答[：:]", first_text, re.S):
+            return None
+
+        selected = [(first, first_source)]
+        try:
+            top_score = float(first.get("score") or 0.0)
+        except (TypeError, ValueError):
+            top_score = 0.0
+        for result, source_name in ranked[1:2]:
+            if source_name != first_source:
+                continue
+            try:
+                score = float(result.get("score") or 0.0)
+            except (TypeError, ValueError):
+                score = 0.0
+            # Two adjacent overview sections are useful when both remain close
+            # to the top reranker score (for example systems + research areas).
+            if top_score <= 0 or score >= top_score * 0.70:
+                selected.append((result, source_name))
+
+        parts: list[str] = []
+        for index, (result, _) in enumerate(selected):
+            text = str(result.get("text") or "").strip()
+            match = re.search(
+                r"##\s*问[：:]\s*([^\n]+)\s*\n+\s*答[：:]\s*(.+)",
+                text,
+                flags=re.S,
+            )
+            if match:
+                section_question = match.group(1).strip()
+                section_answer = match.group(2).strip()
+            else:
+                section_question = ""
+                section_answer = text
+            if not section_answer:
+                continue
+            if index == 0:
+                parts.append(section_answer)
+            elif section_question:
+                parts.append(
+                    f"补充（{section_question.rstrip('？?')}）：\n{section_answer}"
+                )
+            else:
+                parts.append(section_answer)
+        if not parts:
+            return None
+        source_name = selected[0][1]
+        return (
+            "以下内容来自本地静态材料领域概览：\n\n"
+            + "\n\n".join(parts) + "\n\n"
+            + f"[来源: {source_name}]"
+        )
+
     def _final_answer(
         self,
         question: str,
@@ -795,6 +1033,10 @@ class MaterialsAgent:
             )
             or missing_entities
         )
+        if not general_knowledge_fallback:
+            direct_overview = self._direct_overview_answer(question, evidence)
+            if direct_overview:
+                return direct_overview
         for ev in evidence:
             if budget <= 0:
                 break
@@ -865,22 +1107,24 @@ class MaterialsAgent:
                 )[:budget]
                 texts.append(snippet)
                 budget -= len(snippet)
-            # 结构化工具的顶层关键字段优先展示：str(result) 按插入序截断，
-            # n_curves 排在 curves 后面会被 240 字符预算截掉，导致答案与工具
-            # 结果矛盾（实测工具出 4 条、4B 答 2 条）。这里显式提取关键标量。
-            key_fields = {}
-            for field in ("n_curves", "value", "molar_mass_g_mol", "status",
-                          "mean_confidence", "fallback_tool", "source",
-                          "review_required", "panels_extracted"):
-                if field in result and not isinstance(result[field], (dict, list)):
-                    key_fields[field] = result[field]
-            prefix = json.dumps(key_fields, ensure_ascii=False) if key_fields else ""
-            body = str(result)[: max(60, min(240, budget) - len(prefix))]
+            if texts:
+                evidence_value: Any = texts
+                budget -= 40
+            else:
+                # Structured results often place the answer inside a nested
+                # profile and place verbose metadata first.  Flattening scalar
+                # leaves preserves exact numeric fields instead of cutting the
+                # JSON string at an arbitrary character boundary.
+                evidence_value = _compact_structured_tool_result(
+                    result,
+                    question=self._current_request_text(question),
+                    max_chars=max(240, min(1200, budget - 40)),
+                )
+                budget -= len(evidence_value) + 40
             compact.append({
                 "tool": ev.get("tool"),
-                "evidence": texts or (prefix + body if prefix else body),
+                "evidence": evidence_value,
             })
-            budget -= 40  # JSON 结构开销预留
         if (
             isinstance(grounding, dict)
             and grounding.get("action") not in {None, "no_named_entity"}
@@ -1715,7 +1959,9 @@ class MaterialsAgent:
         knowledge_terms = (
             "是什么", "什么是", "为什么", "有哪些", "解释",
             "区别", "概念", "作用", "意义", "原理", "机制",
-            "总结", "概述", "比较", "做什么", "研究方向",
+            "总结", "概述", "梳理", "归纳", "分类", "比较", "做什么",
+            "常见体系", "主要体系", "组成部件", "设计方法", "典型材料",
+            "研究方向", "研究热点",
             "研究什么", "课题组", "研究组", "团队", "谁",
             "作者", "发表",
         )
