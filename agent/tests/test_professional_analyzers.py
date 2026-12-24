@@ -13,7 +13,11 @@ from agent.chart_analyzer import analyze_chart
 from agent.electrochem_metrics import calculate_gcd_branches, fit_randles_cpe
 from agent.micrograph_fibers import analyze_fibers
 from agent.xps_analysis import fit_xps_spectrum
-from agent.xrd_phase_match import match_local_xrd_phases
+from agent.xrd_phase_match import (
+    format_local_xrd_match_answer,
+    match_local_xrd_phases,
+    plan_local_xrd_match_request,
+)
 from mcp_servers import materials_calc
 
 
@@ -152,6 +156,75 @@ def test_local_xrd_phase_match_uses_reviewed_cif_library() -> None:
     assert via_mcp["review_required"] is True
     assert via_mcp["result"]["top_candidate"]["phase_id"] == "nacl-rock-salt"
     assert "match_xrd_phases" in materials_calc.TOOLS
+
+
+def test_local_xrd_peak_list_routes_deterministically_and_formats_candidates() -> None:
+    question = (
+        "输入实测 2θ 峰位：20.8°, 26.6°, 36.5°, 39.5°, 40.3°, "
+        "42.4°, 45.8°, 50.1°（Cu Kα），请筛查本地库中的候选物相。"
+    )
+    plan = plan_local_xrd_match_request(question)
+    assert plan == {
+        "tool": "match_xrd_phases",
+        "args": {
+            "observed_peaks": [
+                20.8, 26.6, 36.5, 39.5, 40.3, 42.4, 45.8, 50.1,
+            ],
+        },
+    }
+    result = match_local_xrd_phases(
+        **plan["args"],
+        peak_tolerance_deg=0.35,
+        top_k=5,
+    )
+    answer = format_local_xrd_match_answer({
+        "status": result["status"],
+        "result": result,
+    })
+    assert "候选物相筛查" in answer
+    assert "不是最终物相鉴定" in answer
+    assert "SiO2" in answer
+    assert "sio2-alpha-quartz" in answer
+    assert "仅比较本地已验证 CIF" in answer
+    assert "[来源: match_xrd_phases]" in answer
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        (
+            "扫描范围 10–80°，实测峰位为 20.8°、26.6°、36.5°，筛查本地物相",
+            [20.8, 26.6, 36.5],
+        ),
+        (
+            "根据下列峰位（20.8, 26.6, 36.5, 39.5）筛查本地 CIF 物相",
+            [20.8, 26.6, 36.5, 39.5],
+        ),
+        (
+            "20.8°, 26.6°, 36.5°, 39.5° 这些 XRD 峰能匹配哪些本地物相？",
+            [20.8, 26.6, 36.5, 39.5],
+        ),
+        (
+            "使用 Cu Kα 20.8°, 26.6°, 36.5° 匹配本地物相",
+            [20.8, 26.6, 36.5],
+        ),
+        (
+            "扫描范围 10 到 80 度，在 20.8 度、26.6 度处有峰，本地物相匹配",
+            [20.8, 26.6],
+        ),
+        (
+            "XRD 2θ 范围 10-80°，峰位 20.8°, 26.6°，筛查本地库",
+            [20.8, 26.6],
+        ),
+    ],
+)
+def test_local_xrd_peak_list_parser_ignores_ranges_and_metadata(
+    question: str,
+    expected: list[float],
+) -> None:
+    plan = plan_local_xrd_match_request(question)
+    assert plan is not None
+    assert plan["args"]["observed_peaks"] == expected
 
 
 def test_xps_multipeak_fit_and_pixel_inversion_are_explicit() -> None:

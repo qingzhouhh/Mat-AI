@@ -994,6 +994,7 @@ def compare_materials_project(
                 "identifier": entry["identifier"],
                 "found": entry["found"],
                 "material_id": match.get("material_id"),
+                "formula": match.get("formula"),
                 "candidate_count": entry.get("candidate_count", 0),
                 "selection_rule": entry.get("selection_rule"),
                 "values": {

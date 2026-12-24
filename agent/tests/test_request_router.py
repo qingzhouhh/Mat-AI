@@ -84,6 +84,21 @@ def test_router_assigns_structured_material_requests_to_cpu() -> None:
     assert acronym["resource_class"] == "model"
     assert acronym["requires_model"] is True
 
+    observed_xrd = route_request(
+        "输入实测 2θ 峰位：20.8°, 26.6°, 36.5°, 39.5°，请筛查本地库中的候选物相。"
+    )
+    assert observed_xrd["route"] == "local_xrd_phase_match"
+    assert observed_xrd["resource_class"] == "cpu"
+    assert observed_xrd["requires_model"] is False
+
+    mp_compare = route_request(
+        "对比 mp-19017（Fe2O3）和 mp-19770（Fe3O4）的带隙与 e_hull。"
+    )
+    assert mp_compare["route"] == "structured_materials_project"
+    assert mp_compare["resource_class"] == "cpu"
+    assert mp_compare["requires_model"] is False
+    assert mp_compare["planned_tool"] == "compare_materials"
+
 
 def test_router_requires_attachment_for_explicit_image_analysis() -> None:
     for message in (

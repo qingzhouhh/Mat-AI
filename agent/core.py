@@ -2365,33 +2365,9 @@ class MaterialsAgent:
     @staticmethod
     def _xrd_formula_from_question(question: str) -> str | None:
         """Extract a formula for an explicit text XRD request."""
-        import re
+        from .xrd_prediction_route import extract_xrd_formula
 
-        from pymatgen.core import Composition
-        from mcp_servers.structure import normalize_formula
-
-        text = MaterialsAgent._current_request_text(question)
-        lowered = text.lower()
-        if not any(term in lowered for term in ("xrd", "x射线衍射", "衍射谱")):
-            return None
-        text = text.translate(str.maketrans(
-            "₀₁₂₃₄₅₆₇₈₉",
-            "0123456789",
-        ))
-        skipped = {"xrd", "raman", "xps", "pdf", "figure", "fig"}
-        for token in re.findall(r"[A-Za-z][A-Za-z0-9.]*", text):
-            if token.lower() in skipped:
-                continue
-            normalized = normalize_formula(token)
-            if normalized is None:
-                continue
-            try:
-                reduced = Composition(normalized).reduced_formula
-            except Exception:
-                continue
-            if reduced:
-                return reduced
-        return None
+        return extract_xrd_formula(question)
 
     @staticmethod
     def _xrd_phase_from_question(question: str) -> str | None:
@@ -2420,24 +2396,43 @@ class MaterialsAgent:
 
     @staticmethod
     def _xrd_source_from_question(question: str) -> tuple[str, str | None]:
-        import re
+        from .xrd_prediction_route import extract_xrd_source
 
-        text = MaterialsAgent._current_request_text(question)
-        match = re.search(r"\bmp-\d+\b", text, re.IGNORECASE)
-        lowered = text.lower()
-        if match and any(
-            term in lowered
-            for term in ("materials project", "materials_project", "mp-api")
-        ):
-            return "materials_project", match.group(0)
-        return "local", None
+        return extract_xrd_source(question)
 
     @staticmethod
     def _xrd_prediction_answer(
         evidence_item: dict[str, Any],
+        *,
+        question: str = "",
+        material_selection: dict[str, Any] | None = None,
     ) -> str:
         envelope = evidence_item.get("result") or {}
         data = envelope.get("result") or {}
+        args = evidence_item.get("args") or {}
+        provenance = data.get("provenance") or {}
+        source_name = str(
+            provenance.get("source")
+            or args.get("source")
+            or envelope.get("source")
+            or ""
+        )
+        is_materials_project = "materials_project" in source_name.casefold()
+        if envelope.get("status") == "error":
+            error = envelope.get("error") or {}
+            detail = (
+                error.get("detail")
+                or error.get("message")
+                or error.get("code")
+                if isinstance(error, dict)
+                else error
+            )
+            return (
+                f"XRD 计算未完成：{detail or '工具执行失败'}。"
+                "本次未生成峰位"
+                + ("，也未回退到本地 CIF" if is_materials_project else "")
+                + "。[来源: predict_xrd_peaks]"
+            )
         formula = data.get("canonical_formula") or "该化学式"
         resolution = data.get("resolution")
         if resolution == "phase_selection_required":
@@ -2465,16 +2460,48 @@ class MaterialsAgent:
                 data.get("message")
                 or "当前物相库没有该材料的已验证晶胞，不能从化学式单独预测 XRD。"
             )
+            if message and message[-1] not in "。.!！?？":
+                message += "。"
             supported = data.get("supported_formulas") or []
             suffix = (
-                " 当前已验证体系：" + "、".join(supported) + "。"
+                "当前已验证体系：" + "、".join(supported) + "。"
                 if supported
                 else ""
             )
-            return (
-                f"{message}{suffix} 未生成替代性峰位。[来源: predict_xrd_peaks]"
-            )
+            if resolution == "invalid_formula":
+                lines = [
+                    f"{message}化学式无法规范化，因此不能进入晶胞或衍射计算。",
+                ]
+            else:
+                lines = [
+                    f"{message}{suffix}",
+                    "该化学式本身已解析；缺失的是当前已验证晶胞。本次未按常见材料名猜测晶型，"
+                    "也未隐式联网查询 Materials Project。继续计算需提供已验证 CIF/明确晶型，"
+                    "或明确 mp-id 与 Materials Project 数据源。",
+                ]
+            lowered = str(question or "").casefold()
+            if any(token in lowered for token in ("实验谱", "对比", "实测谱", "experimental")):
+                lines.append(
+                    "当前输入未包含实验谱文件或观测峰表，因此也无法执行实测谱对比。"
+                )
+            lines.append("未生成替代性峰位。[来源: predict_xrd_peaks]")
+            return "\n".join(lines)
         peaks = data.get("peaks") or []
+        if resolution and resolution != "ok" and not peaks:
+            message = str(data.get("message") or f"工具返回状态 {resolution}")
+            if message[-1] not in "。.!！?？":
+                message += "。"
+            lines = [f"XRD 计算未完成：{message}"]
+            if is_materials_project:
+                lines.append(
+                    "本次未生成峰位，也未回退到本地 CIF；请检查 Materials Project 配置、"
+                    "material_id、化学式和网络状态后重试。"
+                )
+            lowered = str(question or "").casefold()
+            if any(token in lowered for token in ("实验谱", "对比", "实测谱", "experimental")):
+                lines.append("当前输入未包含实验谱文件或观测峰表，无法执行实测谱对比。")
+            lines.append("未生成替代性峰位。[来源: predict_xrd_peaks]")
+            return "\n".join(lines)
         if not peaks:
             return (
                 "物相计算没有产生可用衍射峰。"
@@ -2488,15 +2515,44 @@ class MaterialsAgent:
         strongest.sort(key=lambda item: float(item.get("two_theta") or 0.0))
         parameters = data.get("structure_parameters") or {}
         lattice = parameters.get("lattice") or {}
-        lines = [
-            f"按明确的 {data.get('phase')} 晶型计算"
-            f"（{parameters.get('space_group') or '空间群未识别'}，"
-            f"Cu Kα，10–{data.get('range_2theta_degree', [10, 80])[1]:g}°），"
-            f"{formula} 的主要衍射峰为："
-        ]
+        range_end = data.get("range_2theta_degree", [10, 80])[1]
+        if is_materials_project:
+            material_id = (
+                provenance.get("requested_material_id")
+                or provenance.get("source_id")
+                or data.get("phase")
+                or "未知条目"
+            )
+            lines = [
+                f"按 Materials Project 结构快照 {material_id} 计算 {formula} 的理想 Cu Kα XRD"
+                f"（{parameters.get('space_group') or '空间群未识别'}，"
+                f"10–{range_end:g}°），主要衍射峰为："
+            ]
+        else:
+            lines = [
+                f"按明确的 {data.get('phase')} 晶型计算"
+                f"（{parameters.get('space_group') or '空间群未识别'}，"
+                f"Cu Kα，10–{range_end:g}°），"
+                f"{formula} 的主要衍射峰为："
+            ]
+        if isinstance(material_selection, dict):
+            selected_id = material_selection.get("material_id")
+            total = material_selection.get("candidate_count")
+            rule = material_selection.get("selection_rule")
+            hull = material_selection.get("energy_above_hull_eV_per_atom")
+            selection_parts = ["选择依据：Materials Project 精确化学式查询"]
+            if isinstance(total, (int, float)):
+                selection_parts.append(f"共返回 {int(total)} 个条目")
+            if rule:
+                selection_parts.append(str(rule).rstrip("。；; "))
+            if selected_id:
+                selection_parts.append(f"本次使用 {selected_id}")
+            if isinstance(hull, (int, float)):
+                selection_parts.append(f"e_hull={float(hull):.8g} eV/atom")
+            lines.insert(1, "，".join(selection_parts) + "。")
         if lattice:
             lines.insert(
-                1,
+                2 if isinstance(material_selection, dict) else 1,
                 "晶胞参数："
                 f"a={lattice.get('a')} Å，b={lattice.get('b')} Å，"
                 f"c={lattice.get('c')} Å，"
@@ -5711,16 +5767,142 @@ class MaterialsAgent:
         image_direct = False
         image_routing: dict[str, Any] | None = None
         image_route_conflict = False
-        xrd_formula = (
-            self._xrd_formula_from_question(request_text)
-            if not image_path and not pdf_path
-            else None
-        )
-        if xrd_formula and "predict_xrd_peaks" in self.tools:
+        xrd_plan = None
+        if not image_path and not pdf_path:
+            from .xrd_prediction_route import plan_xrd_prediction_request
+
+            xrd_plan = plan_xrd_prediction_request(request_text)
+        if xrd_plan and "predict_xrd_peaks" in self.tools:
+            xrd_formula = xrd_plan.get("formula")
+            xrd_source = str(xrd_plan.get("source") or "local")
+            xrd_material_id = xrd_plan.get("material_id")
             xrd_phase = self._xrd_phase_from_question(request_text)
-            xrd_source, xrd_material_id = self._xrd_source_from_question(
-                request_text
-            )
+            material_selection: dict[str, Any] | None = None
+
+            # A formula-only Materials Project request needs one exact,
+            # deterministic entry selection before structure lookup.  An
+            # explicit mp-id is already sufficient; only resolve its formula
+            # when the user did not provide one.
+            if xrd_source == "materials_project" and (
+                not xrd_material_id or not xrd_formula
+            ):
+                if "discover_materials" not in self.tools:
+                    if not xrd_formula:
+                        answer = (
+                            "Materials Project XRD 计算未执行：当前只有 mp-id，"
+                            "但 discover_materials 工具不可用，无法解析化学式；"
+                            "本次未生成峰位，也未回退到本地 CIF。"
+                            "[来源: predict_xrd_peaks]"
+                        )
+                        self.trace.append({
+                            "step": 1,
+                            "thought": "显式 Materials Project XRD 缺少化学式解析能力，明确终止",
+                            "tool": "finish",
+                            "args": {
+                                "source": xrd_source,
+                                "material_id": xrd_material_id,
+                            },
+                        })
+                        return {
+                            "trace_id": self.current_trace_id,
+                            "question": question,
+                            "answer_mode": answer_mode,
+                            "answer": answer,
+                            "evidence": evidence,
+                            "trace": self.trace,
+                            "verification": self._verify(answer, evidence),
+                        }
+                else:
+                    discover_args: dict[str, Any] = (
+                        {"material_id": xrd_material_id}
+                        if xrd_material_id
+                        else {"formula": xrd_formula, "limit": 10}
+                    )
+                    discover_result = self._call_tool(
+                        "discover_materials",
+                        **discover_args,
+                    )
+                    evidence.append({
+                        "tool": "discover_materials",
+                        "args": discover_args,
+                        "result": discover_result,
+                    })
+                    discover_data = discover_result.get("result") or {}
+                    profile = (
+                        discover_data.get("profile")
+                        if isinstance(discover_data, dict)
+                        else None
+                    )
+                    if discover_result.get("status") == "error" or not isinstance(profile, dict):
+                        from .materials_project_route import (
+                            format_materials_project_answer,
+                        )
+
+                        answer = format_materials_project_answer(
+                            "discover_materials",
+                            discover_result,
+                        )
+                        answer += (
+                            "\nMaterials Project XRD 计算未执行：本次未生成峰位，"
+                            "也未回退到本地 CIF。[来源: predict_xrd_peaks]"
+                        )
+                        self.trace.append({
+                            "step": 1,
+                            "thought": "显式 Materials Project XRD 的条目选择失败，明确终止且不回退本地",
+                            "tool": "discover_materials",
+                            "args": discover_args,
+                        })
+                        return {
+                            "trace_id": self.current_trace_id,
+                            "question": question,
+                            "answer_mode": answer_mode,
+                            "answer": answer,
+                            "evidence": evidence,
+                            "trace": self.trace,
+                            "verification": self._verify(answer, evidence),
+                        }
+                    explicit_material_id = bool(xrd_material_id)
+                    resolved_material_id = str(profile.get("material_id") or "").strip()
+                    resolved_formula = str(profile.get("formula") or "").strip()
+                    if not xrd_material_id:
+                        xrd_material_id = resolved_material_id or None
+                    if not xrd_formula:
+                        xrd_formula = resolved_formula or None
+                    if not explicit_material_id and xrd_material_id:
+                        material_selection = {
+                            "material_id": xrd_material_id,
+                            "candidate_count": discover_data.get("total_doc"),
+                            "selection_rule": discover_data.get("selection_rule"),
+                            "energy_above_hull_eV_per_atom": profile.get(
+                                "energy_above_hull_eV_per_atom"
+                            ),
+                        }
+
+            if not xrd_formula:
+                answer = (
+                    "Materials Project XRD 计算未执行：未能解析材料化学式；"
+                    "本次未生成峰位，也未回退到本地 CIF。"
+                    "[来源: predict_xrd_peaks]"
+                )
+                self.trace.append({
+                    "step": 1,
+                    "thought": "XRD 确定性链路缺少可用化学式，明确终止",
+                    "tool": "finish",
+                    "args": {
+                        "source": xrd_source,
+                        "material_id": xrd_material_id,
+                    },
+                })
+                return {
+                    "trace_id": self.current_trace_id,
+                    "question": question,
+                    "answer_mode": answer_mode,
+                    "answer": answer,
+                    "evidence": evidence,
+                    "trace": self.trace,
+                    "verification": self._verify(answer, evidence),
+                }
+
             xrd_args: dict[str, Any] = {
                 "formula": xrd_formula,
                 "max_two_theta": 80,
@@ -5739,12 +5921,16 @@ class MaterialsAgent:
                 "args": xrd_args,
                 "result": xrd_result,
             })
-            answer = self._xrd_prediction_answer(evidence[0])
+            answer = self._xrd_prediction_answer(
+                evidence[-1],
+                question=request_text,
+                material_selection=material_selection,
+            )
             self.trace.append({
                 "step": 1,
                 "thought": (
-                    "识别为确定性 XRD 物相计算；未指定晶型时先要求选择，"
-                    "禁止使用跨材料通用晶胞"
+                    "识别为确定性 XRD 物相计算；显式 Materials Project 请求"
+                    "先按精确化学式或 mp-id 解析结构，禁止跨材料通用晶胞和静默回退"
                 ),
                 "tool": "finish",
                 "args": {
@@ -5877,7 +6063,13 @@ class MaterialsAgent:
                     "args": mp_args,
                     "result": mp_result,
                 })
-                answer = format_materials_project_answer(mp_tool, mp_result)
+                answer = format_materials_project_answer(
+                    mp_tool,
+                    mp_result,
+                    comparison_annotations=mp_plan.get(
+                        "comparison_annotations"
+                    ),
+                )
                 self.trace.append({
                     "step": 1,
                     "thought": "识别为 Materials Project 底层能力的确定性查询/筛选/对比任务",
@@ -5889,6 +6081,48 @@ class MaterialsAgent:
                     "Materials Project 查询完成，正在整理结果",
                     0.92,
                 )
+                return {
+                    "trace_id": self.current_trace_id,
+                    "question": question,
+                    "answer_mode": answer_mode,
+                    "answer": answer,
+                    "evidence": evidence,
+                    "trace": self.trace,
+                    "verification": self._verify(answer, evidence),
+                }
+
+            from .xrd_phase_match import (
+                format_local_xrd_match_answer,
+                plan_local_xrd_match_request,
+            )
+
+            xrd_match_plan = plan_local_xrd_match_request(request_text)
+            if (
+                xrd_match_plan
+                and xrd_match_plan.get("tool") in self.tools
+            ):
+                xrd_args = dict(xrd_match_plan.get("args") or {})
+                self._emit_progress(
+                    "xrd_phase_screening",
+                    "正在用观测峰位筛查本地已验证 CIF 物相",
+                    0.24,
+                )
+                xrd_result = self._call_tool(
+                    "match_xrd_phases",
+                    **xrd_args,
+                )
+                evidence.append({
+                    "tool": "match_xrd_phases",
+                    "args": xrd_args,
+                    "result": xrd_result,
+                })
+                answer = format_local_xrd_match_answer(xrd_result)
+                self.trace.append({
+                    "step": 1,
+                    "thought": "识别为显式实测 XRD 峰位的本地 CIF 候选物相筛查，确定性执行 match_xrd_phases",
+                    "tool": "match_xrd_phases",
+                    "args": xrd_args,
+                })
                 return {
                     "trace_id": self.current_trace_id,
                     "question": question,

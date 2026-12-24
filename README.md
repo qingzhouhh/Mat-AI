@@ -8,6 +8,21 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 
 项目采用“确定性工具优先、模型按需参与”的方式：公式、数据库、文件解析和曲线追踪由可验证工具执行；对话模型负责理解任务、选择工具和组织答案。结果保留 `status`、`coordinate_space`、`confidence`、`warnings`、`caveat`、`provenance` 和 `review_required` 等字段。模型或数据不完整时，系统显式返回 `degraded`、`partial`、`unavailable` 或 `insufficient_input`。
 
+## 交互示例
+
+下面的问题可以直接粘贴到 Studio、`/chat`、命令行或 REST `/v1/chat`。带文件的问题先在页面或请求中提供对应附件；纯文本计算、数据库查询和峰位匹配会保留参数、来源与适用边界。
+
+| 可以直接问 | 执行链路 | 返回重点 |
+| --- | --- | --- |
+| `分析上传的 XRD 图谱，提取曲线、峰值和可靠性。` | 图型识别 → 曲线追踪 → 候选峰与可靠性检查 | 曲线坐标、候选峰、坐标空间、限制和 CSV/XLSX/JSON 产物 |
+| `输入实测 2θ 峰位：20.8°, 26.6°, 36.5°, 39.5°，筛查本地已验证 CIF 候选物相。` | `match_xrd_phases`，CPU 确定性链路 | 候选物相排序、峰位覆盖、本地库范围；明确不是最终物相鉴定 |
+| `模拟 Fe3O4 的 XRD，明确使用 Materials Project。` | `discover_materials` → `predict_xrd_peaks(source="materials_project")`，CPU 确定性链路 | 自动选定并报告 `material_id`、e_hull 选择依据、理想 XRD 峰；注明使用 DFT 弛豫结构快照而非实验 CIF |
+| `对比 mp-19017（Fe2O3）和 mp-19770（Fe3O4）的带隙与 e_hull。` | `compare_materials`，CPU 确定性链路 | 精确 mp-id、实际化学式、性质矩阵；括号中的化学式若与数据库不一致会显式核对 |
+| `概述这篇 PDF，并提取有价值的图表与曲线。` | `process_paper` / PDF 图表工作流 | 论文概览、Figure/panel 定位、曲线提取、产物包与未完成项 |
+| `XRD 峰位偏移有哪些常见原因？` | 本地文献检索与模型综合 | 带来源的机理说明；没有本地证据时明确标为通用知识，不伪装成文献结论 |
+
+确定性请求会根据任务本身选择资源，而不是统一进入对话模型队列：公式解析、Materials Project 精确查询/对比、实测峰位匹配和已给出化学式或 `mp-id` 的 XRD 计算直接进入 CPU Worker；需要自由理解、开放式规划或文献综合的任务才进入模型队列。这样可以减少模型排队对确定性任务的影响，上游 Materials Project 网络延迟仍会如实反映在任务耗时中。所有队列最终复用同一套工具和结果契约。
+
 ## 主要能力
 
 | 功能 | 说明 | 主要工具 / 入口 |

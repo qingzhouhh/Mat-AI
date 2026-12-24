@@ -407,6 +407,7 @@ def compare_materials(
             "identifier": row.get("identifier"),
             "found": bool(row.get("found")),
             "material_id": row.get("material_id"),
+            "formula": row.get("formula") or values.get("formula"),
             "candidate_count": row.get("candidate_count", 0),
             "resolution_rule": row.get("selection_rule"),
         }

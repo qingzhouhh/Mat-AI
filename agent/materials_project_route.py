@@ -24,17 +24,21 @@ def _dedupe(values: list[str]) -> list[str]:
     return output
 
 
-def _mp_ids(text: str) -> list[str]:
-    found = re.findall(r"\bmp-[A-Za-z0-9]+\b", text, flags=re.IGNORECASE)
+def _mp_id_mentions(text: str) -> list[tuple[str, int, int]]:
+    """Return canonical mp-id mentions with source spans."""
+    found = list(re.finditer(r"\bmp-[A-Za-z0-9]+\b", text, flags=re.IGNORECASE))
     # `mp-id` 是 Materials Project 编号字段的概念名，不是真实材料 ID。
     # 真实 ID 至少含一个数字后缀（如 mp-149、mp-1020122）。
     concept_tokens = {"id", "material", "materials", "identifier", "code"}
-    valid = [
-        "mp-" + value[3:]
-        for value in found
-        if value[3:].strip().lower() not in concept_tokens
+    return [
+        ("mp-" + match.group(0)[3:], match.start(), match.end())
+        for match in found
+        if match.group(0)[3:].strip().lower() not in concept_tokens
     ]
-    return _dedupe(valid)
+
+
+def _mp_ids(text: str) -> list[str]:
+    return _dedupe([value for value, _, _ in _mp_id_mentions(text)])
 
 
 def _is_mp_id_concept_question(lowered: str) -> bool:
@@ -76,8 +80,8 @@ def materials_project_concept_answer(question: str) -> str | None:
     )
 
 
-def _formula_candidates(text: str) -> list[str]:
-    """Extract formula-like tokens while rejecting ordinary English words."""
+def _formula_mentions(text: str) -> list[tuple[str, int, int]]:
+    """Extract normalized formula-like tokens and their source spans."""
     from pymatgen.core import Composition
 
     from mcp_servers.structure import normalize_formula
@@ -86,8 +90,12 @@ def _formula_candidates(text: str) -> list[str]:
         "XRD", "XPS", "Raman", "Materials", "Project", "MP", "eV", "meV",
         "CIF", "DFT", "MLIP", "API", "JSON", "CSV", "REST", "Li-ion",
     }
-    output: list[str] = []
-    for token in re.findall(r"(?<![A-Za-z0-9])[A-Za-z][A-Za-z0-9.]*", text):
+    output: list[tuple[str, int, int]] = []
+    for match in re.finditer(
+        r"(?<![A-Za-z0-9])[A-Za-z][A-Za-z0-9.]*",
+        text,
+    ):
+        token = match.group(0)
         if token in stop or token.lower() in {
             item.lower() for item in stop
         } | {"band", "gap", "bandgap", "energy", "above", "hull", "formation"}:
@@ -103,8 +111,113 @@ def _formula_candidates(text: str) -> list[str]:
             continue
         if len(composition.elements) < 2:
             continue
-        output.append(normalized)
-    return _dedupe(output)
+        output.append((normalized, match.start(), match.end()))
+    return output
+
+
+def _formula_candidates(text: str) -> list[str]:
+    """Extract formula-like tokens while rejecting ordinary English words."""
+    return _dedupe([value for value, _, _ in _formula_mentions(text)])
+
+
+def _annotation_formula(content: str) -> str | None:
+    """Return a formula when a parenthetical label is a bare chemical formula."""
+    from pymatgen.core import Composition
+
+    from mcp_servers.structure import normalize_formula
+
+    cleaned = re.sub(
+        r"^(?:化学式|实际化学式|formula|即|标注为|记为|实际为)\s*[:：=]?\s*",
+        "",
+        str(content or "").strip(),
+        flags=re.IGNORECASE,
+    ).strip()
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9.]*", cleaned):
+        return None
+    normalized = normalize_formula(cleaned)
+    if not normalized:
+        return None
+    try:
+        composition = Composition(normalized)
+    except Exception:
+        return None
+    return normalized if composition.elements else None
+
+
+def _mp_id_formula_annotations(
+    text: str,
+) -> list[dict[str, Any]]:
+    """Parse ``mp-xxxx（Fe2O3）`` as a label/annotation, not another entity."""
+    output: list[dict[str, Any]] = []
+    pattern = re.compile(
+        r"(?<![A-Za-z0-9])(mp-[A-Za-z0-9]+)\b\s*[（(]([^（）()]{1,80})[）)]",
+        flags=re.IGNORECASE,
+    )
+    known_ids = {
+        value.lower() for value, _, _ in _mp_id_mentions(text)
+    }
+    for match in pattern.finditer(text):
+        identifier = "mp-" + match.group(1)[3:]
+        if identifier.lower() not in known_ids:
+            continue
+        annotated_formula = _annotation_formula(match.group(2))
+        if not annotated_formula:
+            continue
+        output.append({
+            "identifier": identifier,
+            "annotated_formula": annotated_formula,
+            "span": [match.start(), match.end()],
+        })
+    return output
+
+
+def _comparison_identifiers(
+    text: str,
+    id_mentions: list[tuple[str, int, int]],
+    formula_mentions: list[tuple[str, int, int]],
+    annotations: list[dict[str, Any]],
+) -> list[str]:
+    """Build comparison objects in source order without parenthetical aliases."""
+    events: list[tuple[int, int, str]] = [
+        (start, 0, value) for value, start, _ in id_mentions
+    ]
+    for value, start, _ in formula_mentions:
+        inside_annotation = any(
+            int(item["span"][0]) <= start < int(item["span"][1])
+            and str(item["annotated_formula"]).casefold() == value.casefold()
+            for item in annotations
+        )
+        if not inside_annotation:
+            events.append((start, 1, value))
+    events.sort(key=lambda item: (item[0], item[1], item[2]))
+    return _dedupe([value for _, _, value in events])
+
+
+def _parse_compare_properties(text: str) -> list[str]:
+    """Map only explicitly requested comparison fields to tool contracts."""
+    terms = (
+        ("band_gap_eV", ("带隙", "band gap", "bandgap")),
+        ("energy_above_hull_eV_per_atom", (
+            "e_hull", "energy above hull", "能量高于凸包", "凸包上方能量",
+        )),
+        ("formation_energy_per_atom_eV", ("形成能", "formation energy")),
+        ("is_stable", ("稳定性", "是否稳定", "stability")),
+        ("is_metal", ("金属性", "是否金属", "metallic")),
+        ("density_g_cm3", ("密度", "density")),
+        ("volume_A3", ("体积", "volume")),
+        ("crystal_system", ("晶体体系", "晶系", "crystal system")),
+        ("space_group_symbol", ("空间群", "space group")),
+        ("ordering", ("磁性序", "magnetic ordering")),
+        ("total_magnetization_muB", ("总磁矩", "磁矩", "magnetization")),
+        ("bulk_modulus_gpa", ("体积模量", "bulk modulus")),
+        ("shear_modulus_gpa", ("剪切模量", "shear modulus")),
+    )
+    lowered = str(text or "").casefold()
+    return [
+        prop
+        for prop, aliases in terms
+        if any(alias.casefold() in lowered for alias in aliases)
+    ]
 
 
 def _parse_elements(text: str) -> list[str]:
@@ -276,11 +389,14 @@ def plan_materials_project_request(question: str) -> dict[str, Any] | None:
     if not text:
         return None
     lowered = text.lower()
-    ids = _mp_ids(text)
+    id_mentions = _mp_id_mentions(text)
+    ids = _dedupe([value for value, _, _ in id_mentions])
     # 概念解释不应触发数据库查询；返回 None 后由普通问答链路回答。
     if _is_mp_id_concept_question(lowered) and not ids:
         return None
-    formulas = _formula_candidates(text)
+    formula_mentions = _formula_mentions(text)
+    formulas = _dedupe([value for value, _, _ in formula_mentions])
+    annotations = _mp_id_formula_annotations(text)
     mp_mentioned = any(
         token in lowered
         for token in ("materials project", "materials_project", "mp-api", "材料项目")
@@ -307,12 +423,24 @@ def plan_materials_project_request(question: str) -> dict[str, Any] | None:
     has_property_intent = any(token in lowered for token in property_keywords)
 
     if compare_intent and (ids or mp_mentioned or has_property_intent):
-        identifiers = _dedupe([*ids, *formulas])
+        identifiers = _comparison_identifiers(
+            text,
+            id_mentions,
+            formula_mentions,
+            annotations,
+        )
         if len(identifiers) >= 2:
-            return {
+            args: dict[str, Any] = {"identifiers": identifiers[:10]}
+            properties = _parse_compare_properties(text)
+            if properties:
+                args["properties"] = properties
+            plan: dict[str, Any] = {
                 "tool": "compare_materials",
-                "args": {"identifiers": identifiers[:10]},
+                "args": args,
             }
+            if annotations:
+                plan["comparison_annotations"] = annotations
+            return plan
 
     chemsys = _parse_chemsys(text)
     elements = [] if chemsys else _parse_elements(text)
@@ -580,6 +708,46 @@ def _tradeoff_lines(tradeoffs: list[dict[str, Any]]) -> list[str]:
     return ["性质范围：" + "；".join(segments) + "。"] if segments else []
 
 
+def _canonical_formula_label(value: Any) -> str:
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    try:
+        from pymatgen.core import Composition
+
+        return str(Composition(text).reduced_formula)
+    except Exception:
+        return text.casefold()
+
+
+def _comparison_annotation_notes(
+    rows: list[dict[str, Any]],
+    annotations: list[dict[str, Any]] | None,
+) -> list[str]:
+    if not annotations:
+        return []
+    rows_by_identifier = {
+        str(row.get("identifier") or "").casefold(): row
+        for row in rows
+        if isinstance(row, dict)
+    }
+    notes: list[str] = []
+    for annotation in annotations:
+        identifier = str(annotation.get("identifier") or "")
+        annotated = str(annotation.get("annotated_formula") or "")
+        row = rows_by_identifier.get(identifier.casefold())
+        actual = str((row or {}).get("formula") or "")
+        if not row or not actual:
+            continue
+        if _canonical_formula_label(annotated) == _canonical_formula_label(actual):
+            continue
+        notes.append(
+            f"{identifier} 的括号标注为 {annotated}，但数据库实际化学式为 {actual}；"
+            "本次仍按 mp-id 精确查询，括号内容未作为独立比较对象"
+        )
+    return notes
+
+
 def _error_answer(tool: str, envelope: dict[str, Any]) -> str:
     result = envelope.get("result") or {}
     error = envelope.get("error") or {}
@@ -604,6 +772,8 @@ def _error_answer(tool: str, envelope: dict[str, Any]) -> str:
 def format_materials_project_answer(
     tool: str,
     envelope: dict[str, Any],
+    *,
+    comparison_annotations: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render a compact answer using only fields present in the tool envelope."""
     if envelope.get("status") == "error":
@@ -700,6 +870,27 @@ def format_materials_project_answer(
                 + (f"（{formula}）" if formula else "")
                 + "：" + "；".join(segments)
             )
+        annotation_notes = _comparison_annotation_notes(
+            matrix,
+            comparison_annotations,
+        )
+        if annotation_notes:
+            lines.append("实体标注核对：" + "；".join(annotation_notes) + "。")
+        duplicate_ids: dict[str, list[str]] = {}
+        for row in matrix:
+            if not isinstance(row, dict) or not row.get("found"):
+                continue
+            material_id = str(row.get("material_id") or "")
+            identifier = str(row.get("identifier") or "")
+            if material_id and identifier:
+                duplicate_ids.setdefault(material_id, []).append(identifier)
+        duplicate_notes = [
+            f"{material_id} 被 {', '.join(labels)} 重复解析"
+            for material_id, labels in duplicate_ids.items()
+            if len(labels) > 1
+        ]
+        if duplicate_notes:
+            lines.append("解析去重提示：" + "；".join(duplicate_notes) + "。")
         lines.extend(_tradeoff_lines(data.get("tradeoffs") or []))
         lines.append(_source_line(data, tool))
         return "\n".join(lines)

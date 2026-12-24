@@ -9,6 +9,7 @@ unqualified identification claim.
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 
@@ -18,6 +19,247 @@ TASK_DEFINITION = (
     "以真实标定的 2θ 峰位（可选相对强度、候选化学式和波长）为输入，"
     "比较本地已验证 CIF 的理想粉末参考谱，输出排序后的候选物相及其峰匹配证据。"
 )
+
+
+_PEAK_CUE_RE = re.compile(
+    r"(?:2\s*[θΘ]|2\s*theta|two[-\s]?theta|实测(?:XRD|衍射)?峰位|"
+    r"observed\s+peaks?|observed\s+2theta|XRD\s*(?:实测)?峰(?:位)?|"
+    r"衍射峰(?:位)?|这些峰(?:位)?|上述峰(?:位)?|以下峰(?:位)?|"
+    r"峰位|peak\s+positions?)",
+    flags=re.IGNORECASE,
+)
+_SCREEN_INTENT_RE = re.compile(
+    r"(?:筛查|筛选|匹配|候选物相|物相候选|哪些物相|哪种物相|对应.{0,8}物相|"
+    r"本地库|已验证\s*CIF|local\s+CIF|match_xrd_phases|"
+    r"phase\s+(?:screening|matching|identification)|identify\s+phases?)",
+    flags=re.IGNORECASE,
+)
+_NUMBER_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)(?![A-Za-z0-9.])"
+)
+_NUMBER = r"\d+(?:\.\d+)?"
+_ANGLE_UNIT = r"(?:°|度|º|deg(?:ree)?s?)?"
+_RANGE_SPAN_RE = re.compile(
+    rf"(?<![A-Za-z0-9.]){_NUMBER}\s*{_ANGLE_UNIT}\s*"
+    rf"(?:-|–|—|~|～|至|到|\bto\b)\s*"
+    rf"{_NUMBER}\s*{_ANGLE_UNIT}",
+    flags=re.IGNORECASE,
+)
+_TECHNICAL_SPAN_RE = re.compile(
+    r"(?:2\s*[θΘ]|2\s*theta|two[-\s]?theta|mp-[A-Za-z0-9]+|"
+    r"Cu\s*K\S*|wavelength|波长|辐射源|"
+    rf"{_NUMBER}\s*(?:Å|angstroms?|nm|eV|keV|%)|"
+    rf"(?:FWHM|半峰宽)\s*[:：=]?\s*{_NUMBER}\s*{_ANGLE_UNIT})",
+    flags=re.IGNORECASE,
+)
+
+
+def _span_overlaps(
+    start: int,
+    end: int,
+    blocked: list[tuple[int, int]],
+) -> bool:
+    return any(start < block_end and end > block_start for block_start, block_end in blocked)
+
+
+def _blocked_numeric_spans(text: str) -> list[tuple[int, int]]:
+    """Return spans whose numbers are ranges or technical metadata, not peaks."""
+    spans = [
+        (match.start(), match.end())
+        for pattern in (_RANGE_SPAN_RE, _TECHNICAL_SPAN_RE)
+        for match in pattern.finditer(text)
+    ]
+    return sorted(spans)
+
+
+def _numbers_in_segment(
+    text: str,
+    start: int,
+    end: int,
+    *,
+    blocked: list[tuple[int, int]] | None = None,
+    require_degree: bool = False,
+) -> list[float]:
+    blocked = blocked if blocked is not None else _blocked_numeric_spans(text)
+    values: list[float] = []
+    for match in _NUMBER_TOKEN_RE.finditer(text, start, end):
+        if _span_overlaps(match.start(), match.end(), blocked):
+            continue
+        if require_degree:
+            suffix = text[match.end():end]
+            if not re.match(rf"\s*{_ANGLE_UNIT}", suffix, flags=re.IGNORECASE):
+                continue
+            matched_unit = re.match(
+                rf"\s*{_ANGLE_UNIT}",
+                suffix,
+                flags=re.IGNORECASE,
+            )
+            if not matched_unit or not matched_unit.group(0).strip():
+                continue
+        try:
+            value = float(match.group(1))
+        except ValueError:
+            continue
+        if 0.0 < value < 180.0:
+            values.append(value)
+    return values
+
+
+def _observed_peaks_from_question(question: str) -> list[float]:
+    """Parse an explicit observed 2θ peak list without grabbing unrelated numbers."""
+    text = str(question or "")
+    blocked = _blocked_numeric_spans(text)
+
+    # Prefer the numeric list immediately associated with a peak cue.
+    for cue in _PEAK_CUE_RE.finditer(text):
+        tail = text[cue.end():]
+        tail = re.split(
+            r"[。；;\n]|(?:请|并|然后|用于|与本地|再|可|能否|是否)"
+            r"(?:筛查|匹配|筛选|比较|识别|查找|判断)",
+            tail,
+            maxsplit=1,
+            flags=re.IGNORECASE,
+        )[0]
+        values = _numbers_in_segment(
+            text,
+            cue.end(),
+            cue.end() + len(tail),
+            blocked=blocked,
+        )
+        if len(values) >= 2:
+            return values
+
+        # Some phrasing places the list before the cue, for example
+        # "20.8°, 26.6° 这些峰位 ...".  Limit the prefix to the current sentence.
+        prefix_start = max(
+            text.rfind(mark, 0, cue.start()) for mark in ("。", "；", ";", "\n")
+        ) + 1
+        values = _numbers_in_segment(
+            text,
+            prefix_start,
+            cue.start(),
+            blocked=blocked,
+        )
+        if len(values) >= 2:
+            return values
+
+    # Degree-marked values are unambiguous after excluding scan ranges and
+    # wavelength/energy metadata, regardless of where the cue appears.
+    degree_values = _numbers_in_segment(
+        text,
+        0,
+        len(text),
+        blocked=blocked,
+        require_degree=True,
+    )
+    if len(degree_values) >= 2:
+        return degree_values
+
+    # Last-resort unmarked list (for example "20.8, 26.6, 36.5").
+    values = _numbers_in_segment(
+        text,
+        0,
+        len(text),
+        blocked=blocked,
+    )
+    if len(values) >= 2 and any(value >= 10.0 for value in values):
+        return values
+    return []
+
+
+def plan_local_xrd_match_request(question: str) -> dict[str, Any] | None:
+    """Route explicit observed-peak requests to reviewed local CIF matching."""
+    text = str(question or "")
+    if not text or not _SCREEN_INTENT_RE.search(text):
+        return None
+    observed = _observed_peaks_from_question(text)
+    if len(observed) < 2:
+        return None
+    args: dict[str, Any] = {"observed_peaks": observed}
+    formula = re.search(
+        r"(?:候选化学式|限定化学式|仅考虑|candidate_formula)\s*[:：=]?\s*"
+        r"([A-Z][A-Za-z0-9.]*)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if formula:
+        args["candidate_formula"] = formula.group(1)
+    tolerance = re.search(
+        r"(?:峰位?容差|peak_tolerance_deg|tolerance)\s*[:：=]?\s*"
+        r"([0-9]+(?:\.[0-9]+)?)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if tolerance:
+        args["peak_tolerance_deg"] = float(tolerance.group(1))
+    top_k = re.search(
+        r"(?:前|top|返回|列出)\s*([0-9]+)\s*(?:个|条)?",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if top_k:
+        args["top_k"] = max(1, min(20, int(top_k.group(1))))
+    return {"tool": "match_xrd_phases", "args": args}
+
+
+def format_local_xrd_match_answer(envelope: dict[str, Any]) -> str:
+    """Render candidate ranking with local-library and identification limits."""
+    if envelope.get("status") == "error":
+        error = envelope.get("error") or {}
+        detail = error.get("detail") or error.get("message") or error.get("code")
+        return (
+            f"本地 XRD 候选物相匹配失败：{detail or '未知错误'}。"
+            "[来源: match_xrd_phases]"
+        )
+    data = envelope.get("result") or {}
+    if not isinstance(data, dict):
+        return "本地 XRD 物相匹配未返回有效结果。[来源: match_xrd_phases]"
+    if data.get("error"):
+        return (
+            f"本地 XRD 候选物相匹配失败：{data.get('error')}。"
+            "[来源: match_xrd_phases]"
+        )
+    observed = data.get("observed_peaks") or []
+    library = data.get("library_scope") or {}
+    candidates = data.get("candidates") or []
+    available = library.get("available_phase_count")
+    scope = (
+        f"仅比较本地已验证 CIF {available} 个"
+        if available is not None
+        else "仅比较本地已验证 CIF"
+    )
+    lines = [
+        f"本地 XRD 候选物相筛查：使用 {len(observed)} 个观测峰位，{scope}；"
+        "结果为候选排序，不是最终物相鉴定。"
+    ]
+    if data.get("candidate_formula_filter"):
+        lines.append(f"候选化学式过滤：{data.get('candidate_formula_filter')}。")
+    if not candidates:
+        lines.append("本地库没有可用的匹配候选；零候选不代表样品无晶体相。")
+    else:
+        for item in candidates[:5]:
+            coverage = (
+                f"{item.get('matched_observed_count', 0)}/{len(observed)}"
+            )
+            strong = item.get("strong_reference_count", 0)
+            strong_coverage = item.get("matched_strong_reference_count", 0)
+            lines.append(
+                f"{item.get('rank', '?')}. {item.get('formula')} "
+                f"{item.get('phase') or ''}（phase_id={item.get('phase_id')}；"
+                f"{item.get('candidate_label')}；"
+                f"score={float(item.get('score') or 0.0):.3f}；观测峰覆盖 {coverage}；"
+                f"强参考峰覆盖 {strong_coverage}/{strong}）"
+            )
+        if data.get("ambiguity_reason"):
+            lines.append(
+                f"歧义提示：{data.get('ambiguity_reason')}，需要结合原始谱和参考卡片复核。"
+            )
+    lines.append(
+        "边界：参考峰来自理想 CIF 衍射，未包含真实峰宽、择优取向、应变、杂相和仪器展宽；"
+        "未收录物相不会被自动发现，也不默认联网查询 Materials Project。"
+        "[来源: match_xrd_phases]"
+    )
+    return "\n".join(lines)
 
 
 def _normalize_observed_peaks(values: Any) -> tuple[list[float], list[dict[str, Any]]]:

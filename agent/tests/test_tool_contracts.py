@@ -65,6 +65,8 @@ def test_registry_tools_are_lazy_until_first_call() -> None:
 def test_planner_catalog_omits_execution_policy_metadata() -> None:
     text = planner_tool_text()
     assert "extract_curves" in text
+    assert '参数示例={"image_path":"plot.jpg"' in text
+    assert "observed_peaks" in text
     assert "timeout=" not in text
     assert "max_attempts=" not in text
     assert "read_only=" not in text

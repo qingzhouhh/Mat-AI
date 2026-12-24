@@ -8,7 +8,10 @@ from pymatgen.core import Lattice, Structure
 
 import agent.materials_project as mp
 from agent.core import MaterialsAgent
-from agent.materials_project_route import plan_materials_project_request
+from agent.materials_project_route import (
+    format_materials_project_answer,
+    plan_materials_project_request,
+)
 from agent.tool_registry import load_registry
 from mcp_servers.property import (
     compare_materials,
@@ -456,6 +459,74 @@ def test_compare_materials_builds_deterministic_matrix_and_tradeoffs(monkeypatch
     assert "不计算主观总分" in data["selection_rule"]
 
 
+def test_compare_router_keeps_parenthetical_formula_as_annotation() -> None:
+    plan = plan_materials_project_request(
+        "对比 mp-19017（Fe2O3）和 mp-19770（Fe3O4）的带隙与 e_hull。"
+    )
+    assert plan is not None
+    assert plan["tool"] == "compare_materials"
+    assert plan["args"] == {
+        "identifiers": ["mp-19017", "mp-19770"],
+        "properties": [
+            "band_gap_eV",
+            "energy_above_hull_eV_per_atom",
+        ],
+    }
+    assert [item["annotated_formula"] for item in plan["comparison_annotations"]] == [
+        "Fe2O3",
+        "Fe3O4",
+    ]
+
+
+def test_compare_formatter_reports_annotation_mismatch_without_duplicate_entity() -> None:
+    plan = plan_materials_project_request(
+        "对比 mp-19017（Fe2O3）和 mp-19770（Fe3O4）的带隙与 e_hull。"
+    )
+    envelope = {
+        "status": "ok",
+        "result": {
+            "properties": ["band_gap_eV", "energy_above_hull_eV_per_atom"],
+            "matrix": [
+                {
+                    "identifier": "mp-19017",
+                    "found": True,
+                    "material_id": "mp-19017",
+                    "formula": "LiFePO4",
+                    "band_gap_eV": 3.9,
+                    "energy_above_hull_eV_per_atom": 0.0,
+                },
+                {
+                    "identifier": "mp-19770",
+                    "found": True,
+                    "material_id": "mp-19770",
+                    "formula": "Fe2O3",
+                    "band_gap_eV": 0.0,
+                    "energy_above_hull_eV_per_atom": 0.0,
+                },
+            ],
+            "found_count": 2,
+            "requested_count": 2,
+            "tradeoffs": [],
+            "provenance": {
+                "source": "materials_project_rest_v2",
+                "api_version": "0.88.4",
+                "cache_hit": False,
+            },
+        },
+    }
+    answer = format_materials_project_answer(
+        "compare_materials",
+        envelope,
+        comparison_annotations=plan["comparison_annotations"],
+    )
+    assert "mp-19017（LiFePO4）" in answer
+    assert "mp-19770（Fe2O3）" in answer
+    assert "mp-19017 的括号标注为 Fe2O3" in answer
+    assert "mp-19770 的括号标注为 Fe3O4" in answer
+    assert "括号内容未作为独立比较对象" in answer
+    assert "（Fe3O4）" not in answer
+
+
 @pytest.mark.parametrize(
     ("question", "tool", "expected_args"),
     [
@@ -665,6 +736,56 @@ def test_agent_routes_chemsys_screen_before_llm_planner() -> None:
     assert "化学体系=Li-Fe-P-O" in result["answer"]
     assert "形成能 -3–-1 eV/atom" in result["answer"]
     assert result["evidence"][0]["tool"] == "discover_materials"
+    assert result["verification"]["passed"] is True
+
+
+def test_agent_routes_observed_xrd_peak_list_before_llm_planner() -> None:
+    agent = MaterialsAgent(_NoChat())
+    agent.trace_store = _Trace()
+    calls: list[dict[str, Any]] = []
+
+    def fake_match(**kwargs):
+        calls.append(kwargs)
+        return {
+            "status": "ok",
+            "source": "cif_phase_db+pymatgen",
+            "result": {
+                "status": "ok",
+                "observed_peaks": [
+                    {"two_theta_deg": value}
+                    for value in kwargs["observed_peaks"]
+                ],
+                "library_scope": {
+                    "available_phase_count": 3,
+                    "note": "本地小库",
+                },
+                "candidates": [{
+                    "rank": 1,
+                    "phase_id": "sio2-alpha-quartz",
+                    "formula": "SiO2",
+                    "phase": "alpha-quartz",
+                    "candidate_label": "候选物相（需人工确认）",
+                    "score": 0.845,
+                    "matched_observed_count": 8,
+                    "matched_strong_reference_count": 7,
+                    "strong_reference_count": 8,
+                }],
+                "ambiguity_reason": None,
+            },
+        }
+
+    agent.register("match_xrd_phases", fake_match)
+    result = agent.run(
+        "输入实测 2θ 峰位：20.8°, 26.6°, 36.5°, 39.5°, 40.3°, "
+        "42.4°, 45.8°, 50.1°（Cu Kα），请筛查本地库中的候选物相。",
+        answer_mode="auto",
+    )
+    assert calls == [{
+        "observed_peaks": [20.8, 26.6, 36.5, 39.5, 40.3, 42.4, 45.8, 50.1],
+    }]
+    assert result["evidence"][0]["tool"] == "match_xrd_phases"
+    assert "SiO2" in result["answer"]
+    assert "不是最终物相鉴定" in result["answer"]
     assert result["verification"]["passed"] is True
 
 

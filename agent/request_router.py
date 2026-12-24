@@ -157,17 +157,45 @@ def route_request(
             "confidence": 0.97,
         }
 
-    if any(term in lowered for term in (
-        "xrd峰", "衍射峰", "峰位预测", "predict xrd",
-    )):
-        return {
-            "route": "structured_xrd",
-            "resource_class": "cpu",
-            "requires_model": False,
-            "requires_vision": False,
-            "reason": "explicit_xrd_calculation",
-            "confidence": 0.90,
-        }
+    if answer_mode != "knowledge":
+        from .xrd_phase_match import plan_local_xrd_match_request
+
+        if plan_local_xrd_match_request(text):
+            return {
+                "route": "local_xrd_phase_match",
+                "resource_class": "cpu",
+                "requires_model": False,
+                "requires_vision": False,
+                "reason": "explicit_observed_xrd_peaks_local_cif_match",
+                "confidence": 0.96,
+            }
+
+        from .xrd_prediction_route import plan_xrd_prediction_request
+
+        if plan_xrd_prediction_request(text):
+            return {
+                "route": "structured_xrd",
+                "resource_class": "cpu",
+                "requires_model": False,
+                "requires_vision": False,
+                "reason": "explicit_text_xrd_prediction",
+                "confidence": 0.95,
+                "planned_tool": "predict_xrd_peaks",
+            }
+
+        from .materials_project_route import plan_materials_project_request
+
+        mp_plan = plan_materials_project_request(text)
+        if mp_plan:
+            return {
+                "route": "structured_materials_project",
+                "resource_class": "cpu",
+                "requires_model": False,
+                "requires_vision": False,
+                "reason": "deterministic_materials_project_tool_plan",
+                "confidence": 0.95,
+                "planned_tool": str(mp_plan.get("tool") or ""),
+            }
     has_formula = bool(
         _contains_formula_token(text)
         or re.search(r"\b(?:NaCl|LiCoO2|SiO2|LiFePO4)\b", text, re.I)

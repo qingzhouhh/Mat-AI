@@ -238,12 +238,21 @@ def load_tool_policies(
 
 
 def planner_tool_text(path: str | Path | None = None) -> str:
-    """Build a compact planner catalog without runtime policy metadata."""
+    """Build a planner catalog with tool contracts but without runtime policies."""
     lines = []
     for index, spec in enumerate(iter_tool_specs(path), 1):
+        label = str(spec.get("display_name") or "").strip()
+        guide = str(spec.get("description_zh") or spec.get("description") or "").strip()
+        example_args = spec.get("example_args")
+        example_text = ""
+        if isinstance(example_args, dict) and example_args:
+            example_text = (
+                "；参数示例="
+                + json.dumps(example_args, ensure_ascii=False, separators=(",", ":"))
+            )
+        name = spec["name"] + (f"（{label}）" if label else "")
         lines.append(
-            f"{index}. {spec['name']} [{spec['category']}] - "
-            f"{spec['description']}"
+            f"{index}. {name} [{spec['category']}] - {guide}{example_text}"
         )
     return "\n".join(lines)
 
