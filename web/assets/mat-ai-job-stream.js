@@ -13,7 +13,7 @@
     connectTimeoutMs: 6000,
     idleTimeoutMs: 45000,
     requestTimeoutMs: 15000,
-    pollIntervalMs: 2000,
+    pollIntervalMs: 1000,
     maxTransientFailures: 24,
   };
 
@@ -269,6 +269,9 @@
           if (event?.eventName === "status") {
             lastState = normalizeJob(event.data, jobId);
             options.onProgress(lastState, updates++);
+          } else if (event?.eventName === "answer_delta") {
+            const delta = String(event.data?.delta || "");
+            if (delta) options.onAnswerDelta(delta, event.data);
           } else if (event?.eventName === "result") {
             finalResult = event.data || {};
           } else if (event?.eventName === "done") {
@@ -306,6 +309,7 @@
     let failures = 0;
     let updates = 0;
     let lastSignature = "";
+    const seenAnswerEvents = new Set();
     const failOrWait = async (error, exhaustedMessage) => {
       if (!(error instanceof JobStreamError) || !error.retryable) throw error;
       failures += 1;
@@ -338,6 +342,16 @@
       }
 
       const job = normalizeJob(detail.job, jobId);
+      for (const item of detail.events || []) {
+        if (item?.event_type !== "answer_delta") continue;
+        const marker = item.event_id ?? item.payload_json?.sequence;
+        if (marker !== undefined && marker !== null) {
+          if (seenAnswerEvents.has(String(marker))) continue;
+          seenAnswerEvents.add(String(marker));
+        }
+        const delta = String(item.payload_json?.delta || "");
+        if (delta) options.onAnswerDelta(delta, item);
+      }
       const signature = JSON.stringify([
         job.status, job.progress, job.attempt_count, job.max_attempts,
         job.checkpoint, job.error_code, job.error_detail,
@@ -388,6 +402,7 @@
     config.headers = typeof options.headers === "function" ? options.headers() : {...(options.headers || {})};
     config.fetchImpl = options.fetchImpl || window.fetch.bind(window);
     config.onProgress = typeof options.onProgress === "function" ? options.onProgress : () => {};
+    config.onAnswerDelta = typeof options.onAnswerDelta === "function" ? options.onAnswerDelta : () => {};
 
     const host = String(globalThis.location?.hostname || "").toLowerCase();
     const preferPolling = options.preferPolling ?? /(^|\.)tunnelmole\.net$/.test(host);

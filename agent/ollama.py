@@ -9,10 +9,73 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
+from collections.abc import Callable
 from typing import Any
 
 import httpx
+
+
+class _VisibleAnswerFilter:
+    """Incrementally remove Qwen think blocks before forwarding text to users."""
+
+    _OPEN = "<" + "think" + ">"
+    _CLOSE = "</" + "think" + ">"
+
+    def __init__(self) -> None:
+        self._buffer = ""
+        self._in_think = False
+
+    @staticmethod
+    def _partial_marker_suffix(text: str, marker: str) -> str:
+        max_size = min(len(text), len(marker) - 1)
+        for size in range(max_size, 0, -1):
+            if marker.startswith(text[-size:]):
+                return text[-size:]
+        return ""
+
+    def feed(self, chunk: str) -> str:
+        if not chunk:
+            return ""
+        self._buffer += chunk
+        visible: list[str] = []
+        while self._buffer:
+            if self._in_think:
+                close = self._buffer.find(self._CLOSE)
+                if close < 0:
+                    self._buffer = self._buffer[
+                        -min(len(self._buffer), len(self._CLOSE) - 1) :
+                    ]
+                    break
+                self._buffer = self._buffer[close + len(self._CLOSE) :]
+                self._in_think = False
+                continue
+
+            opening = self._buffer.find(self._OPEN)
+            if opening >= 0:
+                visible.append(self._buffer[:opening])
+                self._buffer = self._buffer[opening + len(self._OPEN) :]
+                self._in_think = True
+                continue
+
+            suffix = self._partial_marker_suffix(self._buffer, self._OPEN)
+            if suffix:
+                visible.append(self._buffer[: -len(suffix)])
+                self._buffer = suffix
+            else:
+                visible.append(self._buffer)
+                self._buffer = ""
+            break
+        return "".join(visible)
+
+    def finish(self) -> str:
+        if self._in_think:
+            self._buffer = ""
+            return ""
+        tail = self._buffer
+        self._buffer = ""
+        return tail
 
 
 def hashing_embed(text: str, dim: int = 256) -> list[float]:
@@ -95,6 +158,51 @@ class OllamaClient:
             content = self._chat_openai(messages, temperature, json_mode, max_tokens)
         return self._strip_think(content)
 
+    def chat_stream(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        on_delta: Callable[[str], None],
+        temperature: float = 0.2,
+        json_mode: bool = False,
+        think: bool = False,
+        max_tokens: int = 256,
+    ) -> str:
+        """Stream visible answer text while preserving the non-streaming API.
+
+        JSON planning is intentionally not streamed.  The callback receives
+        only user-visible content: Qwen ``think`` blocks are filtered across
+        chunk boundaries, even when a tag is split between network packets.
+        """
+        if json_mode:
+            content = self.chat(
+                messages,
+                temperature=temperature,
+                json_mode=True,
+                think=think,
+                max_tokens=max_tokens,
+            )
+            if content:
+                on_delta(content)
+            return content
+
+        if not think and "qwen3" in self.model.lower():
+            messages = self._inject_no_think(messages)
+        if self.backend == "ollama":
+            return self._chat_ollama_stream(
+                messages,
+                on_delta,
+                temperature=temperature,
+                think=think,
+                max_tokens=max_tokens,
+            )
+        return self._chat_openai_stream(
+            messages,
+            on_delta,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+
     def _chat_ollama(self, messages, temperature, json_mode, think, max_tokens) -> str:
         payload: dict[str, Any] = {
             "model": self.model,
@@ -155,6 +263,140 @@ class OllamaClient:
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
         raise RuntimeError("unreachable")
+
+    def _chat_openai_stream(
+        self,
+        messages,
+        on_delta: Callable[[str], None],
+        *,
+        temperature: float,
+        max_tokens: int,
+    ) -> str:
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "top_p": 0.9,
+            "repeat_penalty": 1.1,
+            "stream": True,
+        }
+        last_content_type_error: Exception | None = None
+        for ratio, mt in ((1.0, max_tokens), (0.6, max_tokens), (0.35, 128), (0.2, 96)):
+            if ratio == 1.0:
+                current = messages
+            else:
+                current = []
+                for message in messages:
+                    item = dict(message)
+                    if message.get("role") == "user" and isinstance(
+                        message.get("content"), str
+                    ):
+                        item["content"] = message["content"][
+                            : max(80, int(len(message["content"]) * ratio))
+                        ]
+                    current.append(item)
+            payload["messages"] = current
+            payload["max_tokens"] = mt
+            visible_chunks: list[str] = []
+            think_filter = _VisibleAnswerFilter()
+            emitted = False
+
+            def forward(text: str) -> None:
+                nonlocal emitted
+                if not text:
+                    return
+                visible_chunks.append(text)
+                emitted = True
+                on_delta(text)
+
+            with self._client.stream(
+                "POST",
+                f"{self.base_url}/v1/chat/completions",
+                json=payload,
+            ) as response:
+                if response.status_code == 400 and ratio != 0.2:
+                    continue
+                response.raise_for_status()
+                for raw_line in response.iter_lines():
+                    line = (
+                        raw_line.decode("utf-8", errors="replace")
+                        if isinstance(raw_line, bytes)
+                        else str(raw_line)
+                    ).strip()
+                    if not line or not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    try:
+                        event = json.loads(data)
+                    except ValueError:
+                        # Some intermediary gateways send plain text after a
+                        # valid prefix. Ignore incomplete transport metadata.
+                        continue
+                    choices = event.get("choices") if isinstance(event, dict) else None
+                    if not isinstance(choices, list) or not choices:
+                        continue
+                    delta = choices[0].get("delta") if isinstance(choices[0], dict) else {}
+                    if isinstance(delta, dict):
+                        forward(think_filter.feed(str(delta.get("content") or "")))
+            forward(think_filter.finish())
+            content = "".join(visible_chunks).strip()
+            if not content and not emitted:
+                last_content_type_error = RuntimeError("stream returned no visible content")
+                if ratio != 0.2:
+                    continue
+            return content
+        raise last_content_type_error or RuntimeError("streaming request failed")
+
+    def _chat_ollama_stream(
+        self,
+        messages,
+        on_delta: Callable[[str], None],
+        *,
+        temperature: float,
+        think: bool,
+        max_tokens: int,
+    ) -> str:
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": True,
+            "think": think,
+            "options": {"temperature": temperature, "num_predict": max_tokens},
+        }
+        visible_chunks: list[str] = []
+        think_filter = _VisibleAnswerFilter()
+        with self._client.stream(
+            "POST",
+            f"{self.base_url}/api/chat",
+            json=payload,
+        ) as response:
+            response.raise_for_status()
+            for raw_line in response.iter_lines():
+                line = (
+                    raw_line.decode("utf-8", errors="replace")
+                    if isinstance(raw_line, bytes)
+                    else str(raw_line)
+                ).strip()
+                if not line:
+                    continue
+                event = json.loads(line)
+                message = event.get("message") if isinstance(event, dict) else {}
+                if not isinstance(message, dict):
+                    continue
+                visible = think_filter.feed(str(message.get("content") or ""))
+                if visible:
+                    visible_chunks.append(visible)
+                    on_delta(visible)
+                if event.get("done"):
+                    break
+        tail = think_filter.finish()
+        if tail:
+            visible_chunks.append(tail)
+            on_delta(tail)
+        return "".join(visible_chunks).strip()
 
     @staticmethod
     def _inject_no_think(messages: list[dict[str, str]]) -> list[dict[str, str]]:

@@ -271,6 +271,9 @@ discover_pid() {
     mcp-*)
       pattern="^${PYTHON} scripts/run_mcp_http\\.py --server ${name#mcp-} "
       ;;
+    llama-server)
+      pattern="^${PYTHON} ${ROOT}/scripts/llama_server_manager\\.py run "
+      ;;
   esac
   [[ -n "$pattern" ]] || return 0
   pgrep -o -f "$pattern" 2>/dev/null || true
@@ -344,6 +347,92 @@ start_mcp() {
     sleep 0.5
   done
   printf '%-20s did not open port %s\n' "mcp-$name" "$port" >&2
+  return 1
+}
+
+llama_server_setting() {
+  local key="$1"
+  local payload=""
+  payload="$("$PYTHON" "$ROOT/scripts/llama_server_manager.py" inspect --json 2>/dev/null || true)"
+  [[ -n "$payload" ]] || return 0
+  printf '%s' "$payload" | "$PYTHON" -c '
+import json, sys
+key = sys.argv[1]
+try:
+    value = json.load(sys.stdin).get(key)
+except Exception:
+    value = None
+if value is not None:
+    print(value)
+' "$key"
+}
+
+llama_health_url() {
+  local base_url
+  base_url="$(llama_server_setting base_url)"
+  printf '%s/health\n' "${base_url%/}"
+}
+
+llama_server_healthy() {
+  local health_url
+  health_url="$(llama_health_url)"
+  [[ -n "$health_url" ]] || return 1
+  curl -fsS --max-time 3 "$health_url" >/dev/null 2>&1
+}
+
+start_llama_server() {
+  local name="llama-server"
+  local pid_file="$PID_DIR/$name.pid"
+  local backend
+  backend="$(llama_server_setting backend)"
+  if [[ -z "$backend" ]]; then
+    printf '%-20s unavailable (configuration unavailable)\n' "$name" >&2
+    return 1
+  fi
+  if [[ "$backend" != "llama-server" ]]; then
+    printf '%-20s skipped (backend=%s)\n' "$name" "$backend"
+    return 0
+  fi
+  if llama_server_healthy; then
+    local existing
+    existing="$(resolve_pid "$name")"
+    if [[ -n "$existing" ]]; then
+      printf '%-20s already running (%s)\n' "$name" "$existing"
+    else
+      printf '%-20s already healthy (external process)\n' "$name"
+    fi
+    return 0
+  fi
+  local existing
+  existing="$(resolve_pid "$name")"
+  if [[ -n "$existing" ]]; then
+    printf '%-20s supervisor already running (%s), waiting for health\n' "$name" "$existing"
+  else
+    setsid "$PYTHON" "$ROOT/scripts/llama_server_manager.py" run \
+      --pid-file "$pid_file" \
+      --child-log "$LOG_DIR/$name.log" \
+      --supervisor-log "$LOG_DIR/$name-supervisor.log" \
+      >"$LOG_DIR/$name-supervisor.console.log" 2>&1 </dev/null &
+    local pid="$!"
+    printf '%s\n' "$pid" >"$pid_file"
+    printf '%-20s started (%s)\n' "$name" "$pid"
+  fi
+  for _ in {1..240}; do
+    if llama_server_healthy; then
+      printf '%-20s healthy\n' "$name"
+      return 0
+    fi
+    local current
+    current="$(resolve_pid "$name")"
+    if [[ -z "$current" ]]; then
+      printf '%-20s failed; inspect %s/%s-supervisor.log\n' \
+        "$name" "$LOG_DIR" "$name" >&2
+      return 1
+    fi
+    sleep 0.5
+  done
+  printf '%-20s health timeout; inspect %s/%s.log\n' \
+    "$name" "$LOG_DIR" "$name" >&2
   return 1
 }
 
@@ -424,7 +513,22 @@ check_api_consistency() {
 
 start_stack() {
   local mode="$1"
+  local require_chat_model="${MATERIAL_AGENT_REQUIRE_CHAT_MODEL:-auto}"
+  local chat_model_required=0
+  if [[ "$require_chat_model" == "1" \
+    || "$require_chat_model" == "true" \
+    || "$require_chat_model" == "yes" ]]; then
+    chat_model_required=1
+  elif [[ "$require_chat_model" == "auto" && "$mode" != "local" ]]; then
+    chat_model_required=1
+  fi
   printf '%s\n' "$mode" >"$MODE_FILE"
+  if ! start_llama_server; then
+    if [[ "$chat_model_required" == "1" ]]; then
+      return 1
+    fi
+    printf '%-20s unavailable (deterministic mode continues)\n' "llama-server"
+  fi
   case "$mode" in
     dual)
       start_process agent-api \
@@ -526,6 +630,18 @@ status_stack() {
   local payload=""
   local summary=""
   local gpu_state=""
+  if llama_server_healthy; then
+    printf '%-20s healthy\n' "llama-server"
+  else
+    local backend
+    backend="$(llama_server_setting backend)"
+    if [[ "$backend" == "llama-server" ]]; then
+      printf '%-20s unavailable\n' "llama-server"
+      failed=1
+    else
+      printf '%-20s not used (backend=%s)\n' "llama-server" "${backend:-unknown}"
+    fi
+  fi
   if payload="$(curl -fsS --max-time 20 http://127.0.0.1:8090/ready 2>/dev/null)"; then
     summary="$(readiness_summary "$payload")"
     printf '%-20s %s\n' "agent-readiness" "$summary"
@@ -617,9 +733,16 @@ case "$ACTION" in
     fi
     "$PYTHON" "$ROOT/scripts/check_mcp_stack.py" --host 127.0.0.1
     ;;
+  diagnose)
+    if [[ "${2:-}" == "--json" ]]; then
+      "$PYTHON" "$ROOT/scripts/runtime_diagnostic_report.py" --json
+    else
+      "$PYTHON" "$ROOT/scripts/runtime_diagnostic_report.py"
+    fi
+    ;;
   *)
     printf '%s\n' \
-      "usage: $0 {start [local|api|dual]|status|stop|restart [local|api|dual]|check-stdio|check-http}" >&2
+      "usage: $0 {start [local|api|dual]|status|stop|restart [local|api|dual]|check-stdio|check-http|diagnose [--json]}" >&2
     exit 2
     ;;
 esac

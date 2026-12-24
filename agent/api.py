@@ -1543,6 +1543,7 @@ async def job_event_stream(
             rows = await run_in_threadpool(
                 job_events,
                 job_id,
+                after_event_id=last_event_id,
                 db_path=JOBS_DB,
             )
             for row in rows:
@@ -1562,6 +1563,21 @@ async def job_event_stream(
                         f"id: {event_id}\n"
                         "event: status\n"
                         f"data: {json.dumps(state_payload, ensure_ascii=False)}\n\n"
+                    )
+                    last_event_id = event_id
+                    continue
+                if row["event_type"] == "answer_delta":
+                    delta_payload = row.get("payload_json") or {}
+                    if not isinstance(delta_payload, dict):
+                        delta_payload = {}
+                    delta_payload = {
+                        "job_id": job_id,
+                        **delta_payload,
+                    }
+                    yield (
+                        f"id: {event_id}\n"
+                        "event: answer_delta\n"
+                        f"data: {json.dumps(delta_payload, ensure_ascii=False)}\n\n"
                     )
                     last_event_id = event_id
                     continue

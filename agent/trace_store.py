@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _default_db() -> Path:
-    configured = os.environ.get("MATERIAL_AGENT_TRACE_DB")
-    if configured:
-        return Path(configured)
+    for key in ("MATERIAL_AGENT_TRACE_DB", "MATERIAL_AGENT_JOB_DB"):
+        configured = os.environ.get(key, "").strip()
+        if configured:
+            return Path(configured).expanduser()
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     return ROOT / config["paths"]["jobs_db"]
 

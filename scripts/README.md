@@ -8,7 +8,9 @@
 
 | 脚本 | 作用 | 常用命令 |
 | --- | --- | --- |
-| `local_stack.sh` | 启停 API、Worker、7 个 MCP Server、OCR 和 Plottracer | `./scripts/local_stack.sh start local`、`status`、`check-http`、`stop` |
+| `local_stack.sh` | 启停 API、Worker、7 个 MCP Server、OCR、Plottracer 和 `llama-server` 监督器，并汇总运行诊断 | `./scripts/local_stack.sh start local`、`status`、`check-http`、`diagnose`、`stop` |
+| `llama_server_manager.py` | 解析模型配置、检查健康状态、启动 `llama-server` 并在异常退出后有限次重启 | `python scripts/llama_server_manager.py inspect --json`；通常由 `local_stack.sh` 调用 |
+| `runtime_diagnostic_report.py` | 汇总 API、模型、Worker、GPU、MCP、隧道、Job、队列与最近工具指标 | `python scripts/runtime_diagnostic_report.py --json` |
 | `lib_runtime_python.sh` | 供启动脚本读取 Python 路径，不直接运行 | 由 `local_stack.sh` 和 `share_studio.sh` 使用 |
 | `demo_cli.py` | 命令行调用完整 Agent，支持文本、图片和 PDF | `python scripts/demo_cli.py --help` |
 | `generate_codex_mcp_config.py` | 生成项目级 `.codex/config.toml` | `python scripts/generate_codex_mcp_config.py --host 127.0.0.1 --no-auth --output .codex/config.toml` |

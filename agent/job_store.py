@@ -1065,6 +1065,56 @@ def set_job_progress(
         connection.close()
 
 
+def append_job_answer_delta(
+    job_id: str,
+    *,
+    delta: str,
+    sequence: int,
+    attempt: int | None = None,
+    db_path: str | Path | None = None,
+) -> bool:
+    """Persist one bounded batch of user-visible answer text.
+
+    Deltas are only accepted while the job is running.  The worker batches
+    them before calling this function, so SSE remains low-latency without
+    turning every token into a separate SQLite transaction.
+    """
+    text = str(delta or "")
+    if not text:
+        return False
+    connection = connect(db_path)
+    try:
+        row = connection.execute(
+            "SELECT status, attempt_count FROM jobs WHERE job_id=?",
+            (job_id,),
+        ).fetchone()
+        if row is None or str(row["status"]) != "running":
+            return False
+        attempt_number = (
+            int(attempt)
+            if attempt is not None
+            else int(row["attempt_count"] or 1)
+        )
+        _event(
+            connection,
+            job_id,
+            "answer_delta",
+            {
+                "delta": text,
+                "sequence": int(sequence),
+                "attempt": attempt_number,
+            },
+        )
+        connection.execute(
+            "UPDATE jobs SET heartbeat_at=?, updated_at=? WHERE job_id=?",
+            (_now(), _now(), job_id),
+        )
+        connection.commit()
+        return True
+    finally:
+        connection.close()
+
+
 def cancel_requested(
     job_id: str,
     *,
@@ -1102,13 +1152,18 @@ def active_job_count(
 def job_events(
     job_id: str,
     *,
+    after_event_id: int = 0,
     db_path: str | Path | None = None,
 ) -> list[dict[str, Any]]:
     connection = read_connect(db_path)
     try:
         rows = connection.execute(
-            "SELECT * FROM job_events WHERE job_id=? ORDER BY event_id",
-            (job_id,),
+            """
+            SELECT * FROM job_events
+            WHERE job_id=? AND event_id>?
+            ORDER BY event_id
+            """,
+            (job_id, max(0, int(after_event_id))),
         ).fetchall()
         output = []
         for row in rows:

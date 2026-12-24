@@ -10,7 +10,9 @@
 # trace verifier 都是项目新增。
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import random
 import re
 import threading
@@ -27,6 +29,7 @@ from .entity_grounding import (
 )
 from .errors import AgentError
 from .llm_provider import ChatProvider, build_chat_provider
+from .response_cache import ResponseCache
 from .spectrum_intent import (
     attachment_analysis_requested,
     has_illustrative_spectrum_cue,
@@ -87,6 +90,21 @@ _IMAGE_EVIDENCE_TOOLS = frozenset({
     "count_chart_curves_cv",
     "classify_chart_panel",
 })
+
+_STATIC_RESPONSE_TOOLS = frozenset({
+    "search_literature",
+    "resolve_material",
+    "parse_composition",
+    "validate_charge",
+    "check_composition_feasibility",
+    "match_xrd_phases",
+})
+
+_STATIC_OVERVIEW_INTENTS = (
+    "概述", "梳理", "总结", "归纳", "分类", "常见体系", "主要体系",
+    "组成部件", "主要组成", "研究方向", "研究热点", "设计方法",
+    "典型材料", "常见材料", "有哪些体系", "有哪些方法",
+)
 
 
 def _resolve_temperature_profiles(agent_cfg: dict[str, Any]) -> dict[str, float]:
@@ -440,11 +458,26 @@ class MaterialsAgent:
         self.trace: list[dict[str, Any]] = []
         self.current_trace_id: str | None = None
         self.current_context: TaskContext | None = None
+        self._answer_delta_callback: Callable[[str], None] | None = None
         self.trace_store = ToolTraceStore()
         self._tool_step = 0
         self._progress_callback: Callable[[dict[str, Any]], None] | None = None
         self._progress_value = 0.0
         self._progress_lock = threading.Lock()
+        cache_cfg = (cfg.get("agent") or {}).get("response_cache") or {}
+        env_cache = os.environ.get(
+            "MATERIAL_AGENT_RESPONSE_CACHE_ENABLED",
+            "",
+        ).strip().lower()
+        self._response_cache_enabled = (
+            env_cache in {"1", "true", "yes", "on"}
+            if env_cache
+            else bool(cache_cfg.get("enabled", False))
+        )
+        self._response_cache = ResponseCache(
+            max_entries=int(cache_cfg.get("max_entries", 128)),
+            ttl_seconds=float(cache_cfg.get("ttl_seconds", 600)),
+        )
 
     def _emit_progress(
         self,
@@ -765,7 +798,29 @@ class MaterialsAgent:
     def _chat_with_retry(self, messages, **kwargs: Any) -> str:
         last: Exception | None = None
         for attempt in range(1, self.max_tries + 1):
+            delta_callback = getattr(self, "_answer_delta_callback", None)
+            stream_method = getattr(self.client, "chat_stream", None)
+            use_stream = bool(
+                delta_callback
+                and callable(stream_method)
+                and not kwargs.get("json_mode")
+            )
+            emitted = False
+
+            def report_delta(text: str) -> None:
+                nonlocal emitted
+                if not text:
+                    return
+                emitted = True
+                delta_callback(text)
+
             try:
+                if use_stream:
+                    return stream_method(
+                        messages,
+                        on_delta=report_delta,
+                        **kwargs,
+                    )
                 return self.client.chat(messages, **kwargs)
             except Exception as exc:
                 last = exc
@@ -777,7 +832,9 @@ class MaterialsAgent:
                     "temporar",
                     "unavailable",
                 ))
-                if not retryable or attempt >= self.max_tries:
+                # Once text is visible, retrying would duplicate or interleave
+                # answers in the UI.  Surface the transport failure instead.
+                if not retryable or attempt >= self.max_tries or emitted:
                     if retryable:
                         timed_out = (
                             "timeout" in text or "timed out" in text
@@ -5978,7 +6035,127 @@ class MaterialsAgent:
         )
         return combined
 
+    def _response_cache_key(
+        self,
+        question: str,
+        answer_mode: str,
+    ) -> str | None:
+        """Return a content key only for context-free static candidates."""
+        if not self._response_cache_enabled:
+            return None
+        text = str(question or "").strip()
+        if not text or any(
+            marker in text
+            for marker in ("附件路径：", "会话历史（", "当前问题：")
+        ):
+            return None
+        if answer_mode != "deterministic" and not any(
+            intent in text.lower() for intent in _STATIC_OVERVIEW_INTENTS
+        ):
+            return None
+
+        source_parts: list[str] = []
+        for relative in (
+            "config.json",
+            "data/index.json",
+            "data/literature/materials-domain-overviews.md",
+            "agent/resources/literature/materials-domain-overviews.md",
+        ):
+            path = ROOT / relative
+            try:
+                stat = path.stat()
+                source_parts.append(
+                    f"{relative}:{stat.st_size}:{stat.st_mtime_ns}"
+                )
+            except OSError:
+                source_parts.append(f"{relative}:missing")
+        normalized = re.sub(r"\s+", " ", text).strip().casefold()
+        raw = "\n".join([
+            "response-cache-v1",
+            answer_mode,
+            normalized,
+            *source_parts,
+        ])
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def _cacheable_static_result(result: dict[str, Any], answer_mode: str) -> bool:
+        answer = str(result.get("answer") or "")
+        if not answer or "Qwen3-14B 通用知识" in answer:
+            return False
+        is_curated_overview = "以下内容来自本地静态材料领域概览：" in answer
+        if answer_mode != "deterministic" and not is_curated_overview:
+            return False
+        evidence = result.get("evidence") or []
+        if not isinstance(evidence, list) or not evidence:
+            return False
+        for item in evidence:
+            if not isinstance(item, dict):
+                return False
+            tool = str(item.get("tool") or "")
+            if tool not in _STATIC_RESPONSE_TOOLS:
+                return False
+            envelope = item.get("result")
+            envelope = envelope if isinstance(envelope, dict) else {}
+            inner = envelope.get("result")
+            inner = inner if isinstance(inner, dict) else {}
+            status = str(
+                envelope.get("status")
+                or inner.get("status")
+                or "ok"
+            ).lower()
+            if status in {"error", "failed", "degraded", "partial", "needs_review"}:
+                return False
+            if envelope.get("fallback") or envelope.get("fallback_used"):
+                return False
+        return True
+
     def run(
+        self,
+        question: str,
+        *,
+        context: TaskContext | None = None,
+        answer_mode: str = "auto",
+        progress_callback: Callable[[dict[str, Any]], None] | None = None,
+        answer_delta_callback: Callable[[str], None] | None = None,
+    ) -> dict[str, Any]:
+        """Run one request with optional static response caching.
+
+        The wrapper only caches context-free answers derived from local static
+        tools.  Live Materials Project calls, attachments, conversation history
+        and model-generalized answers always bypass the cache.
+        """
+        self._answer_delta_callback = answer_delta_callback
+        cache_key = self._response_cache_key(question, answer_mode)
+        if cache_key:
+            cached = self._response_cache.get(cache_key)
+            if cached is not None:
+                self.trace = list(cached.get("trace") or [])
+                self.current_trace_id = self.trace_store.new_trace_id()
+                self.current_context = context
+                cached["trace_id"] = self.current_trace_id
+                cached["question"] = question
+                cached["answer_mode"] = answer_mode
+                cached["cache"] = {
+                    "hit": True,
+                    "ttl_seconds": self._response_cache.ttl_seconds,
+                }
+                return cached
+
+        result = self._run_uncached(
+            question,
+            context=context,
+            answer_mode=answer_mode,
+            progress_callback=progress_callback,
+        )
+        if (
+            cache_key
+            and self._cacheable_static_result(result, answer_mode)
+        ):
+            self._response_cache.set(cache_key, result)
+        return result
+
+    def _run_uncached(
         self,
         question: str,
         *,

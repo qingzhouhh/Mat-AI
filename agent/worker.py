@@ -25,6 +25,7 @@ from agent.artifacts import LocalArtifactStore
 from agent.contracts import TaskContext, resolve_within_root, sha256_file
 from agent.errors import classify_exception
 from agent.job_store import (
+    append_job_answer_delta,
     cancel_requested,
     claim_next_job,
     get_job,
@@ -382,6 +383,56 @@ def _job_progress_callback(
         )
 
     return report
+
+
+def _job_answer_delta_callback(
+    job: dict[str, Any],
+    *,
+    flush_interval_seconds: float = 0.08,
+) -> tuple[Callable[[str], None], Callable[[], None]]:
+    """Batch visible answer deltas while keeping first-token latency low."""
+    job_id = str(job["job_id"])
+    buffer: list[str] = []
+    lock = threading.Lock()
+    last_flush = 0.0
+    sequence = 0
+
+    def flush(*, force: bool = False) -> None:
+        nonlocal last_flush, sequence
+        now = time.monotonic()
+        with lock:
+            if not buffer:
+                return
+            if not force and now - last_flush < flush_interval_seconds:
+                return
+            delta = "".join(buffer)
+            buffer.clear()
+            sequence += 1
+            last_flush = now
+            try:
+                append_job_answer_delta(
+                    job_id,
+                    delta=delta,
+                    sequence=sequence,
+                    db_path=DB_PATH,
+                )
+            except Exception:
+                # Streaming is an experience enhancement; a transient SQLite
+                # lock must not abort the scientific answer generation.
+                return
+
+    def report(chunk: str) -> None:
+        text = str(chunk or "")
+        if not text:
+            return
+        with lock:
+            buffer.append(text)
+        flush()
+
+    def finish() -> None:
+        flush(force=True)
+
+    return report, finish
 
 
 def _user_root(job: dict[str, Any]) -> Path:
@@ -2241,12 +2292,25 @@ def _agent_prompt(
     }
     if "progress_callback" in inspect.signature(agent.run).parameters:
         run_kwargs["progress_callback"] = progress_callback
-    result = _compact_agent_result(
-        agent.run(
-            prompt,
-            **run_kwargs,
+    finish_answer_delta: Callable[[], None] | None = None
+    if (
+        job.get("operation") == "agent.chat"
+        and "answer_delta_callback" in inspect.signature(agent.run).parameters
+    ):
+        answer_delta_callback, finish_answer_delta = (
+            _job_answer_delta_callback(job)
         )
-    )
+        run_kwargs["answer_delta_callback"] = answer_delta_callback
+    try:
+        result = _compact_agent_result(
+            agent.run(
+                prompt,
+                **run_kwargs,
+            )
+        )
+    finally:
+        if finish_answer_delta is not None:
+            finish_answer_delta()
     result.update(_evidence_outcome(result))
     if result["status"] == "error":
         details = "; ".join(

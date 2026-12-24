@@ -15,7 +15,7 @@
 | 模型权重、OCR、Plottracer 或 GPU 缺失 | 核心服务可启动，对应能力标记 `unavailable` / `degraded`；确定性计算继续 | `/ready`、`verify_model_assets.py`、`degradation_reasons` | “进程在跑”不等于完整视觉能力已就绪 |
 | 对话模型连接暂时失败 | 在 `agent.max_tries` 内重试；仍失败则返回 `model_unavailable` | `error_code`、`attempts`、日志 | 图片/PDF/结构/单位/XRD 的确定性结果不会因此全部失效 |
 | MatCurvs/Plottracer/PDF 后端失败 | 按后备链继续，并标明实际使用的替代引擎 | `status`、`source`、`fallback`、`caveat` | `degraded` 结果不能冒充官方 checkpoint 或完整精度 |
-| 页面 SSE 断开或隧道不支持流式 | 后台 Job 不取消；浏览器改为 HTTP 轮询状态 | Network 中的 `/events` 与 `/v1/jobs/{id}` | 页面显示中断不等于后台任务失败 |
+| 页面 SSE 断开或隧道不支持流式 | 后台 Job 不取消；浏览器改为 HTTP 轮询状态与回答增量 | Network 中的 `/events` 与 `/v1/jobs/{id}` | 页面显示中断不等于后台任务失败 |
 | 证据低置信、曲线数/图例冲突 | 不盲目重跑模型；标记 `needs_review` / `review_required` | `review_ids`、冲突项、`coordinate_space` | Job `succeeded` 不等于科研结果 `ok` |
 | 输入非法、越权路径、401/403/404 | 直接报错，不重试、不换引擎掩盖 | HTTP 状态、`error_class`、`detail` | 权限和输入错误应该直接暴露，不该被重试掩盖 |
 
@@ -112,7 +112,7 @@
    -> Job: succeeded（队列层已完成）
 
 5. 浏览器读取结果
-   -> 如果 SSE 正常：收到 status/result/done
+   -> 如果 SSE 正常：收到 answer_delta/status/result/done
    -> 如果 SSE 断开：改用 GET /v1/jobs/{id} 轮询，不重跑 Job
 ```
 
@@ -154,6 +154,8 @@
 
 `agent/core.py::_chat_with_retry` 只对模型连接类的短暂错误重试，例如 `timeout`、`connection`、`temporar*`、`unavailable`。默认 `max_tries=3` 表示最多请求三次；第 `attempt` 次失败后等待
 `min(30, retry_backoff_sec * 2^(attempt-1)) + random(0, min(1, delay * 0.2))`，再试下一次。输入错误、工具错误、权限错误或模型返回的无效内容不会被当成连接问题反复调用；次数用完才返回 `model_unavailable`。
+
+最终回答启用流式生成时，只有在尚未向页面发送可见文本前才会重试；一旦已有文本显示，再次重试会拼接两段回答，因此直接报告传输错误。JSON 规划调用不流式。`llama-server` 由 `local_stack.sh` 的监督器管理，进程异常退出会有限次指数退避重启；模型服务不可用时，确定性的结构、单位、XRD 和文件工具不受影响。
 
 ### 2.3 第 2 层：Agent 调用工具
 
@@ -268,7 +270,7 @@ Codex / 其他 MCP Harness
 | 链路 | 协议/传输 | 用途 | 失败时怎么办 |
 | --- | --- | --- | --- |
 | Studio/Chat → FastAPI | HTTP REST/JSON、multipart 文件提交 | 提交附件、创建 Job、读取结果、下载 Artifact | 返回明确 HTTP 错误；任务不会因前端断开而丢失 |
-| FastAPI → 浏览器任务进度 | SSE（`text/event-stream`） | 单向推送 `status/result/done` 事件 | SSE 断开、浏览器不支持或公共隧道不稳定时改用 `GET /v1/jobs/{id}` 轮询 |
+| FastAPI → 浏览器任务进度 | SSE（`text/event-stream`） | 单向推送 `answer_delta/status/result/done` 事件 | SSE 断开、浏览器不支持或公共隧道不稳定时改用 `GET /v1/jobs/{id}` 轮询 |
 | API/Worker → Job Store | 本机 SQLite WAL + `BEGIN IMMEDIATE` | 持久化状态、事件、心跳、重试计划和取消标志 | 事务重试或返回持久化错误；不依赖内存队列 |
 | Agent → MCP 工具 | MCP Streamable HTTP JSON-RPC | 调用 7 个常驻 MCP Server、41 个工具 | `MATERIAL_AGENT_TOOL_TRANSPORT=auto` 可对只读、非共享工具回退 inprocess；共享服务和写操作失败会直接上报 |
 | Codex/Harness → MCP | Streamable HTTP 或 stdio | 直接使用材料工具 | 外部 Harness 自己控制重试；stdio 不占端口 |
@@ -285,7 +287,9 @@ Codex / 其他 MCP Harness
 
 前端 `web/assets/mat-ai-job-stream.js` 的默认连接策略是：本机或普通域名优先 SSE；连接超时 `6000ms`、空闲超时 `45000ms`、单次状态请求超时 `15000ms`。遇到网络中断、流提前结束、浏览器不支持、解析不完整或 `408/425/429/5xx` 等可重试 HTTP 错误时切到短轮询。对 `*.tunnelmole.net` 这类公共隧道域名直接优先轮询，避免隧道缓冲/断开 SSE 造成“后台任务已运行、页面却显示链接失败”的假象。
 
-轮询间隔为 `2000ms`；网络或服务暂时失败时，等待时间按 `min(4000, 600 * 2^(failures-1))` 增长，连续瞬态失败达到 `24` 次后报错并停止等待（“网络持续中断，任务仍在后台运行，恢复后可继续查询”）。`401/403/404` 不重试，直接提示凭证、权限或任务不存在。SSE 失败后切轮询是**浏览器恢复读取方式**，不会重新提交任务，也不会改变 Worker 的 `attempt_count`。
+轮询间隔为 `1000ms`；网络或服务暂时失败时，等待时间按 `min(4000, 600 * 2^(failures-1))` 增长，连续瞬态失败达到 `24` 次后报错并停止等待（“网络持续中断，任务仍在后台运行，恢复后可继续查询”）。`401/403/404` 不重试，直接提示凭证、权限或任务不存在。SSE 失败后切轮询是**浏览器恢复读取方式**，不会重新提交任务，也不会改变 Worker 的 `attempt_count`。
+
+模型生成的可见文本按约 80ms 批量写入 `answer_delta`，SSE 和轮询都通过事件 ID 增量读取，不重复发送旧片段。事件包含 `sequence` 和 `attempt`；重试进入新执行时序列从 1 重新开始，页面据此清掉失败尝试残留的文本。最终 `result` 到达后以完整答案覆盖临时流式文本，排版和来源保持一致。
 
 Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSPORT=auto`：先试 Streamable HTTP；只有失败的是只读且不属于共享服务的工具时才回退 `inprocess`。默认共享服务为 `materials-literature,matcurvs`（可用 `MATERIAL_AGENT_SHARED_ONLY_SERVERS` 调整）。`mcp_http` 强制走 HTTP、失败不回退；`inprocess` 不经过 MCP 服务进程，只适合本地测试和脚本，不能说明生产部署的 MCP 已经配好。
 
@@ -296,6 +300,12 @@ Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSP
 - `8103-8109` 是内部 MCP 端口，默认只监听 `127.0.0.1`，不要直接暴露到公网。
 - OCR 和 Plottracer 使用本机 Unix socket，权限设为 `0600`；不开放 TCP 端口。
 - `MATERIAL_AGENT_TOOL_TRANSPORT` 支持 `inprocess`、`mcp_http`、`auto`。`auto` 优先 Streamable HTTP；`materials-literature`、`matcurvs` 在 `MATERIAL_AGENT_SHARED_ONLY_SERVERS` 中默认只允许共享常驻服务，避免每个 Worker 重复加载模型。
+
+### 3.5 静态回答缓存
+
+常驻 Agent 进程对重复、无附件、无会话历史的静态概览使用进程内有界 LRU + TTL 缓存。缓存键包含标准化问题、回答模式和静态数据文件指纹；默认最多 128 条、有效期 600 秒，可在 `agent.response_cache` 配置，或用 `MATERIAL_AGENT_RESPONSE_CACHE_ENABLED=false` 关闭。
+
+只有来自本地静态工具、状态正常且没有 fallback/error 的回答才会写入缓存。实时 Materials Project 查询、在线文献、附件、会话历史、模型通用知识和降级结果始终绕过缓存。命中时返回新的 `trace_id`，并标记 `cache.hit=true`，不会复用旧任务 ID 或执行记录。
 - 只有用户要求联网，或调用了 Materials Project/在线文献工具时，才会访问外部 HTTPS；本地默认用离线快照。
 
 ### 3.5 怎么避免重复加载和重复请求
@@ -312,6 +322,7 @@ Agent 调用 MCP 时，`local_stack.sh` 默认设置 `MATERIAL_AGENT_TOOL_TRANSP
 ```bash
 curl -fsS http://127.0.0.1:8090/ready
 ./scripts/local_stack.sh status
+./scripts/local_stack.sh diagnose --json
 "$MATERIAL_AGENT_PYTHON" scripts/check_agent_readiness.py
 ```
 
@@ -335,7 +346,7 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 ### 4.3 验证重试与 Job 状态
 
 - 提交任务后查看 `GET /v1/jobs/{job_id}` 的 `attempt_count` 和 `max_attempts`。
-- 用 `curl -N http://127.0.0.1:8090/v1/jobs/<job_id>/events` 观察 `status/result/done` 事件。
+- 用 `curl -N http://127.0.0.1:8090/v1/jobs/<job_id>/events` 观察 `answer_delta/status/result/done` 事件。
 - 用 `GET /v1/traces/{trace_id}` 查看每次工具 attempt 的重试原因。
 - 通过 `debug.transient` 作业或 `scripts/verify_single_host_runtime.py` 验证瞬时失败后的重新入队。
 
@@ -365,6 +376,9 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 | 主题 | 文件和配置 |
 | --- | --- |
 | 对话模型重试 | `config.json` 的 `agent.max_tries` / `retry_backoff_sec`；`agent/core.py` |
+| 对话模型监督 | `config.json` 的 `llama_server`；`scripts/llama_server_manager.py`；`scripts/local_stack.sh` |
+| 静态回答缓存 | `config.json` 的 `agent.response_cache`；`agent/response_cache.py`；`agent/core.py` |
+| 运行诊断 | `scripts/runtime_diagnostic_report.py`；`scripts/local_stack.sh diagnose` |
 | 单工具策略 | `deploy/mcp_registry.json`；`agent/tool_contracts.py`；`agent/tool_registry.py` |
 | Job 状态与重试 | `agent/job_store.py`；`agent/worker.py` |
 | API、SSE、鉴权 | `agent/api.py`；`web/assets/mat-ai-job-stream.js` 的 `DEFAULTS`、`preferPolling` 与 HTTP 重试集合 |

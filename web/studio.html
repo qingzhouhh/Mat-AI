@@ -2428,13 +2428,14 @@
       if (!code) code = stream?.errorCode?.(result) || "";
       return { code, detail };
     }
-    async function streamJob(jobId, onProgress = () => {}) {
+    async function streamJob(jobId, onProgress = () => {}, onAnswerDelta = () => {}) {
       if (!window.MatAIJobStream) {
         throw new Error("任务连接组件未加载，请刷新页面后重试。");
       }
       const payload = await window.MatAIJobStream.wait(jobId, {
         headers: headers(false),
-        onProgress
+        onProgress,
+        onAnswerDelta
       });
       if (payload.status && payload.status !== "succeeded") {
         const failure = parseJobFailure(payload.job, payload.result);
@@ -4671,8 +4672,11 @@
       };
       const pendingStartedAt = Date.now();
       let pendingTimer = null;
+      let streamingStarted = false;
+      let streamedAnswer = "";
+      let streamNode = null;
       const renderPending = () => {
-        if (!pending) return;
+        if (!pending || streamingStarted) return;
         const checkpoint = pendingJob.checkpoint_json || pendingJob.checkpoint || {};
         const elapsed = Date.now() - pendingStartedAt;
         const progress = Math.max(0, Math.min(1, Number(pendingJob.progress || 0)));
@@ -4730,6 +4734,31 @@
             : lastChatUpload.path;
         }
         pending = appendChat("assistant", "正在分析…");
+        const showAnswerDelta = (delta, eventMetadata = {}) => {
+          const piece = String(delta || "");
+          if (!pending || !piece) return;
+          const payload = eventMetadata?.payload_json
+            && typeof eventMetadata.payload_json === "object"
+            ? eventMetadata.payload_json
+            : eventMetadata;
+          // A retried attempt starts its sequence again. Clear text left by
+          // the failed attempt so the user sees one coherent answer.
+          if (streamingStarted && Number(payload?.sequence) === 1) {
+            streamedAnswer = "";
+          }
+          if (!streamingStarted) {
+            streamingStarted = true;
+            pending.classList.remove("working", "error");
+            pending.replaceChildren();
+            streamNode = document.createElement("div");
+            streamNode.className = "stream-answer";
+            pending.appendChild(streamNode);
+          }
+          streamedAnswer += piece;
+          if (streamNode) streamNode.textContent = streamedAnswer;
+          $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+          setStatus($("chatStatus"), "正在生成回答…");
+        };
         pendingTimer = setInterval(renderPending, 1000);
         renderPending();
         const created = await submitChat(message, attachmentPath, $("chatMode").value);
@@ -4741,23 +4770,37 @@
         renderPending();
         const result = await streamJob(created.job.job_id, (job, count) => {
           pendingJob = job;
-          renderPending();
-          setStatus($("chatStatus"), progressLabel(job, count));
-        });
+          if (!streamingStarted) {
+            renderPending();
+            setStatus($("chatStatus"), progressLabel(job, count));
+          }
+        }, showAnswerDelta);
         if (pendingTimer) {
           clearInterval(pendingTimer);
           pendingTimer = null;
         }
         pending.classList.remove("working", "error");
-        await typeText(
-          pending,
-          result.answer || "任务完成，但没有文字结果。"
-        );
+        const finalAnswer = result.answer || "任务完成，但没有文字结果。";
+        if (streamingStarted) {
+          if (!streamNode) {
+            streamNode = document.createElement("div");
+            streamNode.className = "stream-answer";
+            pending.replaceChildren(streamNode);
+          }
+          if (window.MatAiRichText) {
+            window.MatAiRichText.render(streamNode, finalAnswer, {rich: true});
+          } else {
+            streamNode.textContent = finalAnswer;
+          }
+          $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+        } else {
+          await typeText(pending, finalAnswer);
+        }
         renderInlineDelivery(pending, result);
         state.messages.push({ role: "user", content: shown });
         state.messages.push({
           role: "assistant",
-          content: result.answer || "任务完成，但没有文字结果。"
+          content: finalAnswer
         });
         setStatus($("chatStatus"), "完成");
       } catch (error) {

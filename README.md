@@ -284,26 +284,19 @@ export MATERIAL_AGENT_PYTHON="$PWD/.venv/bin/python"
 
 ### 3. 启动对话模型
 
-`local_stack.sh` 不会自动启动对话模型。使用 llama.cpp 的 `llama-server` 时，在单独终端运行：
+`config.example.json` 已包含 `llama_server` 配置。把 `llama-server` 放入 `PATH`，或通过 `config.json` 的 `llama_server.bin`、环境变量 `MATERIAL_AGENT_LLAMA_BIN` 指定；`llama_server.gpu_layers` 在 CPU 节点设为 `0`，CUDA 节点按显存设置为大于 `0` 的层数。
+
+`local_stack.sh` 会一并启动 `llama-server`，并由监督器记录日志和自动恢复异常退出：
 
 ```bash
-export LLAMA_BIN="${LLAMA_BIN:-llama-server}"
-
-"$LLAMA_BIN" \
-  -m "$PWD/models/Qwen3-14B-Q4_K_M.gguf" \
-  --host 127.0.0.1 --port 8080 \
-  -c 8192 -b 1024 -ub 512 -ngl 99 \
-  --cache-type-k q8_0 --cache-type-v q8_0 \
-  --parallel 1 --temp 0.6 --top-p 0.95 --top-k 20
-```
-
-CPU 节点去掉 `-ngl 99`。也可以安装 Ollama，执行 `ollama pull qwen3:14b`，并把 `config.json` 中的 `ollama.backend` 改为 `ollama`、端口改为 `11434`。
-
-检查模型服务：
-
-```bash
+"$MATERIAL_AGENT_PYTHON" scripts/llama_server_manager.py inspect --json
+./scripts/local_stack.sh start local
 curl -fsS http://127.0.0.1:8080/health
 ```
+
+模型启停、状态检查和重启都由服务栈管理，日志位于 `data/logs/llama-server.log` 和 `data/logs/llama-server-supervisor.log`。若已有健康的外部 `llama-server`，启动器会复用它；需要自动恢复时，通过 `local_stack.sh` 管理该进程。
+
+Ollama 用户先执行 `ollama pull qwen3:14b`，再把 `config.json` 的 `ollama.backend` 设为 `ollama`、端口设为 `11434`；此时不需要 `llama_server` 配置。
 
 ### 4. 启动 Mat-AI
 
@@ -321,7 +314,7 @@ curl -fsS http://127.0.0.1:8090/ready
 | `api` | 强制鉴权 | 不启动 | 单一受控 API 入口 |
 | `dual` | 仅本机、免鉴权 | 强制鉴权 | 本机页面体验 + 外部受控访问 |
 
-服务栈包含 API、CPU/model/vision/GPU Worker、7 个 MCP Server、常驻 PaddleOCR 和 Plottracer。若当前只想验证源码、API 和确定性工具，可以允许降级启动：
+服务栈包含 API、CPU/model/vision/GPU Worker、7 个 MCP Server、常驻 PaddleOCR、Plottracer 和 `llama-server` 监督器。若当前只想验证源码、API 和确定性工具，可以允许降级启动：
 
 ```bash
 MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
@@ -334,7 +327,10 @@ MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
+./scripts/local_stack.sh diagnose
 ```
+
+页面中的模型回答会通过 `answer_delta` 事件增量显示；不支持 SSE 的公网链路会以较短的轮询间隔刷新。重复的无附件静态概览会使用有界 TTL 缓存，实时 Materials Project 查询、附件会话和通用模型回答不进入缓存。
 
 ### 5. 打开页面
 
@@ -371,6 +367,7 @@ http://127.0.0.1:8090/docs        OpenAPI
 
 ```bash
 ./scripts/local_stack.sh check-http
+./scripts/local_stack.sh diagnose --json
 "$MATERIAL_AGENT_PYTHON" scripts/check_mcp_stack.py --host 127.0.0.1
 "$MATERIAL_AGENT_PYTHON" scripts/self_test.py
 ```

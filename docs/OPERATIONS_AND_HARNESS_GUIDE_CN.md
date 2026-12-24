@@ -298,9 +298,36 @@ MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
 
 ---
 
-## 2. 启动对话模型
+## 2. 配置和启动对话模型
 
-`scripts/local_stack.sh` 不会安装或自动启动对话模型；`llama-server` 要另外安装 llama.cpp，Ollama 也要单独安装。模型服务要先在 `config.json` 里 `ollama.base_url` 指向的地址上启动。
+`scripts/local_stack.sh` 不安装模型推理程序，但会管理已安装的 `llama-server`：启动时检查模型与二进制，后台运行并把日志写入 `data/logs/`，异常退出后有限次指数退避重启，`stop`/`restart` 也会停止或替换该进程。如果 `127.0.0.1:8080` 已有健康的外部服务，启动器会复用它，不会重复拉起。Ollama 后端由 Ollama 自身管理。
+
+`config.example.json` 已给出完整配置。`ollama` 段决定客户端地址、模型名和后端类型，`llama_server` 段决定本机进程参数：
+
+```json
+{
+  "ollama": {
+    "base_url": "http://127.0.0.1:8080",
+    "model": "Qwen3-14B-Q4_K_M.gguf",
+    "backend": "llama-server",
+    "timeout": 300
+  },
+  "llama_server": {
+    "bin": "/path/to/llama-server",
+    "model": "models/Qwen3-14B-Q4_K_M.gguf",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "context_size": 8192,
+    "batch_size": 1024,
+    "ubatch_size": 512,
+    "gpu_layers": 0,
+    "threads": 0,
+    "extra_args": ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--temp", "0.6", "--top-p", "0.95", "--top-k", "20"]
+  }
+}
+```
+
+`llama_server.bin` 可以写可执行文件路径，或依赖 `PATH` 查找；`model` 可写绝对路径或相对项目根目录的路径。环境变量 `MATERIAL_AGENT_LLAMA_BIN`、`MATERIAL_AGENT_LLAMA_MODEL`、`MATERIAL_AGENT_LLAMA_PORT`、`MATERIAL_AGENT_LLAMA_GPU_LAYERS` 和 `MATERIAL_AGENT_LLAMA_ARGS` 会覆盖配置。GPU 节点将 `gpu_layers` 设为可放入显存的正整数（示例机为 `26`），CPU 节点保持 `0`。
 
 ### 2.1 方案 A：`llama-server`（默认）
 
@@ -317,27 +344,15 @@ MATERIAL_AGENT_ALLOW_DEGRADED=1 CUDA_VISIBLE_DEVICES='' \
 }
 ```
 
-在单独终端启动 llama.cpp 的 OpenAI-compatible 服务：
+配置完成后先查看解析结果，再启动服务栈：
 
 ```bash
-export LLAMA_BIN=/path/to/llama-server
-export MODEL_FILE=/path/to/Qwen3-14B-Q4_K_M.gguf
-
-"$LLAMA_BIN" \
-  -m "$MODEL_FILE" \
-  --host 127.0.0.1 --port 8080 \
-  -c 8192 -b 1024 -ub 512 \
-  --cache-type-k q8_0 --cache-type-v q8_0 \
-  --parallel 1 --temp 0.6 --top-p 0.95 --top-k 20
-```
-
-GPU 节点在通过显存健康检查后加 `-ngl 99`；CPU 节点省略该参数。
-
-健康检查：
-
-```bash
+"$MATERIAL_AGENT_PYTHON" scripts/llama_server_manager.py inspect --json
+./scripts/local_stack.sh start local
 curl -fsS http://127.0.0.1:8080/health
 ```
+
+监督器日志为 `data/logs/llama-server-supervisor.log`，模型进程日志为 `data/logs/llama-server.log`。若需要接管已有进程并验证自动恢复，请用 `local_stack.sh stop` 后通过服务栈重新启动。
 
 ### 2.2 方案 B：Ollama
 
@@ -1082,18 +1097,19 @@ git -C matcurvs_repo checkout ee46694a364c769cc604b2dfaf0858319d91dee0
 | Worker 作业 | 图谱/视觉/PDF 类示例 2 次；`agent.chat` 为 1 次 | 仅该 operation 明确列出的错误类（如 `timeout`、`model_unavailable`），且未超过总截止时间 | Job 的 `attempt_count/max_attempts` 和 `retry_scheduled` 事件 |
 | MatCurvs 子进程 | `matcurvs.timeout_sec=300`、`max_tries=3`、`backoff_sec=2` | 上游 `run_chart.py` 子进程超时、OOM、CUDA error、连接重置或被 kill | `source`、`attempts`、`degradation_reasons`，随后按登记的替代链继续 |
 
-网页任务传输的默认策略：SSE 连接超时 6s、空闲超时 45s；连续中断或 `*.tunnelmole.net` 公网域名时改用状态轮询，轮询间隔 2s，单个请求超时 15s，连续瞬态失败达到 24 次后停止等待。`401/403/404` 是凭证、权限或任务不存在错误，不重试，也不在无记录情况下切换传输。后台 Job 不因浏览器断开而取消。
+网页任务传输的默认策略：SSE 连接超时 6s、空闲超时 45s，并推送 `answer_delta/status/result/done`。连续中断或 `*.tunnelmole.net` 公网域名时改用状态轮询，轮询间隔 1s，单个请求超时 15s，连续瞬态失败达到 24 次后停止等待。增量读取使用事件游标，不会反复拉取旧事件；新一次执行从 `sequence=1` 开始，界面会清空上一轮未完成文本。`401/403/404` 是凭证、权限或任务不存在错误，不重试，也不在无记录情况下切换传输。后台 Job 不因浏览器断开而取消。
 
 MCP 传输由 `MATERIAL_AGENT_TOOL_TRANSPORT` 控制：`local_stack.sh` 默认使用 `auto`，先走 `8103-8109` 的 Streamable HTTP；失败时只有只读且不在 `MATERIAL_AGENT_SHARED_ONLY_SERVERS` 的 Server 才能回退 `inprocess`。`materials-literature` 与 `matcurvs` 默认共享常驻，避免每个 Worker 重复加载模型。`mcp_http` 强制 HTTP 不降级，`inprocess` 仅用于本地脚本和测试。
 
 现场排查按以下顺序进行。进程存活或页面报错均不足以单独确定根因：
 
 1. `./scripts/local_stack.sh status`：进程是否启动；
-2. `curl -fsS http://127.0.0.1:8090/ready`：能力是 `ok`、`degraded` 还是 `unavailable`；
-3. 浏览器 Network：本机普通域名看 `/v1/jobs/{id}/events`，隧道或 SSE 失败时看 `/v1/jobs/{id}?include_result=false` 轮询；
-4. `GET /v1/jobs/{job_id}`：看 `attempt_count/max_attempts`、`error_code` 和状态；
-5. `GET /v1/traces/{trace_id}`：看工具层每次尝试、fallback 和耗时；
-6. 最终结果：同时看 `status`、`source`、`fallback`、`degradation_reasons`、`coordinate_space`、`review_required` 和 `caveat`。**Job `succeeded` 不等于科研结果 `ok`**。
+2. `./scripts/local_stack.sh diagnose`：一次检查 API、模型、Worker、GPU、MCP、隧道、Job 与近期工具耗时；
+3. `curl -fsS http://127.0.0.1:8090/ready`：能力是 `ok`、`degraded` 还是 `unavailable`；
+4. 浏览器 Network：本机普通域名看 `/v1/jobs/{id}/events`，隧道或 SSE 失败时看 `/v1/jobs/{id}?include_result=false` 轮询；
+5. `GET /v1/jobs/{job_id}`：看 `attempt_count/max_attempts`、`error_code` 和状态；
+6. `GET /v1/traces/{trace_id}`：看工具层每次尝试、fallback 和耗时；
+7. 最终结果：同时看 `status`、`source`、`fallback`、`degradation_reasons`、`coordinate_space`、`review_required` 和 `caveat`。**Job `succeeded` 不等于科研结果 `ok`**。
 
 ---
 
