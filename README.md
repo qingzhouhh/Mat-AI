@@ -12,9 +12,9 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 >
 > **设计原则**：确定性工具优先、模型按需参与；结果保留坐标空间、来源、置信度、降级状态与人工复核边界。
 
-[![Mat-AI 工作方式总览](docs/assets/readme-overview.svg)](docs/assets/readme-overview.svg)
+[![Mat-AI 系统架构](docs/assets/architecture.svg)](docs/assets/architecture.svg)
 
-*从输入到可复核产物的主链路；点击图片查看原始尺寸。*
+*从左到右展示入口、任务队列、Worker、Agent 编排、MCP 工具层与产物；点击图片查看原始尺寸。*
 
 **快速导航**：[主要能力](#主要能力) · [交互示例](#交互示例) · [系统架构](#系统架构) · [快速开始](#快速开始) · [文档](#文档)
 
@@ -162,10 +162,6 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 St
 确定性请求会根据任务本身选择资源，而不是统一进入对话模型队列：公式解析、Materials Project 精确查询/对比、实测峰位匹配和已给出化学式或 `mp-id` 的 XRD 计算直接进入 CPU Worker；需要自由理解、开放式规划或文献综合的任务才进入模型队列。这样可以减少模型排队对确定性任务的影响，上游 Materials Project 网络延迟仍会如实反映在任务耗时中。所有队列最终复用同一套工具和结果契约。
 
 ## 系统架构
-
-[![Mat-AI 完整系统架构](docs/assets/architecture.svg)](docs/assets/architecture.svg)
-
-*完整架构图从左到右展示入口、任务队列、Worker、Agent 编排、7 个 MCP Server、数据与产物；点击图片查看原始尺寸。*
 
 系统有三条主要调用路径，共用同一批工具和结果契约：
 
