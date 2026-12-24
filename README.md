@@ -3,16 +3,44 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6f42c1.svg)](deploy/mcp_registry.json)
+[![Servers](https://img.shields.io/badge/MCP%20servers-7-047857.svg)](deploy/mcp_registry.json)
+[![Tools](https://img.shields.io/badge/tools-41-c2410c.svg)](docs/AGENT_TOOL_REGISTRY.md)
 
-Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版 Studio、命令行工具、REST/SSE API 和 Codex/MCP 接入。它面向图谱与实验曲线分析、论文 PDF 处理、材料结构计算、Materials Project 查询、本地文献检索和实验记录复核。
+Mat-AI 是面向材料科研的多模态分析 Agent 工作台，统一提供 Studio 网页、命令行、REST/SSE API 和 Codex/MCP 接入。
 
-项目采用“确定性工具优先、模型按需参与”的方式：公式、数据库、文件解析和曲线追踪由可验证工具执行；对话模型负责理解任务、选择工具和组织答案。结果保留 `status`、`coordinate_space`、`confidence`、`warnings`、`caveat`、`provenance` 和 `review_required` 等字段。模型或数据不完整时，系统显式返回 `degraded`、`partial`、`unavailable` 或 `insufficient_input`。
+> **核心定位**：从图谱、曲线、论文 PDF 和材料数据中提取可复核结果，而不是只输出一段模型回答。
+>
+> **设计原则**：确定性工具优先、模型按需参与；结果保留坐标空间、来源、置信度、降级状态与人工复核边界。
+
+[![Mat-AI 工作方式总览](docs/assets/readme-overview.svg)](docs/assets/readme-overview.svg)
+
+*从输入到可复核产物的主链路；点击图片查看原始尺寸。*
+
+**快速导航**：[主要能力](#主要能力) · [交互示例](#交互示例) · [系统架构](#系统架构) · [快速开始](#快速开始) · [文档](#文档)
+
+## 主要能力
+
+| 科研任务 | 输入 → 可复核产物 | 主要工具 |
+| --- | --- | --- |
+| 图谱与曲线 | 图谱图片或已校准曲线 → 曲线轨迹、候选峰、坐标空间、质量分与限制 | `extract_curves`、`analyze_curve_file` |
+| 论文与文献 | PDF 或问题 → 论文概览、Figure/panel、曲线、可定位证据 | `process_paper`、`search_literature` |
+| Materials Project | 化学式、`mp-id` 或筛选条件 → 条目、筛选结果、性质矩阵与来源 | `discover_materials`、`compare_materials` |
+| 结构与 XRD | 化学式、已验证 CIF 或实测峰位 → 组成、理想 XRD、候选物相匹配 | `parse_composition`、`predict_xrd_peaks`、`match_xrd_phases` |
+| 批处理与交付 | 多文件或 ZIP → 逐项状态、manifest、汇总结果包 | `agent.batch`、`paper.batch` |
+| 实验记录与复核 | 实验记录或分析产物 → Trace、ELN、审批与查询 | `record_experiment`、`record_approval` |
+
+> **适用**：候选峰与物相匹配、数据提取、文献证据归纳、Materials Project 筛选和可复核结果包。
+>
+> **不替代**：没有原始数据的 Rietveld 精修、仅凭渲染图唯一鉴定物相，或生成无依据的合成配方。
+
+当前工具层提供 **7 个 MCP Server、41 个工具**。Skill 定义任务分类、工具顺序和证据边界；MCP Server 是独立进程与协议边界。详见 [SKILLS.md](SKILLS.md) 和 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
 
 ## 交互示例
 
 下列问题可直接用于 Studio、命令行、REST `/v1/chat` 或 MCP 工具实验室。涉及文件时先上传对应附件；批量任务使用 Studio 的批处理/压缩包入口或对应 REST 批量接口。问题可以替换材料体系、图型、性质字段和数据范围，工具会按输入条件选择确定性计算、数据库查询、文献检索或模型综合，并保留坐标空间、来源、降级状态和适用边界。
 
-### 1. 材料基础问答与文献检索
+<details>
+<summary><strong>1. 材料基础问答与文献检索</strong>：概念解释 · 文献证据 · 机理问答</summary>
 
 - **概念解释**：`请解释钙钛矿“容忍因子”的物理含义，并说明它为何只能作为结构稳定性判据之一。`
   返回重点：优先检索本地文献并给出出处；没有直接证据时明确标为通用模型知识。
@@ -25,7 +53,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 - **光谱归属**：`Raman 光谱中的 D 峰和 G 峰分别对应什么结构特征？它们适用于哪些材料体系？`
   返回重点：给出机理来源，并说明 D/G 指标通常只适用于碳材料或含碳结构分析。
 
-### 2. 材料筛选与性质查询（Materials Project）
+</details>
+
+<details>
+<summary><strong>2. 材料筛选与性质查询（Materials Project）</strong>：条件筛选 · 单材料 · 多材料对比</summary>
 
 - **条件筛选**：`筛选带隙在 1.0–1.5 eV、e_hull 不高于 0.05 eV/atom 的含 Sn 和 Pb 化合物，并按稳定性排序。`
   返回重点：实际筛选字段、排序规则、命中的 `material_id` 和数据快照来源。
@@ -38,7 +69,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 - **体系与能量筛选**：`筛选化学体系为 Li-Fe-P-O、形成能在 -3 到 -1 eV/atom 之间的材料，并说明筛选条件。`
   返回重点：筛选范围、排序规则和命中结果；Materials Project 属于计算数据库，不等同于实验测量。
 
-### 3. 图谱与图像分析
+</details>
+
+<details>
+<summary><strong>3. 图谱与图像分析</strong>：XRD · Raman · SEM · XPS</summary>
 
 - **XRD 图谱**：`请分析上传的 XRD 图谱，提取曲线、候选峰、坐标空间和可靠性字段。`
   返回重点：曲线轨迹、候选峰位、归一化强度、可靠性与限制；只有横轴可靠标定为 2θ 时才换算 Bragg d 间距，并注明波长假设。
@@ -49,7 +83,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 - **XPS 图谱**：`请识别上传 XPS 全谱中的主要元素或轨道候选峰并标注结合能，同时判断这张全谱能否给出可靠的半定量原子百分比。`
   返回重点：候选结合能与轨道提示；全谱不足以直接给出可靠原子百分比，定量需要窄扫、背景扣除、灵敏度因子及分峰约束。
 
-### 4. XRD 物相模拟与候选筛查
+</details>
+
+<details>
+<summary><strong>4. XRD 物相模拟与候选筛查</strong>：CIF 模拟 · 实测峰匹配 · Materials Project</summary>
 
 - **本地 CIF 模拟**：`使用本地已验证 CIF 模拟 alpha-quartz SiO2 的 Cu Kα 理想粉末 XRD，列出前 10 个强峰的 2θ、d、相对强度和 HKL。`
   返回重点：结构来源、波长、理想粉末峰、d 间距、相对强度和晶面指数；理想计算结果不替代 Rietveld 精修。
@@ -60,7 +97,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 
 本地 CIF 模拟与匹配只接受仓库已注册并审核的结构；不在库内的物相需要明确指定 Materials Project `material_id`，系统不会根据名称猜测晶胞。
 
-### 5. 实验曲线计算
+</details>
+
+<details>
+<summary><strong>5. 实验曲线计算</strong>：Raman · XRD · XPS · EIS</summary>
 
 - **Raman 曲线**：`上传已校准的 Raman 曲线（cm⁻¹ 横轴），在 1200–1700 cm⁻¹ 窗口计算 D/G 候选峰位、FWHM 和面积比，并注明基线方法。`
   返回重点：峰位、FWHM、峰高比或面积比、窗口、基线、残差和适用材料边界。
@@ -71,7 +111,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 - **EIS 曲线**：`上传包含真实 Z′、Z″ 和频率轴的 EIS 数据，拟合 Randles-CPE 候选模型，并报告参数、单位、残差与适用条件。`
   返回重点：只有模型验收通过时才报告 Rs、Rct、Q、n 和 R²；验收失败保留降级状态；只有图像而没有阻抗/频率坐标时不能做正式电路拟合。
 
-### 6. PDF 与批量文件处理
+</details>
+
+<details>
+<summary><strong>6. PDF 与批量文件处理</strong>：单篇 PDF · PDF 批次 · 混合批次 · ZIP</summary>
 
 - **单篇论文**：上传一篇 PDF，并要求：`概述研究问题、方法和主要结论，提取 Figure/panel、曲线和可定位证据，并生成可下载产物。`
   返回重点：论文概览、Figure/panel 索引、曲线结果和产物；无法完成的步骤明确标为未完成或降级。
@@ -84,7 +127,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 
 批量处理是独立异步入口，不等同于单条 `/v1/chat`。接口、文件数量和大小限制见 [部署与操作指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
-### 7. 工具实验室（MCP 工具调用）
+</details>
+
+<details>
+<summary><strong>7. 工具实验室（MCP 工具调用）</strong>：文献 · 结构 · 数据库 · XRD 工具</summary>
 
 - **文献工具**：`调用 search_literature 检索 Li10GeP2S12 的本地文献；需要在线结果时再显式调用 search_online_literature。`
   返回重点：命中片段、来源和调用范围，不混用静态文献与在线结果。
@@ -97,7 +143,10 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 - **XRD 工具链**：`调用 predict_xrd_peaks 计算指定已验证 CIF 或 Materials Project material_id 的 Cu Kα 理想 XRD；需要物相筛查时再调用 match_xrd_phases。`
   返回重点：结构来源、峰位、d 间距、相对强度、HKL 或候选物相排序；两种任务保持“模拟”和“候选匹配”的边界。
 
-### 8. 边界与鲁棒性测试
+</details>
+
+<details>
+<summary><strong>8. 边界与鲁棒性测试</strong>：实时性 · 本机文件 · 物相 · 精修</summary>
 
 - **实时性边界**：`请检索室温超导的最新实验进展，并明确结果来自本地静态快照还是显式在线检索，同时给出检索范围和日期。`
   预期：报告实际数据覆盖范围；未调用在线工具时不得声称实时最新。
@@ -108,27 +157,20 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供网页版
 - **图像精修边界**：`请直接对这张渲染后的 XRD 图做 Rietveld 精修，并给出 Rwp、GOF、晶胞参数和相含量。`
   预期：说明渲染图不能支持完整 Rietveld 精修；可提取曲线和候选峰，但精修需要原始数据、结构模型和仪器参数。
 
+</details>
+
 确定性请求会根据任务本身选择资源，而不是统一进入对话模型队列：公式解析、Materials Project 精确查询/对比、实测峰位匹配和已给出化学式或 `mp-id` 的 XRD 计算直接进入 CPU Worker；需要自由理解、开放式规划或文献综合的任务才进入模型队列。这样可以减少模型排队对确定性任务的影响，上游 Materials Project 网络延迟仍会如实反映在任务耗时中。所有队列最终复用同一套工具和结果契约。
-
-## 主要能力
-
-| 功能 | 说明 | 主要工具 / 入口 |
-| --- | --- | --- |
-| 图谱分析 | 图型识别、面板分类、曲线提取、曲线计数、峰位与相对强度分析、守恒和损耗检查 | `extract_curves`、`classify_chart_panel`、`analyze_xrd_image` |
-| 实验曲线计算 | XRD、Raman、XPS、EIS、UV-Vis、显微图等按图型输出指标与能力边界 | `analyze_curve_file`、`materials-calc` |
-| 论文与 PDF | 正文抽取、论文概览、Figure/panel 定位、曲线工作流和结果包 | `process_paper`、`process_pdf_chart_workflow` |
-| 材料发现与性质对比 | Materials Project 单材料查询与条件筛选、多材料性质矩阵 | `discover_materials`、`compare_materials` |
-| 结构与确定性计算 | 化学式解析、单位/电荷校验、晶体构建、理想粉末 XRD、相数据库匹配 | `parse_composition`、`validate_units`、`build_crystal` |
-| 文献与证据 | 本地静态文献检索、可选在线开放文献检索、PDF 证据定位 | `search_literature`、`search_online_literature` |
-| 实验记录与复核 | 实验记录、查询、修订与人工审批 | `record_experiment`、`record_approval`、`search_experiments` |
-
-当前工具层提供 **7 个 MCP Server、41 个工具**；它们服务 6 类科研任务。Skill 是任务分类、工具顺序和证据边界，MCP Server 是独立进程和协议边界。详见 [SKILLS.md](SKILLS.md) 和 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
 
 ## 系统架构
 
-![Mat-AI 系统架构](docs/assets/architecture.svg)
+[![Mat-AI 完整系统架构](docs/assets/architecture.svg)](docs/assets/architecture.svg)
+
+*完整架构图从左到右展示入口、任务队列、Worker、Agent 编排、7 个 MCP Server、数据与产物；点击图片查看原始尺寸。*
 
 系统有三条主要调用路径，共用同一批工具和结果契约：
+
+<details>
+<summary><strong>展开文字版调用路径</strong></summary>
 
 ```text
 网页 / REST / SSE
@@ -142,6 +184,8 @@ CLI / Python
 Codex / 其他 MCP Harness
   -> Streamable HTTP 或 stdio -> 7 个 MCP Server
 ```
+
+</details>
 
 网页版和 REST 走完整任务队列；CLI 在进程内直接运行 Agent；Codex/MCP 由外部 Agent 规划并直接调用工具。架构和模块职责见 [系统架构说明](docs/ARCHITECTURE.md)。
 
@@ -161,6 +205,8 @@ public launcher -> 8091 ─┘   -> 同一配置、请求校验、OpenAPI、Job 
 `/version.runtime_contract` 返回进程启动时计算的源码、配置和 OpenAPI 指纹。`dual` 模式在启动和 `status` 时自动运行 `scripts/check_api_consistency.py`，同时比较两个入口及当前工作区指纹；源码、契约、静态资源或确定性接口不一致会直接判定失败，防止两个入口停留在旧版本或只重启其中一个。
 
 ## 快速开始
+
+> **最短路径**：完成基础安装后，文本 Agent 使用 `--profile chat`，完整图谱与 PDF 使用 `--profile full_demo`；启动 `./scripts/local_stack.sh start local` 后打开 `http://127.0.0.1:8090/studio`。
 
 ### 1. 准备基础环境
 
