@@ -1717,7 +1717,7 @@
     <aside class="rail">
       <button class="active" data-tab="chat"><span class="rail-icon">◌</span>对话</button>
       <button data-tab="workbench" title="任务、Artifact、Trace 与人工复核的只读工作台"><span class="rail-icon">▦</span>研究工作台</button>
-      <button data-tab="materials" title="Materials Project 统一工作区：筛选发现 / 材料档案"><span class="rail-icon">◇</span>MP 材料库</button>
+      <button data-tab="materials" title="在线 Materials Project API 工作区：筛选发现 / 材料档案"><span class="rail-icon">◇</span>MP 材料库</button>
       <button data-tab="batch"><span class="rail-icon">▤</span>批量文件</button>
       <button data-tab="image"><span class="rail-icon">⌁</span>图谱分析</button>
       <button data-tab="xrd" title="默认使用本地 CIF；Materials Project 为可选结构源"><span class="rail-icon">∿</span>XRD 模拟</button>
@@ -1739,8 +1739,8 @@
 
       <nav id="mpSubnav" class="mp-subnav" aria-label="Materials Project 工作区" hidden>
         <div class="mp-subnav-title">
-          <strong>Materials Project</strong>
-          <span>同一数据源，两类科研任务；数据为计算汇总，不代表实验测量。</span>
+          <strong>Materials Project（在线 API）</strong>
+          <span>通过服务端 API Key 访问；不使用本地 summary.jsonl 审计副本。数据为计算汇总，不代表实验测量。</span>
         </div>
         <div class="mp-subnav-tabs" role="tablist" aria-label="Materials Project 功能">
           <button type="button" class="active" data-mp-tab="discovery" role="tab">筛选发现</button>
@@ -1973,7 +1973,7 @@
       <section id="panel-discovery" class="panel">
         <div class="hero">
           <h2>筛选发现</h2>
-          <p>基于 Materials Project 内部数据源，按元素与性质范围做确定性筛选，并可在候选列表中勾选 2–10 条进行性质并排对比。数据来自 DFT 汇总库，不代表实验测量或实际可合成性。</p>
+          <p>通过在线 Materials Project API，按元素与性质范围做确定性筛选，并可在候选列表中勾选 2–10 条进行性质并排对比。数据为在线 DFT 汇总结果，不代表实验测量或实际可合成性；未配置 API 时不会回退到本地审计副本。</p>
         </div>
         <div class="material-layout">
           <div class="card">
@@ -2098,7 +2098,7 @@
       <section id="panel-archive" class="panel">
         <div class="hero">
           <h2>材料档案</h2>
-          <p>按 material_id 精确查询，或按化学式查看 Materials Project 的候选晶型与代表档案。化学式查询默认采用 energy above hull 最低的条目，并保留同式晶型列表。</p>
+          <p>通过在线 Materials Project API，按 material_id 精确查询，或按化学式查看候选晶型与代表档案。化学式查询默认采用 energy above hull 最低的条目，并保留同式晶型列表；这里不读取本地 summary.jsonl。</p>
         </div>
         <div class="material-layout">
           <div class="card">

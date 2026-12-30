@@ -7,7 +7,7 @@ WP7 的四类演示全部复用现有 Agent、工具和产物框架，没有单�
 - 按 [部署与启动](DEPLOYMENT.md) 启动本地服务，或直接运行进程内 WP7 探针。
 - 本地论文：`data/papers/P06_Wang2017_STAM_Li-ion结构性能关系.pdf`。
 - 图表样例：`examples/sample_data/02_xrd_pattern.png`、`08_calibrated_peak_curve.csv`、`09_raman_id_ig_demo.csv`。
-- 数据访问保持 `local_audit`。不要把 `production` 模式临时打开后当成已获授权。
+- 演示 B 的本地审计探针需要显式使用 `local_audit`；运行时默认仍为 `production`。不要把本地审计模式或探针结果当作生产暴露、训练或再分发授权。
 
 ## 演示 A：论文到实验曲线
 

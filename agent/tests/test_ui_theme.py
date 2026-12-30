@@ -216,6 +216,8 @@ def test_studio_consolidates_materials_project_workspace() -> None:
         'id="panel-archive"',
         'id="discoveryResults"',
         'id="archiveResults"',
+        "Materials Project（在线 API）",
+        "不使用本地 summary.jsonl 审计副本",
     ):
         assert marker in html
     assert 'data-tab="discovery"' not in html

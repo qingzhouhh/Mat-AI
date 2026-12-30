@@ -1,6 +1,6 @@
 # Stage 9 材料数据统一查询层
 
-Stage 9.3 在本地实现了 Materials Project、JARVIS 和 Starrydata2 三个只读 Adapter，以及统一的 `MaterialsDataService` 查询入口。它复用阶段 9.2.3 的 External Dataset Registry 和已审计资产，不下载数据、不修改原始文件，也不进入生产 MCP、公开 API 或训练流程。
+Stage 9.3 在本地实现了 Materials Project、JARVIS 和 Starrydata2 三个只读 Adapter，以及统一的 `MaterialsDataService` 查询入口。它复用阶段 9.2.3 的 External Dataset Registry 和已审计资产，不下载数据、不修改原始文件，也不进入训练流程。MCP Tool Registry 可以登记这些受策略控制的 Adapter，但注册不等于获得读取或生产暴露授权；默认生产模式仍会 fail-closed。
 
 ## 1. 当前访问策略
 
@@ -31,6 +31,16 @@ result = service.query_material(
 - `training_ready=false`
 - `production_exposure=false`
 - `release_ready=false`
+
+### 1.1 任务入口与工具映射
+
+| 来源 | 服务侧查询入口 | 已登记的工具 | 对应任务与边界 |
+| --- | --- | --- | --- |
+| Materials Project | `query_material` / `get_material_properties` / `get_crystal_structure` | `query_materials_data` | `material_property` 和多源证据任务中的本地审计查询；不等于 Studio 的在线 MP 页面 |
+| JARVIS | `query_material` / `get_material_properties` / `get_crystal_structure` | `query_jarvis_material`、`query_materials_data` | 按 `JVASP-*` 或化学式查询本地 JDFT-3D 元数据与性质，用于 `material_property`、跨库证据 QA；不进入 RAG 索引，也不直接并入 BandGap 训练标签 |
+| Starrydata2 | `query_experimental_curves` / `query_material` | `query_starrydata2_curves`、`query_materials_data` | 查询 BatteryMaterials 实验曲线及论文/样品上下文，用于曲线分析、实验与计算对比、多源证据 QA；不作为图像级真值或 BandGap 标签 |
+
+任务路由只有在用户明确提到本地 MP、JARVIS、`JVASP` 或 Starrydata2 时才进入上述本地数据工具；普通的 `mp-*`、化学式筛选和材料对比仍走在线 Materials Project 查询。Studio 的“MP 材料库”页面调用 `discover_materials` 和 `compare_materials`，因此展示的是在线 Materials Project API 结果，不是本文件描述的本地 `summary.jsonl` 审计副本。
 
 ## 2. 可用入口
 

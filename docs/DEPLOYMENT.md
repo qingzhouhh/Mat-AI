@@ -17,7 +17,7 @@ WP7 的结论是 `demo_ready_with_restrictions`：核心平台和四类演示可
 
 1. 准备 Python 3.12 主环境、PaddleOCR 独立环境和 Plottracer 独立环境。依赖及锁文件见 `deploy/`，命令见 [部署与 Codex 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 2. 按 [模型与运行组件](MODEL_ASSETS_CN.md) 准备 `models/`。文本 Agent 至少需要 chat 模型；视觉、OCR、Plottracer 和项目模型只在对应能力启用时需要。
-3. 按 [数据治理说明](DATA_GOVERNANCE_CN.md) 准备本地数据。默认查询路径使用 `MATERIALS_DATA_ACCESS_MODE=local_audit`；`production` 模式在授权完成前保持 fail-closed。
+3. 按 [数据治理说明](DATA_GOVERNANCE_CN.md) 准备本地数据。材料数据查询默认使用 `MATERIALS_DATA_ACCESS_MODE=production`，在授权完成前保持 fail-closed；只有需要本地审计的独立进程才显式设置 `local_audit`，本地服务栈默认不会自动开启它。
 4. 复制 `config.example.json` 为本机 `config.json`，只填写本机路径和本地密钥，不要把 `config.json` 纳入版本控制。
 
 ## 启动与检查
