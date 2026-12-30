@@ -1,0 +1,96 @@
+{
+  "candidate_artifacts_isolated_to_audit_directory": true,
+  "generated_at": "2026-12-29T18:35:21+00:00",
+  "production_after": {
+    "files": {
+      "production_bm25_index": {
+        "asset": "production_bm25_index",
+        "exists": true,
+        "sha256": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca",
+        "size_bytes": 54734164
+      },
+      "production_config": {
+        "asset": "production_config",
+        "exists": true,
+        "sha256": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+        "size_bytes": 4918
+      },
+      "production_dense_embeddings": {
+        "asset": "production_dense_embeddings",
+        "exists": true,
+        "sha256": "8352620b871ca753bf77640e857457e18b85bc9caeb639e1e5c57903bf5a4b37",
+        "size_bytes": 60915840
+      },
+      "production_dense_metadata": {
+        "asset": "production_dense_metadata",
+        "exists": true,
+        "sha256": "b8ca27e20ed46f5980988a836f11bc934f2409418888831171c7823c0d5abc6b",
+        "size_bytes": 1801200
+      }
+    },
+    "model_weights": {
+      "rag-bge-reranker-v2-m3": {
+        "exists": true,
+        "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+        "size_bytes": 2271071852
+      },
+      "rag-qwen3-embedding-0-6b": {
+        "exists": true,
+        "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "size_bytes": 1191586416
+      }
+    },
+    "snapshot_without_local_paths": true
+  },
+  "production_assets_unchanged": true,
+  "production_before": {
+    "files": {
+      "production_bm25_index": {
+        "asset": "production_bm25_index",
+        "exists": true,
+        "sha256": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca",
+        "size_bytes": 54734164
+      },
+      "production_config": {
+        "asset": "production_config",
+        "exists": true,
+        "sha256": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+        "size_bytes": 4918
+      },
+      "production_dense_embeddings": {
+        "asset": "production_dense_embeddings",
+        "exists": true,
+        "sha256": "8352620b871ca753bf77640e857457e18b85bc9caeb639e1e5c57903bf5a4b37",
+        "size_bytes": 60915840
+      },
+      "production_dense_metadata": {
+        "asset": "production_dense_metadata",
+        "exists": true,
+        "sha256": "b8ca27e20ed46f5980988a836f11bc934f2409418888831171c7823c0d5abc6b",
+        "size_bytes": 1801200
+      }
+    },
+    "model_weights": {
+      "rag-bge-reranker-v2-m3": {
+        "exists": true,
+        "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+        "size_bytes": 2271071852
+      },
+      "rag-qwen3-embedding-0-6b": {
+        "exists": true,
+        "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "size_bytes": 1191586416
+      }
+    },
+    "snapshot_without_local_paths": true
+  },
+  "production_rollback_required": false,
+  "production_switch_executed": false,
+  "rollback_execution_needed": false,
+  "rollback_plan": {
+    "candidate_discard_action": "ignore_or_remove_only_the_isolated_audit_candidate_after_review",
+    "production_action_required": false,
+    "strategy": "no_op_keep_existing_production_indexes_and_configuration"
+  },
+  "schema_version": "mat-ai/wp10.7.5-offline-rollback/v1"
+}

@@ -22,6 +22,27 @@ SERVICES = [
 ]
 
 
+def _configured_services() -> list[tuple[str, int]]:
+    raw = os.environ.get("MATERIAL_AGENT_MCP_PORTS_JSON", "").strip()
+    if not raw:
+        return SERVICES
+    try:
+        mapping = json.loads(raw)
+    except json.JSONDecodeError:
+        return SERVICES
+    if not isinstance(mapping, dict):
+        return SERVICES
+    return [
+        (
+            name,
+            int(mapping[name])
+            if type(mapping.get(name)) is int and int(mapping[name]) > 0
+            else port,
+        )
+        for name, port in SERVICES
+    ]
+
+
 async def _check(host: str, name: str, port: int, timeout: float) -> dict:
     token = ""
     raw_keys = os.environ.get("MATERIAL_AGENT_API_KEYS_JSON", "").strip()
@@ -65,7 +86,7 @@ async def _check(host: str, name: str, port: int, timeout: float) -> dict:
 
 async def main_async(host: str, timeout: float) -> int:
     results = []
-    for name, port in SERVICES:
+    for name, port in _configured_services():
         result = await _check(host, name, port, timeout)
         results.append(result)
         print(json.dumps(result, ensure_ascii=False), flush=True)

@@ -1,0 +1,549 @@
+{
+  "generated_at": "2026-12-29T05:40:12+00:00",
+  "profiles": [
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "blocked": true,
+      "decision_changed": true,
+      "decision_changed_in_wp6_6": false,
+      "denied_claims": [
+        "chat"
+      ],
+      "excluded": false,
+      "failed_gates": {
+        "attribution_notice_ready": [
+          "model:chat-qwen3-14b-q4-k-m"
+        ],
+        "license_evidence_approved": [
+          "model:chat-qwen3-14b-q4-k-m"
+        ],
+        "path_contract_satisfied": [
+          "model:chat-qwen3-14b-q4-k-m"
+        ]
+      },
+      "previous_decision": "blocked_path_and_license",
+      "profile": "chat",
+      "release_admission_reason": "blocked_by_remaining_license_path_notice_or_data_gates",
+      "required_asset_ids": [
+        "model:chat-qwen3-14b-q4-k-m"
+      ],
+      "required_assets": [
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:chat-qwen3-14b-q4-k-m",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        }
+      ],
+      "residual_blockers": [
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "blocked",
+      "wp6_6_runtime_evidence": {
+        "bounded_model_inference_complete": true,
+        "clean_rebuild_verified": true,
+        "data_governance_audit_complete": true,
+        "gpu_integrity_verified": true
+      }
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "blocked": true,
+      "decision_changed": true,
+      "decision_changed_in_wp6_6": false,
+      "denied_claims": [
+        "full_demo"
+      ],
+      "excluded": false,
+      "failed_gates": {
+        "approved_digest_verified": [
+          "model:vision-qwen3-vl-4b",
+          "model:vision-qwen2-5-vl-7b"
+        ],
+        "attribution_notice_ready": [
+          "model:chat-qwen3-14b-q4-k-m",
+          "model:vision-qwen3-vl-4b",
+          "model:vision-qwen2-5-vl-7b",
+          "model:matcurvs-axis-yolo",
+          "model:matcurvs-legend-yolo",
+          "model:project-foreground-hybrid",
+          "model:project-instance-router",
+          "model:evidence-fusion-ranker-v3",
+          "model:curve-connection-scorer-v1",
+          "model:band-gap-rf-model",
+          "model:band-gap-rf-metadata"
+        ],
+        "license_evidence_approved": [
+          "model:chat-qwen3-14b-q4-k-m",
+          "model:vision-qwen3-vl-4b",
+          "model:vision-qwen2-5-vl-7b",
+          "model:matcurvs-axis-yolo",
+          "model:matcurvs-legend-yolo",
+          "model:project-foreground-hybrid",
+          "model:project-instance-router",
+          "model:evidence-fusion-ranker-v3",
+          "model:curve-connection-scorer-v1",
+          "model:band-gap-rf-model",
+          "model:band-gap-rf-metadata"
+        ],
+        "path_contract_satisfied": [
+          "model:chat-qwen3-14b-q4-k-m",
+          "model:vision-qwen3-vl-4b",
+          "model:vision-qwen2-5-vl-7b",
+          "model:matcurvs-axis-yolo",
+          "model:matcurvs-legend-yolo",
+          "model:project-foreground-hybrid",
+          "model:project-instance-router",
+          "model:band-gap-rf-model",
+          "model:band-gap-rf-metadata"
+        ]
+      },
+      "previous_decision": "blocked_path_and_license",
+      "profile": "full_demo",
+      "release_admission_reason": "blocked_by_remaining_license_path_notice_or_data_gates",
+      "required_asset_ids": [
+        "model:chat-qwen3-14b-q4-k-m",
+        "model:vision-qwen3-vl-4b",
+        "model:vision-qwen2-5-vl-7b",
+        "model:matcurvs-axis-yolo",
+        "model:matcurvs-legend-yolo",
+        "model:project-foreground-hybrid",
+        "model:project-instance-router",
+        "model:evidence-fusion-ranker-v3",
+        "model:curve-connection-scorer-v1",
+        "model:band-gap-rf-model",
+        "model:band-gap-rf-metadata"
+      ],
+      "required_assets": [
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:chat-qwen3-14b-q4-k-m",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": false,
+          "asset_id": "model:vision-qwen3-vl-4b",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": false,
+          "asset_id": "model:vision-qwen2-5-vl-7b",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:matcurvs-axis-yolo",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:matcurvs-legend-yolo",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:project-foreground-hybrid",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:project-instance-router",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:evidence-fusion-ranker-v3",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": true,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:curve-connection-scorer-v1",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": true,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:band-gap-rf-model",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:band-gap-rf-metadata",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        }
+      ],
+      "residual_blockers": [
+        "approved_digest_verified",
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "blocked",
+      "wp6_6_runtime_evidence": {
+        "bounded_model_inference_complete": true,
+        "clean_rebuild_verified": true,
+        "data_governance_audit_complete": true,
+        "gpu_integrity_verified": true
+      }
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "blocked": true,
+      "decision_changed": true,
+      "decision_changed_in_wp6_6": false,
+      "denied_claims": [
+        "project_models"
+      ],
+      "excluded": false,
+      "failed_gates": {
+        "attribution_notice_ready": [
+          "model:matcurvs-axis-yolo",
+          "model:matcurvs-legend-yolo",
+          "model:project-foreground-hybrid",
+          "model:project-instance-router",
+          "model:evidence-fusion-ranker-v3",
+          "model:curve-connection-scorer-v1",
+          "model:band-gap-rf-model",
+          "model:band-gap-rf-metadata"
+        ],
+        "license_evidence_approved": [
+          "model:matcurvs-axis-yolo",
+          "model:matcurvs-legend-yolo",
+          "model:project-foreground-hybrid",
+          "model:project-instance-router",
+          "model:evidence-fusion-ranker-v3",
+          "model:curve-connection-scorer-v1",
+          "model:band-gap-rf-model",
+          "model:band-gap-rf-metadata"
+        ],
+        "path_contract_satisfied": [
+          "model:matcurvs-axis-yolo",
+          "model:matcurvs-legend-yolo",
+          "model:project-foreground-hybrid",
+          "model:project-instance-router",
+          "model:band-gap-rf-model",
+          "model:band-gap-rf-metadata"
+        ]
+      },
+      "previous_decision": "blocked_path_and_license",
+      "profile": "project_models",
+      "release_admission_reason": "blocked_by_remaining_license_path_notice_or_data_gates",
+      "required_asset_ids": [
+        "model:matcurvs-axis-yolo",
+        "model:matcurvs-legend-yolo",
+        "model:project-foreground-hybrid",
+        "model:project-instance-router",
+        "model:evidence-fusion-ranker-v3",
+        "model:curve-connection-scorer-v1",
+        "model:band-gap-rf-model",
+        "model:band-gap-rf-metadata"
+      ],
+      "required_assets": [
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:matcurvs-axis-yolo",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:matcurvs-legend-yolo",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:project-foreground-hybrid",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:project-instance-router",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:evidence-fusion-ranker-v3",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": true,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:curve-connection-scorer-v1",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": true,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:band-gap-rf-model",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        },
+        {
+          "approved_digest_verified": true,
+          "asset_id": "model:band-gap-rf-metadata",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "present"
+        }
+      ],
+      "residual_blockers": [
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "blocked",
+      "wp6_6_runtime_evidence": {
+        "bounded_model_inference_complete": true,
+        "clean_rebuild_verified": true,
+        "data_governance_audit_complete": true,
+        "gpu_integrity_verified": true
+      }
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "blocked": false,
+      "decision_changed": true,
+      "decision_changed_in_wp6_6": false,
+      "denied_claims": [
+        "rag"
+      ],
+      "excluded": true,
+      "failed_gates": {
+        "approved_digest_verified": [
+          "model:rag-qwen3-embedding-0-6b",
+          "model:rag-bge-reranker-v2-m3"
+        ],
+        "asset_present": [
+          "model:rag-qwen3-embedding-0-6b",
+          "model:rag-bge-reranker-v2-m3"
+        ],
+        "attribution_notice_ready": [
+          "model:rag-qwen3-embedding-0-6b",
+          "model:rag-bge-reranker-v2-m3"
+        ],
+        "license_evidence_approved": [
+          "model:rag-qwen3-embedding-0-6b",
+          "model:rag-bge-reranker-v2-m3"
+        ],
+        "path_contract_satisfied": [
+          "model:rag-qwen3-embedding-0-6b",
+          "model:rag-bge-reranker-v2-m3"
+        ]
+      },
+      "previous_decision": "blocked_missing_asset_and_license",
+      "profile": "rag",
+      "release_admission_reason": "excluded_by_current_scope",
+      "required_asset_ids": [
+        "model:rag-qwen3-embedding-0-6b",
+        "model:rag-bge-reranker-v2-m3"
+      ],
+      "required_assets": [
+        {
+          "approved_digest_verified": false,
+          "asset_id": "model:rag-qwen3-embedding-0-6b",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "missing"
+        },
+        {
+          "approved_digest_verified": false,
+          "asset_id": "model:rag-bge-reranker-v2-m3",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": true,
+          "path_contract_satisfied": false,
+          "presence_status": "missing"
+        }
+      ],
+      "residual_blockers": [
+        "approved_digest_verified",
+        "asset_present",
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "excluded_unavailable",
+      "wp6_6_runtime_evidence": {
+        "bounded_model_inference_complete": true,
+        "clean_rebuild_verified": true,
+        "data_governance_audit_complete": true,
+        "gpu_integrity_verified": true
+      }
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "blocked": false,
+      "decision_changed": true,
+      "decision_changed_in_wp6_6": false,
+      "denied_claims": [
+        "official_matcurvs_reproduction"
+      ],
+      "excluded": true,
+      "failed_gates": {
+        "approved_digest_verified": [
+          "model:official-matcurvs-foreground",
+          "model:official-matcurvs-subfigure"
+        ],
+        "asset_present": [
+          "model:official-matcurvs-foreground",
+          "model:official-matcurvs-subfigure"
+        ],
+        "attribution_notice_ready": [
+          "model:official-matcurvs-foreground",
+          "model:official-matcurvs-subfigure"
+        ],
+        "license_evidence_approved": [
+          "model:official-matcurvs-foreground",
+          "model:official-matcurvs-subfigure"
+        ],
+        "manifest_registered": [
+          "model:official-matcurvs-foreground",
+          "model:official-matcurvs-subfigure"
+        ],
+        "path_contract_satisfied": [
+          "model:official-matcurvs-foreground",
+          "model:official-matcurvs-subfigure"
+        ]
+      },
+      "previous_decision": "blocked_not_bundled_and_license",
+      "profile": "official_matcurvs_reproduction",
+      "release_admission_reason": "excluded_by_current_scope",
+      "required_asset_ids": [
+        "model:official-matcurvs-foreground",
+        "model:official-matcurvs-subfigure"
+      ],
+      "required_assets": [
+        {
+          "approved_digest_verified": false,
+          "asset_id": "model:official-matcurvs-foreground",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": false,
+          "path_contract_satisfied": false,
+          "presence_status": "missing"
+        },
+        {
+          "approved_digest_verified": false,
+          "asset_id": "model:official-matcurvs-subfigure",
+          "attribution_notice_ready": false,
+          "license_evidence_approved": false,
+          "manifest_registered": false,
+          "path_contract_satisfied": false,
+          "presence_status": "missing"
+        }
+      ],
+      "residual_blockers": [
+        "approved_digest_verified",
+        "asset_present",
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "manifest_registered",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "excluded_out_of_scope",
+      "wp6_6_runtime_evidence": {
+        "bounded_model_inference_complete": true,
+        "clean_rebuild_verified": true,
+        "data_governance_audit_complete": true,
+        "gpu_integrity_verified": true
+      }
+    }
+  ],
+  "release_ready": false,
+  "runtime_evidence_available": {
+    "clean_rebuild_verified": true,
+    "data_governance_audit_complete": true,
+    "gpu_integrity_verified": true
+  },
+  "schema_version": "mat-ai/stage20-wp6.6.5-profile-admission/v1",
+  "scope": "profile_admission_after_wp6_6_evidence_review",
+  "source_profile_delta": "docs/release/stage20/wp6_model_dependencies/wp6_5_profile_admission_delta.json",
+  "summary": {
+    "admitted_count": 0,
+    "blocked_count": 3,
+    "decisions_changed": 0,
+    "excluded_count": 2,
+    "profile_count": 5
+  }
+}

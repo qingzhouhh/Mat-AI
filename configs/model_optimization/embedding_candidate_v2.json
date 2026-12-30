@@ -1,0 +1,63 @@
+{
+  "schema_version": "mat-ai/embedding-training-config/v1",
+  "model_id": "embedding-mask2former",
+  "architecture": {
+    "encoder": "mit_b3",
+    "hidden_dim": 256,
+    "queries": 12,
+    "decoder_layers": 3,
+    "embedding_dim": 16,
+    "independent_embedding_decoder": true,
+    "encoder_frozen": true
+  },
+  "initialization": {
+    "source": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+    "policy": "warm_start"
+  },
+  "dataset": {
+    "dataset_id": "matcurvs_l1",
+    "dataset_version": "stage4-v1",
+    "training_splits": ["train", "val"],
+    "holdout_role": "final_evaluation_only",
+    "allow_synthetic": false,
+    "allow_pseudo_in_train": false
+  },
+  "training": {
+    "epochs": 3,
+    "min_epochs": 3,
+    "patience": 2,
+    "batch_size": 2,
+    "image_size": 640,
+    "real_repeats": 4,
+    "optimizer": "AdamW",
+    "learning_rate": 0.000005,
+    "weight_decay": 0.05,
+    "gradient_clip_norm": 1.0,
+    "seed": 42
+  },
+  "loss": {
+    "embedding_weight": 0.5,
+    "centerline_weight": 0.5,
+    "margin": 1.5,
+    "aux_weight": 0.1,
+    "precision_weight": 0.0
+  },
+  "selection": {
+    "metric": "composite",
+    "weights": {
+      "embedding_lr05": 0.7,
+      "centerline_f1": 0.3
+    },
+    "split": "val"
+  },
+  "evaluation": {
+    "split": "holdout",
+    "image_size": 640,
+    "foreground_threshold": 0.25,
+    "foreground_mode": "query",
+    "clustering": "KMeans(n_init=5,random_state=42)",
+    "matching": "hungarian",
+    "cache": "cold",
+    "warm_repeat": true
+  }
+}

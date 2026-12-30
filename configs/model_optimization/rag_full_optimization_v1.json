@@ -1,0 +1,331 @@
+{
+  "schema_version": "mat-ai/wp10.7.1-5-rag-config/v1",
+  "stage": "WP10.7.1-WP10.7.5",
+  "baseline_contract": "configs/model_optimization/rag_retrieval_v1.json",
+  "scope": {
+    "index_file": "data/index.json",
+    "dense_index_dir": "data/semantic_index_qwen3_0.6b",
+    "runtime_config_file": "config.json",
+    "preserve_production_indexes": true,
+    "preserve_production_configuration": true,
+    "human_relevance_gold_available": false,
+    "controlled_reference_only": true
+  },
+  "index_build": {
+    "schema_version": "mat-ai/wp10.7.1-governed-dense-index/v1",
+    "build_version": "wp10.7.1-governed-dense-v1",
+    "batch_size": 16,
+    "max_chars": 4000,
+    "alignment_sample_size": 32,
+    "alignment_min_cosine": 0.995,
+    "require_exact_chunk_id_sets": true,
+    "require_source_binding": true,
+    "require_content_hash_binding": true,
+    "require_nonfinite_checks": true,
+    "require_atomic_marker": true
+  },
+  "relevance_benchmark": {
+    "max_candidates": 100,
+    "relevance_scale": {
+      "3": "directly supports the query",
+      "2": "highly relevant and supports part of the answer",
+      "1": "background relevance only",
+      "0": "irrelevant or condition conflict"
+    },
+    "review_statuses": [
+      "pending",
+      "accepted",
+      "rejected",
+      "request_changes",
+      "abstain"
+    ],
+    "category_targets": {
+      "exact_material": 15,
+      "performance_property": 15,
+      "semantic_synonym": 12,
+      "experimental_condition": 12,
+      "multi_condition": 12,
+      "computed_vs_experimental": 10,
+      "hard_negative": 12,
+      "out_of_corpus": 12
+    },
+    "split_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "historical_controlled_query_count": 12,
+    "historical_controlled_reference_kind": "controlled_corpus_derived_title_reference_not_human_gold"
+  },
+  "retrieval_optimization": {
+    "evaluation_k": [5, 10, 20],
+    "primary_k": 5,
+    "baseline_arm_id": "hybrid_rrf_equal_c30_rerank512_n20_dedup_after",
+    "candidate_arm_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+    "controlled_query_categories": {
+      "q01": "multiconstraint_property",
+      "q02": "material_property",
+      "q03": "material_property",
+      "q04": "multiconstraint_property",
+      "q05": "semantic_synonym",
+      "q06": "material_property",
+      "q07": "multiconstraint_property",
+      "q08": "semantic_synonym",
+      "q09": "experimental_condition",
+      "q10": "material_property",
+      "q11": "multiconstraint_property",
+      "q12": "multiconstraint_property"
+    },
+    "arms": [
+      {
+        "arm_id": "bm25_only_c100",
+        "retriever": "bm25",
+        "coarse_k": 100,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "none"
+      },
+      {
+        "arm_id": "dense_only_c100",
+        "retriever": "dense",
+        "coarse_k": 100,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "none"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0307_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0406_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.4, "dense": 0.6},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0505_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0604_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.6, "dense": 0.4},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0703_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.7, "dense": 0.3},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_weighted_equal_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "weighted_score",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_weighted_0703_c30_no_rerank",
+        "retriever": "hybrid",
+        "fusion": "weighted_score",
+        "fusion_weights": {"bm25": 0.7, "dense": 0.3},
+        "coarse_k": 30,
+        "output_k": 20,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c20_rerank512_n20_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 20,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c30_rerank512_n20_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 50,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c100_rerank512_n20_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 100,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c30_rerank512_n50_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "rerank_n": 50,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0406_c30_rerank512_n20_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.4, "dense": 0.6},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_0604_c30_rerank512_n20_dedup_after",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.6, "dense": 0.4},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "after",
+        "dedup_policy": "exact_text"
+      },
+      {
+        "arm_id": "hybrid_rrf_equal_c30_rerank512_n20_dedup_before",
+        "retriever": "hybrid",
+        "fusion": "rrf",
+        "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+        "rank_constant": 60,
+        "coarse_k": 30,
+        "output_k": 20,
+        "rerank_n": 20,
+        "rerank_max_length": 512,
+        "dedup_stage": "before",
+        "dedup_policy": "exact_text"
+      }
+    ],
+    "candidate_gate": {
+      "minimum_recall_at_5_ratio": 1.0,
+      "minimum_recall_at_10_ratio": 1.0,
+      "minimum_mrr_at_5_ratio": 1.0,
+      "minimum_ndcg_at_5_ratio": 1.0,
+      "minimum_category_recall_at_5_ratio": 0.95,
+      "minimum_condition_match_rate": 1.0,
+      "minimum_citation_accuracy": 1.0,
+      "maximum_p95_latency_ratio": 1.5,
+      "maximum_p95_latency_seconds": 8.0
+    }
+  },
+  "evidence_sufficiency": {
+    "thresholds": {
+      "minimum_top1_score": 0.72,
+      "minimum_top1_top2_gap": 0.03,
+      "minimum_supporting_evidence": 2
+    },
+    "calibration_status": "pending_human_labels",
+    "threshold_status": "uncalibrated_rule_prototype",
+    "supported_statuses": [
+      "sufficient",
+      "partial",
+      "insufficient",
+      "conflicting",
+      "out_of_corpus",
+      "metadata_mismatch",
+      "low_confidence"
+    ],
+    "must_distinguish_unknown_from_mismatch": true,
+    "claim_mapping": {
+      "require_evidence_for_every_claim": true,
+      "allow_unmapped_claim_in_final_answer": false,
+      "unsupported_claim_rate_status": "not_evaluable_without_generated_claims"
+    }
+  },
+  "acceptance": {
+    "require_index_gate_before_retrieval": true,
+    "require_pending_human_review_when_no_human_gold": true,
+    "require_unchanged_production_assets": true,
+    "production_promotion_allowed": false,
+    "release_ready": false,
+    "wp10_8_restarted": false
+  }
+}

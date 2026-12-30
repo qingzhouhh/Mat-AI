@@ -1,0 +1,793 @@
+{
+  "automated_test_evidence": {
+    "command": "python -m pytest -q agent/tests/test_roadmap_phase4.py ... (targeted 117-test model-admission regression suite); python -m pytest -q agent/tests (full suite)",
+    "status": "passed_with_known_preexisting_failures",
+    "summary": "Targeted/regression suite: 117 passed. Full agent suite: 1432 passed, 2 pre-existing Stage 12 MLIP semantic failures retained without changing expectations. compileall, Phase0-Phase4 --check, release_security_check, secret scan and git diff --check passed."
+  },
+  "core_conditions": {
+    "dependency_verified_for_rag_matcurvs_bandgap_only": true,
+    "four_model_families_present": true,
+    "input_evidence_loaded_without_errors": true,
+    "input_files_unchanged_during_build": true,
+    "no_family_passes_data_scientific_candidate_or_production_gates": true,
+    "no_family_promotion_allowed": true,
+    "no_second_model_registry_created": true,
+    "one_unregistered_mlip_asset_accounted_without_registration": true,
+    "registered_asset_weight_hashes_verified_for_this_audit": true,
+    "runtime_verified_for_rag_matcurvs_bandgap_only": true,
+    "ten_registered_family_assets_accounted": true,
+    "unified_model_registry_reused": true
+  },
+  "decision": {
+    "candidate_accepted": false,
+    "four_families_evaluated_independently": true,
+    "model_admission_matrix_defined": true,
+    "model_manifest_reused": true,
+    "next_phase_authorized": false,
+    "next_recommended_action": "Close family-specific evidence and authorization blockers; do not enter Phase 5 or production promotion without separate approval",
+    "next_recommended_phase": "Hold; close model-specific blockers and authorize Phase 5 separately",
+    "production_approved": false,
+    "production_promotion_allowed": false,
+    "release_ready": false,
+    "runtime_is_separate_from_scientific_validation": true,
+    "scientifically_verified": false,
+    "second_admission_contract_created": false,
+    "second_model_registry_created": false,
+    "separate_family_gates_evaluated": true,
+    "training_authorized": false,
+    "unregistered_mlip_not_added_to_manifest": true
+  },
+  "deliverables": [
+    {
+      "name": "matrix",
+      "path": "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json",
+      "sha256": "8a58c7122f2325ceaf37ab9abc485d95f0c1dfbf5cb12a910784b3593783e861"
+    },
+    {
+      "name": "report",
+      "path": "docs/roadmap/phase4/MAT_AI_PHASE4_REPORT.md",
+      "sha256": "c3340a4071a4ddab894e74836d2ec3106317fec22b3e4a681d09906a0b9ac2d1"
+    }
+  ],
+  "family_states": {
+    "bandgap": {
+      "admission_state": "runtime_binding_verified",
+      "blocking_reasons": [
+        "data:training_license_review_required",
+        "data:pending_label_review",
+        "data:element_feature_training_disposition_missing",
+        "data:independent_evaluation_split_missing",
+        "data:verified_structure_pairing_count_zero",
+        "data:candidate_runtime_dependencies_missing",
+        "data:explicit_training_and_ablation_authorization_missing",
+        "scientific:historical_rf_metrics_are_not_independent_generalization",
+        "scientific:independent_evaluation_split_missing",
+        "scientific:generalization_not_verified",
+        "scientific:scientific_validation_complete_false",
+        "license:training_license_not_approved",
+        "license:model_asset_license_unverified",
+        "training_authorization:explicit_training_authorization_missing",
+        "candidate:accepted_candidate_count_zero",
+        "candidate:decision_retain_baseline",
+        "candidate:candidate_promoted_false",
+        "production:candidate_not_accepted",
+        "production:production_approval_missing"
+      ],
+      "candidate_accepted": false,
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    },
+    "matcurvs": {
+      "admission_state": "runtime_binding_verified",
+      "blocking_reasons": [
+        "data:formal_human_gold_not_materialized",
+        "data:independent_real_world_image_truth_missing",
+        "data:one_shot_round2_holdout_already_consumed",
+        "data:new_independent_holdout_missing",
+        "scientific:scientific_validation_not_complete",
+        "scientific:g7_not_ready",
+        "scientific:formal_human_gold_missing",
+        "license:model_weight_license_not_approved",
+        "candidate:formal_holdout_gate_failed",
+        "candidate:mean_abs_error_reduction_below_0.02",
+        "candidate:baseline_retained",
+        "production:candidate_not_accepted",
+        "production:production_approval_missing",
+        "production:production_default_unchanged"
+      ],
+      "candidate_accepted": false,
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    },
+    "mlip": {
+      "admission_state": "not_registered",
+      "blocking_reasons": [
+        "registration:manifest_not_registered",
+        "weight_integrity:manifest_not_registered",
+        "weight_integrity:upstream_source_and_revision_not_verified",
+        "weight_integrity:file_digest_does_not_establish_registered_model_integrity",
+        "runtime:manifest_not_registered",
+        "runtime:model_not_loaded",
+        "runtime:inference_not_executed",
+        "dependency:mace_torch_dependency_missing",
+        "dependency:isolated_runtime_authorization_pending",
+        "data:scientific_verification_not_completed",
+        "data:energy_forces_stress_and_finite_difference_reference_missing",
+        "scientific:scientific_verified_false",
+        "scientific:energy_forces_stress_and_finite_difference_not_verified",
+        "scientific:upstream_source_and_revision_pending",
+        "license:license_evidence_pending",
+        "candidate:not_registered_in_model_assets_manifest",
+        "candidate:mace_torch_dependency_missing",
+        "candidate:upstream_source_and_revision_pending",
+        "candidate:license_evidence_pending",
+        "candidate:isolated_runtime_authorization_pending",
+        "production:production_not_enabled",
+        "production:production_approval_missing"
+      ],
+      "candidate_accepted": false,
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    },
+    "rag": {
+      "admission_state": "runtime_binding_verified",
+      "blocking_reasons": [
+        "data:human_relevance_gold_missing",
+        "data:relevance_status:pending_human_review",
+        "scientific:scientific_validation_not_complete",
+        "scientific:human_relevance_gold_missing",
+        "scientific:controlled_reference_is_not_human_gold_accuracy",
+        "license:explicit_release_license_approval_missing",
+        "candidate:candidate_retrieval_gate_failed",
+        "candidate:offline_candidate_not_accepted",
+        "candidate:baseline_retained",
+        "production:production_promotion_not_allowed",
+        "production:production_approval_missing"
+      ],
+      "candidate_accepted": false,
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    }
+  },
+  "gate_summary": {
+    "candidate": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "data": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "dependency": {
+      "blocked_family_count": 1,
+      "passed_family_count": 3
+    },
+    "license": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "production": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "registration": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "runtime": {
+      "blocked_family_count": 1,
+      "passed_family_count": 3
+    },
+    "scientific": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "training_authorization": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "weight_integrity": {
+      "blocked_family_count": 1,
+      "passed_family_count": 3
+    }
+  },
+  "generated_at": "2026-12-30T02:44:54Z",
+  "implementation_refs": [
+    {
+      "bytes": 62160,
+      "path": "matcurvs_patch/runtime/phase4_model_admission.py",
+      "sha256": "e2ef282c6ee8a35ca8a41d9a1834073920a83aab9206804506ee750f3384febb"
+    },
+    {
+      "bytes": 17043,
+      "path": "matcurvs_patch/runtime/model_admission.py",
+      "sha256": "531974fa813e0c3f915047ed3ae540cf340207030bf6aadc96dff72658d188f9"
+    },
+    {
+      "bytes": 11924,
+      "path": "matcurvs_patch/runtime/model_registry.py",
+      "sha256": "84d03faec7aa98a6196869595727ee561afbf1bd1562bb95b64fc63c1a60af6f"
+    },
+    {
+      "bytes": 10869,
+      "path": "matcurvs_patch/runtime/model_contracts.py",
+      "sha256": "7648502e463fadb7928c8b9e136bac653560f46ffb0b245fe6230aff27978e72"
+    },
+    {
+      "bytes": 24572,
+      "path": "scripts/build_roadmap_phase4.py",
+      "sha256": "0b21d5d786c8d196777b459582d90550c0a05ee00f92f686048f78e61f5127f8"
+    },
+    {
+      "bytes": 12141,
+      "path": "agent/tests/test_roadmap_phase4.py",
+      "sha256": "fd2cd42effcdd66310a549469f2d2ddbecacfc177b92aebb4acea8eec8b738fa"
+    }
+  ],
+  "phase": "Phase 4",
+  "phase4_core_complete": true,
+  "phase4_full_complete": false,
+  "phase4_full_complete_reason": "none of the four model families has closed data, scientific, license, candidate and production gates",
+  "phase_status": "phase4_model_admission_audit_complete_with_open_gates",
+  "repository_snapshot": {
+    "branch": "main",
+    "git_write_operations_performed_by_phase4": false,
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "status_entry_count": 333,
+    "worktree_dirty": true
+  },
+  "roadmap_complete": false,
+  "roadmap_version": "1.0",
+  "safety_boundaries": {
+    "dependencies_installed_or_upgraded": false,
+    "formal_release_manifest_created": false,
+    "git_write_operations_performed": false,
+    "holdout_modified_or_rerun": false,
+    "model_training_or_tuning_executed": false,
+    "model_weights_or_manifest_modified": false,
+    "models_or_data_downloaded": false,
+    "phase5_or_production_deployment_started": false,
+    "production_config_database_or_service_modified": false,
+    "services_started_stopped_or_restarted": false
+  },
+  "schema_version": "mat-ai/roadmap-phase4-acceptance/v1",
+  "source_refs": [
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_asset_manifest",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "bytes": 20283,
+      "exists": true,
+      "path": "docs/roadmap/phase0/MAT_AI_MODEL_REGISTRY_AUDIT.json",
+      "role": "historical_registry_audit",
+      "sha256": "a895c55677c66deb5c2507996f06ce82a07fc46ced51a29021046c5d95d0b9bf"
+    },
+    {
+      "bytes": 24183,
+      "exists": true,
+      "path": "docs/roadmap/phase1/MAT_AI_MODEL_ADMISSION.json",
+      "role": "historical_model_admission",
+      "sha256": "dd6bb7d75d212fb408a2889c55246cd8edac8c6b636f4ccbb4773a997f9e2c23"
+    },
+    {
+      "bytes": 4961,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "role": "runtime_capability_evidence",
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    },
+    {
+      "bytes": 5890,
+      "exists": true,
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json",
+      "role": "rag_runtime_and_weight_evidence",
+      "sha256": "ad7f76eba3e99b8b647619405575815d91738dd181362489f580f97e80577e07"
+    },
+    {
+      "bytes": 914,
+      "exists": true,
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+      "role": "rag_index_integrity_evidence",
+      "sha256": "b4016a14c7143a1ee144ee9227af1587bcc37502d65e0ba05f9fbacd2f1455c1"
+    },
+    {
+      "bytes": 1514,
+      "exists": true,
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json",
+      "role": "rag_relevance_gap_evidence",
+      "sha256": "6ec01d3833805003d40b4668a9c811287b149f7fbc8122f99414fc41d0aea412"
+    },
+    {
+      "bytes": 2376,
+      "exists": true,
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+      "role": "rag_candidate_acceptance_evidence",
+      "sha256": "5af6e34cc751cf90b031ebc74c47c0917869c732bf8245508d1e84d527e01fe8"
+    },
+    {
+      "bytes": 94470,
+      "exists": true,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+      "role": "matcurvs_baseline_evidence",
+      "sha256": "1cc19f65d4603879ce90fac364f87bfbeb12d366a89d2a1ef84bfc1015621ea6"
+    },
+    {
+      "bytes": 25323,
+      "exists": true,
+      "path": "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json",
+      "role": "matcurvs_candidate_freeze_evidence",
+      "sha256": "c15e71d3f77db673c6e3f1cdf6489e89d0852ebfcc730e9c5a54927678cf85a3"
+    },
+    {
+      "bytes": 8064,
+      "exists": true,
+      "path": "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+      "role": "matcurvs_one_shot_holdout_evidence",
+      "sha256": "1b5e5d6ee4345d82a704853cda700a505bd7c995447a7ac1e725514735d89c98"
+    },
+    {
+      "bytes": 1182,
+      "exists": true,
+      "path": "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/WP10_8_ACCEPTANCE.json",
+      "role": "bandgap_historical_audit_evidence",
+      "sha256": "cc077dff6eebc06106ade5a66f1540607779f6e19363fed40f4cde2a1840bd66"
+    },
+    {
+      "bytes": 8134,
+      "exists": true,
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+      "role": "bandgap_training_readiness_evidence",
+      "sha256": "30fd0137deef9c373abffe45f0fd7a1ef095ca30ce9da6a56176bb038df1938e"
+    },
+    {
+      "bytes": 6880,
+      "exists": true,
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+      "role": "bandgap_blocker_register",
+      "sha256": "72b1b520a834dc403998e66c5b9a317886dc24565ef4032b3026700340a53c41"
+    },
+    {
+      "bytes": 1484,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+      "role": "bandgap_dual_route_evidence",
+      "sha256": "dabdae1828d8495ee4137729ba207648687a59974404b4ad1aeb21b491a0cca2"
+    },
+    {
+      "bytes": 35422,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_1_INPUT_GUARD_AUDIT.json",
+      "role": "bandgap_input_guard_evidence",
+      "sha256": "e62877fbdc2a473d2c32111dded0c71b227d9775188442056b8326db995ee1f5"
+    },
+    {
+      "bytes": 3547,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_2_RF_ADMISSION_AUDIT.json",
+      "role": "bandgap_runtime_admission_evidence",
+      "sha256": "e733b378c7d87d5106e0b838827e9e42e4398132d8ca66cfbc0105bfd595e3f9"
+    },
+    {
+      "bytes": 1049,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_9_CANDIDATE_DATASET_MANIFEST.json",
+      "role": "bandgap_dataset_preparation_evidence",
+      "sha256": "9c643db0056b2d25810e71345d87585d5e676e0e45ebe8b4dcbb929eca783030"
+    },
+    {
+      "bytes": 2301,
+      "exists": true,
+      "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+      "role": "bandgap_generalization_evidence",
+      "sha256": "c1fbf2e0dc89af9c6d94c523ede074a6d59dd0126ca25e3ff58ef6ffe4ea1f2f"
+    },
+    {
+      "bytes": 62491,
+      "exists": true,
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "bandgap_candidate_acceptance_evidence",
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    },
+    {
+      "bytes": 1448,
+      "exists": true,
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+      "role": "mlip_weight_and_runtime_evidence",
+      "sha256": "23ceff1094503305a9103d74929f69174b18eb4563ead9ec2d83821a586ecbbd"
+    }
+  ],
+  "summary": {
+    "blocked_family_count": 4,
+    "candidate_accepted_family_count": 0,
+    "data_ready_family_count": 0,
+    "dependency_verified_family_count": 3,
+    "family_count": 4,
+    "manifest_registered_asset_count": 13,
+    "phase4_model_asset_count": 11,
+    "phase4_registered_asset_count": 10,
+    "phase4_unregistered_observed_asset_count": 1,
+    "production_approved_family_count": 0,
+    "runtime_verified_family_count": 3,
+    "scientifically_evaluated_family_count": 0,
+    "weight_hash_verification_executed": true,
+    "weight_integrity_verified_asset_count": 10
+  },
+  "unresolved_items": [
+    {
+      "blocking_reasons": [
+        "human_relevance_gold_missing",
+        "relevance_status:pending_human_review"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "rag",
+      "gate": "data",
+      "item_id": "phase4:rag:data",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_validation_not_complete",
+        "human_relevance_gold_missing",
+        "controlled_reference_is_not_human_gold_accuracy"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json"
+      ],
+      "family": "rag",
+      "gate": "scientific",
+      "item_id": "phase4:rag:scientific",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "explicit_release_license_approval_missing"
+      ],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "family": "rag",
+      "gate": "license",
+      "item_id": "phase4:rag:license",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_retrieval_gate_failed",
+        "offline_candidate_not_accepted",
+        "baseline_retained"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "rag",
+      "gate": "candidate",
+      "item_id": "phase4:rag:candidate",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "production_promotion_not_allowed",
+        "production_approval_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "rag",
+      "gate": "production",
+      "item_id": "phase4:rag:production",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "formal_human_gold_not_materialized",
+        "independent_real_world_image_truth_missing",
+        "one_shot_round2_holdout_already_consumed",
+        "new_independent_holdout_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+        "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json",
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+      ],
+      "family": "matcurvs",
+      "gate": "data",
+      "item_id": "phase4:matcurvs:data",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_validation_not_complete",
+        "g7_not_ready",
+        "formal_human_gold_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+      ],
+      "family": "matcurvs",
+      "gate": "scientific",
+      "item_id": "phase4:matcurvs:scientific",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "model_weight_license_not_approved"
+      ],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json"
+      ],
+      "family": "matcurvs",
+      "gate": "license",
+      "item_id": "phase4:matcurvs:license",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "formal_holdout_gate_failed",
+        "mean_abs_error_reduction_below_0.02",
+        "baseline_retained"
+      ],
+      "evidence_refs": [
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+        "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json"
+      ],
+      "family": "matcurvs",
+      "gate": "candidate",
+      "item_id": "phase4:matcurvs:candidate",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_not_accepted",
+        "production_approval_missing",
+        "production_default_unchanged"
+      ],
+      "evidence_refs": [
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+      ],
+      "family": "matcurvs",
+      "gate": "production",
+      "item_id": "phase4:matcurvs:production",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "training_license_review_required",
+        "pending_label_review",
+        "element_feature_training_disposition_missing",
+        "independent_evaluation_split_missing",
+        "verified_structure_pairing_count_zero",
+        "candidate_runtime_dependencies_missing",
+        "explicit_training_and_ablation_authorization_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_9_CANDIDATE_DATASET_MANIFEST.json"
+      ],
+      "family": "bandgap",
+      "gate": "data",
+      "item_id": "phase4:bandgap:data",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "historical_rf_metrics_are_not_independent_generalization",
+        "independent_evaluation_split_missing",
+        "generalization_not_verified",
+        "scientific_validation_complete_false"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/WP10_8_ACCEPTANCE.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json"
+      ],
+      "family": "bandgap",
+      "gate": "scientific",
+      "item_id": "phase4:bandgap:scientific",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "training_license_not_approved",
+        "model_asset_license_unverified"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family": "bandgap",
+      "gate": "license",
+      "item_id": "phase4:bandgap:license",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "explicit_training_authorization_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "bandgap",
+      "gate": "training_authorization",
+      "item_id": "phase4:bandgap:training_authorization",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "accepted_candidate_count_zero",
+        "decision_retain_baseline",
+        "candidate_promoted_false"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "bandgap",
+      "gate": "candidate",
+      "item_id": "phase4:bandgap:candidate",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_not_accepted",
+        "production_approval_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json"
+      ],
+      "family": "bandgap",
+      "gate": "production",
+      "item_id": "phase4:bandgap:production",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "manifest_not_registered"
+      ],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "registration",
+      "item_id": "phase4:mlip:registration",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "manifest_not_registered",
+        "upstream_source_and_revision_not_verified",
+        "file_digest_does_not_establish_registered_model_integrity"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family": "mlip",
+      "gate": "weight_integrity",
+      "item_id": "phase4:mlip:weight_integrity",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "manifest_not_registered",
+        "model_not_loaded",
+        "inference_not_executed"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "runtime",
+      "item_id": "phase4:mlip:runtime",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "mace_torch_dependency_missing",
+        "isolated_runtime_authorization_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "dependency",
+      "item_id": "phase4:mlip:dependency",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_verification_not_completed",
+        "energy_forces_stress_and_finite_difference_reference_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_4_MLIP_REPORT.md"
+      ],
+      "family": "mlip",
+      "gate": "data",
+      "item_id": "phase4:mlip:data",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_verified_false",
+        "energy_forces_stress_and_finite_difference_not_verified",
+        "upstream_source_and_revision_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "scientific",
+      "item_id": "phase4:mlip:scientific",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "license_evidence_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "license",
+      "item_id": "phase4:mlip:license",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "not_registered_in_model_assets_manifest",
+        "mace_torch_dependency_missing",
+        "upstream_source_and_revision_pending",
+        "license_evidence_pending",
+        "isolated_runtime_authorization_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "candidate",
+      "item_id": "phase4:mlip:candidate",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "production_not_enabled",
+        "production_approval_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "production",
+      "item_id": "phase4:mlip:production",
+      "status": "requires_authorization"
+    }
+  ],
+  "weight_verification_scope": {
+    "executed": true,
+    "model_manifest_modified": false,
+    "model_weights_modified": false,
+    "scope": "primary RAG tensor files, registered MatCurvs checkpoints, BandGap RF and metadata, plus MLIP digest comparison against prior audit",
+    "verified_asset_count": 10
+  }
+}

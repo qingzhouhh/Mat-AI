@@ -8,6 +8,7 @@ import json
 import math
 import os
 import random
+import shlex
 import sys
 import time
 from pathlib import Path
@@ -26,6 +27,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path  # noqa: E402
+from matcurvs_patch.data_governance.contracts import (  # noqa: E402
+    sha256_file,
+    write_json,
+)
+from matcurvs_patch.model_optimization.dataset import load_governed_dataset  # noqa: E402
+from matcurvs_patch.model_optimization.embedding import (  # noqa: E402
+    validate_embedding_records,
+)
+from matcurvs_patch.model_optimization.synthetic import (  # noqa: E402
+    build_synthetic_usage_snapshot,
+    load_versioned_synthetic_dataset,
+    stratified_synthetic_sample,
+)
 
 ensure_matcurvs_import_path()
 
@@ -156,12 +170,24 @@ class RealEmbeddingDataset(Dataset):
         crop = np.array(image[y0:y1, x0:x1], copy=True)
         instances = []
         centerline = np.zeros(crop.shape[:2], np.uint8)
-        for line in annotation.get("lines", {}).values():
-            points = [
-                (point["pixel"][0] - x0, point["pixel"][1] - y0)
-                for point in line.get("points", [])
-                if "pixel" in point
-            ]
+        curve_points = []
+        if isinstance(annotation.get("curves"), list):
+            for curve in annotation["curves"]:
+                if not isinstance(curve, dict):
+                    continue
+                curve_points.append([
+                    (float(point[0]) - x0, float(point[1]) - y0)
+                    for point in curve.get("pixel_points", [])
+                    if isinstance(point, (list, tuple)) and len(point) >= 2
+                ])
+        else:
+            for line in annotation.get("lines", {}).values():
+                curve_points.append([
+                    (point["pixel"][0] - x0, point["pixel"][1] - y0)
+                    for point in line.get("points", [])
+                    if isinstance(point, dict) and "pixel" in point
+                ])
+        for points in curve_points:
             if len(points) >= 2:
                 instances.append(_rasterize(points, crop.shape, thickness=3))
                 centerline = np.maximum(
@@ -219,6 +245,92 @@ class SyntheticEmbeddingDataset(Dataset):
                 )
         image, instances, centerline = _augment_targets(
             image, instances, centerline
+        )
+        return _prepare_targets(
+            image,
+            instances,
+            centerline,
+            self.image_size,
+            self.max_instances,
+        )
+
+
+class VersionedSyntheticEmbeddingDataset(Dataset):
+    """Read task-governed synthetic instances and centerlines."""
+
+    def __init__(self, rows, image_size, repeats=1, max_instances=8):
+        self.rows = list(rows)
+        self.image_size = int(image_size)
+        self.repeats = int(repeats)
+        self.max_instances = int(max_instances)
+
+    def __len__(self):
+        return len(self.rows) * self.repeats
+
+    def __getitem__(self, index):
+        row = self.rows[index % len(self.rows)]
+        annotation = _load_annotation(Path(row["annotation_path"]))
+        image = cv2.imread(str(row["image_path"]), cv2.IMREAD_COLOR)
+        if image is None:
+            raise FileNotFoundError(row["image_path"])
+        root = Path(row["dataset_dir"])
+        instances = []
+        centerline = np.zeros(image.shape[:2], np.uint8)
+        curves = []
+        if isinstance(annotation.get("curves"), list):
+            for curve in annotation["curves"]:
+                if not isinstance(curve, dict):
+                    continue
+                points = [
+                    (float(point[0]), float(point[1]))
+                    for point in curve.get("pixel_points") or []
+                    if isinstance(point, (list, tuple)) and len(point) >= 2
+                ]
+                curves.append({
+                    "points": points,
+                    "mask_path": curve.get("mask_path"),
+                    "centerline_path": curve.get("centerline_path"),
+                })
+        else:
+            for line in (annotation.get("lines") or {}).values():
+                points = [
+                    (float(point["pixel"][0]), float(point["pixel"][1]))
+                    for point in line.get("points") or []
+                    if isinstance(point, dict) and "pixel" in point
+                ]
+                curves.append({
+                    "points": points,
+                    "mask_path": line.get("mask_path"),
+                    "centerline_path": line.get("centerline_path"),
+                })
+        for curve in curves:
+            points = curve["points"]
+            if len(points) < 2:
+                continue
+            instance = None
+            mask_path = curve.get("mask_path")
+            if mask_path:
+                mask_file = (root / mask_path).resolve()
+                if mask_file.is_relative_to(root.resolve()) and mask_file.is_file():
+                    instance = cv2.imread(str(mask_file), cv2.IMREAD_GRAYSCALE)
+            if instance is None or instance.shape[:2] != image.shape[:2]:
+                instance = _rasterize(points, image.shape, thickness=3)
+            if instance is None or int(instance.sum()) <= 0:
+                continue
+            instances.append((instance > 0).astype(np.uint8))
+            center = None
+            center_path = curve.get("centerline_path")
+            if center_path:
+                center_file = (root / center_path).resolve()
+                if center_file.is_relative_to(root.resolve()) and center_file.is_file():
+                    center = cv2.imread(str(center_file), cv2.IMREAD_GRAYSCALE)
+            if center is None or center.shape[:2] != image.shape[:2]:
+                center = _centerline(points, image.shape)
+            centerline = np.maximum(centerline, (center > 0).astype(np.uint8))
+        image, instances, centerline = _augment_targets(
+            image,
+            instances,
+            centerline,
         )
         return _prepare_targets(
             image,
@@ -297,6 +409,32 @@ def _collect_synthetic_paths(directories: list[Path], limit: int) -> list[Path]:
             if annotation.get("lines"):
                 paths.append(path)
     return paths[:limit] if limit > 0 else paths
+
+
+def _governed_records(view, split: str) -> list[dict]:
+    records = []
+    for row in view.records(split):
+        records.append({
+            "stem": str(row["source_id"]),
+            "article": str(row["paper_id"]),
+            "sample_id": str(row["sample_id"]),
+            "image_path": view.image_path(row),
+            "annotation_path": view.normalized_annotation_path(row),
+            "difficulty_tags": list(row.get("difficulty_tags") or []),
+        })
+    return records
+
+
+def _selection_tuple(metrics: dict, mode: str) -> tuple[float, float, float, float]:
+    lr05 = float(metrics.get("val_embedding_lr05") or 0.0)
+    coverage = float(metrics.get("instance_pixel_coverage") or 0.0)
+    centerline = float(metrics.get("centerline_f1") or 0.0)
+    purity = float(metrics.get("val_embedding_purity") or 0.0)
+    if mode == "centerline_f1":
+        return (centerline, lr05, coverage, purity)
+    if mode == "composite":
+        return (0.7 * lr05 + 0.3 * centerline, lr05, centerline, purity)
+    return (lr05, coverage, centerline, purity)
 
 
 def discriminative_embedding_loss(
@@ -441,72 +579,22 @@ def _iou(first, second):
 
 
 @torch.inference_mode()
-def validate_embedding_lr(model, records, image_size, threshold=0.25):
-    device = next(model.parameters()).device
-    scores = []
-    for record in records:
-        image = cv2.imread(str(record["image_path"]), cv2.IMREAD_COLOR)
-        annotation = _load_annotation(record["annotation_path"])
-        x0, y0, x1, y1 = _plot_crop(image, annotation)
-        crop = image[y0:y1, x0:x1]
-        rgb = cv2.cvtColor(
-            cv2.resize(crop, (image_size, image_size)),
-            cv2.COLOR_BGR2RGB,
-        ).astype(np.float32) / 255.0
-        rgb = (rgb - MEAN) / STD
-        tensor = torch.from_numpy(rgb.transpose(2, 0, 1)).unsqueeze(0).to(device)
-        with torch.autocast("cuda", dtype=torch.float16):
-            output = model(tensor)
-        query_probability = output["mask_logits"].sigmoid().amax(dim=1, keepdim=True)
-        foreground_probability = (
-            0.5 * query_probability + 0.5 * output["aux_logits"].sigmoid()
-        )
-        foreground_probability = F.interpolate(
-            foreground_probability,
-            size=crop.shape[:2],
-            mode="bilinear",
-            align_corners=False,
-        )[0, 0].float().cpu().numpy()
-        embeddings = F.interpolate(
-            output["embeddings"].float(),
-            size=crop.shape[:2],
-            mode="bilinear",
-            align_corners=False,
-        )[0].cpu().numpy()
-        gt_points = [
-            [tuple(point["pixel"]) for point in line.get("points", [])]
-            for line in annotation.get("lines", {}).values()
-        ]
-        gt_masks = [
-            _rasterize(points, image.shape, thickness=5) > 0
-            for points in gt_points
-        ]
-        foreground = foreground_probability >= threshold
-        ys, xs = np.where(foreground)
-        k = len(gt_masks)
-        if k == 0 or len(xs) < max(50, k * 10):
-            scores.append(0.0)
-            continue
-        features = embeddings[:, ys, xs].T
-        labels = KMeans(
-            n_clusters=k, n_init=5, random_state=42
-        ).fit_predict(features)
-        predictions = []
-        for index in range(k):
-            cluster = np.zeros(crop.shape[:2], np.uint8)
-            cluster[ys[labels == index], xs[labels == index]] = 1
-            local = mask_to_polyline(cluster)
-            global_points = [(x + x0, y + y0) for x, y in local]
-            predictions.append(_rasterize(global_points, image.shape, 5) > 0)
-        matrix = np.asarray([
-            [_iou(gt, pred) for pred in predictions] for gt in gt_masks
-        ])
-        rows, columns = linear_sum_assignment(-matrix)
-        matched = [
-            float(matrix[row, column]) for row, column in zip(rows, columns)
-        ]
-        scores.append(sum(value >= 0.5 for value in matched) / k)
-    return float(np.mean(scores)) if scores else 0.0
+def validate_embedding_lr(
+    model,
+    records,
+    image_size,
+    threshold=0.25,
+    foreground_mode="query",
+):
+    """Backward-compatible LR@0.5 helper backed by the governed evaluator."""
+    summary, _ = validate_embedding_records(
+        model,
+        records,
+        image_size=image_size,
+        foreground_threshold=threshold,
+        foreground_mode=foreground_mode,
+    )
+    return float(summary["embedding_lr05"])
 
 
 @torch.inference_mode()
@@ -829,6 +917,11 @@ def main():
     parser.add_argument("--train-manifest", type=Path)
     parser.add_argument("--extra-train-manifest", type=Path, action="append")
     parser.add_argument("--val-manifest", type=Path)
+    parser.add_argument(
+        "--governance-dataset",
+        type=Path,
+        help="validated dataset release; Train is used for training and Validation for selection",
+    )
     parser.add_argument("--synthetic-dir", type=Path, action="append")
     parser.add_argument("--synthetic-limit", type=int, default=0)
     parser.add_argument("--epochs", type=int, default=3)
@@ -852,6 +945,12 @@ def main():
         help="use a dedicated FPN decoder for pixel embeddings",
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument(
+        "--selection-metric",
+        choices=("lr05", "centerline_f1", "composite"),
+        default="composite",
+    )
     parser.add_argument("--patience", type=int, default=3)
     parser.add_argument("--min-epochs", type=int, default=4)
     parser.add_argument("--val-threshold", type=float, default=0.7)
@@ -880,25 +979,52 @@ def main():
     torch.manual_seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
 
-    train_records, val_records, _ = _split_records(
-        args.data_root,
-        args.data_root / "leakage_clean_hold.txt",
-        args.seed,
-        0.20,
-    )
-    if args.train_manifest:
-        real_dataset = ManifestEmbeddingDataset(
-            args.train_manifest,
-            args.image_size,
-            repeats=args.real_repeats,
-            augment=True,
+    if args.output.exists() and any(args.output.iterdir()) and not args.overwrite:
+        parser.error(
+            f"output directory already exists and is not empty: {args.output}; "
+            "use a new directory or pass --overwrite"
         )
-    else:
+
+    governance_snapshot = None
+    synthetic_usage_snapshot = None
+    if args.governance_dataset:
+        if args.train_manifest or args.extra_train_manifest or args.val_manifest:
+            parser.error(
+                "--governance-dataset cannot be mixed with explicit train/val manifests"
+            )
+        view = load_governed_dataset(
+            args.governance_dataset,
+            "embedding_centerline",
+            splits=("train", "val"),
+        )
+        train_records = _governed_records(view, "train")
+        val_records = _governed_records(view, "val")
+        governance_snapshot = view.snapshot()
         real_dataset = RealEmbeddingDataset(
             train_records,
             args.image_size,
             args.real_repeats,
         )
+    else:
+        train_records, val_records, _ = _split_records(
+            args.data_root,
+            args.data_root / "leakage_clean_hold.txt",
+            args.seed,
+            0.20,
+        )
+        if args.train_manifest:
+            real_dataset = ManifestEmbeddingDataset(
+                args.train_manifest,
+                args.image_size,
+                repeats=args.real_repeats,
+                augment=True,
+            )
+        else:
+            real_dataset = RealEmbeddingDataset(
+                train_records,
+                args.image_size,
+                args.real_repeats,
+            )
     datasets = [real_dataset]
     for extra_manifest in args.extra_train_manifest or []:
         datasets.append(
@@ -910,13 +1036,50 @@ def main():
             )
         )
     synthetic_paths = []
+    synthetic_count = 0
     if args.synthetic_dir:
-        synthetic_paths = _collect_synthetic_paths(
-            args.synthetic_dir, args.synthetic_limit
-        )
-        datasets.append(
-            SyntheticEmbeddingDataset(synthetic_paths, args.image_size)
-        )
+        if governance_snapshot:
+            versioned_records = []
+            descriptors = []
+            for directory in args.synthetic_dir:
+                try:
+                    available, descriptor = load_versioned_synthetic_dataset(
+                        directory,
+                        required_task="instance",
+                        require_annotation=True,
+                    )
+                except (OSError, ValueError) as exc:
+                    parser.error(str(exc))
+                versioned_records.extend(available)
+                descriptors.append(descriptor)
+            selected = stratified_synthetic_sample(
+                versioned_records,
+                limit=int(args.synthetic_limit),
+                seed=int(args.seed),
+            )
+            synthetic_usage_snapshot = build_synthetic_usage_snapshot(
+                selected,
+                descriptors,
+                limit=int(args.synthetic_limit),
+                seed=int(args.seed),
+                task="embedding_centerline",
+            )
+            synthetic_count = len(selected)
+            datasets.append(
+                VersionedSyntheticEmbeddingDataset(
+                    selected,
+                    args.image_size,
+                )
+            )
+        else:
+            synthetic_paths = _collect_synthetic_paths(
+                args.synthetic_dir,
+                args.synthetic_limit,
+            )
+            synthetic_count = len(synthetic_paths)
+            datasets.append(
+                SyntheticEmbeddingDataset(synthetic_paths, args.image_size)
+            )
     dataset = ConcatDataset(datasets)
     loader = DataLoader(
         dataset,
@@ -929,7 +1092,7 @@ def main():
     )
     print(json.dumps({
         "real_samples": len(real_dataset),
-        "synthetic_samples": len(synthetic_paths),
+        "synthetic_samples": synthetic_count,
         "train_samples": len(dataset),
         "validation_panels": len(val_records),
         "train_manifest": str(args.train_manifest) if args.train_manifest else None,
@@ -937,6 +1100,19 @@ def main():
             str(path) for path in (args.extra_train_manifest or [])
         ],
         "val_manifest": str(args.val_manifest) if args.val_manifest else None,
+        "governance_dataset": (
+            str(args.governance_dataset) if args.governance_dataset else None
+        ),
+        "dataset_usage_snapshot_digest": (
+            governance_snapshot["snapshot_digest"]
+            if governance_snapshot
+            else None
+        ),
+        "synthetic_usage_snapshot_digest": (
+            synthetic_usage_snapshot["snapshot_digest"]
+            if synthetic_usage_snapshot
+            else None
+        ),
     }), flush=True)
 
     device = torch.device("cuda")
@@ -993,6 +1169,51 @@ def main():
     )
     scaler = torch.amp.GradScaler("cuda", enabled=True)
     args.output.mkdir(parents=True, exist_ok=True)
+    if governance_snapshot:
+        write_json(args.output / "dataset_usage_snapshot.json", governance_snapshot)
+    if synthetic_usage_snapshot:
+        write_json(
+            args.output / "synthetic_usage_snapshot.json",
+            synthetic_usage_snapshot,
+        )
+    training_run = {
+        "schema_version": "mat-ai/embedding-training-run/v1",
+        "command": shlex.join(sys.argv),
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "seed": int(args.seed),
+        "device": "cuda" if torch.cuda.is_available() else "cpu",
+        "epochs": int(args.epochs),
+        "initial_checkpoint": {
+            "path": str(args.init_checkpoint.resolve()),
+            "sha256": sha256_file(args.init_checkpoint),
+        },
+        "dataset_usage_snapshot_digest": (
+            governance_snapshot["snapshot_digest"]
+            if governance_snapshot
+            else None
+        ),
+        "synthetic_usage_snapshot_digest": (
+            synthetic_usage_snapshot["snapshot_digest"]
+            if synthetic_usage_snapshot
+            else None
+        ),
+        "selection_metric": args.selection_metric,
+        "training_config": {
+            "batch_size": int(args.batch_size),
+            "image_size": int(args.image_size),
+            "real_repeats": int(args.real_repeats),
+            "embedding_dim": int(args.embedding_dim),
+            "embedding_weight": float(args.embedding_weight),
+            "centerline_weight": float(args.centerline_weight),
+            "margin": float(args.margin),
+            "learning_rate": float(args.lr),
+            "freeze_base": bool(args.freeze_base),
+            "independent_decoder": bool(args.independent_decoder),
+            "foreground_mode": args.foreground_mode,
+            "val_threshold": float(args.val_threshold),
+        },
+    }
+    write_json(args.output / "training_run.json", training_run)
     _write_progress(args.output, {
         "stage": "starting",
         "progress": 0.0,
@@ -1079,14 +1300,32 @@ def main():
                 foreground_mode=args.foreground_mode,
             )
         else:
-            validation_lr = validate_embedding_lr(
-                model, val_records, args.image_size
+            validation_summary, _ = validate_embedding_records(
+                model,
+                val_records,
+                image_size=args.image_size,
+                foreground_threshold=float(args.val_threshold),
+                foreground_mode=args.foreground_mode,
             )
             validation = {
-                "val_embedding_lr05": validation_lr,
-                "val_embedding_purity": 0.0,
-                "centerline_f1": 0.0,
-                "centerline_chamfer_px": float("inf"),
+                "val_embedding_lr05": validation_summary["embedding_lr05"],
+                "val_embedding_lr06": validation_summary["embedding_lr06"],
+                "val_embedding_lr07": validation_summary["embedding_lr07"],
+                "val_embedding_purity": validation_summary["instance_purity"],
+                "instance_pixel_coverage": validation_summary[
+                    "instance_pixel_coverage"
+                ],
+                "mean_matched_iou": validation_summary["mean_matched_iou"],
+                "centerline_f1": validation_summary["centerline_f1"],
+                "centerline_precision": validation_summary[
+                    "centerline_precision"
+                ],
+                "centerline_recall": validation_summary["centerline_recall"],
+                "centerline_chamfer_px": validation_summary[
+                    "centerline_chamfer_px"
+                ],
+                "foreground_iou": validation_summary["foreground_iou"],
+                "foreground_recall": validation_summary["foreground_recall"],
             }
         metrics = {
             "epoch": epoch,
@@ -1123,14 +1362,30 @@ def main():
                 "embedding_dim": args.embedding_dim,
                 "centerline_head": True,
                 "embedding_head": True,
-            "independent_embedding_decoder": bool(
-                args.independent_decoder or args.precision_decoder
-            ),
-            "precision_decoder": bool(args.precision_decoder),
-            "precision_only": bool(args.precision_only),
+                "independent_embedding_decoder": bool(
+                    args.independent_decoder or args.precision_decoder
+                ),
+                "precision_decoder": bool(args.precision_decoder),
+                "precision_only": bool(args.precision_only),
                 "official_checkpoint": False,
                 "inference_head": "embedding",
                 "freeze_base": bool(args.freeze_base),
+                "governance_dataset": (
+                    str(args.governance_dataset)
+                    if args.governance_dataset
+                    else None
+                ),
+                "dataset_usage_snapshot_digest": (
+                    governance_snapshot["snapshot_digest"]
+                    if governance_snapshot
+                    else None
+                ),
+                "synthetic_usage_snapshot_digest": (
+                    synthetic_usage_snapshot["snapshot_digest"]
+                    if synthetic_usage_snapshot
+                    else None
+                ),
+                "selection_metric": args.selection_metric,
                 "train_manifest": (
                     str(args.train_manifest) if args.train_manifest else None
                 ),
@@ -1150,16 +1405,7 @@ def main():
             "metrics": metrics,
         }
         torch.save(checkpoint, args.output / "last.pt")
-        current_score = (
-            (
-                float(metrics["val_embedding_lr05"]),
-                float(metrics.get("instance_pixel_coverage", 0.0)),
-                float(metrics.get("centerline_f1", 0.0)),
-                float(metrics["val_embedding_purity"]),
-            )
-            if args.val_manifest
-            else (float(metrics["val_embedding_lr05"]), 0.0, 0.0, 0.0)
-        )
+        current_score = _selection_tuple(metrics, args.selection_metric)
         if current_score > best_score:
             best_score = current_score
             best_lr = float(metrics["val_embedding_lr05"])
@@ -1190,6 +1436,20 @@ def main():
         "best_val_embedding_purity": best_purity,
         "timestamp": time.time(),
     })
+    best_checkpoint = args.output / "embedding_best.pt"
+    training_run.update({
+        "best_validation": {
+            "val_embedding_lr05": best_lr,
+            "val_embedding_purity": best_purity,
+        },
+        "best_checkpoint": {
+            "path": str(best_checkpoint.resolve()),
+            "sha256": (
+                sha256_file(best_checkpoint) if best_checkpoint.is_file() else None
+            ),
+        },
+    })
+    write_json(args.output / "training_run.json", training_run)
 
 
 if __name__ == "__main__":

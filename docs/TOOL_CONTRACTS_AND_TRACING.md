@@ -1,6 +1,6 @@
 # 工具返回格式、重试和调用记录
 
-41 个 MCP 工具使用相同的返回外壳，也使用统一的超时、重试和记录方式。本页说明这些公共字段怎么理解。首次部署见 [部署指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，工具列表见 [MCP 工具清单](AGENT_TOOL_REGISTRY.md)。
+44 个 MCP 工具使用相同的返回外壳，也使用统一的超时、重试和记录方式。本页说明这些公共字段怎么理解。首次部署见 [部署指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，工具列表见 [MCP 工具清单](AGENT_TOOL_REGISTRY.md)。
 
 ## 1. 为什么要统一返回格式
 
@@ -38,15 +38,15 @@ agent/api.py                   registry 与 trace 查询接口
 
 ## 3. 每个工具的运行策略
 
-`policy_for_tool()` 会从注册表读取每项策略，并在 `/v1/mcp/registry` 中返回：
+`policy_for_tool()` 从 `deploy/mcp_registry.json` 推导执行策略，`contract_for_tool()` 再把策略与工具身份、来源、权限、风险等级和实时 MCP Schema 合成为完整契约。`/v1/mcp/registry` 会同时返回 `policy` 和 `contract`：
 
 ```text
+tool_name, version, category, server, source
 timeout_seconds
-max_attempts
-retry_backoff_seconds
-retryable_outcomes
-read_only
-idempotent
+max_attempts, retry_backoff_seconds, retryable_outcomes, retry_policy
+read_only, idempotent
+risk_level, requires_confirmation, permissions
+input_schema, output_schema, required_predecessors
 ```
 
 默认规则：
@@ -56,6 +56,8 @@ idempotent
 - 低置信、`needs_review` 或曲线与图例冲突时，不反复重跑，直接交给人工复核。
 - 写操作默认只尝试 1 次。只有工具明确支持幂等，或调用方提供幂等键时才会重放。
 - ELN 写入支持 `idempotency_key`。同一个键、同一份内容会返回已有记录；同一个键但内容不同会返回 `idempotency_conflict`，避免重复写入或覆盖。
+
+同步工具调用会在 `timeout_seconds` 内等待。超过上限后，调用方立即收到 `error.code=tool_timeout`，再按策略决定是否重试。Python 线程不能被安全强杀，因此超时线程可能在后台继续运行直到自然结束；`tool_timeout` 只表示调用方已停止等待，不表示工具副作用已经取消。非幂等写操作即使超时也只尝试 1 次，避免后台线程尚未结束时再次写入。
 
 工具内部还可以继续回退，但每一层都要保留自己的 `source`、`fallback` 和限制，不能把备用算法的结果标成主模型结果。四层重试和通信方式见 [降级、重试与通信](RELIABILITY_RETRY_AND_TRANSPORT_CN.md)。
 
@@ -110,6 +112,8 @@ input_hash, output_hash, result_json
 GET /v1/mcp/registry
 GET /v1/traces/{trace_id}
 ```
+
+`GET /v1/traces/{trace_id}` 保留逐次调用的 `invocations`，并额外返回 `chain`。`chain` 按 `step_id` 汇总每一步及其重试，包含 `schema_version`、`step_count`、`invocation_count` 和 `steps`。每个步骤给出最终工具名、版本、最终状态、尝试次数、累计耗时、重试原因、回退工具、复核状态和逐次尝试摘要；逐次摘要只带错误码、耗时和输入/输出哈希，不复用原始输入或完整结果。
 
 这些记录用来查看调用了什么、试了几次、为什么回退、是否需要复核。记录本身不能代替原始谱表、模型输出或人工复核。
 

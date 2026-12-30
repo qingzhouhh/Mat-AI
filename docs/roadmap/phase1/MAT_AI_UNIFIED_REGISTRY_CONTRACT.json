@@ -1,0 +1,859 @@
+{
+  "schema_version": "mat-ai/unified-registry-contract/v1",
+  "generated_at": "2026-12-30T01:38:34Z",
+  "read_only": true,
+  "logical_entity_contract": {
+    "schema_version": "mat-ai/unified-registry-contract/v1",
+    "entity_kinds": [
+      "material",
+      "structure",
+      "paper",
+      "figure",
+      "panel",
+      "curve"
+    ],
+    "access_levels": [
+      "local_only",
+      "internal_research",
+      "internal_production",
+      "external_exposure"
+    ],
+    "required_entity_fields": {
+      "material": [
+        "entity_id",
+        "source_id",
+        "source_record_id",
+        "formula",
+        "chemical_system",
+        "source_permission_ref",
+        "provenance_refs"
+      ],
+      "structure": [
+        "entity_id",
+        "material_id",
+        "source_id",
+        "structure_id",
+        "structure_sha256",
+        "match_status",
+        "source_permission_ref",
+        "provenance_refs"
+      ],
+      "paper": [
+        "entity_id",
+        "source_id",
+        "paper_id",
+        "source_permission_ref",
+        "provenance_refs"
+      ],
+      "figure": [
+        "entity_id",
+        "paper_id",
+        "figure_id",
+        "source_permission_ref",
+        "provenance_refs"
+      ],
+      "panel": [
+        "entity_id",
+        "figure_id",
+        "panel_id",
+        "source_permission_ref",
+        "provenance_refs"
+      ],
+      "curve": [
+        "entity_id",
+        "panel_id",
+        "curve_id",
+        "coordinate_space",
+        "x_unit",
+        "y_unit",
+        "source_permission_ref",
+        "provenance_refs"
+      ]
+    },
+    "links": {
+      "structure.material_id": "material.entity_id",
+      "figure.paper_id": "paper.entity_id",
+      "panel.figure_id": "figure.entity_id",
+      "curve.panel_id": "panel.entity_id"
+    },
+    "invariants": [
+      "entity_id must be globally unique within one logical view",
+      "every entity must bind to an existing source_permission_ref",
+      "structure identity cannot be inferred from formula alone",
+      "CSV/model/rule/pseudolabel origin cannot be labelled human image truth",
+      "approval records missing approver, timestamp, scope or evidence_id are rejected"
+    ],
+    "storage_policy": {
+      "read_only_logical_view": true,
+      "duplicates_existing_domain_store": false,
+      "authoritative_stores_preserved": true
+    }
+  },
+  "permission_view": {
+    "schema_version": "mat-ai/unified-permission-view/v1",
+    "generated_at": "2026-12-30T01:38:34Z",
+    "policy": {
+      "access_levels": [
+        "local_only",
+        "internal_research",
+        "internal_production",
+        "external_exposure"
+      ],
+      "fail_closed_on_missing_evidence": true,
+      "service_exposure_approval_requires": [
+        "approver",
+        "timestamp",
+        "scope",
+        "evidence_id"
+      ],
+      "permission_levels_modified": false
+    },
+    "manual_approval_break_glass": null,
+    "summary": {
+      "source_count": 17,
+      "internal_research_allowed_count": 0,
+      "internal_production_allowed_count": 0,
+      "external_exposure_allowed_count": 0
+    },
+    "sources": [
+      {
+        "dataset_id": "materials_project",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": true,
+            "reason": "allowed_local_audit",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": "local_only"
+      },
+      {
+        "dataset_id": "sciglass",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "jarvis",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": true,
+            "reason": "allowed_local_audit",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "service_exposure_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "service_exposure_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": "local_only"
+      },
+      {
+        "dataset_id": "cod",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "starrydata2",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": true,
+            "reason": "allowed_local_audit",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "service_exposure_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "service_exposure_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": "local_only"
+      },
+      {
+        "dataset_id": "rruff",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "nist_xps",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "eels",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "rod",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "matscholar",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "openalex",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "chemdataextractor",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "matbench",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "matbench_discovery",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "openkim",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "mace",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      },
+      {
+        "dataset_id": "matpes",
+        "decisions": {
+          "local_only": {
+            "access_level": "local_only",
+            "allowed": false,
+            "reason": "local_audit_not_verified",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_research": {
+            "access_level": "internal_research",
+            "allowed": false,
+            "reason": "internal_research_approval_incomplete",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "internal_production": {
+            "access_level": "internal_production",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          },
+          "external_exposure": {
+            "access_level": "external_exposure",
+            "allowed": false,
+            "reason": "license_review_required",
+            "evidence_refs": [
+              "data/external/registry/stage9_2_3_external_dataset_registry.json"
+            ]
+          }
+        },
+        "highest_allowed_level": null
+      }
+    ]
+  },
+  "source_component_boundaries": {
+    "materials_project": {
+      "components": [
+        {
+          "component": "materials_project_api_records",
+          "license_status": "pending_review",
+          "training": "pending_review",
+          "evaluation": "pending_review",
+          "redistribution": "pending_review",
+          "admitted_to_current_benchmark": false
+        },
+        {
+          "component": "source_paper_images",
+          "license_status": "not_part_of_api_scope",
+          "usage": "separate per-image evidence required; fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "fail_closed": true
+    },
+    "jarvis": {
+      "components": [
+        {
+          "component": "jarvis_dft_3d_json",
+          "license_status": "verified_cc_by_4_0",
+          "local_audit": "allowed_controlled",
+          "internal_research": "license_conditions_met_pending_project_approval",
+          "admitted_numeric_records": 24,
+          "claim_ceiling": "agreement_only"
+        },
+        {
+          "component": "jarvis_stm_images",
+          "license_status": "pending_review",
+          "usage": "separate dataset; fail closed"
+        },
+        {
+          "component": "jarvis_raw_calculation_archives",
+          "license_status": "pending_review",
+          "usage": "separate archives; fail closed"
+        },
+        {
+          "component": "jarvis_d3_and_cfid",
+          "license_status": "not_reviewed_in_current_evidence",
+          "usage": "do not inherit JARVIS-DFT 3D conclusion; fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "fail_closed": true
+    },
+    "starrydata2": {
+      "components": [
+        {
+          "component": "official_csv_and_curve_data",
+          "license": "CC BY 4.0 for reviewed official metadata/curve CSV",
+          "license_status": "verified_cc_by_4_0",
+          "internal_research": "license_conditions_met_pending_project_approval",
+          "admitted_numeric_records": 24,
+          "claim_ceiling": "agreement_only"
+        },
+        {
+          "component": "sample_and_curve_metadata",
+          "license_status": "covered_only_by_reviewed_official_terms",
+          "usage": "no automatic extension to images"
+        },
+        {
+          "component": "original_paper_images",
+          "license_status": "pending_review",
+          "usage": "per-image rights required; fail closed"
+        },
+        {
+          "component": "independent_human_annotations",
+          "license_status": "not_established",
+          "usage": "no independent human image-level dataset exists"
+        },
+        {
+          "component": "derived_paper_image_data",
+          "license_status": "pending_review",
+          "usage": "must not inherit CSV CC BY 4.0; fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "fail_closed": true
+    }
+  },
+  "summary": {
+    "entity_kind_count": 6,
+    "external_registry_source_count": 17,
+    "local_audit_allowed_count": 3,
+    "internal_research_allowed_count": 0,
+    "internal_production_allowed_count": 0,
+    "external_exposure_allowed_count": 0
+  }
+}

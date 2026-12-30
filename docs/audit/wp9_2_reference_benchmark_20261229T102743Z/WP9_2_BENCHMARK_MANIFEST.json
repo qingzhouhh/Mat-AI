@@ -1,0 +1,1848 @@
+{
+  "benchmark_manifest": {
+    "acceptance_thresholds": {
+      "external_reference": {
+        "minimum_licensed_numeric_records": 24,
+        "pending_license_sources_must_be_excluded": true
+      },
+      "real_world_consistency": {
+        "explicit_per_image_rights_required": true,
+        "materialize_without_rights_allowed": false
+      },
+      "synthetic": {
+        "cross_split_family_leakage_max": 0,
+        "cross_split_scenario_leakage_max": 0,
+        "minimum_samples": 45,
+        "minimum_scenarios": 15,
+        "required_splits": [
+          "train",
+          "validation",
+          "test"
+        ]
+      }
+    },
+    "benchmark_id": "wp9-independent-reference-v1",
+    "benchmark_version": "1.0.0",
+    "freeze_path": "freeze.json",
+    "g7_policy": {
+      "automatic_g7_pass": false,
+      "g7_ready": false,
+      "layer_states": {
+        "external_reference": "eligible_only_for_licensed_numeric_agreement_records",
+        "human_gold": "blocked_pending_double_human_annotation_and_custodian",
+        "real_world_consistency": "blocked_until_explicit_image_rights_exist",
+        "synthetic_ground_truth": "eligible_for_scoped_benchmark_after_freeze"
+      },
+      "mode": "layered_admission",
+      "note": "Layered admission permits scoped benchmark work and relative checks; it does not convert synthetic or agreement results into human Gold accuracy and does not close G7.",
+      "requires_human_approval": true
+    },
+    "generated_at": "2026-12-29T10:27:44+00:00",
+    "historical_holdout_reused": false,
+    "historical_round2_holdout_reused": false,
+    "human_gold_preserved": true,
+    "layers": {
+      "external_reference": {
+        "claim_ceiling": "agreement_only",
+        "materialized": true,
+        "materials_project": "blocked_license",
+        "records": {
+          "admitted_total": 48,
+          "jarvis_numeric_properties": 24,
+          "materials_project": 0,
+          "starrydata2_numeric_curves": 24
+        },
+        "status": "partially_materialized_numeric_agreement_only"
+      },
+      "human_gold": {
+        "materialized": false,
+        "preserved_history": true,
+        "status": "blocked_pending_double_human_annotation_and_rights"
+      },
+      "real_world_consistency": {
+        "claim_ceiling": "consistency_or_heuristic_only_without_independent_numeric_reference",
+        "materialized": false,
+        "samples": 0,
+        "status": "blocked_not_materialized"
+      },
+      "synthetic_ground_truth": {
+        "claim_ceiling": "accuracy_within_generated_domain",
+        "materialized": true,
+        "real_paper_claim_allowed": false,
+        "samples": 45,
+        "scenarios": 15,
+        "status": "frozen_candidate_benchmark"
+      }
+    },
+    "release_ready": false,
+    "schema_version": "mat-ai/wp9-reference-benchmark-manifest/v1",
+    "scientifically_verified": false,
+    "status": "frozen_candidate_reference_benchmark",
+    "wp9_complete": false
+  },
+  "benchmark_root": "/root/autodl-tmp/mat-ai/projects/material-agent/data/benchmarks/wp9-independent-reference-v1",
+  "external_manifest": {
+    "allowed_claims": [
+      "agreement_against_external_numeric_reference"
+    ],
+    "benchmark_id": "wp9-external-numeric-reference-v1",
+    "benchmark_version": "1.0.0",
+    "claim_ceiling": "agreement_only",
+    "forbidden_claims": [
+      "human_gold_accuracy",
+      "image_mask_accuracy",
+      "legend_binding_accuracy_from_csv",
+      "pixel_instance_accuracy",
+      "production_ready_accuracy",
+      "real_paper_generalization"
+    ],
+    "historical_holdout_reused": false,
+    "pixel_truth_materialized": false,
+    "record_counts": {
+      "admitted_total": 48,
+      "jarvis_numeric_properties": 24,
+      "materials_project": 0,
+      "starrydata2_numeric_curves": 24
+    },
+    "schema_version": "mat-ai/wp9-external-reference-manifest/v1",
+    "sources": {
+      "jarvis": {
+        "admission_status": "admitted_numeric_reference",
+        "claims": [
+          "numeric_property_agreement"
+        ],
+        "records": 24
+      },
+      "materials_project": {
+        "admission_status": "blocked_license",
+        "claims": [],
+        "reason": "license_and_evaluation_rights_pending_review",
+        "records": 0
+      },
+      "starrydata2": {
+        "admission_status": "admitted_numeric_reference",
+        "claims": [
+          "numeric_point_agreement",
+          "unit_metadata_consistency"
+        ],
+        "records": 24
+      }
+    },
+    "starrydata2_csv_is_image_truth": false,
+    "status": "partially_materialized_numeric_agreement_only"
+  },
+  "freeze_validation": {
+    "checked_files": 500,
+    "errors": [],
+    "external_bindings_checked": 13,
+    "freeze_root_digest": "e051c277aeaeff7c7b506f2629080b2040d9273fd11355f153f8d130667604d5",
+    "freeze_sha256": "a98df21e9066f16e3ac43fcde50c78e9bfea87bc15ef39dbbe797bb9d5580fe4",
+    "historical_holdout_reused": false,
+    "ok": true
+  },
+  "real_world_manifest": {
+    "allowed_checks_once_authorized": [
+      "output_stability",
+      "curve_continuity",
+      "axis_monotonicity",
+      "unit_consistency",
+      "text_table_csv_numeric_consistency",
+      "failure_and_needs_review_rate",
+      "evidence_citation_completeness"
+    ],
+    "benchmark_id": "wp9-real-world-consistency-v1",
+    "benchmark_version": "1.0.0",
+    "blocking_reasons": [
+      "no per-image explicit usage rights registry entry",
+      "source PDFs and extracted images do not carry verified benchmark-use permission",
+      "no independent numeric reference paired to the same image"
+    ],
+    "candidate_source_inventory": [
+      {
+        "by_extension": {
+          ".csv": 74,
+          ".jpg": 21,
+          ".json": 179,
+          ".md": 20,
+          ".pdf": 18,
+          ".png": 328,
+          ".xlsx": 74,
+          ".zip": 11
+        },
+        "exists": true,
+        "files": 725,
+        "path": "data/papers"
+      },
+      {
+        "by_extension": {
+          ".csv": 68,
+          ".jpg": 128,
+          ".json": 153,
+          ".md": 41,
+          ".png": 636,
+          ".txt": 1,
+          ".xlsx": 68,
+          ".zip": 8
+        },
+        "exists": true,
+        "files": 1103,
+        "path": "data/documents"
+      }
+    ],
+    "claim_policy": {
+      "heuristic_checks": "heuristic_only_not_accuracy",
+      "with_independent_numeric_reference": "agreement",
+      "without_independent_numeric_reference": "consistency_only"
+    },
+    "explicit_image_rights_count": 0,
+    "forbidden_claims": [
+      "accuracy_without_independent_reference",
+      "human_gold_accuracy",
+      "production_ready_accuracy"
+    ],
+    "historical_holdout_reused": false,
+    "materialized": false,
+    "sample_count": 0,
+    "schema_version": "mat-ai/wp9-real-world-consistency-manifest/v1",
+    "status": "blocked_not_materialized"
+  },
+  "split_manifest": {
+    "benchmark_id": "wp9-independent-reference-v1",
+    "benchmark_version": "1.0.0",
+    "external_reference": {
+      "source_counts": {
+        "admitted_total": 48,
+        "jarvis_numeric_properties": 24,
+        "materials_project": 0,
+        "starrydata2_numeric_curves": 24
+      },
+      "split": "reference_only_not_training"
+    },
+    "group_keys": [
+      "scenario",
+      "scenario_family",
+      "parameter_family"
+    ],
+    "historical_round2_holdout": {
+      "allowed": false,
+      "reused": false
+    },
+    "real_world_consistency": {
+      "sample_count": 0,
+      "split": "blocked_not_materialized"
+    },
+    "schema_version": "mat-ai/wp9-reference-split-manifest/v1",
+    "synthetic": {
+      "cross_split_leakage": {
+        "parameter_family": 0,
+        "scenario": 0,
+        "scenario_family": 0
+      },
+      "parameter_family_to_split": {
+        "anomalous_chart__parameter_set_v01": "test",
+        "anomalous_chart__parameter_set_v02": "test",
+        "anomalous_chart__parameter_set_v03": "test",
+        "close_parallel_curves__parameter_set_v01": "train",
+        "close_parallel_curves__parameter_set_v02": "train",
+        "close_parallel_curves__parameter_set_v03": "train",
+        "dark_background_thick_lines__parameter_set_v01": "train",
+        "dark_background_thick_lines__parameter_set_v02": "train",
+        "dark_background_thick_lines__parameter_set_v03": "train",
+        "dashed_multicolor__parameter_set_v01": "train",
+        "dashed_multicolor__parameter_set_v02": "train",
+        "dashed_multicolor__parameter_set_v03": "train",
+        "dense_legend__parameter_set_v01": "validation",
+        "dense_legend__parameter_set_v02": "validation",
+        "dense_legend__parameter_set_v03": "validation",
+        "dotted_log_axis__parameter_set_v01": "train",
+        "dotted_log_axis__parameter_set_v02": "train",
+        "dotted_log_axis__parameter_set_v03": "train",
+        "long_occlusion__parameter_set_v01": "validation",
+        "long_occlusion__parameter_set_v02": "validation",
+        "long_occlusion__parameter_set_v03": "validation",
+        "low_resolution__parameter_set_v01": "train",
+        "low_resolution__parameter_set_v02": "train",
+        "low_resolution__parameter_set_v03": "train",
+        "multi_curve_linear__parameter_set_v01": "train",
+        "multi_curve_linear__parameter_set_v02": "train",
+        "multi_curve_linear__parameter_set_v03": "train",
+        "multi_panel__parameter_set_v01": "test",
+        "multi_panel__parameter_set_v02": "test",
+        "multi_panel__parameter_set_v03": "test",
+        "noisy_crowded__parameter_set_v01": "validation",
+        "noisy_crowded__parameter_set_v02": "validation",
+        "noisy_crowded__parameter_set_v03": "validation",
+        "same_color_crossing__parameter_set_v01": "train",
+        "same_color_crossing__parameter_set_v02": "train",
+        "same_color_crossing__parameter_set_v03": "train",
+        "semi_transparent_overlap__parameter_set_v01": "train",
+        "semi_transparent_overlap__parameter_set_v02": "train",
+        "semi_transparent_overlap__parameter_set_v03": "train",
+        "short_breaks__parameter_set_v01": "validation",
+        "short_breaks__parameter_set_v02": "validation",
+        "short_breaks__parameter_set_v03": "validation",
+        "single_curve_linear__parameter_set_v01": "train",
+        "single_curve_linear__parameter_set_v02": "train",
+        "single_curve_linear__parameter_set_v03": "train"
+      },
+      "scenario_family_to_split": {
+        "appearance": "train",
+        "dense_legend_noise": "validation",
+        "malformed_chart": "test",
+        "multi_curve": "train",
+        "multi_panel_layout": "test",
+        "occlusion_breaks": "validation",
+        "overlap_crossing": "train",
+        "single_curve": "train",
+        "style_and_scale": "train"
+      },
+      "scenario_to_split": {
+        "anomalous_chart": "test",
+        "close_parallel_curves": "train",
+        "dark_background_thick_lines": "train",
+        "dashed_multicolor": "train",
+        "dense_legend": "validation",
+        "dotted_log_axis": "train",
+        "long_occlusion": "validation",
+        "low_resolution": "train",
+        "multi_curve_linear": "train",
+        "multi_panel": "test",
+        "noisy_crowded": "validation",
+        "same_color_crossing": "train",
+        "semi_transparent_overlap": "train",
+        "short_breaks": "validation",
+        "single_curve_linear": "train"
+      },
+      "split_counts": {
+        "test": 6,
+        "train": 27,
+        "validation": 12
+      }
+    }
+  },
+  "synthetic_manifest": {
+    "acceptance_thresholds": {
+      "cross_split_family_leakage": 0,
+      "cross_split_scenario_leakage": 0,
+      "minimum_samples": 45,
+      "minimum_scenarios": 15,
+      "required_splits": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "benchmark_id": "wp9-synthetic-ground-truth-v1",
+    "benchmark_version": "1.0.0",
+    "claims": {
+      "allowed": [
+        "synthetic_reference_accuracy",
+        "relative_regression_measurement_on_frozen_generator"
+      ],
+      "forbidden": [
+        "human_gold_accuracy",
+        "real_paper_generalization",
+        "production_ready_accuracy"
+      ]
+    },
+    "curve_count": 154,
+    "generator_version": "synthetic-chart-generator-v2",
+    "historical_holdout_reused": false,
+    "parameter_family_to_split": {
+      "anomalous_chart__parameter_set_v01": "test",
+      "anomalous_chart__parameter_set_v02": "test",
+      "anomalous_chart__parameter_set_v03": "test",
+      "close_parallel_curves__parameter_set_v01": "train",
+      "close_parallel_curves__parameter_set_v02": "train",
+      "close_parallel_curves__parameter_set_v03": "train",
+      "dark_background_thick_lines__parameter_set_v01": "train",
+      "dark_background_thick_lines__parameter_set_v02": "train",
+      "dark_background_thick_lines__parameter_set_v03": "train",
+      "dashed_multicolor__parameter_set_v01": "train",
+      "dashed_multicolor__parameter_set_v02": "train",
+      "dashed_multicolor__parameter_set_v03": "train",
+      "dense_legend__parameter_set_v01": "validation",
+      "dense_legend__parameter_set_v02": "validation",
+      "dense_legend__parameter_set_v03": "validation",
+      "dotted_log_axis__parameter_set_v01": "train",
+      "dotted_log_axis__parameter_set_v02": "train",
+      "dotted_log_axis__parameter_set_v03": "train",
+      "long_occlusion__parameter_set_v01": "validation",
+      "long_occlusion__parameter_set_v02": "validation",
+      "long_occlusion__parameter_set_v03": "validation",
+      "low_resolution__parameter_set_v01": "train",
+      "low_resolution__parameter_set_v02": "train",
+      "low_resolution__parameter_set_v03": "train",
+      "multi_curve_linear__parameter_set_v01": "train",
+      "multi_curve_linear__parameter_set_v02": "train",
+      "multi_curve_linear__parameter_set_v03": "train",
+      "multi_panel__parameter_set_v01": "test",
+      "multi_panel__parameter_set_v02": "test",
+      "multi_panel__parameter_set_v03": "test",
+      "noisy_crowded__parameter_set_v01": "validation",
+      "noisy_crowded__parameter_set_v02": "validation",
+      "noisy_crowded__parameter_set_v03": "validation",
+      "same_color_crossing__parameter_set_v01": "train",
+      "same_color_crossing__parameter_set_v02": "train",
+      "same_color_crossing__parameter_set_v03": "train",
+      "semi_transparent_overlap__parameter_set_v01": "train",
+      "semi_transparent_overlap__parameter_set_v02": "train",
+      "semi_transparent_overlap__parameter_set_v03": "train",
+      "short_breaks__parameter_set_v01": "validation",
+      "short_breaks__parameter_set_v02": "validation",
+      "short_breaks__parameter_set_v03": "validation",
+      "single_curve_linear__parameter_set_v01": "train",
+      "single_curve_linear__parameter_set_v02": "train",
+      "single_curve_linear__parameter_set_v03": "train"
+    },
+    "root_seed": 20261229,
+    "sample_count": 45,
+    "samples": [
+      {
+        "curve_count": 1,
+        "difficulty_tags": [
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "3dba5862fe57e19fe75b208ce203dd03f643be5e4d2449425ed31e506c8f9e5b",
+        "image_path": "synthetic/images/train/ref_syn_train_single_curve_linear_v01.png",
+        "parameter_family": "single_curve_linear__parameter_set_v01",
+        "sample_id": "ref_syn_train_single_curve_linear_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_single_curve_linear_v01.json",
+        "sample_sha256": "ca3bcdc83c815ddee4f4fa3a64cfcc88f249a5019c8b8bda6e1eb9f37d90d71d",
+        "scenario": "single_curve_linear",
+        "scenario_family": "single_curve",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 1,
+          "difficulty_tags": [
+            "long_curve"
+          ],
+          "output_bytes": 24232,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 1,
+        "difficulty_tags": [
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "52f28eca05f23340a73796b0a58539d5c5b3c487a77648f8ae970ab640d02393",
+        "image_path": "synthetic/images/train/ref_syn_train_single_curve_linear_v02.png",
+        "parameter_family": "single_curve_linear__parameter_set_v02",
+        "sample_id": "ref_syn_train_single_curve_linear_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_single_curve_linear_v02.json",
+        "sample_sha256": "8614cf25ebc6208d6c8f3a738fcae1d08c27b9a9e54baacf9108d315c4d2dedb",
+        "scenario": "single_curve_linear",
+        "scenario_family": "single_curve",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 1,
+          "difficulty_tags": [
+            "long_curve"
+          ],
+          "output_bytes": 22705,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 1,
+        "difficulty_tags": [
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "139d015a1066f037b40b90aecc3a689e8caa5d3b166921f3d37d50de7507ff30",
+        "image_path": "synthetic/images/train/ref_syn_train_single_curve_linear_v03.png",
+        "parameter_family": "single_curve_linear__parameter_set_v03",
+        "sample_id": "ref_syn_train_single_curve_linear_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_single_curve_linear_v03.json",
+        "sample_sha256": "802a3c3d7254a87d893c4c2de2a7cbf19f7e9eed976a163c954b4fcd7793c205",
+        "scenario": "single_curve_linear",
+        "scenario_family": "single_curve",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 1,
+          "difficulty_tags": [
+            "long_curve"
+          ],
+          "output_bytes": 19311,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "3767d78f3c9330296d2c51c969993e3d3bb1dae2348f29ea75fb4792e4ea4260",
+        "image_path": "synthetic/images/train/ref_syn_train_multi_curve_linear_v01.png",
+        "parameter_family": "multi_curve_linear__parameter_set_v01",
+        "sample_id": "ref_syn_train_multi_curve_linear_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_multi_curve_linear_v01.json",
+        "sample_sha256": "3042afe4749b2057c09270c4c7c50dbd334a07689b932e0b08b762349f1b39a6",
+        "scenario": "multi_curve_linear",
+        "scenario_family": "multi_curve",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "long_curve"
+          ],
+          "output_bytes": 54030,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "crossing",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "77bd3600d1095ff848884ba05f0bb3b8e44608abd61c3ea873396d43dda8db48",
+        "image_path": "synthetic/images/train/ref_syn_train_multi_curve_linear_v02.png",
+        "parameter_family": "multi_curve_linear__parameter_set_v02",
+        "sample_id": "ref_syn_train_multi_curve_linear_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_multi_curve_linear_v02.json",
+        "sample_sha256": "7020ef3f15780f27dcfd192249ae64f8d278af88bcdb8b2d78f85ceba48b2010",
+        "scenario": "multi_curve_linear",
+        "scenario_family": "multi_curve",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "crossing",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 61769,
+          "overlap_pixels": 100
+        }
+      },
+      {
+        "curve_count": 5,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "48c0920753715f60cf4d786c342c9bc48f0df7de7867a10537d85b5a3d847bd0",
+        "image_path": "synthetic/images/train/ref_syn_train_multi_curve_linear_v03.png",
+        "parameter_family": "multi_curve_linear__parameter_set_v03",
+        "sample_id": "ref_syn_train_multi_curve_linear_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_multi_curve_linear_v03.json",
+        "sample_sha256": "1cca31e20db800dbc95c6cd140d51bddc10adf7bd235d2605abae6968625f9b5",
+        "scenario": "multi_curve_linear",
+        "scenario_family": "multi_curve",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 5,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 69526,
+          "overlap_pixels": 333
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "crossing",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "3d44b6c5b91e1b2a33f22652a00d62ee12007b68a1ece307cd3d87b49b67698f",
+        "image_path": "synthetic/images/train/ref_syn_train_same_color_crossing_v01.png",
+        "parameter_family": "same_color_crossing__parameter_set_v01",
+        "sample_id": "ref_syn_train_same_color_crossing_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_same_color_crossing_v01.json",
+        "sample_sha256": "449ce8113ad1fa04b7e361488b175a0e884ad8c58bceb9f18bb2b77b040a5c0a",
+        "scenario": "same_color_crossing",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "crossing",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 36878,
+          "overlap_pixels": 18
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "crossing",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "3c177cbaa0c1d34bbeab9fe2c0b16c6818a322571c9c6a78f6f9a2bf814e95ce",
+        "image_path": "synthetic/images/train/ref_syn_train_same_color_crossing_v02.png",
+        "parameter_family": "same_color_crossing__parameter_set_v02",
+        "sample_id": "ref_syn_train_same_color_crossing_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_same_color_crossing_v02.json",
+        "sample_sha256": "3cde35f7f0ebd50f531d475572bb69e72f3893f508758fc9af05a750d906313e",
+        "scenario": "same_color_crossing",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "crossing",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 35775,
+          "overlap_pixels": 9
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "crossing",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "81e8cf5b0f88bf46201464d1134ce64201d7326cccdffabde643b6cc7f715400",
+        "image_path": "synthetic/images/train/ref_syn_train_same_color_crossing_v03.png",
+        "parameter_family": "same_color_crossing__parameter_set_v03",
+        "sample_id": "ref_syn_train_same_color_crossing_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_same_color_crossing_v03.json",
+        "sample_sha256": "57edb387d82508a8572b9eece8774460f093913dc649baf8336e9bbc8fcff9fb",
+        "scenario": "same_color_crossing",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "crossing",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 32073,
+          "overlap_pixels": 14
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "close_parallel",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "3758a2f4f8742509f7e4741541266f4442862cbb7ac648a823a38fcecead4042",
+        "image_path": "synthetic/images/train/ref_syn_train_close_parallel_curves_v01.png",
+        "parameter_family": "close_parallel_curves__parameter_set_v01",
+        "sample_id": "ref_syn_train_close_parallel_curves_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_close_parallel_curves_v01.json",
+        "sample_sha256": "688ec90c5c08d18c56e8af44551ebb05db405797de644a1e5bc182c101f77903",
+        "scenario": "close_parallel_curves",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "close_parallel",
+            "long_curve"
+          ],
+          "output_bytes": 37641,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "close_parallel",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "b5080aa4d4f2b37ecaf6d8a8de1fa5340d1ab8f0da3096796007dc88ba7e9efd",
+        "image_path": "synthetic/images/train/ref_syn_train_close_parallel_curves_v02.png",
+        "parameter_family": "close_parallel_curves__parameter_set_v02",
+        "sample_id": "ref_syn_train_close_parallel_curves_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_close_parallel_curves_v02.json",
+        "sample_sha256": "39f668a1e8714d63736dbc2e35998f76421d4846444a2735a32497000578b2e2",
+        "scenario": "close_parallel_curves",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "close_parallel",
+            "long_curve"
+          ],
+          "output_bytes": 38864,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "close_parallel",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "9b31977b6abb31969568c5720c7216cda68ceea06bcd5102740be71b46ef711b",
+        "image_path": "synthetic/images/train/ref_syn_train_close_parallel_curves_v03.png",
+        "parameter_family": "close_parallel_curves__parameter_set_v03",
+        "sample_id": "ref_syn_train_close_parallel_curves_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_close_parallel_curves_v03.json",
+        "sample_sha256": "7cd81b08415cd84827896c30b5b1d27204be377ef4f0a57687bb77396496cbe5",
+        "scenario": "close_parallel_curves",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "close_parallel",
+            "long_curve"
+          ],
+          "output_bytes": 35550,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "close_parallel",
+          "long_curve",
+          "semi_transparent"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "b7cc119d8ba0dda3c470e7f798df39bd988e27a3a74696dea1d204dc05b9584f",
+        "image_path": "synthetic/images/train/ref_syn_train_semi_transparent_overlap_v01.png",
+        "parameter_family": "semi_transparent_overlap__parameter_set_v01",
+        "sample_id": "ref_syn_train_semi_transparent_overlap_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_semi_transparent_overlap_v01.json",
+        "sample_sha256": "6dc9323bad863a13e2af6b247fd34be15fe5d73a626a9ce5fcf05fe9f423252f",
+        "scenario": "semi_transparent_overlap",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "close_parallel",
+            "long_curve",
+            "semi_transparent"
+          ],
+          "output_bytes": 43910,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "close_parallel",
+          "long_curve",
+          "semi_transparent"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "237465f23ef3499479c855c019eb9dc2764b0c3b6261da7e27f7df08ac7d32d9",
+        "image_path": "synthetic/images/train/ref_syn_train_semi_transparent_overlap_v02.png",
+        "parameter_family": "semi_transparent_overlap__parameter_set_v02",
+        "sample_id": "ref_syn_train_semi_transparent_overlap_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_semi_transparent_overlap_v02.json",
+        "sample_sha256": "e2a9c0edecbede29fe4624156ca4cb3e343e71d9e320c91de97e231742ace4cf",
+        "scenario": "semi_transparent_overlap",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "close_parallel",
+            "long_curve",
+            "semi_transparent"
+          ],
+          "output_bytes": 46759,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "close_parallel",
+          "long_curve",
+          "semi_transparent"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "c740131395e79a4b810256e2a1e7e7dde2b3d2877e0b8654e7e0131f27426847",
+        "image_path": "synthetic/images/train/ref_syn_train_semi_transparent_overlap_v03.png",
+        "parameter_family": "semi_transparent_overlap__parameter_set_v03",
+        "sample_id": "ref_syn_train_semi_transparent_overlap_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_semi_transparent_overlap_v03.json",
+        "sample_sha256": "5f0ec48aec9a3c2725139388c78355af2f9405e90659451c8c159a5603f86b99",
+        "scenario": "semi_transparent_overlap",
+        "scenario_family": "overlap_crossing",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "close_parallel",
+            "long_curve",
+            "semi_transparent"
+          ],
+          "output_bytes": 43892,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 6,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "crowded",
+          "dashed",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "44412e40134c60e84526bf578e93fae2a8fd4facc9eddb05c03607e275e4d898",
+        "image_path": "synthetic/images/train/ref_syn_train_dashed_multicolor_v01.png",
+        "parameter_family": "dashed_multicolor__parameter_set_v01",
+        "sample_id": "ref_syn_train_dashed_multicolor_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dashed_multicolor_v01.json",
+        "sample_sha256": "f6e2675b147976788be35d18432fe7f463d86138ed73c1ea38d9edb30bac9209",
+        "scenario": "dashed_multicolor",
+        "scenario_family": "style_and_scale",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 6,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "crowded",
+            "dashed",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 79025,
+          "overlap_pixels": 151
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dashed",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "bed025029b91b25435160c8adc7216182c59fba119d5b2c8086545faaf51be59",
+        "image_path": "synthetic/images/train/ref_syn_train_dashed_multicolor_v02.png",
+        "parameter_family": "dashed_multicolor__parameter_set_v02",
+        "sample_id": "ref_syn_train_dashed_multicolor_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dashed_multicolor_v02.json",
+        "sample_sha256": "6d85c196e9eb3dd5f49abf7e5210cd0bf1a1d818f4a7666fad918f7645023ffb",
+        "scenario": "dashed_multicolor",
+        "scenario_family": "style_and_scale",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dashed",
+            "long_curve"
+          ],
+          "output_bytes": 48609,
+          "overlap_pixels": 12
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dashed",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "4fc0e2daa73da1b599ac8bab3fa7c53ea1025ef23216a70cd207ad58ec9ae51e",
+        "image_path": "synthetic/images/train/ref_syn_train_dashed_multicolor_v03.png",
+        "parameter_family": "dashed_multicolor__parameter_set_v03",
+        "sample_id": "ref_syn_train_dashed_multicolor_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dashed_multicolor_v03.json",
+        "sample_sha256": "1ca1500c024d43bc0ae5e1ad345d984fefc42143fda874e3c18c106420f5430d",
+        "scenario": "dashed_multicolor",
+        "scenario_family": "style_and_scale",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dashed",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 59073,
+          "overlap_pixels": 78
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dotted",
+          "log_axis",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "0b542e9ae4a51510ae6cb84c8cc8f9d131ff963b0966438dc87fee4d36a9305e",
+        "image_path": "synthetic/images/train/ref_syn_train_dotted_log_axis_v01.png",
+        "parameter_family": "dotted_log_axis__parameter_set_v01",
+        "sample_id": "ref_syn_train_dotted_log_axis_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dotted_log_axis_v01.json",
+        "sample_sha256": "0f495255071116adbbd8e9fc2b75ba4d8c62e8960b8067c5e2cb267b95041f64",
+        "scenario": "dotted_log_axis",
+        "scenario_family": "style_and_scale",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dotted",
+            "log_axis",
+            "long_curve"
+          ],
+          "output_bytes": 44962,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "broken_curve",
+          "dotted",
+          "log_axis",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "71589f7f257539191b0a4314d740f2de8cb3a80ec7a778946138ff84364c8ce1",
+        "image_path": "synthetic/images/train/ref_syn_train_dotted_log_axis_v02.png",
+        "parameter_family": "dotted_log_axis__parameter_set_v02",
+        "sample_id": "ref_syn_train_dotted_log_axis_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dotted_log_axis_v02.json",
+        "sample_sha256": "ca48282de7a33814dcaceaedf80499b2be8e05c3b0520a35c2ec636843a25882",
+        "scenario": "dotted_log_axis",
+        "scenario_family": "style_and_scale",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "broken_curve",
+            "dotted",
+            "log_axis",
+            "long_curve"
+          ],
+          "output_bytes": 34047,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "broken_curve",
+          "dotted",
+          "log_axis",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "436341520b7d9d0af306eca693578ace68716e03cb501ac89f5033ef329ad2c7",
+        "image_path": "synthetic/images/train/ref_syn_train_dotted_log_axis_v03.png",
+        "parameter_family": "dotted_log_axis__parameter_set_v03",
+        "sample_id": "ref_syn_train_dotted_log_axis_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dotted_log_axis_v03.json",
+        "sample_sha256": "cc090330647d6cb52fbe93d40ea88bcfc3213518e56f5f4d5af4c5d3a9b24081",
+        "scenario": "dotted_log_axis",
+        "scenario_family": "style_and_scale",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "broken_curve",
+            "dotted",
+            "log_axis",
+            "long_curve"
+          ],
+          "output_bytes": 32228,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "dark_background",
+          "long_curve",
+          "thick_lines"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "bbcbad53679b5f909dc4c8506c2679845ab7ff83610b78155c13b629652351b1",
+        "image_path": "synthetic/images/train/ref_syn_train_dark_background_thick_lines_v01.png",
+        "parameter_family": "dark_background_thick_lines__parameter_set_v01",
+        "sample_id": "ref_syn_train_dark_background_thick_lines_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dark_background_thick_lines_v01.json",
+        "sample_sha256": "c8b705d0b61a798a369b49f54097c123cc0cb55cee2c43c0180f51b06af0f56b",
+        "scenario": "dark_background_thick_lines",
+        "scenario_family": "appearance",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "dark_background",
+            "long_curve",
+            "thick_lines"
+          ],
+          "output_bytes": 36091,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "crossing",
+          "dark_background",
+          "dense_legend",
+          "long_curve",
+          "thick_lines"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "70ba24cc3268d3c39154edf41443eced336ea46e8f6060cf27c9ace9f5d9072b",
+        "image_path": "synthetic/images/train/ref_syn_train_dark_background_thick_lines_v02.png",
+        "parameter_family": "dark_background_thick_lines__parameter_set_v02",
+        "sample_id": "ref_syn_train_dark_background_thick_lines_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dark_background_thick_lines_v02.json",
+        "sample_sha256": "06c0a2c5178c68623db542ffac51f7a141ab8482f60d37ad7e0afd31c01f083b",
+        "scenario": "dark_background_thick_lines",
+        "scenario_family": "appearance",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "crossing",
+            "dark_background",
+            "dense_legend",
+            "long_curve",
+            "thick_lines"
+          ],
+          "output_bytes": 66347,
+          "overlap_pixels": 861
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "crossing",
+          "dark_background",
+          "long_curve",
+          "thick_lines"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "0c6ec0e3785e7ae3c0e783970544e68b2e6841a3fbce9e2bdaf28dd82395aa84",
+        "image_path": "synthetic/images/train/ref_syn_train_dark_background_thick_lines_v03.png",
+        "parameter_family": "dark_background_thick_lines__parameter_set_v03",
+        "sample_id": "ref_syn_train_dark_background_thick_lines_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_dark_background_thick_lines_v03.json",
+        "sample_sha256": "3b7ee43a654458ceb13985eb4db8cde26bdf637162d426ba49fa9f12949bc399",
+        "scenario": "dark_background_thick_lines",
+        "scenario_family": "appearance",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "crossing",
+            "dark_background",
+            "long_curve",
+            "thick_lines"
+          ],
+          "output_bytes": 49958,
+          "overlap_pixels": 469
+        }
+      },
+      {
+        "curve_count": 1,
+        "difficulty_tags": [
+          "long_curve",
+          "low_resolution"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "85e992a080c54c522c0c223a173617f7798a32e6aac68789f4c5a82955b79ec2",
+        "image_path": "synthetic/images/train/ref_syn_train_low_resolution_v01.png",
+        "parameter_family": "low_resolution__parameter_set_v01",
+        "sample_id": "ref_syn_train_low_resolution_v01",
+        "sample_path": "synthetic/samples/train/ref_syn_train_low_resolution_v01.json",
+        "sample_sha256": "6cab1afbe97c2750f653026bce3f263f00884c29eeb017ad3622c7784a4ef47c",
+        "scenario": "low_resolution",
+        "scenario_family": "appearance",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 1,
+          "difficulty_tags": [
+            "long_curve",
+            "low_resolution"
+          ],
+          "output_bytes": 8539,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "long_curve",
+          "low_resolution"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "72ad88ba82c4b9c1ca34bb6d5f51ff5212bc501b1b774da8a098eff50c9ef562",
+        "image_path": "synthetic/images/train/ref_syn_train_low_resolution_v02.png",
+        "parameter_family": "low_resolution__parameter_set_v02",
+        "sample_id": "ref_syn_train_low_resolution_v02",
+        "sample_path": "synthetic/samples/train/ref_syn_train_low_resolution_v02.json",
+        "sample_sha256": "be2041e75d2e749be51211052cae1a08e2599123255c127779c664e43f92e279",
+        "scenario": "low_resolution",
+        "scenario_family": "appearance",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "long_curve",
+            "low_resolution"
+          ],
+          "output_bytes": 17274,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "crossing",
+          "long_curve",
+          "low_resolution"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "c97dec15ad235419391f532b1c59853b1804a6a7edbc4b8459dde491afc344ee",
+        "image_path": "synthetic/images/train/ref_syn_train_low_resolution_v03.png",
+        "parameter_family": "low_resolution__parameter_set_v03",
+        "sample_id": "ref_syn_train_low_resolution_v03",
+        "sample_path": "synthetic/samples/train/ref_syn_train_low_resolution_v03.json",
+        "sample_sha256": "b482f3b375fc907a9b9a90f61c1a22bef4e23d0458418822f9fc5114b7385856",
+        "scenario": "low_resolution",
+        "scenario_family": "appearance",
+        "split": "train",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "crossing",
+            "long_curve",
+            "low_resolution"
+          ],
+          "output_bytes": 20274,
+          "overlap_pixels": 2
+        }
+      },
+      {
+        "curve_count": 3,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "long_curve",
+          "long_occlusion",
+          "occluded"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "ce4f2c6bad65b92035abbd8058c600bd4aff04d12b499d198bff0b7433486e1c",
+        "image_path": "synthetic/images/validation/ref_syn_validation_long_occlusion_v01.png",
+        "parameter_family": "long_occlusion__parameter_set_v01",
+        "sample_id": "ref_syn_validation_long_occlusion_v01",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_long_occlusion_v01.json",
+        "sample_sha256": "1094941bed630b10e52d8a5ff4c5fff2a54fbd563bd3e1819eae5bc530251310",
+        "scenario": "long_occlusion",
+        "scenario_family": "occlusion_breaks",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 3,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "long_curve",
+            "long_occlusion",
+            "occluded"
+          ],
+          "output_bytes": 49403,
+          "overlap_pixels": 54
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dense_legend",
+          "long_curve",
+          "long_occlusion",
+          "occluded"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "14a1034b6cb0c69154b64f98606d4c0c2ea9004dcf93bd22a39f935ed6efc47d",
+        "image_path": "synthetic/images/validation/ref_syn_validation_long_occlusion_v02.png",
+        "parameter_family": "long_occlusion__parameter_set_v02",
+        "sample_id": "ref_syn_validation_long_occlusion_v02",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_long_occlusion_v02.json",
+        "sample_sha256": "b7d4083535f8bff3f5d01cf0538ef5c409fef179b076cf488ba303319a1ca188",
+        "scenario": "long_occlusion",
+        "scenario_family": "occlusion_breaks",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dense_legend",
+            "long_curve",
+            "long_occlusion",
+            "occluded"
+          ],
+          "output_bytes": 58013,
+          "overlap_pixels": 81
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dense_legend",
+          "long_curve",
+          "long_occlusion",
+          "occluded"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "f2d58c5c7d08fcecb908be229d1f1737fb4d828816a98d84cd6c90d5cd294134",
+        "image_path": "synthetic/images/validation/ref_syn_validation_long_occlusion_v03.png",
+        "parameter_family": "long_occlusion__parameter_set_v03",
+        "sample_id": "ref_syn_validation_long_occlusion_v03",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_long_occlusion_v03.json",
+        "sample_sha256": "b0115a89345bf1d8817a79ee696317015b308c84d31b22ae9866baba5a7e84a0",
+        "scenario": "long_occlusion",
+        "scenario_family": "occlusion_breaks",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dense_legend",
+            "long_curve",
+            "long_occlusion",
+            "occluded"
+          ],
+          "output_bytes": 70435,
+          "overlap_pixels": 56
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "broken_curve",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "1f2ba21ff1c11e6dbf49baba95118557250094e4a99482bc8f02e873ff5b096c",
+        "image_path": "synthetic/images/validation/ref_syn_validation_short_breaks_v01.png",
+        "parameter_family": "short_breaks__parameter_set_v01",
+        "sample_id": "ref_syn_validation_short_breaks_v01",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_short_breaks_v01.json",
+        "sample_sha256": "bb3d8cf8317a122bff4b96fe28efd1a2e1409b6477ba3ac703ddd09bde0b9963",
+        "scenario": "short_breaks",
+        "scenario_family": "occlusion_breaks",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "broken_curve",
+            "long_curve"
+          ],
+          "output_bytes": 35226,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "9e77577913a77d0d32fedf9152434fa52472f46b308d1d2cb55edad190c4033d",
+        "image_path": "synthetic/images/validation/ref_syn_validation_short_breaks_v02.png",
+        "parameter_family": "short_breaks__parameter_set_v02",
+        "sample_id": "ref_syn_validation_short_breaks_v02",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_short_breaks_v02.json",
+        "sample_sha256": "588037da24cf002a66243c5740d284e08e965a810d5f322d9ffe46285e20bd20",
+        "scenario": "short_breaks",
+        "scenario_family": "occlusion_breaks",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 60757,
+          "overlap_pixels": 86
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "broken_curve",
+          "crossing",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "40cdd0cf4c80afbf30cf4e1d3f0dd7f84274581d55653c2ba31be1e231988a43",
+        "image_path": "synthetic/images/validation/ref_syn_validation_short_breaks_v03.png",
+        "parameter_family": "short_breaks__parameter_set_v03",
+        "sample_id": "ref_syn_validation_short_breaks_v03",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_short_breaks_v03.json",
+        "sample_sha256": "d87f320a16393ec7a2904a2316e9a68541563cbf92fb571898ee360033b80356",
+        "scenario": "short_breaks",
+        "scenario_family": "occlusion_breaks",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "broken_curve",
+            "crossing",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 62347,
+          "overlap_pixels": 233
+        }
+      },
+      {
+        "curve_count": 6,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "25686cff5163ed4cd6b9eddcefb6ee879ea6a3e062fdb359f812cbedd85b4cce",
+        "image_path": "synthetic/images/validation/ref_syn_validation_dense_legend_v01.png",
+        "parameter_family": "dense_legend__parameter_set_v01",
+        "sample_id": "ref_syn_validation_dense_legend_v01",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_dense_legend_v01.json",
+        "sample_sha256": "da2b8324c96b16ddafd73ce0a6ed93d66623415358a36911e564f664d19edbc2",
+        "scenario": "dense_legend",
+        "scenario_family": "dense_legend_noise",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 6,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "long_curve"
+          ],
+          "output_bytes": 99883,
+          "overlap_pixels": 445
+        }
+      },
+      {
+        "curve_count": 7,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "f4b2c3f45f8d80d5212626e1bd1fd8f83b2908f215346bcee03a0731e9833662",
+        "image_path": "synthetic/images/validation/ref_syn_validation_dense_legend_v02.png",
+        "parameter_family": "dense_legend__parameter_set_v02",
+        "sample_id": "ref_syn_validation_dense_legend_v02",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_dense_legend_v02.json",
+        "sample_sha256": "c2a60f3392c7ba37ccee42ea4d5722de1081d01c5a3c9290e3f04afe7bf3fa2b",
+        "scenario": "dense_legend",
+        "scenario_family": "dense_legend_noise",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 7,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 86744,
+          "overlap_pixels": 435
+        }
+      },
+      {
+        "curve_count": 7,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "6beb849e1aa56ba959ba4686509f3e53336715bd4172fb65bebebfe619b12158",
+        "image_path": "synthetic/images/validation/ref_syn_validation_dense_legend_v03.png",
+        "parameter_family": "dense_legend__parameter_set_v03",
+        "sample_id": "ref_syn_validation_dense_legend_v03",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_dense_legend_v03.json",
+        "sample_sha256": "44549542598c2f3b1b96b0a079680dd19d9da329346c2b420fef097e1efdd2a2",
+        "scenario": "dense_legend",
+        "scenario_family": "dense_legend_noise",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 7,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 106561,
+          "overlap_pixels": 512
+        }
+      },
+      {
+        "curve_count": 6,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "high_noise",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "4be43c015b60d1ef632646785ff67d7b85c720c1d34fa8e241258919286b4798",
+        "image_path": "synthetic/images/validation/ref_syn_validation_noisy_crowded_v01.png",
+        "parameter_family": "noisy_crowded__parameter_set_v01",
+        "sample_id": "ref_syn_validation_noisy_crowded_v01",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_noisy_crowded_v01.json",
+        "sample_sha256": "2041fa04d8d6c8226fcbe18b4ef683209c6075fbb5d34584fcb942647e37213d",
+        "scenario": "noisy_crowded",
+        "scenario_family": "dense_legend_noise",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 6,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "high_noise",
+            "long_curve"
+          ],
+          "output_bytes": 84428,
+          "overlap_pixels": 592
+        }
+      },
+      {
+        "curve_count": 8,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "high_noise",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "7af191afa1ab46a6c80b6cb9837a70beb512ec2e590ad94d046d599bd8412155",
+        "image_path": "synthetic/images/validation/ref_syn_validation_noisy_crowded_v02.png",
+        "parameter_family": "noisy_crowded__parameter_set_v02",
+        "sample_id": "ref_syn_validation_noisy_crowded_v02",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_noisy_crowded_v02.json",
+        "sample_sha256": "380e97ed538ad335d6240058ff3f53c2641aaf86a26205742805258dbb53d789",
+        "scenario": "noisy_crowded",
+        "scenario_family": "dense_legend_noise",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 8,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "high_noise",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 109222,
+          "overlap_pixels": 838
+        }
+      },
+      {
+        "curve_count": 7,
+        "difficulty_tags": [
+          "crossing",
+          "crowded",
+          "dense_legend",
+          "high_noise",
+          "long_curve",
+          "same_color"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "cb70bfee87233da682cecad018237325f0fa70f830201ea4b07df213ac69f077",
+        "image_path": "synthetic/images/validation/ref_syn_validation_noisy_crowded_v03.png",
+        "parameter_family": "noisy_crowded__parameter_set_v03",
+        "sample_id": "ref_syn_validation_noisy_crowded_v03",
+        "sample_path": "synthetic/samples/validation/ref_syn_validation_noisy_crowded_v03.json",
+        "sample_sha256": "e1e354c2a88a78146350a4e66e172aab29302608eba7dce76374d3326827d0c1",
+        "scenario": "noisy_crowded",
+        "scenario_family": "dense_legend_noise",
+        "split": "validation",
+        "validation_stats": {
+          "curve_count": 7,
+          "difficulty_tags": [
+            "crossing",
+            "crowded",
+            "dense_legend",
+            "high_noise",
+            "long_curve",
+            "same_color"
+          ],
+          "output_bytes": 108150,
+          "overlap_pixels": 1092
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "multi_panel"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "57a042a659301f2ecd7dab418d5691cb5b54d95c75cbd7559281bb2b4ffe091d",
+        "image_path": "synthetic/images/test/ref_syn_test_multi_panel_v01.png",
+        "parameter_family": "multi_panel__parameter_set_v01",
+        "sample_id": "ref_syn_test_multi_panel_v01",
+        "sample_path": "synthetic/samples/test/ref_syn_test_multi_panel_v01.json",
+        "sample_sha256": "997d2f451f0ec6af44e0ad9549ac71f6eb3b65b066cefbedd5bea5ed3f5e8757",
+        "scenario": "multi_panel",
+        "scenario_family": "multi_panel_layout",
+        "split": "test",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "multi_panel"
+          ],
+          "output_bytes": 77307,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "multi_panel"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "6b7ce10d71f7f33a17221d4b9b30362edcd98176e72e4becdbef4c9eabcbde79",
+        "image_path": "synthetic/images/test/ref_syn_test_multi_panel_v02.png",
+        "parameter_family": "multi_panel__parameter_set_v02",
+        "sample_id": "ref_syn_test_multi_panel_v02",
+        "sample_path": "synthetic/samples/test/ref_syn_test_multi_panel_v02.json",
+        "sample_sha256": "a790166d581eb8251d04a6b8152c87c9871da5457a4b1dbc80f82d3511dbc7ec",
+        "scenario": "multi_panel",
+        "scenario_family": "multi_panel_layout",
+        "split": "test",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "multi_panel"
+          ],
+          "output_bytes": 67213,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 4,
+        "difficulty_tags": [
+          "multi_panel"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "8e68b7ae5c8852be8c8ffd489bf6c79bbfefd0020a0118c24f85f40d3370e54d",
+        "image_path": "synthetic/images/test/ref_syn_test_multi_panel_v03.png",
+        "parameter_family": "multi_panel__parameter_set_v03",
+        "sample_id": "ref_syn_test_multi_panel_v03",
+        "sample_path": "synthetic/samples/test/ref_syn_test_multi_panel_v03.json",
+        "sample_sha256": "fda4bc88d4460aca6863a510faf5ff242c2a14be73bb67bbc0c694c19102098c",
+        "scenario": "multi_panel",
+        "scenario_family": "multi_panel_layout",
+        "split": "test",
+        "validation_stats": {
+          "curve_count": 4,
+          "difficulty_tags": [
+            "multi_panel"
+          ],
+          "output_bytes": 68631,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "anomalous_chart",
+          "high_noise",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "66b84b3eae49034d3301633c8b2f0f809be5a4f097448b652ee3ab378b4e9634",
+        "image_path": "synthetic/images/test/ref_syn_test_anomalous_chart_v01.png",
+        "parameter_family": "anomalous_chart__parameter_set_v01",
+        "sample_id": "ref_syn_test_anomalous_chart_v01",
+        "sample_path": "synthetic/samples/test/ref_syn_test_anomalous_chart_v01.json",
+        "sample_sha256": "4907a28a2171b7f2ac7790852be046bd0011c886b6485b9eb91f78239dcfabe6",
+        "scenario": "anomalous_chart",
+        "scenario_family": "malformed_chart",
+        "split": "test",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "anomalous_chart",
+            "high_noise",
+            "long_curve"
+          ],
+          "output_bytes": 36010,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "anomalous_chart",
+          "high_noise",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "ca4702482a68c8dd8f1a6efa1fb575ecd8a3d31798710c8ae434100289c74bd4",
+        "image_path": "synthetic/images/test/ref_syn_test_anomalous_chart_v02.png",
+        "parameter_family": "anomalous_chart__parameter_set_v02",
+        "sample_id": "ref_syn_test_anomalous_chart_v02",
+        "sample_path": "synthetic/samples/test/ref_syn_test_anomalous_chart_v02.json",
+        "sample_sha256": "6b662b066942b1c90b93a43d327fc07a69d8cf40067abcfd6c04c660225a7240",
+        "scenario": "anomalous_chart",
+        "scenario_family": "malformed_chart",
+        "split": "test",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "anomalous_chart",
+            "high_noise",
+            "long_curve"
+          ],
+          "output_bytes": 36109,
+          "overlap_pixels": 0
+        }
+      },
+      {
+        "curve_count": 2,
+        "difficulty_tags": [
+          "anomalous_chart",
+          "high_noise",
+          "long_curve"
+        ],
+        "historical_holdout_reused": false,
+        "image_hash": "b92dc6f2b1b79bc87cf95583395bd7f68a94ac3673e4bc88f3f52babf495c782",
+        "image_path": "synthetic/images/test/ref_syn_test_anomalous_chart_v03.png",
+        "parameter_family": "anomalous_chart__parameter_set_v03",
+        "sample_id": "ref_syn_test_anomalous_chart_v03",
+        "sample_path": "synthetic/samples/test/ref_syn_test_anomalous_chart_v03.json",
+        "sample_sha256": "03c76b5c0b1fc48e0a7c629a54f523d9fed5154f25cb89a608edb1504ab88418",
+        "scenario": "anomalous_chart",
+        "scenario_family": "malformed_chart",
+        "split": "test",
+        "validation_stats": {
+          "curve_count": 2,
+          "difficulty_tags": [
+            "anomalous_chart",
+            "high_noise",
+            "long_curve"
+          ],
+          "output_bytes": 38595,
+          "overlap_pixels": 0
+        }
+      }
+    ],
+    "scenario_count": 15,
+    "scenario_counts": {
+      "anomalous_chart": 3,
+      "close_parallel_curves": 3,
+      "dark_background_thick_lines": 3,
+      "dashed_multicolor": 3,
+      "dense_legend": 3,
+      "dotted_log_axis": 3,
+      "long_occlusion": 3,
+      "low_resolution": 3,
+      "multi_curve_linear": 3,
+      "multi_panel": 3,
+      "noisy_crowded": 3,
+      "same_color_crossing": 3,
+      "semi_transparent_overlap": 3,
+      "short_breaks": 3,
+      "single_curve_linear": 3
+    },
+    "scenario_family_count": 9,
+    "scenario_family_counts": {
+      "appearance": 6,
+      "dense_legend_noise": 6,
+      "malformed_chart": 3,
+      "multi_curve": 3,
+      "multi_panel_layout": 3,
+      "occlusion_breaks": 6,
+      "overlap_crossing": 9,
+      "single_curve": 3,
+      "style_and_scale": 6
+    },
+    "scenario_family_to_split": {
+      "appearance": "train",
+      "dense_legend_noise": "validation",
+      "malformed_chart": "test",
+      "multi_curve": "train",
+      "multi_panel_layout": "test",
+      "occlusion_breaks": "validation",
+      "overlap_crossing": "train",
+      "single_curve": "train",
+      "style_and_scale": "train"
+    },
+    "scenario_to_split": {
+      "anomalous_chart": "test",
+      "close_parallel_curves": "train",
+      "dark_background_thick_lines": "train",
+      "dashed_multicolor": "train",
+      "dense_legend": "validation",
+      "dotted_log_axis": "train",
+      "long_occlusion": "validation",
+      "low_resolution": "train",
+      "multi_curve_linear": "train",
+      "multi_panel": "test",
+      "noisy_crowded": "validation",
+      "same_color_crossing": "train",
+      "semi_transparent_overlap": "train",
+      "short_breaks": "validation",
+      "single_curve_linear": "train"
+    },
+    "schema_version": "mat-ai/wp9-synthetic-reference-manifest/v1",
+    "split_counts": {
+      "test": 6,
+      "train": 27,
+      "validation": 12
+    },
+    "status": "frozen",
+    "truth_origin": "generator_truth",
+    "validation": {
+      "errors": [],
+      "ok": true,
+      "parameter_family_count": 45,
+      "sample_count": 45,
+      "scenario_count": 15,
+      "scenario_family_count": 9,
+      "scenario_family_to_splits": {
+        "appearance": [
+          "train"
+        ],
+        "dense_legend_noise": [
+          "validation"
+        ],
+        "malformed_chart": [
+          "test"
+        ],
+        "multi_curve": [
+          "train"
+        ],
+        "multi_panel_layout": [
+          "test"
+        ],
+        "occlusion_breaks": [
+          "validation"
+        ],
+        "overlap_crossing": [
+          "train"
+        ],
+        "single_curve": [
+          "train"
+        ],
+        "style_and_scale": [
+          "train"
+        ]
+      },
+      "scenario_to_splits": {
+        "anomalous_chart": [
+          "test"
+        ],
+        "close_parallel_curves": [
+          "train"
+        ],
+        "dark_background_thick_lines": [
+          "train"
+        ],
+        "dashed_multicolor": [
+          "train"
+        ],
+        "dense_legend": [
+          "validation"
+        ],
+        "dotted_log_axis": [
+          "train"
+        ],
+        "long_occlusion": [
+          "validation"
+        ],
+        "low_resolution": [
+          "train"
+        ],
+        "multi_curve_linear": [
+          "train"
+        ],
+        "multi_panel": [
+          "test"
+        ],
+        "noisy_crowded": [
+          "validation"
+        ],
+        "same_color_crossing": [
+          "train"
+        ],
+        "semi_transparent_overlap": [
+          "train"
+        ],
+        "short_breaks": [
+          "validation"
+        ],
+        "single_curve_linear": [
+          "train"
+        ]
+      }
+    },
+    "variants_per_scenario": 3
+  }
+}

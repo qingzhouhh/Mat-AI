@@ -1,0 +1,142 @@
+{
+  "files": [
+    {
+      "bytes": 54215,
+      "name": "WP9_0_HISTORICAL_AUDIT.json",
+      "sha256": "6e99f7b2d03f3d324afa656a4db1333f32810392bcdf2a6276c3c32176288ac4"
+    },
+    {
+      "bytes": 4082,
+      "name": "WP9_0_HISTORICAL_AUDIT.md",
+      "sha256": "cd6877536a4f0497e3b02bf2ae9485fcc8eee7c5cc5510b80abd442aa5e9d356"
+    },
+    {
+      "bytes": 1376,
+      "name": "WP9_AGENT_QUALITY_CONTRACT_SPEC.md",
+      "sha256": "d86a683033a2a4fbdfca091582d47da27ebe89500556f465b086ff072063ab6e"
+    },
+    {
+      "bytes": 1924,
+      "name": "WP9_ANNOTATION_PROTOCOL.md",
+      "sha256": "5dfc70ac8d13ecd0b2558336b4fea081c8c29fcc4b4013d000b83131622a379d"
+    },
+    {
+      "bytes": 1995,
+      "name": "WP9_BENCHMARK_CONTRACT.md",
+      "sha256": "46bb2a44f9260192dafab96d4603923693dc438fe68829bba5f7c5fffcde5f21"
+    },
+    {
+      "bytes": 538,
+      "name": "WP9_BENCHMARK_REPORT.md",
+      "sha256": "d81f10bc11dab8f8c2e144c5fa86e3428831e8963ae20946b6489e95191f2026"
+    },
+    {
+      "bytes": 1242,
+      "name": "WP9_ERROR_PROPAGATION_REPORT.md",
+      "sha256": "eb9e0edc86f601ef57abc7ecde44634a14febef356bc4c37bb6e28afc638b5ea"
+    },
+    {
+      "bytes": 1334,
+      "name": "WP9_GOLD_DATASET_MANIFEST.json",
+      "sha256": "45c3f526620c49b66b9a093b092b6a490657414d59dcebc5ba2d5b2bf83fd272"
+    },
+    {
+      "bytes": 1694,
+      "name": "WP9_GOLD_DATASET_SPEC.md",
+      "sha256": "143e289c7639bf91eb55493eb66752d847d91b823f363c3e8513e278c7666788"
+    },
+    {
+      "bytes": 2153,
+      "name": "WP9_PRE_G7_READINESS.json",
+      "sha256": "74145029ea3f2a7f2213066aae4c8fdc363a8391918c34eda19604fe36aa2be5"
+    },
+    {
+      "bytes": 2099,
+      "name": "WP9_SCIENTIFIC_VALIDATION_REPORT.md",
+      "sha256": "9f3532d4256178719d41ee11d4ac7f0dc9e4e6043a03f5d7ff0b1816356abff1"
+    },
+    {
+      "bytes": 4303,
+      "name": "WP9_TOOL_QUALITY_SCHEMA.json",
+      "sha256": "7ec09ec8a9139feae06f144d73acbc5489af357b11b997925f6891e00fa6aa18"
+    },
+    {
+      "bytes": 3720,
+      "name": "wp9_annotation_protocol.json",
+      "sha256": "b3711eecd7158c0e9f3c846c40e0e13a3620258674ca437a7688e7baf5d2a5e0"
+    },
+    {
+      "bytes": 2889,
+      "name": "wp9_gold_dataset_spec.json",
+      "sha256": "19552344fddf32ded70b3fd80644c0f6f999310fa6fbee69ec0c5aaba7853245"
+    },
+    {
+      "bytes": 4705,
+      "name": "wp9_metrics_contract.json",
+      "sha256": "bc8430e458be8a4d906af2ba2aaa90ef0b92da2fea154cd0d8aec52f5b9d7aba"
+    }
+  ],
+  "generated_at": "2026-12-29T09:59:22+00:00",
+  "git": {
+    "branch": "main",
+    "changed_entry_count": 286,
+    "dirty": true,
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "staged_count": 1,
+    "unstaged_count": 60,
+    "untracked_count": 225
+  },
+  "key_code_and_config_files": [
+    {
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/scientific_validation.py",
+      "sha256": "c2ecd4665490abf7330fbf0e2eb7b16e059435203f5648a57574ed3cb635aa0b"
+    },
+    {
+      "exists": true,
+      "path": "scripts/run_wp9_pre_g7_audit.py",
+      "sha256": "f3b607cf450bd3f504c15830135a3bdf72443041e22790d338055eddf637b1fa"
+    },
+    {
+      "exists": true,
+      "path": "configs/scientific_validation/annotation_protocol.v1.json",
+      "sha256": "00c9edb49faee855e54545abddfb4642351eba9a1a6a98b2c045c92b61f1f529"
+    },
+    {
+      "exists": true,
+      "path": "configs/scientific_validation/metrics.v1.json",
+      "sha256": "dbf58b85414f5706bdf2152a13190e36c31cd5fdf5d0993c08bf361a5063fc62"
+    },
+    {
+      "exists": true,
+      "path": "configs/scientific_validation/gold_dataset.v1.json",
+      "sha256": "2362f3f914e6cf091b25f8aae0acee78acbd5e9026a5de2911c4a6d4a8c14fb4"
+    },
+    {
+      "exists": true,
+      "path": "configs/scientific_validation/tool_quality.schema.v1.json",
+      "sha256": "d7bfc01f686ff5756cf7f9a88e1b742168dadd043a388522d79935dcc7d7f86f"
+    },
+    {
+      "exists": true,
+      "path": "agent/quality_contract.py",
+      "sha256": "7eb841909bd57d29267ac7e2c00fa4e7bebd7743958d61f8a1cbf385954be6d9"
+    },
+    {
+      "exists": true,
+      "path": "agent/tests/test_wp9_scientific_validation.py",
+      "sha256": "7086b9e68bfdf658d50907875603db522475eecb8fdd6c1b085d7a24c5fe7c3d"
+    }
+  ],
+  "safety": {
+    "dependencies_installed_or_modified": false,
+    "formal_release_manifest_created": false,
+    "git_mutated": false,
+    "gold_dataset_created": false,
+    "matcurvs_holdout_executed": false,
+    "models_downloaded_or_modified": false,
+    "production_database_modified": false,
+    "services_started_or_restarted": false
+  },
+  "schema_version": "mat-ai/wp9-pre-g7-artifact-manifest/v1"
+}

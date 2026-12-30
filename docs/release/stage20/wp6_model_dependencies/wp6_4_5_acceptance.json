@@ -1,0 +1,116 @@
+{
+  "artifact_sha256": {
+    "asset_integrity": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+      "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+    },
+    "bootstrap_audit": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_bootstrap_audit.json",
+      "sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc"
+    },
+    "environment_audit_markdown": {
+      "path": "docs/release/stage20/WP6_4_5_ENVIRONMENT_AUDIT.md",
+      "sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e"
+    },
+    "environment_inventory_round1": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    "environment_inventory_round2": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round2.json",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    "inventory_diff": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_inventory_diff.json",
+      "sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce"
+    },
+    "lockfile_audit": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+      "sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c"
+    }
+  },
+  "audit_completed": true,
+  "audit_mode": "read_only_existing_environment",
+  "boundaries": {
+    "clean_rebuild_performed": false,
+    "clean_rebuild_verified": false,
+    "cuda_inference_rechecked": false,
+    "database_modified": false,
+    "dependencies_downloaded": false,
+    "dependencies_installed": false,
+    "git_mutated": false,
+    "gpu_integrity_reverified": false,
+    "gpu_stress_test_executed": false,
+    "matcurvs_holdout_executed": false,
+    "model_weights_modified": false,
+    "models_downloaded": false,
+    "production_config_modified": false,
+    "production_service_modified": false,
+    "project_environment_created": false,
+    "project_environment_deleted": false,
+    "training_started": false
+  },
+  "checks": {
+    "agent_cuda_environment_runtime_closure_matches_lock": false,
+    "all_existing_python_versions_match_target": true,
+    "bootstrap_plan_verified": true,
+    "existing_environments_inventoried": true,
+    "lockfiles_valid": true,
+    "paddleocr_environment_runtime_closure_matches_lock": true,
+    "plottracer_environment_runtime_closure_matches_lock": true,
+    "runtime_asset_integrity_verified": true,
+    "two_readonly_inventory_rounds_match": true
+  },
+  "clean_rebuild_verified": false,
+  "deferred_checks": [
+    "gpu_memory_integrity_reverification",
+    "cuda_inference_reverification",
+    "llama_server_gpu_startup",
+    "clean_environment_rebuild"
+  ],
+  "failed_checks": [
+    "agent_cuda_environment_runtime_closure_matches_lock"
+  ],
+  "generated_at": "2026-12-28T23:00:56+00:00",
+  "gpu": {
+    "cuda_inference_rechecked": false,
+    "cuda_version": "12.4",
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "driver_version": "595.71.05",
+    "gpu_integrity_reverified": false,
+    "gpu_stress_test_executed": false,
+    "memory_total": "24576 MiB",
+    "torch_locked_version": "2.5.1+cu124"
+  },
+  "gpu_integrity_reverified": false,
+  "ok": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.4.5-acceptance/v1",
+  "status": "partially_verified",
+  "status_reason": "现成 Agent CUDA 环境与最终锁文件的运行时闭包不一致；按只读规则，本轮未修改该环境。",
+  "step": "6.4.5",
+  "summary": {
+    "agent_cpu_existing_environment_available": false,
+    "bootstrap_audit_ok": true,
+    "critical_environment_difference_count": 1,
+    "existing_environment_count": 3,
+    "inventory_rounds_equal": true,
+    "lock_file_count": 4,
+    "lock_hash_count": 407,
+    "lock_package_count": 359,
+    "runtime_asset_integrity_ok": true,
+    "unresolved_environment_difference_count": 1
+  },
+  "unresolved_environment_differences": [
+    {
+      "actual": "3.7.1",
+      "category": "version_mismatch",
+      "expected": "3.0.2",
+      "origin_scope": "system_or_external",
+      "package": "sse-starlette",
+      "profile": "agent_cu124",
+      "recommendation": "在受控环境中使用锁定的精确版本；修正前不得宣称运行时闭包已验证。"
+    }
+  ],
+  "wp6_4_complete": false
+}

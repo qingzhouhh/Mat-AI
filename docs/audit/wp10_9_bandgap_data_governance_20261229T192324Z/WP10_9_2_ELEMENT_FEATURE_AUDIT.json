@@ -1,0 +1,211 @@
+{
+  "boundary": {
+    "model_configuration_modified": false,
+    "model_weights_modified": false,
+    "shared_featurize_modified": false,
+    "training_executed": false
+  },
+  "element_support_schema_file": "WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+  "feature_test_evidence": {
+    "all_checks_passed": true,
+    "checks": [
+      {
+        "check_id": "legacy_supported_formula_reproduces_exactly",
+        "formula": "TiO2",
+        "governed_vector": [
+          2.0,
+          3.0,
+          12.666666666666666,
+          6.599663291074444,
+          8.0,
+          22.0,
+          2.8066666666666666,
+          0.8956685895029601,
+          1.54,
+          3.44,
+          26.621666666666666
+        ],
+        "legacy_vector": [
+          2.0,
+          3.0,
+          12.666666666666666,
+          6.599663291074444,
+          8.0,
+          22.0,
+          2.8066666666666666,
+          0.8956685895029601,
+          1.54,
+          3.44,
+          26.621666666666666
+        ],
+        "passed": true
+      },
+      {
+        "check_id": "unsupported_element_fails_closed",
+        "formula": "Ac2O3",
+        "legacy_vector_for_reproduction_only": [
+          2.0,
+          5.0,
+          8.0,
+          0.0,
+          8.0,
+          8.0,
+          3.44,
+          0.0,
+          3.44,
+          3.44,
+          15.999
+        ],
+        "passed": true,
+        "status": "unsupported",
+        "unsupported_elements": [
+          "Ac"
+        ]
+      },
+      {
+        "check_id": "noble_gas_electronegativity_does_not_use_silent_default",
+        "formula": "Ne",
+        "legacy_silent_replacement_value": 2.0,
+        "legacy_vector_for_reproduction_only": [
+          1.0,
+          1.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          2.0,
+          0.0,
+          2.0,
+          2.0,
+          20.18
+        ],
+        "passed": true,
+        "status": "not_applicable"
+      },
+      {
+        "check_id": "status_vocabulary_distinguishes_governance_states",
+        "passed": true,
+        "statuses": [
+          "supported",
+          "unsupported",
+          "missing",
+          "not_applicable"
+        ]
+      },
+      {
+        "check_id": "atomic_radius_missing_is_explicit",
+        "contract": {
+          "in_current_11d_feature_vector": false,
+          "legacy_default_used": false,
+          "status": "missing"
+        },
+        "passed": true
+      }
+    ],
+    "generated_at": "2026-12-29T19:23:28+00:00",
+    "schema_version": "mat-ai/wp10.9.2-feature-test-evidence/v1",
+    "stage": "WP10.9.2"
+  },
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "governed_contract": {
+    "allowed_states": [
+      "supported",
+      "unsupported",
+      "missing",
+      "not_applicable"
+    ],
+    "default_mode": "fail_closed",
+    "element_information_removed": false,
+    "legacy_compatibility_mode": "preserved_only_for_historical_reproduction",
+    "noble_gases_electronegativity_not_applicable": true,
+    "physically_meaningful_default_substitution": false,
+    "unsupported_elements_fail_closed": true
+  },
+  "legacy_feature_contract": {
+    "atomic_radius_available": false,
+    "feature_names": [
+      "element_count",
+      "total_atoms",
+      "atomic_number_mean",
+      "atomic_number_std",
+      "atomic_number_min",
+      "atomic_number_max",
+      "electronegativity_mean",
+      "electronegativity_std",
+      "electronegativity_min",
+      "electronegativity_max",
+      "atomic_mass_mean"
+    ],
+    "feature_width": 11,
+    "implementation_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+    "missing_value_state_exposed_by_legacy_code": false,
+    "unsupported_element_behavior": "Unsupported symbols are omitted from z/EN/mass statistics but remain in element_count and total_atoms.",
+    "zero_electronegativity_replacement": 2.0
+  },
+  "observed_elements": {
+    "explicitly_unsupported_examples": [
+      "Ac",
+      "Np",
+      "Pa",
+      "Pu"
+    ],
+    "noble_gases": [
+      "Ar",
+      "He",
+      "Kr",
+      "Ne",
+      "Rn",
+      "Xe"
+    ],
+    "supported_count": 85,
+    "unsupported_count": 33
+  },
+  "schema_version": "mat-ai/wp10.9.2-element-feature-audit/v1",
+  "split_audits": {
+    "historical_test": {
+      "expanded_count": 3415,
+      "legacy_11d_eligible_row_count": 3388,
+      "noble_gas_element_row_counts": {
+        "He": 1,
+        "Xe": 12
+      },
+      "noble_gas_row_count": 13,
+      "non_applicable_electronegativity_element_row_counts": {
+        "He": 1
+      },
+      "non_applicable_electronegativity_row_count": 1,
+      "unsupported_element_row_counts": {
+        "Ac": 6,
+        "Np": 8,
+        "Pa": 10,
+        "Pu": 2
+      },
+      "unsupported_row_count": 26
+    },
+    "train": {
+      "expanded_count": 13658,
+      "legacy_11d_eligible_row_count": 13540,
+      "noble_gas_element_row_counts": {
+        "Ar": 1,
+        "Kr": 4,
+        "Ne": 1,
+        "Xe": 50
+      },
+      "noble_gas_row_count": 56,
+      "non_applicable_electronegativity_element_row_counts": {
+        "Ar": 1,
+        "Ne": 1
+      },
+      "non_applicable_electronegativity_row_count": 2,
+      "unsupported_element_row_counts": {
+        "Ac": 21,
+        "Np": 39,
+        "Pa": 37,
+        "Pu": 19
+      },
+      "unsupported_row_count": 116
+    }
+  },
+  "stage": "WP10.9.2",
+  "training_feature_domain_ready": false
+}

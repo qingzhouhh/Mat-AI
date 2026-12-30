@@ -1,0 +1,139 @@
+{
+  "schema_version": "mat-ai/wp10.8-bandgap-optimization-config/v1",
+  "stage": "WP10.8",
+  "scope": {
+    "objective": "Audit the frozen BandGap RF baseline, its split leakage, grouped errors, license lineage, and whether a new composition-only or structure-aware candidate can be trained fairly.",
+    "evaluation_role": "read_only_diagnostic_on_existing_test_split",
+    "is_new_holdout": false,
+    "training_authorized": false,
+    "new_model_must_not_overwrite_production": true
+  },
+  "source_integrity": {
+    "agent/featurize.py": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+    "data/datasets/bandgap_test.parquet": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+    "data/datasets/bandgap_train.parquet": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87",
+    "data/external/derived/stage9_3/materials_project_summary_index.sqlite": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+    "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+    "data/external/registry/stage9_2_3_external_dataset_registry.json": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6",
+    "data/reports/stage9_1/license_audit.json": "37fe10268125a707afc21f76dd6a80cafb9fc446c0bfbf3a6c017a69da568d50",
+    "data/reports/stage9_2_3/jarvis_audit_report.json": "9ad0ccab19072789e15bf5fecd5fd38c68b4c76f60b6b1701e5cefd5ce3f5e99",
+    "data/reports/stage9_2_3/materials_project_audit_report.json": "6cc7c28818ba1a2e921b0aca1756442a983d06d5de52da8b6dac951a5b078092",
+    "deploy/model_assets.manifest.json": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+    "model_services/bandgap.py": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430",
+    "models/band_gap_meta.json": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+    "models/band_gap_rf.pkl": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+    "scripts/train_bandgap.py": "e78fcbef7c1927fa26d568509f58c34b6ec1a277d1b8e702db7b25716a537a8e"
+  },
+  "paths": {
+    "train_data": "data/datasets/bandgap_train.parquet",
+    "test_data": "data/datasets/bandgap_test.parquet",
+    "model": "models/band_gap_rf.pkl",
+    "model_metadata": "models/band_gap_meta.json",
+    "model_manifest": "deploy/model_assets.manifest.json",
+    "local_license_audit": "data/reports/stage9_1/license_audit.json",
+    "external_registry": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+    "materials_project_audit": "data/reports/stage9_2_3/materials_project_audit_report.json",
+    "jarvis_audit": "data/reports/stage9_2_3/jarvis_audit_report.json",
+    "jarvis_archive": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip",
+    "materials_project_index": "data/external/derived/stage9_3/materials_project_summary_index.sqlite"
+  },
+  "model_asset": {
+    "asset_id": "band-gap-rf-model",
+    "metadata_asset_id": "band-gap-rf-metadata",
+    "expected_feature_count": 11
+  },
+  "evaluation_contract": {
+    "target_unit": "eV",
+    "declare_new_holdout": false,
+    "chemical_system_group_cv_folds": 5,
+    "minimum_chemical_system_group_size": 5,
+    "minimum_group_coverage_fraction_for_macro_claim": 0.5,
+    "minimum_element_group_rows": 100,
+    "top_error_count": 20,
+    "target_bins": [
+      {"id": "zero_gap", "minimum_exclusive": null, "maximum_inclusive": 0.0},
+      {"id": "gt0_le1", "minimum_exclusive": 0.0, "maximum_inclusive": 1.0},
+      {"id": "gt1_le2", "minimum_exclusive": 1.0, "maximum_inclusive": 2.0},
+      {"id": "gt2_le4", "minimum_exclusive": 2.0, "maximum_inclusive": 4.0},
+      {"id": "gt4", "minimum_exclusive": 4.0, "maximum_inclusive": null}
+    ],
+    "material_categories": [
+      "oxide_or_oxyanion",
+      "halide_containing",
+      "chalcogenide_nonoxide",
+      "pnictogen_containing",
+      "carbon_containing",
+      "no_common_anion"
+    ]
+  },
+  "candidate_models": [
+    {
+      "candidate_id": "existing_bandgap_random_forest",
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "required_modules": ["sklearn", "numpy"],
+      "role": "frozen_baseline_only",
+      "structure_required": false
+    },
+    {
+      "candidate_id": "composition_random_forest_retrain",
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "required_modules": ["sklearn", "numpy"],
+      "role": "controlled_candidate",
+      "structure_required": false
+    },
+    {
+      "candidate_id": "composition_xgboost",
+      "family": "XGBoostRegressor",
+      "feature_mode": "composition_only",
+      "required_modules": ["xgboost", "numpy"],
+      "role": "controlled_candidate",
+      "structure_required": false
+    },
+    {
+      "candidate_id": "composition_lightgbm",
+      "family": "LightGBMRegressor",
+      "feature_mode": "composition_only",
+      "required_modules": ["lightgbm", "numpy"],
+      "role": "optional_controlled_candidate",
+      "structure_required": false
+    },
+    {
+      "candidate_id": "crystal_graph_cnn",
+      "family": "CGCNN",
+      "feature_mode": "structure_aware",
+      "required_modules": ["torch", "torch_geometric"],
+      "role": "controlled_candidate",
+      "structure_required": true
+    },
+    {
+      "candidate_id": "crystal_graph_megnet",
+      "family": "MEGNet",
+      "feature_mode": "structure_aware",
+      "required_modules": ["torch", "torch_geometric"],
+      "role": "controlled_candidate",
+      "structure_required": true
+    }
+  ],
+  "training_gate": {
+    "require_source_license_verified": true,
+    "require_no_exact_formula_overlap": true,
+    "require_no_reduced_formula_overlap": true,
+    "require_no_chemical_system_overlap": true,
+    "require_finite_and_declared_target_domain": true,
+    "require_supported_element_coverage_or_abstention": true,
+    "require_reliable_structure_join_for_structure_model": true,
+    "require_explicit_training_authorization": true
+  },
+  "claim_boundaries": {
+    "new_holdout_claimed": false,
+    "structure_aware_model_trained": false,
+    "candidate_model_comparison_complete": false,
+    "model_improvement_verified": false,
+    "model_promotion_allowed": false,
+    "scientific_validation_complete": false,
+    "release_ready": false,
+    "wp10_9_started": false
+  }
+}

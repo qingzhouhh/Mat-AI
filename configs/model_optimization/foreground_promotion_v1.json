@@ -1,0 +1,63 @@
+{
+  "schema_version": "mat-ai/model-promotion-policy/v1",
+  "task": "foreground",
+  "description": "Foreground production promotion gate on the locked L1 Holdout split.",
+  "required_conditions": {
+    "coordinate_space": "pixel",
+    "scale": "native",
+    "mode": "not_applicable",
+    "min_seeds": 1
+  },
+  "required_settings": {
+    "cache": "cold",
+    "image_size": 640,
+    "threshold": 0.5,
+    "inference_head": "fused"
+  },
+  "primary_metrics": {
+    "iou": {
+      "direction": "maximize",
+      "min_gain": 0.02
+    }
+  },
+  "guard_metrics": {
+    "f1": {
+      "direction": "maximize",
+      "max_drop": 0.0
+    },
+    "thin_line_recall": {
+      "direction": "maximize",
+      "max_drop": 0.02
+    },
+    "background_false_positive": {
+      "direction": "minimize",
+      "max_drop": 0.005
+    }
+  },
+  "subset_guards": {
+    "crossing": {
+      "iou": {
+        "direction": "maximize",
+        "max_drop": 0.01
+      }
+    },
+    "crowded": {
+      "iou": {
+        "direction": "maximize",
+        "max_drop": 0.03
+      }
+    },
+    "long_curve": {
+      "iou": {
+        "direction": "maximize",
+        "max_drop": 0.0
+      }
+    }
+  },
+  "performance": {
+    "allowed_gpu_integrity": [
+      "passed"
+    ],
+    "max_cold_p95_ms": 250
+  }
+}

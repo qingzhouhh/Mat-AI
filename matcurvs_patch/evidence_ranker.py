@@ -8,13 +8,14 @@
 # ##20261218 qing.zhou [PROJECT-ONLY] [GENERALIZABLE-RANKER]
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 import cv2
 import numpy as np
+
+from matcurvs_patch.runtime.model_runtime import load_json_model
 
 
 EVIDENCE_FEATURE_VERSION = "evidence-ranker-v2"
@@ -577,7 +578,10 @@ def load_evidence_ranker(path: str | Path | None) -> dict[str, Any] | None:
     if not model_path.is_file():
         return None
     try:
-        model = json.loads(model_path.read_text(encoding="utf-8"))
+        model, _ = load_json_model(
+            model_path,
+            model_id="evidence-fusion-ranker-v3",
+        )
     except (OSError, ValueError):
         return None
     if not isinstance(model, dict):

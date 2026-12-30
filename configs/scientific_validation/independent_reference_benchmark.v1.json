@@ -1,0 +1,133 @@
+{
+  "schema_version": "mat-ai/wp9-independent-reference-benchmark-spec/v1",
+  "spec_version": "1.0.0",
+  "status": "active_benchmark_contract_not_formal_g7_pass",
+  "purpose": "Layer-scoped WP9 evaluation without treating the absence of a double-human Gold Dataset as a blanket ban on all benchmark work.",
+  "human_gold_policy": {
+    "preserved": true,
+    "preserved_paths": [
+      "configs/scientific_validation/annotation_protocol.v1.json",
+      "configs/scientific_validation/gold_dataset.v1.json",
+      "docs/audit/wp9_pre_g7_20261229T095922Z"
+    ],
+    "still_required_for": [
+      "human_gold_accuracy",
+      "formal_scientific_validation_claim",
+      "production_model_promotion",
+      "release_readiness"
+    ]
+  },
+  "layers": {
+    "synthetic_ground_truth": {
+      "benchmark_id": "wp9-synthetic-ground-truth-v1",
+      "truth_origin": "generator_truth",
+      "evidence_level": "exact_ground_truth_within_generator_domain",
+      "materialization_allowed": true,
+      "allowed_metrics": [
+        "panel_precision_recall_f1_iou",
+        "curve_count_exact_k_mae_over_under",
+        "curve_instance_precision_recall_f1_iou",
+        "curve_tracking_lr_iou_continuity_break",
+        "axis_and_tick_accuracy",
+        "calibration_error",
+        "legend_binding_accuracy_within_generated_truth",
+        "numeric_recovery_error"
+      ],
+      "allowed_claims": [
+        "synthetic_reference_accuracy",
+        "relative_regression_measurement_on_frozen_generator",
+        "failure_taxonomy_coverage"
+      ],
+      "forbidden_claims": [
+        "human_gold_accuracy",
+        "real_paper_generalization",
+        "production_ready_accuracy"
+      ],
+      "split_group_key": "scenario_family",
+      "cross_split_scenario_overlap_allowed": false,
+      "labels_must_come_from_generation": true,
+      "model_predictions_as_truth_allowed": false,
+      "historical_holdout_reuse_allowed": false
+    },
+    "external_reference": {
+      "benchmark_id": "wp9-external-numeric-reference-v1",
+      "truth_origin": "external_numeric_reference",
+      "evidence_level": "agreement_only_against_licensed_numeric_data",
+      "materialization_allowed_only_when": [
+        "license_verified",
+        "evaluation_allowed_with_conditions_met",
+        "local_source_hash_recorded",
+        "usage_scope_is_local_only",
+        "no_raw_image_or_pixel_truth_claim"
+      ],
+      "allowed_metrics": [
+        "numeric_point_agreement",
+        "unit_metadata_consistency",
+        "source_citation_coverage",
+        "missing_reference_rate",
+        "out_of_domain_rate"
+      ],
+      "allowed_claims": [
+        "agreement_against_external_numeric_reference",
+        "consistency_of_extracted_numeric_fields"
+      ],
+      "forbidden_claims": [
+        "image_mask_accuracy",
+        "pixel_instance_accuracy",
+        "legend_binding_accuracy_from_csv",
+        "human_gold_accuracy"
+      ],
+      "starrydata2_csv_is_image_truth": false,
+      "copy_raw_source_into_benchmark_allowed": false,
+      "unknown_or_pending_license_behavior": "metadata_audit_only"
+    },
+    "real_world_consistency": {
+      "benchmark_id": "wp9-real-world-consistency-v1",
+      "truth_origin": "cross_consistency",
+      "evidence_level": "consistency_or_heuristic_only_unless_independent_numeric_reference_exists",
+      "materialization_allowed_only_when": [
+        "explicit_per_image_usage_rights",
+        "permission_scope_recorded",
+        "source_pdf_or_url_recorded",
+        "image_sha256_recorded",
+        "benchmark_use_is_within_scope"
+      ],
+      "allowed_checks": [
+        "output_stability",
+        "curve_continuity",
+        "axis_monotonicity",
+        "unit_consistency",
+        "text_table_csv_numeric_consistency",
+        "failure_and_needs_review_rate",
+        "evidence_citation_completeness"
+      ],
+      "claim_policy": {
+        "with_independent_numeric_reference": "agreement",
+        "without_independent_numeric_reference": "consistency_only",
+        "heuristic_anomaly_checks": "heuristic_only_not_accuracy"
+      },
+      "default_without_rights": "blocked_not_materialized",
+      "historical_holdout_reuse_allowed": false
+    }
+  },
+  "g7_policy": {
+    "mode": "layered_admission",
+    "automatic_g7_pass": false,
+    "full_human_gold_required_for_all_evaluation": false,
+    "layer_states": {
+      "synthetic_ground_truth": "eligible_for_scoped_benchmark_after_freeze",
+      "external_reference": "eligible_only_for_licensed_numeric_agreement_records",
+      "real_world_consistency": "blocked_until_explicit_image_rights_exist",
+      "human_gold": "blocked_pending_double_human_annotation_and_custodian"
+    },
+    "claim_gate": "A benchmark result may use only the claims listed for its layer and source."
+  },
+  "safety_boundaries": {
+    "download_unapproved_sources": false,
+    "install_dependencies": false,
+    "start_shared_services": false,
+    "train_or_modify_models": false,
+    "reuse_round2_holdout": false,
+    "git_write_operations": false
+  }
+}

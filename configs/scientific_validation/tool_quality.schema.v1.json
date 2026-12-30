@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mat-ai.local/schemas/wp9-tool-quality-v1.json",
+  "title": "Mat-AI WP9 Tool Quality Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "answer_allowed",
+    "presentation_mode",
+    "confidence",
+    "warnings",
+    "evidence_refs",
+    "model_id",
+    "model_version",
+    "data_version",
+    "trace_id",
+    "review_required",
+    "evidence_sufficiency",
+    "next_action",
+    "retryable",
+    "boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "materials-agent/agent-quality/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "degraded",
+        "needs_review",
+        "failed"
+      ]
+    },
+    "answer_allowed": {
+      "type": "boolean"
+    },
+    "presentation_mode": {
+      "type": "string",
+      "enum": [
+        "conclusive",
+        "caveated",
+        "review_only",
+        "error_only"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Rule or model self-check score; never a statistical correctness probability."
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_required": {
+      "type": "boolean"
+    },
+    "evidence_sufficiency": {
+      "type": "string",
+      "enum": [
+        "sufficient_for_current_tool_scope",
+        "partial_with_limitations",
+        "insufficient_without_review",
+        "unavailable"
+      ]
+    },
+    "next_action": {
+      "type": "string",
+      "enum": [
+        "continue",
+        "degrade",
+        "needs_review",
+        "retry",
+        "fail"
+      ]
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "boundary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": true
+          },
+          "presentation_mode": {
+            "const": "conclusive"
+          },
+          "next_action": {
+            "const": "continue"
+          },
+          "review_required": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "degraded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": true
+          },
+          "presentation_mode": {
+            "const": "caveated"
+          },
+          "next_action": {
+            "const": "degrade"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "needs_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": false
+          },
+          "presentation_mode": {
+            "const": "review_only"
+          },
+          "next_action": {
+            "const": "needs_review"
+          },
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": false
+          },
+          "presentation_mode": {
+            "const": "error_only"
+          },
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

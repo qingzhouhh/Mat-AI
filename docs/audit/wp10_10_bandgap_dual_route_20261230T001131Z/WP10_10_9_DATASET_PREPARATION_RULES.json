@@ -1,0 +1,48 @@
+{
+  "admission_rules": {
+    "incomplete_record_action": "reject_from_candidate_training_set",
+    "jarvis_record_action": "separate_domain_only",
+    "required_calculation_method": "recorded_and_compatible",
+    "required_license_status": "approved_for_training",
+    "required_review_status": "approved",
+    "required_structure_match_status": "verified",
+    "unlicensed_record_action": "reject_from_candidate_training_set"
+  },
+  "deduplication_rules": [
+    "Deduplicate identical source_id + structure_id + structure_hash + label_source + calculation_method + bandgap_unit.",
+    "Conflicting labels for the same identity remain review items and are never silently averaged.",
+    "Exact composition/formula matches alone do not establish record identity."
+  ],
+  "emitted_formal_training_dataset": false,
+  "generated_at": "2026-12-30T00:11:59+00:00",
+  "grouping_rules": {
+    "chemical_system_group": "sorted element-system key",
+    "method_domains_isolated": true,
+    "no_chemical_system_cross_split": true,
+    "no_same_source_or_paper_cross_split": true,
+    "no_structure_identity_cross_split": true,
+    "source_paper_or_dataset_group": "source or parent paper identifier",
+    "structure_identity_group": "sha256(source_id, structure_id, structure_hash, calculation_method)"
+  },
+  "required_record_fields": [
+    "sample_id",
+    "source_id",
+    "structure_id",
+    "structure_file",
+    "structure_hash",
+    "composition",
+    "formula",
+    "bandgap",
+    "bandgap_unit",
+    "calculation_method",
+    "label_source",
+    "structure_match_status",
+    "evidence_refs",
+    "license_status",
+    "split_group",
+    "review_status"
+  ],
+  "schema_version": "mat-ai/wp10.10.9-dataset-preparation/v1",
+  "stage": "WP10.10.9",
+  "training_started": false
+}

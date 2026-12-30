@@ -1,0 +1,345 @@
+{
+  "blocker_id": "WP6_5-BLK-011",
+  "current_baseline_to_preserve": {
+    "interpreter_path": "/root/autodl-tmp/local-llama/venv/bin/python",
+    "interpreter_resolved_path": "/root/miniconda3/bin/python3.12",
+    "pyvenv_cfg_sha256": "edca45f961a9bfa7f8c76c8fcc5bc19e5ed3d139b2b81b6535a21085e4d0b220",
+    "service_snapshot": [
+      {
+        "category": "agent_api",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316155,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "uvicorn",
+          "agent.api:app",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8090"
+        ],
+        "service_name": "agent_api:8090"
+      },
+      {
+        "category": "agent_api",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316169,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "uvicorn",
+          "agent.api:app",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8091"
+        ],
+        "service_name": "agent_api:8091"
+      },
+      {
+        "category": "agent_worker",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316216,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.agent_service",
+          "--socket",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/runtime/agent-service-316190.sock",
+          "--parent-pid",
+          "316190"
+        ],
+        "service_name": "agent_service:316190"
+      },
+      {
+        "category": "agent_worker",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316238,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.agent_service",
+          "--socket",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/runtime/agent-service-316213.sock",
+          "--parent-pid",
+          "316213"
+        ],
+        "service_name": "agent_service:316213"
+      },
+      {
+        "category": "agent_worker",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316190,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "cpu"
+        ],
+        "service_name": "agent_worker:cpu"
+      },
+      {
+        "category": "agent_worker",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316258,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "gpu"
+        ],
+        "service_name": "agent_worker:gpu"
+      },
+      {
+        "category": "agent_worker",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316213,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "model"
+        ],
+        "service_name": "agent_worker:model"
+      },
+      {
+        "category": "agent_worker",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316235,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "vision"
+        ],
+        "service_name": "agent_worker:vision"
+      },
+      {
+        "category": "llama_server_manager",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 315941,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/scripts/llama_server_manager.py",
+          "run",
+          "--pid-file",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/runtime/pids/llama-server.pid",
+          "--child-log",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/logs/llama-server.log",
+          "--supervisor-log",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/logs/llama-server-supervisor.log"
+        ],
+        "service_name": "llama_server_manager"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 318169,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "document",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8104",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "document"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 318197,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "eln",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8109",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "eln"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 316347,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "literature",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8106",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "literature"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 318080,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "matcurvs",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8105",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "matcurvs"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 318058,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "materials-calc",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8103",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "materials-calc"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 318007,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "property",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8107",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "property"
+      },
+      {
+        "category": "mcp_server",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "pid": 318031,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "structure",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8108",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "structure"
+      }
+    ],
+    "sse_starlette_actual_version": "3.7.1",
+    "sse_starlette_distribution_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+    "sse_starlette_module_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette/__init__.py"
+  },
+  "current_environment_modified": false,
+  "generated_at": "2026-12-29T01:39:53+00:00",
+  "not_allowed": [
+    "删除或重装共享 Agent CUDA 环境。",
+    "在共享环境中执行 pip install、pip uninstall 或版本替换。",
+    "未确认目标路径时执行递归删除。",
+    "在未批准的情况下重启或停止现有生产服务。",
+    "把回滚方案写成“已验证回滚”；本阶段没有真实回滚执行证据。"
+  ],
+  "read_only_boundaries": {
+    "agent_cuda_environment_modified": false,
+    "config_or_model_modified": false,
+    "dependencies_installed_or_removed": false,
+    "formal_release_manifest_created": false,
+    "git_mutation_performed": false,
+    "gpu_inference_or_stress_test_executed": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "production_service_stopped_or_restarted": false,
+    "virtual_environment_created_or_deleted": false,
+    "wp6_6_2_started": false
+  },
+  "recommended_remediation_rollback": {
+    "steps": [
+      {
+        "action": "停止或隔离本次隔离验收启动的测试进程；不停止现有生产服务。",
+        "destructive": false,
+        "step": 1
+      },
+      {
+        "action": "若尚未切换生产服务，不执行任何运行环境改变；当前审计已无变更可回滚。",
+        "destructive": false,
+        "step": 2
+      },
+      {
+        "action": "若已获授权创建了项目隔离环境，验证其确实是新建目录后，优先重命名到隔离归档目录；不要在未确认路径前执行递归删除。",
+        "destructive": true,
+        "requires_explicit_confirmation": true,
+        "step": 3
+      },
+      {
+        "action": "若未来执行过服务切换，将服务启动配置恢复为审计记录的共享解释器（/root/autodl-tmp/local-llama/venv/bin/python），并在批准窗口内重启。",
+        "destructive": false,
+        "step": 4
+      },
+      {
+        "action": "重新运行只读 WP6.6.1 审计，比对 pyvenv.cfg、sse-starlette 路径、服务命令和锁文件指纹。",
+        "destructive": false,
+        "step": 5
+      }
+    ],
+    "strategy": "推荐路径只创建新的隔离环境，不修改共享环境。若隔离验证失败，保留共享环境不变并将新建环境隔离/移走；若未来发生经过批准的服务切换，则把服务启动路径切回 WP6.6.1 记录的共享解释器。",
+    "verification_after_rollback": [
+      "共享解释器路径和 pyvenv.cfg SHA-256 与审计快照一致。",
+      "共享环境中 sse-starlette 仍为 3.7.1，来自系统目录；已知偏差保持显式记录，不伪装为修复。",
+      "Agent API、worker、MCP 和 llama-server 监督器进程恢复或保持原启动命令。",
+      "没有新建环境残留被误纳入生产启动路径。",
+      "再次生成审计时 WP6_5-BLK-011 仍按证据标记，不因回滚而误关闭或误升级。"
+    ]
+  },
+  "rollback_executed": false,
+  "schema_version": "mat-ai/stage20-wp6.6.1-rollback-plan/v1",
+  "source_mapping": {
+    "blocker_current_status": "open",
+    "blocker_id": "WP6_5-BLK-011",
+    "owner_work_package": "WP6.6.1"
+  },
+  "status": "no_change_to_rollback_current_run"
+}

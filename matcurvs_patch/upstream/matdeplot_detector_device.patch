@@ -1,0 +1,111 @@
+diff --git a/src/matdeplot/detectors.py b/src/matdeplot/detectors.py
+index f4c9b88..455d0f9 100644
+--- a/src/matdeplot/detectors.py
++++ b/src/matdeplot/detectors.py
+@@ -29,13 +29,21 @@ def _predict_boxes(
+     image_path: Path,
+     checkpoint: Path,
+     confidence: float,
++    device: str | None = None,
+ ) -> List[Box]:
+     model = _load_yolo(checkpoint)
+-    prediction = model.predict(
+-        source=str(image_path),
+-        conf=float(confidence),
+-        verbose=False,
+-    )[0]
++    # ##20261216 qing.zhou [PROJECT-ONLY] [OFFICIAL-DIFF] [STABILITY]
++    # 官方实现始终使用 Ultralytics 的默认设备。Agent 长驻进程与 Qwen 等模型
++    # 共用 GPU 时，图例小模型连续推理可能长期占用 CUDA 上下文而失去响应。
++    # 保持默认 None 兼容官方调用，同时允许调用方显式指定 CPU 隔离。
++    predict_kwargs = {
++        "source": str(image_path),
++        "conf": float(confidence),
++        "verbose": False,
++    }
++    if device:
++        predict_kwargs["device"] = str(device)
++    prediction = model.predict(**predict_kwargs)[0]
+     boxes: List[Box] = []
+     for detected in prediction.boxes:
+         x1, y1, x2, y2 = map(float, detected.xyxy[0].tolist())
+@@ -48,10 +56,16 @@ def detect_axes(
+     image_path: Path,
+     checkpoint: Path,
+     confidence: float = 0.5,
++    device: str | None = None,
+ ) -> AxisDetection:
+     """Detect the plot box and convert it to horizontal and vertical axes."""
+ 
+-    boxes = _predict_boxes(image_path, checkpoint, confidence)
++    boxes = _predict_boxes(
++        image_path,
++        checkpoint,
++        confidence,
++        device=device,
++    )
+     if not boxes:
+         return AxisDetection(x_axis=None, y_axis=None, plot_box=None)
+     best = max(
+@@ -87,6 +101,7 @@ def detect_axes_with_fallback(
+     checkpoint: Path,
+     confidence: float = 0.5,
+     fallback=None,
++    device: str | None = None,
+ ):
+     """Run Axis YOLO first and recover invalid results with CV+VLM."""
+ 
+@@ -101,7 +116,22 @@ def detect_axes_with_fallback(
+         "selected_method": None,
+     }
+     try:
+-        primary = detect_axes(image_path, checkpoint, confidence=confidence)
++        # ##20261219 qing.zhou [AGENT-INTEGRATION] [STABILITY]
++        # 保持官方调用默认语义不变；Agent 托管模式可显式传 device="cpu"，
++        # 避免小型检测模型长期占用 CUDA allocator 阻断大模型卸载。
++        if device is None:
++            primary = detect_axes(
++                image_path,
++                checkpoint,
++                confidence=confidence,
++            )
++        else:
++            primary = detect_axes(
++                image_path,
++                checkpoint,
++                confidence=confidence,
++                device=device,
++            )
+         if axes_are_valid(primary):
+             diagnostics.update(
+                 primary_status="success",
+@@ -136,20 +166,27 @@ def detect_legends(
+     image_path: Path,
+     checkpoint: Path,
+     confidence: float = 0.3,
++    device: str | None = None,
+ ) -> List[Box]:
+     """Return every legend or clutter box above the confidence threshold."""
+ 
+-    return _predict_boxes(image_path, checkpoint, confidence)
++    return _predict_boxes(image_path, checkpoint, confidence, device=device)
+ 
+ 
+ def detect_subfigures(
+     image_path: Path,
+     checkpoint: Path,
+     confidence: float = 0.25,
++    device: str | None = None,
+ ) -> List[Box]:
+     """Return subfigure boxes in deterministic reading order."""
+ 
+-    boxes = _predict_boxes(image_path, checkpoint, confidence)
++    boxes = _predict_boxes(
++        image_path,
++        checkpoint,
++        confidence,
++        device=device,
++    )
+     return sorted(boxes, key=lambda box: (round(box.y1 / 20.0), box.x1))
+ 
+ 

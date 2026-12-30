@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "bytes": 3739,
+      "path": "WP10_7_INDEX_AUDIT.json",
+      "sha256": "3ca4ebbe89e608008ae8ad8696e2285369aeeda78fae6c501011d55ceff4907f"
+    },
+    {
+      "bytes": 1383,
+      "path": "WP10_7_MODEL_BINDING_AUDIT.json",
+      "sha256": "e50de6d8c7296fc200b87da3a2964354fe4451837f1960695dea71a21a073526"
+    },
+    {
+      "bytes": 1382295,
+      "path": "WP10_7_QUERY_RESULTS.jsonl",
+      "sha256": "37b0dc4dbc8b1368262c8aff24888c323c119b8f98f83e61181c2247e6e1fa68"
+    },
+    {
+      "bytes": 2760,
+      "path": "WP10_7_CONTROL_RESULTS.jsonl",
+      "sha256": "947f20f874c74cb20866956248af1a3a281feccd263e5c13fe688d5c272fefd9"
+    },
+    {
+      "bytes": 45761,
+      "path": "WP10_7_RAG_RETRIEVAL.json",
+      "sha256": "58ffeafb0bbda9cc7f445be32b50b820dc59e48d2d4a95c24694ece982791658"
+    },
+    {
+      "bytes": 1633,
+      "path": "WP10_7_ACCEPTANCE.json",
+      "sha256": "677c1d4574dc522e2c8b009ff7a93a6645c873e5ee5e5dd4b88e5d2c99758b7d"
+    },
+    {
+      "bytes": 6219,
+      "path": "WP10_7_RAG_RETRIEVAL_REPORT.md",
+      "sha256": "f67a88a0f19a0fff2d3af9eb71f6769561f003871b354a6cdf9d561777b6ed31"
+    },
+    {
+      "bytes": 2078,
+      "path": "WP10_7_DATA_GAPS.md",
+      "sha256": "5b30c305c7bb21e029151181b9e18a042ae48117e3037368ad83acc91822c8ff"
+    },
+    {
+      "bytes": 60936320,
+      "path": "isolated_dense_index/embeddings.npy",
+      "sha256": "b2ac503b96e26717e286bdb1938aac1d8d883ffadef399a62d196abfa372c68e"
+    },
+    {
+      "bytes": 569604,
+      "path": "isolated_dense_index/metadata.json",
+      "sha256": "9e577faacbac4b2a72dc9cd58775e2981ba076b86f8705551f4bf7556d301523"
+    }
+  ],
+  "generated_at": "2026-12-29T15:19:39+00:00",
+  "schema_version": "mat-ai/wp10.7-artifact-manifest/v1",
+  "stage": "WP10.7"
+}

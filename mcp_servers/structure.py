@@ -178,6 +178,8 @@ def normalize_formula(formula: str) -> str | None:
 def parse_composition(formula: str) -> dict[str, Any]:
     """解析化学式，返回元素、原子数、原子分数、质量分数与摩尔质量。"""
     cleaned = re.sub(r"\s+", "", str(formula or ""))
+    if not cleaned:
+        return {"status": "error", "error": "empty_formula", "source": "local_parser"}
     if is_ambiguous_uppercase_acronym(cleaned):
         return {
             "status": "error",
@@ -186,7 +188,16 @@ def parse_composition(formula: str) -> dict[str, Any]:
             "message": "全大写缩写不能直接按元素符号拆分；请提供化学式或先解析材料别名。",
             "source": "local_parser",
         }
-    formula = normalize_formula(cleaned) or str(formula or "")
+    normalized = normalize_formula(cleaned)
+    if normalized is None:
+        return {
+            "status": "error",
+            "error": "invalid_formula",
+            "formula": cleaned,
+            "message": "化学式包含不支持的字符、非法计量写法或无法识别的元素符号。",
+            "source": "local_parser",
+        }
+    formula = normalized
     counts: OrderedDict[str, float] = OrderedDict()
     for sym, num in _TOKEN.findall(formula):
         if sym not in ATOMIC_MASS:
@@ -404,13 +415,12 @@ def resolve_material(
         charge_check and not charge_check["charge_neutral"]
     )
     matched_alias = alias_match[0] if alias_match else None
-    status = (
-        "degraded"
-        if suspicious
-        else "ok"
-        if phase_candidates or matched_alias
-        else "needs_review"
-    )
+    # An exact, parsed formula is sufficient for the resolver's composition
+    # scope even when the optional local phase catalog has no CIF match.  Keep
+    # that limitation explicit in `resolution`/`limitations`; marking the whole
+    # tool result for review would incorrectly reject deterministic molar-mass
+    # and mass-fraction calculations.
+    status = "degraded" if suspicious else "ok"
     resolution = (
         "local_exact_candidate"
         if phase_candidates

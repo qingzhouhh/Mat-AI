@@ -1,0 +1,85 @@
+{
+  "branch": "main",
+  "generated_at": "2026-12-29T10:28:16+00:00",
+  "git_write_operations_performed": false,
+  "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+  "head_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2\n2026-12-24T14:16:39+08:00\nfeat: supervise model runtime and stream answers",
+  "key_asset_fingerprints": [
+    {
+      "bytes": 32758,
+      "exists": true,
+      "path": "deploy/mcp_registry.json",
+      "sha256": "d8522cb7294a60e5fc91c97b81214c9c45b017d2fa2144995d058fe184c90bee"
+    },
+    {
+      "bytes": 5025,
+      "exists": true,
+      "path": "configs/scientific_validation/independent_reference_benchmark.v1.json",
+      "sha256": "fce6eee82fa36f8538d4ebf31a64c49817224a7f9955fa0531a212459cf2db3a"
+    },
+    {
+      "bytes": 80590,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/reference_benchmarks.py",
+      "sha256": "48e90c062cf528d1a6107678aa84963ce9ec11def52cdb00b999da83dab33848"
+    },
+    {
+      "bytes": 26381,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/connection_audit.py",
+      "sha256": "7b50c178d7f4ccf8b1b79b571e160bfa097098037f28c7f52a4baff4e07db0d7"
+    },
+    {
+      "bytes": null,
+      "exists": false,
+      "path": "data/benchmarks/wp9_independent_reference_v1/manifest.json",
+      "sha256": null
+    },
+    {
+      "bytes": null,
+      "exists": false,
+      "path": "data/benchmarks/wp9_independent_reference_v1/freeze.json",
+      "sha256": null
+    }
+  ],
+  "modified_paths_by_top_level_module": {
+    "<root>": 9,
+    "agent": 105,
+    "configs": 1,
+    "deploy": 11,
+    "docs": 37,
+    "examples": 1,
+    "github": 1,
+    "matcurvs_patch": 14,
+    "materials_data_service": 1,
+    "mcp_servers": 7,
+    "model_services": 1,
+    "pytest-of-root": 1,
+    "scripts": 99,
+    "web": 3
+  },
+  "porcelain_line_count": 291,
+  "read_only": true,
+  "schema_version": "mat-ai/g8.0-git-readonly-audit/v1",
+  "staged_count": 231,
+  "status_short": "M .github/workflows/ci.yml\n M AGENTS.md\n M CHANGELOG.md\n M CONTRIBUTING.md\n M README.md\n M SKILLS.md\n M agent/api.py\n M agent/artifacts.py\n M agent/core.py\n M agent/job_store.py\n M agent/materials_project_route.py\n M agent/paper_processor.py\n M agent/request_router.py\n M agent/review_revision.py\n M agent/review_store.py\n M agent/secret_safety.py\n M agent/semantic_retrieval.py\n M agent/tests/test_curve_tracking_ablation_controls.py\n M agent/tests/test_hold90_evaluation.py\n M agent/tests/test_materials_project_integration.py\n M agent/tests/test_plottracer_adapter.py\n M agent/tests/test_release_security.py\n M agent/tests/test_steep_segment_densification.py\n M agent/tool_contracts.py\n M agent/tool_registry.py\n M agent/trace_store.py\n M deploy/mcp_registry.json\n M deploy/requirements-api.txt\n M deploy/requirements-core.txt\n M deploy/requirements-dev.txt\n M deploy/requirements-model-download.txt\n M deploy/requirements-vision.txt\n M docs/AGENT_TOOL_REGISTRY.md\n M docs/ARCHITECTURE.md\n M docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md\n M docs/README.md\n M docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md\n M docs/TOOL_CONTRACTS_AND_TRACING.md\n M docs/assets/architecture.svg\n M matcurvs_patch/README.md\n M matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md\n M matcurvs_patch/evidence_ranker.py\n M matcurvs_patch/foreground_engine.py\n M matcurvs_patch/official_pipeline.py\n M matcurvs_patch/plottracer_adapter.py\n M matcurvs_patch/precision_engine.py\n M mcp_servers/curve_tracking_utils.py\n M mcp_servers/document_tool.py\n M mcp_servers/literature.py\n M mcp_servers/matcurvs_tool.py\n M mcp_servers/materials_calc.py\n M mcp_servers/property.py\n M scripts/README.md\n M scripts/calibrate_axis_ocr.py\n M scripts/check_mcp_stack.py\n M scripts/lib_runtime_python.sh\n M scripts/local_stack.sh\n M scripts/train_bandgap.py\n M scripts/train_l1_embedding.py\n M scripts/train_l1_foreground.py\n M web/studio.html\n?? agent/execution/\n?? agent/materials_data_route.py\n?? agent/orchestration/\n?? agent/paper_experiment_graph.py\n?? agent/paper_stage15_acceptance.py\n?? agent/planning/\n?? agent/quality_contract.py\n?? agent/routing/\n?? agent/spectrum_templates.py\n?? agent/sqlite_readonly.py\n?? agent/stage18_acceptance.py\n?? agent/tests/test_artifact_job_filter.py\n?? agent/tests/test_axis_calibration_governance.py\n?? agent/tests/test_curve_count_governance.py\n?? agent/tests/test_curve_tracking_governance.py\n?? agent/tests/test_data_governance_contracts.py\n?? agent/tests/test_data_governance_pipeline.py\n?? agent/tests/test_embedding_governance.py\n?? agent/tests/test_evaluation_contract.py\n?? agent/tests/test_evidence_fusion_governance.py\n?? agent/tests/test_matcurvs_round2_holdout_gate.py\n?? agent/tests/test_matcurvs_round2_validation.py\n?? agent/tests/test_model_optimization_pipeline.py\n?? agent/tests/test_pseudolabel_workflow.py\n?? agent/tests/test_stage0_stage1_matcurvs_audit.py\n?? agent/tests/test_stage10_material_model_acceptance.py\n?? agent/tests/test_stage10_model_optimization_acceptance.py\n?? agent/tests/test_stage11_research_task_execution.py\n?? agent/tests/test_stage11_workflows.py\n?? agent/tests/test_stage12_e2e_acceptance.py\n?? agent/tests/test_stage12_model_services.py\n?? agent/tests/test_stage14_materials_data_integration.py\n?? agent/tests/test_stage15_paper_experimental_graph.py\n?? agent/tests/test_stage16_materials_alignment.py\n?? agent/tests/test_stage17_evaluation_governance.py\n?? agent/tests/test_stage18_agent_e2e.py\n?? agent/tests/test_stage19_release_and_rollback.py\n?? agent/tests/test_stage1_runtime_architecture.py\n?? agent/tests/test_stage20_wp0_baseline_audit.py\n?? agent/tests/test_stage20_wp1_git_change_audit.py\n?? agent/tests/test_stage20_wp2_release_candidate.py\n?? agent/tests/test_stage20_wp3_stage8_gate_closure.py\n?? agent/tests/test_stage20_wp4_execution.py\n?? agent/tests/test_stage20_wp4_rollback.py\n?? agent/tests/test_stage20_wp5_data_access.py\n?? agent/tests/test_stage20_wp6_6_1_environment.py\n?? agent/tests/test_stage20_wp6_6_2_rebuild.py\n?? agent/tests/test_stage20_wp6_6_3_inference.py\n?? agent/tests/test_stage20_wp6_6_4_data_governance.py\n?? agent/tests/test_stage20_wp6_6_5_final_review.py\n?? agent/tests/test_stage20_wp6_6_baseline.py\n?? agent/tests/test_stage20_wp6_asset_governance.py\n?? agent/tests/test_stage20_wp6_clean_rebuild.py\n?? agent/tests/test_stage20_wp6_components.py\n?? agent/tests/test_stage20_wp6_environment.py\n?? agent/tests/test_stage20_wp6_final_closeout.py\n?? agent/tests/test_stage20_wp6_model_dependencies.py\n?? agent/tests/test_stage20_wp6_readonly_audit.py\n?? agent/tests/test_stage20_wp6_release_governance.py\n?? agent/tests/test_stage20_wp7_release_evaluation.py\n?? agent/tests/test_stage20_wp8_release_closure.py\n?? agent/tests/test_stage5_orchestration.py\n?? agent/tests/test_stage6_model_serving.py\n?? agent/tests/test_stage7_end_to_end_release.py\n?? agent/tests/test_stage8_real_environment_acceptance.py\n?? agent/tests/test_stage9_2_1_external_source_reviews.py\n?? agent/tests/test_stage9_2_2_manual_external_staging.py\n?? agent/tests/test_stage9_2_3_external_data_audit.py\n?? agent/tests/test_stage9_3_data_service.py\n?? agent/tests/test_stage9_data_asset_registry.py\n?? agent/tests/test_synthetic_chart_generation.py\n?? agent/tests/test_wp8_fault_injection.py\n?? agent/tests/test_wp8_quality_contract.py\n?? agent/tests/test_wp8_rag_binding.py\n?? agent/tests/test_wp8_review_api.py\n?? agent/tests/test_wp8_trace_api.py\n?? agent/tests/test_wp8_workbench_contract.py\n?? agent/tests/test_wp8_workbench_frontend.py\n?? agent/tests/test_wp8_workbench_readonly.py\n?? agent/tests/test_wp9_connection_audit.py\n?? agent/tests/test_wp9_reference_benchmark.py\n?? agent/tests/test_wp9_scientific_validation.py\n?? agent/verification/\n?? agent/workbench.py\n?? agent/workflows/\n?? configs/\n?? deploy/environments/\n?? deploy/requirements-agent-cpu.lock.txt\n?? deploy/requirements-agent-cu124.lock.txt\n?? deploy/requirements-paddle.lock.txt\n?? deploy/requirements-plottracer.lock.txt\n?? docs/AGENT_QUALITY_CONTRACT.md\n?? docs/AGENT_WORKFLOW.md\n?? docs/DATA_GOVERNANCE_CN.md\n?? docs/DEMO_GUIDE.md\n?? docs/DEPLOYMENT.md\n?? docs/KNOWN_LIMITATIONS.md\n?? docs/MATCURVS_ERROR_PROPAGATION.md\n?? docs/MATCURVS_FULL_PIPELINE_AUDIT.md\n?? docs/MATCURVS_OPTIMIZATION_PLAN.md\n?? docs/MATCURVS_ROUND2_EXPERIMENT_CN.md\n?? docs/MODEL_OPTIMIZATION_STAGE4_CN.md\n?? docs/PROJECT_STATUS_STAGE9_12.md\n?? docs/PSEUDO_LABEL_WORKFLOW_CN.md\n?? docs/RELEASE_PROCESS.md\n?? docs/STAGE10_MODEL_SERVICE.md\n?? docs/STAGE11_AGENT_WORKFLOW.md\n?? docs/STAGE12_E2E_ACCEPTANCE.md\n?? docs/STAGE18_AGENT_E2E_ACCEPTANCE.md\n?? docs/STAGE19_RELEASE_GATE_AND_ROLLBACK.md\n?? docs/STAGE5_AGENT_CORE_CN.md\n?? docs/STAGE6_MODEL_SERVING_CN.md\n?? docs/STAGE7_END_TO_END_RELEASE_CN.md\n?? docs/STAGE9_DATA_SERVICE.md\n?? docs/WP8_DEMO_GUIDE.md\n?? docs/WP8_RESEARCH_WORKBENCH_GUIDE.md\n?? docs/architecture/\n?? docs/audit/\n?? docs/evaluation/\n?? docs/models/\n?? docs/release/\n?? examples/pseudo_labels/\n?? mat-ai-change-codex-s20.md\n?? mat-ai-change-codex-wp8-wp12.md\n?? mat-ai-change-codex-wp8.md\n?? matcurvs_patch/arbitration/\n?? matcurvs_patch/data_governance/\n?? matcurvs_patch/model_optimization/\n?? matcurvs_patch/pipeline/\n?? matcurvs_patch/pseudolabels/\n?? matcurvs_patch/runtime/\n?? matcurvs_patch/upstream/matdeplot_detector_device.patch\n?? materials_data_service/\n?? mcp_servers/materials_data_tools.py\n?? model_services/\n?? mp_summary_quality_audit.json\n?? pytest-of-root/\n?? scripts/analyze_matcurvs_error_propagation.py\n?? scripts/assess_model_promotion.py\n?? scripts/audit_mp_electrodes_outliers.py\n?? scripts/audit_mp_electrons_sample.py\n?? scripts/audit_stage9_12_status.py\n?? scripts/bootstrap_runtime_env.py\n?? scripts/build_data_governance_dataset.py\n?? scripts/build_pseudo_label_version.py\n?? scripts/build_release_manifest.py\n?? scripts/build_wp9_reference_benchmark.py\n?? scripts/calibrate_pseudo_label_policy.py\n?? scripts/check_api.py\n?? scripts/create_dataset_usage_snapshot.py\n?? scripts/data_generation/\n?? scripts/download_jarvis_energy.py\n?? scripts/download_matbench.py\n?? scripts/download_mp.py\n?? scripts/download_mp_energy.py\n?? scripts/download_mp_energy_battery.py\n?? scripts/download_mp_expanded.py\n?? scripts/evaluate_axis_calibration.py\n?? scripts/evaluate_curve_count.py\n?? scripts/evaluate_curve_tracking.py\n?? scripts/evaluate_embedding_centerline.py\n?? scripts/evaluate_evidence_fusion.py\n?? scripts/evaluate_foreground.py\n?? scripts/evaluate_matcurvs_round2_span_filter.py\n?? scripts/evaluate_reference_benchmark.py\n?? scripts/freeze_matcurvs_round2_candidate.py\n?? scripts/plan_rollback_release.py\n?? scripts/probe_vision_model_runtime.py\n?? scripts/process_jarvis_3d.py\n?? scripts/query_data_license.py\n?? scripts/register_model_experiment.py\n?? scripts/review_pseudo_labels.py\n?? scripts/rollback_pseudo_label_version.py\n?? scripts/run_matcurvs_round2_baseline.py\n?? scripts/run_matcurvs_round2_holdout_gate.py\n?? scripts/run_stage10_acceptance.py\n?? scripts/run_stage10_material_acceptance.py\n?? scripts/run_stage11_acceptance.py\n?? scripts/run_stage11_task_acceptance.py\n?? scripts/run_stage12_acceptance.py\n?? scripts/run_stage12_e2e_acceptance.py\n?? scripts/run_stage14_acceptance.py\n?? scripts/run_stage15_acceptance.py\n?? scripts/run_stage16_acceptance.py\n?? scripts/run_stage17_acceptance.py\n?? scripts/run_stage18_acceptance.py\n?? scripts/run_stage19_acceptance.py\n?? scripts/run_stage20_wp0_audit.py\n?? scripts/run_stage20_wp1_audit.py\n?? scripts/run_stage20_wp2_audit.py\n?? scripts/run_stage20_wp3_audit.py\n?? scripts/run_stage20_wp4_evidence_closure.py\n?? scripts/run_stage20_wp4_execution.py\n?? scripts/run_stage20_wp4_isolation.py\n?? scripts/run_stage20_wp4_rollback.py\n?? scripts/run_stage20_wp5_audit.py\n?? scripts/run_stage20_wp6_6_1_environment.py\n?? scripts/run_stage20_wp6_6_2_rebuild.py\n?? scripts/run_stage20_wp6_6_3_inference.py\n?? scripts/run_stage20_wp6_6_4_data_governance.py\n?? scripts/run_stage20_wp6_6_5_final_review.py\n?? scripts/run_stage20_wp6_6_baseline.py\n?? scripts/run_stage20_wp6_asset_governance.py\n?? scripts/run_stage20_wp6_audit.py\n?? scripts/run_stage20_wp6_clean_rebuild.py\n?? scripts/run_stage20_wp6_components.py\n?? scripts/run_stage20_wp6_environment.py\n?? scripts/run_stage20_wp6_final_closeout.py\n?? scripts/run_stage20_wp6_readonly_audit.py\n?? scripts/run_stage20_wp6_release_governance.py\n?? scripts/run_stage20_wp7_release_evaluation.py\n?? scripts/run_stage20_wp8_release_closure.py\n?? scripts/run_stage7_acceptance.py\n?? scripts/run_stage8_acceptance.py\n?? scripts/run_stage9_2_1_acceptance.py\n?? scripts/run_stage9_2_2_acceptance.py\n?? scripts/run_stage9_2_3_external_audit.py\n?? scripts/run_stage9_3_acceptance.py\n?? scripts/run_stage9_acceptance.py\n?? scripts/run_wp8_batch_acceptance.py\n?? scripts/run_wp9_2_reference_and_connection_audit.py\n?? scripts/run_wp9_pre_g7_audit.py\n?? scripts/train_connection_scorer.py\n?? scripts/train_curve_count.py\n?? scripts/validate_data_governance_manifest.py\n?? scripts/validate_evaluation_report.py\n?? scripts/validate_pseudo_label_version.py\n?? scripts/verify_release_manifest.py\n?? web/assets/mat-ai-workbench.css\n?? web/assets/mat-ai-workbench.js",
+  "unstaged_count": 290,
+  "untracked_count": 230,
+  "version_freeze_recommendation": {
+    "decision": "review_before_commit",
+    "do_not_commit": [
+      "historical Holdout or bounded evaluation data",
+      "runtime databases and logs",
+      "temporary test directories",
+      "unreviewed generated benchmark artifacts"
+    ],
+    "git_operations_executed": [],
+    "recommended_sequence": [
+      "review WP9.2 reports and artifacts",
+      "separate protected historical reports from new WP9.2 outputs",
+      "stage only reviewed files after explicit authorization",
+      "run release_security_check, scan_secrets and git diff --check again",
+      "create a traceable commit/tag only after G8 approval"
+    ]
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "generated_at": "2026-12-29T09:43:41Z",
+  "D01": {
+    "status": "completed_real_local",
+    "input": {
+      "path": "data/papers/P06_Wang2017_STAM_Li-ion结构性能关系.pdf",
+      "sha256": "a9d332df1e4df1de58bb241256e40f8815628e95168db58d863980b38ecc7b5d",
+      "size_bytes": 4719331
+    },
+    "document_extract": {
+      "status": "ok",
+      "pages": 13,
+      "image_count": 8,
+      "source_sha256": "a9d332df1e4df1de58bb241256e40f8815628e95168db58d863980b38ecc7b5d",
+      "limitations": [
+        "compound figures are not split into panels",
+        "vector-only figures are not rasterized into curve candidates",
+        "image classification requires chart.classify"
+      ]
+    },
+    "figure_extract": {
+      "status": "ok",
+      "page_filter": 4,
+      "figure_count": 1,
+      "figures": [
+        {
+          "figure_id": "p4_f3",
+          "label": "3",
+          "page": 4,
+          "caption": "Figure 3. Voltage profiles for Li7Ti5O12 of different sizes. The red curve corresponds to a situation where Li+ ions enter the vacant 16c sites in Li4Ti5O12 and 8a sites in the (111) facet of Li7Ti5O12. The (111) surface is important for increasing the storage capacity. The black",
+          "panel_count": 2,
+          "source_kind": "raster_page_render"
+        }
+      ],
+      "limitations": [
+        "caption binding and panel splitting are heuristic without the official subfigure checkpoint",
+        "OpenCV chart classification is a routing hint, not the official Qwen-VL classifier"
+      ]
+    },
+    "recipe_extract": {
+      "status": "degraded",
+      "review_required": true,
+      "caveat": "规则抽取结果是待审核草稿；本工具不会自动写入 ELN",
+      "sample_count": 0,
+      "eln_preview_present": true,
+      "warnings": [
+        "未识别到带数量的前驱体或原料",
+        "目标化学式由正文候选推断，未在标题中确认"
+      ],
+      "safety_boundary": "draft_only_not_written_to_eln"
+    },
+    "scientific_verified": false
+  },
+  "D02": {
+    "status": "completed_real_persisted_artifact",
+    "evidence_origin": "real extract_curves probe executed in this WP8 session before this consolidated script",
+    "output_dir": "data/matcurvs_outputs/wp8_d02_preflight_20261229_plottracer",
+    "extraction": {
+      "status": "degraded",
+      "source": null,
+      "coordinate_space": "pixel",
+      "n_curves": 2,
+      "calibration_confidence": 0.0,
+      "degradation_reasons": [
+        "x_axis_calibration_failed",
+        "pixel_coordinates_only"
+      ],
+      "review_required": true,
+      "curve_quality": {
+        "passed": true,
+        "expected_curves": 2,
+        "recovered_curves": 2,
+        "point_counts": [
+          359,
+          9
+        ],
+        "x_spans": [
+          392.0,
+          354.6
+        ],
+        "minimum_x_span": 66.0,
+        "reasons": []
+      },
+      "curves": [
+        {
+          "curve_index": 1,
+          "label": "curve_1",
+          "coordinate_space": "pixel",
+          "point_count": 554,
+          "x_start": 13.0,
+          "x_end": 566.0
+        },
+        {
+          "curve_index": 2,
+          "label": "curve_2",
+          "coordinate_space": "pixel",
+          "point_count": 374,
+          "x_start": 13.0,
+          "x_end": 590.0
+        }
+      ],
+      "artifact_files": [
+        {
+          "name": "curve_1.csv",
+          "size_bytes": 18553,
+          "sha256": "7ae9bcd97e25cc2ad1b5c87affd198f9df1563882df44f785d6ab26b92024363"
+        },
+        {
+          "name": "curve_1.xlsx",
+          "size_bytes": 20150,
+          "sha256": "318f44838b4158719b88ecc95c6bf67ea179c8cc8c85a015c28079a1c3db8962"
+        },
+        {
+          "name": "curve_2.csv",
+          "size_bytes": 12492,
+          "sha256": "8d141fbb7ebca817cc58af36d6d2a3dd4c707576b60b0e5472555003fb82d521"
+        },
+        {
+          "name": "curve_2.xlsx",
+          "size_bytes": 14369,
+          "sha256": "6b181d41c3870eb9dd957b45473c1cdadacc3d5d22bf969384e8967d0571adf6"
+        },
+        {
+          "name": "curve_overlay.png",
+          "size_bytes": 166085,
+          "sha256": "7f0368fcadd90996b1dd849b543c794241384d93ca96dfcad7b9c092e56c6a11"
+        },
+        {
+          "name": "extraction.json",
+          "size_bytes": 69479,
+          "sha256": "3e71d59001a60380468da3afeceb16c66be2dc7a93a0614855478ce19461c78c"
+        }
+      ]
+    },
+    "boundary": "Pixel/partial coordinate evidence must not be reported as calibrated quantitative data.",
+    "scientific_verified": false
+  },
+  "D03": {
+    "status": "completed_real_local_audit",
+    "material_resolution": {
+      "status": "ok",
+      "formula": "Si",
+      "result_keys": []
+    },
+    "materials_project_si": {
+      "status": "ok",
+      "ok": true,
+      "access_mode": "local_audit",
+      "trace_id": "wp8-d03-mp-si",
+      "record_count": 10,
+      "warnings": [
+        "materials_project:formula_resolved_to_multiple_source_candidates",
+        "materials_project:multiple_polymorphs_or_candidates_require_review",
+        "materials_project:formula_resolution_is_source_scoped_not_global_identity",
+        "materials_project:formula_candidate_result_limit_reached",
+        "materials_project:local_audit_only",
+        "materials_project:service_exposure_not_authorized",
+        "materials_project:license_review_required"
+      ],
+      "first_record_fields": {
+        "material_id": "mp-aaaaaabb",
+        "source": "materials_project",
+        "property": "band_gap",
+        "value": 0.0,
+        "unit": "eV"
+      },
+      "source_access": [
+        {
+          "dataset_id": "materials_project",
+          "allowed": true,
+          "reason": "local_audit_only",
+          "license_status": "review_required",
+          "license_verified": false,
+          "service_exposure_allowed": false,
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized",
+            "license_review_required"
+          ]
+        }
+      ]
+    },
+    "jarvis_tio2": {
+      "status": "ok",
+      "ok": true,
+      "access_mode": "local_audit",
+      "trace_id": "wp8-d03-jarvis-tio2",
+      "record_count": 3,
+      "warnings": [
+        "jarvis:local_audit_only",
+        "jarvis:service_exposure_not_authorized"
+      ],
+      "first_record_fields": {
+        "material_id": "JVASP-42549",
+        "source": "jarvis",
+        "property": null,
+        "value": null,
+        "unit": null
+      },
+      "source_access": [
+        {
+          "dataset_id": "jarvis",
+          "allowed": true,
+          "reason": "local_audit_only",
+          "license_status": "public_open",
+          "license_verified": true,
+          "service_exposure_allowed": false,
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized"
+          ]
+        }
+      ]
+    },
+    "starrydata2_li_s": {
+      "status": "ok",
+      "ok": true,
+      "access_mode": "local_audit",
+      "trace_id": "wp8-d03-starry-li-s",
+      "record_count": 3,
+      "warnings": [
+        "starrydata2:experimental_curve_result_truncated",
+        "starrydata2:local_audit_only",
+        "starrydata2:service_exposure_not_authorized"
+      ],
+      "first_record_fields": {
+        "material_id": "43257:47124",
+        "source": "starrydata2",
+        "property": "Discharge capacity",
+        "value": null,
+        "unit": "A*s/kg"
+      },
+      "source_access": [
+        {
+          "dataset_id": "starrydata2",
+          "allowed": true,
+          "reason": "local_audit_only",
+          "license_status": "public_open",
+          "license_verified": true,
+          "service_exposure_allowed": false,
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized"
+          ]
+        }
+      ]
+    },
+    "production_fail_closed_probe": {
+      "status": "blocked_by_access_policy",
+      "ok": false,
+      "access_mode": "production",
+      "trace_id": "wp8-d03-production-blocked",
+      "record_count": 0,
+      "warnings": [
+        "access_blocked",
+        "materials_project:license_review_required"
+      ],
+      "first_record_fields": {},
+      "source_access": [
+        {
+          "dataset_id": "materials_project",
+          "allowed": false,
+          "reason": "license_review_required",
+          "license_status": "review_required",
+          "license_verified": false,
+          "service_exposure_allowed": false,
+          "warnings": [
+            "license_review_required"
+          ]
+        }
+      ]
+    },
+    "boundary": "Local audit only; production/external exposure remains blocked.",
+    "scientific_verified": false
+  },
+  "D04": {
+    "status": "completed_real_local_temporary_state",
+    "eis": {
+      "envelope_status": "ok",
+      "review_required": false,
+      "coordinate_space": "real",
+      "analysis_contract_status": "ok",
+      "circuit_fit_status": "ok",
+      "parameters": {
+        "Rs_ohm": 10.0,
+        "Rct_ohm": 100.0,
+        "Q_CPE": 2e-05,
+        "Q_CPE_unit": "S*s^n",
+        "n_CPE": 0.85
+      },
+      "fit_quality": {
+        "r2_complex": 1.0,
+        "rmse_normalized": 0.0,
+        "success": true,
+        "nfev": 13,
+        "real_rmse_ohm": 1e-09,
+        "imag_rmse_ohm": 1e-09,
+        "acceptance_thresholds": {
+          "r2_complex_min": 0.9,
+          "n_CPE_range": [
+            0.3,
+            1.0
+          ],
+          "optimizer_success_required": true
+        }
+      }
+    },
+    "gcd": {
+      "envelope_status": "ok",
+      "specific_capacity_mAh_g": 2000.0,
+      "energy_density_Wh_kg": 7200.0,
+      "has_required_physical_inputs": true
+    },
+    "gcd_missing_inputs": {
+      "envelope_status": "needs_review",
+      "review_required": true,
+      "contract_status": "insufficient_input",
+      "error": "gcd_metrics requires: current_a, sample_mass_g, time_unit"
+    },
+    "review_revision": {
+      "ok": true,
+      "failed_checks": [],
+      "summary": {
+        "review_id": "rev_564562422ae17acc0fd5",
+        "revision_id": "revcorr_20261229T094433Z_b5ca367aeff85d",
+        "parent_sha256": "fa8d7348d299742f6aafa83f942c7f005308a8664b69ffc053e89f7a2e2841a7",
+        "corrected_sha256": "802896a66b960726cf2574ef49d8add132d66c983ab616b120dc2849aea66e4f",
+        "training_manifest_lines": 1,
+        "idempotent_repeat": true
+      },
+      "flags": {
+        "production_review_db_modified": false,
+        "production_artifacts_modified": false,
+        "parent_extraction_immutable": true
+      }
+    },
+    "isolated_eln": {
+      "record_status": "ok",
+      "approval_status": "ok",
+      "load_status": "ok",
+      "approval_count": 1,
+      "production_db_modified": false
+    },
+    "scientific_verified": false
+  }
+}

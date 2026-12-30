@@ -1,0 +1,173 @@
+{
+  "claim_evidence_mapping_tests": {
+    "cases": {
+      "unit_mismatch_rejected": {
+        "claim_id": "fixture-claim-3",
+        "claimed_unit": "J",
+        "errors": [
+          "claimed_unit_not_present_in_evidence"
+        ],
+        "evidence_mappings": [
+          {
+            "chunk_id": 1,
+            "citation": {
+              "chunk_id": 1,
+              "citation_id": "cite_361c72cd802c3321f0ad",
+              "doc_cluster_id": "doc_src_8de72212643c3575",
+              "evidence_group_id": "ev_fd12be804591ac0b",
+              "schema_version": "mat-ai/rag-citation/v1",
+              "source_id": "src_8de72212643c3575",
+              "source_label": "fixture-paper-a.md",
+              "text_sha256": "d6e5483427e13276bab050d7fecf8058471375a9dacfa98aa44e3e298fe4b727",
+              "title": "Fixture A"
+            },
+            "citation_valid": true,
+            "evidence_group_id": "ev_fd12be804591ac0b",
+            "source_id": "src_8de72212643c3575"
+          }
+        ],
+        "evidence_units": [
+          "eV"
+        ],
+        "mismatched_conditions": [],
+        "rule": "every_claim_requires_traceable_local_evidence",
+        "schema_version": "mat-ai/wp10.7.4-claim-evidence-mapping/v1",
+        "unknown_conditions": [],
+        "unsupported": true,
+        "valid": false
+      },
+      "unmapped_claim_rejected": {
+        "claim_id": "fixture-claim-2",
+        "claimed_unit": null,
+        "errors": [
+          "evidence_mapping_missing"
+        ],
+        "evidence_mappings": [],
+        "evidence_units": [],
+        "mismatched_conditions": [],
+        "rule": "every_claim_requires_traceable_local_evidence",
+        "schema_version": "mat-ai/wp10.7.4-claim-evidence-mapping/v1",
+        "unknown_conditions": [],
+        "unsupported": true,
+        "valid": false
+      },
+      "valid_claim": {
+        "claim_id": "fixture-claim-1",
+        "claimed_unit": "eV",
+        "errors": [],
+        "evidence_mappings": [
+          {
+            "chunk_id": 1,
+            "citation": {
+              "chunk_id": 1,
+              "citation_id": "cite_361c72cd802c3321f0ad",
+              "doc_cluster_id": "doc_src_8de72212643c3575",
+              "evidence_group_id": "ev_fd12be804591ac0b",
+              "schema_version": "mat-ai/rag-citation/v1",
+              "source_id": "src_8de72212643c3575",
+              "source_label": "fixture-paper-a.md",
+              "text_sha256": "d6e5483427e13276bab050d7fecf8058471375a9dacfa98aa44e3e298fe4b727",
+              "title": "Fixture A"
+            },
+            "citation_valid": true,
+            "evidence_group_id": "ev_fd12be804591ac0b",
+            "source_id": "src_8de72212643c3575"
+          }
+        ],
+        "evidence_units": [
+          "eV"
+        ],
+        "mismatched_conditions": [],
+        "rule": "every_claim_requires_traceable_local_evidence",
+        "schema_version": "mat-ai/wp10.7.4-claim-evidence-mapping/v1",
+        "unknown_conditions": [],
+        "unsupported": false,
+        "valid": true
+      }
+    },
+    "claim_generation_executed": false,
+    "fixture_kind": "contract_fixture_only_no_generated_scientific_claim",
+    "passed": true,
+    "schema_version": "mat-ai/wp10.7.4-claim-tests/v1",
+    "unsupported_claim_rate": null,
+    "unsupported_claim_rate_status": "not_evaluable_without_generated_claims"
+  },
+  "controlled_reference_assessment_count": 12,
+  "controlled_reference_status_counts": {
+    "low_confidence": 11,
+    "partial": 1
+  },
+  "passed": true,
+  "schema_version": "mat-ai/wp10.7.4-agent-evidence-tests/v1",
+  "threshold_contract_tests": {
+    "cases": [
+      {
+        "actual_status": "sufficient",
+        "answer_allowed": true,
+        "answer_scope": "conclusive",
+        "expected_status": "sufficient",
+        "fixture_id": "sufficient",
+        "passed": true,
+        "quality_contract_status": "verified"
+      },
+      {
+        "actual_status": "partial",
+        "answer_allowed": true,
+        "answer_scope": "partial_answer",
+        "expected_status": "partial",
+        "fixture_id": "partial_unknown_condition",
+        "passed": true,
+        "quality_contract_status": "degraded"
+      },
+      {
+        "actual_status": "insufficient",
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "expected_status": "insufficient",
+        "fixture_id": "no_evidence",
+        "passed": true,
+        "quality_contract_status": "needs_review"
+      },
+      {
+        "actual_status": "conflicting",
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "expected_status": "conflicting",
+        "fixture_id": "conflicting_sources",
+        "passed": true,
+        "quality_contract_status": "needs_review"
+      },
+      {
+        "actual_status": "out_of_corpus",
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "expected_status": "out_of_corpus",
+        "fixture_id": "out_of_corpus_entity",
+        "passed": true,
+        "quality_contract_status": "needs_review"
+      },
+      {
+        "actual_status": "metadata_mismatch",
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "expected_status": "metadata_mismatch",
+        "fixture_id": "metadata_mismatch",
+        "passed": true,
+        "quality_contract_status": "needs_review"
+      },
+      {
+        "actual_status": "low_confidence",
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "expected_status": "low_confidence",
+        "fixture_id": "low_confidence_score",
+        "passed": true,
+        "quality_contract_status": "needs_review"
+      }
+    ],
+    "fixture_kind": "hand_authored_contract_fixture_not_scientific_gold",
+    "passed": true,
+    "schema_version": "mat-ai/wp10.7.4-contract-tests/v1",
+    "unknown_condition_is_not_mismatch": true
+  }
+}

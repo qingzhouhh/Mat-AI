@@ -18,6 +18,18 @@
 4. **执行写操作**：生成草稿、记录实验或保存文件；写操作支持重复提交保护和人工复核。
 5. **保存记录**：保留任务、调用记录、结果文件和人工审批；私有文件不提交到 Git。
 
+这里的“五层”是**任务处理链的职责划分**，不是另一套部署架构，也不是五个独立服务。它与 [系统架构](ARCHITECTURE.md) 的对应关系如下：
+
+| 本文件的处理步骤 | 系统架构中的实现位置 |
+| --- | --- |
+| 读取输入 | API 上传、Job 输入、PDF/图片分析器和视觉 Worker |
+| 执行工具 | Request Router、任务策略、Tool Registry、7 个 MCP Server、模型适配层 |
+| 整理答案 | Agent Core、结构化规划、质量合同、证据校验和回答组织 |
+| 执行写操作 | ELN、Review、不可变 Revision、权限和幂等控制 |
+| 保存记录 | Job Store、Trace Store、Artifact、Provenance 和人工审批 |
+
+Agent Memory 目前是默认关闭的 opt-in 初版，不是已经上线的生产运行模块。`agent/memory/` 已实现 SQLite/FTS5 候选记忆、来源、项目/会话隔离、冲突、替代和撤销；Worker 在显式启用隔离数据库时可把有界 Context Pack 注入 Agent，但 Memory 永远不进入工具 Evidence。受现有鉴权保护的 REST 管理入口支持状态查询、候选提交、Memory 侧审核队列、显式审核决策和只读召回预览；Studio 仍无 Memory 页面，也没有 Memory MCP 管理端点、完整 CRUD/历史接口、自动候选提取或统一 Review Store 映射。当前对话上下文和 `TaskContext` 仍只是工作记忆的有限实现。目标边界、opt-in 配置和剩余缺口见 [Agent Memory 架构与 Opt-in 集成初版](AGENT_MEMORY_ARCHITECTURE.md)。
+
 ## 2. 现在已经能做什么
 
 | 设计目标 | 当前实现 | 入口 |
@@ -56,6 +68,7 @@ review_required / provenance / artifact
 ## 5. 目前不做什么
 
 - 不做通用材料知识图谱推理，也不把本地文献快照当作实时全量数据库。
+- 不自动把聊天摘要或模型总结写成长期记忆；Memory Service 已有显式准入，Worker 集成与 REST 管理入口默认关闭，召回只提供 `context_only` 上下文。
 - 不从单张渲染图反算 Rwp/GOF、相含量、绝对元素含量或唯一化学机理。
 - 不把 DFT/MD 模板生成描述成已经在当前主机完成相应计算。
 - 不保证覆盖所有晶体结构、PDF 版式或图谱；不支持时会返回对应状态。

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1170" viewBox="0 0 1840 1170" role="img" aria-labelledby="title desc">
   <title id="title">Mat-AI 横向系统架构图</title>
-  <desc id="desc">从左到右展示网页版、命令版、REST 和 Codex 入口，API 网关，SQLite 持久化任务与四类 Worker，Agent 编排，七个 MCP Server 与四十一个工具，运行时与数据，以及统一结果契约、产物和人工复核。网页版与 REST 走 API/Job/Worker 主链路；命令版在进程内直连 Agent Core；Codex 通过 MCP 直连工具层。图中明确模型或 OCR 缺失、工具失败、作业异常与证据冲突时的显式降级。</desc>
+  <desc id="desc">从左到右展示网页版、命令版、REST 和 Codex 入口，API 网关，SQLite 持久化任务与四类 Worker，Agent 编排，七个 MCP Server 与四十四个工具，运行时与数据，以及统一结果契约、产物和人工复核。网页版与 REST 走 API/Job/Worker 主链路；命令版在进程内直连 Agent Core；Codex 通过 MCP 直连工具层。图中明确模型或 OCR 缺失、工具失败、作业异常与证据冲突时的显式降级。本图只描述默认运行链；默认关闭的 Agent Memory 已提供 opt-in Worker 上下文集成与受限 REST 管理入口，不画入默认主链，详见独立的 Agent Memory 架构图。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -60,7 +60,7 @@
     <text x="1238" y="57" class="badge">7 MCP Servers</text>
     <line x1="1354" y1="39" x2="1354" y2="65" stroke="#dbe5f0"/>
     <circle cx="1378" cy="52" r="6" fill="#16a34a"/>
-    <text x="1394" y="57" class="badge">41 Tools</text>
+    <text x="1394" y="57" class="badge">44 Tools</text>
     <line x1="1490" y1="39" x2="1490" y2="65" stroke="#dbe5f0"/>
     <circle cx="1514" cy="52" r="6" fill="#7c3aed"/>
     <text x="1530" y="57" class="badge">4 Worker 类</text>
@@ -92,7 +92,7 @@
       <rect x="68" y="580" width="228" height="114" rx="14" fill="#faf5ff" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="7 5"/>
     </g>
     <text x="86" y="242" class="card-title">网页版 · Studio / Chat</text>
-    <text x="86" y="268" class="card-sub">工具实验室 · 文件选择</text>
+    <text x="86" y="268" class="card-sub">研究工作台 · 工具实验室</text>
     <text x="86" y="288" class="card-sub">进度/结果卡片 · 产物下载</text>
 
     <text x="86" y="359" class="card-title">命令版 · CLI / Python</text>
@@ -213,7 +213,7 @@
     <circle cx="958" cy="166" r="14" fill="#ffffff" fill-opacity="0.22"/>
     <text x="958" y="171" text-anchor="middle" class="stage-num">4</text>
     <text x="980" y="161" class="stage-title">Agent 编排</text>
-    <text x="980" y="182" class="stage-sub">Skill 策略 · 有界 ReAct · 契约</text>
+    <text x="980" y="182" class="stage-sub">任务策略 · 有界 ReAct · 契约</text>
 
     <g filter="url(#shadow)">
       <rect x="956" y="214" width="228" height="90" rx="14" fill="#ffffff" stroke="#c084fc"/>
@@ -221,7 +221,7 @@
       <rect x="956" y="452" width="228" height="84" rx="14" fill="#ffffff" stroke="#c084fc"/>
       <rect x="956" y="552" width="228" height="78" rx="14" fill="#ffffff" stroke="#c084fc"/>
     </g>
-    <text x="974" y="240" class="card-title">Skill / Request Router</text>
+    <text x="974" y="240" class="card-title">任务策略 / Request Router</text>
     <text x="974" y="263" class="card-sub">意图识别 · 快路径</text>
     <text x="974" y="282" class="card-sub">按资源类选择执行策略</text>
 
@@ -255,7 +255,7 @@
     <circle cx="1254" cy="166" r="14" fill="#ffffff" fill-opacity="0.22"/>
     <text x="1254" y="171" text-anchor="middle" class="stage-num">5</text>
     <text x="1276" y="161" class="stage-title">MCP 工具层</text>
-    <text x="1276" y="182" class="stage-sub">7 个 Server · 41 个原子工具</text>
+    <text x="1276" y="182" class="stage-sub">7 个 Server · 44 个原子工具</text>
 
     <g filter="url(#shadow)">
       <rect x="1252" y="214" width="228" height="62" rx="12" fill="#ffffff" stroke="#86efac"/>

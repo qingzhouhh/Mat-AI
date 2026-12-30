@@ -1,0 +1,344 @@
+{
+  "asset_types": [
+    "source_snapshot",
+    "model",
+    "data",
+    "data_manifest",
+    "governance_manifest",
+    "dataset_control",
+    "dependency_manifest",
+    "runtime",
+    "runtime_configuration",
+    "service",
+    "verification_evidence",
+    "rollback_reference"
+  ],
+  "authorization_status_enum": [
+    "approved_for_release",
+    "repository_license",
+    "local_audit_only",
+    "pending_review",
+    "not_assessed",
+    "not_applicable"
+  ],
+  "candidate_only": true,
+  "compatible_release_manifest_schema": "materials-agent/release-manifest/v1",
+  "component_names": [
+    "source_code",
+    "model_assets",
+    "data_assets",
+    "runtime",
+    "services",
+    "verification",
+    "rollback"
+  ],
+  "description": "非正式发布候选资产清单约束。候选状态可以包含 missing、pending_review 和未绑定证据，不得伪装为正式发布通过。",
+  "formal_release_manifest_allowed": false,
+  "json_schema": {
+    "$defs": {
+      "asset": {
+        "properties": {
+          "asset_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "asset_type": {
+            "enum": [
+              "source_snapshot",
+              "model",
+              "data",
+              "data_manifest",
+              "governance_manifest",
+              "dataset_control",
+              "dependency_manifest",
+              "runtime",
+              "runtime_configuration",
+              "service",
+              "verification_evidence",
+              "rollback_reference"
+            ]
+          },
+          "authorization_status": {
+            "enum": [
+              "approved_for_release",
+              "repository_license",
+              "local_audit_only",
+              "pending_review",
+              "not_assessed",
+              "not_applicable"
+            ]
+          },
+          "evidence_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "release_eligible": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "verification_status": {
+            "enum": [
+              "verified",
+              "verified_file_digest",
+              "verified_commit",
+              "verified_worktree_manifest",
+              "present_directory_metadata_only",
+              "declared_digest_unverified",
+              "present_unhashed",
+              "checksum_mismatch",
+              "size_mismatch",
+              "invalid_metadata",
+              "missing",
+              "runtime_observed",
+              "runtime_unavailable",
+              "configuration_bound_runtime_not_probed",
+              "evidence_unbound",
+              "directory_present_unhashed",
+              "manifest_verified_content_digest_unverified"
+            ]
+          },
+          "version": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "asset_type",
+          "version",
+          "source",
+          "path",
+          "external_reference",
+          "sha256",
+          "size",
+          "verification_status",
+          "authorization_status",
+          "evidence_reference",
+          "release_eligible"
+        ],
+        "type": "object"
+      },
+      "gate": {
+        "properties": {
+          "blocking": {
+            "type": "boolean"
+          },
+          "candidate_release_eligible": {
+            "type": "boolean"
+          },
+          "candidate_verification_status": {
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "gate_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_release_bound": {
+            "type": "boolean"
+          },
+          "source_status": {
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "gate_id",
+          "title",
+          "source_status",
+          "source_release_bound",
+          "evidence",
+          "candidate_verification_status",
+          "candidate_release_eligible",
+          "blocking"
+        ],
+        "type": "object"
+      }
+    },
+    "$id": "mat-ai/stage20-release-candidate-inventory/v1",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": true,
+    "properties": {
+      "assets": {
+        "items": {
+          "$ref": "#/$defs/asset"
+        },
+        "type": "array"
+      },
+      "blockers": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "boundaries": {
+        "type": "object"
+      },
+      "candidate_digest": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "candidate_id": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "candidate_kind": {
+        "const": "release_candidate"
+      },
+      "components": {
+        "required": [
+          "source_code",
+          "model_assets",
+          "data_assets",
+          "runtime",
+          "services",
+          "verification",
+          "rollback"
+        ],
+        "type": "object"
+      },
+      "gates": {
+        "items": {
+          "$ref": "#/$defs/gate"
+        },
+        "type": "array"
+      },
+      "generated_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "git": {
+        "type": "object"
+      },
+      "official": {
+        "const": false
+      },
+      "release_manifest": {
+        "const": false
+      },
+      "release_ready": {
+        "type": "boolean"
+      },
+      "schema_version": {
+        "const": "mat-ai/stage20-release-candidate-inventory/v1"
+      },
+      "summary": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "schema_version",
+      "candidate_kind",
+      "candidate_id",
+      "generated_at",
+      "official",
+      "release_manifest",
+      "release_ready",
+      "git",
+      "summary",
+      "assets",
+      "components",
+      "gates",
+      "blockers",
+      "boundaries",
+      "candidate_digest"
+    ],
+    "type": "object"
+  },
+  "missing_asset_contract": {
+    "release_eligible": false,
+    "verification_status": "missing"
+  },
+  "release_candidate_schema": "mat-ai/stage20-release-candidate-inventory/v1",
+  "required_asset_fields": [
+    "asset_id",
+    "asset_type",
+    "version",
+    "source",
+    "path",
+    "external_reference",
+    "sha256",
+    "size",
+    "verification_status",
+    "authorization_status",
+    "evidence_reference",
+    "release_eligible"
+  ],
+  "required_top_level_fields": [
+    "schema_version",
+    "candidate_kind",
+    "candidate_id",
+    "generated_at",
+    "official",
+    "release_manifest",
+    "release_ready",
+    "git",
+    "summary",
+    "assets",
+    "components",
+    "gates",
+    "blockers",
+    "boundaries",
+    "candidate_digest"
+  ],
+  "schema_kind": "release_candidate_asset_schema",
+  "schema_version": "mat-ai/stage20-release-candidate-asset-schema/v1",
+  "verification_status_enum": [
+    "verified",
+    "verified_file_digest",
+    "verified_commit",
+    "verified_worktree_manifest",
+    "present_directory_metadata_only",
+    "declared_digest_unverified",
+    "present_unhashed",
+    "checksum_mismatch",
+    "size_mismatch",
+    "invalid_metadata",
+    "missing",
+    "runtime_observed",
+    "runtime_unavailable",
+    "configuration_bound_runtime_not_probed",
+    "evidence_unbound",
+    "directory_present_unhashed",
+    "manifest_verified_content_digest_unverified"
+  ]
+}

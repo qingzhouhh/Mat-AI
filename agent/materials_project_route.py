@@ -129,6 +129,11 @@ def _formula_candidates(text: str) -> list[str]:
     return _dedupe([value for value, _, _ in _formula_mentions(text)])
 
 
+def extract_formula_mentions(text: str) -> list[tuple[str, int, int]]:
+    """Public formula-span helper shared by deterministic material routers."""
+    return _formula_mentions(text)
+
+
 def _annotation_formula(content: str) -> str | None:
     """Return a formula when a parenthetical label is a bare chemical formula."""
     from pymatgen.core import Composition

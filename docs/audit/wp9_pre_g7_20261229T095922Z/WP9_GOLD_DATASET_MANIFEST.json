@@ -1,0 +1,35 @@
+{
+  "annotation_count": 0,
+  "blocking_reasons": [
+    "no authorized paper-image source registry with per-record rights evidence",
+    "no completed independent double-human annotation and arbitration",
+    "no sealed holdout custodian approval",
+    "G7 metrics, thresholds and formal evaluation authorization have not been approved"
+  ],
+  "boundary": "这是未物化的 Gold Dataset 清单，不是空数据集，也不是可运行评测集。在每张图片的权利证据和人工双标注完成前，不得写入样本或宣称科学验证。",
+  "double_human_annotation_verified": false,
+  "existing_dataset_manifest_found": false,
+  "existing_dataset_manifest_path": null,
+  "g7_ready": false,
+  "generated_at": "2026-12-29T09:59:22+00:00",
+  "group_count": 0,
+  "historical_audit_status": "verified_historical_audit",
+  "historical_holdout_consumed_for_round2": true,
+  "historical_holdout_reuse_allowed": false,
+  "holdout_locked": false,
+  "image_count": 0,
+  "label_origin": "human_manual",
+  "materialized": false,
+  "paper_group_isolation_verified": false,
+  "review_count": 0,
+  "sample_count": 0,
+  "samples": [],
+  "schema_version": "mat-ai/wp9-gold-dataset-manifest/v1",
+  "source_rights_verified": false,
+  "splits": {
+    "holdout": 0,
+    "train": 0,
+    "val": 0
+  },
+  "status": "blocked_not_materialized"
+}

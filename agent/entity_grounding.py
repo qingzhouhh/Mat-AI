@@ -132,6 +132,25 @@ _INTRO_PREFIX = (
     r"说说|谈谈|关于|有关)"
 )
 
+# Institution abbreviations are common in Chinese questions, for example
+# “中科院光机所孙炳恒……”.  Keep this prefix narrow enough that ordinary
+# person-name questions are not consumed as an organisation.
+_CHINESE_INSTITUTION_PREFIX = (
+    r"(?:(?:中国科学院|中科院|中国社会科学院|中国工程院)?"
+    r"[\u4e00-\u9fff]{2,18}?"
+    r"(?:研究所|研究院|大学|学院|实验室|研究中心|所|院))"
+)
+
+_PERSON_PREDICATE = (
+    r"(?:是做什么材料的?|是做什么方向的?|是做什么的?|做什么材料的?|"
+    r"的研究方向|研究方向是什么|是谁|主要研究什么|主要研究方向是什么)"
+)
+
+_PERSON_NAME_BLOCKLIST = (
+    "课题组", "研究组", "团队", "研究所", "研究院",
+    "大学", "学院", "实验室", "研究中心",
+)
+
 
 @dataclass(frozen=True)
 class EntityMention:
@@ -191,6 +210,17 @@ def _is_generic(value: str) -> bool:
     }:
         return True
     return len(normalized) < 2
+
+
+def _looks_like_person_name(value: str) -> bool:
+    """Apply conservative Chinese-name heuristics shared by all patterns."""
+    name = _clean_entity(value)
+    return bool(
+        2 <= len(name) <= 4
+        and name[0] in _COMMON_SURNAMES
+        and not _is_generic(name)
+        and not any(marker in name for marker in _PERSON_NAME_BLOCKLIST)
+    )
 
 
 def _dedupe_mentions(mentions: Iterable[EntityMention]) -> list[EntityMention]:
@@ -428,13 +458,14 @@ def extract_query_entities(question: str) -> list[EntityMention]:
 
     # Chinese person with role suffix or common query predicate.
     role_pattern = re.compile(
-        rf"(?:^|[，。！？；：、\s]|{_INTRO_PREFIX})"
+        rf"(?:^|[，。！？；：、\s]|{_INTRO_PREFIX})\s*"
+        rf"(?:{_CHINESE_INSTITUTION_PREFIX}\s*(?:的)?\s*)?"
         r"([\u4e00-\u9fff]{2,4})"
         r"(教授|研究员|院士|老师|博士)"
     )
     for match in role_pattern.finditer(text):
         name = _clean_entity(match.group(1))
-        if name and name[0] in _COMMON_SURNAMES and not _is_generic(name):
+        if _looks_like_person_name(name):
             mentions.append(EntityMention(f"{name}{match.group(2)}", "person", (name,), True))
 
     # Plain "介绍一下张三" / "介绍一下张三，中科院某所" queries.  The surname
@@ -447,17 +478,18 @@ def extract_query_entities(question: str) -> list[EntityMention]:
     )
     for match in intro_person.finditer(text.strip()):
         name = _clean_entity(match.group(1))
-        if name and name[0] in _COMMON_SURNAMES and not _is_generic(name):
+        if _looks_like_person_name(name):
             mentions.append(EntityMention(name, "person", (name,), True))
 
     person_predicate = re.compile(
-        r"^(?:请问|关于|有关|介绍一下|介绍|了解|查询|检索|搜索|查找)?\s*"
+        rf"^(?:{_INTRO_PREFIX})?\s*"
+        rf"(?:{_CHINESE_INSTITUTION_PREFIX}\s*(?:的)?\s*)?"
         r"([\u4e00-\u9fff]{2,4}?)\s*"
-        r"(?:是做什么材料的?|是做什么的?|做什么材料的?|的研究方向|是谁|主要研究什么)"
+        rf"{_PERSON_PREDICATE}"
     )
     for match in person_predicate.finditer(text.strip()):
         name = _clean_entity(match.group(1))
-        if name and name[0] in _COMMON_SURNAMES and not _is_generic(name):
+        if _looks_like_person_name(name):
             mentions.append(EntityMention(name, "person", (name,), True))
 
     # English person/team forms.

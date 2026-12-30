@@ -1,0 +1,124 @@
+{
+  "all_lock_hashes_verified": true,
+  "all_profiles_verified_clean_rebuild": true,
+  "baseline_freeze_content_digest": "916d5f3f9a94e3377bc7101e087675d763442415539e472ce51d3753f146bb87",
+  "clean_rebuild_verified_from_saved_evidence": true,
+  "errors": [],
+  "fallback_policy": {
+    "chat_model_unavailable": "Deterministic analysis, API, MCP tools and local literature retrieval remain available; free-form model answers are unavailable.",
+    "cuda_unavailable": "Use the agent_cpu profile or mark GPU-backed capabilities unavailable; deterministic tools remain available.",
+    "paddleocr_unavailable": "Continue without coordinate-axis OCR and report OCR-dependent fields as needs_review or unavailable.",
+    "plottracer_unavailable": "Use the lightweight/OpenCV extraction path when available and report the richer tracker as unavailable."
+  },
+  "hardware_reference": {
+    "cuda": "12.4",
+    "driver": "595.71.05",
+    "gpu": "NVIDIA GeForce RTX 3090 24 GiB",
+    "note": "The CUDA profile is an optional accelerator profile. A failed GPU integrity check must fall back to CPU or disable the affected model capability; it must not be reported as GPU ready."
+  },
+  "live_environment_reprobe_performed": false,
+  "ok": true,
+  "platform": {
+    "cpu_fallback_supported": true,
+    "glibc": "2.35",
+    "machine": "x86_64",
+    "os": "Ubuntu 22.04.4 LTS"
+  },
+  "profiles": {
+    "agent_cpu": {
+      "clean_rebuild_verified": true,
+      "declared_lock_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+      "declared_python_matches_evidence": true,
+      "environment": ".venv",
+      "fingerprint_sha256": "036e2a4e037e02476f35f9ea67f62a1611cc303cef130c0c50d359f5c74d0310",
+      "lock_file": "deploy/requirements-agent-cpu.lock.txt",
+      "lock_hash_count": 140,
+      "lock_package_count": 126,
+      "lock_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+      "lock_sha256_matches": true,
+      "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cpu.json",
+      "profile_evidence_sha256": "20629edd94c69440de031ba432c713639484d84e4a8312f077970e1cd66f0a19",
+      "profile_status": "verified",
+      "python": "3.12.4",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_versions": {
+        "import_ok": true,
+        "torch_cuda_version": null,
+        "torch_version": "2.5.1+cpu"
+      }
+    },
+    "agent_cu124": {
+      "clean_rebuild_verified": true,
+      "declared_lock_sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+      "declared_python_matches_evidence": true,
+      "environment": ".venv",
+      "fingerprint_sha256": "2495c124268cfc7ead73edb9b6511640ab76ecb81e46aaa5f47ea73e773af36f",
+      "lock_file": "deploy/requirements-agent-cu124.lock.txt",
+      "lock_hash_count": 153,
+      "lock_package_count": 139,
+      "lock_sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+      "lock_sha256_matches": true,
+      "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cu124.json",
+      "profile_evidence_sha256": "fb5994a258cf95a3c12ee076f1335feda0dc7c21db0e966f84e35d9a06d280fe",
+      "profile_status": "verified",
+      "python": "3.12.4",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_versions": {
+        "import_ok": true,
+        "torch_cuda_version": "12.4",
+        "torch_version": "2.5.1+cu124"
+      }
+    },
+    "paddleocr": {
+      "clean_rebuild_verified": true,
+      "declared_lock_sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+      "declared_python_matches_evidence": true,
+      "environment": ".venv-paddle",
+      "fingerprint_sha256": "7ed9390bd0004f4a5da692c00b273b57cd5cf77595f541bf708ab968efebcf87",
+      "lock_file": "deploy/requirements-paddle.lock.txt",
+      "lock_hash_count": 88,
+      "lock_package_count": 72,
+      "lock_sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+      "lock_sha256_matches": true,
+      "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_paddleocr.json",
+      "profile_evidence_sha256": "684d1f6181ff42a4d35f85ef23f9fcbf12afec2e86d0e91e9515a8d568ffc092",
+      "profile_status": "verified",
+      "python": "3.12.4",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_versions": {
+        "import_ok": true,
+        "paddleocr_version": "3.8.0",
+        "paddlepaddle_version": "3.2.1"
+      }
+    },
+    "plottracer": {
+      "clean_rebuild_verified": true,
+      "declared_lock_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+      "declared_python_matches_evidence": true,
+      "environment": ".venv-plottracer",
+      "fingerprint_sha256": "8b86d3ea95fd4424a79812001356a970352ced99d5eb74d33d26f2bbc3cad4f5",
+      "lock_file": "deploy/requirements-plottracer.lock.txt",
+      "lock_hash_count": 26,
+      "lock_package_count": 22,
+      "lock_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+      "lock_sha256_matches": true,
+      "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_plottracer.json",
+      "profile_evidence_sha256": "231ebd7bd28386074d985722ea6b7393326c1ceb7d67415ed780e72cfb49e97d",
+      "profile_status": "verified",
+      "python": "3.14.10",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_versions": {
+        "import_ok": true,
+        "onnxruntime_version": "1.32.0",
+        "plottracer_version": "0.2.0"
+      }
+    }
+  },
+  "runtime_target_schema": "mat-ai/stage20-wp6.4-runtime-targets/v1",
+  "runtime_target_status": "fixed_target_combination",
+  "schema_version": "mat-ai/wp10.1-environment-binding/v1",
+  "source_report_sha256": {
+    "WP6_6_2_REBUILD_REPORT.md": "8ee385dc084adbd961e9eaf401c31035c7f75232a8b1362828684de9ab6864de",
+    "wp6_6_2_environment_fingerprints.json": "53a9c7ed89756a2e41984e545b38951474ff57c190a359af0f0e21056ca8d878"
+  }
+}

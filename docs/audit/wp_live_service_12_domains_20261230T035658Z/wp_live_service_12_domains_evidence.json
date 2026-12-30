@@ -1,0 +1,495 @@
+{
+  "schema_version": "mat-ai/live-service-12-domain-validation/v1",
+  "generated_at": "2026-12-30T03:56:58Z",
+  "repository": {
+    "path": "/root/autodl-tmp/mat-ai/projects/material-agent",
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2"
+  },
+  "service_stack": {
+    "deployment_mode": "local",
+    "health": "ok",
+    "ready": true,
+    "core_ready": true,
+    "capabilities": {
+      "chat": "ok",
+      "ocr": "ok",
+      "plottracer": "ok",
+      "vision": "ok",
+      "mcp": "ok"
+    },
+    "gpu_integrity": "passed",
+    "mcp_servers_verified": 7,
+    "mcp_tools_discovered": 44,
+    "running_components": [
+      "agent-api",
+      "agent-worker-cpu",
+      "agent-worker-gpu",
+      "agent-worker-model",
+      "agent-worker-vision",
+      "llama-server",
+      "mcp-document",
+      "mcp-eln",
+      "mcp-literature",
+      "mcp-matcurvs",
+      "mcp-materials-calc",
+      "mcp-property",
+      "mcp-structure",
+      "ocr-paddle",
+      "plottracer"
+    ]
+  },
+  "protected_assets": {
+    "config_json": {
+      "sha256_before": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+      "sha256_after": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+      "changed": false
+    },
+    "eln_db": {
+      "sha256_before": "e6a9c6b1af91efc573714073538c6b9011344c533abe14162e3723e79b978f54",
+      "sha256_after": "e6a9c6b1af91efc573714073538c6b9011344c533abe14162e3723e79b978f54",
+      "changed": false
+    },
+    "review_db": {
+      "sha256_before": "de25d0476dbec7b1a9dd6faeea2923a9c16e688cc0d63a99ba7a4b6ddae90587",
+      "sha256_after": "de25d0476dbec7b1a9dd6faeea2923a9c16e688cc0d63a99ba7a4b6ddae90587",
+      "changed": false
+    },
+    "job_db": {
+      "sha256_before": "5cd54c1b660236a313dd008b8f4767bc18a602ceaef3d06e87e430cfcd661007",
+      "sha256_after": "449681f422cc188f845ffc2b32dee4374bcda837edf1463f5dce3dfa973a1a93",
+      "changed": true,
+      "expected_change_reason": "Three explicit live validation Jobs were executed through the resident Worker.",
+      "job_counts_before": {
+        "cancelled": 69,
+        "failed": 552,
+        "succeeded": 1428
+      },
+      "job_counts_after": {
+        "cancelled": 69,
+        "failed": 552,
+        "succeeded": 1431
+      }
+    }
+  },
+  "execution_policy": {
+    "code_modified": false,
+    "git_write_operations": false,
+    "model_or_dependency_downloads": false,
+    "shared_environment_modification": false,
+    "matcurvs_holdout_access": false,
+    "production_eln_or_review_write": false,
+    "explicit_live_job_db_write": true,
+    "notes": [
+      "Material data queries were executed through live production-policy MCP and an isolated local_audit service instance without changing live service policy.",
+      "ELN write, approval, and immutable review-revision checks used temporary isolated databases and a temporary project root.",
+      "Three debug/artifact validation Jobs were submitted to the local Agent API; Job DB growth is the expected result and is disclosed."
+    ]
+  },
+  "domains": [
+    {
+      "id": 1,
+      "name": "文献处理",
+      "status": "partial",
+      "live_call_executed": true,
+      "verified": {
+        "pdf_pages": 13,
+        "embedded_images": 8,
+        "captioned_figures": 7,
+        "panel_candidates": 12,
+        "source_sha256": "a9d332df1e4df1de58bb241256e40f8815628e95168db58d863980b38ecc7b5d",
+        "tools": [
+          "extract_pdf_document",
+          "find_pdf_figures"
+        ],
+        "output_dir": "/tmp/wp_live_validation_20261230/domain1_pdf"
+      },
+      "limitations": [
+        "No dedicated table extraction capability was found or returned; tables remain a functional gap.",
+        "Panel segmentation/classification uses heuristics and is not independently validated against human PDF-panel ground truth."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 2,
+      "name": "文献检索",
+      "status": "partial",
+      "live_call_executed": true,
+      "verified": {
+        "index_size": 14877,
+        "retrieval_mode": "hybrid_full",
+        "algorithm": "bm25+dense-rrf+bge-rerank",
+        "bm25_candidates": 30,
+        "dense_candidates": 30,
+        "fused_candidates": 20,
+        "dense_loaded": true,
+        "reranker_loaded": true,
+        "degraded": false,
+        "returned_grounded_results": 3,
+        "all_returned_source_paths_exist": true,
+        "out_of_corpus_probe": {
+          "query": "火星土壤超导机制 量子纠缠",
+          "status": "ok",
+          "returned_count": 5,
+          "relevance_rejection_verified": false
+        }
+      },
+      "limitations": [
+        "No independent human relevance Gold exists; returned scores cannot be reported as retrieval accuracy.",
+        "The current out-of-corpus probe returned five unrelated items, so calibrated refusal/OOD behavior is not verified."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 3,
+      "name": "材料查询",
+      "status": "blocked_in_live_policy_verified_in_local_audit",
+      "live_call_executed": true,
+      "verified": {
+        "live_production_policy": {
+          "materials_project": "materials_data_access_blocked",
+          "jarvis": "materials_data_access_blocked",
+          "starrydata2": "materials_data_access_blocked",
+          "error_class": "permission_denied"
+        },
+        "isolated_local_audit": {
+          "materials_project": {
+            "status": "ok",
+            "records": 4,
+            "example_properties": ["band_gap", "density"],
+            "license_status": "review_required",
+            "service_exposure_allowed": false
+          },
+          "jarvis": {
+            "status": "ok",
+            "records": 6,
+            "example_properties": ["optb88vdw_bandgap", "density"],
+            "license_status": "public_open",
+            "service_exposure_allowed": false
+          },
+          "starrydata2": {
+            "status": "ok",
+            "records": 1,
+            "example_property": "Discharge capacity",
+            "starry_point_count": 6,
+            "license_status": "public_open",
+            "service_exposure_allowed": false
+          }
+        }
+      },
+      "limitations": [
+        "Current live MCP correctly fails closed under production policy.",
+        "local_audit proves local query capability only and does not grant production service exposure."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 4,
+      "name": "化学式分析",
+      "status": "partial_defect_found",
+      "live_call_executed": true,
+      "verified": {
+        "parse_LiFePO4": "ok",
+        "smact_feasibility_LiFePO4": "ok",
+        "explicit_charge_LiFePO4": {
+          "valid": true,
+          "total_charge": 0.0
+        },
+        "unknown_element_Zz2O3": "error:unknown_element",
+        "malformed_LiFePO4_at_sign": "incorrectly returned status=ok and parsed LiFePO4"
+      },
+      "limitations": [
+        "SMACT feasibility is a compositional plausibility screen, not a thermodynamic stability or synthesizability proof.",
+        "Malformed-formula validation fails on a trailing illegal character."
+      ],
+      "issues": ["CHEM_PARSER_ACCEPTS_TRAILING_INVALID_CHAR"],
+      "scientific_verified": false
+    },
+    {
+      "id": 5,
+      "name": "晶体结构",
+      "status": "verified_controlled",
+      "live_call_executed": true,
+      "verified": {
+        "cif_files": {
+          "si_diamond.cif": {"status": "verified", "formula": "Si", "space_group": "Fd-3m", "pbc": [true, true, true]},
+          "nacl_rock_salt.cif": {"status": "verified", "formula": "NaCl", "space_group": "Fm-3m", "pbc": [true, true, true]},
+          "sio2_alpha_quartz.cif": {"status": "verified", "formula": "SiO2", "space_group": "P3_221", "pbc": [true, true, true]}
+        },
+        "poscar": {
+          "status": "verified",
+          "formula": "Si8",
+          "space_group": "Fd-3m",
+          "pbc": [true, true, true],
+          "validation": {
+            "finite_lattice": true,
+            "positive_volume": true,
+            "finite_site_coordinates": true,
+            "positive_occupancy": true,
+            "valid": true
+          }
+        }
+      },
+      "limitations": [
+        "This verifies deterministic CIF/POSCAR parsing and geometry checks only; it is not a structure-generation or energy/force validation."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 6,
+      "name": "XRD 分析",
+      "status": "partial",
+      "live_call_executed": true,
+      "verified": {
+        "predicted_Si_diamond_peaks_2theta": [28.47, 47.34, 56.17, 69.19, 76.45],
+        "local_phase_match": {
+          "top_candidate": "si-diamond",
+          "score": 0.940923,
+          "observed_coverage": 1.0,
+          "mean_abs_position_error_deg": 0.002613,
+          "review_required": true,
+          "final_identification": false
+        },
+        "xrd_image_peak_x_px": [121, 231, 381, 471],
+        "xrd_image_coordinate_space": "pixel"
+      },
+      "limitations": [
+        "Image analysis returns pixel coordinates and does not calibrate 2theta.",
+        "Local phase matching uses a three-phase CIF subset and is candidate screening only, not confirmed phase identification."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 7,
+      "name": "图表识别",
+      "status": "verified_on_synthetic_benchmark",
+      "live_call_executed": true,
+      "verified": {
+        "sample": "synthetic_0000002_multi_curve_linear.png",
+        "synthetic_ground_truth_curve_count": 4,
+        "cv_curve_count": 4,
+        "cv_confidence": 0.87,
+        "vlm_curve_count": 4,
+        "vlm_classification": {
+          "chart_type": "line chart",
+          "confidence": 0.95,
+          "first_level": "Experimental Data",
+          "second_level": "Performance"
+        },
+        "image_sha256": "33a97f51723e052bc7b461b9edbfd15da114a2e1ae455282b7a24baba44c41c0"
+      },
+      "limitations": [
+        "The exact curve count is verified only against a synthetic benchmark.",
+        "The VLM taxonomy labels are model inferences and are not independently human-Gold verified."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 8,
+      "name": "曲线提取",
+      "status": "partial_calibration_failed",
+      "live_call_executed": true,
+      "verified": {
+        "n_curves": 4,
+        "expected_curve_count": 4,
+        "curve_tracking_pixel_mae_vs_synthetic_ground_truth": {
+          "C1": 0.318,
+          "C2": 0.316,
+          "C3": 0.497,
+          "C4": 0.339
+        },
+        "max_p95_pixel_error": 1.073,
+        "status": "degraded",
+        "coordinate_space": "pixel",
+        "calibration_confidence": 0.0,
+        "degradation_reasons": ["x_axis_calibration_failed", "pixel_coordinates_only"],
+        "review_required": true,
+        "extraction_json_sha256": "b19077cc531027d972082a1a612b1c79d6d1cfe1548f8f839fc538df1749a550",
+        "overlay_sha256": "000572b20dffb5ea1d266e5a99eea45f82a9f9ec2f5b0ba38af8e6aafe703e0b",
+        "output_dir": "data/matcurvs_outputs/wp_live_20261230_synthetic_0000002_plottracer"
+      },
+      "limitations": [
+        "Curve count and pixel trajectories match the synthetic ground truth closely, but axis calibration failed and no validated real coordinates were produced.",
+        "This does not establish real-paper curve extraction accuracy."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 9,
+      "name": "曲线分析",
+      "status": "verified_controlled",
+      "live_call_executed": true,
+      "verified": {
+        "controlled_gaussian_input": {
+          "centers": [25.0, 35.0],
+          "fwhm": [1.0, 2.0],
+          "amplitudes": [2.0, 1.0],
+          "baseline": 0.05
+        },
+        "fit_peaks": {
+          "centers": [25.0, 35.0],
+          "fwhm": [0.999999, 2.000009],
+          "areas": [2.128562, 1.99867],
+          "r2": [1.0, 1.0]
+        },
+        "y_at_x_25": 2.05,
+        "argmax_in_33_37": 35.0,
+        "peak_ratio_first_to_second": 1.952381
+      },
+      "limitations": [
+        "Verification uses controlled real-coordinate CSV input; it does not prove accuracy on noisy experimental curves."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 10,
+      "name": "电化学分析",
+      "status": "verified_controlled",
+      "live_call_executed": true,
+      "verified": {
+        "eis_randles_cpe": {
+          "recovered_Rs_ohm": 10.0,
+          "recovered_Rct_ohm": 100.0,
+          "recovered_Q_CPE": 0.00002,
+          "recovered_n_CPE": 0.85,
+          "r2_complex": 1.0,
+          "input_frequency_points": 80
+        },
+        "gcd_charge": {
+          "specific_capacity_mAh_g": 1000.0,
+          "duration_s": 7200.0,
+          "method": "I*delta_t/(3.6*m)"
+        },
+        "missing_physical_inputs": {
+          "status": "needs_review",
+          "contract_status": "insufficient_input",
+          "review_required": true,
+          "missing": ["current_a", "sample_mass_g"]
+        }
+      },
+      "limitations": [
+        "EIS and GCD checks use controlled synthetic curves with known parameters; no real-cell scientific accuracy or unique mechanism validation is claimed."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 11,
+      "name": "科研知识管理",
+      "status": "verified_live_read_only_and_isolated_write",
+      "live_call_executed": true,
+      "verified": {
+        "live_eln_search": {
+          "status": "ok",
+          "record_count": 1,
+          "example_experiment_id": "exp_ea54baea5eea4ed6"
+        },
+        "live_reviews": {
+          "status": "ok",
+          "count": 5,
+          "all_sampled_statuses_pending": true
+        },
+        "isolated_eln": {
+          "record_experiment": "ok",
+          "idempotent_replay": true,
+          "record_approval": "ok",
+          "get_experiment": "ok",
+          "search_experiments": "ok",
+          "approval_count_after_write": 1
+        },
+        "isolated_review_revision": {
+          "parent_unchanged": true,
+          "revision_created": true,
+          "artifact_created": true,
+          "training_record_created": true,
+          "coordinate_space_after": "x_real_y_pixel",
+          "corrupt_revision_count": 0
+        }
+      },
+      "limitations": [
+        "No writes were made to the production ELN or review databases.",
+        "Review write and immutable revision behavior were verified in an isolated temporary project/database only."
+      ],
+      "scientific_verified": false
+    },
+    {
+      "id": 12,
+      "name": "批量任务",
+      "status": "partial_job_artifact_association_failed",
+      "live_call_executed": true,
+      "verified": {
+        "resident_cpu_worker_debug_echo": {
+          "job_id": "job_9e5618cb5a7e49dcace3",
+          "submit_status": "queued",
+          "final_status": "succeeded",
+          "attempt_count": 1,
+          "event_types": ["queued", "claimed", "completed"],
+          "result_matches_input": true,
+          "workbench_aggregation_complete": true
+        },
+        "transient_retry_recovery": {
+          "job_id": "job_45eaabb3b0ef48d1a2ef",
+          "final_status": "succeeded",
+          "attempt_count": 2,
+          "max_attempts": 3,
+          "retry_scheduled_count": 1,
+          "result_recovered": true
+        },
+        "artifact_delivery": {
+          "job_id": "job_e7df877b07d7466c87f1",
+          "job_status": "succeeded",
+          "artifact_id": "eeab19e655a867b0_ebf6d2a4",
+          "download_bytes": 90,
+          "download_matches_upload": true,
+          "artifact_sha256": "057c330414b30c20b2f769c399b3b4eeb50347c7e7dddf53d09927f6083fa61f",
+          "api_artifact_list_by_job_count": 0,
+          "workbench_artifact_count": 0
+        }
+      },
+      "limitations": [
+        "Artifact storage and direct download work, but the Job-to-Artifact association is not materialized; both Workbench and /v1/artifacts?job_id= return zero artifacts.",
+        "Transient failure retry was verified; full Worker/API restart recovery was not exercised in this run."
+      ],
+      "issues": ["JOB_ARTIFACT_ASSOCIATION_MISSING"],
+      "scientific_verified": false
+    }
+  ],
+  "issues": [
+    {
+      "id": "CHEM_PARSER_ACCEPTS_TRAILING_INVALID_CHAR",
+      "severity": "medium",
+      "domain": 4,
+      "observed": "parse_composition_tool('LiFePO4@') returned status=ok and parsed LiFePO4.",
+      "expected": "fail-closed invalid_formula/error response"
+    },
+    {
+      "id": "LITERATURE_OOD_REJECTION_NOT_CALIBRATED",
+      "severity": "medium",
+      "domain": 2,
+      "observed": "An out-of-corpus query returned five unrelated results under status=ok.",
+      "expected": "calibrated abstain/out_of_corpus behavior or explicit low-confidence review signal"
+    },
+    {
+      "id": "CURVE_AXIS_CALIBRATION_FAILED",
+      "severity": "medium",
+      "domain": 8,
+      "observed": "Four curves were extracted correctly in pixel space, but calibration failed and coordinate_space remained pixel.",
+      "expected": "validated real-coordinate mapping before quantitative claims"
+    },
+    {
+      "id": "JOB_ARTIFACT_ASSOCIATION_MISSING",
+      "severity": "high",
+      "domain": 12,
+      "observed": "artifact.register Job succeeded and direct artifact download worked, but /v1/artifacts?job_id and Workbench returned zero linked artifacts.",
+      "expected": "Job result references and job_id-filtered artifact/Workbench aggregation"
+    }
+  ],
+  "overall": {
+    "domains_executed": 12,
+    "live_stack_verified": true,
+    "scientific_verification_complete": false,
+    "scientific_verified_domains": 0,
+    "release_ready": false,
+    "production_ready": false,
+    "conclusion": "The latest local stack is running and all 12 domains were exercised. Several controlled/live engineering paths work, but identified defects, policy blocks, calibration gaps, and absence of independent ground truth prevent a scientific-accuracy or release-ready claim."
+  }
+}

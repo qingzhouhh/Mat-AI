@@ -1,0 +1,164 @@
+{
+  "schema_version": "mat-ai/wp10.4-curve-count-tracking-config/v1",
+  "stage": "WP10.4",
+  "scope": {
+    "governance_dataset": "data/governance/matcurvs_l1_stage4_v1",
+    "governance_dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+    "governance_dataset_version": "stage4-v1",
+    "governance_validation_split": "val",
+    "allow_historical_stage4_holdout": false,
+    "independent_benchmark": "data/benchmarks/wp9-independent-reference-v1",
+    "independent_benchmark_freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "independent_benchmark_split": "test",
+    "historical_round2_holdout_allowed": false,
+    "governance_validation_chart_type": {
+      "value": "functional_line_chart",
+      "source": "matcurvs_l1_line_curve_benchmark_scope",
+      "explicit_per_sample_metadata": false
+    },
+    "synthetic_scenario_chart_types": {
+      "multi_panel": "functional_line_chart",
+      "anomalous_chart": "unknown"
+    }
+  },
+  "source_integrity": {
+    "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29",
+    "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+    "data/governance/matcurvs_l1_stage4_v1/split_manifest.json": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+    "data/benchmarks/wp9-independent-reference-v1/freeze.json": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "data/benchmarks/wp9-independent-reference-v1/synthetic/manifest.json": "6e243ef8d9021b8177163d406056a39b78f9c74be6866c4a431f88d289197dd9",
+    "data/models/curve_connection_scorer_v1.json": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184"
+  },
+  "chart_type_policy": {
+    "enabled_chart_types": [
+      "functional_line_chart"
+    ],
+    "known_disabled_chart_types": [
+      "anomalous_chart",
+      "eis_nyquist",
+      "galvanostatic_curve",
+      "raman_spectrum",
+      "xps_spectrum",
+      "xrd_pattern"
+    ],
+    "unknown_behavior": "baseline_fallback",
+    "reason": "Geometry-based connection recovery and color-cluster rescue are enabled only for explicitly scoped functional line charts. Non-monotone, looped, stacked-spectrum, malformed, or unknown chart types retain the frozen baseline."
+  },
+  "curve_count": {
+    "model_source": "curve_count_cv",
+    "max_count": 8,
+    "min_confidence_for_rescue": 0.5,
+    "min_color_clusters_for_rescue": 2,
+    "max_color_clusters_for_rescue": 8,
+    "low_confidence_shrink_threshold": 0.35,
+    "candidates": [
+      {
+        "candidate_id": "baseline_auto_k",
+        "method": "baseline"
+      },
+      {
+        "candidate_id": "bounded_color_rescue",
+        "method": "bounded_color_rescue"
+      },
+      {
+        "candidate_id": "median_signal_calibration",
+        "method": "median_signal_calibration"
+      },
+      {
+        "candidate_id": "min_signal_consensus",
+        "method": "min_signal_consensus"
+      },
+      {
+        "candidate_id": "low_confidence_shrink",
+        "method": "low_confidence_shrink"
+      },
+      {
+        "candidate_id": "combined_rescue_and_shrink",
+        "method": "combined_rescue_and_shrink"
+      }
+    ],
+    "selection_gate": {
+      "minimum_exact_k_gain": 0.02,
+      "maximum_mean_abs_error_increase": 0.02,
+      "maximum_ece_increase": 0.02,
+      "maximum_within_1_drop": 0.02,
+      "maximum_over_prediction_increase": 0.02,
+      "maximum_under_prediction_increase": 0.02,
+      "maximum_coverage_drop": 0.0,
+      "maximum_latency_p95_overhead_ms": 5.0,
+      "maximum_latency_p95_ratio": 2.0
+    }
+  },
+  "curve_tracking": {
+    "model_path": "data/models/curve_connection_scorer_v1.json",
+    "model_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+    "mode": "oracle_k",
+    "segmentation_source": "oracle_annotation_fragments",
+    "max_gap_norm": 2.0,
+    "short_fragment_min_span_px": 18.0,
+    "candidates": [
+      {
+        "candidate_id": "baseline_threshold_050",
+        "method": "baseline",
+        "high_threshold": 0.5,
+        "low_threshold": 0.5
+      },
+      {
+        "candidate_id": "guarded_threshold_045",
+        "method": "guarded_threshold_recovery",
+        "high_threshold": 0.5,
+        "low_threshold": 0.45
+      },
+      {
+        "candidate_id": "guarded_threshold_040",
+        "method": "guarded_threshold_recovery",
+        "high_threshold": 0.5,
+        "low_threshold": 0.4
+      },
+      {
+        "candidate_id": "guarded_threshold_025",
+        "method": "guarded_threshold_recovery",
+        "high_threshold": 0.5,
+        "low_threshold": 0.25
+      },
+      {
+        "candidate_id": "guarded_threshold_020",
+        "method": "guarded_threshold_recovery",
+        "high_threshold": 0.5,
+        "low_threshold": 0.2
+      }
+    ],
+    "risk_guards_for_recovered_edges": {
+      "maximum_gap_norm": 1.25,
+      "maximum_dy_norm": 1.0,
+      "maximum_direction_mismatch": 1.0,
+      "maximum_overlap_fraction": 0.25,
+      "minimum_segment_span_px": 18.0
+    },
+    "selection_gate": {
+      "minimum_curve_lr05_gain": 0.02,
+      "maximum_curve_lr06_drop": 0.01,
+      "maximum_curve_lr07_drop": 0.01,
+      "maximum_matched_iou_drop": 0.005,
+      "maximum_false_merge_increase": 0.0,
+      "maximum_false_split_increase": 0.02,
+      "maximum_continuity_drop": 0.01,
+      "hard_subset_max_curve_lr05_drop": {
+        "crossing": 0.02,
+        "crowded": 0.03,
+        "long_curve": 0.01,
+        "multi_curve": 0.03
+      },
+      "maximum_hard_subset_false_merge_increase": 0.0,
+      "maximum_latency_p95_overhead_ms": 25.0,
+      "maximum_latency_p95_ratio": 1.25
+    }
+  },
+  "claim_boundaries": {
+    "human_gold_accuracy_claimed": false,
+    "synthetic_accuracy_scope": "deterministic_generator_domain_only",
+    "historical_holdout_reused": false,
+    "model_promotion_allowed": false,
+    "release_ready": false
+  }
+}

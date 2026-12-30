@@ -1,0 +1,2312 @@
+{
+  "candidate_count": 93,
+  "generated_at": "2026-12-29T18:34:52+00:00",
+  "human_gold_available": false,
+  "rows": [
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          11580
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 20,
+          "formula": "Al3Ga2O12"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:11580:content_sha256:72b8e9f16c75a66f",
+      "paper_group_id": "doc_doi_34701120db6a26d5",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0001",
+      "query_text": "What material properties are reported for Al3Ga2O12, especially in ed phosphor embedded GC, (b) Ce3+: YAG yellow phosphor embedded GC and (c) dual-phase phos?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d183e2fb3b2ee4e1"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          677
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 1,
+          "formula": "LiDy6B3O14"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:677:content_sha256:cd8306aa4bd66e28",
+      "paper_group_id": "doc_src_b6a46458846a15ce",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0002",
+      "query_text": "What material properties are reported for LiDy6B3O14, especially in ## 问：LiDy6B3O14 的晶体结构是什么？ 答：LiDy6B3O14 crystallizes in the monoclinic P21/c space group. L?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_b6a46458846a15ce"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          11185
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 27,
+          "formula": "K2GeF6"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:11185:content_sha256:9481a9adc56ca46d",
+      "paper_group_id": "doc_doi_505be98978584844",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0003",
+      "query_text": "What material properties are reported for K2GeF6, especially in average value of 15 873 cm\u00031 (630 nm). In oxides, however, the energy of the 2Eg level var?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_2494da881b568c11"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          7521
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 20,
+          "formula": "Na2WO2F4"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7521:content_sha256:fe353cfabe605e46",
+      "paper_group_id": "doc_src_a76e04e700556123",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0004",
+      "query_text": "What material properties are reported for Na2WO2F4, especially in 用半径 更大的阳离子部分替换基质晶格中阳离子，则将 对近邻Mn 4+–配体所成键产生压力（可称为“化学 压力”），使之缩短而产生与前述施加外部压力同 样的效果。不同之处在于，施加外?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_a76e04e700556123"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          6957
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 8,
+          "formula": "Gd3Sc2Al3O12"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:6957:content_sha256:6fc68512d2645748",
+      "paper_group_id": "doc_doi_0bf304c3997217da",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0005",
+      "query_text": "What material properties are reported for Gd3Sc2Al3O12, especially in n H, Wu G, Jiang H, Zhao J, Liu Y, et al. Spectrum regulation of YAG:Ce transparent cerami?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_3ab6c29e5f557d43"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12555
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 18,
+          "formula": "CaSc1"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12555:content_sha256:2143478fbe6001f6",
+      "paper_group_id": "doc_doi_51a905ac981e2781",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0006",
+      "query_text": "What material properties are reported for CaSc1, especially in er 460 nm excitation were also recorded at RT as shown in Figure S5a,b. These decay curves?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_8ae567f16149f49c"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12884
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 30,
+          "formula": "CsPbI3"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12884:content_sha256:f9c35a918b7eabd9",
+      "paper_group_id": "doc_doi_71f0e2f843791392",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0007",
+      "query_text": "What material properties are reported for CsPbI3, especially in rsor and spin coated on top of ZnO substrates. As shown in Supplementary Fig. 13, all thos?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_64a3f5b9f47f6374"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          6842
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 14,
+          "formula": "Gd3Zn"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:6842:content_sha256:ff1fa8735f43b06f",
+      "paper_group_id": "doc_doi_1af096ba5689662e",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0008",
+      "query_text": "What material properties are reported for Gd3Zn, especially in # GGG Zn-Ge CEJ Cr?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_015cb83dadf73a8f"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          11766
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 25,
+          "formula": "La2LiTaO6"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:11766:content_sha256:405c38a7862cc9b0",
+      "paper_group_id": "doc_doi_79227bfcb77f2b8e",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0009",
+      "query_text": "What material properties are reported for La2LiTaO6, especially in .; Luo, W.; Shu, S.; Liu, Z.; Liu, Y.; et al. Highly eﬃcient non-rare-earth red emitting p?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_574d13e8cb49c980"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          8823
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 27,
+          "formula": "IS0"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8823:content_sha256:9083cf56dcdf90c7",
+      "paper_group_id": "doc_doi_a7de983e3dc952b8",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0010",
+      "query_text": "What material properties are reported for IS0, especially in 13902−13911 This is an open access article published under a Creative Commons Non-Commerci?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_622b8229457f731e"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          6716
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 27,
+          "formula": "MnO8"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:6716:content_sha256:e561ffdb458f9591",
+      "paper_group_id": "doc_doi_484e200eb15f52d7",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0011",
+      "query_text": "What material properties are reported for MnO8, especially in onal motions, and its crystallographic symmetry properties promise having six independent ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_e176f8b24b8d9a90"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          9591
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 20,
+          "formula": "Na2WO2F4"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:9591:content_sha256:1d1f69cfa65ffeb2",
+      "paper_group_id": "doc_doi_546c63ba429c5a14",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0012",
+      "query_text": "What material properties are reported for Na2WO2F4, especially in 721 3390 260 Na2WO2F4 OF-A2 16150 19930 27530 749 3521 261 OF-A2 16150 19520 27090 750 352?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_4dd2be5cc703b264"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12987
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 3,
+          "formula": "LaB6"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12987:content_sha256:29d25462995ede51",
+      "paper_group_id": "doc_doi_6c02cae994019905",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0013",
+      "query_text": "What material properties are reported for LaB6, especially in s dried for 1 week at 90 1C until a resin was formed. The produced resin of the samples wi?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_8a1c46248a8641c6"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          9187
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 3,
+          "formula": "Li4SiO4"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:9187:content_sha256:233078493c44740e",
+      "paper_group_id": "doc_doi_5ab756218c71a653",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0014",
+      "query_text": "What material properties are reported for Li4SiO4, especially in Zn1.7SiO4 + Li1.14Zn1.43SiO4 1261 and 1304 250 145.85(1261 nm); 179.56(1304 nm) [191] Li4S?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_b83cb1520be9f587"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          5898
+        ],
+        "proposed_metadata": {
+          "extracted_formula_occurrences": 14,
+          "formula": "Li3SiO4"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:5898:content_sha256:e2b463519c2d5efd",
+      "paper_group_id": "doc_doi_31e053059868b62a",
+      "query_category": "exact_material",
+      "query_id": "wp1072_0015",
+      "query_text": "What material properties are reported for Li3SiO4, especially in to the MgO lattice, and thus, helps obtain the red-emitting MgAl2O4:Mn4+ phosphor (reporte?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_9488c9369c8097f4"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          8525
+        ],
+        "proposed_metadata": {
+          "formula": "Sb2O3",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8525:content_sha256:db242f5c6086c32f",
+      "paper_group_id": "doc_doi_4b693f3f091c0c1b",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0016",
+      "query_text": "What does the literature report about the luminescence of Sb2O3?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_5fe27bb27b593967"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          9931
+        ],
+        "proposed_metadata": {
+          "formula": "SrAl12O19",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:9931:content_sha256:653492a48ab79fa3",
+      "paper_group_id": "doc_doi_a3b5259b2be86352",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0017",
+      "query_text": "What does the literature report about the luminescence of SrAl12O19?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_99b84e455b075f89"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          5937
+        ],
+        "proposed_metadata": {
+          "formula": "KSr4",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:5937:content_sha256:ea61ea68e5e579bf",
+      "paper_group_id": "doc_doi_b7f6e81a5baf0add",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0018",
+      "query_text": "What does the literature report about the photoluminescence of KSr4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_88d647f393c825a4"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          14176
+        ],
+        "proposed_metadata": {
+          "formula": "Lu3Al5O12",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:14176:content_sha256:4d20b82bc2cc1ee5",
+      "paper_group_id": "doc_doi_3073235b019432f1",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0019",
+      "query_text": "What does the literature report about the photoluminescence of Lu3Al5O12?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_22beadd689af451e"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          7337
+        ],
+        "proposed_metadata": {
+          "formula": "Y3Al5O12",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7337:content_sha256:29b5c9c35fe8b0c1",
+      "paper_group_id": "doc_doi_a443b07bd893bec1",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0020",
+      "query_text": "What does the literature report about the photoluminescence of Y3Al5O12?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_757156f4cf972e9f"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          13572
+        ],
+        "proposed_metadata": {
+          "formula": "MgAl2O4",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:13572:content_sha256:e9d665f95ec2ea1e",
+      "paper_group_id": "doc_doi_c1ebdbba4d557524",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0021",
+      "query_text": "What does the literature report about the luminescence of MgAl2O4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_67f1ff37e331efa3"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          10797
+        ],
+        "proposed_metadata": {
+          "formula": "MgAl6",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:10797:content_sha256:cb79b92826824927",
+      "paper_group_id": "doc_doi_3c0f8c4430647561",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0022",
+      "query_text": "What does the literature report about the luminescence of MgAl6?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_1b05ab225d00d490"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          13737
+        ],
+        "proposed_metadata": {
+          "formula": "LaMgGa11",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:13737:content_sha256:5b26322617a94c20",
+      "paper_group_id": "doc_doi_4e00830d73cb64fc",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0023",
+      "query_text": "What does the literature report about the luminescence of LaMgGa11?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_98eb2c752a33c17b"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12909
+        ],
+        "proposed_metadata": {
+          "formula": "SnS2",
+          "property_term": "bandgap"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12909:content_sha256:ee6d54afecbd51ec",
+      "paper_group_id": "doc_doi_17d62579841ecf32",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0024",
+      "query_text": "What does the literature report about the bandgap of SnS2?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_48740a7fbecc6511"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          5748
+        ],
+        "proposed_metadata": {
+          "formula": "Y2O2S",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:5748:content_sha256:cce3e3fe8acb89a4",
+      "paper_group_id": "doc_doi_e7015712d91e58d4",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0025",
+      "query_text": "What does the literature report about the luminescence of Y2O2S?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_0f0bd396af47a9ae"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          10473
+        ],
+        "proposed_metadata": {
+          "formula": "MnF6",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:10473:content_sha256:73e06dec8b5e60f7",
+      "paper_group_id": "doc_doi_e9fa22efe3fbd108",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0026",
+      "query_text": "What does the literature report about the luminescence of MnF6?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_dc4b95e28d28dce8"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          7561
+        ],
+        "proposed_metadata": {
+          "formula": "SrLiAl3",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7561:content_sha256:cdcba46812fccec5",
+      "paper_group_id": "doc_src_895a279720c60cc3",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0027",
+      "query_text": "What does the literature report about the photoluminescence of SrLiAl3?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_895a279720c60cc3"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          11483
+        ],
+        "proposed_metadata": {
+          "formula": "NbO6",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:11483:content_sha256:76f13e100d6364ac",
+      "paper_group_id": "doc_doi_ec2e7b28608b974a",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0028",
+      "query_text": "What does the literature report about the luminescence of NbO6?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_5fd151c668f3343f"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          8005
+        ],
+        "proposed_metadata": {
+          "formula": "Mg2TiO4",
+          "property_term": "dielectric constant"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8005:content_sha256:b0e322e32455f06f",
+      "paper_group_id": "doc_doi_a326db8fce053803",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0029",
+      "query_text": "What does the literature report about the dielectric constant of Mg2TiO4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_53d62d4ccd026b45"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "property_and_formula_cooccur_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          8201
+        ],
+        "proposed_metadata": {
+          "formula": "MgGa2O4",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8201:content_sha256:13500b548d253eaa",
+      "paper_group_id": "doc_doi_1c4db52c6b0ca9df",
+      "query_category": "performance_property",
+      "query_id": "wp1072_0030",
+      "query_text": "What does the literature report about the photoluminescence of MgGa2O4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_b4cc73e15fe80358"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "suggested_synonym_bridge_requires_human_review",
+        "proposed_chunk_ids": [
+          6582
+        ],
+        "proposed_metadata": {
+          "canonical_term": "band gap",
+          "query_synonym": "optical bandgap"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:6582:content_sha256:6a08ae70e6ba6937",
+      "paper_group_id": "doc_src_d64806abbe21dba3",
+      "query_category": "semantic_synonym",
+      "query_id": "wp1072_0031",
+      "query_text": "How is optical bandgap discussed in the study Figure S11. XRD patterns of 15 wt% L-ZAO:Mn at 300–875 K. [p.10] 10 Figure S12. PL spectra of 15 wt%?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d64806abbe21dba3"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "suggested_synonym_bridge_requires_human_review",
+        "proposed_chunk_ids": [
+          102
+        ],
+        "proposed_metadata": {
+          "canonical_term": "ionic conductivity",
+          "query_synonym": "ion transport"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:102:content_sha256:08326479bf47c6c8",
+      "paper_group_id": "doc_src_b600796a827b3ebf",
+      "query_category": "semantic_synonym",
+      "query_id": "wp1072_0032",
+      "query_text": "How is ion transport discussed in the study ## 问：结晶学术语/描述 \"The mechanism of ionic conductivity in the Nd1yEuyF3–y tysonite phase is caused by th?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_b600796a827b3ebf"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "suggested_synonym_bridge_requires_human_review",
+        "proposed_chunk_ids": [
+          9640
+        ],
+        "proposed_metadata": {
+          "canonical_term": "oxygen vacancy",
+          "query_synonym": "oxygen defect"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:9640:content_sha256:301ba0d346b5fd96",
+      "paper_group_id": "doc_doi_6525e442a0aa1c1b",
+      "query_category": "semantic_synonym",
+      "query_id": "wp1072_0033",
+      "query_text": "How is oxygen defect discussed in the study generate heat (about 150 ◦C) during the working period, which will not only cause emission loss and ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_bbdafe76f1f9b7ee"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "suggested_synonym_bridge_requires_human_review",
+        "proposed_chunk_ids": [
+          11635
+        ],
+        "proposed_metadata": {
+          "canonical_term": "photoluminescence",
+          "query_synonym": "fluorescence emission"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:11635:content_sha256:87e530a8c9ed9f22",
+      "paper_group_id": "doc_src_af586db978468223",
+      "query_category": "semantic_synonym",
+      "query_id": "wp1072_0034",
+      "query_text": "How is fluorescence emission discussed in the study tivated afterglow applicable to AC-LED [J]. Journal of Materials Chemistry C, 2016, 4(43): 10329-103?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_af586db978468223"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "suggested_synonym_bridge_requires_human_review",
+        "proposed_chunk_ids": [
+          8355
+        ],
+        "proposed_metadata": {
+          "canonical_term": "formation energy",
+          "query_synonym": "thermodynamic stabilization energy"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:8355:content_sha256:065e139d8bf38ee6",
+      "paper_group_id": "doc_doi_caab74ff978c8d17",
+      "query_category": "semantic_synonym",
+      "query_id": "wp1072_0035",
+      "query_text": "How is thermodynamic stabilization energy discussed in the study asured thermochemical table NIST-JANAF,24 one can obtain the O chemical potential mO(T,P0) at any gi?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_2a08759301471703"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "suggested_synonym_bridge_requires_human_review",
+        "proposed_chunk_ids": [
+          8888
+        ],
+        "proposed_metadata": {
+          "canonical_term": "crystal structure",
+          "query_synonym": "lattice structure"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:8888:content_sha256:c63c9f041a72efa3",
+      "paper_group_id": "doc_doi_f4ca4535bba2b839",
+      "query_category": "semantic_synonym",
+      "query_id": "wp1072_0036",
+      "query_text": "How is lattice structure discussed in the study Ga to Zn ratio but an excess of Zn in the hydrothermal reaction process, relative to Li+ replacing Z?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_40ef094919f44063"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          6813
+        ],
+        "proposed_metadata": {
+          "condition": "150 °C"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:6813:content_sha256:4187902f0b10b5b4",
+      "paper_group_id": "doc_doi_c8006cd6eac6fbba",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0037",
+      "query_text": "What experimental result is reported at 150 °C for Intermax), and a blue-emitting InGaN LED chip (~450 nm, Tsinghua Tongfang) were used to fabricate th?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d99c4c5b2a3b7721"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          13044
+        ],
+        "proposed_metadata": {
+          "condition": "1250 ℃"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:13044:content_sha256:0bd75340f88d448a",
+      "paper_group_id": "doc_doi_14747829fcdc5a34",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0038",
+      "query_text": "What experimental result is reported at 1250 ℃ for nd (b) present the SEM images of the polished surface of Ba0.72Al10.85O17.25:0.03Eu2+, 0.15 Mn2+ cer?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_6418908043822b24"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          9112
+        ],
+        "proposed_metadata": {
+          "condition": "260 K"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:9112:content_sha256:7eef942df0679c52",
+      "paper_group_id": "doc_doi_22250082bf2141c4",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0039",
+      "query_text": "What experimental result is reported at 260 K for 260 K to 290 K. Besides, the maximum relative sensitivities for temperature-dependent IMn 4+/IMn 3+,?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d23ddbd45a702aa0"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          9810
+        ],
+        "proposed_metadata": {
+          "condition": "100 °C"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:9810:content_sha256:2e65a88d10e22a58",
+      "paper_group_id": "doc_doi_81820216fe5802a4",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0040",
+      "query_text": "What experimental result is reported at 100 °C for hemical Society. c,d) Reproduced with permission.[215] Copyright 2017, Science. e,f) Reproduced with?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d75f35ac59aa7b77"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          8234
+        ],
+        "proposed_metadata": {
+          "condition": "36 k"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8234:content_sha256:dba13ee665c2fedd",
+      "paper_group_id": "doc_doi_93bf45cf15a6875e",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0041",
+      "query_text": "What experimental result is reported at 36 k for onal solid state reactions. Firstly, raw materials SrCO3 (99.0%), CeO2 (99.99%), Eu2O3 (99.99%), Li2?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_78811873c4dd4c31"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          5103
+        ],
+        "proposed_metadata": {
+          "condition": "320°C"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:5103:content_sha256:75b706a253706ce1",
+      "paper_group_id": "doc_src_98e4ec02ad0d7913",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0042",
+      "query_text": "What experimental result is reported at 320°C for ## 问：经典分子动力学在高温氧化研究中揭示了哪些关键现象？ 答：经典分子动力学在高温氧化研究中揭示了多个关键现象，包括晶界扩散机制、晶间腐蚀、合金表面的湿氧化过程、碳纤维的高温氧化行为、金属表面的初?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_98e4ec02ad0d7913"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12013
+        ],
+        "proposed_metadata": {
+          "condition": "100 °C"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12013:content_sha256:223b3053be3a1b3d",
+      "paper_group_id": "doc_doi_0baeb7615d210c8a",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0043",
+      "query_text": "What experimental result is reported at 100 °C for Logo. The anticounterfeiting logo was prepared by a solution-casting method. Polyvinyl alcohol (Sino?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_6b40ca620cf2e98a"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          6311
+        ],
+        "proposed_metadata": {
+          "condition": "141°C"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:6311:content_sha256:0a45d5fe4938e98b",
+      "paper_group_id": "doc_doi_04b3349c13337fc5",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0044",
+      "query_text": "What experimental result is reported at 141°C for 16.1 0.49 48.7 Letter Vol. 42, No. 20 / October 15 2017 / Optics Letters 4101 [p.4] SnO/MnO, which h?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d4241a5164508cff"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12411
+        ],
+        "proposed_metadata": {
+          "condition": "2k"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12411:content_sha256:e950aa543087a27d",
+      "paper_group_id": "doc_src_58fdf4edd2bc9e5d",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0045",
+      "query_text": "What experimental result is reported at 2k for cal models of the transition metal ion luminescence thermal quenching. Model name Radiative rate kR ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_58fdf4edd2bc9e5d"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          13302
+        ],
+        "proposed_metadata": {
+          "condition": "200℃"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:13302:content_sha256:73f33d7b4a05d512",
+      "paper_group_id": "doc_doi_3a669be300b2af16",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0046",
+      "query_text": "What experimental result is reported at 200℃ for e highest energy transfer efficiency reaches 47%. Furthermore, LuAG:1.5Eu3+ exhibits superior anti-t?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_55266a3e0d14c37f"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          12782
+        ],
+        "proposed_metadata": {
+          "condition": "1350 °C"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12782:content_sha256:cf897226baf23344",
+      "paper_group_id": "doc_src_1854b977fab8defa",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0047",
+      "query_text": "What experimental result is reported at 1350 °C for 𝐹𝐹𝑜𝑜 ′′ + 2𝑉𝑉𝐶𝐶𝐶𝐶 ′′ (3.1) 产生的Ca2+空位会促进晶格扩散，并在一定程度上促进晶粒生长。从图3.6 （c）中可以观察到，在1350 °C 时样品具有最高透过率，为47.1%?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_1854b977fab8defa"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "condition_text_found_in_candidate_chunk",
+        "proposed_chunk_ids": [
+          7860
+        ],
+        "proposed_metadata": {
+          "condition": "20 K"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7860:content_sha256:b40228f2ebdf93f6",
+      "paper_group_id": "doc_doi_be293cc73b77f778",
+      "query_category": "experimental_condition",
+      "query_id": "wp1072_0048",
+      "query_text": "What experimental result is reported at 20 K for 5 PLE; Fig. 10(a) Mn2+ KZnF3 2.325 (4T1) 2.172 (4T1) 6 4 PL (E0); Fig. 5(c) PLE; Fig. 5(c) Ca3Al2(Si?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_6aeed15402f377dc"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          7095
+        ],
+        "proposed_metadata": {
+          "condition": "room temperature",
+          "formula": "Lu2CaMg2",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7095:content_sha256:38a3cce38cdf3b5d",
+      "paper_group_id": "doc_doi_c9cbe9b9ada6a0a3",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0049",
+      "query_text": "Under room temperature, what is reported for the photoluminescence of Lu2CaMg2?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_bb4d5cae1f8ae7b1"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          9356
+        ],
+        "proposed_metadata": {
+          "condition": "400 K",
+          "formula": "MgAl2O4",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:9356:content_sha256:f78ec0fab52cc2e8",
+      "paper_group_id": "doc_doi_9b9809c80f2d9122",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0050",
+      "query_text": "Under 400 K, what is reported for the luminescence of MgAl2O4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_72352e16e54ed25c"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          10409
+        ],
+        "proposed_metadata": {
+          "condition": "298 K",
+          "formula": "Ba2MgSi2O7",
+          "property_term": "bandgap"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:10409:content_sha256:de27ae3b4dd2dd6d",
+      "paper_group_id": "doc_doi_f43deecbbe61f131",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0051",
+      "query_text": "Under 298 K, what is reported for the bandgap of Ba2MgSi2O7?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_6565c09f7e010999"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          7004
+        ],
+        "proposed_metadata": {
+          "condition": "room temperature",
+          "formula": "Ba9Lu2Si6O24",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7004:content_sha256:1a2f85e3e1689ecd",
+      "paper_group_id": "doc_doi_73a54986cb656105",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0052",
+      "query_text": "Under room temperature, what is reported for the luminescence of Ba9Lu2Si6O24?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_ee2f33ed6e184574"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          8582
+        ],
+        "proposed_metadata": {
+          "condition": "room temperature",
+          "formula": "MgAl2O4",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8582:content_sha256:6e67140d39ea72c3",
+      "paper_group_id": "doc_doi_4a36a4017e019ea1",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0053",
+      "query_text": "Under room temperature, what is reported for the photoluminescence of MgAl2O4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_53c4f623099616d5"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          10347
+        ],
+        "proposed_metadata": {
+          "condition": "2 GPa",
+          "formula": "Li2CdSiO4",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:10347:content_sha256:49487bf2b72e4f59",
+      "paper_group_id": "doc_doi_5ff6deb440cfcd17",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0054",
+      "query_text": "Under 2 GPa, what is reported for the luminescence of Li2CdSiO4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_eed801ee1d5310f6"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          7145
+        ],
+        "proposed_metadata": {
+          "condition": "room-temperature",
+          "formula": "Al2Ga3O12",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:7145:content_sha256:df60d5222689eb4c",
+      "paper_group_id": "doc_doi_d902eb23a3e1ce57",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0055",
+      "query_text": "Under room-temperature, what is reported for the photoluminescence of Al2Ga3O12?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_3eaebca12afb39eb"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          11836
+        ],
+        "proposed_metadata": {
+          "condition": "2020\nK",
+          "formula": "Lu3Al5O12",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:11836:content_sha256:dc8477e616209f19",
+      "paper_group_id": "doc_doi_c025771d10a5b595",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0056",
+      "query_text": "Under 2020\nK, what is reported for the luminescence of Lu3Al5O12?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_d6cd4da4f5b8019e"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          13062
+        ],
+        "proposed_metadata": {
+          "condition": "room temperature",
+          "formula": "Ga2O3",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:13062:content_sha256:26ef2b92c46e7a57",
+      "paper_group_id": "doc_doi_2ddbce27fb028b91",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0057",
+      "query_text": "Under room temperature, what is reported for the photoluminescence of Ga2O3?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_df3f678af21c5eaf"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          8043
+        ],
+        "proposed_metadata": {
+          "condition": "77 K",
+          "formula": "Mg2SiO4",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:8043:content_sha256:968f7eaa801cdb8a",
+      "paper_group_id": "doc_doi_8fb34a5136d06388",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0058",
+      "query_text": "Under 77 K, what is reported for the luminescence of Mg2SiO4?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_9a380d1c6b848e85"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          12075
+        ],
+        "proposed_metadata": {
+          "condition": "room temperature",
+          "formula": "Ce2SiO5",
+          "property_term": "luminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:12075:content_sha256:917ba91250b90086",
+      "paper_group_id": "doc_src_c3290d3769fc02c4",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0059",
+      "query_text": "Under room temperature, what is reported for the luminescence of Ce2SiO5?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_c3290d3769fc02c4"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "formula_property_and_condition_cooccur",
+        "proposed_chunk_ids": [
+          10672
+        ],
+        "proposed_metadata": {
+          "condition": "room temperature",
+          "formula": "MgY2Al4SiO12",
+          "property_term": "photoluminescence"
+        },
+        "proposed_relevance_grade": 3
+      },
+      "evidence_reference": "chunk:10672:content_sha256:b5190f0ecb4c2f09",
+      "paper_group_id": "doc_doi_8ccfe451d1ee5ed6",
+      "query_category": "multi_condition",
+      "query_id": "wp1072_0060",
+      "query_text": "Under room temperature, what is reported for the photoluminescence of MgY2Al4SiO12?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_ff1c4ee0ea7c7ad5"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          6064
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "experiment"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:6064:content_sha256:29328c2db0771fd3",
+      "paper_group_id": "doc_doi_724bff59b5e9ca94",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0061",
+      "query_text": "How does computational evidence compare with experimental evidence for nd is independent of pressure. Also, the ZPL energies of the 5T2 and 1T2 excited states relative to 5E have ca?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_b651a206e2ea60d2"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          13230
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "制备"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:13230:content_sha256:8f9c5ab904a14528",
+      "paper_group_id": "doc_src_2252188a522c42b7",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0062",
+      "query_text": "How does computational evidence compare with experimental evidence for 从而出现氧结构空缺，其形成如缺陷反应见式（1） [11, 12]： Ce O Ce e C V e      2 2C O O （1） 上式表示的是氧空位形成机理。其中，OO 和 CeCe是O及Ce在CeO2?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_2252188a522c42b7"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          14366
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "实验"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:14366:content_sha256:826c8375af91eb58",
+      "paper_group_id": "doc_doi_3fa85b4048600815",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0063",
+      "query_text": "How does computational evidence compare with experimental evidence for tion theory, DFT) 方法计算了CeO2(111)、(110)和 (100)晶面的电子结构，计算结果表明当氧原子上的 电子转移到相邻的两个铈离子后，氧空位形成，同 时铈离子由+4价被还原至+3价。另外，他们?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_5a01af6a0610a466"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          13362
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "experiment"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:13362:content_sha256:73efddb3a9a09ea6",
+      "paper_group_id": "doc_doi_08e153efc65278b6",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0064",
+      "query_text": "How does computational evidence compare with experimental evidence for pped with a 150 W Xe lamp. The X-ray absorption experiments were carried out at the XAS station (BL14W1) of th?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_8536cd198d65e9ea"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          11442
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "experiment"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:11442:content_sha256:5d639107dba0a0de",
+      "paper_group_id": "doc_doi_161dbf7fc818ccf9",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0065",
+      "query_text": "How does computational evidence compare with experimental evidence for rategy has also been reported in the related researches on lanthanidedoped materials as well as Mn4+-doped oxi?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_71b9a3f6faa24e35"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          11302
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "experiment"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:11302:content_sha256:74cd5e2fb5c20a8b",
+      "paper_group_id": "doc_doi_15a569e56126c162",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0066",
+      "query_text": "How does computational evidence compare with experimental evidence for phosphors.[21] In general, the optical properties of a material are determined by the behavior of its electron?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_3f653f6499c319a1"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          11096
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "实验"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:11096:content_sha256:18ea0deb77ed3006",
+      "paper_group_id": "doc_src_afe26f8da9268829",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0067",
+      "query_text": "How does computational evidence compare with experimental evidence for 得更加突出。在高功率密度激发下,器件产生的 [p.17] 1474 发 光 学 报 第42 卷 热量也会增加,荧光材料的温度将远远高于100 ~ 200 ℃的温度范围。开发抗热猝灭性能更高的新 型荧光材料,关键在于对材料?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_afe26f8da9268829"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          10683
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "experiment"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:10683:content_sha256:b9f0cf9f9e5b90dc",
+      "paper_group_id": "doc_doi_9033c72657ba6c47",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0068",
+      "query_text": "How does computational evidence compare with experimental evidence for rature (B1000 1C) and the dense structure built by the face-sharing Sc1O6, Sc2O6, BaO9 and NaO12 polyhedrons o?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_6725d7017f258d9f"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          14287
+        ],
+        "proposed_metadata": {
+          "calculation_term": "dft",
+          "experimental_term": "experiment"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:14287:content_sha256:db7d583b5060c736",
+      "paper_group_id": "doc_doi_4374939d1e2652c5",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0069",
+      "query_text": "How does computational evidence compare with experimental evidence for ion of an EPR spectral line which could be assigned to O−ions in YAG was mentioned in [41]. However, the most ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_e3873def72d4ca4a"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "both_computation_and_experiment_terms_present",
+        "proposed_chunk_ids": [
+          584
+        ],
+        "proposed_metadata": {
+          "calculation_term": "高通量计算",
+          "experimental_term": "实验"
+        },
+        "proposed_relevance_grade": 2
+      },
+      "evidence_reference": "chunk:584:content_sha256:3ab5d922339c443c",
+      "paper_group_id": "doc_src_e99269f753b652b0",
+      "query_category": "computed_vs_experimental",
+      "query_id": "wp1072_0070",
+      "query_text": "How does computational evidence compare with experimental evidence for ## 问：电池研究中哪些体系较成熟，哪些属于当前研究热点？ 答：从商业化和工程成熟度看，锂离子电池的液态电解质体系仍占主导，典型组合是石墨负极配合 LCO、NCM、NCA 或 LFP 等正极，并使用碳酸酯电解液、隔膜和集?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_e99269f753b652b0"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          460
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:460:content_sha256:c2d5f3bdbbe8af4a",
+      "paper_group_id": "doc_src_7880b2faad626eb6",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0071",
+      "query_text": "Does Ca2HgBi show room-temperature superconductivity at 1500 GPa in the study 子形成能为 -0.208 eV/atom。 来源：formation-energy.parquet（Materials Project DFT，条目 288） ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_7880b2faad626eb6"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          9314
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:9314:content_sha256:6167eecec71746ec",
+      "paper_group_id": "doc_doi_4303bdaba6cf4189",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0072",
+      "query_text": "Does CH11357 show room-temperature superconductivity at 1500 GPa in the study ublished on 31 January 2013. Downloaded on 10/20/2021 9:11:18 AM. View Article O?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_161a5efbbf4f3b60"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          10579
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:10579:content_sha256:1874230759233c07",
+      "paper_group_id": "doc_doi_4a3729788a2e30ac",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0073",
+      "query_text": "Does La4Ti3O12 show room-temperature superconductivity at 1500 GPa in the study n4+-doped phosphors. 2 Experimental and computational methods 2.1 Preparation No?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_a7d5e3e3e1a34ca8"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          13856
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:13856:content_sha256:6a0a9e83d927a41b",
+      "paper_group_id": "doc_doi_fb76cd50785ec4db",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0074",
+      "query_text": "Does SrAl3BO7 show room-temperature superconductivity at 1500 GPa in the study ３ｒｅｐｒｅｓｅｎｔｔｈｅｌｉｎｅａｒｆｕｎｃｔｉｏｎ ｆｒｏｍＥｑ. (５) ｓｈｉｆｔｅｄｕｐｗａｒｄａｎｄｄｏｗｎｗａｒｄｂｙｔｈｉｓ ｖａｌｕｅｏｆσ.?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_35eba097c93cc7e6"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          11886
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:11886:content_sha256:95bc3b1794c214d8",
+      "paper_group_id": "doc_doi_54786118002fac18",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0075",
+      "query_text": "Does Li2ZnSiO4 show room-temperature superconductivity at 1500 GPa in the study cribed to the isolated Mn2+ and exchange-coupled Mn2+-Mn2+ dimer, respectively. ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_bbfe4b2ea54453df"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          8213
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:8213:content_sha256:d01c2d7735c36458",
+      "paper_group_id": "doc_src_8884f5a42d1c8bd5",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0076",
+      "query_text": "Does GeO2 show room-temperature superconductivity at 1500 GPa in the study %) was added to the raw materials as a flux. Y3(Al4.8Mn0.1Si0.1)O12 (YAG:0.1Mn, ?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_8884f5a42d1c8bd5"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          11681
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:11681:content_sha256:56a76741885998fd",
+      "paper_group_id": "doc_doi_4e88a7a8a6dfda4e",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0077",
+      "query_text": "Does Na2ZnSiO4 show room-temperature superconductivity at 1500 GPa in the study ik 225, 165715 (2021). https://doi.org/ 10.1016/j.ijleo.2020.165715 7. C. Liu, Z?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_e6c2edd8c80724fd"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          11728
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:11728:content_sha256:a44c361876b899ce",
+      "paper_group_id": "doc_doi_e8f3ff688462ca4a",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0078",
+      "query_text": "Does H2O show room-temperature superconductivity at 1500 GPa in the study CT). The PLE and PL spectra were obtained using a Fluorescence Spectropho­ tomet?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_c65e24d7407f4f96"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          7809
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:7809:content_sha256:06cc1b83afb6c522",
+      "paper_group_id": "doc_doi_5594b82155e6cb0a",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0079",
+      "query_text": "Does Al2O3 show room-temperature superconductivity at 1500 GPa in the study e imbalance because ­Cr3+ has the same valence state as ­Al3+, so it is still su?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_35c57e4efc9b7b17"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          10142
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:10142:content_sha256:8a3e81d7e55dd57a",
+      "paper_group_id": "doc_doi_3fce3f1b35c29aff",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0080",
+      "query_text": "Does Y3Al5O12 show room-temperature superconductivity at 1500 GPa in the study # Mn4+YAG 二价替代 合金化合物?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_c1886f111ac1e5e3"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          14105
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:14105:content_sha256:17a8633b00e86c6c",
+      "paper_group_id": "doc_doi_b616c26ed5b8703d",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0081",
+      "query_text": "Does AlO4 show room-temperature superconductivity at 1500 GPa in the study of octahedral site this value falls at x = ~3.4 in respect to x = ~1.9 for the t?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_05e9e8e532463621"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "unverified_condition_conflict_probe",
+        "proposed_chunk_ids": [
+          13089
+        ],
+        "proposed_metadata": {
+          "conflicting_condition": "room-temperature superconductivity at 1500 GPa",
+          "proposed_hard_negative": true
+        },
+        "proposed_relevance_grade": 1
+      },
+      "evidence_reference": "chunk:13089:content_sha256:54af3776549f5c39",
+      "paper_group_id": "doc_doi_cd8a74b2cbaae59b",
+      "query_category": "hard_negative",
+      "query_id": "wp1072_0082",
+      "query_text": "Does CdSiO3 show room-temperature superconductivity at 1500 GPa in the study ectrometer was used. The integrating sphere is coated with spectralon, a white d?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "src_39969eecff24b04f"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Mg2IrH6"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_7021e82d6e0e2820",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0083",
+      "query_text": "What experimental synthesis conditions were reported for Mg2IrH6?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Na8SnSb4"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_51eceafec9ecae19",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0084",
+      "query_text": "What is the electrochemical cycling stability of Na8SnSb4 in seawater?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Nb2Zr7O17"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_15ec0a6b5878b648",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0085",
+      "query_text": "What grain-boundary diffusion barrier is reported for Nb2Zr7O17?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Li5Y2F11"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_dd63b0f9f27f5ac9",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0086",
+      "query_text": "What photoluminescence quantum yield is reported for Tm3+-doped Li5Y2F11?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Rb7Cu3Cl12"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_57a8e6c0f83e374d",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0087",
+      "query_text": "What elastic constants were calculated for monoclinic Rb7Cu3Cl12?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Bi5FeTi3O15"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_a8d67b142d927d63",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0088",
+      "query_text": "What piezoelectric response does Bi5FeTi3O15 show at 15 GPa?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "K3V2(PO4)2F3"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_3504b14dc9f985ee",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0089",
+      "query_text": "What is the all-solid-state cycling stability of K3V2(PO4)2F3?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Zr7Ni3Sn8"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_3abdb86c93f98dba",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0090",
+      "query_text": "What thermoelectric figure of merit was measured for Zr7Ni3Sn8 at 900 K?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Sr5Ga8O17"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_55f8da683a04f95c",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0091",
+      "query_text": "What cathodoluminescence is reported for Eu2+-doped Sr5Ga8O17?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Cr3Te4"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_49326b466adf4c6b",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0092",
+      "query_text": "What magnetic anisotropy is measured for Cr3Te4 thin films at 2 K?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    },
+    {
+      "auto_suggestion": {
+        "gold": false,
+        "proposal_basis": "distinctive_material_formula_absent_from_local_corpus",
+        "proposed_chunk_ids": [],
+        "proposed_metadata": {
+          "absence_check_scope": "local_bm25_corpus_text",
+          "absent_formula": "Ti7Nb3Al2"
+        },
+        "proposed_relevance_grade": 0
+      },
+      "evidence_reference": "none",
+      "paper_group_id": "paper_group_ooc_95ad874e0a7ef6d9",
+      "query_category": "out_of_corpus",
+      "query_id": "wp1072_0093",
+      "query_text": "What defect thermodynamics were calculated for Ti7Nb3Al2 at 800 °C?",
+      "reason": "pending_human_review; automatic derivation is not a Gold label",
+      "relevance_grade": null,
+      "relevant_chunk_ids": [],
+      "review_status": "pending",
+      "reviewer_id": null,
+      "source_id": "none"
+    }
+  ],
+  "schema_version": "mat-ai/wp10.7.2-relevance-annotation-queue/v1",
+  "status": "partial_pending_human_review"
+}

@@ -32,8 +32,22 @@ def test_rule_ablation_profile_env_enables_opt_in_only_for_current(tmp_path) -> 
         tmp_path / "disabled",
     )
 
-    assert current[rule_ablation.EXPERIMENTAL_RULES_ENV] == "steep_segment_densification"
-    assert disabled[rule_ablation.EXPERIMENTAL_RULES_ENV] == ""
+    current_rules = set(
+        filter(
+            None,
+            current[rule_ablation.EXPERIMENTAL_RULES_ENV].split(","),
+        )
+    )
+    disabled_rules = set(
+        filter(
+            None,
+            disabled[rule_ablation.EXPERIMENTAL_RULES_ENV].split(","),
+        )
+    )
+    assert current_rules == set(rule_ablation.EXPERIMENTAL_RULES)
+    assert disabled_rules == set(rule_ablation.EXPERIMENTAL_RULES) - {
+        "steep_segment_densification"
+    }
     assert current["MATCURVS_OUTPUT_ROOT"] != disabled["MATCURVS_OUTPUT_ROOT"]
 
 

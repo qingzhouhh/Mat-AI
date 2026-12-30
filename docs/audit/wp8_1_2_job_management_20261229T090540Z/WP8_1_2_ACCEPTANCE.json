@@ -1,0 +1,162 @@
+{
+  "schema_version": "materials-agent/stage-acceptance/v1",
+  "phase": "WP8.1.2",
+  "title": "Read-only Job Workbench aggregation",
+  "generated_at": "2026-12-29T09:05:40Z",
+  "authorization": {
+    "source": "user_directive_to_enter_wp8_1_2",
+    "scope": [
+      "implement GET /v1/jobs/{job_id}/workbench",
+      "aggregate persisted Job, Event, Result summary, Artifact, Trace and Review evidence",
+      "preserve existing ownership semantics and read-only storage boundaries",
+      "add isolated contract, regression and readonly tests"
+    ],
+    "explicitly_excluded": [
+      "starting or restarting API, Worker, MCP, OCR, Plottracer or llama-server",
+      "changing Python environments, dependencies, model assets or production configuration",
+      "writing to production databases or changing Model/QRA datasets",
+      "running training, GPU validation or MatCurvs Holdout",
+      "Git add, commit, push, merge, rebase, reset, checkout, clean, stash or tag",
+      "creating a formal Release Manifest",
+      "entering WP8.1.3 or later work packages"
+    ]
+  },
+  "stage_status": {
+    "wp8_1_2_implementation": "completed_locally",
+    "wp8_1_2_acceptance": "completed_pending_human_review",
+    "wp8_1_2_complete": true,
+    "wp8_1_complete": false,
+    "wp8_1_3_started": false,
+    "release_ready": false,
+    "formal_release_manifest_created": false,
+    "stop_at_gate": "WP8.1.3"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "staged_changes": 0,
+    "preexisting_tracked_modified_files": 59,
+    "preexisting_untracked_entries_before_wp8_1_2_reports": 612,
+    "git_mutations_by_this_work_package": false,
+    "note": "The worktree already contained extensive uncommitted Stage work; those changes were preserved."
+  },
+  "implemented_contract": {
+    "route": "GET /v1/jobs/{job_id}/workbench",
+    "schema_version": "materials-agent/job-workbench/v1",
+    "query_limits": {
+      "event_limit": {"default": 50, "min": 1, "max": 200},
+      "artifact_limit": {"default": 50, "min": 1, "max": 100},
+      "trace_limit": {"default": 20, "min": 1, "max": 50},
+      "review_limit": {"default": 50, "min": 1, "max": 100}
+    },
+    "sections": ["job", "result", "events", "artifacts", "traces", "reviews", "aggregation"],
+    "ownership": "Missing and unauthorized Jobs share 404 job_not_found; admin access remains scoped to the Job owner for child evidence.",
+    "artifact_association_order": ["job_result", "metadata_job_id", "review_revision"],
+    "trace_relationship": "Only structured trace_id/trace_ids from the authenticated Job result are followed; task_id and workflow_id are never treated as job_id.",
+    "trace_owner_scope": "Tool invocations require job.user_id. Model-only traces require an explicit matching owner in the record and fail closed otherwise.",
+    "review_relationship": "reviews.job_id is authoritative; revisions are discovered from immutable revision manifests.",
+    "read_only_guarantee": "The route does not create Job, Trace, Review or Artifact storage and does not mutate existing source databases, sidecars or files.",
+    "partial_storage_semantics": "A failed optional child store returns HTTP 200 with status=unavailable for that section and aggregation.complete=false."
+  },
+  "readonly_design": {
+    "helper": "agent/sqlite_readonly.py",
+    "strategy": "Create a private inode view with Linux FICLONE reflink when supported, otherwise copy, then open mode=ro with PRAGMA query_only=ON.",
+    "source_change_detection": "Compare source DB/WAL file signatures before and after view creation; retry up to three times and fail closed.",
+    "hot_rollback_journal": "Fail closed without recovery writes.",
+    "temporary_location": "Configured temp directory, same-device project data/runtime when available, or system temp directory.",
+    "temporary_view_removed_after_use": true,
+    "source_sidecar_creation_prevented": true,
+    "xfs_reflink_verified": true
+  },
+  "contract_checks": {
+    "schema_validation_passed": true,
+    "explicit_relationship_only_passed": true,
+    "owner_and_admin_scope_passed": true,
+    "redaction_and_path_folding_passed": true,
+    "bounded_summary_and_truncation_passed": true,
+    "large_result_arrays_omitted": true,
+    "partial_and_unavailable_sections_passed": true,
+    "model_only_trace_owner_scope_passed": true,
+    "validation_422_passed": true,
+    "missing_or_corrupt_job_store_503_passed": true,
+    "corrupt_persisted_job_json_500_passed": true,
+    "missing_storage_creation_prevented": true
+  },
+  "test_summary": {
+    "environment": "existing Agent CUDA virtual environment, Python 3.12.4",
+    "specialized_tests_passed": 14,
+    "regression_tests_passed": 84,
+    "tests_failed": 0,
+    "warnings": 1,
+    "warning": "Starlette TestClient anyio.abc.BlockingPortal deprecation warning",
+    "release_security_check_ok": true,
+    "secret_scan_findings": 0,
+    "git_diff_check_passed": true,
+    "python_compile_passed": true
+  },
+  "source_digests_sha256": {
+    "agent/sqlite_readonly.py": "8e806b5300b47c50672de5401d7b933fe48fec7711ccf40fb8426f4ead0da2fc",
+    "agent/workbench.py": "9b0279ef5d398460e295f420db47a9e1da213b68b8adf7acb9d2f7ecb8fbbb5f",
+    "agent/job_store.py": "e1ba392ee662dd119b8a06f014f3191c17e4777efd29bb4c3758a21ef438be93",
+    "agent/artifacts.py": "99fa5d7d56df1527ce40dbba067686bd21f62031fd6f0fca038e793ac5782422",
+    "agent/trace_store.py": "4fd0ad285110e50f70b031170372ddcfa2eeffbad1fb56cfa679d5656fa85f08",
+    "agent/review_store.py": "cfca058f907f88b6400099ab5e4bc7c2f934c401c1f7e888db6fe8e050c2198c",
+    "agent/review_revision.py": "70615c751b753f083a42c07035a5299b93def1c669a259d3518f9ed3844b9047",
+    "agent/api.py": "b601ee977ac3e870d1b82d1cf1ee675f3789f61e0699bd430d902f3230066c93",
+    "agent/tests/test_wp8_workbench_contract.py": "abc2d933878a63a9dc52f5f26752cc5cd7efd64cf07943680ad771b80dba5443",
+    "agent/tests/test_wp8_workbench_readonly.py": "0d6b30d803489ab351a0582c597523cff2ba1340dea4f607bb2e5bd31ffa2e01",
+    "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_WORKBENCH_SCHEMA.json": "12431850d8e42e8198387d980a9f58302831b0c27e01a0e913f5077eb3756981"
+  },
+  "artifacts": {
+    "job_management_report": {
+      "path": "docs/audit/wp8_1_2_job_management_20261229T090540Z/WP8_1_2_JOB_MANAGEMENT_REPORT.md",
+      "sha256": "bde5b421006b92cd9ee289973b2c67440761fc47cb725202f07a0a9a6b1509f5"
+    },
+    "test_report": {
+      "path": "docs/audit/wp8_1_2_job_management_20261229T090540Z/WP8_1_2_TEST_REPORT.md",
+      "sha256": "f68db8eaa50126bad010ab125af3001a27f96edbf1feb9dd13876258dc5535ed"
+    },
+    "test_evidence": {
+      "path": "docs/audit/wp8_1_2_job_management_20261229T090540Z/WP8_1_2_TEST_EVIDENCE.json",
+      "sha256": "21297cf1e856555218df4111c0077ce6c51acdd599e9561c33b75ec0b838263f"
+    }
+  },
+  "not_performed": {
+    "service_started_or_restarted": false,
+    "environment_created_deleted_or_modified": false,
+    "dependencies_installed_upgraded_or_removed": false,
+    "model_assets_modified": false,
+    "production_configuration_modified": false,
+    "production_database_written": false,
+    "artifact_store_written_by_get": false,
+    "review_store_written_by_get": false,
+    "training_or_holdout_executed": false,
+    "gpu_stress_or_inference_executed": false,
+    "network_download_executed": false,
+    "formal_release_manifest_created": false,
+    "git_add_commit_push_merge_rebase_reset_checkout_clean_stash_tag": false,
+    "historical_audit_reports_modified": false
+  },
+  "unresolved_items": [
+    {
+      "id": "WP8_1_2_OPEN_01",
+      "summary": "Live API process, browser and SSE end-to-end acceptance were not run because starting services is outside this authorization.",
+      "status": "deferred_until_service_authorization"
+    },
+    {
+      "id": "WP8_1_2_OPEN_02",
+      "summary": "GET /v1/artifacts?job_id=... and the Research Workbench frontend remain for WP8.1.3.",
+      "status": "not_started"
+    },
+    {
+      "id": "WP8_1_2_OPEN_03",
+      "summary": "Formal release remains blocked by the existing repository-wide release gates; release_ready stays false.",
+      "status": "release_blocker"
+    }
+  ],
+  "next_action": {
+    "status": "paused_after_wp8_1_2",
+    "human_review_required": true,
+    "do_not_auto_start": "WP8.1.3"
+  }
+}

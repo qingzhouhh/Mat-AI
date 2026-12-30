@@ -1,0 +1,113 @@
+{
+  "schema_version": "materials-agent/wp8-1-2-test-evidence/v1",
+  "generated_at": "2026-12-29T09:05:40Z",
+  "environment": {
+    "python": "3.12.4",
+    "runner": "/root/autodl-tmp/local-llama/venv/bin/python",
+    "test_mode": "temporary_files_and_in_process_testclient",
+    "network_used": false,
+    "real_service_started": false,
+    "production_database_written": false
+  },
+  "test_results": {
+    "wp8_1_2_specialized": {
+      "passed": 14,
+      "failed": 0,
+      "commands": [
+        "python -m pytest -q agent/tests/test_wp8_workbench_contract.py agent/tests/test_wp8_workbench_readonly.py"
+      ]
+    },
+    "api_review_frontend_readiness_regression": {
+      "passed": 35,
+      "failed": 0,
+      "files": [
+        "agent/tests/test_api_error_handling.py",
+        "agent/tests/test_review_revision.py",
+        "agent/tests/test_job_stream_frontend.py",
+        "agent/tests/test_research_readiness.py"
+      ]
+    },
+    "reliability_sse_worker_regression": {
+      "passed": 49,
+      "failed": 0,
+      "files": [
+        "agent/tests/test_platform_reliability.py",
+        "agent/tests/test_sse_events.py",
+        "agent/tests/test_streaming_delivery.py",
+        "agent/tests/test_worker_contracts.py"
+      ]
+    },
+    "total": {
+      "passed": 98,
+      "failed": 0,
+      "warnings": 1,
+      "warning": "Starlette TestClient anyio.abc.BlockingPortal deprecation warning"
+    }
+  },
+  "contract_checks": {
+    "schema_version": "materials-agent/job-workbench/v1",
+    "schema_validation_passed": true,
+    "ownership_and_admin_scope_passed": true,
+    "explicit_relationship_only_passed": true,
+    "task_or_workflow_id_not_used_as_job_id": true,
+    "redaction_and_path_folding_passed": true,
+    "result_bulk_fields_omitted": true,
+    "bounded_sections_and_truncation_passed": true,
+    "partial_and_unavailable_sections_passed": true,
+    "model_only_trace_owner_check_passed": true,
+    "validation_422_passed": true,
+    "job_store_503_passed": true,
+    "job_data_corrupt_500_passed": true
+  },
+  "readonly_checks": {
+    "missing_job_database_not_created": true,
+    "missing_artifact_root_not_created": true,
+    "missing_trace_database_not_created": true,
+    "missing_review_database_not_created": true,
+    "missing_review_revision_root_not_created": true,
+    "active_uncheckpointed_wal_readable": true,
+    "source_database_sha256_unchanged": true,
+    "source_wal_sha256_unchanged": true,
+    "source_shm_sha256_unchanged": true,
+    "artifact_tree_unchanged": true,
+    "review_tree_unchanged": true,
+    "xfs_reflink_probe_passed": true,
+    "temporary_view_directories_remaining": 0
+  },
+  "security_and_static_checks": {
+    "release_security_check": {
+      "ok": true,
+      "failure_count": 0,
+      "tracked_files_checked": 890
+    },
+    "scan_secrets": {
+      "finding_count": 0,
+      "roots": ["agent", "web", "docs/audit"],
+      "exclude": ["agent/tests/*"]
+    },
+    "git_diff_check": "passed",
+    "python_compile": "passed"
+  },
+  "source_digests_sha256": {
+    "agent/sqlite_readonly.py": "8e806b5300b47c50672de5401d7b933fe48fec7711ccf40fb8426f4ead0da2fc",
+    "agent/workbench.py": "9b0279ef5d398460e295f420db47a9e1da213b68b8adf7acb9d2f7ecb8fbbb5f",
+    "agent/job_store.py": "e1ba392ee662dd119b8a06f014f3191c17e4777efd29bb4c3758a21ef438be93",
+    "agent/artifacts.py": "99fa5d7d56df1527ce40dbba067686bd21f62031fd6f0fca038e793ac5782422",
+    "agent/trace_store.py": "4fd0ad285110e50f70b031170372ddcfa2eeffbad1fb56cfa679d5656fa85f08",
+    "agent/review_store.py": "cfca058f907f88b6400099ab5e4bc7c2f934c401c1f7e888db6fe8e050c2198c",
+    "agent/review_revision.py": "70615c751b753f083a42c07035a5299b93def1c669a259d3518f9ed3844b9047",
+    "agent/api.py": "b601ee977ac3e870d1b82d1cf1ee675f3789f61e0699bd430d902f3230066c93",
+    "agent/tests/test_wp8_workbench_contract.py": "abc2d933878a63a9dc52f5f26752cc5cd7efd64cf07943680ad771b80dba5443",
+    "agent/tests/test_wp8_workbench_readonly.py": "0d6b30d803489ab351a0582c597523cff2ba1340dea4f607bb2e5bd31ffa2e01",
+    "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_WORKBENCH_SCHEMA.json": "12431850d8e42e8198387d980a9f58302831b0c27e01a0e913f5077eb3756981"
+  },
+  "not_executed": [
+    "API or Worker startup",
+    "live HTTP end-to-end checks",
+    "browser acceptance",
+    "MCP, OCR, Plottracer, llama-server or GPU calls",
+    "model training",
+    "MatCurvs Holdout",
+    "WP8.1.3"
+  ]
+}

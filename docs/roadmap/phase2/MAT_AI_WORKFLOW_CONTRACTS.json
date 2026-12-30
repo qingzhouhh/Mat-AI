@@ -1,0 +1,741 @@
+{
+  "schema_version": "mat-ai/roadmap-phase2-workflow-contracts/v1",
+  "generated_at": "2026-12-30T01:51:33Z",
+  "roadmap_version": "1.0",
+  "phase": "Phase 2",
+  "contract_catalog_errors": [],
+  "plan_validation": [
+    {
+      "workflow_id": "paper_to_knowledge",
+      "valid": true,
+      "executable": true,
+      "step_count": 4,
+      "tool_sequence": [
+        "extract_pdf_document",
+        "find_pdf_figures",
+        "extract_pdf_recipe",
+        "search_pdf_document"
+      ],
+      "issues": []
+    },
+    {
+      "workflow_id": "paper_figures_to_curves",
+      "valid": true,
+      "executable": true,
+      "step_count": 1,
+      "tool_sequence": [
+        "extract_curves"
+      ],
+      "issues": []
+    },
+    {
+      "workflow_id": "material_structure_xrd",
+      "valid": true,
+      "executable": true,
+      "step_count": 3,
+      "tool_sequence": [
+        "parse_composition",
+        "predict_xrd_peaks",
+        "match_xrd_phases"
+      ],
+      "issues": []
+    },
+    {
+      "workflow_id": "multi_source_evidence_qa",
+      "valid": true,
+      "executable": true,
+      "step_count": 2,
+      "tool_sequence": [
+        "search_literature",
+        "parse_composition"
+      ],
+      "issues": []
+    }
+  ],
+  "contracts": {
+    "schema_version": "mat-ai/workflow-product-contract-catalog/v1",
+    "workflow_contracts": [
+      {
+        "schema_version": "mat-ai/research-workflow-product-contract/v1",
+        "workflow_id": "paper_to_knowledge",
+        "demo_routes": [
+          "D01"
+        ],
+        "input_schema": {
+          "required_any_groups": [
+            [
+              "pdf_path"
+            ]
+          ],
+          "optional": [
+            "output_dir",
+            "query",
+            "goal",
+            "render_dpi",
+            "project_id",
+            "sample_id",
+            "max_pages",
+            "max_images",
+            "min_image_height",
+            "min_image_width",
+            "document_json",
+            "top_k"
+          ],
+          "registry_refs": {
+            "optional": true,
+            "entity_kinds": [
+              "material",
+              "structure",
+              "paper",
+              "figure",
+              "panel",
+              "curve"
+            ],
+            "access_levels": [
+              "local_only",
+              "internal_research",
+              "internal_production",
+              "external_exposure"
+            ],
+            "validation": "unified_registry.validate_logical_graph"
+          },
+          "boundary": "只处理已获授权使用的本地 PDF；不自动写入 ELN。"
+        },
+        "output_schema": {
+          "schema_version": "mat-ai/research-workflow-product/v1",
+          "required_fields": [
+            "schema_version",
+            "generated_at",
+            "workflow_id",
+            "demo_route",
+            "task_id",
+            "trace_id",
+            "input_fingerprint",
+            "status",
+            "execution_state",
+            "epistemic_state",
+            "registry_binding",
+            "stage_results",
+            "verification",
+            "quality",
+            "artifact_manifest",
+            "trace",
+            "review_handoff",
+            "boundaries"
+          ]
+        },
+        "task_types": [
+          "pdf_parse"
+        ],
+        "input_modalities": [
+          "pdf"
+        ],
+        "tool_sequence": [
+          "extract_pdf_document",
+          "find_pdf_figures",
+          "extract_pdf_recipe",
+          "search_pdf_document"
+        ],
+        "verification_requirements": [
+          "page_provenance",
+          "section_traceability",
+          "low_confidence_review",
+          "no_fabricated_citations"
+        ],
+        "expected_artifacts": [
+          "document.json",
+          "document.md",
+          "figure_catalog.json",
+          "recipe_draft.json"
+        ],
+        "live_requirements": [
+          "authorized_multipage_pdf"
+        ],
+        "degradation_policy": "preserve_partial_result_and_mark_review",
+        "integration_owners": {
+          "registry": "matcurvs_patch.data_governance.unified_registry",
+          "verifier": "agent.workflows.verifier.AgentTaskVerifier",
+          "trace": "agent.workflows.trace_bundle.TraceBundleBuilder",
+          "quality": "agent.quality_contract.quality_from_verification",
+          "artifact_store": "agent.artifacts.LocalArtifactStore",
+          "review_store": "agent.review_store.register_review"
+        },
+        "epistemic_boundaries": {
+          "scientific_verified": false,
+          "production_approved": false,
+          "live_service_verified": false,
+          "note": "产品化契约通过不等于科学有效性、实时服务或生产批准。"
+        }
+      },
+      {
+        "schema_version": "mat-ai/research-workflow-product-contract/v1",
+        "workflow_id": "paper_figures_to_curves",
+        "demo_routes": [
+          "D02"
+        ],
+        "input_schema": {
+          "required_any_groups": [
+            [
+              "pdf_path"
+            ],
+            [
+              "image_path"
+            ]
+          ],
+          "optional": [
+            "query",
+            "page",
+            "figure_label",
+            "panel_id",
+            "output_dir",
+            "curve_count",
+            "render_dpi",
+            "marker_hints",
+            "output_id",
+            "progress_file",
+            "pixel_only",
+            "goal"
+          ],
+          "registry_refs": {
+            "optional": true,
+            "entity_kinds": [
+              "material",
+              "structure",
+              "paper",
+              "figure",
+              "panel",
+              "curve"
+            ],
+            "access_levels": [
+              "local_only",
+              "internal_research",
+              "internal_production",
+              "external_exposure"
+            ],
+            "validation": "unified_registry.validate_logical_graph"
+          },
+          "boundary": "只接受本地授权论文或图像；像素坐标不得伪装为校准后物理量。"
+        },
+        "output_schema": {
+          "schema_version": "mat-ai/research-workflow-product/v1",
+          "required_fields": [
+            "schema_version",
+            "generated_at",
+            "workflow_id",
+            "demo_route",
+            "task_id",
+            "trace_id",
+            "input_fingerprint",
+            "status",
+            "execution_state",
+            "epistemic_state",
+            "registry_binding",
+            "stage_results",
+            "verification",
+            "quality",
+            "artifact_manifest",
+            "trace",
+            "review_handoff",
+            "boundaries"
+          ]
+        },
+        "task_types": [
+          "curve_extraction"
+        ],
+        "input_modalities": [
+          "pdf_figure",
+          "chart_image"
+        ],
+        "tool_sequence": [
+          "find_pdf_figures",
+          "extract_pdf_figure_curves",
+          "extract_curves"
+        ],
+        "verification_requirements": [
+          "input_image_retained",
+          "coordinate_space_recorded",
+          "degradation_visibility",
+          "no_unjustified_physical_conversion"
+        ],
+        "expected_artifacts": [
+          "figure_catalog.json",
+          "curve_catalog.json",
+          "curve_overlay.png"
+        ],
+        "live_requirements": [
+          "chart_image_or_pdf_figure"
+        ],
+        "degradation_policy": "preserve_partial_result_and_mark_review",
+        "integration_owners": {
+          "registry": "matcurvs_patch.data_governance.unified_registry",
+          "verifier": "agent.workflows.verifier.AgentTaskVerifier",
+          "trace": "agent.workflows.trace_bundle.TraceBundleBuilder",
+          "quality": "agent.quality_contract.quality_from_verification",
+          "artifact_store": "agent.artifacts.LocalArtifactStore",
+          "review_store": "agent.review_store.register_review"
+        },
+        "epistemic_boundaries": {
+          "scientific_verified": false,
+          "production_approved": false,
+          "live_service_verified": false,
+          "note": "产品化契约通过不等于科学有效性、实时服务或生产批准。"
+        }
+      },
+      {
+        "schema_version": "mat-ai/research-workflow-product-contract/v1",
+        "workflow_id": "material_structure_xrd",
+        "demo_routes": [],
+        "input_schema": {
+          "required_any_groups": [
+            [
+              "formula",
+              "observed_peaks"
+            ]
+          ],
+          "optional": [
+            "phase",
+            "a",
+            "max_two_theta",
+            "source",
+            "material_id",
+            "candidate_formula",
+            "peak_tolerance_deg",
+            "min_relative_intensity",
+            "top_k",
+            "goal"
+          ],
+          "registry_refs": {
+            "optional": true,
+            "entity_kinds": [
+              "material",
+              "structure",
+              "paper",
+              "figure",
+              "panel",
+              "curve"
+            ],
+            "access_levels": [
+              "local_only",
+              "internal_research",
+              "internal_production",
+              "external_exposure"
+            ],
+            "validation": "unified_registry.validate_logical_graph"
+          },
+          "boundary": "理想 XRD 计算只使用本地 CIF 或显式材料源，不把接口模板当作计算结果。"
+        },
+        "output_schema": {
+          "schema_version": "mat-ai/research-workflow-product/v1",
+          "required_fields": [
+            "schema_version",
+            "generated_at",
+            "workflow_id",
+            "demo_route",
+            "task_id",
+            "trace_id",
+            "input_fingerprint",
+            "status",
+            "execution_state",
+            "epistemic_state",
+            "registry_binding",
+            "stage_results",
+            "verification",
+            "quality",
+            "artifact_manifest",
+            "trace",
+            "review_handoff",
+            "boundaries"
+          ]
+        },
+        "task_types": [
+          "material_structure",
+          "xrd_analysis"
+        ],
+        "input_modalities": [
+          "formula",
+          "mp_id",
+          "structure_file"
+        ],
+        "tool_sequence": [
+          "parse_composition",
+          "resolve_material",
+          "predict_xrd_peaks",
+          "match_xrd_phases"
+        ],
+        "verification_requirements": [
+          "structure_source_recorded",
+          "wavelength_or_measurement_space_recorded",
+          "ideal_model_boundary",
+          "no_interface_template_as_calculation"
+        ],
+        "expected_artifacts": [
+          "xrd_peaks.json",
+          "phase_matches.json"
+        ],
+        "live_requirements": [
+          "local_cif_or_live_materials_source"
+        ],
+        "degradation_policy": "preserve_partial_result_and_mark_review",
+        "integration_owners": {
+          "registry": "matcurvs_patch.data_governance.unified_registry",
+          "verifier": "agent.workflows.verifier.AgentTaskVerifier",
+          "trace": "agent.workflows.trace_bundle.TraceBundleBuilder",
+          "quality": "agent.quality_contract.quality_from_verification",
+          "artifact_store": "agent.artifacts.LocalArtifactStore",
+          "review_store": "agent.review_store.register_review"
+        },
+        "epistemic_boundaries": {
+          "scientific_verified": false,
+          "production_approved": false,
+          "live_service_verified": false,
+          "note": "产品化契约通过不等于科学有效性、实时服务或生产批准。"
+        }
+      },
+      {
+        "schema_version": "mat-ai/research-workflow-product-contract/v1",
+        "workflow_id": "multi_source_evidence_qa",
+        "demo_routes": [
+          "D03"
+        ],
+        "input_schema": {
+          "required_any_groups": [
+            [
+              "query"
+            ],
+            [
+              "question"
+            ],
+            [
+              "formula"
+            ],
+            [
+              "identifiers"
+            ]
+          ],
+          "optional": [
+            "include_composition",
+            "include_property",
+            "properties",
+            "top_k",
+            "goal"
+          ],
+          "registry_refs": {
+            "optional": true,
+            "entity_kinds": [
+              "material",
+              "structure",
+              "paper",
+              "figure",
+              "panel",
+              "curve"
+            ],
+            "access_levels": [
+              "local_only",
+              "internal_research",
+              "internal_production",
+              "external_exposure"
+            ],
+            "validation": "unified_registry.validate_logical_graph"
+          },
+          "boundary": "外部数据继续受访问策略约束；缺少许可证据时 fail-closed。"
+        },
+        "output_schema": {
+          "schema_version": "mat-ai/research-workflow-product/v1",
+          "required_fields": [
+            "schema_version",
+            "generated_at",
+            "workflow_id",
+            "demo_route",
+            "task_id",
+            "trace_id",
+            "input_fingerprint",
+            "status",
+            "execution_state",
+            "epistemic_state",
+            "registry_binding",
+            "stage_results",
+            "verification",
+            "quality",
+            "artifact_manifest",
+            "trace",
+            "review_handoff",
+            "boundaries"
+          ]
+        },
+        "task_types": [
+          "literature_search",
+          "knowledge_qa",
+          "material_property"
+        ],
+        "input_modalities": [
+          "question",
+          "formula",
+          "mp_id"
+        ],
+        "tool_sequence": [
+          "search_literature",
+          "discover_materials",
+          "compare_materials"
+        ],
+        "verification_requirements": [
+          "tool_success",
+          "source_provenance",
+          "unit_consistency",
+          "conflict_visibility",
+          "citation_support"
+        ],
+        "expected_artifacts": [
+          "evidence.json",
+          "answer.json"
+        ],
+        "live_requirements": [
+          "question_and_optional_live_material_query"
+        ],
+        "degradation_policy": "preserve_partial_result_and_mark_review",
+        "integration_owners": {
+          "registry": "matcurvs_patch.data_governance.unified_registry",
+          "verifier": "agent.workflows.verifier.AgentTaskVerifier",
+          "trace": "agent.workflows.trace_bundle.TraceBundleBuilder",
+          "quality": "agent.quality_contract.quality_from_verification",
+          "artifact_store": "agent.artifacts.LocalArtifactStore",
+          "review_store": "agent.review_store.register_review"
+        },
+        "epistemic_boundaries": {
+          "scientific_verified": false,
+          "production_approved": false,
+          "live_service_verified": false,
+          "note": "产品化契约通过不等于科学有效性、实时服务或生产批准。"
+        }
+      }
+    ],
+    "demo_routes": {
+      "D01": {
+        "display_name": "论文研究与知识提取",
+        "adapter": "WorkflowProductizer.execute",
+        "workflow_id": "paper_to_knowledge",
+        "allowed_result_schemas": [
+          "mat-ai/workflow-result/v1"
+        ],
+        "related_workflow_ids": [],
+        "boundary": "配方草稿、元数据和抽取结果均需复核，不代表科学结论正确。"
+      },
+      "D02": {
+        "display_name": "图谱与曲线数字化",
+        "adapter": "WorkflowProductizer.execute",
+        "workflow_id": "paper_figures_to_curves",
+        "allowed_result_schemas": [
+          "mat-ai/workflow-result/v1"
+        ],
+        "related_workflow_ids": [],
+        "boundary": "MatCurvs 保持 Partial；没有独立图像级真值时不得宣称科学准确性。"
+      },
+      "D03": {
+        "display_name": "多源材料性质与结构研究",
+        "adapter": "WorkflowProductizer.execute",
+        "workflow_id": "multi_source_evidence_qa",
+        "allowed_result_schemas": [
+          "mat-ai/workflow-result/v1"
+        ],
+        "related_workflow_ids": [
+          "material_structure_xrd"
+        ],
+        "boundary": "MP/JARVIS/Starrydata2 仍以 local_audit 为限，生产与对外暴露未批准。"
+      },
+      "D04": {
+        "display_name": "实验辅助、电化学分析与 ELN",
+        "adapter": "WorkflowProductizer.adopt_research_task_result",
+        "workflow_id": null,
+        "allowed_result_schemas": [
+          "mat-ai/research-task-execution/v1"
+        ],
+        "allowed_task_types": [
+          "spectrum_analysis",
+          "eln"
+        ],
+        "related_workflow_ids": [],
+        "boundary": "仅采用现有 ResearchTaskRunner 结果；写操作仍需人工确认，默认不触碰生产 ELN。"
+      }
+    },
+    "registry_contract": {
+      "schema_version": "mat-ai/unified-registry-contract/v1",
+      "entity_kinds": [
+        "material",
+        "structure",
+        "paper",
+        "figure",
+        "panel",
+        "curve"
+      ],
+      "access_levels": [
+        "local_only",
+        "internal_research",
+        "internal_production",
+        "external_exposure"
+      ],
+      "required_entity_fields": {
+        "material": [
+          "entity_id",
+          "source_id",
+          "source_record_id",
+          "formula",
+          "chemical_system",
+          "source_permission_ref",
+          "provenance_refs"
+        ],
+        "structure": [
+          "entity_id",
+          "material_id",
+          "source_id",
+          "structure_id",
+          "structure_sha256",
+          "match_status",
+          "source_permission_ref",
+          "provenance_refs"
+        ],
+        "paper": [
+          "entity_id",
+          "source_id",
+          "paper_id",
+          "source_permission_ref",
+          "provenance_refs"
+        ],
+        "figure": [
+          "entity_id",
+          "paper_id",
+          "figure_id",
+          "source_permission_ref",
+          "provenance_refs"
+        ],
+        "panel": [
+          "entity_id",
+          "figure_id",
+          "panel_id",
+          "source_permission_ref",
+          "provenance_refs"
+        ],
+        "curve": [
+          "entity_id",
+          "panel_id",
+          "curve_id",
+          "coordinate_space",
+          "x_unit",
+          "y_unit",
+          "source_permission_ref",
+          "provenance_refs"
+        ]
+      },
+      "links": {
+        "structure.material_id": "material.entity_id",
+        "figure.paper_id": "paper.entity_id",
+        "panel.figure_id": "figure.entity_id",
+        "curve.panel_id": "panel.entity_id"
+      },
+      "invariants": [
+        "entity_id must be globally unique within one logical view",
+        "every entity must bind to an existing source_permission_ref",
+        "structure identity cannot be inferred from formula alone",
+        "CSV/model/rule/pseudolabel origin cannot be labelled human image truth",
+        "approval records missing approver, timestamp, scope or evidence_id are rejected"
+      ],
+      "storage_policy": {
+        "read_only_logical_view": true,
+        "duplicates_existing_domain_store": false,
+        "authoritative_stores_preserved": true
+      }
+    },
+    "product_envelope": {
+      "schema_version": "mat-ai/research-workflow-product/v1",
+      "required_fields": [
+        "schema_version",
+        "generated_at",
+        "workflow_id",
+        "demo_route",
+        "task_id",
+        "trace_id",
+        "input_fingerprint",
+        "status",
+        "execution_state",
+        "epistemic_state",
+        "registry_binding",
+        "stage_results",
+        "verification",
+        "quality",
+        "artifact_manifest",
+        "trace",
+        "review_handoff",
+        "boundaries"
+      ],
+      "storage_policy": {
+        "stateless_projection": true,
+        "creates_job_state": false,
+        "creates_trace_database": false,
+        "creates_review_database": false,
+        "copies_artifacts": false
+      }
+    }
+  },
+  "integration_contract": {
+    "registry_preflight": "fail-closed before tool execution",
+    "verifier": "agent.workflows.verifier.AgentTaskVerifier",
+    "quality": "agent.quality_contract.quality_from_verification",
+    "trace": "agent.workflows.trace_bundle.TraceBundleBuilder",
+    "artifacts": "reference-only manifest; authoritative store remains agent.artifacts.LocalArtifactStore",
+    "review": "handoff descriptor only; authoritative store remains agent.review_store",
+    "second_job_or_review_state_store": false
+  },
+  "d01_d04_mapping": {
+    "D01": {
+      "display_name": "论文研究与知识提取",
+      "adapter": "WorkflowProductizer.execute",
+      "workflow_id": "paper_to_knowledge",
+      "allowed_result_schemas": [
+        "mat-ai/workflow-result/v1"
+      ],
+      "related_workflow_ids": [],
+      "boundary": "配方草稿、元数据和抽取结果均需复核，不代表科学结论正确。"
+    },
+    "D02": {
+      "display_name": "图谱与曲线数字化",
+      "adapter": "WorkflowProductizer.execute",
+      "workflow_id": "paper_figures_to_curves",
+      "allowed_result_schemas": [
+        "mat-ai/workflow-result/v1"
+      ],
+      "related_workflow_ids": [],
+      "boundary": "MatCurvs 保持 Partial；没有独立图像级真值时不得宣称科学准确性。"
+    },
+    "D03": {
+      "display_name": "多源材料性质与结构研究",
+      "adapter": "WorkflowProductizer.execute",
+      "workflow_id": "multi_source_evidence_qa",
+      "allowed_result_schemas": [
+        "mat-ai/workflow-result/v1"
+      ],
+      "related_workflow_ids": [
+        "material_structure_xrd"
+      ],
+      "boundary": "MP/JARVIS/Starrydata2 仍以 local_audit 为限，生产与对外暴露未批准。"
+    },
+    "D04": {
+      "display_name": "实验辅助、电化学分析与 ELN",
+      "adapter": "WorkflowProductizer.adopt_research_task_result",
+      "workflow_id": null,
+      "allowed_result_schemas": [
+        "mat-ai/research-task-execution/v1"
+      ],
+      "allowed_task_types": [
+        "spectrum_analysis",
+        "eln"
+      ],
+      "related_workflow_ids": [],
+      "boundary": "仅采用现有 ResearchTaskRunner 结果；写操作仍需人工确认，默认不触碰生产 ELN。"
+    }
+  },
+  "truth_boundaries": {
+    "productized": true,
+    "live_service_verified": false,
+    "scientifically_verified": false,
+    "production_approved": false,
+    "matcurvs_state": "partial"
+  }
+}

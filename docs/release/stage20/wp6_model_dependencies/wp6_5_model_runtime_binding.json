@@ -1,0 +1,616 @@
+{
+  "binding_digest": "922f74b13365f57f067409288870d18612075e19ae4d55d0017ec692b456b3e9",
+  "component_bindings": [
+    {
+      "artifact_asset_ids": [
+        "runtime:matcurvs-source",
+        "runtime:matcurvs-runtime-patch"
+      ],
+      "asset_id": "component:matcurvs",
+      "binding_status": "partially_verified",
+      "release_binding": false,
+      "runtime_entry": "matdeplot package loaded by Agent",
+      "source_path": "/root/for_SICCAS/Mat-AI/matcurvs",
+      "version": "ee46694a364c769cc604b2dfaf0858319d91dee0"
+    },
+    {
+      "artifact_asset_ids": [
+        "model:paddleocr-pp-lcnet-x1-0-textline-ori",
+        "model:paddleocr-pp-ocrv5-server-det",
+        "model:paddleocr-pp-ocrv5-server-rec"
+      ],
+      "asset_id": "component:paddleocr",
+      "binding_status": "blocked",
+      "cache_path": "/root/autodl-tmp/mat-ai/cache/paddlex",
+      "environment": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+      "release_binding": false,
+      "runtime_entry": "PaddleOCR coordinate-axis OCR service",
+      "version": "3.8.0"
+    },
+    {
+      "artifact_asset_ids": [
+        "runtime:plottracer-source"
+      ],
+      "asset_id": "component:plottracer",
+      "binding_status": "blocked",
+      "environment": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python",
+      "release_binding": false,
+      "runtime_entry": "Plottracer digitization service",
+      "source_path": "/root/autodl-tmp/mat-ai/tools/plottracer",
+      "version": "0.2.0"
+    },
+    {
+      "artifact_asset_ids": [],
+      "asset_id": "component:llama-server",
+      "binary": "/root/for_SICCAS/local-llama/src/build/bin/llama-server",
+      "binding_status": "partially_verified",
+      "release_binding": false,
+      "runtime_entry": "llama-server chat/vision HTTP endpoint",
+      "version": "1.1.1-dev"
+    }
+  ],
+  "coverage": {
+    "data_sources": 3,
+    "model_assets": 18,
+    "runtime_components": 4,
+    "services": 3
+  },
+  "generated_at": "2026-12-29T00:27:54+00:00",
+  "model_binding_count": 18,
+  "model_bindings": [
+    {
+      "asset_id": "model:band-gap-rf-metadata",
+      "binding_status": "blocked",
+      "configuration_entry": "mcp_servers/property.py",
+      "content_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "band-gap-rf-metadata",
+      "model_version": "sha256:fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/band_gap_meta.json",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "scikit-learn RandomForest service",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/band_gap_meta.json"
+      ]
+    },
+    {
+      "asset_id": "model:band-gap-rf-model",
+      "binding_status": "blocked",
+      "configuration_entry": "mcp_servers/property.py",
+      "content_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "band-gap-rf-model",
+      "model_version": "sha256:f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/band_gap_rf.pkl",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "scikit-learn RandomForest service",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/band_gap_rf.pkl"
+      ]
+    },
+    {
+      "asset_id": "model:chat-qwen3-14b-q4-k-m",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#runtime.llama_server_bin",
+      "content_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "chat-qwen3-14b-q4-k-m",
+      "model_version": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/Qwen3-14B-Q4_K_M.gguf",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:llama-server-binary"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "llama-server OpenAI-compatible endpoint",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ]
+    },
+    {
+      "asset_id": "model:curve-connection-scorer-v1",
+      "binding_status": "blocked",
+      "configuration_entry": "matcurvs_patch/*",
+      "content_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "curve-connection-scorer-v1",
+      "model_version": "sha256:10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "path_contract_satisfied": true,
+      "reason_codes": [
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "data/models/curve_connection_scorer_v1.json",
+      "resolved_path_scope": "project",
+      "runtime_component_asset_ids": [
+        "runtime:python"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "deterministic JSON scorer",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:evidence-fusion-ranker-v3",
+      "binding_status": "blocked",
+      "configuration_entry": "matcurvs_patch/*",
+      "content_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "evidence-fusion-ranker-v3",
+      "model_version": "sha256:d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "path_contract_satisfied": true,
+      "reason_codes": [
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "data/models/evidence_fusion_ranker_v3.json",
+      "resolved_path_scope": "project",
+      "runtime_component_asset_ids": [
+        "runtime:python"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "deterministic JSON scorer",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:matcurvs-axis-yolo",
+      "binding_status": "blocked",
+      "configuration_entry": "deploy/model_assets.manifest.json",
+      "content_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "matcurvs-axis-yolo",
+      "model_version": "axis_yolo11_best.pt",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/axisLine.pt",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:matcurvs-source",
+        "runtime:python"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "MatDeplot/Ultralytics YOLO",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/axisLine.pt"
+      ]
+    },
+    {
+      "asset_id": "model:matcurvs-legend-yolo",
+      "binding_status": "blocked",
+      "configuration_entry": "deploy/model_assets.manifest.json",
+      "content_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "matcurvs-legend-yolo",
+      "model_version": "legend_yolo11_best.pt",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/legend.pt",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:matcurvs-source",
+        "runtime:python"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "MatDeplot/Ultralytics YOLO",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/legend.pt"
+      ]
+    },
+    {
+      "asset_id": "model:official-matcurvs-foreground",
+      "binding_status": "missing",
+      "configuration_entry": "deploy/model_assets.manifest.json#not_bundled",
+      "content_sha256": null,
+      "directory_tree_sha256": null,
+      "fingerprint_status": "missing",
+      "manifest_registered": false,
+      "model_id": "official-matcurvs-foreground",
+      "model_version": "not-bundled",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "asset_not_bundled"
+      ],
+      "release_binding": false,
+      "resolved_path": null,
+      "resolved_path_scope": null,
+      "runtime_component_asset_ids": [
+        "runtime:matcurvs-source"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "Official MatCurvs checkpoint (not available)",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:official-matcurvs-subfigure",
+      "binding_status": "missing",
+      "configuration_entry": "deploy/model_assets.manifest.json#not_bundled",
+      "content_sha256": null,
+      "directory_tree_sha256": null,
+      "fingerprint_status": "missing",
+      "manifest_registered": false,
+      "model_id": "official-matcurvs-subfigure",
+      "model_version": "not-bundled",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "asset_not_bundled"
+      ],
+      "release_binding": false,
+      "resolved_path": null,
+      "resolved_path_scope": null,
+      "runtime_component_asset_ids": [
+        "runtime:matcurvs-source"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "Official MatCurvs checkpoint (not available)",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:paddleocr-pp-lcnet-x1-0-textline-ori",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#runtime.paddle_ocr_*",
+      "content_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": false,
+      "model_id": "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "model_version": "sha256:0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "runtime_cache_not_registered_in_manifest",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "official_models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+      "resolved_path_scope": null,
+      "runtime_component_asset_ids": [
+        "component:paddleocr"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "PaddleOCR/PaddleX cached model",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:paddleocr-pp-ocrv5-server-det",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#runtime.paddle_ocr_*",
+      "content_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": false,
+      "model_id": "paddleocr-pp-ocrv5-server-det",
+      "model_version": "sha256:183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "runtime_cache_not_registered_in_manifest",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "official_models/PP-OCRv5_server_det/inference.pdiparams",
+      "resolved_path_scope": null,
+      "runtime_component_asset_ids": [
+        "component:paddleocr"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "PaddleOCR/PaddleX cached model",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:paddleocr-pp-ocrv5-server-rec",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#runtime.paddle_ocr_*",
+      "content_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": false,
+      "model_id": "paddleocr-pp-ocrv5-server-rec",
+      "model_version": "sha256:63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "runtime_cache_not_registered_in_manifest",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "official_models/PP-OCRv5_server_rec/inference.pdiparams",
+      "resolved_path_scope": null,
+      "runtime_component_asset_ids": [
+        "component:paddleocr"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "PaddleOCR/PaddleX cached model",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:project-foreground-hybrid",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#matcurvs",
+      "content_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "project-foreground-hybrid",
+      "model_version": "l1_foreground_20261210",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "fallback_path_used",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "resolved_path_scope": "project",
+      "runtime_component_asset_ids": [
+        "runtime:matcurvs-source",
+        "runtime:matcurvs-runtime-patch",
+        "runtime:python"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "MatDeplot PyTorch checkpoint",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:project-instance-router",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#matcurvs",
+      "content_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "directory_tree_sha256": null,
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "project-instance-router",
+      "model_version": "embedding_mix725_v2_1e",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "fallback_path_used",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "resolved_path_scope": "project",
+      "runtime_component_asset_ids": [
+        "runtime:matcurvs-source",
+        "runtime:matcurvs-runtime-patch",
+        "runtime:python"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "MatDeplot PyTorch checkpoint",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:rag-bge-reranker-v2-m3",
+      "binding_status": "missing",
+      "configuration_entry": "config:config.json#retrieval",
+      "content_sha256": null,
+      "directory_tree_sha256": null,
+      "fingerprint_status": "missing",
+      "manifest_registered": true,
+      "model_id": "rag-bge-reranker-v2-m3",
+      "model_version": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "asset_missing"
+      ],
+      "release_binding": false,
+      "resolved_path": "models/BAAI-bge-reranker-v2-m3",
+      "resolved_path_scope": "missing",
+      "runtime_component_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "Transformers embedding/reranker",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:rag-qwen3-embedding-0-6b",
+      "binding_status": "missing",
+      "configuration_entry": "config:config.json#retrieval",
+      "content_sha256": null,
+      "directory_tree_sha256": null,
+      "fingerprint_status": "missing",
+      "manifest_registered": true,
+      "model_id": "rag-qwen3-embedding-0-6b",
+      "model_version": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "asset_missing"
+      ],
+      "release_binding": false,
+      "resolved_path": "models/Qwen3-Embedding-0.6B",
+      "resolved_path_scope": "missing",
+      "runtime_component_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "Transformers embedding/reranker",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": []
+    },
+    {
+      "asset_id": "model:vision-qwen2-5-vl-7b",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#matcurvs.count_*_model",
+      "content_sha256": null,
+      "directory_tree_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b",
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "vision-qwen2-5-vl-7b",
+      "model_version": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "approved_directory_digest_missing",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/Qwen2.5-VL-7B-Instruct",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "Transformers local_files_only",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/Qwen2.5-VL-7B-Instruct"
+      ]
+    },
+    {
+      "asset_id": "model:vision-qwen3-vl-4b",
+      "binding_status": "blocked",
+      "configuration_entry": "config:config.json#matcurvs.count_*_model",
+      "content_sha256": null,
+      "directory_tree_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa",
+      "fingerprint_status": "verified",
+      "manifest_registered": true,
+      "model_id": "vision-qwen3-vl-4b",
+      "model_version": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "path_contract_satisfied": false,
+      "reason_codes": [
+        "unapproved_external_symlink",
+        "approved_directory_digest_missing",
+        "license_evidence_not_approved"
+      ],
+      "release_binding": false,
+      "resolved_path": "/root/autodl-tmp/local-llama/models/Qwen3-VL-4B-Instruct",
+      "resolved_path_scope": "external",
+      "runtime_component_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_dependency_verified": false,
+      "runtime_entry": "Transformers local_files_only",
+      "runtime_load_probe_performed_in_wp6_5": false,
+      "symlink_components": [
+        "models",
+        "models/Qwen3-VL-4B-Instruct"
+      ]
+    }
+  ],
+  "policy": {
+    "binary_and_shared_libraries_fingerprinted_separately": true,
+    "configuration_file_presence_is_not_runtime_verification": true,
+    "external_symlink_target_recorded": true,
+    "runtime_load_probe_performed": false
+  },
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.5-model-runtime-binding/v1",
+  "service_bindings": [
+    {
+      "code_asset_ids": [
+        "code:agent",
+        "code:mcp-servers"
+      ],
+      "entrypoint": "agent/api.py",
+      "release_binding": false,
+      "runtime_asset_ids": [
+        "runtime:python",
+        "dependency-lock:agent_cu124",
+        "config:config.example.json"
+      ],
+      "runtime_binding_status": "partially_verified",
+      "service_id": "agent-api"
+    },
+    {
+      "code_asset_ids": [
+        "code:agent",
+        "code:mcp-servers",
+        "code:matcurvs-patch"
+      ],
+      "entrypoint": "mcp_servers/matcurvs_tool.py",
+      "release_binding": false,
+      "runtime_asset_ids": [
+        "runtime:matcurvs-source",
+        "runtime:matcurvs-runtime-patch",
+        "runtime:plottracer-source",
+        "component:paddleocr"
+      ],
+      "runtime_binding_status": "blocked",
+      "service_id": "mcp-matcurvs"
+    },
+    {
+      "code_asset_ids": [
+        "code:model-services",
+        "code:agent"
+      ],
+      "entrypoint": "model_services/",
+      "release_binding": false,
+      "runtime_asset_ids": [
+        "runtime:llama-server-binary",
+        "dependency-lock:agent_cu124"
+      ],
+      "runtime_binding_status": "blocked",
+      "service_id": "model-serving"
+    }
+  ],
+  "status": "blocked"
+}

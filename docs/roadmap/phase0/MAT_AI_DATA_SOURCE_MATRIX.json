@@ -1,0 +1,425 @@
+{
+  "schema_version": "mat-ai/roadmap-phase0-data-source-matrix/v1",
+  "generated_at": "2026-12-30T01:21:25Z",
+  "roadmap_version": "1.0",
+  "scope": "Component-level data-rights inventory with fail-closed production boundary",
+  "policy": {
+    "access_levels": [
+      "local_only",
+      "internal_research",
+      "internal_production",
+      "external_exposure"
+    ],
+    "missing_evidence_behavior": "fail_closed",
+    "production_requires_service_exposure_approval": true,
+    "approval_required_fields": [
+      "approver",
+      "timestamp",
+      "scope",
+      "evidence_id"
+    ],
+    "numeric_csv_is_not_image_level_ground_truth": true
+  },
+  "summary": {
+    "source_count": 7,
+    "approved_internal_production_source_count": 0,
+    "external_exposure_allowed_count": 0,
+    "all_permissions_fail_closed": true
+  },
+  "sources": [
+    {
+      "source_id": "materials_project",
+      "subject_id": "source:materials_project",
+      "assessment_status": "assessed_fail_closed",
+      "access_levels": {
+        "external_exposure": {
+          "allowed": false,
+          "approval_evidence_recorded": false,
+          "explicitly_requested": false,
+          "reason": "internal_production_not_approved",
+          "status": "blocked"
+        },
+        "internal_production": {
+          "allowed": false,
+          "approval_evidence_recorded": false,
+          "policy_allows": false,
+          "reason": "license_review_required",
+          "status": "blocked"
+        },
+        "internal_research": {
+          "conditions": [],
+          "license_allows_with_conditions": false,
+          "project_approval_recorded": false,
+          "reason": "license_or_use_scope_pending_review",
+          "status": "blocked_pending_license_review"
+        },
+        "local_only": {
+          "allowed": true,
+          "reason": "local_audit_only",
+          "scope": "isolated_local_audit_only",
+          "status": "allowed_local_audit",
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized",
+            "license_review_required"
+          ]
+        }
+      },
+      "permissions": {
+        "commercial_use": "pending_review",
+        "download": "allowed_with_conditions",
+        "evaluation": "pending_review",
+        "external_exposure": {
+          "allowed": false,
+          "decision": "blocked",
+          "reason": "internal_production_not_approved"
+        },
+        "internal_production": {
+          "allowed": false,
+          "decision": "blocked",
+          "reason": "license_review_required"
+        },
+        "local_audit": {
+          "decision": "allowed_controlled",
+          "evidence": "docs/release/stage20/data_source_access_matrix.json"
+        },
+        "raw_paper_images": "not_applicable: this review covers Materials Project structure and property tables; source-paper images are not part of the API scope.",
+        "redistribution": "pending_review",
+        "training": "pending_review"
+      },
+      "components": [
+        {
+          "component": "materials_project_api_records",
+          "license_status": "pending_review",
+          "training": "pending_review",
+          "evaluation": "pending_review",
+          "redistribution": "pending_review",
+          "admitted_to_current_benchmark": false
+        },
+        {
+          "component": "source_paper_images",
+          "license_status": "not_part_of_api_scope",
+          "usage": "separate per-image evidence required; fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    },
+    {
+      "source_id": "jarvis",
+      "subject_id": "source:jarvis",
+      "assessment_status": "assessed_fail_closed",
+      "access_levels": {
+        "external_exposure": {
+          "allowed": false,
+          "approval_evidence_recorded": false,
+          "explicitly_requested": false,
+          "reason": "internal_production_not_approved",
+          "status": "blocked"
+        },
+        "internal_production": {
+          "allowed": false,
+          "approval_evidence_recorded": false,
+          "policy_allows": false,
+          "reason": "service_exposure_not_authorized",
+          "status": "blocked"
+        },
+        "internal_research": {
+          "conditions": [
+            "training_allowed:allowed_with_conditions",
+            "evaluation_allowed:allowed_with_conditions"
+          ],
+          "license_allows_with_conditions": true,
+          "project_approval_recorded": false,
+          "reason": "project_approval_not_recorded",
+          "status": "license_conditions_met_pending_project_approval"
+        },
+        "local_only": {
+          "allowed": true,
+          "reason": "local_audit_only",
+          "scope": "isolated_local_audit_only",
+          "status": "allowed_local_audit",
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized"
+          ]
+        }
+      },
+      "permissions": {
+        "commercial_use": "allowed_with_conditions",
+        "download": "allowed_with_conditions",
+        "evaluation": "allowed_with_conditions",
+        "external_exposure": {
+          "allowed": false,
+          "decision": "blocked",
+          "reason": "internal_production_not_approved"
+        },
+        "internal_production": {
+          "allowed": false,
+          "decision": "blocked",
+          "reason": "service_exposure_not_authorized"
+        },
+        "local_audit": {
+          "decision": "allowed_controlled",
+          "evidence": "docs/release/stage20/data_source_access_matrix.json"
+        },
+        "raw_paper_images": "not_applicable_to_dft_3d_json: the reviewed JARVIS-DFT 3D table contains structures and properties; JARVIS-STM images and raw calculation archives are separate datasets requiring review.",
+        "redistribution": "allowed_with_conditions",
+        "training": "allowed_with_conditions"
+      },
+      "components": [
+        {
+          "component": "jarvis_dft_3d_json",
+          "license_status": "verified_cc_by_4_0",
+          "local_audit": "allowed_controlled",
+          "internal_research": "license_conditions_met_pending_project_approval",
+          "admitted_numeric_records": 24,
+          "claim_ceiling": "agreement_only"
+        },
+        {
+          "component": "jarvis_stm_images",
+          "license_status": "pending_review",
+          "usage": "separate dataset; fail closed"
+        },
+        {
+          "component": "jarvis_raw_calculation_archives",
+          "license_status": "pending_review",
+          "usage": "separate archives; fail closed"
+        },
+        {
+          "component": "jarvis_d3_and_cfid",
+          "license_status": "not_reviewed_in_current_evidence",
+          "usage": "do not inherit JARVIS-DFT 3D conclusion; fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    },
+    {
+      "source_id": "starrydata2",
+      "subject_id": "source:starrydata2",
+      "assessment_status": "assessed_fail_closed",
+      "access_levels": {
+        "external_exposure": {
+          "allowed": false,
+          "approval_evidence_recorded": false,
+          "explicitly_requested": false,
+          "reason": "internal_production_not_approved",
+          "status": "blocked"
+        },
+        "internal_production": {
+          "allowed": false,
+          "approval_evidence_recorded": false,
+          "policy_allows": false,
+          "reason": "service_exposure_not_authorized",
+          "status": "blocked"
+        },
+        "internal_research": {
+          "conditions": [
+            "training_allowed:allowed_with_conditions",
+            "evaluation_allowed:allowed_with_conditions"
+          ],
+          "license_allows_with_conditions": true,
+          "project_approval_recorded": false,
+          "reason": "project_approval_not_recorded",
+          "status": "license_conditions_met_pending_project_approval"
+        },
+        "local_only": {
+          "allowed": true,
+          "reason": "local_audit_only",
+          "scope": "isolated_local_audit_only",
+          "status": "allowed_local_audit",
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized"
+          ]
+        }
+      },
+      "permissions": {
+        "commercial_use": "allowed_with_conditions",
+        "download": "allowed_with_conditions",
+        "evaluation": "allowed_with_conditions",
+        "external_exposure": {
+          "allowed": false,
+          "decision": "blocked",
+          "reason": "internal_production_not_approved"
+        },
+        "internal_production": {
+          "allowed": false,
+          "decision": "blocked",
+          "reason": "service_exposure_not_authorized"
+        },
+        "local_audit": {
+          "decision": "allowed_controlled",
+          "evidence": "docs/release/stage20/data_source_access_matrix.json"
+        },
+        "raw_paper_images": "pending_review: raw paper images are not part of the official CSV release and remain subject to the original publications or separate image sources.",
+        "redistribution": "allowed_with_conditions",
+        "training": "allowed_with_conditions"
+      },
+      "components": [
+        {
+          "component": "official_csv_and_curve_data",
+          "license": "CC BY 4.0 for reviewed official metadata/curve CSV",
+          "license_status": "verified_cc_by_4_0",
+          "internal_research": "license_conditions_met_pending_project_approval",
+          "admitted_numeric_records": 24,
+          "claim_ceiling": "agreement_only"
+        },
+        {
+          "component": "sample_and_curve_metadata",
+          "license_status": "covered_only_by_reviewed_official_terms",
+          "usage": "no automatic extension to images"
+        },
+        {
+          "component": "original_paper_images",
+          "license_status": "pending_review",
+          "usage": "per-image rights required; fail closed"
+        },
+        {
+          "component": "independent_human_annotations",
+          "license_status": "not_established",
+          "usage": "no independent human image-level dataset exists"
+        },
+        {
+          "component": "derived_paper_image_data",
+          "license_status": "pending_review",
+          "usage": "must not inherit CSV CC BY 4.0; fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    },
+    {
+      "source_id": "matcurvs_l1",
+      "subject_id": "dataset:matcurvs_l1",
+      "assessment_status": "assessed_fail_closed",
+      "access_levels": {
+        "external_exposure": {
+          "allowed": false,
+          "status": "blocked"
+        },
+        "internal_production": {
+          "allowed": false,
+          "status": "blocked"
+        },
+        "internal_research": {
+          "allowed": false,
+          "reason": "no separate research-use approval record in the available evidence",
+          "status": "pending_review"
+        },
+        "local_only": {
+          "allowed": true,
+          "scope": "existing governed local dataset; existing Holdout remains locked",
+          "status": "controlled_local_dataset"
+        }
+      },
+      "permissions": {
+        "broad_training_authorization": "pending_review",
+        "existing_train_val_usage": "detected_in_governed_usage_snapshot",
+        "external_exposure": "blocked",
+        "holdout_locked": true,
+        "internal_production": "blocked",
+        "local_controlled_processing": "allowed_by_existing_governance",
+        "publication_eligible": false,
+        "redistribution": {
+          "review_required": 204
+        }
+      },
+      "components": [
+        {
+          "component": "governed_local_dataset",
+          "holdout_locked": true,
+          "broad_training_authorization": false,
+          "publication_eligible": false,
+          "usage": "controlled local processing only"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    },
+    {
+      "source_id": "matcurvs_l2",
+      "subject_id": "dataset:matcurvs_l2",
+      "assessment_status": "assessed_fail_closed",
+      "access_levels": {},
+      "permissions": "not_assessed_no_dataset",
+      "components": [
+        {
+          "component": "governed_local_dataset",
+          "status": "not_built"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    },
+    {
+      "source_id": "local_literature_snapshot",
+      "subject_id": "source:local_literature_snapshot",
+      "assessment_status": "not_assessed_fail_closed",
+      "access_levels": {},
+      "permissions": {},
+      "components": [
+        {
+          "component": "local_literature_snapshot",
+          "governance_status": "local_only_not_assessed_for_redistribution",
+          "usage": "local retrieval; production/external fail closed"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    },
+    {
+      "source_id": "eln_experimental_records",
+      "subject_id": "dataset:eln_experimental_records",
+      "assessment_status": "not_assessed_fail_closed",
+      "access_levels": {},
+      "permissions": {},
+      "components": [
+        {
+          "component": "experiment_and_approval_records",
+          "governance_status": "isolated_local_verification_only",
+          "usage": "no production database or exposure approval"
+        }
+      ],
+      "production_access_allowed": false,
+      "service_exposure_approval_recorded": false,
+      "fail_closed": true
+    }
+  ],
+  "prohibited_inferences": [
+    "Starrydata2 CSV values are not pixel masks, legend bindings, or human image-level truth.",
+    "JARVIS-DFT-3D rights do not extend to STM images, raw archives, D3, or CFID.",
+    "MatCurvs controlled local usage does not authorize broad training or publication.",
+    "License review is not project production authorization."
+  ],
+  "source_refs": [
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+      "role": "permission_matrix",
+      "exists": true,
+      "bytes": 8607,
+      "sha256": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+    },
+    {
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "role": "data_access_matrix",
+      "exists": true,
+      "bytes": 45265,
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    },
+    {
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_LICENSE_AUDIT.json",
+      "role": "wp9_2_license",
+      "exists": true,
+      "bytes": 21601,
+      "sha256": "b4fd8021a251cf80642007d761f762f41b0083ac7d1db0c267de534ab6d5e1e6"
+    }
+  ]
+}

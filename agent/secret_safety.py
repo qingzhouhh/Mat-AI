@@ -48,6 +48,9 @@ def _looks_like_placeholder(token: str) -> bool:
     normalized = str(token or "").strip().strip("'\"").lower()
     if normalized in _PLACEHOLDER_TOKENS:
         return True
+    # Python environment lookups are common assignment values, not credentials.
+    if normalized in {"os.getenv", "os.environ", "os.environ.get"}:
+        return True
     if normalized.startswith(("replace-", "your-", "example-", "dummy-")):
         return True
     # Shell default expansion fragments such as ${PASSWORD:-local-...}.

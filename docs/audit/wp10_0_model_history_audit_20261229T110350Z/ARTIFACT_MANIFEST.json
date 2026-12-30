@@ -1,0 +1,48 @@
+{
+  "artifact_count": 8,
+  "artifacts": [
+    {
+      "bytes": 11267,
+      "path": "agent/tests/test_wp10_0_model_history_audit.py",
+      "sha256": "3dc3748eb1b7454d913e232a47324f4f192cf57012fdefc675e361ccc6a56a84"
+    },
+    {
+      "bytes": 485000,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110350Z/WP10_0_AUDIT.json",
+      "sha256": "e21d091dece1c3e3219ca7dd7d9e36b4cf80ca303c098d354d16610f34346fcc"
+    },
+    {
+      "bytes": 3662,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110350Z/WP10_0_DATA_LINEAGE_AUDIT.md",
+      "sha256": "1f58391b7480db04c51b44b8f8c78a42208c907b326c3cfe3ebd6eb5299f44ff"
+    },
+    {
+      "bytes": 8001,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110350Z/WP10_0_MODEL_HISTORY_AUDIT.md",
+      "sha256": "e0d695e8da1741d6dc63f51f402476f4c05c219fde0920230a0bf0504c05d3f5"
+    },
+    {
+      "bytes": 8577,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110350Z/WP10_0_OPTIMIZATION_PRIORITY.md",
+      "sha256": "4827e2542a8066e4b4bf9ee9c5452efe259c77c1e6f3d6fc898e4139bd6c3061"
+    },
+    {
+      "bytes": 7901,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110350Z/WP10_0_TRAINING_CONFIG_AUDIT.md",
+      "sha256": "ee7b814be2c0837a1a19c84c53ae875500d1d629bb0ef9de635fbb48d1c09372"
+    },
+    {
+      "bytes": 109192,
+      "path": "matcurvs_patch/model_optimization/model_history_audit.py",
+      "sha256": "83c5f33fb05fd363607c9d7f9225f9e20112ed14249e06ba62ceeb78afca48b1"
+    },
+    {
+      "bytes": 1824,
+      "path": "scripts/run_wp10_0_model_history_audit.py",
+      "sha256": "4db2b409485f39ff36492fcf6bb083961ab98b9da681d03c255abbc77430d9fd"
+    }
+  ],
+  "generated_at": "2026-12-29T11:03:53+00:00",
+  "schema_version": "mat-ai/wp10.0-artifact-manifest/v1",
+  "stage": "WP10.0"
+}

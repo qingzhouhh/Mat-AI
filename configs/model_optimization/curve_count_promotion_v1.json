@@ -1,0 +1,39 @@
+{
+  "schema_version": "mat-ai/model-promotion-policy/v1",
+  "task": "curve_count",
+  "description": "Auto-K curve count promotion gate on the locked L1 Holdout split.",
+  "required_conditions": {
+    "coordinate_space": "not_applicable",
+    "scale": "not_applicable",
+    "mode": "auto_k",
+    "min_seeds": 1
+  },
+  "required_settings": {
+    "cache": "cold",
+    "abstention_threshold": 0.0
+  },
+  "primary_metrics": {
+    "exact_k_rate": {
+      "direction": "maximize",
+      "min_gain": 0.02
+    }
+  },
+  "guard_metrics": {
+    "within_1_rate": {
+      "direction": "maximize",
+      "max_drop": 0.02
+    },
+    "mean_abs_error": {
+      "direction": "minimize",
+      "max_drop": 0.05
+    },
+    "coverage_rate": {
+      "direction": "maximize",
+      "max_drop": 0.0
+    }
+  },
+  "performance": {
+    "allowed_gpu_integrity": ["not_checked"],
+    "max_cold_p95_ms": 1000.0
+  }
+}

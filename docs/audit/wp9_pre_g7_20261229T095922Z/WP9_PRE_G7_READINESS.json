@@ -1,0 +1,64 @@
+{
+  "boundary": "当前完成 WP9 的历史审计与评测准备，不等于完成独立科学验证。未获 G7 人工确认前不得运行正式 Gold 评测，也不得把历史 Holdout 当作新 Gold。",
+  "contracts_loaded": [
+    "annotation_protocol",
+    "gold_dataset",
+    "metrics",
+    "tool_quality_schema"
+  ],
+  "formal_evaluation_executed": false,
+  "g7_blockers": [
+    "authorized_source_registry",
+    "independent_paper_groups",
+    "double_human_annotation",
+    "annotation_protocol_approved",
+    "metrics_and_thresholds_approved",
+    "sealed_holdout_and_execution_authorization"
+  ],
+  "g7_ready": false,
+  "g7_requirements": [
+    {
+      "detail": "需要逐图记录来源与图片使用权的获批 Source Registry。",
+      "id": "authorized_source_registry",
+      "met": false
+    },
+    {
+      "detail": "新数据集必须与既有 MatCurvs Train/Validation/Holdout 及 Round 2 论文组隔离。",
+      "id": "independent_paper_groups",
+      "met": false
+    },
+    {
+      "detail": "需要两名独立人工标注者、争议仲裁和不可变修订记录。",
+      "id": "double_human_annotation",
+      "met": false
+    },
+    {
+      "detail": "人工确认 WP9.1 标注状态、字段、仲裁和 abstain 规则。",
+      "id": "annotation_protocol_approved",
+      "met": false
+    },
+    {
+      "detail": "人工确认 WP9.3-9.5 指标、容差、分母和停止条件。",
+      "id": "metrics_and_thresholds_approved",
+      "met": false
+    },
+    {
+      "detail": "Holdout 封存、保管人批准和正式评测执行授权。",
+      "id": "sealed_holdout_and_execution_authorization",
+      "met": false
+    }
+  ],
+  "generated_at": "2026-12-29T09:59:22+00:00",
+  "gold_dataset_materialized": false,
+  "gold_dataset_status": "blocked_not_materialized",
+  "historical_holdout_consumed_for_round2": true,
+  "holdout_reuse_allowed": false,
+  "next_gate": "G7",
+  "release_ready": false,
+  "schema_version": "mat-ai/wp9-pre-g7-readiness/v1",
+  "scientifically_verified": false,
+  "stage": "WP9-pre-G7",
+  "wp9_0_status": "verified_historical_audit",
+  "wp9_complete": false,
+  "wp9_started": true
+}

@@ -57,6 +57,9 @@ def test_secret_scanner_ignores_documentation_placeholders() -> None:
         'POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}',
         'X-API-Key: YOUR_KEY',
         'print(f"api_key=already_configured env_file={env_path}")',
+        'API_KEY = os.getenv("MP_API_KEY")',
+        'API_KEY = os.environ.get("MP_API_KEY")',
+        'API_KEY = os.environ["MP_API_KEY"]',
     ])
     assert scan_text_for_secrets(text) == []
 

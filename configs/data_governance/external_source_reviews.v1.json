@@ -1,0 +1,1054 @@
+{
+  "schema_version": "mat-ai/external-source-review-evidence/v1",
+  "review_phase": "9.2.1",
+  "reviewed_at": "2026-12-25T05:32:45+00:00",
+  "scope": "License, version, official access route, field semantics and data-use review for Materials Project, Starrydata2 and JARVIS; no dataset download is performed in this phase.",
+  "required_source_ids": [
+    "materials_project",
+    "starrydata2",
+    "jarvis"
+  ],
+  "governance_rules": {
+    "download_does_not_imply_training": true,
+    "training_does_not_imply_commercial_or_redistribution": true,
+    "curve_license_does_not_extend_to_images_or_standalone_annotations": true,
+    "unresolved_state": "pending_review",
+    "downloads_performed": false,
+    "training_started": false,
+    "holdout_modified": false,
+    "production_models_or_services_modified": false
+  },
+  "protected_asset_baselines": [
+    {
+      "id": "candidate_snapshot",
+      "path": "data/reports/candidate_snapshots/candidate-20261225T051138Z/candidate_snapshot_manifest.json",
+      "kind": "file",
+      "digest": "eab0f8e46af84bf05d5b09b8c9390c7c2995457ea583f8ae303f6339026d3772"
+    },
+    {
+      "id": "stage7_acceptance",
+      "path": "data/reports/stage7/stage7_acceptance.json",
+      "kind": "file",
+      "digest": "239ca8504138b57089c74f1dfd1c6733d408047f551c98abb4a5b92d6e74e59c"
+    },
+    {
+      "id": "stage8_acceptance",
+      "path": "data/reports/stage8/stage8_acceptance.json",
+      "kind": "file",
+      "digest": "60c19e868fb854bad682ec97dae6c2bee9ecb1a3188b3d547f5b906ec3ed2e3c"
+    },
+    {
+      "id": "stage9_acceptance",
+      "path": "data/reports/stage9/stage9_acceptance.json",
+      "kind": "file",
+      "digest": "f302eb86b6275db2fb93e33c0d2111f0a4d87c5df34e490a2f81cb83fbb67c4b"
+    },
+    {
+      "id": "stage9_1_acceptance",
+      "path": "data/reports/stage9_1/stage9_acceptance.json",
+      "kind": "file",
+      "digest": "22014438f17c331ffb25f227c0157927d76be1b46d7ef151f8f781a11975dcbc"
+    },
+    {
+      "id": "stage10_acceptance",
+      "path": "data/reports/stage10/stage10_acceptance.json",
+      "kind": "file",
+      "digest": "e9185b243525a8f841aeb0fdda655c56f0b18e8c4100b54084a43af8de6b97f7"
+    },
+    {
+      "id": "stage11_acceptance",
+      "path": "data/reports/stage11/stage11_acceptance.json",
+      "kind": "file",
+      "digest": "a83c0627d806d71874bff21aecc953efd3e8bfec7b8771d3490d6b9074d532fc"
+    },
+    {
+      "id": "stage12_acceptance",
+      "path": "data/reports/stage12/stage12_acceptance.json",
+      "kind": "file",
+      "digest": "311e4747b1be77ad75548059619f3cd44e0b6651e140cac7d3db4c39aab2b5ab"
+    },
+    {
+      "id": "stage9_1_reports_tree",
+      "path": "data/reports/stage9_1",
+      "kind": "tree",
+      "digest": "acb0dd2a9867dd33e34d7c8bab4472663d19317313c29bb0ca4b8e487929017c"
+    },
+    {
+      "id": "stage9_1_external_dataset_registry",
+      "path": "data/external/registry/stage9_1_external_dataset_registry.json",
+      "kind": "file",
+      "digest": "99f729b67c7a8fc7c0c2133a27abcbaf5f44bc77f96598bb4f04ac03ae394315"
+    },
+    {
+      "id": "model_assets_manifest",
+      "path": "deploy/model_assets.manifest.json",
+      "kind": "file",
+      "digest": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "id": "matcurvs_stage4_tree",
+      "path": "data/governance/matcurvs_l1_stage4_v1",
+      "kind": "tree",
+      "digest": "3836e0b9e30635c518f899e184ce76ec99e99eb25628534166caba0c3b94eb82"
+    },
+    {
+      "id": "holdout_lock",
+      "path": "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+      "kind": "file",
+      "digest": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd"
+    },
+    {
+      "id": "dataset_manifest",
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "kind": "file",
+      "digest": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29"
+    },
+    {
+      "id": "model_optimization_pilot_tree",
+      "path": "data/model_optimization_pilot",
+      "kind": "tree",
+      "digest": "49475d527f923ac2d74fb7721cf15d939ab9062c91ab218c41006108594c34c4"
+    }
+  ],
+  "sources": [
+    {
+      "dataset_id": "materials_project",
+      "dataset_name": "Materials Project",
+      "source_url": "https://api.materialsproject.org/",
+      "primary_documentation_url": "https://docs.materialsproject.org/",
+      "access_method": "REST API documented by OpenAPI 3.1.0 and accessed with the official mp-api client and X-API-KEY header; AWS Open Data S3 mirrors are also documented.",
+      "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available.",
+      "license": "Product-specific terms; no single global data license was confirmed. The general Materials Project terms page returned HTTP 403 during review, while the GNoME subset is explicitly non-commercial.",
+      "commercial_use": "pending_review",
+      "redistribution": "pending_review",
+      "attribution": "Required: cite the Materials Project database version, the canonical Materials Project paper, and the relevant property or tool papers wherever MP data, methods or outputs are used.",
+      "download_allowed": "allowed_with_conditions",
+      "training_allowed": "pending_review",
+      "evaluation_allowed": "pending_review",
+      "image_rights": "not_applicable: this review covers Materials Project structure and property tables; source-paper images are not part of the API scope.",
+      "review_status": "pending_review",
+      "registry_license_status": "review_required",
+      "license_verified": false,
+      "review_scope": "Materials Project core API summaries and product-specific terms; GNoME is called out separately.",
+      "usage_restrictions": "A local copy of API responses may be saved under documented rate limits, but training, commercial use, evaluation and redistribution remain pending until the applicable product terms are reviewed; GNoME must not be treated as commercial-use data.",
+      "unresolved_items": [
+        "General Materials Project terms page returned HTTP 403 and could not be read in full.",
+        "Commercial use, training and redistribution permissions for non-GNoME products remain unverified.",
+        "The live database version cannot be pinned without an authenticated request."
+      ],
+      "access_conditions": {
+        "account_required": true,
+        "api_key_header": "X-API-KEY",
+        "documented_rate_limit": "starting at 25 requests per second",
+        "local_copy_documented": true,
+        "raw_api_response_retention": "Local retention is explicitly documented for large or repeated queries; redistribution is a separate unresolved question."
+      },
+      "field_schema": [
+        {
+          "field": "material_id",
+          "semantics": "Materials Project material identifier",
+          "unit": "identifier"
+        },
+        {
+          "field": "formula_pretty",
+          "semantics": "cleaned formula string",
+          "unit": "none"
+        },
+        {
+          "field": "band_gap",
+          "semantics": "calculated electronic band gap",
+          "unit": "eV"
+        },
+        {
+          "field": "energy_above_hull",
+          "semantics": "energy above the convex hull",
+          "unit": "eV/atom"
+        },
+        {
+          "field": "formation_energy_per_atom",
+          "semantics": "formation energy per atom",
+          "unit": "eV/atom"
+        },
+        {
+          "field": "volume",
+          "semantics": "total structure volume",
+          "unit": "A^3"
+        },
+        {
+          "field": "density",
+          "semantics": "material density",
+          "unit": "g/cm^3"
+        },
+        {
+          "field": "total_magnetization",
+          "semantics": "total magnetization",
+          "unit": "mu_B"
+        },
+        {
+          "field": "structure",
+          "semantics": "lowest-energy structure for the material",
+          "unit": "typed structure object; lattice lengths in angstrom"
+        },
+        {
+          "field": "builder_meta",
+          "semantics": "database builder and version metadata",
+          "unit": "metadata"
+        },
+        {
+          "field": "origins",
+          "semantics": "property provenance records",
+          "unit": "metadata"
+        }
+      ],
+      "download_profile": {
+        "interfaces": [
+          "mp-api Python client",
+          "REST API with API key",
+          "AWS Open Data S3 object listings"
+        ],
+        "version_pinning": "Use get_database_version or builder_meta and record the OpenAPI contract version.",
+        "file_granularity": "Query-bounded JSON records or documented S3 collections.",
+        "observed_access_status": "OpenAPI and documentation returned HTTP 200 without authentication; terms and citation pages returned HTTP 403 from this review environment.",
+        "small_batch_feasible": true,
+        "small_batch_note": "A bounded API query can select fields and a small list of material_id values."
+      },
+      "rights_components": [
+        {
+          "asset_component": "core_summary_and_property_api_records",
+          "scope": "Materials Project core structure and property records excluding separately restricted products",
+          "license": "product-specific; general terms pending review",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "pending_review",
+          "redistribution": "pending_review",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "mp-openapi",
+            "mp-api-getting-started",
+            "mp-api-large-downloads",
+            "mp-terms-blocked",
+            "mp-citation-policy"
+          ],
+          "notes": "The documentation explicitly permits saving local copies for repeated or large queries, but does not resolve training, commercial use or redistribution for every product."
+        },
+        {
+          "asset_component": "gnome_subset",
+          "scope": "GNoME records in tasks, tasks-build, summary and materials",
+          "license": "separate GNoME terms; documented as non-commercial",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "restricted_non_commercial",
+          "redistribution": "pending_review",
+          "image_rights": "not_applicable",
+          "attribution": "required; cite GNoME terms and underlying publications",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "mp-access-controlled-data",
+            "mp-terms-blocked"
+          ],
+          "notes": "Do not include GNoME rows in any pilot unless the product-specific terms are reviewed and non-commercial constraints are accepted."
+        },
+        {
+          "asset_component": "aws_raw_calculation_files",
+          "scope": "Raw VASP and parsed raw objects exposed through AWS Open Data",
+          "license": "subject to Materials Project terms; not separately resolved",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "pending_review",
+          "redistribution": "pending_review",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "mp-aws-open-data",
+            "mp-terms-blocked"
+          ],
+          "notes": "These are outside the first small-batch pilot."
+        }
+      ],
+      "review_evidence": [
+        {
+          "evidence_id": "mp-openapi",
+          "url": "https://api.materialsproject.org/openapi.json",
+          "source_type": "official_openapi",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "source_url",
+            "version",
+            "access_method",
+            "download_allowed",
+            "field_schema"
+          ],
+          "quote": "OpenAPI 3.1.0; API info version 0.88.5; every request requires an API key generated after registration; the API description explicitly mentions downloading personal copies and machine learning analysis.",
+          "notes": "The security scheme is ApiKeyAuth using X-API-KEY in the request header."
+        },
+        {
+          "evidence_id": "mp-api-getting-started",
+          "url": "https://docs.materialsproject.org/downloading-data/using-the-api/getting-started.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "access_method"
+          ],
+          "quote": "An API key is needed in order to use the client. This is a unique key provided to each Materials Project account.",
+          "notes": "Documents mp-api, MPRester and the MP_API_KEY environment variable."
+        },
+        {
+          "evidence_id": "mp-api-large-downloads",
+          "url": "https://docs.materialsproject.org/downloading-data/using-the-api/tips-for-large-downloads.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "download_allowed",
+            "access_conditions"
+          ],
+          "quote": "For large, long-running, or frequently duplicated queries, we ask that you make a local copy and retrieve the data using the API only once.",
+          "notes": "The same page states that API rate limits start at 25 requests per second and shows saving query documents to a file."
+        },
+        {
+          "evidence_id": "mp-database-versions",
+          "url": "https://docs.materialsproject.org/changes/database-versions.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "download_allowed"
+          ],
+          "quote": "The latest documented release is v2026.09.28, which went live on October 19, 2026; database versions are exposed through builder_meta or get_database_version; v2026.04.13 moved core data products to S3 Delta tables.",
+          "notes": "A live authenticated call is required to pin the exact database version powering a future download."
+        },
+        {
+          "evidence_id": "mp-access-controlled-data",
+          "url": "https://docs.materialsproject.org/materials-project-data-lakehouse/access-controlled-data.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "license",
+            "commercial_use",
+            "training_allowed",
+            "redistribution",
+            "rights_components"
+          ],
+          "quote": "Not all data products provided by the Materials Project are subject to the same terms of use; the GNoME dataset is subject to separate terms; mp-api account acceptance includes opting into GNoME for non-commercial uses.",
+          "notes": "The affected GNoME batch identifiers are documented as gnome_r2scan_statics across tasks, tasks-build, summary and materials."
+        },
+        {
+          "evidence_id": "mp-citation-policy",
+          "url": "https://docs.materialsproject.org/frequently-asked-questions.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "attribution"
+          ],
+          "quote": "Citations are appropriate wherever Materials Project data, methods or output are used; make sure to cite the database version from which the data was retrieved.",
+          "notes": "The canonical Materials Project citation was verified in Crossref as DOI 10.1063/1.4812323."
+        },
+        {
+          "evidence_id": "mp-openapi-summary-schema",
+          "url": "https://api.materialsproject.org/openapi.json#/components/schemas/SummaryDoc",
+          "source_type": "official_openapi_schema",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "quote": "band_gap is in eV; energy_above_hull in eV/Atom; formation_energy_per_atom in eV/atom; volume in A^3; density in g/cm^3; total_magnetization in mu_B.",
+          "notes": "Descriptions are taken directly from the published SummaryDoc schema."
+        },
+        {
+          "evidence_id": "mp-aws-open-data",
+          "url": "https://docs.materialsproject.org/downloading-data/aws-opendata.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "access_method",
+            "download_allowed",
+            "rights_components"
+          ],
+          "quote": "Usage of all data provided through our API or directly through Open Data is subject to our terms.",
+          "notes": "The S3 buckets are documented as materialsproject-raw, materialsproject-parsed and materialsproject-build."
+        },
+        {
+          "evidence_id": "mp-terms-blocked",
+          "url": "https://next-gen.materialsproject.org/about/terms",
+          "source_type": "official_terms_page",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 403,
+          "supports": [
+            "commercial_use",
+            "training_allowed",
+            "redistribution"
+          ],
+          "summary": "The official terms page could not be read due to an HTTP 403 response from this review environment.",
+          "notes": "This access failure is not evidence of permission. The affected permissions remain pending_review."
+        },
+        {
+          "evidence_id": "mp-citation-page-blocked",
+          "url": "https://materialsproject.org/about/cite",
+          "source_type": "official_citation_page",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 403,
+          "supports": [
+            "attribution"
+          ],
+          "summary": "The citation page redirected to next-gen.materialsproject.org and returned HTTP 403; citation policy was instead evidenced through the official FAQ and Crossref metadata.",
+          "notes": "Canonical publication metadata was verified through Crossref for DOI 10.1063/1.4812323."
+        }
+      ]
+    },
+    {
+      "dataset_id": "starrydata2",
+      "dataset_name": "Starrydata2",
+      "source_url": "https://github.com/starrydata/starrydata_datasets",
+      "primary_documentation_url": "https://starrydata.github.io/starrydata_datasets/",
+      "access_method": "Public GitHub Release CSV.gz files for whole-dataset and per-project splits, monthly Figshare snapshots with DOIs, Google Drive full ZIP and an official API.",
+      "version": "GitHub dated release data-20261224 (published 2026-12-24; tag commit 0d8edce2e459727c90976cf55c589623fcdf36e7); manifest db_snapshot 2026-12-25 02:00:02 UTC+0900; Figshare monthly snapshot 20261201_starrydata2 DOI 10.6084/m9.figshare.35162644.v1.",
+      "license": "CC BY 4.0 for the datasets distributed from the official Starrydata repositories: paper metadata, sample metadata and curve CSV tables. Raw paper images and standalone annotation assets are not covered by automatic extension.",
+      "commercial_use": "allowed_with_conditions",
+      "redistribution": "allowed_with_conditions",
+      "attribution": "Required: cite the Starrydata paper (DOI 10.1080/27660400.2025.2506976), the original publications referenced by SID/DOI, and the dated Figshare DOI when a Figshare snapshot is used.",
+      "download_allowed": "allowed_with_conditions",
+      "training_allowed": "allowed_with_conditions",
+      "evaluation_allowed": "allowed_with_conditions",
+      "image_rights": "pending_review: raw paper images are not part of the official CSV release and remain subject to the original publications or separate image sources.",
+      "review_status": "partially_reviewed",
+      "registry_license_status": "public_open",
+      "license_verified": true,
+      "review_scope": "Distributed Starrydata2 CSV snapshots and the separately named paper-image and standalone-annotation asset classes.",
+      "usage_restrictions": "CC BY 4.0 permits use, sharing, adaptation, commercial use and redistribution of the distributed CSV datasets with attribution. Raw paper images and standalone manual annotations are excluded until separately verified.",
+      "unresolved_items": [
+        "Raw paper-image rights are not established by the dataset license.",
+        "No standalone human-annotation asset was identified in the official release; if introduced later, its source and license must be reviewed separately."
+      ],
+      "access_conditions": {
+        "account_required": false,
+        "api_key_required": false,
+        "documented_attribution": true,
+        "immutable_snapshot_available": true,
+        "mutable_latest_alias_available": true,
+        "release_asset_types_observed": "45 .csv.gz project/full tables plus one manifest.json"
+      },
+      "field_schema": [
+        {
+          "field": "SID",
+          "file": "papers/samples/curves",
+          "semantics": "paper identifier used to join to original publications and DOIs",
+          "unit": "identifier"
+        },
+        {
+          "field": "sample_id",
+          "file": "samples/curves",
+          "semantics": "paper-local sample identifier; join with (SID, sample_id)",
+          "unit": "identifier"
+        },
+        {
+          "field": "figure_id",
+          "file": "curves",
+          "semantics": "figure identifier within the source publication",
+          "unit": "identifier"
+        },
+        {
+          "field": "DOI",
+          "file": "papers",
+          "semantics": "original-publication DOI for attribution and provenance",
+          "unit": "DOI"
+        },
+        {
+          "field": "xy_values_json",
+          "file": "curves",
+          "semantics": "digitized plot point series; axis units and properties are stored with sample metadata",
+          "unit": "declared per sample property"
+        }
+      ],
+      "download_profile": {
+        "interfaces": [
+          "GitHub dated release assets",
+          "GitHub latest alias",
+          "Figshare monthly snapshot with DOI",
+          "Google Drive full ZIP",
+          "official API"
+        ],
+        "version_pinning": "Use a dated GitHub release tag or the versioned Figshare DOI; do not rely on the mutable latest tag alone.",
+        "file_granularity": "Per-project papers, samples and curves CSV.gz files; full dataset CSV.gz files; Figshare monthly archive.",
+        "observed_access_status": "Release metadata, manifest and public repository files returned HTTP 200 without authentication; Figshare item metadata was verified through DataCite because the Figshare API returned HTTP 403 from this environment.",
+        "small_batch_feasible": true,
+        "small_batch_note": "The BatteryMaterials project split provides three bounded CSV.gz files and does not require raw images."
+      },
+      "small_batch_candidates": [
+        {
+          "asset": "BatteryMaterials_curves.csv.gz",
+          "project": "BatteryMaterials",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/download/data-20261224/BatteryMaterials_curves.csv.gz",
+          "bytes": 6704916,
+          "sha256": "51b0154afee0f0babf802d8f827e72c5fbad45266b582f548b925d5a2a842f34",
+          "format": "gzip-compressed CSV",
+          "contains_images": false,
+          "purpose": "Bounded digitized curve-point table for a future approved external evaluation or training set."
+        },
+        {
+          "asset": "BatteryMaterials_papers.csv.gz",
+          "project": "BatteryMaterials",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/download/data-20261224/BatteryMaterials_papers.csv.gz",
+          "bytes": 440804,
+          "sha256": "a6ec85ed71e446f8c657b092b0d88190e22df992c41a632c189b50c3ad2eaf12",
+          "format": "gzip-compressed CSV",
+          "contains_images": false,
+          "purpose": "Paper attribution, SID and DOI metadata for the bounded curve table."
+        },
+        {
+          "asset": "BatteryMaterials_samples.csv.gz",
+          "project": "BatteryMaterials",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/download/data-20261224/BatteryMaterials_samples.csv.gz",
+          "bytes": 1016511,
+          "sha256": "215b8fefc81fd544a36de74f2624ddaa31e84a6db723452a74c6f8737f665f6b",
+          "format": "gzip-compressed CSV",
+          "contains_images": false,
+          "purpose": "Sample and axis metadata joined with curves using the composite key (SID, sample_id)."
+        }
+      ],
+      "rights_components": [
+        {
+          "asset_component": "paper_metadata_csv",
+          "scope": "papers table in the official Starrydata2 release, including bibliographic fields and DOI links",
+          "license": "CC-BY-4.0",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "allowed_with_conditions",
+          "commercial_use": "allowed_with_conditions",
+          "redistribution": "allowed_with_conditions",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "reviewed",
+          "evidence_ids": [
+            "starry-license-readme",
+            "starry-license-file",
+            "starry-release-data-20261224"
+          ],
+          "notes": "Attribution to Starrydata and the original papers is required."
+        },
+        {
+          "asset_component": "sample_metadata_csv",
+          "scope": "sample table in the official Starrydata2 release",
+          "license": "CC-BY-4.0",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "allowed_with_conditions",
+          "commercial_use": "allowed_with_conditions",
+          "redistribution": "allowed_with_conditions",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "reviewed",
+          "evidence_ids": [
+            "starry-license-readme",
+            "starry-license-file",
+            "starry-release-data-20261224"
+          ],
+          "notes": "Join using the composite key (SID, sample_id)."
+        },
+        {
+          "asset_component": "curve_points_csv",
+          "scope": "curve table in the official Starrydata2 release",
+          "license": "CC-BY-4.0",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "allowed_with_conditions",
+          "commercial_use": "allowed_with_conditions",
+          "redistribution": "allowed_with_conditions",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "reviewed",
+          "evidence_ids": [
+            "starry-license-readme",
+            "starry-license-file",
+            "starry-manifest",
+            "starry-figshare-20261201"
+          ],
+          "notes": "Retain SID, figure_id and source DOI so derived curve data remain attributable."
+        },
+        {
+          "asset_component": "csv_snapshot_download_and_redistribution",
+          "scope": "Official whole-dataset and per-project CSV.gz snapshots",
+          "license": "CC-BY-4.0",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "allowed_with_conditions",
+          "commercial_use": "allowed_with_conditions",
+          "redistribution": "allowed_with_conditions",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "reviewed",
+          "evidence_ids": [
+            "starry-license-readme",
+            "starry-license-file",
+            "starry-figshare-20261201"
+          ],
+          "notes": "Redistribution of cleaned or derived CSV versions is allowed with attribution and an indication of changes."
+        },
+        {
+          "asset_component": "raw_paper_images",
+          "scope": "Original journal figures or paper page images",
+          "license": "unknown; not distributed in the official Starrydata2 release",
+          "download_allowed": "pending_review",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "pending_review",
+          "redistribution": "pending_review",
+          "image_rights": "pending_review",
+          "attribution": "depends on the original publication",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "starry-release-asset-census",
+            "starry-repository-tree"
+          ],
+          "notes": "The 2026-12-24 release contained 45 CSV.gz files and one manifest.json; no image assets were present. Image permission must be reviewed per source publication."
+        },
+        {
+          "asset_component": "standalone_manual_annotations",
+          "scope": "Separate human-annotation or mask assets not present in the official CSV release",
+          "license": "unknown; not identified as a standalone distributed asset",
+          "download_allowed": "pending_review",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "pending_review",
+          "redistribution": "pending_review",
+          "image_rights": "not_applicable",
+          "attribution": "depends on annotation creator and source",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "starry-release-asset-census",
+            "starry-repository-tree"
+          ],
+          "notes": "The distributed CSV tables are licensed, but this license is not extended by inference to separate annotation packages that may be created or sourced elsewhere."
+        }
+      ],
+      "review_evidence": [
+        {
+          "evidence_id": "starry-license-readme",
+          "url": "https://github.com/starrydata/starrydata_datasets/blob/master/README.md",
+          "source_type": "official_repository_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "license",
+            "commercial_use",
+            "redistribution",
+            "training_allowed",
+            "evaluation_allowed",
+            "attribution"
+          ],
+          "quote": "The datasets distributed from all of the locations above are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). You may use, share and adapt the data for any purpose, including commercial use, and you may redistribute cleaned or derived versions, as long as you give appropriate credit.",
+          "notes": "The README requires citing both the Starrydata paper and the original publications referenced by SID/DOI, plus the Figshare DOI for a snapshot."
+        },
+        {
+          "evidence_id": "starry-license-file",
+          "url": "https://github.com/starrydata/starrydata_datasets/blob/master/LICENSE",
+          "source_type": "official_license_text",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "license",
+            "redistribution",
+            "commercial_use"
+          ],
+          "quote": "Attribution 4.0 International",
+          "notes": "The repository LICENSE file is the full Creative Commons Attribution 4.0 International text."
+        },
+        {
+          "evidence_id": "starry-release-data-20261224",
+          "url": "https://api.github.com/repos/starrydata/starrydata_datasets/releases/tags/data-20261224",
+          "source_type": "official_release_metadata",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "access_method",
+            "download_allowed"
+          ],
+          "quote": "Dated release tag data-20261224 was published on 2026-12-24 and provides project-specific CSV.gz assets.",
+          "notes": "BatteryMaterials_curves.csv.gz: 6,704,916 bytes, SHA-256 51b0154afee0f0babf802d8f827e72c5fbad45266b582f548b925d5a2a842f34; BatteryMaterials_papers.csv.gz: 440,804 bytes, SHA-256 a6ec85ed71e446f8c657b092b0d88190e22df992c41a632c189b50c3ad2eaf12; BatteryMaterials_samples.csv.gz: 1,016,511 bytes, SHA-256 215b8fefc81fd544a36de74f2624ddaa31e84a6db723452a74c6f8737f665f6b."
+        },
+        {
+          "evidence_id": "starry-manifest",
+          "url": "https://starrydata.github.io/starrydata_datasets/manifest.json",
+          "source_type": "official_release_manifest",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "field_schema",
+            "download_allowed"
+          ],
+          "quote": "manifest generated_at 2026-12-24T22:41:41.688497+00:00; db_snapshot 2026-12-25 02:00:02 UTC+0900; totals papers=17666, figures=67492, samples=107567, curves=242070.",
+          "notes": "The manifest includes byte counts and SHA-256 values for full and per-project CSV.gz files."
+        },
+        {
+          "evidence_id": "starry-figshare-20261201",
+          "url": "https://api.datacite.org/dois/10.6084/m9.figshare.35162644.v1",
+          "source_type": "dataset_registrar_metadata",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "license",
+            "redistribution",
+            "attribution"
+          ],
+          "quote": "20261201_starrydata2; version 1; rights: Creative Commons Attribution 4.0 International; SPDX cc-by-4.0.",
+          "notes": "This versioned Figshare DOI is a reproducible monthly snapshot and must be cited when used."
+        },
+        {
+          "evidence_id": "starry-citation-paper",
+          "url": "https://api.crossref.org/works/10.1080/27660400.2025.2506976",
+          "source_type": "scholarly_metadata",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "attribution"
+          ],
+          "quote": "Starrydata: from published plots to shared materials data; Science and Technology of Advanced Materials: Methods; published 2025-06-12; venue license CC BY 4.0.",
+          "notes": "The official repository requires this paper citation together with the original papers and any Figshare snapshot DOI."
+        },
+        {
+          "evidence_id": "starry-release-asset-census",
+          "url": "https://api.github.com/repos/starrydata/starrydata_datasets/releases/tags/data-20261224",
+          "source_type": "official_release_asset_census",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "image_rights",
+            "rights_components"
+          ],
+          "quote": "The release asset census contains 45 .csv.gz files and one manifest.json; no image or standalone annotation asset types were present.",
+          "notes": "This confirms packaging scope only; it does not grant rights to source images obtained elsewhere."
+        },
+        {
+          "evidence_id": "starry-repository-tree",
+          "url": "https://api.github.com/repos/starrydata/starrydata_datasets/git/trees/master?recursive=1",
+          "source_type": "official_repository_census",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "image_rights",
+            "rights_components"
+          ],
+          "quote": "Repository blob census: 151 files; 104 .txt, 19 .csv, 15 .zip, 1 .json, 1 .py, 1 .md and supporting project files; no source-paper image or standalone annotation files were found.",
+          "notes": "This is scoped to the official repository contents inspected on the review date."
+        }
+      ]
+    },
+    {
+      "dataset_id": "jarvis",
+      "dataset_name": "JARVIS-DFT 3D",
+      "source_url": "https://github.com/usnistgov/jarvis",
+      "primary_documentation_url": "https://pages.nist.gov/jarvis/",
+      "official_dataset_url": "https://doi.org/10.6084/m9.figshare.6815699",
+      "access_method": "Official jarvis-tools client jarvis.db.figshare.data('dft_3d') resolves Figshare file 38521619 and extracts jdft_3d-12-12-2022.json; direct access is from the linked Figshare dataset.",
+      "version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries.",
+      "license": "CC BY 4.0 for the JARVIS-DFT 3D Figshare dataset. The repository LICENSE.rst governs the jarvis-tools software and is not treated as the dataset license.",
+      "commercial_use": "allowed_with_conditions",
+      "redistribution": "allowed_with_conditions",
+      "attribution": "Required: cite the JARVIS paper (DOI 10.1038/s41524-020-00440-1) and the Figshare dataset DOI 10.6084/m9.figshare.6815699.",
+      "download_allowed": "allowed_with_conditions",
+      "training_allowed": "allowed_with_conditions",
+      "evaluation_allowed": "allowed_with_conditions",
+      "image_rights": "not_applicable_to_dft_3d_json: the reviewed JARVIS-DFT 3D table contains structures and properties; JARVIS-STM images and raw calculation archives are separate datasets requiring review.",
+      "review_status": "reviewed",
+      "registry_license_status": "public_open",
+      "license_verified": true,
+      "review_scope": "JARVIS-DFT 3D dft_3d JSON table and the documented jarvis-tools access route; JARVIS-2D, STM images, Wannier-TB and raw calculation archives are out of scope.",
+      "usage_restrictions": "Use and redistribution of the JARVIS-DFT 3D dataset are allowed under CC BY 4.0 with attribution. Do not extend this conclusion to separate image, raw-calculation or other JARVIS datasets.",
+      "unresolved_items": [
+        "Official per-record or small-subset download route was not identified; the documented client exposes the full JSON file.",
+        "The official web page returned HTTP 502 and the Figshare ndownloader returned HTTP 403 during this review, so live retrieval access still needs verification in the execution environment."
+      ],
+      "access_conditions": {
+        "account_required": false,
+        "api_key_required": false,
+        "documented_client": "jarvis.db.figshare.data('dft_3d')",
+        "documented_file": "jdft_3d-12-12-2022.json",
+        "documented_figshare_file_id": "38521619",
+        "known_subset_endpoint": false
+      },
+      "field_schema": [
+        {
+          "field": "jid",
+          "semantics": "JARVIS material identifier",
+          "unit": "identifier"
+        },
+        {
+          "field": "atoms",
+          "semantics": "structure dictionary with lattice_mat, coords, elements, abc, angles, cartesian and props",
+          "unit": "lattice lengths and Cartesian coordinates in angstrom; angles in degrees"
+        },
+        {
+          "field": "formation_energy_peratom",
+          "semantics": "formation energy per atom",
+          "unit": "eV/atom"
+        },
+        {
+          "field": "optb88vdw_bandgap",
+          "semantics": "OptB88vdW band gap",
+          "unit": "eV"
+        },
+        {
+          "field": "mbj_bandgap",
+          "semantics": "TBmBJ band gap",
+          "unit": "eV"
+        },
+        {
+          "field": "bulk_modulus_kv",
+          "semantics": "Voigt bulk modulus",
+          "unit": "GPa"
+        },
+        {
+          "field": "density",
+          "semantics": "material density",
+          "unit": "g/cm^3"
+        },
+        {
+          "field": "slme",
+          "semantics": "solar-cell spectroscopic limited maximum efficiency",
+          "unit": "%"
+        },
+        {
+          "field": "spillage",
+          "semantics": "spin-orbit spillage",
+          "unit": "dimensionless"
+        },
+        {
+          "field": "encut",
+          "semantics": "plane-wave cutoff",
+          "unit": "eV"
+        },
+        {
+          "field": "epsx",
+          "semantics": "OptB88vdW electronic dielectric tensor x component",
+          "unit": "dimensionless"
+        },
+        {
+          "field": "ehull",
+          "semantics": "energy above convex hull; official notebook text is inconsistent between eV and eV/atom, so normalization requires source confirmation",
+          "unit": "pending_review"
+        },
+        {
+          "field": "magmom_oszicar",
+          "semantics": "Oszicar magnetization value; whether reported per cell or per formula needs confirmation",
+          "unit": "mu_B"
+        },
+        {
+          "field": "reference",
+          "semantics": "external reference identifier, observed in the official notebook to contain mp-* values for some entries",
+          "unit": "identifier"
+        }
+      ],
+      "download_profile": {
+        "interfaces": [
+          "jarvis-tools Python client",
+          "Figshare dataset DOI and ndownloader file"
+        ],
+        "version_pinning": "Pin the jarvis-tools release and the Figshare dataset DOI; the code currently names jdft_3d-12-12-2022.json.",
+        "file_granularity": "One full 3D JSON file in the documented client; no official ID-filtered or small-subset endpoint was found.",
+        "observed_access_status": "Official GitHub repository and metadata returned HTTP 200; jarvis.nist.gov and jarvisdft returned HTTP 502 and ndownloader returned HTTP 403 at review time.",
+        "small_batch_feasible": false,
+        "small_batch_note": "A bounded download cannot yet be guaranteed from the documented interface; resolve a per-record official route or defer JARVIS ingestion."
+      },
+      "duplicate_and_semantic_notes": {
+        "materials_project_overlap": "The official JARVIS-DFT notebook exposes a reference field and displays mp-* identifiers for some entries, so identifier-level or structural overlap with Materials Project is expected and must be checked after any bounded sample is available.",
+        "materials_project_semantic_differences": "JARVIS-DFT reports separate OptB88vdW and TBmBJ gaps and JARVIS-specific relaxation/descriptor fields, while Materials Project SummaryDoc uses a primary band_gap field and different provenance and hull workflows. Values with the same material formula must not be deduplicated or merged as equivalent without method and structure-level comparison.",
+        "join_rule": "Keep JARVIS jid and Materials Project material_id in separate namespaces; use reference only as a candidate crosswalk and validate structure, functional and property provenance."
+      },
+      "rights_components": [
+        {
+          "asset_component": "jarvis_dft_3d_json",
+          "scope": "JARVIS-DFT 3D dft_3d structures and properties JSON",
+          "license": "CC-BY-4.0",
+          "download_allowed": "allowed_with_conditions",
+          "training_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "allowed_with_conditions",
+          "commercial_use": "allowed_with_conditions",
+          "redistribution": "allowed_with_conditions",
+          "image_rights": "not_applicable",
+          "attribution": "required",
+          "review_status": "reviewed",
+          "evidence_ids": [
+            "jarvis-figshare-doi",
+            "jarvis-release",
+            "jarvis-database-docs"
+          ],
+          "notes": "Credit the JARVIS paper and the Figshare dataset DOI."
+        },
+        {
+          "asset_component": "jarvis_stm_images",
+          "scope": "Separate JARVIS-STM image dataset",
+          "license": "not reviewed in phase 9.2.1",
+          "download_allowed": "pending_review",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "pending_review",
+          "redistribution": "pending_review",
+          "image_rights": "pending_review",
+          "attribution": "pending_review",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "jarvis-database-docs"
+          ],
+          "notes": "The STM image database is listed separately from dft_3d and must not inherit dft_3d rights by inference."
+        },
+        {
+          "asset_component": "jarvis_raw_calculation_archives",
+          "scope": "Raw VASP calculation files and other separate JARVIS datasets",
+          "license": "not reviewed in phase 9.2.1",
+          "download_allowed": "pending_review",
+          "training_allowed": "pending_review",
+          "evaluation_allowed": "pending_review",
+          "commercial_use": "pending_review",
+          "redistribution": "pending_review",
+          "image_rights": "not_applicable",
+          "attribution": "pending_review",
+          "review_status": "pending_review",
+          "evidence_ids": [
+            "jarvis-database-docs"
+          ],
+          "notes": "Raw calculation archives are a separate database entry and remain outside this review."
+        }
+      ],
+      "review_evidence": [
+        {
+          "evidence_id": "jarvis-release",
+          "url": "https://api.github.com/repos/usnistgov/jarvis/releases/latest",
+          "source_type": "official_release_metadata",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "source_url"
+          ],
+          "quote": "Latest repository release is v2024.10.30, published 2024-11-20, targeting commit ac16eb5e6b5eb89360bcada5b1356e8144510422.",
+          "notes": "The repository release version is recorded separately from the DFT dataset file version."
+        },
+        {
+          "evidence_id": "jarvis-figshare-doi",
+          "url": "https://api.datacite.org/dois/10.6084/m9.figshare.6815699",
+          "source_type": "dataset_registrar_metadata",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "license",
+            "commercial_use",
+            "redistribution",
+            "training_allowed",
+            "evaluation_allowed",
+            "attribution"
+          ],
+          "quote": "JARVIS-DFT 3D dataset (jdft_3d.json); rights: Creative Commons Attribution 4.0 International; SPDX cc-by-4.0; DOI 10.6084/m9.figshare.6815699.",
+          "notes": "DataCite metadata is linked from the official jarvis-tools code by the same DOI."
+        },
+        {
+          "evidence_id": "jarvis-database-docs",
+          "url": "https://github.com/usnistgov/jarvis/blob/v2024.10.30/docs/databases.md",
+          "source_type": "official_documentation",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "version",
+            "access_method",
+            "field_schema",
+            "rights_components"
+          ],
+          "quote": "dft_3d has 75,993 entries for 3D materials computed with OptB88vdW and TBmBJ; dft_2d has 1,109 entries; STM images and raw_files are separate dataset names.",
+          "notes": "The table also lists raw_files as links to VASP files from JARVIS-DFT and stm as a separate image database."
+        },
+        {
+          "evidence_id": "jarvis-figshare-code",
+          "url": "https://github.com/usnistgov/jarvis/blob/v2024.10.30/jarvis/db/figshare.py",
+          "source_type": "official_source_code",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "access_method",
+            "version"
+          ],
+          "quote": "dft_3d maps to https://ndownloader.figshare.com/files/38521619, jdft_3d-12-12-2022.json and DOI 10.6084/m9.figshare.6815699.",
+          "notes": "The same mapping cites the JARVIS paper and the Figshare dataset DOI."
+        },
+        {
+          "evidence_id": "jarvis-notebook-units",
+          "url": "https://github.com/JARVIS-Materials-Design/jarvis-tools-notebooks/blob/master/jarvis-tools-notebooks/Analyzing_data_in_the_JARVIS_DFT_dataset.ipynb",
+          "source_type": "official_example_notebook",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "quote": "Notebook labels formation_energy_peratom as eV/atom, optb88vdw_bandgap and mbj_bandgap as eV, bulk_modulus_kv as GPa, slme as %, density as g/cm3, encut as eV and epsx as a dielectric/refractive component; it lists the dft_3d columns including jid, atoms, reference and material properties.",
+          "notes": "The notebook also labels ehull inconsistently as eV and eV/atom, which is why that unit remains pending_review."
+        },
+        {
+          "evidence_id": "jarvis-atoms-schema",
+          "url": "https://github.com/usnistgov/jarvis/blob/v2024.10.30/jarvis/core/atoms.py",
+          "source_type": "official_source_code",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "quote": "Atoms.to_dict emits lattice_mat, coords, elements, abc, angles, cartesian and props; ang_cm = 1e-8 cm and density() explicitly returns g/cm3.",
+          "notes": "One angstrom equals 1e-8 cm; the structure dictionary preserves whether coordinates are Cartesian or fractional through the cartesian flag."
+        },
+        {
+          "evidence_id": "jarvis-citation-paper",
+          "url": "https://api.crossref.org/works/10.1038/s41524-020-00440-1",
+          "source_type": "scholarly_metadata",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 200,
+          "supports": [
+            "attribution"
+          ],
+          "quote": "The joint automated repository for various integrated simulations (JARVIS) for data-driven materials design; npj Computational Materials; published 2020-11-12; CC BY 4.0.",
+          "notes": "The official jarvis-tools code cites this paper."
+        },
+        {
+          "evidence_id": "jarvis-website-probe",
+          "url": "https://jarvis.nist.gov/jarvisdft",
+          "source_type": "official_site_access_probe",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 502,
+          "supports": [
+            "access_method"
+          ],
+          "summary": "The NIST JARVIS site returned HTTP 502 from this review environment.",
+          "notes": "Alternative official GitHub, documentation and Figshare references were used; the site outage does not change the dataset license."
+        },
+        {
+          "evidence_id": "jarvis-ndownloader-probe",
+          "url": "https://ndownloader.figshare.com/files/38521619",
+          "source_type": "official_download_endpoint_probe",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "http_status": 403,
+          "supports": [
+            "download_allowed",
+            "access_method"
+          ],
+          "summary": "A HEAD request to the official ndownloader URL returned HTTP 403 from this review environment.",
+          "notes": "This is an access challenge, not a license restriction. It reinforces the need to verify live retrieval before stage 9.2.2."
+        }
+      ]
+    }
+  ]
+}

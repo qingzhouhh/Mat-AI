@@ -1,0 +1,49 @@
+{
+  "artifacts": [
+    {
+      "bytes": 32386,
+      "path": "wp10_6_governance_rows.jsonl",
+      "sha256": "cbde9512d7b41c1eef92e764b7a6a03a2dd1a40372fe9f03e742388e5f2953f9"
+    },
+    {
+      "bytes": 111284,
+      "path": "wp10_6_reference_rows.jsonl",
+      "sha256": "6ed63d982b7df2f3262daac605d3c9eeda7185a4b631c3e9a381ca6796053742"
+    },
+    {
+      "bytes": 29386,
+      "path": "wp10_6_control_rows.jsonl",
+      "sha256": "4a04a39773ab59c4a8a7005db8e274248dc543396c2e3d63adfb58f7a43006df"
+    },
+    {
+      "bytes": 15450,
+      "path": "WP10_6_AXIS_CALIBRATION.json",
+      "sha256": "1fbed42a22f2fe6845cdfce6c6671e353c2ada0956812f8257b67947bba37ce8"
+    },
+    {
+      "bytes": 2137,
+      "path": "WP10_6_ACCEPTANCE.json",
+      "sha256": "e6bf6e011cf82e4eb6e7d2b9dd9ae7684bc6c4e3611127df296da35b2cebaf9b"
+    },
+    {
+      "bytes": 3950,
+      "path": "WP10_6_AXIS_CALIBRATION_REPORT.md",
+      "sha256": "be0bd9bff7e93e8a455c9d17708edeeda79306f6ff2642c30590cd53e71aac68"
+    },
+    {
+      "bytes": 1526,
+      "path": "AXIS_CALIBRATION_DATA_GAPS.md",
+      "sha256": "2d4511200e83854a3e2d4baa17519a97ef9444246adf41e663199c157b704699"
+    },
+    {
+      "bytes": 1945,
+      "path": "VERSION_LINEAGE.md",
+      "sha256": "0476897a8912c223ac7e245bcff75b09eae91c05c69574cbebf8a0910beb3a8d"
+    }
+  ],
+  "freeze_version": "v2",
+  "generated_at": "2026-12-30T08:04:34+00:00",
+  "revision_id": "wp10.6-axis-calibration-v2",
+  "schema_version": "mat-ai/wp10.6-artifact-manifest/v2",
+  "stage": "WP10.6"
+}

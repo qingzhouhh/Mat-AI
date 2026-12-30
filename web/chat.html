@@ -1081,6 +1081,10 @@
             current ||
             `curve_${index || "?"}`;
         };
+        const displayUnit = (value) => String(value || "").replace(
+          /cm\s*(?:\^\s*\{?\s*[-−]?\s*1\s*\}?|\*\*\s*[-−]?\s*1|[-−]\s*1|⁻¹)(?![A-Za-z0-9])/gi,
+          "cm⁻¹"
+        );
         const card = document.createElement("div");
         card.className = "analysis-card";
 
@@ -1232,7 +1236,7 @@
           chartAnalysis.features?.figure_mode ||
           ""
         );
-        const unit = semantics.axis_unit || "";
+        const unit = displayUnit(semantics.axis_unit || "");
         const head = document.createElement("div");
         head.className = "analysis-head";
         const technique = chartFamily;
@@ -1362,7 +1366,7 @@
           );
         } else if (chartFamily === "FTIR") {
           table.innerHTML = `<thead><tr>
-            <th>曲线</th><th>吸收带（cm^-1）</th><th>检测分</th>
+            <th>曲线</th><th>吸收带（cm⁻¹）</th><th>检测分</th>
           </tr></thead>`;
           for (const series of peakAnalysis) {
             const peaks = sortedPeaks(series);
@@ -1405,7 +1409,7 @@
           }
         } else if (chartFamily === "Raman") {
           table.innerHTML = `<thead><tr>
-            <th>曲线</th><th>候选峰（cm^-1）</th><th>检测分</th>
+            <th>曲线</th><th>候选峰（cm⁻¹）</th><th>检测分</th>
           </tr></thead>`;
           for (const series of peakAnalysis) {
             const peaks = sortedPeaks(series);
@@ -1447,7 +1451,7 @@
             const mainCell = document.createElement("td");
             mainCell.textContent =
               `${main.peak_position ?? main.binding_energy_eV ?? "-"} ` +
-              `${main.peak_unit || unit}`;
+              `${displayUnit(main.peak_unit || unit)}`;
             const peakMeta = document.createElement("div");
             peakMeta.className = "analysis-note";
             peakMeta.textContent =
@@ -1459,7 +1463,7 @@
             shoulderCell.textContent = shoulders.length
               ? shoulders.map((peak) =>
                   `${peak.peak_position ?? peak.binding_energy_eV ?? "-"} ` +
-                  `${peak.peak_unit || unit}`
+                  `${displayUnit(peak.peak_unit || unit)}`
                 ).join(" / ")
               : "—";
             tr.appendChild(shoulderCell);

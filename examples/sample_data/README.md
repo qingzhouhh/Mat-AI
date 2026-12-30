@@ -29,7 +29,16 @@ http://127.0.0.1:8090/chat
 http://127.0.0.1:8090/demo/tools
 ```
 
-也可以用曲线 CSV 检查曲线计算工具。把 `08_calibrated_peak_curve.csv` 作为 `curve_file`，任务选择 `xrd`，查看候选峰、峰位和可靠性字段是否正常返回。
+也可以用曲线 CSV 检查曲线计算工具。把 `08_calibrated_peak_curve.csv` 上传后作为 `curve_file`：
+
+- `task="summary"`：检查 49 个点及 x/y 范围；
+- `task="peaks"`：检查约 26.5 和 35.0 的两个峰；
+- `task="fwhm_main_peak"`：检查约 1.41291 的主峰 FWHM；
+- `task="y_at_x", x_query=26.5`：检查插值结果 `1.0`。
+
+`09_raman_id_ig_demo.csv` 使用 `task="raman_id_ig_ratio"`，并显式给出 `d_range`、`g_range`、`ratio_mode` 和 `baseline_method`。当前没有名为 `xrd` 的 `analyze_curve_file` 任务；直接把图型名当作 `task` 会返回 `unsupported_task`。
+
+完整可复验题目、预期字段和边界见 [`docs/DEMO_VALIDATION_CASES.md`](../../docs/DEMO_VALIDATION_CASES.md)。
 
 ## 这些文件能做什么
 

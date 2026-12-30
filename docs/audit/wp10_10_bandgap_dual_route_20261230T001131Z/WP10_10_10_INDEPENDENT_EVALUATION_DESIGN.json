@@ -1,0 +1,67 @@
+{
+  "acceptance_targets_before_execution": [
+    "at least 500 paper/source-isolated records after provenance review",
+    "zero structure identity leakage across splits",
+    "zero chemical-system leakage across splits",
+    "100% method/unit/license field completeness",
+    "independent source digest and frozen split manifest"
+  ],
+  "blockers": [
+    "no authorized independent BandGap source",
+    "no verified structure pairing",
+    "license status unresolved",
+    "method contract unresolved"
+  ],
+  "boundary": {
+    "data_downloaded": false,
+    "holdout_touched": false,
+    "model_training_executed": false,
+    "new_evaluation_set_created": false
+  },
+  "candidate_sources": [
+    {
+      "can_be_gold_by_itself": false,
+      "source": "Materials Project",
+      "status": "requires_license_and_version_review"
+    },
+    {
+      "can_be_bandgap_gold_for_existing_labels": false,
+      "source": "JARVIS-JDFT-3D",
+      "status": "separate_optb88vdw_domain_only"
+    },
+    {
+      "can_be_bandgap_gold": false,
+      "source": "Starrydata2",
+      "status": "curve_data_not_bandgap_gold"
+    }
+  ],
+  "distinct_from_internal_70_15_15": true,
+  "forbidden_construction": [
+    "use model predictions as labels",
+    "use old internal 70/15/15 group split as independent holdout",
+    "use Starrydata2 numeric curves as BandGap labels",
+    "use JARVIS non-BandGap properties as BandGap gold",
+    "mix OptB88vdW and unknown-method labels without review",
+    "unlock or reuse any MatCurvs holdout"
+  ],
+  "generated_at": "2026-12-30T00:11:59+00:00",
+  "gold_construction_requirements": [
+    "authorized source and explicit license/training/evaluation scope",
+    "verified structure identity and structure hash",
+    "recorded calculation method and gap definition",
+    "frozen source version and fingerprint",
+    "no model predictions used to construct labels",
+    "frozen split manifest, access control and change log"
+  ],
+  "independent_evaluation_ready": false,
+  "mandatory_separation": [
+    "structure identity group",
+    "chemical-system group",
+    "source/dataset/paper group",
+    "calculation method and functional domain"
+  ],
+  "schema_version": "mat-ai/wp10.10.10-independent-evaluation-design/v1",
+  "source_and_authorization_required": true,
+  "stage": "WP10.10.10",
+  "status": "blocked"
+}

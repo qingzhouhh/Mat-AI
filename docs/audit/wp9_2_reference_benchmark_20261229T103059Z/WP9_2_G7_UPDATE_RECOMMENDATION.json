@@ -1,0 +1,55 @@
+{
+  "assessment": {
+    "automatic_g7_pass": false,
+    "blocking_reasons_for_formal_g7": [
+      "real-world per-image rights are not verified",
+      "human Gold dataset remains unmaterialized",
+      "independent external validation approval has not been granted",
+      "synthetic/agreement/consistency benchmarks do not replace human Gold accuracy"
+    ],
+    "g7_mode": "layered_admission",
+    "g7_ready": false,
+    "layers": {
+      "external_reference": {
+        "claim_ceiling": "agreement_only",
+        "ready_for_licensed_numeric_agreement": true
+      },
+      "human_gold": {
+        "blocking_reasons": [
+          "no per-image rights registry",
+          "no independent double-human annotation and arbitration",
+          "no sealed holdout custodian approval"
+        ],
+        "ready": false
+      },
+      "real_world_consistency": {
+        "claim_ceiling": "consistency_or_heuristic_only",
+        "ready_for_materialization": false,
+        "status": "blocked_not_materialized"
+      },
+      "synthetic_ground_truth": {
+        "claim_ceiling": "accuracy_within_generated_domain",
+        "ready_for_scoped_benchmark": true
+      }
+    },
+    "release_ready": false,
+    "requires_human_approval": true,
+    "schema_version": "mat-ai/wp9-g7-readiness-assessment/v1",
+    "scientifically_verified": false,
+    "validation": {
+      "checked_files": 500,
+      "errors": [],
+      "external_bindings_checked": 13,
+      "freeze_root_digest": "4751e1505ce28be1c8742e32079b7df449706ba08e4f366d3302f318bf490280",
+      "freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+      "historical_holdout_reused": false,
+      "ok": true
+    }
+  },
+  "automatic_g7_pass": false,
+  "decision": "layered_benchmark_reevaluation_allowed_formal_g7_not_passed",
+  "g7_ready": false,
+  "recommended_next_step": "Keep G7 open. Permit scoped synthetic regression and licensed numeric agreement evaluation after human review of this frozen benchmark. Do not claim human Gold accuracy, real-paper generalization, release readiness or WP10 promotion.",
+  "requires_human_approval": true,
+  "schema_version": "mat-ai/wp9.2-g7-update-recommendation/v1"
+}

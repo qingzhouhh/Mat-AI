@@ -1,0 +1,317 @@
+{
+  "schema_version": "materials-agent/stage-acceptance/v1",
+  "phase": "WP8.1.1",
+  "title": "Research Workbench design and read-only aggregation contract",
+  "generated_at": "2026-12-29T08:35:39Z",
+  "authorization": {
+    "gate": "G1",
+    "decision": "conditionally_approved",
+    "scope": [
+      "Research Workbench information architecture and data relationship design",
+      "GET /v1/jobs/{job_id}/workbench read-only aggregation contract",
+      "Artifact job_id filtering and backward-compatibility design",
+      "implementation plan, file modification list, test plan and acceptance criteria",
+      "isolated tests that do not require starting real services"
+    ],
+    "explicitly_excluded": [
+      "starting or restarting API, Worker, MCP, llama-server, PaddleOCR or Plottracer",
+      "changing shared Python environments, dependencies, model paths, symlinks or model assets",
+      "changing production configuration, databases, training data, model weights or Holdout",
+      "Git add, commit, push, merge, rebase, reset, checkout, clean, stash or tag",
+      "entering WP8.1.2 or later work packages"
+    ]
+  },
+  "stage_status": {
+    "wp8_1_1_design_and_contract_acceptance": "completed",
+    "wp8_1_1_implementation_status": "not_started_pending_g2",
+    "wp8_1_complete": false,
+    "wp8_1_2_started": false,
+    "wp8_2_started": false,
+    "release_ready": false,
+    "formal_release_manifest_created": false,
+    "stop_at_gate": "G2"
+  },
+  "repository": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "staged_changes": 0,
+    "preexisting_tracked_modified_files": 55,
+    "preexisting_untracked_files_before_wp8_1_1": 601,
+    "untracked_files_after_wp8_1_1_reports_before_acceptance_json": 607,
+    "git_mutations_by_this_work_package": false,
+    "note": "Existing dirty worktree changes were preserved and are not attributed to WP8.1.1."
+  },
+  "design_summary": {
+    "page_architecture": "Keep the existing Studio domain panels and add a Job-centered Research Workbench with a Job list, selected-task workspace, evidence tabs and a separate global context sidebar.",
+    "research_task_model": "Research Task is a derived presentation view; no new persistent table is introduced.",
+    "job_center": "Job remains the authoritative lifecycle entity; Events, Result, Artifacts, Traces and Reviews are joined from explicit persisted references.",
+    "global_context": "System, model and data-source status are fetched separately from per-job polling; expensive readiness diagnostics are user-triggered or cached outside the Workbench GET.",
+    "artifact_relationship_order": [
+      "job_result",
+      "metadata_job_id",
+      "review_revision"
+    ],
+    "trace_relationship_rule": "Only structured trace_id/trace_ids declared by the verified Job result are followed; task_id and workflow_id are never used as substitutes for job_id.",
+    "review_relationship_rule": "reviews.job_id is authoritative; immutable revisions are discovered from review revision manifests or review-linked Artifact metadata.",
+    "state_separation": "Job lifecycle status, result quality status and aggregation section status are displayed separately.",
+    "read_only_requirement": "Workbench GET must not create missing databases, directories or tables, must not set WAL, and must not copy or modify artifacts.",
+    "redaction_requirement": "Apply existing credential redaction, omit large result arrays, and add explicit path folding because the existing sanitizer does not remove absolute paths."
+  },
+  "api_contract_summary": {
+    "route": "GET /v1/jobs/{job_id}/workbench",
+    "status": "designed_not_implemented",
+    "schema_version": "materials-agent/job-workbench/v1",
+    "query_parameters": {
+      "event_limit": {
+        "default": 50,
+        "minimum": 1,
+        "maximum": 200
+      },
+      "artifact_limit": {
+        "default": 50,
+        "minimum": 1,
+        "maximum": 100
+      },
+      "trace_limit": {
+        "default": 20,
+        "minimum": 1,
+        "maximum": 50
+      },
+      "review_limit": {
+        "default": 50,
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "sections": [
+      "job",
+      "result",
+      "events",
+      "artifacts",
+      "traces",
+      "reviews",
+      "aggregation"
+    ],
+    "permission_semantics": "Reuse existing Job visibility rules: missing and unauthorized Jobs both return 404 job_not_found; admin Job view still scopes child queries to job.user_id.",
+    "error_semantics": {
+      "401": "authentication_failed",
+      "404": "job_not_found for missing or unauthorized Job",
+      "422": "request_validation_failed",
+      "500": "job_data_corrupt for invalid persisted Job JSON",
+      "503": "job_store_unavailable or database_unavailable",
+      "partial_child_store": "HTTP 200 with the affected section status=unavailable and aggregation.complete=false"
+    },
+    "artifact_job_filter": {
+      "route": "GET /v1/artifacts?job_id=<job_id>",
+      "status": "designed_not_implemented",
+      "matching_rule": "Explicit metadata.job_id only; no fallback inference from task_id, workflow_id, filename or timestamp.",
+      "backward_compatibility": "Requests without job_id retain existing behavior; current list caller scope remains unchanged; historical artifacts are not rewritten."
+    }
+  },
+  "implementation_plan_summary": {
+    "g2_required_before_code_changes": true,
+    "planned_new_files": [
+      "agent/workbench.py",
+      "agent/tests/test_wp8_workbench_contract.py",
+      "agent/tests/test_artifact_job_filter.py",
+      "agent/tests/test_wp8_workbench_readonly.py",
+      "agent/tests/test_wp8_workbench_frontend.py",
+      "web/assets/mat-ai-workbench.js",
+      "web/assets/mat-ai-workbench.css"
+    ],
+    "planned_modified_files": [
+      "agent/job_store.py",
+      "agent/artifacts.py",
+      "agent/trace_store.py",
+      "agent/review_store.py",
+      "agent/review_revision.py",
+      "agent/api.py",
+      "web/studio.html"
+    ],
+    "required_readonly_helpers": [
+      "no-create Job database reader",
+      "Job event page reader",
+      "no-create Trace database reader",
+      "no-create Review database reader",
+      "Artifact store read-only mode",
+      "read-only Review Revision manifest reader"
+    ],
+    "no_database_migration_required": true
+  },
+  "isolated_validation": {
+    "schema_meta_validation": true,
+    "sample_response_schema_validation": true,
+    "negative_schema_validation": {
+      "missing_job_id_rejected": true,
+      "wrong_schema_version_rejected": true
+    },
+    "relationship_fixture_passed": true,
+    "permission_fixture_passed": true,
+    "readonly_hazards_confirmed_in_temporary_directory": {
+      "job_read_connect_creates_missing_database": true,
+      "trace_connect_creates_missing_database": true,
+      "review_connect_creates_missing_database": true,
+      "artifact_constructor_creates_missing_root": true
+    },
+    "sanitizer_findings": {
+      "api_key_and_bearer_redaction_existing": true,
+      "absolute_path_removal_existing": false,
+      "additional_path_folding_required_in_implementation": true
+    },
+    "production_data_unchanged": {
+      "jobs_database_sha256_unchanged": true,
+      "review_database_sha256_unchanged": true,
+      "artifact_metadata_tree_sha256_unchanged": true
+    },
+    "existing_implementation_gaps_confirmed": {
+      "workbench_route_present": false,
+      "artifact_endpoint_job_id_filter_present": false,
+      "artifact_store_job_id_filter_present": false,
+      "job_event_page_helper_present": false,
+      "trace_readonly_methods_present": false
+    }
+  },
+  "tests": {
+    "pytest": {
+      "targets": [
+        "agent/tests/test_api_error_handling.py",
+        "agent/tests/test_review_revision.py",
+        "agent/tests/test_job_stream_frontend.py",
+        "agent/tests/test_research_readiness.py"
+      ],
+      "passed": 35,
+      "failed": 0,
+      "warnings": 1,
+      "warning": "Starlette TestClient anyio.abc.BlockingPortal deprecation warning"
+    },
+    "not_executed": [
+      "real API or Worker startup",
+      "live HTTP/SSE browser acceptance",
+      "MCP, llama-server, PaddleOCR or Plottracer calls",
+      "model load or inference",
+      "GPU integrity or stress test",
+      "training or Holdout evaluation"
+    ]
+  },
+  "security_and_hygiene": {
+    "release_security_check": {
+      "ok": true,
+      "failure_count": 0,
+      "warnings": 0
+    },
+    "secret_scan": {
+      "ok": true,
+      "finding_count": 0
+    },
+    "json_validation": {
+      "schema_json": true,
+      "test_evidence_json": true,
+      "acceptance_json": true
+    },
+    "new_report_trailing_whitespace_findings": 0,
+    "git_diff_check_exit_code": 0,
+    "git_diff_cached_check_exit_code": 0
+  },
+  "safety": {
+    "read_only_except_audit_reports": true,
+    "business_code_modified": false,
+    "config_modified": false,
+    "database_modified": false,
+    "model_assets_modified": false,
+    "environment_created_deleted_or_modified": false,
+    "dependencies_installed_upgraded_or_removed": false,
+    "services_started_stopped_or_restarted": false,
+    "network_downloads_executed": false,
+    "training_or_holdout_executed": false,
+    "formal_release_manifest_created": false,
+    "git_add_commit_push_merge_rebase_reset_checkout_clean_stash_tag": false,
+    "historical_audit_reports_modified": false
+  },
+  "source_digests": {
+    "agent/job_store.py": "45fd62d0d7452d0ff86d1335e758ec829edd3cda880ed8dbcda233cd5e5445bc",
+    "agent/artifacts.py": "7efc01ceedfeb9bdbf8d23e2511f62ea2a872948162b43e9e18f96593c91165f",
+    "agent/trace_store.py": "4878f25ab8ce5e3e3051f7306c646acdbcfdc0d09b197c5dc664e5a35eb3b4e0",
+    "agent/review_store.py": "d4cb95e9c5e830d6fc0e40a24669b3c9c033dd186318a6e2c492218a142c80ea",
+    "agent/review_revision.py": "2906809092080a45f20178cf84063cc90ba11970deeee580a1d1442f94a5be53",
+    "agent/api.py": "656919d5b6904c65bea6c034004799d2e33013263302e5045f5616b590a352e5",
+    "agent/contracts.py": "90197cad9fc96bbc2dea1329dd2aafd3313fffdbf872bac54d8629b7490bc9ba",
+    "web/studio.html": "9c1699a9a860c33162d1eb63c7929cd73090119ce345821b21463776dea6f49f",
+    "web/assets/mat-ai-job-stream.js": "f5b2bfdd14003ef79e63c9902cab8ac60e13db9de0842ed406958ff7376c1340",
+    "web/assets/mat-ai-research-readiness.js": "336c6999ebc97495382d97b7ef31effdafbb189d65f2a806b0e3d76ae58a1bf1",
+    "deploy/model_assets.manifest.json": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+    "data/external/registry/external_dataset_registry.json": "70fe7056364d8e959806cc00dc2fc7554bacd561b5f5a77c5f54ef27a5e01ef8",
+    "mat-ai-change-codex-wp8-wp12.md": "9b1156620d25c247b31573f87ea41af1720079afda2a9872e90df86c29f0263e",
+    "docs/audit/wp8_1_0_runtime_20261229T080247Z/WP8_1_0_ACCEPTANCE.json": "d652b2e5d96264f9106d204912a20695489ed210f02333ca7072d1bb56a51045"
+  },
+  "artifacts": {
+    "workbench_design": {
+      "path": "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_WORKBENCH_DESIGN.md",
+      "sha256": "26ac90ad7e60b7eb88ed7025fa67be7e07329bca3a7c57983355758e8895b5c9"
+    },
+    "api_contract": {
+      "path": "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_API_CONTRACT.md",
+      "sha256": "8ae22f7ff305e7a5cb3dbd1ad35ff019bc5e72942110ee6905913a48d7dc2675"
+    },
+    "workbench_schema": {
+      "path": "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_WORKBENCH_SCHEMA.json",
+      "sha256": "12431850d8e42e8198387d980a9f58302831b0c27e01a0e913f5077eb3756981"
+    },
+    "implementation_plan": {
+      "path": "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_IMPLEMENTATION_PLAN.md",
+      "sha256": "9acb9d85e5aa27ea8526ebad0034b0acf1542cf25e6706f56674c72df031b588"
+    },
+    "test_report": {
+      "path": "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_TEST_REPORT.md",
+      "sha256": "5523ebd0329ed0986a664408069f22ca6f82ac835cd915c77c1e9e2bfd5017c6"
+    },
+    "test_evidence": {
+      "path": "docs/audit/wp8_1_1_workbench_20261229T083539Z/WP8_1_1_TEST_EVIDENCE.json",
+      "sha256": "1a977888eb55e7f8de8dba82dd18f610abbbc2ef3abf28cd581ef93dc2302196"
+    }
+  },
+  "unresolved_items": [
+    {
+      "id": "WP8_1_1_OPEN_01",
+      "summary": "The Workbench route, read-only helpers, Artifact job_id filter and frontend are not implemented.",
+      "status": "pending_g2"
+    },
+    {
+      "id": "WP8_1_1_OPEN_02",
+      "summary": "Existing Job, Trace, Review and Artifact read constructors have implicit creation side effects and must be replaced by dedicated read-only paths during implementation.",
+      "status": "implementation_requirement"
+    },
+    {
+      "id": "WP8_1_1_OPEN_03",
+      "summary": "Existing sanitizer redacts credentials but does not remove absolute paths; Workbench-specific path folding is required.",
+      "status": "implementation_requirement"
+    },
+    {
+      "id": "WP8_1_1_OPEN_04",
+      "summary": "Global Model Status and Data Source Status are designed to use controlled read-only summaries, but no dedicated Workbench status endpoint is included in this authorization.",
+      "status": "design_boundary"
+    },
+    {
+      "id": "WP8_1_1_OPEN_05",
+      "summary": "WP8.1.2 and later work remain blocked until G2 manual confirmation.",
+      "status": "waiting_for_g2"
+    }
+  ],
+  "next_action": {
+    "status": "paused_at_gate",
+    "gate": "G2",
+    "human_confirmation_required": true,
+    "confirm": [
+      "Job-centered layout with separate global system/model/data-source status",
+      "v1 Workbench API schema, query limits and partial/unavailable semantics",
+      "explicit Artifact job_id metadata filter without historical backfill",
+      "file modification list and implementation plan"
+    ],
+    "not_authorized_automatically": [
+      "starting services",
+      "modifying shared environments or model assets",
+      "Git operations",
+      "formal release or production deployment",
+      "WP8.1.2 or later stages"
+    ]
+  }
+}

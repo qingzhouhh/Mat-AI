@@ -272,6 +272,9 @@ def test_materials_project_is_internal_provider_not_independent_mcp_server() -> 
         "predict_property",
         "discover_materials",
         "compare_materials",
+        "query_materials_data",
+        "query_jarvis_material",
+        "query_starrydata2_curves",
     }
     # The REST provider owns bounded HTTP retries. Keeping the outer Agent
     # retry at one attempt prevents nested retry multiplication on timeouts.

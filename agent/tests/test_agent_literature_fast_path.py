@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from unittest import mock
 
+from agent.context_governance import govern_conversation, render_context_prompt
 from agent.core import MaterialsAgent
 
 
@@ -230,6 +231,62 @@ def test_person_material_question_uses_qwen_without_local_literature_search() ->
     assert client.answer_calls == 1
     assert "[来源: Qwen3-14B 通用知识]" in result["answer"]
     assert "[来源: search_literature]" not in result["answer"]
+
+
+def test_institution_prefixed_person_questions_use_general_knowledge() -> None:
+    for question in (
+        "中科院硅酸盐所赵琳琳是做什么方向的",
+        "中科院光机所孙炳恒是做什么的",
+    ):
+        client = _Client()
+        agent = MaterialsAgent(client)
+        agent.trace_store = _TraceStore()
+        search_calls = 0
+
+        def _search(query: str, top_k: int = 3):
+            nonlocal search_calls
+            search_calls += 1
+            return {"results": [], "meta": {}}
+
+        agent.register("search_literature", _search)
+        result = agent.run(question, answer_mode="auto")
+
+        assert search_calls == 0, question
+        assert client.planner_calls == 0, question
+        assert client.answer_calls == 1, question
+        assert "[来源: Qwen3-14B 通用知识]" in result["answer"], question
+        assert "[来源: search_literature]" not in result["answer"], question
+
+
+def test_conversation_history_does_not_trigger_unrelated_entity_prior() -> None:
+    current = "中科院硅酸研所电化学课题组是做什么的，方向主要为？"
+    history = [
+        {"role": "user", "content": "刘建军课题组是做什么的？"},
+        {"role": "assistant", "content": "该课题组主要研究计算电化学与材料设计。"},
+    ]
+    governed = govern_conversation(current, history)
+    prompt = render_context_prompt(current, governed)
+    assert "刘建军课题组" in prompt
+
+    client = _Client()
+    agent = MaterialsAgent(client)
+    agent.trace_store = _TraceStore()
+    search_calls = 0
+
+    def _search(query: str, top_k: int = 3):
+        nonlocal search_calls
+        search_calls += 1
+        return {"results": [], "meta": {}}
+
+    agent.register("search_literature", _search)
+    result = agent.run(prompt, answer_mode="auto")
+
+    assert search_calls == 0
+    assert client.planner_calls == 0
+    assert client.answer_calls == 1
+    assert "刘建军" not in result["answer"]
+    assert "[来源: Qwen3-14B 通用知识]" in result["answer"]
+    assert "[来源: 材料实体先验" not in result["answer"]
 
 
 def test_explicit_paper_lookup_still_uses_literature_then_qwen_on_miss() -> None:

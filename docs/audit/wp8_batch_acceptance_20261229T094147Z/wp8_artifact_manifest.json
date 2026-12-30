@@ -1,0 +1,134 @@
+{
+  "schema_version": "mat-ai/wp8-artifact-manifest/v1",
+  "generated_at": "2026-12-29T09:41:47Z",
+  "files": [
+    {
+      "name": "WP8_1_3_ARTIFACT_REPORT.md",
+      "size_bytes": 629,
+      "sha256": "8743c3547ed855a57bb0d46ceca0ad1c34b6596b108c1fb07b86c89de10473b4"
+    },
+    {
+      "name": "WP8_1_4_TRACE_REPORT.md",
+      "size_bytes": 594,
+      "sha256": "5635200e2d81bed44873b3f418e47e8b1bd4fedca7b7f42de9e5d9922e3076fa"
+    },
+    {
+      "name": "WP8_1_5_REVIEW_REPORT.md",
+      "size_bytes": 580,
+      "sha256": "f8d4d8a1fde5493f54e38197dcc3f2aae7e7b2a740f407625646faf3893d8dc9"
+    },
+    {
+      "name": "WP8_1_6_WORKBENCH_REPORT.md",
+      "size_bytes": 613,
+      "sha256": "3bb3446d7cc827c306641d68af6d11d72cde28563b93c4024f892ee19768cbb3"
+    },
+    {
+      "name": "WP8_1_BATCH_REPORT.md",
+      "size_bytes": 455,
+      "sha256": "14046921ee98183867540428888e5e313f43bb19562e333d168b9675f411ee08"
+    },
+    {
+      "name": "WP8_2_RAG_REPORT.md",
+      "size_bytes": 745,
+      "sha256": "f807dd5119ed3219cd705424f3956165170a844c0a3a0ad3442b6ab483e5c50f"
+    },
+    {
+      "name": "WP8_3_DEMO_WORKFLOWS_REPORT.md",
+      "size_bytes": 976,
+      "sha256": "b8a88ecf21a78cf471eefefce6f98512d8154cee4dffcdee6d7c9c02a6d34ed3"
+    },
+    {
+      "name": "WP8_4_MLIP_REPORT.md",
+      "size_bytes": 697,
+      "sha256": "3825fba33de6cbd0d59b10e8832162a3cd213c2d59a576d2b37791f928fd49dd"
+    },
+    {
+      "name": "WP8_5_AGENT_QUALITY_REPORT.md",
+      "size_bytes": 628,
+      "sha256": "31b3237a53aea96c4e24f5999d899c12fdcefc46b37b04a688108dafbe797131"
+    },
+    {
+      "name": "WP8_6_FAULT_INJECTION_REPORT.md",
+      "size_bytes": 638,
+      "sha256": "57390c9ddb16b863df768582a438dbd4c47d4e18d40c6dc2e915444a437010fb"
+    },
+    {
+      "name": "WP8_DEMO_EVIDENCE_INDEX.md",
+      "size_bytes": 578,
+      "sha256": "a6523e2edb19de9a3f17b2b78bb471c41c1de986713314066cfa0c65f73c681a"
+    },
+    {
+      "name": "WP8_FINAL_ACCEPTANCE.json",
+      "size_bytes": 7137,
+      "sha256": "5baf09516940ef4b3c1ae6e8574fc77f818a364cb9933ad896a7678674d2ae4c"
+    },
+    {
+      "name": "WP8_FINAL_ACCEPTANCE_REPORT.md",
+      "size_bytes": 2658,
+      "sha256": "59dba25b260bd78a01978260db436f0106f9595be0ea39a413db919a3f7e09a3"
+    },
+    {
+      "name": "WP8_FINAL_TEST_EVIDENCE.json",
+      "size_bytes": 1473,
+      "sha256": "cfb802284eedade9b29af74dec28e02efbb973c2a1b98c055a0eab13893e74b5"
+    },
+    {
+      "name": "WP8_MODEL_INTEGRATION_REPORT.json",
+      "size_bytes": 8334,
+      "sha256": "9dd36ffd294318cb7302c73233bd3bcd6bbd4b0d9b3fc581d088310ef628afa0"
+    },
+    {
+      "name": "WP8_MODEL_INTEGRATION_REPORT.md",
+      "size_bytes": 626,
+      "sha256": "156532aa58e8c9407948091a5b941d109c4b79a85560e5a8d8aa60656a286950"
+    },
+    {
+      "name": "wp8_1_stage_acceptance.json",
+      "size_bytes": 1290,
+      "sha256": "2b7ecf7c77a1e90ab4b7f46c1cea06f7f4d3995d73bf5945e635b00a509fad6b"
+    },
+    {
+      "name": "wp8_2_rag_acceptance.json",
+      "size_bytes": 5889,
+      "sha256": "e9e13613bb146f44de689a6cfff922dae75e519d8ca7695592ff11c34de424c2"
+    },
+    {
+      "name": "wp8_3_demo_workflows_acceptance.json",
+      "size_bytes": 10748,
+      "sha256": "234aaae6f25578f36f536a6a0eb4d2405e1cf950ae32ff94019a533b354eaf53"
+    },
+    {
+      "name": "wp8_4_mlip_acceptance.json",
+      "size_bytes": 1448,
+      "sha256": "3d2a674c1cd4c3d845d2f56254d667778a503d0d4b5abd8d9e00279b347ae7da"
+    },
+    {
+      "name": "wp8_5_quality_acceptance.json",
+      "size_bytes": 558,
+      "sha256": "fb889466d6afc742b3ebc9ecb871fc3593bf2ddea3e58328ed7619c62abee4bc"
+    },
+    {
+      "name": "wp8_6_fault_injection_report.json",
+      "size_bytes": 2111,
+      "sha256": "2ddd749990143b21ebd22f0fbddd37ecbd38445308123c2ea094d8cdc4318374"
+    }
+  ],
+  "key_code_files": [
+    {
+      "path": "agent/quality_contract.py",
+      "sha256": "efaf9d3017becd72e41a1b3c5a3f43485f26d8f3e101daa7bcb1d69bad031398"
+    },
+    {
+      "path": "matcurvs_patch/runtime/model_bindings.py",
+      "sha256": "8d8b030177fbb52b044ec0ee1fc6bcfc90dcfe383717ad9f49694fe80a0d91c3"
+    },
+    {
+      "path": "scripts/run_wp8_batch_acceptance.py",
+      "sha256": "369836d089157731f8a5bc9e8a71e70e34f450e36360bea4031d7cfe9fdf3260"
+    },
+    {
+      "path": "agent/tests/test_wp8_fault_injection.py",
+      "sha256": "67083a52ff61d0d0e83c87e072cd61d01af094760041d415058fc352e8d8d1cd"
+    }
+  ]
+}

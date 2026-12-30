@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "schema_version": "mat-ai/wp10.7.2-test-evidence/v1",
+  "tests": [
+    {
+      "name": "candidate_count_within_declared_limit",
+      "passed": true
+    },
+    {
+      "name": "all_pending_human_review",
+      "passed": true
+    },
+    {
+      "name": "no_authomatic_gold_labels",
+      "passed": true
+    },
+    {
+      "name": "paper_group_split_isolation",
+      "passed": true
+    },
+    {
+      "name": "historical_controlled_reference_not_mixed",
+      "passed": true
+    }
+  ]
+}

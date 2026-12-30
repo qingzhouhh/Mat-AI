@@ -1,0 +1,719 @@
+{
+  "blocker_id": "WP6_5-BLK-010",
+  "blocker_status": "verified_resolved",
+  "generated_at": "2026-12-29T05:40:01+00:00",
+  "models": {
+    "band-gap-rf-metadata": {
+      "asset_id": "band-gap-rf-metadata",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "e67c6f3ef4b02efb5acaea9c23ef584124023753f49f057cb5d39bb88e390080",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:band-gap-rf-metadata:fe6f824454d8"
+      },
+      "category": "optional",
+      "configured_path": "models/band_gap_meta.json",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "size_bytes": 388,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": false,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "inference_executed": false,
+        "loaded": true,
+        "metadata_parse_ok": true,
+        "ok": true,
+        "operation": "metadata_inspection",
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:band-gap-rf-metadata:fe6f824454d8",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "metadata_verified",
+      "weight_present": true
+    },
+    "band-gap-rf-model": {
+      "asset_id": "band-gap-rf-model",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "d8ade2cf8ece5e41baa45ec725fc67212987e749e048c4013e49901eb4e92d45",
+        "output_sha256": "e998daf5d81eb5ddf6f489070f3ba215e758a83d39e2c58fc222231ebce31dac",
+        "trace_id": "wp663:band-gap-rf-model:f00bc69ca7f2"
+      },
+      "category": "optional",
+      "configured_path": "models/band_gap_rf.pkl",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "size_bytes": 25112002,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "duration_seconds": 3.041,
+        "finite": true,
+        "inference_executed": true,
+        "loaded": true,
+        "meta_present": true,
+        "model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "ok": true,
+        "operation": "bandgap",
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "status": "verified",
+        "trace_id": "wp663:band-gap-rf-model:f00bc69ca7f2",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "unit": "eV",
+        "value": 2.335,
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "chat-qwen3-14b-q4-k-m": {
+      "asset_id": "chat-qwen3-14b-q4-k-m",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "e7fd0aa759a52fc42dd2c64d1a2938a782935256a23b8411d7993f8598e2f95f",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:chat-qwen3-14b-q4-k-m:500a8806e85e"
+      },
+      "category": "core",
+      "configured_path": "models/Qwen3-14B-Q4_K_M.gguf",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "size_bytes": 9001752960,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "duration_seconds": 0.548,
+        "finish_reason": "stop",
+        "http_status": 200,
+        "inference_executed": true,
+        "loaded": true,
+        "model": "Qwen3-14B-Q4_K_M.gguf",
+        "ok": true,
+        "operation": "chat_completion",
+        "output_ok": true,
+        "output_preview": "OK",
+        "output_sha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:chat-qwen3-14b-q4-k-m:500a8806e85e",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "curve-connection-scorer-v1": {
+      "asset_id": "curve-connection-scorer-v1",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "280ee48f41b33d1857826b8379ff65cd7f46ec140a54b9c94e89270c9a1637e0",
+        "output_sha256": "3561e241ff28c6c06937b913d901dae2a82c998aa851eca934f443df12cbf7e5",
+        "trace_id": "wp663:curve-connection-scorer-v1:10b466793fab"
+      },
+      "category": "core",
+      "configured_path": "data/models/curve_connection_scorer_v1.json",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "size_bytes": 1832,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "duration_seconds": 0.809,
+        "feature_count": 8,
+        "finite": true,
+        "inference_executed": true,
+        "loaded": true,
+        "ok": true,
+        "operation": "connection_scorer",
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "score": 0.9613538810883717,
+        "trace_id": "wp663:curve-connection-scorer-v1:10b466793fab",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "evidence-fusion-ranker-v3": {
+      "asset_id": "evidence-fusion-ranker-v3",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "8a6b3048f857d877c29e7152be3a9337eafdb4152010ebd8d8c5c15912f8dcaf",
+        "output_sha256": "30a82ef126d9a4261a05254ab0fdf7b97df83634f6d24f07fbb519dcc3cb5b75",
+        "trace_id": "wp663:evidence-fusion-ranker-v3:d0e8a70483e4"
+      },
+      "category": "core",
+      "configured_path": "data/models/evidence_fusion_ranker_v3.json",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "size_bytes": 6232,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "duration_seconds": 0.373,
+        "feature_count": 35,
+        "finite": true,
+        "inference_executed": true,
+        "loaded": true,
+        "ok": true,
+        "operation": "evidence_ranker",
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "score": 0.0,
+        "trace_id": "wp663:evidence-fusion-ranker-v3:d0e8a70483e4",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "matcurvs-axis-yolo": {
+      "asset_id": "matcurvs-axis-yolo",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "ac03322abb0a0ca2f0d725717f4a2412746a8ed2d0300886ec86df7dcc93b6ea",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:matcurvs-axis-yolo:cfec499d888f"
+      },
+      "category": "core",
+      "configured_path": "models/axisLine.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "size_bytes": 114394713,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "device": "cuda",
+        "duration_seconds": 5.235,
+        "durations_seconds": [
+          2.241431,
+          0.012829,
+          0.012162,
+          0.01262
+        ],
+        "inference_executed": true,
+        "inference_runs": 4,
+        "loaded": true,
+        "memory_allocated_bytes": [
+          266304000,
+          266304000,
+          266304000,
+          266304000
+        ],
+        "ok": true,
+        "operation": "yolo",
+        "output_batches": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:matcurvs-axis-yolo:cfec499d888f",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "matcurvs-legend-yolo": {
+      "asset_id": "matcurvs-legend-yolo",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "c795aae29a6e44afc75e33573e0d0d5ff40619c05abdebff11a94199d1def112",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:matcurvs-legend-yolo:9e1bbdfcabef"
+      },
+      "category": "core",
+      "configured_path": "models/legend.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "size_bytes": 114417241,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "device": "cpu",
+        "duration_seconds": 4.137,
+        "durations_seconds": [
+          1.602766
+        ],
+        "inference_executed": true,
+        "inference_runs": 1,
+        "loaded": true,
+        "memory_allocated_bytes": [],
+        "ok": true,
+        "operation": "yolo",
+        "output_batches": [
+          1
+        ],
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:matcurvs-legend-yolo:9e1bbdfcabef",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "project-foreground-hybrid": {
+      "asset_id": "project-foreground-hybrid",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "aa0e049f9493b778fb27c9b8b4bb7fb6a535400fb40c169d5216491710f5f6a7",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:project-foreground-hybrid:747ce0d45602"
+      },
+      "category": "core",
+      "configured_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "size_bytes": 301236691,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "config": {
+          "dec_layers": 3,
+          "encoder": "mit_b3",
+          "hidden_dim": 256,
+          "n_queries": 12
+        },
+        "device": "cpu",
+        "duration_seconds": 11.925,
+        "finite": true,
+        "foreground_pixels": 4096,
+        "inference_executed": true,
+        "loaded": true,
+        "ok": true,
+        "operation": "foreground",
+        "output_ok": true,
+        "output_shape": [
+          64,
+          64
+        ],
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:project-foreground-hybrid:747ce0d45602",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "project-instance-router": {
+      "asset_id": "project-instance-router",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "9f44e99c37dc262b097ce23baefc0baa1947551570252a68d77469896bf0cc42",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:project-instance-router:0bef8266b1f4"
+      },
+      "category": "core",
+      "configured_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "size_bytes": 238237843,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "device": "cpu",
+        "duration_seconds": 11.952,
+        "embedding_shape": [
+          1,
+          16,
+          32,
+          32
+        ],
+        "finite": true,
+        "inference_executed": true,
+        "loaded": true,
+        "mask_logits_shape": [
+          1,
+          12,
+          32,
+          32
+        ],
+        "ok": true,
+        "operation": "instance_router",
+        "output_keys": [
+          "aux_logits",
+          "centerline_features",
+          "centerline_logits",
+          "embeddings",
+          "mask_features",
+          "mask_logits",
+          "objectness_logits"
+        ],
+        "output_ok": true,
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:project-instance-router:0bef8266b1f4",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "rag-bge-reranker-v2-m3": {
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "5ef1e02694018a42b39cb8422a49e53c7e386493324ca1acb68a9ac00d68fa0f",
+        "output_sha256": "94e42ac42e8549c5234518384f5debd6fa3f4c0e05e847ec2073b31e9b58a9df",
+        "trace_id": "wp663:rag-bge-reranker-v2-m3:missing"
+      },
+      "category": "optional_missing",
+      "configured_path": "models/BAAI-bge-reranker-v2-m3",
+      "fingerprint": {
+        "digest_scope": null,
+        "exists": false,
+        "file_count": 0,
+        "kind": "missing",
+        "sha256": null,
+        "size_bytes": null,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": false,
+      "inference_executed": false,
+      "model_loaded": false,
+      "ok": true,
+      "output_contract_verified": false,
+      "probe": {
+        "inference_executed": false,
+        "loaded": false,
+        "ok": false,
+        "operation": "presence_check",
+        "output_ok": false,
+        "scientific_accuracy_independently_verified": false,
+        "status": "optional_missing",
+        "trace_id": "wp663:rag-bge-reranker-v2-m3:missing",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": false
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "optional_missing",
+      "weight_present": false
+    },
+    "rag-qwen3-embedding-0-6b": {
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "d33d0d71134b0ca35d31045e7f63cddce4407ac3239a5afd2063f6d4dd60a157",
+        "output_sha256": "94e42ac42e8549c5234518384f5debd6fa3f4c0e05e847ec2073b31e9b58a9df",
+        "trace_id": "wp663:rag-qwen3-embedding-0-6b:missing"
+      },
+      "category": "optional_missing",
+      "configured_path": "models/Qwen3-Embedding-0.6B",
+      "fingerprint": {
+        "digest_scope": null,
+        "exists": false,
+        "file_count": 0,
+        "kind": "missing",
+        "sha256": null,
+        "size_bytes": null,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": false,
+      "inference_executed": false,
+      "model_loaded": false,
+      "ok": true,
+      "output_contract_verified": false,
+      "probe": {
+        "inference_executed": false,
+        "loaded": false,
+        "ok": false,
+        "operation": "presence_check",
+        "output_ok": false,
+        "scientific_accuracy_independently_verified": false,
+        "status": "optional_missing",
+        "trace_id": "wp663:rag-qwen3-embedding-0-6b:missing",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": false
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "optional_missing",
+      "weight_present": false
+    },
+    "vision-qwen2-5-vl-7b": {
+      "asset_id": "vision-qwen2-5-vl-7b",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "d2db67624b810aadeb235c6496ee9879502f4e2b5fe3468755b7f7273f0d4316",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:vision-qwen2-5-vl-7b:e4849f88043a"
+      },
+      "category": "optional",
+      "configured_path": "models/Qwen2.5-VL-7B-Instruct",
+      "fingerprint": {
+        "digest_scope": "directory_tree_sha256",
+        "exists": true,
+        "file_count": 42,
+        "kind": "directory",
+        "sha256": null,
+        "size_bytes": 16595985489,
+        "symlink_count": 0,
+        "tree_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b"
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "device": "cpu",
+        "generated_tokens": 1,
+        "inference_executed": true,
+        "inference_ok": true,
+        "inference_seconds": 5.708,
+        "input_tokens": 36,
+        "load_seconds": 18.24,
+        "loaded": true,
+        "model_class": "Qwen2_5_VLForConditionalGeneration",
+        "ok": true,
+        "operation": "vision_cpu_inference",
+        "output_ok": true,
+        "output_tensor_shape": [
+          1,
+          37
+        ],
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:vision-qwen2-5-vl-7b:e4849f88043a",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    },
+    "vision-qwen3-vl-4b": {
+      "asset_id": "vision-qwen3-vl-4b",
+      "bound_inputs": {
+        "environment_lock_sha256": {
+          "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+          "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+          "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+          "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "input_sha256": "83f3baad126a42d2c18a4f47a0468bfef1b4e7f8b1981015a58f715df94832a4",
+        "output_sha256": "99293ea969f4886905745cda0db5d47f364ff6e5187c7d014455faca85e6a689",
+        "trace_id": "wp663:vision-qwen3-vl-4b:0af633891c04"
+      },
+      "category": "optional",
+      "configured_path": "models/Qwen3-VL-4B-Instruct",
+      "fingerprint": {
+        "digest_scope": "directory_tree_sha256",
+        "exists": true,
+        "file_count": 34,
+        "kind": "directory",
+        "sha256": null,
+        "size_bytes": 9088459196,
+        "symlink_count": 0,
+        "tree_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa"
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inference_executed": true,
+      "model_loaded": true,
+      "ok": true,
+      "output_contract_verified": true,
+      "probe": {
+        "device": "cpu",
+        "generated_tokens": 1,
+        "inference_executed": true,
+        "inference_ok": true,
+        "inference_seconds": 3.176,
+        "input_tokens": 85,
+        "load_seconds": 9.955,
+        "loaded": true,
+        "model_class": "Qwen3VLForConditionalGeneration",
+        "ok": true,
+        "operation": "vision_cpu_inference",
+        "output_ok": true,
+        "output_tensor_shape": [
+          1,
+          86
+        ],
+        "scientific_accuracy_independently_verified": false,
+        "trace_id": "wp663:vision-qwen3-vl-4b:0af633891c04",
+        "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+        "weight_present": true
+      },
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified_inference",
+      "weight_present": true
+    }
+  },
+  "schema_version": "mat-ai/stage20-wp6.6.3-inference-acceptance/v1",
+  "summary": {
+    "core_models_verified": true,
+    "failed_model_count": 0,
+    "failed_models": [],
+    "optional_missing_count": 2,
+    "present_optional_models_verified": true,
+    "registered_model_count": 13,
+    "scientific_accuracy_independently_verified_count": 0,
+    "verified_inference_count": 10,
+    "weight_present_count": 11
+  }
+}

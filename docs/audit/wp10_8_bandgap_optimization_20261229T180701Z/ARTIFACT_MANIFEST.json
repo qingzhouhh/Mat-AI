@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "bytes": 75106,
+      "path": "WP10_8_BANDGAP_OPTIMIZATION.json",
+      "sha256": "1116f90324ae3145298c1fdde50a78956d0d8790a0804d168269fc4de919f959"
+    },
+    {
+      "bytes": 22559,
+      "path": "WP10_8_SOURCE_AUDIT.json",
+      "sha256": "23d3f6b4ae0e27652c4b05c5f2b1a6cd70680dd2be0b5655beb510b67bd82d20"
+    },
+    {
+      "bytes": 17727,
+      "path": "WP10_8_GROUP_METRICS.jsonl",
+      "sha256": "a3897ec0a7cd8d097e3ca70a845e91d6f3e6ecd37ba6fdd934516e1d3484954b"
+    },
+    {
+      "bytes": 3722,
+      "path": "WP10_8_TOP_ERRORS.jsonl",
+      "sha256": "92b5359f92fd01154b0f7883fb71bda1876c1c636cc7a5f4ea8db661148ee666"
+    },
+    {
+      "bytes": 1182,
+      "path": "WP10_8_ACCEPTANCE.json",
+      "sha256": "cc077dff6eebc06106ade5a66f1540607779f6e19363fed40f4cde2a1840bd66"
+    },
+    {
+      "bytes": 8459,
+      "path": "WP10_8_BANDGAP_REPORT.md",
+      "sha256": "3563a79736553d03da0bd01a872dcbc0083170b47344557e47d9f341e69bcafd"
+    },
+    {
+      "bytes": 3045,
+      "path": "WP10_8_DATA_GAPS.md",
+      "sha256": "2a9a9f56ef3282032457754de460a949587e788a36205e76c8cd5f23c21fa585"
+    }
+  ],
+  "generated_at": "2026-12-29T18:07:07+00:00",
+  "schema_version": "mat-ai/wp10.8-artifact-manifest/v1",
+  "stage": "WP10.8"
+}

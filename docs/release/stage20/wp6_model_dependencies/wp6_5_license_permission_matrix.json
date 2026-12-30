@@ -1,0 +1,2259 @@
+{
+  "generated_at": "2026-12-29T00:27:54+00:00",
+  "inputs": [
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_asset_manifest",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "bytes": 236413,
+      "exists": true,
+      "path": "docs/release/stage20/release_candidate_inventory.json",
+      "role": "release_candidate_inventory",
+      "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0"
+    },
+    {
+      "bytes": 45265,
+      "exists": true,
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "role": "data_source_access_matrix",
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    },
+    {
+      "bytes": 95638,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+      "role": "wp6_1_model_asset_audit",
+      "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+    },
+    {
+      "bytes": 35890,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+      "role": "wp6_3_license_review_matrix",
+      "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+    },
+    {
+      "bytes": 25623,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+      "role": "wp6_4_5_asset_integrity",
+      "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+    },
+    {
+      "bytes": 4505,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+      "role": "wp6_4_5_acceptance",
+      "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+    },
+    {
+      "bytes": 295153,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+      "role": "wp6_4_5_environment_inventory",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    {
+      "bytes": 7435,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+      "role": "wp6_4_5_lockfile_audit",
+      "sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c"
+    }
+  ],
+  "matrix_digest": "f3372d3ea932afa49b9deb609fc228b584cb9cda17b1b924cf31f3c9a6583554",
+  "policy": {
+    "access_levels_preserved": [
+      "local_only",
+      "internal_research",
+      "internal_production",
+      "external_exposure"
+    ],
+    "fail_closed": true,
+    "service_exposure_flag_is_not_authorization_evidence": true,
+    "source_code_license_does_not_cover_weights": true,
+    "unknown_license_is_not_allowed": true
+  },
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.5-license-permission-matrix/v1",
+  "status": "blocked",
+  "subjects": [
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Metadata and validation metrics for the band-gap random forest",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "band-gap-rf-metadata",
+      "subject_type": "model_asset",
+      "version": "sha256:fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Composition-feature Random Forest band-gap regressor",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "band-gap-rf-model",
+      "subject_type": "model_asset",
+      "version": "sha256:f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": "Qwen/Qwen3-14B-GGUF",
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Chat and planning LLM",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "chat-qwen3-14b-q4-k-m",
+      "subject_type": "model_asset",
+      "version": "530227a7d994db8eca5ab5ced2fb692b614357fd"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "third_party_notice_bundle_incomplete",
+        "formal_release_manifest_missing"
+      ],
+      "copyright_status": "retain_upstream_copyright_and_license_text",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 25623,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+          "role": "wp6_4_5_asset_integrity",
+          "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+        }
+      ],
+      "license_name": "Per installed distribution; not individually approved",
+      "license_source": "local source or installed package metadata",
+      "license_status": "recognized_pending_project_approval",
+      "local_evidence": [
+        {
+          "bytes": 15820,
+          "exists": true,
+          "path": "deploy/requirements-agent-cu124.lock.txt",
+          "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9"
+        }
+      ],
+      "name": "Agent Python dependency environment",
+      "notice_status": "not_individually_audited",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "公开服务前完成再分发与声明审查"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "附带许可证文本",
+            "完成第三方声明打包"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留上游许可证与版权声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "保留上游 LICENSE/NOTICE 与版本信息"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "Per installed distribution; not individually approved",
+      "subject_id": "component:agent-runtime",
+      "subject_type": "runtime_component",
+      "version": "pinned_by_wp6_4_5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "third_party_notice_bundle_incomplete",
+        "formal_release_manifest_missing"
+      ],
+      "copyright_status": "retain_upstream_copyright_and_license_text",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 25623,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+          "role": "wp6_4_5_asset_integrity",
+          "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+        }
+      ],
+      "license_name": "MIT (primary); bundled dependencies pending notice review",
+      "license_source": "local source or installed package metadata",
+      "license_status": "recognized_pending_project_approval",
+      "local_evidence": [
+        {
+          "bytes": 1078,
+          "exists": true,
+          "path": "/root/for_SICCAS/local-llama/src/LICENSE",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "bytes": 1075,
+          "exists": true,
+          "path": "/root/for_SICCAS/local-llama/src/licenses/LICENSE-jsonhpp",
+          "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+        }
+      ],
+      "name": "llama-server source and build outputs",
+      "notice_status": "recognized_mit_notice_bundle_incomplete",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "公开服务前完成再分发与声明审查"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "附带许可证文本",
+            "完成第三方声明打包"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留上游许可证与版权声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "保留上游 LICENSE/NOTICE 与版本信息"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "MIT (primary); bundled dependencies pending notice review",
+      "subject_id": "component:llama-server",
+      "subject_type": "runtime_component",
+      "version": "pinned_by_wp6_4_5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "third_party_notice_bundle_incomplete",
+        "formal_release_manifest_missing"
+      ],
+      "copyright_status": "retain_upstream_copyright_and_license_text",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 25623,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+          "role": "wp6_4_5_asset_integrity",
+          "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+        }
+      ],
+      "license_name": "MIT",
+      "license_source": "local source or installed package metadata",
+      "license_status": "recognized_pending_project_approval",
+      "local_evidence": [
+        {
+          "bytes": 1077,
+          "exists": true,
+          "path": "/root/for_SICCAS/Mat-AI/matcurvs/LICENSE",
+          "sha256": "e5dd371bbc85c7c51ea3103bd7efefdf729bde58edac3da5816c4c42d4f2f41c"
+        }
+      ],
+      "name": "MatCurvs / MatDeplot source",
+      "notice_status": "recognized_mit_notice_partial",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "公开服务前完成再分发与声明审查"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "附带许可证文本",
+            "完成第三方声明打包"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留上游许可证与版权声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "保留上游 LICENSE/NOTICE 与版本信息"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "MIT",
+      "subject_id": "component:matcurvs",
+      "subject_type": "runtime_component",
+      "version": "pinned_by_wp6_4_5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "third_party_notice_bundle_incomplete",
+        "formal_release_manifest_missing"
+      ],
+      "copyright_status": "retain_upstream_copyright_and_license_text",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 25623,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+          "role": "wp6_4_5_asset_integrity",
+          "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+        }
+      ],
+      "license_name": "Apache-2.0",
+      "license_source": "local source or installed package metadata",
+      "license_status": "recognized_pending_project_approval",
+      "local_evidence": [
+        {
+          "bytes": 29159,
+          "exists": true,
+          "path": "/root/autodl-tmp/mat-ai/envs/paddleocr/lib/python3.12/site-packages/paddleocr-3.8.0.dist-info/METADATA",
+          "sha256": "5cd96b108fce4484b002b03df4e2ec83907e363ab1b0f8890e33c1b2f859415c"
+        }
+      ],
+      "name": "PaddleOCR runtime code",
+      "notice_status": "recognized_metadata_notice_partial",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "公开服务前完成再分发与声明审查"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "附带许可证文本",
+            "完成第三方声明打包"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留上游许可证与版权声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "保留上游 LICENSE/NOTICE 与版本信息"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "Apache-2.0",
+      "subject_id": "component:paddleocr",
+      "subject_type": "runtime_component",
+      "version": "pinned_by_wp6_4_5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "third_party_notice_bundle_incomplete",
+        "formal_release_manifest_missing"
+      ],
+      "copyright_status": "retain_upstream_copyright_and_license_text",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 25623,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+          "role": "wp6_4_5_asset_integrity",
+          "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+        }
+      ],
+      "license_name": "LGPL-3.0-or-later",
+      "license_source": "local source or installed package metadata",
+      "license_status": "recognized_pending_project_approval",
+      "local_evidence": [
+        {
+          "bytes": 7652,
+          "exists": true,
+          "path": "/root/autodl-tmp/mat-ai/tools/plottracer/LICENSE",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        },
+        {
+          "bytes": 35147,
+          "exists": true,
+          "path": "/root/autodl-tmp/mat-ai/tools/plottracer/COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        }
+      ],
+      "name": "Plottracer source",
+      "notice_status": "recognized_lgpl_notice_missing",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "公开服务前完成再分发与声明审查"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "附带许可证文本",
+            "完成第三方声明打包"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留上游许可证与版权声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "LGPL 提供对应源码与再链接条件"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "LGPL-3.0-or-later",
+      "subject_id": "component:plottracer",
+      "subject_type": "runtime_component",
+      "version": "pinned_by_wp6_4_5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "third_party_notice_bundle_incomplete",
+        "formal_release_manifest_missing"
+      ],
+      "copyright_status": "retain_upstream_copyright_and_license_text",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 25623,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+          "role": "wp6_4_5_asset_integrity",
+          "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+        }
+      ],
+      "license_name": "Apache-2.0 (code); weights pending review",
+      "license_source": "local source or installed package metadata",
+      "license_status": "recognized_pending_project_approval",
+      "local_evidence": [
+        {
+          "bytes": 1143,
+          "exists": true,
+          "path": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/lib/python3.14/site-packages/rapidocr-3.9.2.dist-info/METADATA",
+          "sha256": "39bcad37352500bddff188407efff244c0ddbefb348d1a097b0731a6cbf476a8"
+        }
+      ],
+      "name": "RapidOCR runtime and bundled OCR weights",
+      "notice_status": "recognized_code_license_weights_pending",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "公开服务前完成再分发与声明审查"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "附带许可证文本",
+            "完成第三方声明打包"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留上游许可证与版权声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "保留上游 LICENSE/NOTICE 与版本信息"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "Apache-2.0 (code); weights pending review",
+      "subject_id": "component:rapidocr",
+      "subject_type": "runtime_component",
+      "version": "pinned_by_wp6_4_5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Small linear trajectory-connection scorer",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "curve-connection-scorer-v1",
+      "subject_type": "model_asset",
+      "version": "sha256:10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "data_production_authorization_incomplete",
+        "pending_component:jarvis_stm_images",
+        "pending_component:jarvis_raw_calculation_archives"
+      ],
+      "copyright_status": "upstream_rights_retained",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 45265,
+          "exists": true,
+          "path": "docs/release/stage20/data_source_access_matrix.json",
+          "role": "data_source_access_matrix",
+          "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+        }
+      ],
+      "license_name": "public_open",
+      "license_source": "https://github.com/usnistgov/jarvis",
+      "license_status": "reviewed",
+      "license_verified": true,
+      "local_evidence": [
+        {
+          "exists": true,
+          "path": "configs/data_governance/external_source_reviews.v1.json",
+          "sha256": "e4bc098071b1299aac07f63f6dd737e4514ede8c457197d1f334ab62a5f42174"
+        },
+        {
+          "exists": true,
+          "path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+          "sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6"
+        }
+      ],
+      "name": "JARVIS-DFT 3D",
+      "notice_status": "citation_and_attribution_required_not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "internal_production": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "internal_research": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "redistribution": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "training_fine_tuning": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "CC BY 4.0 for the JARVIS-DFT 3D Figshare dataset. The repository LICENSE.rst governs the jarvis-tools software and is not treated as the dataset license.",
+      "subject_id": "dataset:jarvis",
+      "subject_type": "external_dataset",
+      "version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries."
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "dataset_publication_not_eligible",
+        "independent_human_holdout_missing"
+      ],
+      "copyright_status": "upstream_and_annotator_rights_require_approval",
+      "decision": "blocked",
+      "evidence_refs": [
+        {
+          "bytes": 236413,
+          "exists": true,
+          "path": "docs/release/stage20/release_candidate_inventory.json",
+          "role": "release_candidate_inventory",
+          "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0"
+        }
+      ],
+      "license_name": "access_controlled; publication_eligible=false",
+      "license_source": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "license_status": "access_controlled_publication_not_eligible",
+      "license_verified": false,
+      "local_evidence": [
+        {
+          "bytes": 1382,
+          "exists": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+          "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29"
+        },
+        {
+          "bytes": 1681,
+          "exists": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/dataset_report.json",
+          "sha256": "0c85e3d9b21ef54da14ff6cac62f6be00d05183f447baad88d4158cbc5a02a56"
+        }
+      ],
+      "name": "MatCurvs L1 stage4-v1 governed dataset",
+      "notice_status": "access_controlled_not_for_release",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "blocked",
+          "project_authorization": "blocked"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "blocked",
+          "project_authorization": "blocked"
+        },
+        "internal_research": {
+          "conditions": [
+            "不得解锁或重跑 Holdout",
+            "保持访问控制"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "blocked",
+          "project_authorization": "blocked"
+        },
+        "training_fine_tuning": {
+          "conditions": [
+            "仅在既有 Train/Validation 范围内"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "NOASSERTION",
+      "subject_id": "dataset:matcurvs-l1",
+      "subject_type": "controlled_project_dataset",
+      "version": "stage4-v1"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "data_production_authorization_incomplete",
+        "pending_component:core_summary_and_property_api_records",
+        "pending_component:gnome_subset",
+        "pending_component:aws_raw_calculation_files"
+      ],
+      "copyright_status": "upstream_rights_retained",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 45265,
+          "exists": true,
+          "path": "docs/release/stage20/data_source_access_matrix.json",
+          "role": "data_source_access_matrix",
+          "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+        }
+      ],
+      "license_name": "review_required",
+      "license_source": "https://api.materialsproject.org/",
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [
+        {
+          "exists": true,
+          "path": "configs/data_governance/external_source_reviews.v1.json",
+          "sha256": "e4bc098071b1299aac07f63f6dd737e4514ede8c457197d1f334ab62a5f42174"
+        },
+        {
+          "exists": true,
+          "path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+          "sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6"
+        }
+      ],
+      "name": "Materials Project",
+      "notice_status": "citation_and_attribution_required_not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "pending_review",
+          "project_authorization": "pending_or_blocked"
+        },
+        "internal_production": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "pending_review",
+          "project_authorization": "pending_or_blocked"
+        },
+        "internal_research": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "pending_review",
+          "project_authorization": "pending_or_blocked"
+        },
+        "redistribution": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "pending_review",
+          "project_authorization": "pending_or_blocked"
+        },
+        "training_fine_tuning": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "pending_review",
+          "project_authorization": "pending_or_blocked"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "Product-specific terms; no single global data license was confirmed. The general Materials Project terms page returned HTTP 403 during review, while the GNoME subset is explicitly non-commercial.",
+      "subject_id": "dataset:materials-project",
+      "subject_type": "external_dataset",
+      "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available."
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "data_production_authorization_incomplete",
+        "pending_component:raw_paper_images",
+        "pending_component:standalone_manual_annotations"
+      ],
+      "copyright_status": "upstream_rights_retained",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 45265,
+          "exists": true,
+          "path": "docs/release/stage20/data_source_access_matrix.json",
+          "role": "data_source_access_matrix",
+          "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+        }
+      ],
+      "license_name": "public_open",
+      "license_source": "https://github.com/starrydata/starrydata_datasets",
+      "license_status": "partially_reviewed",
+      "license_verified": true,
+      "local_evidence": [
+        {
+          "exists": true,
+          "path": "configs/data_governance/external_source_reviews.v1.json",
+          "sha256": "e4bc098071b1299aac07f63f6dd737e4514ede8c457197d1f334ab62a5f42174"
+        },
+        {
+          "exists": true,
+          "path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+          "sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6"
+        }
+      ],
+      "name": "Starrydata2",
+      "notice_status": "citation_and_attribution_required_not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "internal_production": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "internal_research": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "redistribution": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        },
+        "training_fine_tuning": {
+          "effective_decision": "allowed_local_audit_only",
+          "highest_approved_level": "local_only",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "pending_or_blocked"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "CC BY 4.0 for the datasets distributed from the official Starrydata repositories: paper metadata, sample metadata and curve CSV tables. Raw paper images and standalone annotation assets are not covered by automatic extension.",
+      "subject_id": "dataset:starrydata2",
+      "subject_type": "external_dataset",
+      "version": "GitHub dated release data-20261224 (published 2026-12-24; tag commit 0d8edce2e459727c90976cf55c589623fcdf36e7); manifest db_snapshot 2026-12-25 02:00:02 UTC+0900; Figshare monthly snapshot 20261201_starrydata2 DOI 10.6084/m9.figshare.35162644.v1."
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Small linear evidence-ranking model",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "evidence-fusion-ranker-v3",
+      "subject_type": "model_asset",
+      "version": "sha256:d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": "https://github.com/yinliang420/matcurvs",
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Axis and plot-box detector",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "matcurvs-axis-yolo",
+      "subject_type": "model_asset",
+      "version": "axis_yolo11_best.pt"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": "https://github.com/yinliang420/matcurvs",
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Legend detector",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "matcurvs-legend-yolo",
+      "subject_type": "model_asset",
+      "version": "legend_yolo11_best.pt"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "asset_not_bundled"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "missing",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "missing_asset_license_pending",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Original official foreground checkpoint referenced by the paper",
+      "notice_status": "missing_asset",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "missing",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "official-matcurvs-foreground",
+      "subject_type": "model_asset",
+      "version": "not-bundled"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "asset_not_bundled"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "missing",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "missing_asset_license_pending",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Original official subfigure detector referenced by the paper",
+      "notice_status": "missing_asset",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "missing",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "official-matcurvs-subfigure",
+      "subject_type": "model_asset",
+      "version": "not-bundled"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "runtime_cache_not_registered_in_manifest",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "PaddleOCR PP-LCNet_x1_0_textline_ori (textline_orientation)",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "subject_type": "model_asset",
+      "version": "sha256:0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "runtime_cache_not_registered_in_manifest",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "PaddleOCR PP-OCRv5_server_det (text_detection)",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "paddleocr-pp-ocrv5-server-det",
+      "subject_type": "model_asset",
+      "version": "sha256:183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "runtime_cache_not_registered_in_manifest",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "PaddleOCR PP-OCRv5_server_rec (text_recognition)",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "paddleocr-pp-ocrv5-server-rec",
+      "subject_type": "model_asset",
+      "version": "sha256:63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "fallback_path_used",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Foreground segmentation candidate for the guarded hybrid path",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "project-foreground-hybrid",
+      "subject_type": "model_asset",
+      "version": "l1_foreground_20261210"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "fallback_path_used",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "UNVERIFIED",
+      "license_source": null,
+      "license_status": "pending_review",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Instance candidate checkpoint for the ink-support router",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "UNVERIFIED",
+      "subject_id": "project-instance-router",
+      "subject_type": "model_asset",
+      "version": "embedding_mix725_v2_1e"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "asset_missing"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "missing",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "Apache-2.0",
+      "license_source": "BAAI/bge-reranker-v2-m3",
+      "license_status": "missing_asset_license_pending",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Cross-encoder reranking for local literature retrieval",
+      "notice_status": "missing_asset",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "missing",
+      "release_eligible": false,
+      "spdx": "Apache-2.0",
+      "subject_id": "rag-bge-reranker-v2-m3",
+      "subject_type": "model_asset",
+      "version": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "asset_missing"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "missing",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "Apache-2.0",
+      "license_source": "Qwen/Qwen3-Embedding-0.6B",
+      "license_status": "missing_asset_license_pending",
+      "license_verified": false,
+      "local_evidence": [],
+      "name": "Dense semantic embedding for local literature retrieval",
+      "notice_status": "missing_asset",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "blocked",
+          "license_terms": "unknown",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "missing",
+      "release_eligible": false,
+      "spdx": "Apache-2.0",
+      "subject_id": "rag-qwen3-embedding-0-6b",
+      "subject_type": "model_asset",
+      "version": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "formal_release_manifest_missing",
+        "third_party_notice_bundle_incomplete"
+      ],
+      "copyright_status": "project_authors_and_retained_third_party_notices",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 17313,
+          "exists": true,
+          "path": "deploy/model_assets.manifest.json",
+          "role": "model_asset_manifest",
+          "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+        }
+      ],
+      "license_name": "Apache License 2.0",
+      "license_source": "repository LICENSE",
+      "license_status": "recognized_pending_release_governance",
+      "local_evidence": [
+        {
+          "bytes": 11357,
+          "exists": true,
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "bytes": 1877,
+          "exists": true,
+          "path": "THIRD_PARTY_NOTICES.md",
+          "sha256": "85c04e0c222d55508c8d5807fafcd09e4cd7615a20307cc2da7853ed478318a6"
+        }
+      ],
+      "name": "Mat-AI repository code, configuration and generated evidence",
+      "notice_status": "third_party_bundle_incomplete",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [
+            "完成数据与模型授权",
+            "附带第三方许可证文本"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [
+            "保留 LICENSE 与第三方声明",
+            "完成发布门禁"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [
+            "保留 LICENSE",
+            "按需保留第三方声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [
+            "保留 Apache-2.0 LICENSE",
+            "附带完整第三方声明"
+          ],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "not_applicable",
+          "license_terms": "not_applicable",
+          "project_authorization": "not_applicable"
+        }
+      },
+      "release_eligible": false,
+      "spdx": "Apache-2.0",
+      "subject_id": "repository:mat-ai",
+      "subject_type": "repository_code",
+      "version": "candidate_worktree"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "approved_directory_digest_missing",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "apache-2.0",
+      "license_source": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "license_status": "recognized_pending_project_approval",
+      "license_verified": false,
+      "local_evidence": [
+        {
+          "bytes": 18574,
+          "path": "/root/autodl-tmp/local-llama/models/Qwen2.5-VL-7B-Instruct/README.md",
+          "role": "local_model_card_or_license_snapshot",
+          "sha256": "1fa65dbb08bc9ffe0b020409c8686f08b23008c5a68554353305fd2de6f2b81e"
+        }
+      ],
+      "name": "Higher-quality curve counting and visual verification",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "apache-2.0",
+      "subject_id": "vision-qwen2-5-vl-7b",
+      "subject_type": "model_asset",
+      "version": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    {
+      "access_level": "local_only",
+      "blocker_codes": [
+        "unapproved_external_symlink",
+        "approved_directory_digest_missing",
+        "license_evidence_not_approved"
+      ],
+      "copyright_status": "pending_review",
+      "decision": "requires_authorization",
+      "evidence_refs": [
+        {
+          "bytes": 95638,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+          "role": "wp6_1_model_asset_audit",
+          "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+        },
+        {
+          "bytes": 35890,
+          "exists": true,
+          "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+          "role": "wp6_3_license_review_matrix",
+          "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+        }
+      ],
+      "license_name": "apache-2.0",
+      "license_source": "Qwen/Qwen3-VL-4B-Instruct",
+      "license_status": "recognized_pending_project_approval",
+      "license_verified": false,
+      "local_evidence": [
+        {
+          "bytes": 7133,
+          "path": "/root/autodl-tmp/local-llama/models/Qwen3-VL-4B-Instruct/README.md",
+          "role": "local_model_card_or_license_snapshot",
+          "sha256": "a884e5e78f7d6f7bfe237f909dbc41a126542e259dc79d8ab33cc8980580ff79"
+        }
+      ],
+      "name": "Curve counting, panel classification, and visual verification",
+      "notice_status": "not_release_ready",
+      "permissions": {
+        "external_service_exposure": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_production": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "internal_research": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "redistribution": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "allowed_with_conditions",
+          "project_authorization": "requires_release_approval"
+        },
+        "training_fine_tuning": {
+          "conditions": [],
+          "effective_decision": "requires_authorization",
+          "license_terms": "not_assessed",
+          "project_authorization": "requires_release_approval"
+        }
+      },
+      "presence_status": "present",
+      "release_eligible": false,
+      "spdx": "apache-2.0",
+      "subject_id": "vision-qwen3-vl-4b",
+      "subject_type": "model_asset",
+      "version": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+    }
+  ],
+  "summary": {
+    "approved_for_release_count": 0,
+    "decision_counts": {
+      "blocked": 1,
+      "missing": 4,
+      "requires_authorization": 24
+    },
+    "license_status_counts": {
+      "access_controlled_publication_not_eligible": 1,
+      "missing_asset_license_pending": 4,
+      "partially_reviewed": 1,
+      "pending_review": 13,
+      "recognized_pending_project_approval": 8,
+      "recognized_pending_release_governance": 1,
+      "reviewed": 1
+    },
+    "model_asset_subject_count": 18,
+    "notice_bundle_complete": false,
+    "notice_coverage": {
+      "mentions_lgpl": false,
+      "mentions_llama_server": false,
+      "mentions_matcurvs": true,
+      "mentions_mit": true,
+      "mentions_paddleocr": true,
+      "mentions_plottracer": true,
+      "mentions_rapidocr": true,
+      "project_license": true,
+      "release_notice_bundle_complete": false,
+      "third_party_notices_file": true
+    },
+    "release_eligible_count": 0,
+    "subject_count": 29,
+    "subject_type_counts": {
+      "controlled_project_dataset": 1,
+      "external_dataset": 3,
+      "model_asset": 18,
+      "repository_code": 1,
+      "runtime_component": 6
+    }
+  }
+}

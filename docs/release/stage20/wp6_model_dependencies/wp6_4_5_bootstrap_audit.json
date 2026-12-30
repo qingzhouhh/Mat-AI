@@ -1,0 +1,159 @@
+{
+  "checks": {
+    "dry_run_recreate_preserved_environment_presence": true,
+    "dry_runs_ok": true,
+    "dry_runs_use_exact_locks_and_require_hashes": true,
+    "environment_paths_confined_to_project": true,
+    "no_dependency_install_bypasses_lock": true,
+    "profile_aliases_correct": true,
+    "source_guards_present": true,
+    "target_lock_selection_correct": true
+  },
+  "dry_runs": {
+    "agent_cpu": {
+      "commands": [
+        "/root/miniconda3/bin/python3.12 -m venv /root/autodl-tmp/mat-ai/projects/material-agent/.venv",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv/bin/python -m pip --version",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv/bin/python -m pip install --disable-pip-version-check --require-hashes --no-deps -r /root/autodl-tmp/mat-ai/projects/material-agent/.venv/.mat-ai-bootstrap-requirements.txt",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv/bin/python -m pip install --disable-pip-version-check --require-hashes --no-build-isolation -r /root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-agent-cpu.lock.txt"
+      ],
+      "error": null,
+      "exact_lock_install_present": true,
+      "exact_lock_install_uses_require_hashes": true,
+      "ok": true,
+      "require_hashes_command_count": 2,
+      "status": "dry_run"
+    },
+    "agent_cu124": {
+      "commands": [
+        "/root/miniconda3/bin/python3.12 -m venv /root/autodl-tmp/mat-ai/projects/material-agent/.venv",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv/bin/python -m pip --version",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv/bin/python -m pip install --disable-pip-version-check --require-hashes --no-deps -r /root/autodl-tmp/mat-ai/projects/material-agent/.venv/.mat-ai-bootstrap-requirements.txt",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv/bin/python -m pip install --disable-pip-version-check --require-hashes --no-build-isolation -r /root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-agent-cu124.lock.txt"
+      ],
+      "error": null,
+      "exact_lock_install_present": true,
+      "exact_lock_install_uses_require_hashes": true,
+      "ok": true,
+      "require_hashes_command_count": 2,
+      "status": "dry_run"
+    },
+    "paddleocr": {
+      "commands": [
+        "/root/miniconda3/bin/python3.12 -m venv /root/autodl-tmp/mat-ai/projects/material-agent/.venv-paddle",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-paddle/bin/python -m pip --version",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-paddle/bin/python -m pip install --disable-pip-version-check --require-hashes --no-deps -r /root/autodl-tmp/mat-ai/projects/material-agent/.venv-paddle/.mat-ai-bootstrap-requirements.txt",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-paddle/bin/python -m pip install --disable-pip-version-check --require-hashes --no-build-isolation -r /root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-paddle.lock.txt"
+      ],
+      "error": null,
+      "exact_lock_install_present": true,
+      "exact_lock_install_uses_require_hashes": true,
+      "ok": true,
+      "require_hashes_command_count": 2,
+      "status": "dry_run"
+    },
+    "plottracer": {
+      "commands": [
+        "/root/autodl-tmp/mat-ai/python/cpython-3.14.10-linux-x86_64-gnu/bin/python3.14 -m venv /root/autodl-tmp/mat-ai/projects/material-agent/.venv-plottracer",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-plottracer/bin/python -m pip --version",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-plottracer/bin/python -m pip install --disable-pip-version-check --require-hashes --no-deps -r /root/autodl-tmp/mat-ai/projects/material-agent/.venv-plottracer/.mat-ai-bootstrap-requirements.txt",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-plottracer/bin/python -m pip install --disable-pip-version-check --require-hashes --no-build-isolation -r /root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-plottracer.lock.txt",
+        "/root/autodl-tmp/mat-ai/projects/material-agent/.venv-plottracer/bin/python -m pip install --disable-pip-version-check --no-deps --no-build-isolation git+https://github.com/SMTG-Bham/plottracer.git@b46ba8fafae2d69252b7e82f535037cbd39675fc"
+      ],
+      "error": null,
+      "exact_lock_install_present": true,
+      "exact_lock_install_uses_require_hashes": true,
+      "ok": true,
+      "require_hashes_command_count": 2,
+      "status": "dry_run"
+    }
+  },
+  "environment_presence_after": {
+    ".venv": false,
+    ".venv-paddle": false,
+    ".venv-plottracer": false
+  },
+  "environment_presence_before": {
+    ".venv": false,
+    ".venv-paddle": false,
+    ".venv-plottracer": false
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-28T23:00:56+00:00",
+  "ok": true,
+  "outside_lock_install_paths": [
+    {
+      "affects_locked_dependencies": false,
+      "component": "plottracer",
+      "mechanism": "git_commit_source_install",
+      "pinned_by_commit": true,
+      "uses_no_deps": true,
+      "uses_require_hashes": false
+    }
+  ],
+  "path_checks": {
+    "accepts_project_relative_environment": true,
+    "rejects_absolute_external_path": true,
+    "rejects_parent_escape_path": true
+  },
+  "profiles": {
+    "agent_cpu": {
+      "alias": "agent-cpu",
+      "alias_profiles": [
+        "agent_cpu"
+      ],
+      "lock_exists": true,
+      "lock_file_matches_target": true,
+      "python_target": "3.12.4",
+      "target_lock_file": "deploy/requirements-agent-cpu.lock.txt"
+    },
+    "agent_cu124": {
+      "alias": "agent-cu124",
+      "alias_profiles": [
+        "agent_cu124"
+      ],
+      "lock_exists": true,
+      "lock_file_matches_target": true,
+      "python_target": "3.12.4",
+      "target_lock_file": "deploy/requirements-agent-cu124.lock.txt"
+    },
+    "paddleocr": {
+      "alias": "paddleocr",
+      "alias_profiles": [
+        "paddleocr"
+      ],
+      "lock_exists": true,
+      "lock_file_matches_target": true,
+      "python_target": "3.12.4",
+      "target_lock_file": "deploy/requirements-paddle.lock.txt"
+    },
+    "plottracer": {
+      "alias": "plottracer",
+      "alias_profiles": [
+        "plottracer"
+      ],
+      "lock_exists": true,
+      "lock_file_matches_target": true,
+      "python_target": "3.14.10",
+      "target_lock_file": "deploy/requirements-plottracer.lock.txt"
+    }
+  },
+  "schema_version": "mat-ai/stage20-wp6.4.5-bootstrap-audit/v1",
+  "scope_note": "bootstrap_runtime_env.py controls project-local Python environments. External MatCurvs, Paddle cache, Plottracer source, and llama-server paths are validated by component audits rather than accepted as bootstrap environment paths.",
+  "script": {
+    "path": "scripts/bootstrap_runtime_env.py",
+    "sha256": "43ef5a15e6760a42ccd227b52f50511a2896ca417ea63ef99660b2b0dfa16171"
+  },
+  "source_checks": {
+    "environment_paths_are_resolved_inside_project": true,
+    "exact_lock_uses_require_hashes": true,
+    "preinstall_uses_require_hashes": true,
+    "profile_python_is_checked_before_install": true,
+    "recreate_requires_explicit_non_dry_run": true,
+    "require_hashes_literal_present": true
+  },
+  "status": "verified",
+  "warnings": [
+    "Plottracer is installed from a commit-pinned Git source with --no-deps; pip cannot hash-pin the source package itself."
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "existing_process_note": "Audit child processes are separate from any already running long-lived STDIO MCP processes; no existing process was signalled or restarted.",
+  "expected_tool_count": 44,
+  "generated_at": "2026-12-29T10:31:33+00:00",
+  "negative_probes": {
+    "abnormal_exit": {
+      "error": "ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)",
+      "status": "verified_failure_detected"
+    },
+    "timeout": {
+      "elapsed_seconds": 3.5178,
+      "error": null,
+      "status": "verified_timeout_detected"
+    }
+  },
+  "observed_tool_count": 44,
+  "registry": {
+    "path": "deploy/mcp_registry.json",
+    "server_count": 7,
+    "sha256": "d8522cb7294a60e5fc91c97b81214c9c45b017d2fa2144995d058fe184c90bee",
+    "tool_count": 44
+  },
+  "schema_version": "mat-ai/wp9-stdio-connection-audit/v1",
+  "servers": [
+    {
+      "elapsed_seconds": 10.9379,
+      "expected_tool_count": 2,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "query": "LiFePO4",
+          "top_k": 1
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "read_only_local_literature",
+        "response_fields": {
+          "caveat": "本地静态文献库未收录实体“LiFePO4”；已丢弃仅语义相近但未包含该实体的片段。",
+          "error": null,
+          "result_has_results": false,
+          "source": null,
+          "status": "ok",
+          "tool": "search_literature_tool"
+        },
+        "response_is_null": false,
+        "response_sha256": "eeecd86afd05f46a42832bbdc5b4b86d1519ca7527be971736ec1d8321ed7aa1",
+        "tool": "search_literature_tool"
+      },
+      "module": "mcp_servers.literature",
+      "observed_tools": [
+        "search_literature_tool",
+        "search_online_literature"
+      ],
+      "ok": true,
+      "server": "materials-literature",
+      "status": "verified",
+      "tool_schemas": {
+        "search_literature_tool": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "search_online_literature": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    },
+    {
+      "elapsed_seconds": 2.6894,
+      "expected_tool_count": 6,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "formula": "LiFePO4",
+          "target": "band_gap"
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "read_only_property_lookup",
+        "response_fields": {
+          "caveat": "基于成分特征的随机森林预测，测试集 R²=0.6151、MAE=0.7307 eV。未使用晶体结构特征，误差需如实说明。",
+          "error": null,
+          "source": "local_model:band_gap_rf.pkl",
+          "status": "ok",
+          "tool": "predict_property_tool"
+        },
+        "response_is_null": false,
+        "response_sha256": "b718828205c76c149a76028be776ff9266092ba93a242e7e70eab2a939b6d2bb",
+        "tool": "predict_property_tool"
+      },
+      "module": "mcp_servers.property",
+      "observed_tools": [
+        "predict_property_tool",
+        "discover_materials",
+        "compare_materials",
+        "query_materials_data",
+        "query_jarvis_material",
+        "query_starrydata2_curves"
+      ],
+      "ok": true,
+      "server": "materials-property",
+      "status": "verified",
+      "tool_schemas": {
+        "compare_materials": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "discover_materials": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "predict_property_tool": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "query_jarvis_material": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "query_materials_data": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "query_starrydata2_curves": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    },
+    {
+      "elapsed_seconds": 1.2231,
+      "expected_tool_count": 3,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "formula": "LiFePO4"
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "read_only_formula_parse",
+        "response_fields": {
+          "caveat": null,
+          "error": null,
+          "source": "local_parser",
+          "status": "ok",
+          "tool": "parse_composition_tool"
+        },
+        "response_is_null": false,
+        "response_sha256": "04f058149769c380bf8a6ff239c5b0727a1303c9845dffda9a9958aeb2606958",
+        "tool": "parse_composition_tool"
+      },
+      "module": "mcp_servers.structure",
+      "observed_tools": [
+        "parse_composition_tool",
+        "resolve_material_tool",
+        "check_composition_feasibility"
+      ],
+      "ok": true,
+      "server": "materials-structure",
+      "status": "verified",
+      "tool_schemas": {
+        "check_composition_feasibility": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "parse_composition_tool": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "resolve_material_tool": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    },
+    {
+      "elapsed_seconds": 1.6077,
+      "expected_tool_count": 13,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "expected_dimension": "mAh/g",
+          "unit": "mAh/g",
+          "value": 350
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "read_only_unit_validate",
+        "response_fields": {
+          "caveat": "",
+          "error": null,
+          "source": "local_engine:pint",
+          "status": "ok",
+          "tool": "validate_units"
+        },
+        "response_is_null": false,
+        "response_sha256": "ddbaa0bd1ef6dc28deaef1bac089dab0c1f413ab29b8a6be41186a3830bbe140",
+        "tool": "validate_units"
+      },
+      "module": "mcp_servers.materials_calc",
+      "observed_tools": [
+        "analyze_structure",
+        "validate_units",
+        "validate_charge",
+        "validate_recipe_record",
+        "build_crystal",
+        "predict_xrd_peaks",
+        "match_xrd_phases",
+        "analyze_image",
+        "detect_image_type",
+        "analyze_xrd_image",
+        "dft_interface",
+        "md_interface",
+        "analyze_curve_file"
+      ],
+      "ok": true,
+      "server": "materials-calc",
+      "status": "verified",
+      "tool_schemas": {
+        "analyze_curve_file": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "analyze_image": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "analyze_structure": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "analyze_xrd_image": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "build_crystal": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "detect_image_type": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "dft_interface": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "match_xrd_phases": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "md_interface": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "predict_xrd_peaks": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "validate_charge": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "validate_recipe_record": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "validate_units": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    },
+    {
+      "elapsed_seconds": 1.6721,
+      "expected_tool_count": 10,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "document_json": "/root/autodl-tmp/mat-ai/projects/material-agent/data/__wp9_missing_document__.json",
+          "query": "synthetic_probe",
+          "top_k": 1
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "expected_structured_not_found_error",
+        "response_fields": {
+          "caveat": null,
+          "source": null,
+          "status": "error",
+          "tool": "search_pdf_document"
+        },
+        "response_is_null": false,
+        "response_sha256": "a45cd26c7cee443274309c2e16951d1a523242cffe2acf6efce00ebd2c2a96d3",
+        "tool": "search_pdf_document"
+      },
+      "module": "mcp_servers.document_tool",
+      "observed_tools": [
+        "extract_pdf_document",
+        "extract_pdf_recipe",
+        "extract_pdf_document_mineru",
+        "extract_pdf_document_docling",
+        "search_pdf_document",
+        "find_pdf_figures",
+        "extract_pdf_figure_curves",
+        "process_pdf_chart_workflow",
+        "process_pdf_document_figures",
+        "process_paper"
+      ],
+      "ok": true,
+      "server": "materials-document",
+      "status": "verified",
+      "tool_schemas": {
+        "extract_pdf_document": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "extract_pdf_document_docling": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "extract_pdf_document_mineru": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "extract_pdf_figure_curves": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "extract_pdf_recipe": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "find_pdf_figures": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "process_paper": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "process_pdf_chart_workflow": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "process_pdf_document_figures": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "search_pdf_document": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    },
+    {
+      "elapsed_seconds": 7.7369,
+      "expected_tool_count": 6,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "image_path": "/root/autodl-tmp/mat-ai/projects/material-agent/examples/sample_data/02_xrd_pattern.png"
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "read_only_cv_count",
+        "response_fields": {
+          "caveat": "CV 计数是独立证据，单独使用时可靠性有限，应与 VLM 和人工复核结合",
+          "error": null,
+          "result_has_curve_count": true,
+          "source": "cv_legend_long_span_hue",
+          "status": "degraded",
+          "tool": "count_chart_curves_cv"
+        },
+        "response_is_null": false,
+        "response_sha256": "b9617da33381ac94faa782a458516875b78aa2859623f68306aaf0da5b083b11",
+        "tool": "count_chart_curves_cv"
+      },
+      "module": "mcp_servers.matcurvs_tool",
+      "observed_tools": [
+        "extract_curves",
+        "extract_curves_precision",
+        "count_chart_curves",
+        "count_chart_curves_consensus",
+        "count_chart_curves_cv",
+        "classify_chart_panel"
+      ],
+      "ok": true,
+      "server": "matcurvs",
+      "status": "verified",
+      "tool_schemas": {
+        "classify_chart_panel": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "count_chart_curves": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "count_chart_curves_consensus": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "count_chart_curves_cv": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "extract_curves": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "extract_curves_precision": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    },
+    {
+      "elapsed_seconds": 1.2884,
+      "expected_tool_count": 4,
+      "expected_tools_missing": [],
+      "minimal_call": {
+        "arguments": {
+          "limit": 1,
+          "query": "wp9_probe_no_write"
+        },
+        "call_error": null,
+        "is_error_response": false,
+        "purpose": "temporary_eln_read_only",
+        "response_fields": {
+          "caveat": null,
+          "error": null,
+          "result_has_count": true,
+          "source": "local_engine:sqlite:/tmp/mat-ai-wp9-eln-tg_8_2v6/probe.db",
+          "status": "ok",
+          "tool": "search_experiments"
+        },
+        "response_is_null": false,
+        "response_sha256": "c1806cf149386a5b8df9e1608c9b9287746bb595e571ac60ab996383bf5b3228",
+        "tool": "search_experiments"
+      },
+      "module": "mcp_servers.eln",
+      "observed_tools": [
+        "record_experiment",
+        "get_experiment",
+        "search_experiments",
+        "record_approval"
+      ],
+      "ok": true,
+      "server": "materials-eln",
+      "status": "verified",
+      "tool_schemas": {
+        "get_experiment": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "record_approval": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "record_experiment": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        },
+        "search_experiments": {
+          "description_present": true,
+          "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "input_schema_type": null
+        }
+      },
+      "transport": "stdio",
+      "unexpected_tools": []
+    }
+  ],
+  "status": "verified",
+  "status_legend": {
+    "blocked": "execution is disallowed by current boundary",
+    "contract_verified": "configuration/schema/code evidence verified without live shared service",
+    "requires_live_service": "shared service is not running or not authorized for live probe",
+    "unavailable": "required local asset or endpoint is absent",
+    "verified": "isolated child process initialized, listed tools and completed a minimal read-only call"
+  },
+  "stdio_server_count": 7,
+  "transport": "stdio"
+}

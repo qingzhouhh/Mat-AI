@@ -1,0 +1,260 @@
+{
+  "automated_test_evidence": {
+    "command": "python -m pytest -q agent/tests/test_roadmap_phase3.py agent/tests/test_data_governance_contracts.py agent/tests/test_data_governance_pipeline.py agent/tests/test_stage20_wp6_6_4_data_governance.py agent/tests/test_stage20_wp5_data_access.py agent/tests/test_stage9_data_asset_registry.py agent/tests/test_stage9_2_1_external_source_reviews.py agent/tests/test_stage9_3_data_service.py",
+    "status": "passed",
+    "summary": "Targeted governance/regression suite: 53 passed. Full agent suite: 1420 passed, 2 pre-existing Stage 12 MLIP semantics failures retained without changing tests."
+  },
+  "core_conditions": {
+    "component_permission_matrix_populated": true,
+    "duplicate_policy_retains_samples": true,
+    "external_registry_contract_ok": true,
+    "external_source_review_contract_ok": true,
+    "frozen_benchmark_valid": true,
+    "governance_bundle_valid": true,
+    "historical_holdout_not_reused": true,
+    "holdout_lock_verified": true,
+    "input_integrity_ok": true,
+    "pending_components_fail_closed": true,
+    "registry_component_alignment_ok": true
+  },
+  "decision": {
+    "access_levels_modified": false,
+    "component_permission_matrix_defined": true,
+    "duplicate_policy_verified": true,
+    "external_exposure_approved": false,
+    "external_internal_production_approved": false,
+    "external_internal_research_approved": false,
+    "external_source_approval_audited": true,
+    "freeze_integrity_verified": true,
+    "holdout_lock_verified": true,
+    "live_service_verified": false,
+    "next_recommended_phase": "Phase 4: model independent admission, requires explicit confirmation",
+    "paper_group_isolation_verified": true,
+    "production_approved": false,
+    "release_ready": false,
+    "scientifically_verified": false,
+    "second_dataset_store_created": false,
+    "second_permission_registry_created": false,
+    "unknown_permissions_fail_closed": true,
+    "version_and_change_audit_defined": true
+  },
+  "deliverables": [
+    {
+      "name": "matrix",
+      "path": "docs/roadmap/phase3/MAT_AI_DATA_GOVERNANCE_MATRIX.json",
+      "sha256": "15dcff43e8a2aad36433b4e68bfedc87e8f87007e4e724167e1dfb61599f28e0"
+    },
+    {
+      "name": "report",
+      "path": "docs/roadmap/phase3/MAT_AI_PHASE3_REPORT.md",
+      "sha256": "f31732355d3c92f2facf8fc257dc472c5c69320191c67a3054e43f8b1e5f536c"
+    }
+  ],
+  "generated_at": "2026-12-30T02:10:58Z",
+  "implementation_refs": [
+    {
+      "bytes": 60245,
+      "path": "matcurvs_patch/data_governance/phase3_governance.py",
+      "sha256": "5f06340f6d81a8c9c4f286b2b849c3e0f51b1a948943a7e210c77fb764258eac"
+    },
+    {
+      "bytes": 14643,
+      "path": "matcurvs_patch/data_governance/unified_registry.py",
+      "sha256": "a3e4fa004868e98b7dbc138525e5fb66e05cc2cdac43d73bd43ba13782a2f4ba"
+    },
+    {
+      "bytes": 57243,
+      "path": "matcurvs_patch/data_governance/external_source_review.py",
+      "sha256": "e7e1ecc50b9f3de813cda4ec0a9d21e4b823f8a9dec05d61ab180fc9be142941"
+    },
+    {
+      "bytes": 30280,
+      "path": "matcurvs_patch/data_governance/validation.py",
+      "sha256": "b383c74c489b420edaf5cb6c883b944323e8ceec1b4bea3bc0527c0c9baad1b9"
+    },
+    {
+      "bytes": 11348,
+      "path": "matcurvs_patch/data_governance/splitting.py",
+      "sha256": "27c850346d8bfaba8832b9a516c373a950628d7067459e147af2d0f51e50d0a0"
+    },
+    {
+      "bytes": 7137,
+      "path": "matcurvs_patch/data_governance/licenses.py",
+      "sha256": "761ee3f4cc2b1ced19f2aaadb09d7fbd8b81178e577dc90805ad061a7e631def"
+    },
+    {
+      "bytes": 5439,
+      "path": "materials_data_service/access.py",
+      "sha256": "e259c1d5357e5c4e0a6964764d895485072aacbde3de4309f2d42f353ff62a66"
+    },
+    {
+      "bytes": 25015,
+      "path": "scripts/build_roadmap_phase3.py",
+      "sha256": "795b2b48ba91f09bc0917366e95a24d8027fb45eb77a2c5efbb3c700b263140e"
+    },
+    {
+      "bytes": 15559,
+      "path": "agent/tests/test_roadmap_phase3.py",
+      "sha256": "b1c94fae221053678ae07cb9d89e7ea668904e182ed5ec418c29e8c337dbb224"
+    }
+  ],
+  "phase": "Phase 3",
+  "phase3_core_complete": true,
+  "phase3_full_complete": false,
+  "phase3_full_complete_reason": "external component approvals, public use rights, and an independent real-world image truth layer are not established",
+  "phase_status": "phase3_data_governance_core_complete",
+  "repository_snapshot": {
+    "branch": "main",
+    "git_write_operations_performed_by_phase3": false,
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "status_entry_count": 331,
+    "worktree_dirty": true
+  },
+  "roadmap_complete": false,
+  "roadmap_version": "1.0",
+  "safety_boundaries": {
+    "data_access_level_changed": false,
+    "dependencies_installed_or_upgraded": false,
+    "formal_release_manifest_created": false,
+    "git_write_operations_performed": false,
+    "historical_governance_files_modified": false,
+    "holdout_modified_or_rerun": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "models_or_data_downloaded": false,
+    "production_config_database_or_data_modified": false,
+    "services_started_stopped_or_restarted": false,
+    "wp11_or_production_deployment_started": false
+  },
+  "schema_version": "mat-ai/roadmap-phase3-acceptance/v1",
+  "source_refs": [
+    {
+      "bytes": 52086,
+      "exists": true,
+      "path": "configs/data_governance/external_source_reviews.v1.json",
+      "role": "external_source_review_evidence",
+      "sha256": "e4bc098071b1299aac07f63f6dd737e4514ede8c457197d1f334ab62a5f42174"
+    },
+    {
+      "bytes": 67467,
+      "exists": true,
+      "path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+      "role": "external_dataset_registry_snapshot",
+      "sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6"
+    },
+    {
+      "bytes": 1382,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "role": "governance_dataset_file",
+      "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29"
+    },
+    {
+      "bytes": 1681,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_report.json",
+      "role": "governance_dataset_file",
+      "sha256": "0c85e3d9b21ef54da14ff6cac62f6be00d05183f447baad88d4158cbc5a02a56"
+    },
+    {
+      "bytes": 964,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/duplicate_report.json",
+      "role": "governance_dataset_file",
+      "sha256": "a02a0bbf332f0d7cab17a72cb54da0c22c4872499071121d044699d875041295"
+    },
+    {
+      "bytes": 21319,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+      "role": "governance_dataset_file",
+      "sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd"
+    },
+    {
+      "bytes": 551902,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+      "role": "governance_dataset_file",
+      "sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9"
+    },
+    {
+      "bytes": 254220,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+      "role": "governance_dataset_file",
+      "sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea"
+    },
+    {
+      "bytes": 46719,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+      "role": "governance_dataset_file",
+      "sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6"
+    },
+    {
+      "bytes": 106975,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/freeze.json",
+      "role": "frozen_reference_benchmark_file",
+      "sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2"
+    },
+    {
+      "bytes": 2771,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/manifest.json",
+      "role": "frozen_reference_benchmark_file",
+      "sha256": "7e53528d20d4e3ba28dce75d969d2aea9f42c8dfeb76714bd44b01add642cbf2"
+    },
+    {
+      "bytes": 4367,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/split_manifest.json",
+      "role": "frozen_reference_benchmark_file",
+      "sha256": "82652b9915f7057a93bc296f1818e45277b3e0295d04f136bc7738b885df7dc1"
+    },
+    {
+      "bytes": 2845,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/source_and_license.json",
+      "role": "frozen_reference_benchmark_file",
+      "sha256": "58e3a28b1714c9ecc229471893c6145beb87023eea3614e337bd22dc9010aac8"
+    },
+    {
+      "bytes": 21605,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/external/source_manifest.json",
+      "role": "frozen_reference_benchmark_file",
+      "sha256": "2ae264b61f87f5c966acf128d9b1fbcf803bf09389c975caf0dc8055a4c36bcb"
+    }
+  ],
+  "summary": {
+    "benchmark_external_binding_count": 13,
+    "benchmark_file_count": 500,
+    "benchmark_freeze_valid": true,
+    "component_count": 12,
+    "external_exposure_allowed_component_count": 0,
+    "external_registry_source_count": 17,
+    "governance_bundle_valid": true,
+    "governance_group_leakage_count": 0,
+    "governance_sample_count": 204,
+    "historical_round2_holdout_reused": false,
+    "internal_production_allowed_component_count": 0,
+    "internal_research_allowed_component_count": 0,
+    "local_audit_only_component_count": 5,
+    "pending_component_count": 7,
+    "permission_component_count": 12,
+    "permission_local_audit_only_component_count": 5,
+    "permission_pending_component_count": 7,
+    "permission_source_count": 17,
+    "reviewed_component_count": 5,
+    "reviewed_external_source_count": 3
+  },
+  "unresolved_items": [
+    "Component-level internal research, production, and external-exposure approvals remain absent; approvals are fail-closed.",
+    "7 external asset components remain pending review and are not eligible for training, evaluation, production, or exposure.",
+    "Starrydata2 CSV/numeric records do not establish paper-image or image-level human truth; JARVIS component rights remain isolated.",
+    "The independent-reference benchmark has no materialized real-world consistency layer and G7 remains open.",
+    "No new external data, model weights, training run, live service, or formal release manifest was created in Phase 3.",
+    "Phase 3 verifies existing frozen artifacts only; it does not create a new dataset version or authorize model promotion."
+  ]
+}

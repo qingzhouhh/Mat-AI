@@ -1,0 +1,292 @@
+{
+  "schema_version": "materials-agent/evaluation-protocol/v1",
+  "report_schema_version": "materials-agent/evaluation-report/v1",
+  "description": "Versioned contract for model, rule and end-to-end evaluation reports.",
+  "allowed_dataset_splits": [
+    "train",
+    "validation",
+    "holdout",
+    "diagnostic"
+  ],
+  "allowed_coordinate_spaces": [
+    "pixel",
+    "normalized_manual",
+    "x_real_y_pixel",
+    "real",
+    "x_real_y_real",
+    "not_applicable"
+  ],
+  "allowed_modes": [
+    "oracle_k",
+    "auto_k",
+    "not_applicable"
+  ],
+  "allowed_scales": [
+    "native",
+    "range_aligned",
+    "fixed",
+    "mixed",
+    "not_applicable"
+  ],
+  "allowed_cache_policies": [
+    "cold",
+    "warm",
+    "isolated",
+    "not_applicable"
+  ],
+  "holdout_rule": {
+    "requires_locked_flag": true,
+    "requires_manifest_sha256": true,
+    "forbids_tuning": true
+  },
+  "tasks": {
+    "foreground": {
+      "required_metrics": [
+        "iou",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "metric_ranges": {
+        "iou": {"min": 0.0, "max": 1.0},
+        "precision": {"min": 0.0, "max": 1.0},
+        "recall": {"min": 0.0, "max": 1.0},
+        "f1": {"min": 0.0, "max": 1.0},
+        "background_false_positive": {"min": 0.0, "max": 1.0},
+        "thin_line_recall": {"min": 0.0, "max": 1.0},
+        "macro_iou": {"min": 0.0, "max": 1.0},
+        "macro_precision": {"min": 0.0, "max": 1.0},
+        "macro_recall": {"min": 0.0, "max": 1.0},
+        "macro_f1": {"min": 0.0, "max": 1.0},
+        "macro_background_false_positive": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "embedding_centerline": {
+      "required_metrics": [
+        "embedding_lr05",
+        "embedding_lr06",
+        "embedding_lr07",
+        "centerline_f1",
+        "instance_purity"
+      ],
+      "metric_ranges": {
+        "embedding_lr05": {"min": 0.0, "max": 1.0},
+        "embedding_lr06": {"min": 0.0, "max": 1.0},
+        "embedding_lr07": {"min": 0.0, "max": 1.0},
+        "instance_purity": {"min": 0.0, "max": 1.0},
+        "instance_pixel_coverage": {"min": 0.0, "max": 1.0},
+        "mean_matched_iou": {"min": 0.0, "max": 1.0},
+        "centerline_f1": {"min": 0.0, "max": 1.0},
+        "centerline_precision": {"min": 0.0, "max": 1.0},
+        "centerline_recall": {"min": 0.0, "max": 1.0},
+        "centerline_chamfer_px": {"min": 0.0},
+        "foreground_iou": {"min": 0.0, "max": 1.0},
+        "foreground_recall": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "curve_structure": {
+      "required_metrics": [
+        "panel_lr05",
+        "panel_lr06",
+        "panel_lr07",
+        "curve_weighted_lr05",
+        "curve_weighted_lr06",
+        "curve_weighted_lr07",
+        "mean_matched_iou"
+      ],
+      "metric_ranges": {
+        "panel_lr05": {"min": 0.0, "max": 1.0},
+        "panel_lr06": {"min": 0.0, "max": 1.0},
+        "panel_lr07": {"min": 0.0, "max": 1.0},
+        "curve_weighted_lr05": {"min": 0.0, "max": 1.0},
+        "curve_weighted_lr06": {"min": 0.0, "max": 1.0},
+        "curve_weighted_lr07": {"min": 0.0, "max": 1.0},
+        "mean_matched_iou": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "curve_count": {
+      "required_metrics": [
+        "exact_k_rate",
+        "mean_abs_error"
+      ],
+      "metric_ranges": {
+        "exact_k_rate": {"min": 0.0, "max": 1.0},
+        "mean_abs_error": {"min": 0.0},
+        "within_1_rate": {"min": 0.0, "max": 1.0},
+        "abstention_rate": {"min": 0.0, "max": 1.0},
+        "coverage_rate": {"min": 0.0, "max": 1.0},
+        "observed_exact_k_rate": {"min": 0.0, "max": 1.0},
+        "over_prediction_rate": {"min": 0.0, "max": 1.0},
+        "under_prediction_rate": {"min": 0.0, "max": 1.0},
+        "ece": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "curve_connection": {
+      "required_metrics": [
+        "accuracy",
+        "roc_auc",
+        "average_precision"
+      ],
+      "metric_ranges": {
+        "accuracy": {"min": 0.0, "max": 1.0},
+        "roc_auc": {"min": 0.0, "max": 1.0},
+        "average_precision": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "curve_tracking": {
+      "required_metrics": [
+        "curve_lr05",
+        "curve_lr06",
+        "curve_lr07",
+        "pair_roc_auc",
+        "pair_average_precision",
+        "false_merge_rate",
+        "false_split_rate"
+      ],
+      "metric_ranges": {
+        "curve_lr05": {"min": 0.0, "max": 1.0},
+        "curve_lr06": {"min": 0.0, "max": 1.0},
+        "curve_lr07": {"min": 0.0, "max": 1.0},
+        "pair_roc_auc": {"min": 0.0, "max": 1.0},
+        "pair_average_precision": {"min": 0.0, "max": 1.0},
+        "pair_accuracy": {"min": 0.0, "max": 1.0},
+        "mean_matched_iou": {"min": 0.0, "max": 1.0},
+        "pair_samples": {"min": 0.0},
+        "false_merge_rate": {"min": 0.0, "max": 1.0},
+        "false_split_rate": {"min": 0.0, "max": 1.0},
+        "track_continuity": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "ocr": {
+      "required_metrics": [
+        "cer",
+        "wer"
+      ],
+      "metric_ranges": {
+        "cer": {"min": 0.0},
+        "wer": {"min": 0.0},
+        "field_exact_match": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "axis_calibration": {
+      "required_metrics": [
+        "axis_detection_f1",
+        "tick_detection_f1"
+      ],
+      "metric_ranges": {
+        "axis_detection_precision": {"min": 0.0, "max": 1.0},
+        "axis_detection_recall": {"min": 0.0, "max": 1.0},
+        "axis_detection_f1": {"min": 0.0, "max": 1.0},
+        "x_axis_detection_f1": {"min": 0.0, "max": 1.0},
+        "y_axis_detection_f1": {"min": 0.0, "max": 1.0},
+        "axis_span_iou_mean": {"min": 0.0, "max": 1.0},
+        "axis_position_error_norm_mean": {"min": 0.0},
+        "tick_detection_precision": {"min": 0.0, "max": 1.0},
+        "tick_detection_recall": {"min": 0.0, "max": 1.0},
+        "tick_detection_f1": {"min": 0.0, "max": 1.0},
+        "tick_detection_strict_f1": {"min": 0.0, "max": 1.0},
+        "tick_detection_complete_f1": {"min": 0.0, "max": 1.0},
+        "tick_unannotated_prediction_rate": {"min": 0.0, "max": 1.0},
+        "tick_truth_coverage": {"min": 0.0, "max": 1.0},
+        "x_tick_truth_coverage": {"min": 0.0, "max": 1.0},
+        "y_tick_truth_coverage": {"min": 0.0, "max": 1.0},
+        "x_tick_detection_precision": {"min": 0.0, "max": 1.0},
+        "x_tick_detection_recall": {"min": 0.0, "max": 1.0},
+        "x_tick_detection_f1": {"min": 0.0, "max": 1.0},
+        "y_tick_detection_precision": {"min": 0.0, "max": 1.0},
+        "y_tick_detection_recall": {"min": 0.0, "max": 1.0},
+        "y_tick_detection_f1": {"min": 0.0, "max": 1.0},
+        "plot_box_iou": {"min": 0.0, "max": 1.0},
+        "plot_box_iou_median": {"min": 0.0, "max": 1.0},
+        "plot_box_iou_at_0_5_rate": {"min": 0.0, "max": 1.0},
+        "plot_box_iou_at_0_75_rate": {"min": 0.0, "max": 1.0},
+        "axis_truth_count": {"min": 0.0},
+        "axis_prediction_count": {"min": 0.0},
+        "tick_axis_evaluated_count": {"min": 0.0},
+        "tick_truth_count": {"min": 0.0},
+        "tick_prediction_count": {"min": 0.0}
+      }
+    },
+    "coordinate_calibration": {
+      "required_metrics": [
+        "x_axis_calibrated_rate",
+        "x_tick_error_mean_norm",
+        "x_tick_error_median_norm"
+      ],
+      "metric_ranges": {
+        "x_axis_calibrated_rate": {"min": 0.0, "max": 1.0},
+        "x_tick_error_mean_norm": {"min": 0.0},
+        "x_tick_error_median_norm": {"min": 0.0},
+        "x_tick_error_rmse_norm": {"min": 0.0},
+        "x_tick_error_p90_norm": {"min": 0.0},
+        "x_tick_error_mean": {"min": 0.0},
+        "x_mapping_evaluated_axes": {"min": 0.0},
+        "x_tick_error_evaluated_count": {"min": 0.0},
+        "y_axis_calibrated_rate": {"min": 0.0, "max": 1.0},
+        "y_tick_error_mean_norm": {"min": 0.0},
+        "y_tick_error_median_norm": {"min": 0.0},
+        "y_tick_error_rmse_norm": {"min": 0.0},
+        "y_tick_error_p90_norm": {"min": 0.0},
+        "y_tick_error_mean": {"min": 0.0},
+        "y_mapping_evaluated_axes": {"min": 0.0},
+        "y_tick_error_evaluated_count": {"min": 0.0}
+      }
+    },
+    "evidence_fusion": {
+      "required_metrics": [
+        "top1_accuracy",
+        "ndcg",
+        "curve_lr05",
+        "curve_lr06",
+        "curve_lr07",
+        "review_rate"
+      ],
+      "metric_ranges": {
+        "top1_accuracy": {"min": 0.0, "max": 1.0},
+        "ndcg": {"min": 0.0, "max": 1.0},
+        "curve_lr05": {"min": 0.0, "max": 1.0},
+        "curve_lr06": {"min": 0.0, "max": 1.0},
+        "curve_lr07": {"min": 0.0, "max": 1.0},
+        "ece": {"min": 0.0, "max": 1.0},
+        "review_rate": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "legend_binding": {
+      "required_metrics": [
+        "binding_coverage",
+        "binding_accuracy"
+      ],
+      "metric_ranges": {
+        "binding_coverage": {"min": 0.0, "max": 1.0},
+        "binding_accuracy": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "material_property": {
+      "required_metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ],
+      "metric_ranges": {
+        "mae": {"min": 0.0},
+        "rmse": {"min": 0.0},
+        "r2": {"max": 1.0}
+      },
+      "requires_metric_unit": true
+    },
+    "pipeline": {
+      "required_metrics": [
+        "success_rate",
+        "fallback_rate",
+        "review_required_rate",
+        "abstain_rate"
+      ],
+      "metric_ranges": {
+        "success_rate": {"min": 0.0, "max": 1.0},
+        "fallback_rate": {"min": 0.0, "max": 1.0},
+        "review_required_rate": {"min": 0.0, "max": 1.0},
+        "abstain_rate": {"min": 0.0, "max": 1.0}
+      }
+    }
+  }
+}

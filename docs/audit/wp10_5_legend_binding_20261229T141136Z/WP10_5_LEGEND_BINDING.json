@@ -1,0 +1,413 @@
+{
+  "boundary": {
+    "dependency_install_executed": false,
+    "external_download_executed": false,
+    "formal_release": false,
+    "git_write_operations": false,
+    "historical_round2_holdout_reused": false,
+    "historical_stage4_holdout_reused": false,
+    "human_gold_accuracy_claimed": false,
+    "legend_localization_evaluated": false,
+    "legend_text_ocr_evaluated": false,
+    "marker_recognition_evaluated": false,
+    "model_weights_modified": false,
+    "production_configuration_modified": false,
+    "production_service_modified": false,
+    "real_paper_accuracy_claimed": false,
+    "synthetic_scope": "deterministic_generator_supplied_box_domain_only",
+    "training_executed": false
+  },
+  "conclusion": {
+    "candidate_status": "synthetic_domain_candidate_pending_human_review",
+    "selected_candidate_id": "guarded_multi_evidence_v1",
+    "summary": "保留 guarded_multi_evidence_v1 作为合成域待复核候选；真实论文标签仍缺失，不能晋级或发布。"
+  },
+  "confirmatory_check": {
+    "checks": {
+      "all_proposals_require_review": true,
+      "candidate_agreement_not_below_baseline": true,
+      "panel_leakage_zero": true,
+      "proposal_coverage_within_floor": true,
+      "style_mismatch_proposals_within_limit": true,
+      "unsupported_binding_rate_within_limit": true
+    },
+    "failures": [],
+    "passed": true,
+    "selection_on_this_split_allowed": false
+  },
+  "content_digest": "4d670674922323c08937481d101eebaa14191898b0279461b13eb96c8c92a579",
+  "controls": {
+    "all_passed": true,
+    "control_count": 6,
+    "passed_control_count": 6
+  },
+  "generated_at": "2026-12-29T14:11:37+00:00",
+  "governance_gap": {
+    "blocking_reason": "The governed stage4-v1 manifests contain zero legend binding labels; synthetic mapping is evaluation-relevant only and cannot replace real-paper truth.",
+    "curve_count": 455,
+    "curve_counts_by_split": {
+      "holdout": 203,
+      "train": 198,
+      "val": 54
+    },
+    "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+    "dataset_path": "data/governance/matcurvs_l1_stage4_v1",
+    "dataset_version": "stage4-v1",
+    "governed_accuracy_reportable": false,
+    "holdout_evaluated": false,
+    "holdout_locked": true,
+    "label_origin_counts": {
+      "human_manual": 204
+    },
+    "legend_label_count": 0,
+    "legend_label_count_by_split": {},
+    "legend_payload_count": 0,
+    "legend_task_label_count": 0,
+    "readiness": "requires_supervised_legend_truth",
+    "sample_count": 204,
+    "sample_counts_by_split": {
+      "holdout": 90,
+      "train": 91,
+      "val": 23
+    }
+  },
+  "independent_reference_validation": {
+    "freeze_validation": {
+      "checked_files": 500,
+      "errors": [],
+      "freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+      "historical_holdout_reused": false,
+      "ok": true
+    }
+  },
+  "schema_version": "mat-ai/wp10.5-legend-binding/v1",
+  "scope": {
+    "chart_type_policy": {
+      "enabled_chart_types": [
+        "functional_line_chart"
+      ],
+      "known_disabled_chart_types": [
+        "anomalous_chart",
+        "eis_nyquist",
+        "galvanostatic_curve",
+        "raman_spectrum",
+        "xps_spectrum",
+        "xrd_pattern"
+      ],
+      "reason": "Legend-binding proposals are enabled only for explicitly scoped functional line charts. Anomalous, non-chart, and unknown inputs must abstain.",
+      "synthetic_scenario_chart_types": {
+        "anomalous_chart": "anomalous_chart",
+        "dense_legend": "functional_line_chart",
+        "long_occlusion": "functional_line_chart",
+        "multi_panel": "functional_line_chart",
+        "noisy_crowded": "functional_line_chart",
+        "short_breaks": "functional_line_chart"
+      },
+      "unknown_behavior": "abstain"
+    },
+    "claim_boundaries": {
+      "human_gold_accuracy_claimed": false,
+      "legend_localization_accuracy_claimed": false,
+      "marker_recognition_accuracy_claimed": false,
+      "model_promotion_allowed": false,
+      "model_training_allowed": false,
+      "ocr_accuracy_claimed": false,
+      "real_paper_accuracy_claimed": false,
+      "release_ready": false,
+      "wp10_6_started": false
+    },
+    "evaluation_unit": "legend_entry",
+    "not_evaluated_in_this_stage": [
+      "legend_localization_from_full_image",
+      "legend_text_ocr",
+      "curve_instance_detection",
+      "marker_recognition",
+      "real_paper_generalization"
+    ],
+    "oracle_inputs": [
+      "legend_panel_id",
+      "legend_box",
+      "swatch_box",
+      "curve_instance_panel_id",
+      "curve_instance_mask",
+      "curve_instance_centerline"
+    ]
+  },
+  "sources": [
+    {
+      "path": "configs/model_optimization/legend_binding_v1.json",
+      "role": "experiment_contract",
+      "sha256": "0aa937bea2eede73308875ff57dbec191bf2bb806d63add84edcc3f9854ed9fc"
+    },
+    {
+      "path": "configs/scientific_validation/annotation_protocol.v1.json",
+      "role": "pinned_source",
+      "sha256": "00c9edb49faee855e54545abddfb4642351eba9a1a6a98b2c045c92b61f1f529"
+    },
+    {
+      "path": "configs/scientific_validation/legend_binding_annotation.v1.json",
+      "role": "experiment_contract",
+      "sha256": "919e9e1951c898f07a2e43f4a51ce09c384ca841660781975b83e8ff267f5436"
+    },
+    {
+      "path": "configs/scientific_validation/metrics.v1.json",
+      "role": "pinned_source",
+      "sha256": "dbf58b85414f5706bdf2152a13190e36c31cd5fdf5d0993c08bf361a5063fc62"
+    },
+    {
+      "path": "configs/scientific_validation/reference_benchmark_metrics.v1.json",
+      "role": "pinned_source",
+      "sha256": "1df50f67be9200db4786f5da46c822b2b48d7969692e19b6e1b7ffc6b996ebdd"
+    },
+    {
+      "path": "configs/scientific_validation/reference_synthetic_sample.schema.v1.json",
+      "role": "pinned_source",
+      "sha256": "39478f49290a39e069d76051fa9601efb835f82a584258af2a7751d736edcfdd"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/freeze.json",
+      "role": "pinned_source",
+      "sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/synthetic/manifest.json",
+      "role": "pinned_source",
+      "sha256": "6e243ef8d9021b8177163d406056a39b78f9c74be6866c4a431f88d289197dd9"
+    },
+    {
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "role": "pinned_source",
+      "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29"
+    },
+    {
+      "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+      "role": "pinned_source",
+      "sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea"
+    },
+    {
+      "path": "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+      "role": "pinned_source",
+      "sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9"
+    },
+    {
+      "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+      "role": "pinned_source",
+      "sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6"
+    },
+    {
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+      "role": "historical_context_reference",
+      "sha256": "1cc19f65d4603879ce90fac364f87bfbeb12d366a89d2a1ef84bfc1015621ea6"
+    },
+    {
+      "path": "docs/audit/wp10_2_optimization_priority_20261229T122322Z/WP10_2_OPTIMIZATION_PRIORITY.json",
+      "role": "historical_context_reference",
+      "sha256": "a6e8f74e22e2abbe3c7ff1f1e00cda2cc631c4d7179663f855b4a8be02e88a62"
+    },
+    {
+      "path": "docs/audit/wp10_4_curve_count_tracking_20261229T135846Z/WP10_4_CURVE_COUNT_TRACKING.json",
+      "role": "historical_context_reference",
+      "sha256": "7ec62ac6e78b5ed5e5519ff583544fd6f9a79e24ea8d92ea261bbb55b23ad944"
+    },
+    {
+      "path": "mat-ai-change-codex-wp8-wp12.md",
+      "role": "historical_context_reference",
+      "sha256": "9b1156620d25c247b31573f87ea41af1720079afda2a9872e90df86c29f0263e"
+    },
+    {
+      "path": "matcurvs_patch/data_governance/synthetic.py",
+      "role": "pinned_source",
+      "sha256": "a6e47471bae665ecc972cafcefccab4eff03a74618bf500250133474443ed1eb"
+    },
+    {
+      "path": "matcurvs_patch/model_optimization/metrics.py",
+      "role": "pinned_source",
+      "sha256": "ccf5965d0c90e9688c85603efd31a6b8655a65ce7d39b55bd918f5ee643f7fae"
+    }
+  ],
+  "stage": "WP10.5",
+  "status": "experiment_complete",
+  "synthetic_test": {
+    "baseline_candidate_id": "legacy_color_only_global",
+    "candidates": {
+      "guarded_multi_evidence_v1": {
+        "abstention_count": 6,
+        "abstention_rate": 0.333333,
+        "binding_accuracy": null,
+        "binding_accuracy_null_reason": "No human-confirmed binding is emitted; synthetic candidates remain proposals and are reported as candidate proposal agreement only.",
+        "candidate_proposal_agreement": 1.0,
+        "claim_scope": "deterministic_generator_domain_candidate_agreement_not_human_gold",
+        "confirmed_binding_accuracy": null,
+        "correct_proposal_count": 12,
+        "denominator_total": 18,
+        "human_review_count": 12,
+        "human_review_rate": 0.666667,
+        "latency_ms": {
+          "p50": 0.027343,
+          "p95": 0.037019
+        },
+        "method": "guarded_multi_evidence",
+        "panel_leakage_count": 0,
+        "proposal_count": 12,
+        "proposal_coverage": 0.666667,
+        "reported_binding_accuracy": null,
+        "reported_binding_count": 0,
+        "style_mismatch_proposal_count": 0,
+        "supported_reported_binding_count": 0,
+        "unreviewed_proposal_count": 0,
+        "unsupported_binding_count": 0,
+        "unsupported_binding_rate": null,
+        "wrong_proposal_count": 0
+      },
+      "legacy_color_only_global": {
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "binding_accuracy": null,
+        "binding_accuracy_null_reason": "No human-confirmed binding is emitted; synthetic candidates remain proposals and are reported as candidate proposal agreement only.",
+        "candidate_proposal_agreement": 1.0,
+        "claim_scope": "deterministic_generator_domain_candidate_agreement_not_human_gold",
+        "confirmed_binding_accuracy": null,
+        "correct_proposal_count": 18,
+        "denominator_total": 18,
+        "human_review_count": 0,
+        "human_review_rate": 0.0,
+        "latency_ms": {
+          "p50": 0.037495,
+          "p95": 0.048681
+        },
+        "method": "legacy_color_only_global",
+        "panel_leakage_count": 0,
+        "proposal_count": 18,
+        "proposal_coverage": 1.0,
+        "reported_binding_accuracy": 1.0,
+        "reported_binding_count": 18,
+        "style_mismatch_proposal_count": 0,
+        "supported_reported_binding_count": 0,
+        "unreviewed_proposal_count": 18,
+        "unsupported_binding_count": 18,
+        "unsupported_binding_rate": 1.0,
+        "wrong_proposal_count": 0
+      }
+    },
+    "dataset": {
+      "benchmark_id": "wp9-independent-reference-v1",
+      "claim_scope": "deterministic_generator_domain_candidate_agreement_only",
+      "curves": 18,
+      "legend_entries": 18,
+      "oracle_input_scope": [
+        "legend_box",
+        "swatch_box",
+        "legend_panel_id",
+        "curve_instance_mask",
+        "curve_centerline",
+        "curve_panel_id"
+      ],
+      "samples": 6,
+      "scenarios": {
+        "anomalous_chart": 3,
+        "multi_panel": 3
+      },
+      "split": "test"
+    },
+    "guarded_candidate_id": "guarded_multi_evidence_v1"
+  },
+  "synthetic_validation": {
+    "baseline_candidate_id": "legacy_color_only_global",
+    "candidates": {
+      "guarded_multi_evidence_v1": {
+        "abstention_count": 11,
+        "abstention_rate": 0.177419,
+        "binding_accuracy": null,
+        "binding_accuracy_null_reason": "No human-confirmed binding is emitted; synthetic candidates remain proposals and are reported as candidate proposal agreement only.",
+        "candidate_proposal_agreement": 1.0,
+        "claim_scope": "deterministic_generator_domain_candidate_agreement_not_human_gold",
+        "confirmed_binding_accuracy": null,
+        "correct_proposal_count": 51,
+        "denominator_total": 62,
+        "human_review_count": 51,
+        "human_review_rate": 0.822581,
+        "latency_ms": {
+          "p50": 0.052128,
+          "p95": 0.073708
+        },
+        "method": "guarded_multi_evidence",
+        "panel_leakage_count": 0,
+        "proposal_count": 51,
+        "proposal_coverage": 0.822581,
+        "reported_binding_accuracy": null,
+        "reported_binding_count": 0,
+        "style_mismatch_proposal_count": 0,
+        "supported_reported_binding_count": 0,
+        "unreviewed_proposal_count": 0,
+        "unsupported_binding_count": 0,
+        "unsupported_binding_rate": null,
+        "wrong_proposal_count": 0
+      },
+      "legacy_color_only_global": {
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "binding_accuracy": null,
+        "binding_accuracy_null_reason": "No human-confirmed binding is emitted; synthetic candidates remain proposals and are reported as candidate proposal agreement only.",
+        "candidate_proposal_agreement": 0.919355,
+        "claim_scope": "deterministic_generator_domain_candidate_agreement_not_human_gold",
+        "confirmed_binding_accuracy": null,
+        "correct_proposal_count": 57,
+        "denominator_total": 62,
+        "human_review_count": 0,
+        "human_review_rate": 0.0,
+        "latency_ms": {
+          "p50": 0.054569,
+          "p95": 0.07316
+        },
+        "method": "legacy_color_only_global",
+        "panel_leakage_count": 0,
+        "proposal_count": 62,
+        "proposal_coverage": 1.0,
+        "reported_binding_accuracy": 0.919355,
+        "reported_binding_count": 62,
+        "style_mismatch_proposal_count": 0,
+        "supported_reported_binding_count": 0,
+        "unreviewed_proposal_count": 62,
+        "unsupported_binding_count": 62,
+        "unsupported_binding_rate": 1.0,
+        "wrong_proposal_count": 5
+      }
+    },
+    "dataset": {
+      "benchmark_id": "wp9-independent-reference-v1",
+      "claim_scope": "deterministic_generator_domain_candidate_agreement_only",
+      "curves": 62,
+      "legend_entries": 62,
+      "oracle_input_scope": [
+        "legend_box",
+        "swatch_box",
+        "legend_panel_id",
+        "curve_instance_mask",
+        "curve_centerline",
+        "curve_panel_id"
+      ],
+      "samples": 12,
+      "scenarios": {
+        "dense_legend": 3,
+        "long_occlusion": 3,
+        "noisy_crowded": 3,
+        "short_breaks": 3
+      },
+      "split": "validation"
+    },
+    "guarded_candidate_id": "guarded_multi_evidence_v1"
+  },
+  "validation_gate": {
+    "checks": {
+      "all_proposals_require_review": true,
+      "candidate_agreement_not_below_baseline": true,
+      "panel_leakage_zero": true,
+      "proposal_coverage_within_floor": true,
+      "style_mismatch_proposals_within_limit": true,
+      "unsupported_binding_rate_within_limit": true
+    },
+    "failures": [],
+    "passed": true,
+    "selection_on_this_split_allowed": false
+  }
+}

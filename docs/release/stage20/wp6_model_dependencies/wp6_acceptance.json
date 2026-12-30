@@ -1,0 +1,129 @@
+{
+  "artifacts": {
+    "acceptance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_acceptance.json"
+    },
+    "model_inventory": {
+      "path": "docs/release/stage20/model_asset_inventory.json",
+      "sha256": "37db7875e24ce85bf50f488adc7000ceaff1ffa1ef8c09189eeeb37f2ebebca8"
+    },
+    "model_markdown": {
+      "path": "docs/release/stage20/MODEL_ASSET_AUDIT.md",
+      "sha256": "71e212ae08d0116111d2d0289aba0f4a6dc70ef3bf3a889cf79ef0ae887217ee"
+    },
+    "runtime_inventory": {
+      "path": "docs/release/stage20/runtime_dependency_inventory.json",
+      "sha256": "cc8acb16e2074f744552e41c0fcd62db5a38fea1a976eff10ea73768b5213a80"
+    },
+    "runtime_markdown": {
+      "path": "docs/release/stage20/RUNTIME_DEPENDENCY_AUDIT.md",
+      "sha256": "cd55e5797e3ddeb340784cf32bb5f28b430bf3b7f665c1d61256347a1fa850ce"
+    },
+    "wp6_1": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+      "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+    },
+    "wp6_2": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_2_runtime_dependency_audit.json",
+      "sha256": "57c58f403d67a7dac963c1883181515038703c8d4fd206ad7765c2650dc4a38d"
+    }
+  },
+  "blockers": [
+    "chat-qwen3-14b-q4-k-m:resolved_outside_project_root",
+    "chat-qwen3-14b-q4-k-m:license_review_required",
+    "vision-qwen3-vl-4b:resolved_outside_project_root",
+    "vision-qwen3-vl-4b:manifest_directory_sha256_missing",
+    "vision-qwen3-vl-4b:license_review_required",
+    "vision-qwen2-5-vl-7b:resolved_outside_project_root",
+    "vision-qwen2-5-vl-7b:manifest_directory_sha256_missing",
+    "vision-qwen2-5-vl-7b:license_review_required",
+    "rag-qwen3-embedding-0-6b:missing",
+    "rag-qwen3-embedding-0-6b:license_review_required",
+    "rag-bge-reranker-v2-m3:missing",
+    "rag-bge-reranker-v2-m3:license_review_required",
+    "matcurvs-axis-yolo:resolved_outside_project_root",
+    "matcurvs-axis-yolo:license_review_required",
+    "matcurvs-legend-yolo:resolved_outside_project_root",
+    "matcurvs-legend-yolo:license_review_required",
+    "project-foreground-hybrid:fallback_path_used",
+    "project-foreground-hybrid:license_review_required",
+    "project-instance-router:fallback_path_used",
+    "project-instance-router:license_review_required",
+    "evidence-fusion-ranker-v3:license_review_required",
+    "curve-connection-scorer-v1:license_review_required",
+    "band-gap-rf-model:resolved_outside_project_root",
+    "band-gap-rf-model:license_review_required",
+    "band-gap-rf-metadata:resolved_outside_project_root",
+    "band-gap-rf-metadata:license_review_required",
+    "official-matcurvs-foreground:not_bundled_in_public_repository",
+    "official-matcurvs-subfigure:not_bundled_in_public_repository",
+    "paddleocr-pp-lcnet-x1-0-textline-ori:runtime_cache_asset_not_registered_in_manifest",
+    "paddleocr-pp-lcnet-x1-0-textline-ori:license_not_recorded_for_runtime_cache_asset",
+    "paddleocr-pp-ocrv5-server-det:runtime_cache_asset_not_registered_in_manifest",
+    "paddleocr-pp-ocrv5-server-det:license_not_recorded_for_runtime_cache_asset",
+    "paddleocr-pp-ocrv5-server-rec:runtime_cache_asset_not_registered_in_manifest",
+    "paddleocr-pp-ocrv5-server-rec:license_not_recorded_for_runtime_cache_asset",
+    "stage20:model_asset_manifest_release_incompatible",
+    "stage20:model_inference_evidence_not_release_bound",
+    "dependency_lockfile_missing",
+    "requirements_not_exact_pinned",
+    "python_interpreter_outside_project_environment",
+    "project_local_venv_missing",
+    "runtime_imports_transitive_undeclared:anyio",
+    "runtime_imports_undeclared:jsonschema",
+    "runtime_imports_undeclared:polars",
+    "runtime_imports_transitive_undeclared:starlette",
+    "runtime_imports_undeclared:ultralytics",
+    "local_source_dependency_not_pinned:matdeplot",
+    "implicit_runtime_requirement_undeclared:accelerate",
+    "runtime_component_not_reproducibly_pinned:llama-server",
+    "runtime_component_not_reproducibly_pinned:paddleocr",
+    "runtime_component_not_reproducibly_pinned:plottracer",
+    "runtime_component_not_reproducibly_pinned:matcurvs-source"
+  ],
+  "checks": {
+    "all_existing_weights_fingerprinted": true,
+    "all_manifest_assets_accounted": true,
+    "capability_classes_distinguished": true,
+    "dependency_lock_status_reported": true,
+    "license_status_not_overstated": true,
+    "missing_models_explicit": true,
+    "model_files_not_modified": true,
+    "no_downloads_or_training": true,
+    "no_fabricated_weight_paths": true,
+    "not_bundled_assets_not_claimed": true,
+    "production_state_not_modified": true,
+    "release_ready_remains_false": true,
+    "requirements_parsed": true,
+    "runtime_components_audited": true,
+    "runtime_environment_captured": true,
+    "wp6_1_audit_complete": true,
+    "wp6_2_audit_complete": true
+  },
+  "dependency_reproducibility_ready": false,
+  "downloads_performed": false,
+  "failed_checks": [],
+  "generated_at": "2026-12-28T10:31:30+00:00",
+  "model_files_modified": false,
+  "monitored_inputs_unchanged": true,
+  "ok": true,
+  "production_state_modified": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6-acceptance/v1",
+  "status": "wp6_audit_complete_release_blocked",
+  "summary": {
+    "content_fingerprint_count": 11,
+    "dependency_lock_present": false,
+    "existing_manifest_asset_count": 11,
+    "manifest_asset_count": 13,
+    "missing_manifest_asset_count": 2,
+    "not_bundled_asset_count": 2,
+    "runtime_cached_weight_asset_count": 3,
+    "undeclared_runtime_import_count": 5
+  },
+  "training_started": false,
+  "user_review_required": true,
+  "wp6_1_model_asset_audit_complete": true,
+  "wp6_2_runtime_dependency_audit_complete": true,
+  "wp6_audit_complete": true
+}

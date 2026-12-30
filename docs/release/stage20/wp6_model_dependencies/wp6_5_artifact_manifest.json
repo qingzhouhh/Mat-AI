@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "acceptance": {
+      "bytes": 5553,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_acceptance.json",
+      "sha256": "c1143445a98ee6e31182a9d6ad42d8d6ae81046a94007928d7f94c60ff2e856b"
+    },
+    "asset_binding_preflight": {
+      "bytes": 10312,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_asset_binding_preflight.json",
+      "sha256": "dbe5b6fe6e54328eed05a272815465bda2ede00db974d3d32b1fe37e39e798ef"
+    },
+    "asset_binding_preflight_markdown": {
+      "bytes": 1799,
+      "exists": true,
+      "path": "docs/release/stage20/WP6_5_ASSET_BINDING_PREFLIGHT.md",
+      "sha256": "90cf31ba3214f4e48025ac5f5311419f5757eca745fcb11fb6df5f4cdc2a2d5a"
+    },
+    "asset_governance_markdown": {
+      "bytes": 10297,
+      "exists": true,
+      "path": "docs/release/stage20/WP6_5_ASSET_GOVERNANCE_AUDIT.md",
+      "sha256": "2d70873c20c022cd17980652ec98366e99892c8859d47384363231140895e13d"
+    },
+    "blocker_matrix": {
+      "bytes": 20917,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json",
+      "sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f"
+    },
+    "candidate_binding": {
+      "bytes": 104729,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_binding.json",
+      "sha256": "1e09be0c3ea8516cfecfe1d6da2c11d841276a29908aae9a4738b4e89f28eabf"
+    },
+    "historical_evidence": {
+      "bytes": 30982,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_historical_evidence_binding.json",
+      "sha256": "927b8edaf9813a5abc12de9f7810f76b1735bba9895865f0094ddfc062b373f3"
+    },
+    "license_matrix": {
+      "bytes": 85056,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_license_permission_matrix.json",
+      "sha256": "15f49f5061be273898f052350526d82296885135bba8408adaceff4f334d5ca0"
+    },
+    "model_runtime_binding": {
+      "bytes": 22922,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_model_runtime_binding.json",
+      "sha256": "48497ac2967c5d46e6763bd8b0afc828bf5c715bc6050cfdb6cd68fcb7a96484"
+    },
+    "profile_delta": {
+      "bytes": 16835,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_profile_admission_delta.json",
+      "sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635"
+    },
+    "release_candidate_audit": {
+      "bytes": 6161,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_audit.json",
+      "sha256": "ce97889612bc386e799565b79057e9cc658058d18aaa2d6dda9f29554565e21b"
+    },
+    "unified_inventory": {
+      "bytes": 219836,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_unified_asset_inventory.json",
+      "sha256": "a0f24a58b2097368cc8394075fcdadd90ce1ff7b37b61f02ad248bb6099cd20b"
+    }
+  },
+  "audit_mode": "read_only_asset_governance",
+  "formal_release_manifest_created": false,
+  "generated_at": "2026-12-29T00:27:54+00:00",
+  "note": "This manifest cannot contain its own digest and is not a formal Release Manifest.",
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.5-artifact-manifest/v1"
+}

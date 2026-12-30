@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="${MATERIAL_AGENT_STACK_ROOT:-$SCRIPT_ROOT}"
 # 让 config.json 中的相对路径和 Worker/MCP 子进程始终以项目根目录为工作目录，
 # 这样从任意目录调用脚本或把仓库克隆到其他路径都能得到一致结果。
 cd "$ROOT"
@@ -18,9 +19,13 @@ case "$ACTION" in
   status|stop) require_runtime_deps=0 ;;
 esac
 PYTHON="$(mat_ai_resolve_python "$ROOT" "$require_runtime_deps")"
+RUNTIME_DIR="${MATERIAL_AGENT_RUNTIME_DIR:-$ROOT/data/runtime}"
+PID_DIR="${MATERIAL_AGENT_PID_DIR:-$RUNTIME_DIR/pids}"
+LOG_DIR="${MATERIAL_AGENT_LOG_DIR:-$ROOT/data/logs}"
+SOCKET_DIR="${MATERIAL_AGENT_SOCKET_DIR:-$RUNTIME_DIR}"
 if [[ "$require_runtime_deps" == "1" ]]; then
-  mkdir -p "$ROOT/data/runtime"
-  printf '%s\n' "$PYTHON" >"$ROOT/data/runtime/python.path"
+  mkdir -p "$RUNTIME_DIR" "$PID_DIR" "$LOG_DIR" "$SOCKET_DIR"
+  printf '%s\n' "$PYTHON" >"$RUNTIME_DIR/python.path"
 fi
 
 configured_matcurvs_python() {
@@ -50,21 +55,67 @@ configured_plottracer_python="$(configured_matcurvs_python plottracer_python 2>/
 if [[ -z "$configured_plottracer_python" ]]; then
   configured_plottracer_python="$(configured_matcurvs_python rapid_ocr_python 2>/dev/null || true)"
 fi
-PADDLE_PYTHON="${MATERIAL_AGENT_PADDLE_PYTHON:-${configured_paddle_python:-$ROOT/.venv-paddle/bin/python}}"
-PLOTTRACER_PYTHON="${MATERIAL_AGENT_PLOTTRACER_PYTHON:-${configured_plottracer_python:-$ROOT/.venv-plottracer/bin/python}}"
+PADDLE_PYTHON="$(mat_ai_resolve_paddle_python \
+  "$ROOT" "${MATERIAL_AGENT_PADDLE_PYTHON:-$configured_paddle_python}")"
+PLOTTRACER_PYTHON="$(mat_ai_resolve_plottracer_python \
+  "$ROOT" "${MATERIAL_AGENT_PLOTTRACER_PYTHON:-$configured_plottracer_python}")"
 PLOTTRACER_CPUS="${MATERIAL_AGENT_PLOTTRACER_CPUS:-0-3}"
 PLOTTRACER_THREADS="${MATERIAL_AGENT_PLOTTRACER_THREADS:-4}"
 CPU_THREADS="${MATERIAL_AGENT_CPU_THREADS:-8}"
-PID_DIR="$ROOT/data/runtime/pids"
-LOG_DIR="$ROOT/data/logs"
 WORKER_POLL_SECONDS="${MATERIAL_AGENT_WORKER_POLL_SECONDS:-0.1}"
-MODE_FILE="$ROOT/data/runtime/stack.mode"
+MODE_FILE="$RUNTIME_DIR/stack.mode"
 ENV_FILE="${MATERIAL_AGENT_ENV_FILE:-$ROOT/data/runtime/security.env}"
+AGENT_PORT="${MATERIAL_AGENT_AGENT_PORT:-8090}"
 PUBLIC_API_PORT="${MATERIAL_AGENT_PUBLIC_API_PORT:-8091}"
 ALLOW_DEGRADED_START="${MATERIAL_AGENT_ALLOW_DEGRADED:-0}"
+DISABLE_TUNNEL="${MATERIAL_AGENT_DISABLE_TUNNEL:-0}"
+SKIP_CHAT_MODEL="${MATERIAL_AGENT_SKIP_CHAT_MODEL:-0}"
+SKIP_AUX_SERVICES="${MATERIAL_AGENT_SKIP_AUX_SERVICES:-0}"
 export MATERIAL_AGENT_TOOL_TRANSPORT="${MATERIAL_AGENT_TOOL_TRANSPORT:-auto}"
 
-mkdir -p "$PID_DIR" "$LOG_DIR"
+mkdir -p "$RUNTIME_DIR" "$PID_DIR" "$LOG_DIR" "$SOCKET_DIR"
+
+mcp_port() {
+  local name="$1"
+  local default_port="$2"
+  local key="MATERIAL_AGENT_MCP_${name^^}_PORT"
+  key="${key//-/_}"
+  local configured="${!key:-}"
+  printf '%s\n' "${configured:-$default_port}"
+}
+
+runtime_mcp_ports_json() {
+  "$PYTHON" - "$(mcp_port literature 8106)" \
+    "$(mcp_port property 8107)" "$(mcp_port structure 8108)" \
+    "$(mcp_port materials-calc 8103)" "$(mcp_port matcurvs 8105)" \
+    "$(mcp_port document 8104)" "$(mcp_port eln 8109)" <<'PY'
+import json
+import sys
+
+names = (
+    "materials-literature",
+    "materials-property",
+    "materials-structure",
+    "materials-calc",
+    "matcurvs",
+    "materials-document",
+    "materials-eln",
+)
+print(json.dumps({name: int(port) for name, port in zip(names, sys.argv[1:])}))
+PY
+}
+
+MCP_PORTS_JSON="${MATERIAL_AGENT_MCP_PORTS_JSON:-$(runtime_mcp_ports_json)}"
+export MATERIAL_AGENT_MCP_PORTS_JSON="$MCP_PORTS_JSON"
+export MATERIAL_AGENT_RUNTIME_DIR="$RUNTIME_DIR"
+export MATERIAL_AGENT_PID_DIR="$PID_DIR"
+export MATERIAL_AGENT_LOG_DIR="$LOG_DIR"
+export MATERIAL_AGENT_SOCKET_DIR="$SOCKET_DIR"
+export MATERIAL_AGENT_AGENT_PORT="$AGENT_PORT"
+export MATERIAL_AGENT_PUBLIC_API_PORT="$PUBLIC_API_PORT"
+export MATERIAL_AGENT_OCR_SOCKET="${MATERIAL_AGENT_OCR_SOCKET:-$SOCKET_DIR/ocr-paddle.sock}"
+export MATERIAL_AGENT_PLOTTRACER_SOCKET="${MATERIAL_AGENT_PLOTTRACER_SOCKET:-$SOCKET_DIR/plottracer.sock}"
+export MATERIAL_AGENT_PADDLE_CACHE_HOME="${MATERIAL_AGENT_PADDLE_CACHE_HOME:-$ROOT/data/cache/paddlex}"
 
 normalize_mode() {
   local requested="${1:-local}"
@@ -155,7 +206,7 @@ configure_mode() {
 start_ocr_service() {
   local name="ocr-paddle"
   local pid_file="$PID_DIR/$name.pid"
-  local socket_path="$ROOT/data/runtime/ocr-paddle.sock"
+  local socket_path="$SOCKET_DIR/ocr-paddle.sock"
   local pid=""
   if [[ -f "$pid_file" ]]; then
     pid="$(cat "$pid_file")"
@@ -197,7 +248,7 @@ start_ocr_service() {
 start_plottracer_service() {
   local name="plottracer"
   local pid_file="$PID_DIR/$name.pid"
-  local socket_path="$ROOT/data/runtime/plottracer.sock"
+  local socket_path="$SOCKET_DIR/plottracer.sock"
   local pid=""
   if [[ -f "$pid_file" ]]; then
     pid="$(cat "$pid_file")"
@@ -251,7 +302,7 @@ discover_pid() {
   local pattern=""
   case "$name" in
     agent-api)
-      pattern="^${PYTHON} -m uvicorn agent\\.api:app .*--port 8090$"
+      pattern="^${PYTHON} -m uvicorn agent\\.api:app .*--port ${AGENT_PORT}$"
       ;;
     agent-api-public)
       pattern="^${PYTHON} -m uvicorn agent\\.api:app .*--port ${PUBLIC_API_PORT}$"
@@ -276,7 +327,15 @@ discover_pid() {
       ;;
   esac
   [[ -n "$pattern" ]] || return 0
-  pgrep -o -f "$pattern" 2>/dev/null || true
+  local pid resolved_cwd
+  while IFS= read -r pid; do
+    [[ -n "$pid" ]] || continue
+    resolved_cwd="$(readlink -f "/proc/$pid/cwd" 2>/dev/null || true)"
+    if [[ "$resolved_cwd" == "$ROOT" || "$resolved_cwd" == "$ROOT/"* ]]; then
+      printf '%s\n' "$pid"
+      return 0
+    fi
+  done < <(pgrep -f "$pattern" 2>/dev/null || true)
 }
 
 resolve_pid() {
@@ -393,6 +452,10 @@ start_llama_server() {
     printf '%-20s skipped (backend=%s)\n' "$name" "$backend"
     return 0
   fi
+  if [[ "$SKIP_CHAT_MODEL" == "1" ]]; then
+    printf '%-20s skipped (isolated deterministic profile)\n' "$name"
+    return 0
+  fi
   if llama_server_healthy; then
     local existing
     existing="$(resolve_pid "$name")"
@@ -470,7 +533,7 @@ print(str(data.get("gpu_integrity") or "not_checked"))
 wait_for_core_readiness() {
   local payload=""
   for _ in {1..60}; do
-    payload="$(curl -fsS --max-time 20 http://127.0.0.1:8090/ready 2>/dev/null || true)"
+    payload="$(curl -fsS --max-time 20 "http://127.0.0.1:${AGENT_PORT}/ready" 2>/dev/null || true)"
     [[ -n "$payload" ]] || {
       sleep 0.5
       continue
@@ -496,7 +559,7 @@ raise SystemExit(0 if data.get("core_ready") or data.get("ready") else 1)
 check_api_consistency() {
   local summary=""
   if summary="$("$PYTHON" "$ROOT/scripts/check_api_consistency.py" \
-    --local-url "http://127.0.0.1:8090" \
+    --local-url "http://127.0.0.1:${AGENT_PORT}" \
     --public-url "http://127.0.0.1:${PUBLIC_API_PORT}" \
     --env-file "$ENV_FILE" \
     --summary 2>/dev/null)"; then
@@ -505,7 +568,7 @@ check_api_consistency() {
   fi
   printf '%-20s mismatch\n' "api-consistency" >&2
   "$PYTHON" "$ROOT/scripts/check_api_consistency.py" \
-    --local-url "http://127.0.0.1:8090" \
+    --local-url "http://127.0.0.1:${AGENT_PORT}" \
     --public-url "http://127.0.0.1:${PUBLIC_API_PORT}" \
     --env-file "$ENV_FILE" >&2 || true
   return 1
@@ -523,11 +586,13 @@ start_stack() {
     chat_model_required=1
   fi
   printf '%s\n' "$mode" >"$MODE_FILE"
-  if ! start_llama_server; then
-    if [[ "$chat_model_required" == "1" ]]; then
-      return 1
-    fi
-    printf '%-20s unavailable (deterministic mode continues)\n' "llama-server"
+  if [[ "$SKIP_CHAT_MODEL" == "1" ]]; then
+    printf '%-20s skipped (isolated deterministic profile)\n' "llama-server"
+  elif ! start_llama_server; then
+      if [[ "$chat_model_required" == "1" ]]; then
+        return 1
+      fi
+      printf '%-20s unavailable (deterministic mode continues)\n' "llama-server"
   fi
   case "$mode" in
     dual)
@@ -535,7 +600,7 @@ start_stack() {
         "$ROOT/scripts/run_api.py" \
         --profile local \
         --host 127.0.0.1 \
-        --port 8090
+        --port "$AGENT_PORT"
       start_process agent-api-public \
         "$ROOT/scripts/run_api.py" \
         --profile public \
@@ -550,14 +615,14 @@ start_stack() {
         --profile public \
         --env-file "$ENV_FILE" \
         --host 127.0.0.1 \
-        --port 8090
+        --port "$AGENT_PORT"
       ;;
     *)
       start_process agent-api \
         "$ROOT/scripts/run_api.py" \
         --profile local \
         --host 127.0.0.1 \
-        --port 8090
+        --port "$AGENT_PORT"
       ;;
   esac
   start_process agent-worker-cpu \
@@ -568,25 +633,30 @@ start_stack() {
     -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class vision
   start_process agent-worker-gpu \
     -m agent.worker --poll-seconds "$WORKER_POLL_SECONDS" --resource-class gpu
-  if ! start_ocr_service; then
-    if [[ "$ALLOW_DEGRADED_START" != "1" ]]; then
-      return 1
+  if [[ "$SKIP_AUX_SERVICES" == "1" ]]; then
+    printf '%-20s skipped (isolated minimal profile)\n' "ocr-paddle"
+    printf '%-20s skipped (isolated minimal profile)\n' "plottracer"
+  else
+    if ! start_ocr_service; then
+      if [[ "$ALLOW_DEGRADED_START" != "1" ]]; then
+        return 1
+      fi
+      printf '%-20s unavailable (minimal/degraded mode)\n' "ocr-paddle"
     fi
-    printf '%-20s unavailable (minimal/degraded mode)\n' "ocr-paddle"
-  fi
-  if ! start_plottracer_service; then
-    if [[ "$ALLOW_DEGRADED_START" != "1" ]]; then
-      return 1
+    if ! start_plottracer_service; then
+      if [[ "$ALLOW_DEGRADED_START" != "1" ]]; then
+        return 1
+      fi
+      printf '%-20s unavailable (minimal/degraded mode)\n' "plottracer"
     fi
-    printf '%-20s unavailable (minimal/degraded mode)\n' "plottracer"
   fi
-  start_mcp literature 8106
-  start_mcp property 8107
-  start_mcp structure 8108
-  start_mcp materials-calc 8103
-  start_mcp matcurvs 8105
-  start_mcp document 8104
-  start_mcp eln 8109
+  start_mcp literature "$(mcp_port literature 8106)"
+  start_mcp property "$(mcp_port property 8107)"
+  start_mcp structure "$(mcp_port structure 8108)"
+  start_mcp materials-calc "$(mcp_port materials-calc 8103)"
+  start_mcp matcurvs "$(mcp_port matcurvs 8105)"
+  start_mcp document "$(mcp_port document 8104)"
+  start_mcp eln "$(mcp_port eln 8109)"
   wait_for_core_readiness
   if [[ "$mode" == "dual" ]]; then
     check_api_consistency || return 1
@@ -595,7 +665,8 @@ start_stack() {
   # A shared demo tunnel is intentionally decoupled from the local stack.  If a
   # tunnel was previously enabled, resume it only after the application is up;
   # restarting uvicorn/MCP services must not destroy the public URL.
-  if [[ -f "$ROOT/data/runtime/tunnel/enabled" \
+  if [[ "$DISABLE_TUNNEL" != "1" \
+    && -f "$RUNTIME_DIR/tunnel/enabled" \
     && -x "$ROOT/scripts/share_studio.sh" ]]; then
     nohup "$ROOT/scripts/share_studio.sh" resume \
       >/dev/null 2>&1 </dev/null &
@@ -642,7 +713,7 @@ status_stack() {
       printf '%-20s not used (backend=%s)\n' "llama-server" "${backend:-unknown}"
     fi
   fi
-  if payload="$(curl -fsS --max-time 20 http://127.0.0.1:8090/ready 2>/dev/null)"; then
+  if payload="$(curl -fsS --max-time 20 "http://127.0.0.1:${AGENT_PORT}/ready" 2>/dev/null)"; then
     summary="$(readiness_summary "$payload")"
     printf '%-20s %s\n' "agent-readiness" "$summary"
     [[ "$summary" == "ready" ]] || failed=1
@@ -710,7 +781,8 @@ case "$ACTION" in
   status) status_stack ;;
   stop)
     stop_stack
-    if [[ -x "$ROOT/scripts/share_studio.sh" ]]; then
+    if [[ "$DISABLE_TUNNEL" != "1" \
+      && -x "$ROOT/scripts/share_studio.sh" ]]; then
       "$ROOT/scripts/share_studio.sh" stop || true
     fi
     ;;

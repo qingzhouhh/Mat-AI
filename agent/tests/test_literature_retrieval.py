@@ -278,6 +278,146 @@ def test_search_grounds_missing_entity_and_discards_neighbours() -> None:
     assert grounding["missing_entities"] == ["刘建军课题组"]
     assert grounding["discarded_results"] == 1
     assert "未收录" in response["caveat"]
+    assert response["status"] == "needs_review"
+    assert response["outcome_class"] == "out_of_corpus"
+    assert response["results"] == []
+
+
+def test_search_fails_closed_for_unsupported_out_of_corpus_concept_query() -> None:
+    literature.clear_search_cache()
+    with tempfile.TemporaryDirectory() as directory:
+        index_file = Path(directory) / "index.json"
+        index_file.write_text(
+            json.dumps({
+                "algorithm": "tfidf-bm25-v1",
+                "chunks": [{
+                    "chunk_id": 1,
+                    "text": "过渡金属配合物的磁耦合机制与光学性质。",
+                    "source": "neighbour.md",
+                }],
+                "df": {"超导": 0, "机制": 1},
+                "avgdl": 20.0,
+            }),
+            encoding="utf-8",
+        )
+        status = {
+            "requested_dense": False,
+            "requested_reranker": False,
+            "dense_loaded": False,
+            "reranker_loaded": False,
+            "degraded": False,
+            "degradation_reasons": [],
+            "retrieval_mode": "bm25_only",
+        }
+        with (
+            mock.patch.object(
+                literature,
+                "_load_config",
+                return_value={
+                    "paths": {"index_file": str(index_file)},
+                    "retrieval": {},
+                },
+            ),
+            mock.patch.object(
+                literature,
+                "_semantic_components",
+                return_value=((None, None, None), status),
+            ),
+            mock.patch.object(
+                literature,
+                "bm25_search",
+                return_value=[{
+                    "chunk_id": 1,
+                    "title": "过渡金属配合物",
+                    "text": "过渡金属配合物的磁耦合机制与光学性质。",
+                    "source": "neighbour.md",
+                    "score": 26.0,
+                }],
+            ),
+        ):
+            response = literature.search_literature(
+                "火星土壤超导机制 量子纠缠",
+                top_k=5,
+            )
+    literature.clear_search_cache()
+    assert response["results"] == []
+    assert response["status"] == "needs_review"
+    assert response["outcome_class"] == "out_of_corpus"
+    assert response["review_required"] is True
+    assert response["evidence_sufficiency"] == "out_of_corpus"
+    assert response["meta"]["out_of_corpus_reason"] == (
+        "low_lexical_and_reranker_support"
+    )
+    assessment = response["meta"]["out_of_corpus_assessment"]
+    assert assessment["out_of_corpus"] is True
+    assert assessment["returned_count"] == 0
+    assert assessment["weighted_lexical_coverage"] < 0.20
+    assert "拒绝返回" in response["caveat"]
+
+
+def test_search_does_not_reject_supported_concept_query_without_entities() -> None:
+    literature.clear_search_cache()
+    with tempfile.TemporaryDirectory() as directory:
+        index_file = Path(directory) / "index.json"
+        text = "荧光粉浓度猝灭与发光材料结构之间的关系。"
+        index_file.write_text(
+            json.dumps({
+                "algorithm": "tfidf-bm25-v1",
+                "chunks": [{
+                    "chunk_id": 1,
+                    "text": text,
+                    "source": "fluorescence.md",
+                }],
+                "df": {},
+                "avgdl": 20.0,
+            }),
+            encoding="utf-8",
+        )
+        status = {
+            "requested_dense": False,
+            "requested_reranker": False,
+            "dense_loaded": False,
+            "reranker_loaded": False,
+            "degraded": False,
+            "degradation_reasons": [],
+            "retrieval_mode": "bm25_only",
+        }
+        with (
+            mock.patch.object(
+                literature,
+                "_load_config",
+                return_value={
+                    "paths": {"index_file": str(index_file)},
+                    "retrieval": {},
+                },
+            ),
+            mock.patch.object(
+                literature,
+                "_semantic_components",
+                return_value=((None, None, None), status),
+            ),
+            mock.patch.object(
+                literature,
+                "bm25_search",
+                return_value=[{
+                    "chunk_id": 1,
+                    "title": "荧光粉浓度猝灭",
+                    "text": text,
+                    "source": "fluorescence.md",
+                    "score": 75.0,
+                }],
+            ),
+        ):
+            response = literature.search_literature(
+                "为什么荧光粉会发生浓度猝灭",
+                top_k=5,
+            )
+    literature.clear_search_cache()
+    assert len(response["results"]) == 1
+    assert response.get("outcome_class") != "out_of_corpus"
+    assessment = response["meta"].get("out_of_corpus_assessment") or {}
+    assert assessment.get("out_of_corpus") is False
+    assert assessment.get("weighted_lexical_coverage", 0.0) >= 0.20
 
 
 def test_search_enriches_author_metadata_for_entity_grounding(

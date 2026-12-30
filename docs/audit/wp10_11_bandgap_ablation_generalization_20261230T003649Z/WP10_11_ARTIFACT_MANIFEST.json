@@ -1,0 +1,38 @@
+{
+  "artifact_count": 6,
+  "artifacts": [
+    {
+      "bytes": 17935,
+      "path": "WP10_11_0_GATE_AUDIT.json",
+      "sha256": "0c46fcf3016be5efa70e9cacb47ad02ce2f19c9d26bbd040d7d6f06d71bb83b5"
+    },
+    {
+      "bytes": 11221,
+      "path": "WP10_11_1_ABLATION_PLAN.json",
+      "sha256": "e692c3c780cf74d4c87ecaed27f185230c915ecdeb74eda8387f6612e1a4d13d"
+    },
+    {
+      "bytes": 11276,
+      "path": "WP10_11_2_GENERALIZATION_PLAN.json",
+      "sha256": "35268fa5b646628c2693c77b5a6c2af289c387d7d43708a70c6ed03c27289559"
+    },
+    {
+      "bytes": 2301,
+      "path": "WP10_11_ACCEPTANCE.json",
+      "sha256": "c1fbf2e0dc89af9c6d94c523ede074a6d59dd0126ca25e3ff58ef6ffe4ea1f2f"
+    },
+    {
+      "bytes": 6434,
+      "path": "WP10_11_CANDIDATE_REGISTRY.json",
+      "sha256": "5cb56a83e77803df0cda5dcd8704f99423a07a825fb6fbeaef8e91d513d4552f"
+    },
+    {
+      "bytes": 2822,
+      "path": "WP10_11_FINAL_REPORT.md",
+      "sha256": "cba0e11676e838236d056b7bb3b885440304f4cdd1eafb478abfed1015d37e90"
+    }
+  ],
+  "generated_at": "2026-12-30T00:36:49+00:00",
+  "schema_version": "mat-ai/wp10.11-artifact-manifest/v1",
+  "stage": "WP10.11"
+}

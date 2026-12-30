@@ -1,0 +1,114 @@
+{
+  "boundaries": {
+    "git_write_performed": false,
+    "holdout_executed": false,
+    "model_or_data_downloaded": false,
+    "model_training_executed": false,
+    "production_service_started": false,
+    "production_state_modified": false
+  },
+  "commands": {
+    "compileall": {
+      "command": "<python> -m compileall -q agent mcp_servers matcurvs_patch materials_data_service scripts",
+      "command_id": "compileall",
+      "duration_ms": 60.69,
+      "error": null,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "timed_out": false
+    },
+    "full_tests": {
+      "command": "<python> -m pytest -q agent/tests",
+      "command_id": "full_tests",
+      "duration_ms": 70773.047,
+      "error": null,
+      "output_sha256": "c2e8122a7721b62141ac7dce43e343d0d723af12894fce44ff4d7cae0c18b225",
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [  6%]\n........................................................................ [ 12%]\n........................................................................ [ 18%]\n........................................................................ [ 24%]\n........................................................................ [ 30%]\n........................................................................ [ 36%]\n........................................................................ [ 42%]\n........................................................................ [ 48%]\n........................................................................ [ 54%]\n........................................................................ [ 60%]\n........................................................................ [ 66%]\n........................................................................ [ 72%]\n........................................................................ [ 78%]\n........................................................................ [ 84%]\n........................................................................ [ 90%]\n........................................................................ [ 96%]\n................................................                         [100%]\n=============================== warnings summary ===============================\n../../../local-llama/venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  <local>/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\nagent/tests/test_material_resolver.py::test_smact_marks_low_trust_wiki_candidates_for_review\n  <project>/mcp_servers/structure.py:517: UserWarning: This set of oxidation states is sourced from Wikipedia. The results from using this set could be questionable and should not be used unless you know what you are doing and have inspected the oxidation states.\n    raw_solutions = smact_filter(\n\nagent/tests/test_professional_analyzers.py::test_local_xrd_peak_list_routes_deterministically_and_formats_candidates\nagent/tests/test_xrd_prediction.py::test_alpha_quartz_uses_correct_crystal_cell_and_peaks\nagent/tests/test_xrd_prediction.py::test_agent_routes_text_xrd_without_llm\n  <local>/miniconda3/lib/python3.12/site-packages/pymatgen/io/cif.py:1915: UserWarning: Issues encountered while parsing CIF: 2 fractional coordinates rounded to ideal values to avoid issues with finite precision.\n    return parser.parse_structures(primitive=primitive)[0]\n\nagent/tests/test_synthetic_chart_generation.py::test_parallel_sharded_generation_matches_sequential_output\nagent/tests/test_synthetic_chart_generation.py::test_parallel_sharded_generation_matches_sequential_output\n  <local>/miniconda3/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=34968) is multi-threaded, use of fork() may lead to deadlocks in the child.\n    self.pid = os.fork()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1200 passed, 7 warnings in 68.04s (0:01:08)",
+      "timed_out": false
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "command_id": "git_diff_check",
+      "duration_ms": 35.844,
+      "error": null,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "timed_out": false
+    },
+    "mcp_stdio_demo": {
+      "command": "<python> scripts/mcp_client_demo.py",
+      "command_id": "mcp_stdio_demo",
+      "duration_ms": 13976.057,
+      "error": null,
+      "output_sha256": "7c5675ec826abac61f99232c48fae8d2c710e4bf3164b631a1da20bb29ce74bd",
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "[12/29/26 14:58:41] INFO     We will use 90% of the memory on   modeling.py:1004\n                             device 0 for storing the model,                    \n                             and 10% for the buffer to avoid                    \n                             OOM. You can set `max_memory` in                   \n                             to a higher value to use more                      \n                             memory (at your own risk).                         \n[12/29/26 14:58:42] INFO     We will use 90% of the memory on   modeling.py:1004\n                             device 0 for storing the model,                    \n                             and 10% for the buffer to avoid                    \n                             OOM. You can set `max_memory` in                   \n                             to a higher value to use more                      \n                             memory (at your own risk).",
+      "stdout_tail": "=== 真·MCP stdio 客户端演示 ===\n客户端通过标准协议启动独立 server 进程，非进程内函数调用。\n\n[literature] 暴露工具: ['search_literature_tool', 'search_online_literature']\n  调用: search_literature_tool | status=ok | source=<project>/data/literature/materials-fundamentals.md\n  结果: 1 条 | top_score=0.999078 | source=<project>/data/literature/materials-fundamentals.md\n\n[structure] 暴露工具: ['parse_composition_tool', 'resolve_material_tool', 'check_composition_feasibility']\n  调用: parse_composition_tool | status=ok | source=local_parser\n  结果: formula=SiO2 | molar_mass=60.083 g/mol | elements=['Si', 'O']\n\n[materials_calc] 暴露工具: ['analyze_structure', 'validate_units', 'validate_charge', 'validate_recipe_record', 'build_crystal', 'predict_xrd_peaks', 'match_xrd_phases', 'analyze_image', 'detect_image_type', 'analyze_xrd_image', 'dft_interface', 'md_interface', 'analyze_curve_file']\n  调用: analyze_structure | status=ok | source=local_engine:pymatgen\n  结果: formula=Li1 Fe1 P1 O4 | elements=['Li', 'Fe', 'P', 'O'] | source=local_engine:pymatgen\nPASS: 3/3 个 stdio MCP 工具调用成功。",
+      "timed_out": false
+    },
+    "release_security_check": {
+      "command": "<python> scripts/release_security_check.py",
+      "command_id": "release_security_check",
+      "duration_ms": 434.421,
+      "error": null,
+      "output_sha256": "1f94c66ea01af58bc94f33c3f31d58ff3a5f61b0d8a35829c29d4a9704d586c8",
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"schema_version\": \"materials-agent/release-security/v1\",\n  \"ok\": true,\n  \"failure_count\": 0,\n  \"failures\": [],\n  \"warnings\": [],\n  \"tracked_files_checked\": 851,\n  \"values_printed\": false\n}",
+      "timed_out": false
+    },
+    "secret_scan": {
+      "command": "<python> scripts/scan_secrets.py <source-and-docs> --exclude 'agent/tests/*' --fail-on-findings",
+      "command_id": "secret_scan",
+      "duration_ms": 2912.729,
+      "error": null,
+      "output_sha256": "db17edce74cb8e1f0993952026831617b505349ba70b710a5f94c820843fcc4e",
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"schema_version\": \"materials-agent/secret-scan/v1\",\n  \"roots\": [\n    \"README.md\",\n    \"AGENTS.md\",\n    \"SKILLS.md\",\n    \"CONTRIBUTING.md\",\n    \"CHANGELOG.md\",\n    \"agent\",\n    \"mcp_servers\",\n    \"matcurvs_patch\",\n    \"materials_data_service\",\n    \"scripts\",\n    \"deploy\",\n    \"docs\",\n    \"web\"\n  ],\n  \"exclude\": [\n    \"agent/tests/*\"\n  ],\n  \"finding_count\": 0,\n  \"findings\": [],\n  \"values_printed\": false\n}",
+      "timed_out": false
+    }
+  },
+  "generated_at": "2026-12-29T06:57:20+00:00",
+  "official": false,
+  "ok": true,
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp7-final-regression/v1",
+  "stage": "WP7.6",
+  "status": "passed",
+  "summary": {
+    "failed_command_ids": [],
+    "passed_command_count": 6,
+    "passed_supporting_check_count": 3,
+    "required_command_count": 6,
+    "supporting_check_count": 3
+  },
+  "supporting_checks": {
+    "candidate_inventory_revalidation": {
+      "errors": [],
+      "passed": true
+    },
+    "formal_release_manifest_not_created": {
+      "passed": true,
+      "path": "data/release_manifest.json"
+    },
+    "live_probe_completion": {
+      "failed_probes": [],
+      "passed": true,
+      "probe_count": 11
+    }
+  }
+}

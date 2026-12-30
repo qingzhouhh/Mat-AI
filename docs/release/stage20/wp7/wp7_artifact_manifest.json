@@ -1,0 +1,127 @@
+{
+  "all_artifacts_present": true,
+  "artifact_count": 16,
+  "artifacts": [
+    {
+      "artifact_id": "WP7-ART-001",
+      "bytes": 270967,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+      "sha256": "fac7a3761ea46f45c0324541ab0a17db76c82012df447e3d2497b67c2ee04073"
+    },
+    {
+      "artifact_id": "WP7-ART-002",
+      "bytes": 1876,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/WP7.1_RELEASE_CANDIDATE_FREEZE.md",
+      "sha256": "84441d728ba8ae8574d2166dedb8e0984c5bc37cf98cad27801ab3989bd2c223"
+    },
+    {
+      "artifact_id": "WP7-ART-003",
+      "bytes": 33734,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json",
+      "sha256": "6943b7e54429263418082291e2b230f31efbe58963c30bf2c7c8f15261a8de02"
+    },
+    {
+      "artifact_id": "WP7-ART-004",
+      "bytes": 3155,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/WP7.2_STAGE8_GATE_REACCEPTANCE.md",
+      "sha256": "ff613f5f72208f7091b91a344b9730341a3ceafa445cebd39269459439df66c1"
+    },
+    {
+      "artifact_id": "WP7-ART-005",
+      "bytes": 28184,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_core_capability_acceptance.json",
+      "sha256": "afa0c2d89fe604039bfe57b086ae783e9632340249807a34c0968c8d9fe38980"
+    },
+    {
+      "artifact_id": "WP7-ART-006",
+      "bytes": 4258,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/WP7.3_CORE_CAPABILITY_ACCEPTANCE.md",
+      "sha256": "d5f1cf85895c7c4ad7aa2aaa9c7a3df69e1c7ca43a8d53c8301389d0a45565f3"
+    },
+    {
+      "artifact_id": "WP7-ART-007",
+      "bytes": 15394,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_demo_acceptance.json",
+      "sha256": "2bfc439a03593dca367dc1fbc5431c7cde14a4bac5cd77f6a9de94fc8330074e"
+    },
+    {
+      "artifact_id": "WP7-ART-008",
+      "bytes": 11305,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/WP7.4_DEMO_READINESS.md",
+      "sha256": "f162300852ba8fe57fa16803290490c4e2611d975bd3c735d0751917b39eb46a"
+    },
+    {
+      "artifact_id": "WP7-ART-009",
+      "bytes": 9639,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_final_regression.json",
+      "sha256": "50466890504a886a87aa89631ce91837dad535b3f4e4869d98a0fed2487a1205"
+    },
+    {
+      "artifact_id": "WP7-ART-010",
+      "bytes": 8708,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_acceptance.json",
+      "sha256": "7d150c7700397a9fa607ef8db09292a5d6e408ea499186796c538715ea28f5dd"
+    },
+    {
+      "artifact_id": "WP7-ART-011",
+      "bytes": 7257,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/WP7_FINAL_RELEASE_READINESS_REPORT.md",
+      "sha256": "7c4bbcfdc3fd2522be08e534f6e31618033e8b246701a4769528a236b688bc21"
+    },
+    {
+      "artifact_id": "WP7-ART-012",
+      "bytes": 3246,
+      "exists": true,
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "51238ec244bf408169e801df9e02a542bf63ab7655957cce6822e2d3591354e3"
+    },
+    {
+      "artifact_id": "WP7-ART-013",
+      "bytes": 4088,
+      "exists": true,
+      "path": "docs/DEMO_GUIDE.md",
+      "sha256": "fd07bb70a0c33dcb781ecf995c658164e691788f349d8a7778d4f4a14a474747"
+    },
+    {
+      "artifact_id": "WP7-ART-014",
+      "bytes": 3201,
+      "exists": true,
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "sha256": "aacf75ec443387ffba1aa451e8201e0813fc4174fb787732ed7e67c7a08d2fc3"
+    },
+    {
+      "artifact_id": "WP7-ART-015",
+      "bytes": 3468,
+      "exists": true,
+      "path": "docs/RELEASE_PROCESS.md",
+      "sha256": "625f8905a57e6b53389ef04f87a3679679ce629a167228de9e06af8a6be30117"
+    },
+    {
+      "artifact_id": "WP7-ART-016",
+      "bytes": 3483,
+      "exists": true,
+      "path": "docs/AGENT_WORKFLOW.md",
+      "sha256": "e0e7c10db4dbf2841d4db7cd1996447fcd49545cd922011e1e3c861f70eea963"
+    }
+  ],
+  "generated_at": "2026-12-29T06:58:49+00:00",
+  "missing_count": 0,
+  "missing_paths": [],
+  "official": false,
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp7-artifact-manifest/v1",
+  "self_reference_note": "The artifact manifest does not include its own SHA-256.",
+  "stage": "WP7.7"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "materials-agent/wp8-1-1-test-evidence/v1",
+  "generated_at": "2026-12-29T08:35:39Z",
+  "scope": "isolated_design_and_contract_validation",
+  "environment": {
+    "python": "3.12.4",
+    "runner": "existing Agent CUDA virtual environment",
+    "network_used": false,
+    "real_service_started": false,
+    "production_database_connected": false
+  },
+  "schema_validation": {
+    "schema_meta_validation": true,
+    "sample_response_schema_validation": true,
+    "sample_schema_errors": [],
+    "negative_tests": {
+      "missing_job_id_rejected": true,
+      "wrong_schema_version_rejected": true
+    }
+  },
+  "current_implementation_gaps": {
+    "workbench_route_present": false,
+    "artifact_endpoint_job_id_filter_present": false,
+    "artifact_store_job_id_filter_present": false,
+    "job_event_page_helper_present": false,
+    "trace_readonly_methods_present": false
+  },
+  "readonly_hazard_probe_in_temporary_directory": {
+    "job_read_connect_creates_missing_database": true,
+    "trace_connect_creates_missing_database": true,
+    "review_connect_creates_missing_database": true,
+    "artifact_constructor_creates_missing_root": true,
+    "interpretation": "Existing read paths are not safe for a strictly read-only Workbench GET without dedicated no-create helpers."
+  },
+  "relationship_fixture_in_temporary_directory": {
+    "job_created_succeeded": true,
+    "job_result_trace_id_matches": true,
+    "artifact_metadata_job_id_matches": true,
+    "artifact_metadata_filter_count": 1,
+    "workflow_task_id_not_equal_to_job_id": true,
+    "artifact_without_metadata_job_id_excluded": true,
+    "trace_invocations_owner": 3,
+    "trace_invocations_other_user": 0,
+    "trace_chain_steps": 2,
+    "trace_chain_first_step_attempts": 2,
+    "trace_chain_fallback": "pixel_fallback",
+    "review_query_count_by_job_id": 1,
+    "review_job_id_matches": true,
+    "revision_manifest_count": 1,
+    "corrected_artifact_review_id_matches": true,
+    "corrected_artifact_has_no_job_id_before_future_change": true,
+    "parent_extraction_file_unchanged": true
+  },
+  "permission_fixture_using_existing_owned_job_helper": {
+    "owner_user_allowed": true,
+    "other_user_denied_404": true,
+    "other_user_detail": "job_not_found",
+    "admin_allowed": true,
+    "local_same_user_allowed": true,
+    "local_other_user_denied_404": true,
+    "local_other_user_detail": "job_not_found"
+  },
+  "sanitizer_probe": {
+    "api_key_redacted": true,
+    "bearer_token_redacted": true,
+    "absolute_path_removed_by_existing_sanitizer": false,
+    "additional_path_folding_required_by_design": true
+  },
+  "production_data_unchanged_check": {
+    "jobs_database_sha256_unchanged": true,
+    "review_database_sha256_unchanged": true,
+    "artifact_metadata_tree_sha256_unchanged": true,
+    "jobs_database_size_bytes_observed": 152322048,
+    "review_database_size_bytes_observed": 1122304,
+    "artifact_metadata_file_count_observed": 2695
+  },
+  "existing_regression_tests": {
+    "command_scope": [
+      "agent/tests/test_api_error_handling.py",
+      "agent/tests/test_review_revision.py",
+      "agent/tests/test_job_stream_frontend.py",
+      "agent/tests/test_research_readiness.py"
+    ],
+    "passed": 35,
+    "failed": 0,
+    "warnings": 1,
+    "warning_note": "Starlette TestClient anyio.abc.BlockingPortal deprecation warning"
+  },
+  "not_executed": [
+    "API or Worker service startup",
+    "SSE end-to-end through a running server",
+    "MCP, llama-server, PaddleOCR or Plottracer calls",
+    "GPU inference",
+    "production browser acceptance",
+    "database migration or write-path changes"
+  ]
+}

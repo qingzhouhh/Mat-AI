@@ -1,11 +1,11 @@
 # MCP 工具清单
 
-Mat-AI 通过 **7 个 MCP Server 提供 41 个工具**。本页列出每个工具做什么、什么时候用、哪些结果不能直接下结论。参数、Schema、超时、重试和只读属性以 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。部署和 Codex 接入见 [部署指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，返回格式见 [工具返回格式、重试和调用记录](TOOL_CONTRACTS_AND_TRACING.md)。
+Mat-AI 通过 **7 个 MCP Server 提供 44 个工具**。本页列出每个工具做什么、什么时候用、哪些结果不能直接下结论。参数、Schema、超时、重试和只读属性以 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。部署和 Codex 接入见 [部署指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，返回格式见 [工具返回格式、重试和调用记录](TOOL_CONTRACTS_AND_TRACING.md)。
 
 ## 1. 怎么查工具
 
 ```text
-deploy/mcp_registry.json     7 个 Server、41 个工具、显示名、示例参数和调用策略
+deploy/mcp_registry.json     7 个 Server、44 个工具、显示名、示例参数和调用策略
 agent/tool_registry.py       从注册表懒加载工具
 GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 ```
@@ -17,7 +17,7 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 | Server | 模块与端口 | 工具数 | 主要职责 |
 | --- | --- | --- | --- |
 | `materials-literature` | `mcp_servers.literature`，8106 | 2 | 本地静态文献检索、在线开放文献检索 |
-| `materials-property` | `mcp_servers.property`，8107 | 3 | 性质模型、单材料/条件筛选、多材料性质矩阵 |
+| `materials-property` | `mcp_servers.property`，8107 | 6 | 性质模型、在线 Materials Project、本地 MP/JARVIS/Starrydata2 查询和多材料性质矩阵 |
 | `materials-structure` | `mcp_servers.structure`，8108 | 3 | 化学式解析、名称/物相解析、化学计量可行性筛查 |
 | `materials-calc` | `mcp_servers.materials_calc`，8103 | 13 | 结构、单位、电荷、XRD、显微图和曲线文件计算 |
 | `materials-document` | `mcp_servers.document_tool`，8104 | 10 | PDF 解析、全文检索、Figure/panel、曲线与论文工作流 |
@@ -43,9 +43,12 @@ GET /v1/mcp/registry         返回实时输入/输出 Schema 和策略
 
 | 工具 | 中文名称 | 做什么 | 边界 |
 | --- | --- | --- | --- |
-| `predict_property` | 材料性质模型预测 | 按化学式调用已训练模型，例如带隙 | 目标性质无模型时返回 `not_trained`，不猜数值 |
+| `predict_property` | 材料性质模型预测 | 按化学式调用已训练模型；BandGap 调用先执行元素支持、缺失特征、公式、上下文和权重指纹 Guard | 不支持元素、He/Ne/Ar 缺失电负性、非法公式或超出范围输入 fail-closed；模型执行成功不等于科学验证通过 |
 | `discover_materials` | 材料发现与性质筛选 | 查单个 mp-id/化学式，或按元素、带隙、能量高于凸包等条件筛选 | Materials Project 需相应 API 配置；保留筛选条件、排序规则和来源 |
 | `compare_materials` | 多材料性质对比 | 将 2–10 个 mp-id 或化学式整理为数值/布尔性质矩阵 | 缺失项和字段兼容性会明确报告，不支持的指标不会硬算 |
+| `query_materials_data` | 本地材料数据库统一查询 | 查询本地已审计的 MP、JARVIS 或 Starrydata2 元数据、性质或晶体结构 | 默认 `production` 模式按 Registry fail-closed；只有服务端显式设置 `MATERIALS_DATA_ACCESS_MODE=local_audit` 才允许隔离审计查询 |
+| `query_jarvis_material` | JARVIS 本地材料查询 | 按 JVASP 编号或精确化学式查询本地 JDFT-3D 元数据和性质 | 保留计算方法、版本和缺失值；`ehull` 单位语义待确认，归一化值保持为空 |
+| `query_starrydata2_curves` | Starrydata2 实验曲线查询 | 按材料、样品、论文 SID 或 DOI 查询 BatteryMaterials 实验曲线及轴单位 | 不做单位转换、峰拟合或标量折算；不自动扩展到原始论文图片或独立人工标注 |
 
 远程 MCP 中 `predict_property` 的注册名为 `predict_property_tool`。
 
@@ -122,8 +125,9 @@ PDF / 论文
      -> analyze_image（显微图）
      -> analyze_xrd_image（仅需要像素峰位时）
 
-材料发现与对比
+材料发现与数据查询
   -> resolve_material / discover_materials / compare_materials
+  -> query_materials_data / query_jarvis_material / query_starrydata2_curves（本地隔离审计）
 
 材料基础计算
   -> parse_composition / validate_units / validate_charge

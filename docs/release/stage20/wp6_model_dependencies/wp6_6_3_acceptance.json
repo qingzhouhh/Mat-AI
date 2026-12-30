@@ -1,0 +1,57 @@
+{
+  "acceptance_self_sha256_note": "not_embedded_to_avoid_self_reference",
+  "artifact_paths": {
+    "acceptance": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+    "capability_matrix": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+    "gpu_acceptance": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+    "gpu_probe_log": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_probe_log.json",
+    "inference_acceptance": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+    "markdown": "docs/release/stage20/WP6_6_3_GPU_AND_MODEL_INFERENCE_REPORT.md",
+    "model_fingerprints": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_model_asset_inference_fingerprints.json"
+  },
+  "artifact_sha256": {
+    "WP6_6_3_GPU_AND_MODEL_INFERENCE_REPORT.md": "257dfd54958719ee974d9b62447fe9fc0097fbc3cc1e06bc41439cffb10b834b",
+    "wp6_6_3_capability_matrix.json": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168",
+    "wp6_6_3_gpu_acceptance.json": "423983cc3254f38a3b138f8d086d5832f0d184b4569bed40d5fba35f9ecfebf8",
+    "wp6_6_3_gpu_probe_log.json": "b05c970f05a48bef6d8a2ade32cc4aad7f0f6e50f9dcf1aa8b0e8fb83500c67a",
+    "wp6_6_3_inference_acceptance.json": "422289c63d48a11a9f80910a65b2779589c62073b1a9542ef140921ffeec9525",
+    "wp6_6_3_model_asset_inference_fingerprints.json": "dba2efbe34fde8426f3deed73cf10842e4d0675d6636194e148317cc9e1ce789"
+  },
+  "blocker_ids": [
+    "WP6_5-BLK-013",
+    "WP6_5-BLK-010"
+  ],
+  "boundaries": {
+    "existing_environments_modified": false,
+    "formal_release_manifest_created": false,
+    "git_mutated": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "model_training_executed": false,
+    "model_weights_downloaded_or_modified": false,
+    "next_stage_started": false,
+    "production_config_or_database_modified": false,
+    "production_services_stopped_or_restarted": false
+  },
+  "checks": {
+    "bounded_probe_completed": true,
+    "core_models_verified": true,
+    "gpu_acceptance_passed": true,
+    "model_digest_mismatches_zero": true,
+    "present_optional_models_verified": true,
+    "registered_models_fingerprinted": true,
+    "release_ready_remains_false": true,
+    "scientific_accuracy_not_overclaimed": true
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-29T05:40:01+00:00",
+  "gpu_blocker_status": "verified_resolved",
+  "gpu_integrity_verified": true,
+  "model_evidence_blocker_status": "verified_resolved",
+  "next_stage_started": false,
+  "note": "WP6.6.3 proves bounded GPU and runtime inference capability. It does not approve model licenses, scientific accuracy or release.",
+  "ok": true,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.3-inference-acceptance/v1",
+  "status": "verified",
+  "wp6_6_3_complete": true
+}

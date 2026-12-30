@@ -1,0 +1,245 @@
+{
+  "actual_rollback_verified": false,
+  "boundaries": {
+    "data_access_level_changed": false,
+    "existing_model_or_environment_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_performed": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "model_or_data_downloaded": false,
+    "model_training_executed": false,
+    "production_config_service_or_database_modified": false,
+    "production_service_started": false,
+    "wp7_stopped_after_acceptance": true
+  },
+  "candidate_digest": "c5b86dc58f18a01192347a187b6ba29e5f7257e1a4dfc792c81adef8c5ef8952",
+  "candidate_id": "rc-20261229T065704Z-f2dc0b77d924",
+  "candidate_kind": "release_candidate",
+  "checks": {
+    "all_live_probes_passed": true,
+    "candidate_frozen_non_official": true,
+    "candidate_validation_passed": true,
+    "capability_matrix_passed": true,
+    "final_regression_passed": true,
+    "formal_release_manifest_not_created": true,
+    "four_demos_ready": true,
+    "release_ready_remains_false": true,
+    "stage8_gate_revalidation_completed": true
+  },
+  "clean_rebuild_verified": false,
+  "data_rights": {
+    "boundary": "local_audit 可用于本地审计与演示，不等于生产访问、训练、再分发或公开服务授权。",
+    "human_ground_truth_holdout_available": false,
+    "local_audit_available": true,
+    "production_access_authorized": false,
+    "production_fail_closed": true
+  },
+  "decision_levels": {
+    "core_platform": {
+      "evidence_complete": true,
+      "label": "可演示（行为验收通过，保留降级边界）",
+      "status": "demo_ready"
+    },
+    "formal_production_release": {
+      "label": "正式发布 blocked；未创建正式 Release Manifest",
+      "release_ready": false,
+      "status": "blocked"
+    },
+    "four_demos": {
+      "demo_count": 4,
+      "label": "四类演示通过，保留数据/模型/图例/单位边界",
+      "ready_count": 4,
+      "status": "ready_with_restrictions"
+    },
+    "internal_research_use": {
+      "label": "仅限本地研究复核；材料数据仍为 local_audit，模型与数据授权未全部批准",
+      "production_access_authorized": false,
+      "status": "restricted"
+    }
+  },
+  "demo_ready": true,
+  "formal_release_manifest_created": false,
+  "generated_at": "2026-12-29T06:58:49+00:00",
+  "gpu_integrity_reverified": false,
+  "historical_evidence_bound": {
+    "note": "以上状态来自 WP6.6 历史验收；WP7 只绑定证据，不将其表述为 WP7 重新执行。",
+    "wp6_6_2_clean_rebuild_verified": true,
+    "wp6_6_3_bounded_model_inference_complete": true,
+    "wp6_6_3_gpu_integrity_verified": true
+  },
+  "model_evidence": {
+    "boundary": "模型推理记录来自 WP6.6.3；WP7 未重新训练、下载或做 GPU 完整性复验。",
+    "optional_missing_count": 2,
+    "profile_admitted_count": 0,
+    "profile_blocked_count": 3,
+    "profile_count": 5,
+    "profile_excluded_count": 2,
+    "registered_model_count": 13,
+    "scientific_accuracy_independently_verified_count": 0,
+    "source": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+    "verified_inference_count": 10,
+    "weight_present_count": 11
+  },
+  "official": false,
+  "ok": true,
+  "open_blockers": [
+    {
+      "blocker_id": "WP6_5-BLK-001",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P0",
+      "title": "模型资产仍通过仓库级符号链接指向未管理外部目录"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-002",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P1",
+      "title": "两个项目 checkpoint 仍依赖回退路径"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-003",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "external_dependency",
+      "priority": "P1",
+      "title": "目录型视觉模型的批准摘要尚未写入 Manifest"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-004",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "external_dependency",
+      "priority": "P0",
+      "title": "公开上游模型许可与商业/再分发条件未形成批准记录"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-005",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "external_dependency",
+      "priority": "P1",
+      "title": "项目模型、checkpoint 与训练数据谱系尚未取得再分发授权"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-006",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": false,
+      "current_status": "deferred",
+      "priority": "P2",
+      "title": "可选 RAG 模型缺失，rag profile 不能声明可用"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-007",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": false,
+      "current_status": "deferred",
+      "priority": "P2",
+      "title": "官方 MatCurvs 权重未提供，官方复现口径已排除"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-008",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P1",
+      "title": "三个 PaddleOCR 运行缓存权重尚未登记到统一模型 Manifest"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-009",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "external_dependency",
+      "priority": "P1",
+      "title": "PaddleOCR 运行缓存权重缺少独立许可与署名证据"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-011",
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P0",
+      "title": "Agent CUDA 环境的 sse-starlette 版本与锁文件不一致"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-014",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "external_dependency",
+      "priority": "P1",
+      "title": "没有独立、已授权的人工真值 Holdout"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-015",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P0",
+      "title": "正式 Release Manifest 尚未创建"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-016",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P0",
+      "title": "缺少经过验证的真实回滚"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-017",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "external_dependency",
+      "priority": "P0",
+      "title": "Materials Project、JARVIS 与 Starrydata2 的生产使用授权尚未完成"
+    },
+    {
+      "blocker_id": "WP6_5-BLK-018",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "current_status": "open",
+      "priority": "P1",
+      "title": "第三方许可证与 NOTICE/署名材料尚未形成完整发布包"
+    }
+  ],
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp7-acceptance/v1",
+  "scientific_accuracy_independently_verified": false,
+  "stage": "WP7.7",
+  "status": "demo_ready_with_restrictions",
+  "summary": {
+    "candidate_asset_count": 73,
+    "capability_count": 12,
+    "capability_probe_verified_count": 12,
+    "demo_count": 4,
+    "demo_ready_count": 4,
+    "formal_gate_closed": false,
+    "implemented_real_count": 11,
+    "live_probe_count": 11,
+    "live_probe_passed_count": 11,
+    "mcp_server_count": 7,
+    "mcp_tool_count": 44,
+    "partially_implemented_count": 1,
+    "passed_regression_command_count": 6,
+    "required_regression_command_count": 6,
+    "stage18_behaviorally_verified_count": 7,
+    "stage18_chain_count": 7,
+    "stage18_tool_calls": 28,
+    "stage8_gate_count": 3,
+    "stage8_open_gate_ids": [
+      "current_release_audit",
+      "evidence_fusion_live_holdout",
+      "rollback_validation"
+    ],
+    "stage8_verified_gate_count": 0,
+    "wp6_blocker_count": 18,
+    "wp6_core_agent_blocking_count_current": 1,
+    "wp6_formal_release_blocking_count_current": 13,
+    "wp6_unresolved_blocker_count": 15
+  },
+  "wp7_7_decision": "demo_ready_with_restrictions",
+  "wp7_completed": true
+}

@@ -1,0 +1,2919 @@
+{
+  "acceptance": {
+    "g7_ready": false,
+    "historical_reports_overwritten": false,
+    "human_gold_evaluation_complete": false,
+    "inference_executed": false,
+    "model_promotion_allowed": false,
+    "priority_ranking_generated": true,
+    "release_ready": false,
+    "scientific_validation_complete": false,
+    "training_executed": false,
+    "wp10_2_optimization_priority_complete": true,
+    "wp10_3_started": false
+  },
+  "baseline_binding": {
+    "available": true,
+    "baseline_id": "matcurvs-candidate-baseline-stage4-v1-wp10.1",
+    "candidate_baseline_frozen": true,
+    "content_digest": "916d5f3f9a94e3377bc7101e087675d763442415539e472ce51d3753f146bb87",
+    "content_digest_verified": true,
+    "frozen_artifact_count": 82,
+    "g7_ready": false,
+    "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+    "release_ready": false,
+    "sha256": "1cc19f65d4603879ce90fac364f87bfbeb12d366a89d2a1ef84bfc1015621ea6",
+    "stage": "WP10.1"
+  },
+  "blocked_items": [
+    {
+      "blocker_id": "historical_stage4_holdout_consumed",
+      "evidence": "WP10.1 freeze and governed dataset lock; WP9 diagnostic analysis used the same historical holdout lineage.",
+      "required_to_close": "Create and lock a new independent evaluation layer without modifying historical MatCurvs splits.",
+      "status": "blocked_for_new_evaluation"
+    },
+    {
+      "blocker_id": "human_gold_not_materialized",
+      "evidence": "WP9.2 manifest human_gold.materialized=false and G7 remains open.",
+      "required_to_close": "Independent annotation, rights, adjudication, deduplication and custodian approval.",
+      "status": "blocked"
+    },
+    {
+      "blocker_id": "real_world_consistency_not_materialized",
+      "evidence": "real_world.status=blocked_not_materialized",
+      "required_to_close": "Explicit per-image usage rights and, where claimed, a paired independent numeric reference.",
+      "status": "blocked"
+    },
+    {
+      "blocker_id": "legend_governed_labels_missing",
+      "evidence": "governed legend_label_count=0",
+      "required_to_close": "Governed legend truth with sample/image/annotation hashes and paper-group isolation.",
+      "status": "blocked"
+    },
+    {
+      "blocker_id": "ocr_governed_labels_missing",
+      "evidence": "governed ocr_label_count=0",
+      "required_to_close": "Character-level governed OCR annotation and review.",
+      "status": "blocked"
+    },
+    {
+      "blocker_id": "evidence_fusion_candidate_governance_missing",
+      "evidence": "eligible_for_training=False; eligible_for_holdout_evaluation=False",
+      "required_to_close": "Regenerate governance-bound candidates covering the required splits and preserve deterministic fallback.",
+      "status": "blocked"
+    },
+    {
+      "blocker_id": "axis_holdout_diagnostic_only",
+      "evidence": "Stage 4 axis results were used for coordinate debugging and are diagnostic, not promotion evidence.",
+      "required_to_close": "New independent axis/tick evaluation layer with adequate y-axis truth coverage.",
+      "status": "blocked"
+    },
+    {
+      "blocker_id": "numeric_recovery_independent_reference_missing",
+      "evidence": "No independent image-level numeric recovery reference is materialized.",
+      "required_to_close": "Frozen image/curve/reference mapping with legal evaluation rights.",
+      "status": "blocked"
+    }
+  ],
+  "boundary": {
+    "dataset_modified": false,
+    "dependency_install": false,
+    "external_download": false,
+    "formal_release_manifest_created": false,
+    "g7_ready": false,
+    "git_write_operations": false,
+    "historical_reports_overwritten": false,
+    "holdout_modified_or_reused": false,
+    "inference_executed": false,
+    "model_promotion_allowed": false,
+    "model_weights_modified": false,
+    "release_ready": false,
+    "service_started_or_stopped": false,
+    "training_executed": false
+  },
+  "content_digest": "6a2b2022ca991b2771eb1ac1f4605190455240fda23bd2aef73bf21ff53e5acf",
+  "cross_task_error_paths": [
+    {
+      "chain": "curve_count_over -> extra_instances -> panel_lr_drop",
+      "decision": "curve_count_and_auto_k ranks above count-only aggregate tuning",
+      "evidence": "WP9 auto-K count errors=35/90; over-count panels=27.",
+      "path_id": "count_over_to_panel_match"
+    },
+    {
+      "chain": "foreground -> instance_separation -> trajectory_link -> false_merge_false_split",
+      "decision": "Coordinate instance and tracking guards; do not promote a single metric improvement.",
+      "evidence": "Embedding candidate v2 regressed LR@0.5 on crossing, crowded and long-curve subsets; tracking v1 traded false split for higher false merge.",
+      "path_id": "instance_to_tracking_identity"
+    },
+    {
+      "chain": "legend_binding -> curve_identity -> numeric_recovery -> scientific_interpretation",
+      "decision": "Keep semantic and numeric claims at needs_review or blocked.",
+      "evidence": "No governed real-paper legend labels and no independent image-level numeric reference exist.",
+      "path_id": "semantic_to_numeric_grounding"
+    },
+    {
+      "chain": "axis_tick_detection -> coordinate_mapping -> numeric_recovery",
+      "decision": "Do not optimize numeric recovery independently of axis status.",
+      "evidence": "Strict tick F1 and y-axis truth coverage are low; invalid mappings must fail closed.",
+      "path_id": "axis_to_numeric"
+    }
+  ],
+  "evidence_summary": {
+    "error_propagation": {
+      "auto_k": {
+        "count_error_panel_rate": 0.388889,
+        "count_error_panels": 35,
+        "exact_count_panels": 55,
+        "mean_abs_count_error": 0.6,
+        "mean_matched_iou": 0.543863815436916,
+        "panel_lr05": 0.6051851851851852,
+        "panels": 90
+      },
+      "available": true,
+      "by_count_direction": {
+        "exact": {
+          "panel_lr05": 0.7775757575757576,
+          "panels": 55,
+          "zero_lr05_panels": 8
+        },
+        "over": {
+          "mean_matched_iou": 0.46533304678901255,
+          "panel_lr05": 0.308641975308642,
+          "panels": 27,
+          "zero_lr05_panels": 17
+        },
+        "under": {
+          "mean_matched_iou": 0.5171196862501526,
+          "panel_lr05": 0.42083333333333334,
+          "panels": 8,
+          "zero_lr05_panels": 1
+        }
+      },
+      "claim_boundary": "Historical locked-baseline diagnostic; not reusable as a new WP10 evaluation or promotion set.",
+      "derived": {
+        "exact_minus_over_panel_lr05": 0.468934,
+        "oracle_minus_auto_panel_lr05": 0.094815
+      },
+      "oracle_k": {
+        "mean_matched_iou": 0.5644822376465753,
+        "panel_lr05": 0.7
+      },
+      "path": "data/reports/stage1_matcurvs/error_propagation_baseline.json",
+      "scope": "read_only_locked_baseline_analysis"
+    },
+    "evidence_fusion": {
+      "available": true,
+      "blocking_findings": [
+        "candidate_governance_binding_missing_or_mismatch",
+        "candidate_panel_hash_binding_missing_or_mismatch",
+        "candidate_sample_id_missing_or_mismatch",
+        "governed_panels_unaccounted",
+        "holdout_candidates_missing"
+      ],
+      "candidate_generator_version": null,
+      "coverage_by_split": {
+        "holdout": {
+          "candidate_count": 0,
+          "expected_panels": 90,
+          "explicitly_omitted_panels": 0,
+          "matched_panels": 0,
+          "unaccounted_panels": 90
+        },
+        "train": {
+          "candidate_count": 395,
+          "expected_panels": 90,
+          "explicitly_omitted_panels": 0,
+          "matched_panels": 90,
+          "unaccounted_panels": 0
+        },
+        "val": {
+          "candidate_count": 18,
+          "expected_panels": 22,
+          "explicitly_omitted_panels": 0,
+          "matched_panels": 3,
+          "unaccounted_panels": 19
+        }
+      },
+      "decision": "retain_baseline",
+      "eligible_for_holdout_evaluation": false,
+      "eligible_for_training": false,
+      "expected_generator_version": "evidence-candidate-collector-v2",
+      "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+      "raw_candidate_path_omitted": true,
+      "reason": "Evidence Fusion candidate data is not governance-bound for independent Holdout evaluation; production keeps the deterministic evidence rules. Blocking findings: candidate_governance_binding_missing_or_mismatch, candidate_panel_hash_binding_missing_or_mismatch, candidate_sample_id_missing_or_mismatch, governed_panels_unaccounted, holdout_candidates_missing",
+      "task_status": "not_available"
+    },
+    "governed_data_readiness": {
+      "available": true,
+      "curve_count": 455,
+      "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+      "dataset_id": "matcurvs_l1",
+      "dataset_version": "stage4-v1",
+      "historical_holdout_reuse_allowed": false,
+      "holdout_locked": true,
+      "label_origin_counts": {
+        "human_manual": 204
+      },
+      "legend_label_count": 0,
+      "ocr_label_count": 0,
+      "path": "data/governance/matcurvs_l1_stage4_v1",
+      "sample_count": 204,
+      "split_counts": {
+        "holdout": 90,
+        "train": 91,
+        "val": 23
+      },
+      "task_label_counts": {
+        "calibration": 175,
+        "foreground": 204,
+        "instance": 204,
+        "real_coordinates": 204,
+        "trajectory": 204
+      },
+      "task_label_counts_by_split": {
+        "holdout": {
+          "calibration": 61,
+          "foreground": 90,
+          "instance": 90,
+          "real_coordinates": 90,
+          "trajectory": 90
+        },
+        "train": {
+          "calibration": 91,
+          "foreground": 91,
+          "instance": 91,
+          "real_coordinates": 91,
+          "trajectory": 91
+        },
+        "val": {
+          "calibration": 23,
+          "foreground": 23,
+          "instance": 23,
+          "real_coordinates": 23,
+          "trajectory": 23
+        }
+      }
+    },
+    "previous_wp10_0_priorities": [
+      {
+        "decision": "freeze_effective_baseline_before_any_training",
+        "priority": "P0",
+        "task": "baseline_and_reproducibility_freeze"
+      },
+      {
+        "decision": "optimize_guard_metric_before_promotion",
+        "priority": "P1",
+        "task": "curve_tracking_false_merge"
+      },
+      {
+        "decision": "acquire_data_before_model_work",
+        "priority": "P1",
+        "task": "governed_labels_for_missing_tasks"
+      },
+      {
+        "decision": "verify_license_and_independent_split_first",
+        "priority": "P1",
+        "task": "bandgap_governance_before_optimization"
+      },
+      {
+        "decision": "candidate_search_after_baseline_freeze",
+        "priority": "P2",
+        "task": "foreground_precision_and_hard_subsets"
+      },
+      {
+        "decision": "defer_until_foreground_and_lineage_baseline",
+        "priority": "P2",
+        "task": "embedding_centerline_crossing_regression"
+      },
+      {
+        "decision": "build_independent_diagnostic_set_first",
+        "priority": "P2",
+        "task": "axis_tick_and_coordinate_coverage"
+      },
+      {
+        "decision": "keep_deterministic_baseline",
+        "priority": "P3",
+        "task": "curve_count_regression_candidate"
+      },
+      {
+        "decision": "blocked_not_in_current_wp10_delivery",
+        "priority": "P4",
+        "task": "mlip"
+      }
+    ],
+    "stage4_task_reports": {
+      "axis_calibration_baseline": {
+        "dataset": {
+          "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "axis_detection_f1": 1.0,
+            "axis_detection_precision": 1.0,
+            "axis_detection_recall": 1.0,
+            "axis_position_error_norm_mean": 0.00022388616006266805,
+            "axis_prediction_count": 120.0,
+            "axis_span_iou_mean": 0.9982670821411006,
+            "axis_truth_count": 120.0,
+            "plot_box_iou": 0.9964961087007007,
+            "plot_box_iou_at_0_5_rate": 1.0,
+            "plot_box_iou_at_0_75_rate": 1.0,
+            "plot_box_iou_median": 0.9995041581333081,
+            "tick_axis_evaluated_count": 74.0,
+            "tick_detection_complete_f1": 0.9111111111111111,
+            "tick_detection_f1": 0.8731808731808732,
+            "tick_detection_precision": 0.860655737704918,
+            "tick_detection_recall": 0.8860759493670886,
+            "tick_detection_strict_f1": 0.6268656716417911,
+            "tick_prediction_count": 433.0,
+            "tick_truth_count": 237.0,
+            "tick_truth_coverage": 0.6065573770491803,
+            "tick_unannotated_prediction_rate": 0.43648960739030024,
+            "x_axis_calibrated_rate": 0.9836065573770492,
+            "x_axis_detection_f1": 1.0,
+            "x_mapping_evaluated_axes": 60.0,
+            "x_tick_detection_f1": 0.8982630272952854,
+            "x_tick_detection_precision": 0.8786407766990292,
+            "x_tick_detection_recall": 0.9187817258883249,
+            "x_tick_error_evaluated_count": 195.0,
+            "x_tick_error_mean": 9.925941749162513,
+            "x_tick_error_mean_norm": 0.011811005115816243,
+            "x_tick_error_median_norm": 0.002087459735283422,
+            "x_tick_error_p90_norm": 0.006905266010214139,
+            "x_tick_error_rmse_norm": 0.07113235715055777,
+            "x_tick_truth_coverage": 1.0,
+            "y_axis_calibrated_rate": 1.0,
+            "y_axis_detection_f1": 1.0,
+            "y_mapping_evaluated_axes": 13.0,
+            "y_tick_detection_f1": 0.7435897435897436,
+            "y_tick_detection_precision": 0.7631578947368421,
+            "y_tick_detection_recall": 0.725,
+            "y_tick_error_evaluated_count": 40.0,
+            "y_tick_error_mean": 7106.964026355689,
+            "y_tick_error_mean_norm": 0.08549048068867673,
+            "y_tick_error_median_norm": 0.0040224720232097545,
+            "y_tick_error_p90_norm": 0.3249256481521362,
+            "y_tick_error_rmse_norm": 0.22564994894788445,
+            "y_tick_truth_coverage": 0.21311475409836064
+          },
+          "crossing": {
+            "axis_detection_f1": 1.0,
+            "axis_detection_precision": 1.0,
+            "axis_detection_recall": 1.0,
+            "axis_position_error_norm_mean": 0.00029010364451433643,
+            "axis_prediction_count": 23.0,
+            "axis_span_iou_mean": 0.999044716073926,
+            "axis_truth_count": 23.0,
+            "plot_box_iou": 0.9980896669276711,
+            "plot_box_iou_at_0_5_rate": 1.0,
+            "plot_box_iou_at_0_75_rate": 1.0,
+            "plot_box_iou_median": 0.9992599261287416,
+            "samples": 12,
+            "tick_axis_evaluated_count": 21.0,
+            "tick_detection_complete_f1": 0.863013698630137,
+            "tick_detection_f1": 0.8809523809523809,
+            "tick_detection_precision": 0.9135802469135802,
+            "tick_detection_recall": 0.8505747126436781,
+            "tick_detection_strict_f1": 0.714975845410628,
+            "tick_prediction_count": 120.0,
+            "tick_truth_count": 87.0,
+            "tick_truth_coverage": 0.875,
+            "tick_unannotated_prediction_rate": 0.325,
+            "x_axis_calibrated_rate": 1.0,
+            "x_axis_detection_f1": 1.0,
+            "x_mapping_evaluated_axes": 12.0,
+            "x_tick_detection_f1": 0.9158878504672897,
+            "x_tick_detection_precision": 0.9423076923076923,
+            "x_tick_detection_recall": 0.8909090909090909,
+            "x_tick_error_evaluated_count": 55.0,
+            "x_tick_error_mean": 0.6351057984183363,
+            "x_tick_error_mean_norm": 0.007371370222030579,
+            "x_tick_error_median_norm": 0.0017546711927867165,
+            "x_tick_error_p90_norm": 0.009130983051735136,
+            "x_tick_error_rmse_norm": 0.030152122139587793,
+            "x_tick_truth_coverage": 1.0,
+            "y_axis_calibrated_rate": 1.0,
+            "y_axis_detection_f1": 1.0,
+            "y_mapping_evaluated_axes": 9.0,
+            "y_tick_detection_f1": 0.819672131147541,
+            "y_tick_detection_precision": 0.8620689655172413,
+            "y_tick_detection_recall": 0.78125,
+            "y_tick_error_evaluated_count": 32.0,
+            "y_tick_error_mean": 15.520017892871786,
+            "y_tick_error_mean_norm": 0.03584903322665628,
+            "y_tick_error_median_norm": 0.0026808864173592612,
+            "y_tick_error_p90_norm": 0.06433344902350414,
+            "y_tick_error_rmse_norm": 0.12953932183846678,
+            "y_tick_truth_coverage": 0.75
+          },
+          "crowded": {
+            "axis_detection_f1": 1.0,
+            "axis_detection_precision": 1.0,
+            "axis_detection_recall": 1.0,
+            "axis_position_error_norm_mean": 0.0,
+            "axis_prediction_count": 2.0,
+            "axis_span_iou_mean": 0.9999199443721041,
+            "axis_truth_count": 2.0,
+            "plot_box_iou": 0.999839888744208,
+            "plot_box_iou_at_0_5_rate": 1.0,
+            "plot_box_iou_at_0_75_rate": 1.0,
+            "plot_box_iou_median": 0.999839888744208,
+            "samples": 1,
+            "tick_axis_evaluated_count": 1.0,
+            "tick_detection_complete_f1": 0.0,
+            "tick_detection_f1": 0.0,
+            "tick_detection_precision": 0.0,
+            "tick_detection_recall": 0.0,
+            "tick_detection_strict_f1": 0.0,
+            "tick_prediction_count": 8.0,
+            "tick_truth_count": 2.0,
+            "tick_truth_coverage": 0.5,
+            "tick_unannotated_prediction_rate": 1.0,
+            "x_axis_calibrated_rate": 1.0,
+            "x_axis_detection_f1": 1.0,
+            "x_mapping_evaluated_axes": 1.0,
+            "x_tick_detection_f1": 0.0,
+            "x_tick_detection_precision": 0.0,
+            "x_tick_detection_recall": 0.0,
+            "x_tick_error_evaluated_count": 2.0,
+            "x_tick_error_mean": 8.681000805664986,
+            "x_tick_error_mean_norm": 0.12401429722378551,
+            "x_tick_error_median_norm": 0.12401429722378551,
+            "x_tick_error_p90_norm": 0.19903734277185609,
+            "x_tick_error_rmse_norm": 0.1554799361527974,
+            "x_tick_truth_coverage": 1.0,
+            "y_axis_calibrated_rate": 0.0,
+            "y_axis_detection_f1": 1.0,
+            "y_mapping_evaluated_axes": 0.0,
+            "y_tick_detection_f1": 0.0,
+            "y_tick_detection_precision": 0.0,
+            "y_tick_detection_recall": 0.0,
+            "y_tick_error_evaluated_count": 0.0,
+            "y_tick_error_mean": 0.0,
+            "y_tick_error_mean_norm": 0.0,
+            "y_tick_error_median_norm": 0.0,
+            "y_tick_error_p90_norm": 0.0,
+            "y_tick_error_rmse_norm": 0.0,
+            "y_tick_truth_coverage": 0.0
+          },
+          "long_curve": {
+            "axis_detection_f1": 1.0,
+            "axis_detection_precision": 1.0,
+            "axis_detection_recall": 1.0,
+            "axis_position_error_norm_mean": 0.00022550272655772613,
+            "axis_prediction_count": 118.0,
+            "axis_span_iou_mean": 0.9982412822536301,
+            "axis_truth_count": 118.0,
+            "plot_box_iou": 0.9964429630381413,
+            "plot_box_iou_at_0_5_rate": 1.0,
+            "plot_box_iou_at_0_75_rate": 1.0,
+            "plot_box_iou_median": 0.999502165268108,
+            "samples": 60,
+            "tick_axis_evaluated_count": 72.0,
+            "tick_detection_complete_f1": 0.9135802469135802,
+            "tick_detection_f1": 0.8703296703296703,
+            "tick_detection_precision": 0.853448275862069,
+            "tick_detection_recall": 0.8878923766816144,
+            "tick_detection_strict_f1": 0.6158631415241057,
+            "tick_prediction_count": 420.0,
+            "tick_truth_count": 223.0,
+            "tick_truth_coverage": 0.6,
+            "tick_unannotated_prediction_rate": 0.44761904761904764,
+            "x_axis_calibrated_rate": 0.9833333333333333,
+            "x_axis_detection_f1": 1.0,
+            "x_mapping_evaluated_axes": 59.0,
+            "x_tick_detection_f1": 0.8946015424164524,
+            "x_tick_detection_precision": 0.8743718592964824,
+            "x_tick_detection_recall": 0.9157894736842105,
+            "x_tick_error_evaluated_count": 188.0,
+            "x_tick_error_mean": 10.276541317509894,
+            "x_tick_error_mean_norm": 0.012187498685823056,
+            "x_tick_error_median_norm": 0.0021230289609207396,
+            "x_tick_error_p90_norm": 0.0069723455509394325,
+            "x_tick_error_rmse_norm": 0.07244366011279228,
+            "x_tick_truth_coverage": 1.0,
+            "y_axis_calibrated_rate": 1.0,
+            "y_axis_detection_f1": 1.0,
+            "y_mapping_evaluated_axes": 12.0,
+            "y_tick_detection_f1": 0.7272727272727273,
+            "y_tick_detection_precision": 0.7272727272727273,
+            "y_tick_detection_recall": 0.7272727272727273,
+            "y_tick_error_evaluated_count": 33.0,
+            "y_tick_error_mean": 8612.573896122518,
+            "y_tick_error_mean_norm": 0.0971983117252142,
+            "y_tick_error_median_norm": 0.005610098176717908,
+            "y_tick_error_p90_norm": 0.3322042115502886,
+            "y_tick_error_rmse_norm": 0.24587099266293175,
+            "y_tick_truth_coverage": 0.2
+          }
+        },
+        "metrics": {
+          "axis_detection_f1": 1.0,
+          "axis_detection_precision": 1.0,
+          "axis_detection_recall": 1.0,
+          "axis_position_error_norm_mean": 0.00022388616006266805,
+          "axis_prediction_count": 120.0,
+          "axis_span_iou_mean": 0.9982670821411006,
+          "axis_truth_count": 120.0,
+          "plot_box_iou": 0.9964961087007007,
+          "plot_box_iou_at_0_5_rate": 1.0,
+          "plot_box_iou_at_0_75_rate": 1.0,
+          "plot_box_iou_median": 0.9995041581333081,
+          "tick_axis_evaluated_count": 74.0,
+          "tick_detection_complete_f1": 0.9111111111111111,
+          "tick_detection_f1": 0.8731808731808732,
+          "tick_detection_precision": 0.860655737704918,
+          "tick_detection_recall": 0.8860759493670886,
+          "tick_detection_strict_f1": 0.6268656716417911,
+          "tick_prediction_count": 433.0,
+          "tick_truth_count": 237.0,
+          "tick_truth_coverage": 0.6065573770491803,
+          "tick_unannotated_prediction_rate": 0.43648960739030024,
+          "x_axis_detection_f1": 1.0,
+          "x_tick_detection_f1": 0.8982630272952854,
+          "x_tick_detection_precision": 0.8786407766990292,
+          "x_tick_detection_recall": 0.9187817258883249,
+          "x_tick_truth_coverage": 1.0,
+          "y_axis_detection_f1": 1.0,
+          "y_tick_detection_f1": 0.7435897435897436,
+          "y_tick_detection_precision": 0.7631578947368421,
+          "y_tick_detection_recall": 0.725,
+          "y_tick_truth_coverage": 0.21311475409836064
+        },
+        "path": "data/model_optimization_pilot/axis_calibration_baseline_holdout_v1.json",
+        "status": "evaluated",
+        "task": "axis_calibration",
+        "task_metrics": {
+          "axis_calibration": {
+            "axis_detection_f1": 1.0,
+            "axis_detection_precision": 1.0,
+            "axis_detection_recall": 1.0,
+            "axis_position_error_norm_mean": 0.00022388616006266805,
+            "axis_prediction_count": 120.0,
+            "axis_span_iou_mean": 0.9982670821411006,
+            "axis_truth_count": 120.0,
+            "plot_box_iou": 0.9964961087007007,
+            "plot_box_iou_at_0_5_rate": 1.0,
+            "plot_box_iou_at_0_75_rate": 1.0,
+            "plot_box_iou_median": 0.9995041581333081,
+            "tick_axis_evaluated_count": 74.0,
+            "tick_detection_complete_f1": 0.9111111111111111,
+            "tick_detection_f1": 0.8731808731808732,
+            "tick_detection_precision": 0.860655737704918,
+            "tick_detection_recall": 0.8860759493670886,
+            "tick_detection_strict_f1": 0.6268656716417911,
+            "tick_prediction_count": 433.0,
+            "tick_truth_count": 237.0,
+            "tick_truth_coverage": 0.6065573770491803,
+            "tick_unannotated_prediction_rate": 0.43648960739030024,
+            "x_axis_detection_f1": 1.0,
+            "x_tick_detection_f1": 0.8982630272952854,
+            "x_tick_detection_precision": 0.8786407766990292,
+            "x_tick_detection_recall": 0.9187817258883249,
+            "x_tick_truth_coverage": 1.0,
+            "y_axis_detection_f1": 1.0,
+            "y_tick_detection_f1": 0.7435897435897436,
+            "y_tick_detection_precision": 0.7631578947368421,
+            "y_tick_detection_recall": 0.725,
+            "y_tick_truth_coverage": 0.21311475409836064
+          },
+          "coordinate_calibration": {
+            "x_axis_calibrated_rate": 0.9836065573770492,
+            "x_mapping_evaluated_axes": 60.0,
+            "x_tick_error_evaluated_count": 195.0,
+            "x_tick_error_mean": 9.925941749162513,
+            "x_tick_error_mean_norm": 0.011811005115816243,
+            "x_tick_error_median_norm": 0.002087459735283422,
+            "x_tick_error_p90_norm": 0.006905266010214139,
+            "x_tick_error_rmse_norm": 0.07113235715055777,
+            "y_axis_calibrated_rate": 1.0,
+            "y_mapping_evaluated_axes": 13.0,
+            "y_tick_error_evaluated_count": 40.0,
+            "y_tick_error_mean": 7106.964026355689,
+            "y_tick_error_mean_norm": 0.08549048068867673,
+            "y_tick_error_median_norm": 0.0040224720232097545,
+            "y_tick_error_p90_norm": 0.3249256481521362,
+            "y_tick_error_rmse_norm": 0.22564994894788445
+          }
+        }
+      },
+      "curve_count_baseline": {
+        "dataset": {
+          "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.22292555555555554,
+            "exact_k_rate": 0.5,
+            "mean_abs_error": 0.7666666666666667,
+            "observed_exact_k_rate": 0.5,
+            "over_prediction_rate": 0.24444444444444444,
+            "under_prediction_rate": 0.25555555555555554,
+            "within_1_rate": 0.7777777777777778
+          },
+          "crossing": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.16410714285714284,
+            "exact_k_rate": 0.39285714285714285,
+            "mean_abs_error": 0.8928571428571429,
+            "observed_exact_k_rate": 0.39285714285714285,
+            "over_prediction_rate": 0.14285714285714285,
+            "samples": 28,
+            "under_prediction_rate": 0.4642857142857143,
+            "within_1_rate": 0.7857142857142857
+          },
+          "crowded": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.43800000000000006,
+            "exact_k_rate": 0.0,
+            "mean_abs_error": 1.6,
+            "observed_exact_k_rate": 0.0,
+            "over_prediction_rate": 0.2,
+            "samples": 5,
+            "under_prediction_rate": 0.8,
+            "within_1_rate": 0.6
+          },
+          "long_curve": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.23194719101123595,
+            "exact_k_rate": 0.4943820224719101,
+            "mean_abs_error": 0.7752808988764045,
+            "observed_exact_k_rate": 0.4943820224719101,
+            "over_prediction_rate": 0.24719101123595505,
+            "samples": 89,
+            "under_prediction_rate": 0.25842696629213485,
+            "within_1_rate": 0.7752808988764045
+          }
+        },
+        "metrics": {
+          "abstention_rate": 0.0,
+          "coverage_rate": 1.0,
+          "ece": 0.22292555555555554,
+          "exact_k_rate": 0.5,
+          "mean_abs_error": 0.7666666666666667,
+          "observed_exact_k_rate": 0.5,
+          "over_prediction_rate": 0.24444444444444444,
+          "under_prediction_rate": 0.25555555555555554,
+          "within_1_rate": 0.7777777777777778
+        },
+        "path": "data/model_optimization_pilot/curve_count_deterministic_baseline_holdout_v1.json",
+        "status": "evaluated",
+        "task": "curve_count",
+        "task_metrics": {
+          "curve_count": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.22292555555555554,
+            "exact_k_rate": 0.5,
+            "mean_abs_error": 0.7666666666666667,
+            "observed_exact_k_rate": 0.5,
+            "over_prediction_rate": 0.24444444444444444,
+            "under_prediction_rate": 0.25555555555555554,
+            "within_1_rate": 0.7777777777777778
+          }
+        }
+      },
+      "curve_count_candidate_v1": {
+        "dataset": {
+          "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.3040693793988918,
+            "exact_k_rate": 0.36666666666666664,
+            "mean_abs_error": 0.8222222222222222,
+            "observed_exact_k_rate": 0.36666666666666664,
+            "over_prediction_rate": 0.3333333333333333,
+            "under_prediction_rate": 0.3,
+            "within_1_rate": 0.8666666666666667
+          },
+          "crossing": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.41766892914506704,
+            "exact_k_rate": 0.5,
+            "mean_abs_error": 0.8214285714285714,
+            "observed_exact_k_rate": 0.5,
+            "over_prediction_rate": 0.03571428571428571,
+            "samples": 28,
+            "under_prediction_rate": 0.4642857142857143,
+            "within_1_rate": 0.8214285714285714
+          },
+          "crowded": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.529860978069624,
+            "exact_k_rate": 0.0,
+            "mean_abs_error": 3.0,
+            "observed_exact_k_rate": 0.0,
+            "over_prediction_rate": 0.0,
+            "samples": 5,
+            "under_prediction_rate": 1.0,
+            "within_1_rate": 0.0
+          },
+          "long_curve": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.3077373560580776,
+            "exact_k_rate": 0.3595505617977528,
+            "mean_abs_error": 0.8314606741573034,
+            "observed_exact_k_rate": 0.3595505617977528,
+            "over_prediction_rate": 0.33707865168539325,
+            "samples": 89,
+            "under_prediction_rate": 0.30337078651685395,
+            "within_1_rate": 0.8651685393258427
+          }
+        },
+        "metrics": {
+          "abstention_rate": 0.0,
+          "coverage_rate": 1.0,
+          "ece": 0.3040693793988918,
+          "exact_k_rate": 0.36666666666666664,
+          "mean_abs_error": 0.8222222222222222,
+          "observed_exact_k_rate": 0.36666666666666664,
+          "over_prediction_rate": 0.3333333333333333,
+          "under_prediction_rate": 0.3,
+          "within_1_rate": 0.8666666666666667
+        },
+        "path": "data/model_optimization_pilot/curve_count_candidate_v1_holdout.json",
+        "status": "evaluated",
+        "task": "curve_count",
+        "task_metrics": {
+          "curve_count": {
+            "abstention_rate": 0.0,
+            "coverage_rate": 1.0,
+            "ece": 0.3040693793988918,
+            "exact_k_rate": 0.36666666666666664,
+            "mean_abs_error": 0.8222222222222222,
+            "observed_exact_k_rate": 0.36666666666666664,
+            "over_prediction_rate": 0.3333333333333333,
+            "under_prediction_rate": 0.3,
+            "within_1_rate": 0.8666666666666667
+          }
+        }
+      },
+      "embedding_baseline": {
+        "dataset": {
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "crossing": {
+            "centerline_f1": 0.2503668099078592,
+            "embedding_lr05": 0.24166666666666667,
+            "instance_purity": 0.7324300435677241,
+            "samples": 28
+          },
+          "crowded": {
+            "centerline_f1": 0.2821135014919032,
+            "embedding_lr05": 0.12000000000000002,
+            "instance_purity": 0.6142415583088443,
+            "samples": 5
+          },
+          "long_curve": {
+            "centerline_f1": 0.25343417172689564,
+            "embedding_lr05": 0.33913857677902626,
+            "instance_purity": 0.8519349162844161,
+            "samples": 89
+          }
+        },
+        "metrics": {
+          "centerline_chamfer_px": 6.172802859243882,
+          "centerline_f1": 0.2522513472811892,
+          "centerline_precision": 0.1600195221943385,
+          "centerline_recall": 0.6910066856022462,
+          "embedding_lr05": 0.3353703703703703,
+          "embedding_lr06": 0.18555555555555556,
+          "embedding_lr07": 0.05277777777777778,
+          "foreground_iou": 0.5307733196502887,
+          "foreground_recall": 0.7211817558996491,
+          "instance_pixel_coverage": 0.6547714787703135,
+          "instance_purity": 0.850349148309164,
+          "mean_matched_iou": 0.35724880427190914
+        },
+        "path": "data/model_optimization_pilot/embedding_baseline_holdout_v1.json",
+        "status": "evaluated",
+        "task": "embedding_centerline",
+        "task_metrics": {
+          "embedding_centerline": {
+            "centerline_chamfer_px": 6.172802859243882,
+            "centerline_f1": 0.2522513472811892,
+            "centerline_precision": 0.1600195221943385,
+            "centerline_recall": 0.6910066856022462,
+            "embedding_lr05": 0.3353703703703703,
+            "embedding_lr06": 0.18555555555555556,
+            "embedding_lr07": 0.05277777777777778,
+            "foreground_iou": 0.5307733196502887,
+            "foreground_recall": 0.7211817558996491,
+            "instance_pixel_coverage": 0.6547714787703135,
+            "instance_purity": 0.850349148309164,
+            "mean_matched_iou": 0.35724880427190914
+          }
+        }
+      },
+      "embedding_candidate_v2": {
+        "dataset": {
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "crossing": {
+            "centerline_f1": 0.2575816045338811,
+            "embedding_lr05": 0.1869047619047619,
+            "instance_purity": 0.7235195460136575,
+            "samples": 28
+          },
+          "crowded": {
+            "centerline_f1": 0.29554063131571395,
+            "embedding_lr05": 0.08,
+            "instance_purity": 0.6085849992259806,
+            "samples": 5
+          },
+          "long_curve": {
+            "centerline_f1": 0.2627800478931942,
+            "embedding_lr05": 0.31348314606741573,
+            "instance_purity": 0.8487498826614819,
+            "samples": 89
+          }
+        },
+        "metrics": {
+          "centerline_chamfer_px": 6.148353960451394,
+          "centerline_f1": 0.2615764185449997,
+          "centerline_precision": 0.1706988437624531,
+          "centerline_recall": 0.6484581666393531,
+          "embedding_lr05": 0.31,
+          "embedding_lr06": 0.1809259259259259,
+          "embedding_lr07": 0.05,
+          "foreground_iou": 0.5307733196502887,
+          "foreground_recall": 0.7211817558996491,
+          "instance_pixel_coverage": 0.656060452143355,
+          "instance_purity": 0.8471995039487069,
+          "mean_matched_iou": 0.3513253319229774
+        },
+        "path": "data/model_optimization_pilot/embedding_candidate_v2_holdout.json",
+        "status": "evaluated",
+        "task": "embedding_centerline",
+        "task_metrics": {
+          "embedding_centerline": {
+            "centerline_chamfer_px": 6.148353960451394,
+            "centerline_f1": 0.2615764185449997,
+            "centerline_precision": 0.1706988437624531,
+            "centerline_recall": 0.6484581666393531,
+            "embedding_lr05": 0.31,
+            "embedding_lr06": 0.1809259259259259,
+            "embedding_lr07": 0.05,
+            "foreground_iou": 0.5307733196502887,
+            "foreground_recall": 0.7211817558996491,
+            "instance_pixel_coverage": 0.656060452143355,
+            "instance_purity": 0.8471995039487069,
+            "mean_matched_iou": 0.3513253319229774
+          }
+        }
+      },
+      "evidence_fusion_availability": {
+        "dataset": {
+          "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {},
+        "metrics": {},
+        "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+        "status": "not_available",
+        "task": "evidence_fusion",
+        "task_metrics": {
+          "evidence_fusion": {}
+        }
+      },
+      "foreground_baseline": {
+        "dataset": {
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "background_false_positive": 0.027680277825557296,
+            "f1": 0.6118280386400617,
+            "iou": 0.4407436943479808,
+            "macro_background_false_positive": 0.025753582795602744,
+            "macro_f1": 0.6127271225643626,
+            "macro_iou": 0.46011624977416016,
+            "macro_precision": 0.5668916231483723,
+            "macro_recall": 0.7126112690444069,
+            "precision": 0.5273869911483295,
+            "recall": 0.7284639424279781,
+            "samples": 90.0,
+            "thin_line_recall": 0.7763476014110189
+          },
+          "crossing": {
+            "background_false_positive": 0.02327063983209816,
+            "f1": 0.6295300814960545,
+            "iou": 0.45935344730752814,
+            "macro_background_false_positive": 0.02069856670206981,
+            "macro_f1": 0.5967596987509589,
+            "macro_iou": 0.44297398753864503,
+            "macro_precision": 0.5854327160862095,
+            "macro_recall": 0.6471479644609517,
+            "precision": 0.5683108710938911,
+            "recall": 0.7055308077967517,
+            "samples": 28.0,
+            "thin_line_recall": 0.7005535006227136
+          },
+          "crowded": {
+            "background_false_positive": 0.04172475694412386,
+            "f1": 0.6679579040761117,
+            "iou": 0.5014540502286635,
+            "macro_background_false_positive": 0.03982277188859781,
+            "macro_f1": 0.6855295375311077,
+            "macro_iou": 0.5260237991055128,
+            "macro_precision": 0.6201866535175002,
+            "macro_recall": 0.7906487589162191,
+            "precision": 0.5713201615307477,
+            "recall": 0.8039434417398434,
+            "samples": 5.0,
+            "thin_line_recall": 0.8579623157579647
+          },
+          "long_curve": {
+            "background_false_positive": 0.027863908744520754,
+            "f1": 0.6128104246191913,
+            "iou": 0.44176400651725184,
+            "macro_background_false_positive": 0.025871396815273173,
+            "macro_f1": 0.6146947105959586,
+            "macro_iou": 0.46213899883815146,
+            "macro_precision": 0.5692437711350816,
+            "macro_recall": 0.7142824988383477,
+            "precision": 0.5283976650422234,
+            "recall": 0.7293211852393799,
+            "samples": 89.0,
+            "thin_line_recall": 0.7783860830301667
+          }
+        },
+        "metrics": {
+          "background_false_positive": 0.027680277825557296,
+          "f1": 0.6118280386400617,
+          "iou": 0.4407436943479808,
+          "macro_background_false_positive": 0.025753582795602744,
+          "macro_f1": 0.6127271225643626,
+          "macro_iou": 0.46011624977416016,
+          "macro_precision": 0.5668916231483723,
+          "macro_recall": 0.7126112690444069,
+          "precision": 0.5273869911483295,
+          "recall": 0.7284639424279781,
+          "thin_line_recall": 0.7763476014110189
+        },
+        "path": "data/model_optimization_pilot/foreground_baseline_holdout_v1.json",
+        "status": "evaluated",
+        "task": "foreground",
+        "task_metrics": {
+          "foreground": {
+            "background_false_positive": 0.027680277825557296,
+            "f1": 0.6118280386400617,
+            "iou": 0.4407436943479808,
+            "macro_background_false_positive": 0.025753582795602744,
+            "macro_f1": 0.6127271225643626,
+            "macro_iou": 0.46011624977416016,
+            "macro_precision": 0.5668916231483723,
+            "macro_recall": 0.7126112690444069,
+            "precision": 0.5273869911483295,
+            "recall": 0.7284639424279781,
+            "thin_line_recall": 0.7763476014110189
+          }
+        }
+      },
+      "foreground_candidate_v2": {
+        "dataset": {
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "background_false_positive": 0.02321182805141015,
+            "f1": 0.6240042877440298,
+            "iou": 0.4534929013121438,
+            "macro_background_false_positive": 0.022513265108180955,
+            "macro_f1": 0.6174532109777044,
+            "macro_iou": 0.46612164913330906,
+            "macro_precision": 0.5858898068278681,
+            "macro_recall": 0.6951729389800151,
+            "precision": 0.5617699701569718,
+            "recall": 0.7017454475979057,
+            "samples": 90.0,
+            "thin_line_recall": 0.7622963332191631
+          },
+          "crossing": {
+            "background_false_positive": 0.02142297647001008,
+            "f1": 0.630648246142748,
+            "iou": 0.4605451041825517,
+            "macro_background_false_positive": 0.019684101660778944,
+            "macro_f1": 0.5995748532619747,
+            "macro_iou": 0.4459520576667876,
+            "macro_precision": 0.5829001989610207,
+            "macro_recall": 0.644800763604929,
+            "precision": 0.5822913867043715,
+            "recall": 0.6877641789705776,
+            "samples": 28.0,
+            "thin_line_recall": 0.6985981675993423
+          },
+          "crowded": {
+            "background_false_positive": 0.03653257430169661,
+            "f1": 0.6690416282603822,
+            "iou": 0.5026765994085277,
+            "macro_background_false_positive": 0.033913400273382216,
+            "macro_f1": 0.6822353701561067,
+            "macro_iou": 0.5225944238360843,
+            "macro_precision": 0.6316242366749133,
+            "macro_recall": 0.7562207274141116,
+            "precision": 0.5925729794135169,
+            "recall": 0.768170246846486,
+            "samples": 5.0,
+            "thin_line_recall": 0.832334202039123
+          },
+          "long_curve": {
+            "background_false_positive": 0.023323478484864026,
+            "f1": 0.624831014472844,
+            "iou": 0.45436671496290465,
+            "macro_background_false_positive": 0.02259021130452429,
+            "macro_f1": 0.618860883175257,
+            "macro_iou": 0.4676914450236324,
+            "macro_precision": 0.5880863469654152,
+            "macro_recall": 0.6955039209916184,
+            "precision": 0.5629907073337337,
+            "recall": 0.7019331016507385,
+            "samples": 89.0,
+            "thin_line_recall": 0.7629863706462604
+          }
+        },
+        "metrics": {
+          "background_false_positive": 0.02321182805141015,
+          "f1": 0.6240042877440298,
+          "iou": 0.4534929013121438,
+          "macro_background_false_positive": 0.022513265108180955,
+          "macro_f1": 0.6174532109777044,
+          "macro_iou": 0.46612164913330906,
+          "macro_precision": 0.5858898068278681,
+          "macro_recall": 0.6951729389800151,
+          "precision": 0.5617699701569718,
+          "recall": 0.7017454475979057,
+          "thin_line_recall": 0.7622963332191631
+        },
+        "path": "data/model_optimization_pilot/foreground_candidate_holdout_v2_official_iou.json",
+        "status": "evaluated",
+        "task": "foreground",
+        "task_metrics": {
+          "foreground": {
+            "background_false_positive": 0.02321182805141015,
+            "f1": 0.6240042877440298,
+            "iou": 0.4534929013121438,
+            "macro_background_false_positive": 0.022513265108180955,
+            "macro_f1": 0.6174532109777044,
+            "macro_iou": 0.46612164913330906,
+            "macro_precision": 0.5858898068278681,
+            "macro_recall": 0.6951729389800151,
+            "precision": 0.5617699701569718,
+            "recall": 0.7017454475979057,
+            "thin_line_recall": 0.7622963332191631
+          }
+        }
+      },
+      "foreground_candidate_v3": {
+        "dataset": {
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "background_false_positive": 0.03163053884156507,
+            "f1": 0.6233975027157551,
+            "iou": 0.4528522241864234,
+            "macro_background_false_positive": 0.029288501882083453,
+            "macro_f1": 0.6214284119366202,
+            "macro_iou": 0.46964215905541545,
+            "macro_precision": 0.5529634360082394,
+            "macro_recall": 0.7631316127969675,
+            "precision": 0.5145438788265428,
+            "recall": 0.7906656992480519,
+            "samples": 90.0,
+            "thin_line_recall": 0.8176719551890553
+          },
+          "crossing": {
+            "background_false_positive": 0.028010708416786826,
+            "f1": 0.6290521315430413,
+            "iou": 0.45884467674985896,
+            "macro_background_false_positive": 0.02592353255983529,
+            "macro_f1": 0.6014434018326471,
+            "macro_iou": 0.44866482582724865,
+            "macro_precision": 0.5549632522998493,
+            "macro_recall": 0.7006225143750109,
+            "precision": 0.539199834366897,
+            "recall": 0.7548384648031662,
+            "samples": 28.0,
+            "thin_line_recall": 0.744824049045979
+          },
+          "crowded": {
+            "background_false_positive": 0.042494384423320174,
+            "f1": 0.6627387642113328,
+            "iou": 0.4955940892285522,
+            "macro_background_false_positive": 0.03963754875587119,
+            "macro_f1": 0.6762646641077265,
+            "macro_iou": 0.5167869312339284,
+            "macro_precision": 0.6137917565413064,
+            "macro_recall": 0.7783757911041931,
+            "precision": 0.5656496885701189,
+            "recall": 0.8000629272618061,
+            "samples": 5.0,
+            "thin_line_recall": 0.836357872739961
+          },
+          "long_curve": {
+            "background_false_positive": 0.031727862117724985,
+            "f1": 0.6243176357954443,
+            "iou": 0.4538239727718222,
+            "macro_background_false_positive": 0.029336101023948003,
+            "macro_f1": 0.6228244453193664,
+            "macro_iou": 0.47120181650175263,
+            "macro_precision": 0.5552850879690551,
+            "macro_recall": 0.7618093106294417,
+            "precision": 0.515998805613616,
+            "recall": 0.7901961680918195,
+            "samples": 89.0,
+            "thin_line_recall": 0.8166526679330749
+          }
+        },
+        "metrics": {
+          "background_false_positive": 0.03163053884156507,
+          "f1": 0.6233975027157551,
+          "iou": 0.4528522241864234,
+          "macro_background_false_positive": 0.029288501882083453,
+          "macro_f1": 0.6214284119366202,
+          "macro_iou": 0.46964215905541545,
+          "macro_precision": 0.5529634360082394,
+          "macro_recall": 0.7631316127969675,
+          "precision": 0.5145438788265428,
+          "recall": 0.7906656992480519,
+          "thin_line_recall": 0.8176719551890553
+        },
+        "path": "data/model_optimization_pilot/foreground_candidate_holdout_v3_synth2000.json",
+        "status": "evaluated",
+        "task": "foreground",
+        "task_metrics": {
+          "foreground": {
+            "background_false_positive": 0.03163053884156507,
+            "f1": 0.6233975027157551,
+            "iou": 0.4528522241864234,
+            "macro_background_false_positive": 0.029288501882083453,
+            "macro_f1": 0.6214284119366202,
+            "macro_iou": 0.46964215905541545,
+            "macro_precision": 0.5529634360082394,
+            "macro_recall": 0.7631316127969675,
+            "precision": 0.5145438788265428,
+            "recall": 0.7906656992480519,
+            "thin_line_recall": 0.8176719551890553
+          }
+        }
+      },
+      "tracking_baseline": {
+        "dataset": {
+          "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "curve_lr05": 0.6411111111111112,
+            "curve_lr06": 0.4894444444444444,
+            "curve_lr07": 0.3196296296296296,
+            "false_merge_rate": 0.018990299823633157,
+            "false_split_rate": 0.8320370370370369,
+            "mean_matched_iou": 0.6247582006892037,
+            "samples": 90,
+            "track_continuity": 0.5846604938271605
+          },
+          "crossing": {
+            "curve_lr05": 0.7401515151515151,
+            "curve_lr06": 0.6007575757575757,
+            "curve_lr07": 0.4287878787878788,
+            "false_merge_rate": 0.06551226551226551,
+            "false_split_rate": 0.756060606060606,
+            "mean_matched_iou": 0.6768999699616018,
+            "samples": 22,
+            "track_continuity": 0.6449494949494949
+          },
+          "crowded": {
+            "curve_lr05": 0.7111111111111111,
+            "curve_lr06": 0.5875,
+            "curve_lr07": 0.3972222222222222,
+            "false_merge_rate": 0.03518518518518519,
+            "false_split_rate": 0.7541666666666665,
+            "mean_matched_iou": 0.6680909409810599,
+            "samples": 12,
+            "track_continuity": 0.6418981481481482
+          },
+          "long_curve": {
+            "curve_lr05": 0.6231707317073171,
+            "curve_lr06": 0.46524390243902436,
+            "curve_lr07": 0.3083333333333333,
+            "false_merge_rate": 0.010680410375532327,
+            "false_split_rate": 0.8278455284552845,
+            "mean_matched_iou": 0.6207714738465736,
+            "samples": 82,
+            "track_continuity": 0.5839092140921409
+          },
+          "multi_curve": {
+            "curve_lr05": 0.6836065573770491,
+            "curve_lr06": 0.5418032786885245,
+            "curve_lr07": 0.3896174863387977,
+            "false_merge_rate": 0.028018475149622687,
+            "false_split_rate": 0.7685792349726775,
+            "mean_matched_iou": 0.6537584863952557,
+            "samples": 61,
+            "track_continuity": 0.6331056466302368
+          }
+        },
+        "metrics": {
+          "curve_lr05": 0.6411111111111112,
+          "curve_lr06": 0.4894444444444444,
+          "curve_lr07": 0.3196296296296296,
+          "false_merge_rate": 0.018990299823633157,
+          "false_split_rate": 0.8320370370370369,
+          "mean_matched_iou": 0.6247582006892037,
+          "pair_accuracy": 0.8391472868217055,
+          "pair_average_precision": 0.7316807158175426,
+          "pair_roc_auc": 0.8546532436022705,
+          "pair_samples": 1548,
+          "track_continuity": 0.5846604938271605
+        },
+        "path": "data/model_optimization_pilot/tracking_production_baseline_holdout_v1.json",
+        "status": "evaluated",
+        "task": "curve_tracking",
+        "task_metrics": {
+          "curve_tracking": {
+            "curve_lr05": 0.6411111111111112,
+            "curve_lr06": 0.4894444444444444,
+            "curve_lr07": 0.3196296296296296,
+            "false_merge_rate": 0.018990299823633157,
+            "false_split_rate": 0.8320370370370369,
+            "mean_matched_iou": 0.6247582006892037,
+            "pair_accuracy": 0.8391472868217055,
+            "pair_average_precision": 0.7316807158175426,
+            "pair_roc_auc": 0.8546532436022705,
+            "pair_samples": 1548,
+            "track_continuity": 0.5846604938271605
+          }
+        }
+      },
+      "tracking_candidate_v1": {
+        "dataset": {
+          "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+          "id": "matcurvs_l1",
+          "locked": true,
+          "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "split": "holdout",
+          "tuning_allowed": false,
+          "version": "stage4-v1"
+        },
+        "hard_subsets": {
+          "all": {
+            "curve_lr05": 0.9435185185185184,
+            "curve_lr06": 0.8987037037037038,
+            "curve_lr07": 0.882037037037037,
+            "false_merge_rate": 0.07185185185185185,
+            "false_split_rate": 0.12388888888888887,
+            "mean_matched_iou": 0.9414502353715507,
+            "samples": 90,
+            "track_continuity": 0.9565432098765431
+          },
+          "crossing": {
+            "curve_lr05": 0.8409090909090909,
+            "curve_lr06": 0.740909090909091,
+            "curve_lr07": 0.6727272727272727,
+            "false_merge_rate": 0.25984848484848483,
+            "false_split_rate": 0.35909090909090907,
+            "mean_matched_iou": 0.8417131992222491,
+            "samples": 22,
+            "track_continuity": 0.8752525252525253
+          },
+          "crowded": {
+            "curve_lr05": 0.8125,
+            "curve_lr06": 0.7541666666666668,
+            "curve_lr07": 0.7541666666666668,
+            "false_merge_rate": 0.24722222222222223,
+            "false_split_rate": 0.22083333333333333,
+            "mean_matched_iou": 0.8643986726809075,
+            "samples": 12,
+            "track_continuity": 0.9263888888888889
+          },
+          "long_curve": {
+            "curve_lr05": 0.9489837398373984,
+            "curve_lr06": 0.9058943089430894,
+            "curve_lr07": 0.8876016260162601,
+            "false_merge_rate": 0.06991869918699185,
+            "false_split_rate": 0.125,
+            "mean_matched_iou": 0.943150680850868,
+            "samples": 82,
+            "track_continuity": 0.9559620596205963
+          },
+          "multi_curve": {
+            "curve_lr05": 0.9166666666666666,
+            "curve_lr06": 0.8669398907103825,
+            "curve_lr07": 0.8423497267759563,
+            "false_merge_rate": 0.10601092896174863,
+            "false_split_rate": 0.16639344262295083,
+            "mean_matched_iou": 0.9202643790022325,
+            "samples": 61,
+            "track_continuity": 0.9413479052823315
+          }
+        },
+        "metrics": {
+          "curve_lr05": 0.9435185185185184,
+          "curve_lr06": 0.8987037037037038,
+          "curve_lr07": 0.882037037037037,
+          "false_merge_rate": 0.07185185185185185,
+          "false_split_rate": 0.12388888888888887,
+          "mean_matched_iou": 0.9414502353715507,
+          "pair_accuracy": 0.8624031007751938,
+          "pair_average_precision": 0.8730490435712137,
+          "pair_roc_auc": 0.9633932394304345,
+          "pair_samples": 1548,
+          "track_continuity": 0.9565432098765431
+        },
+        "path": "data/model_optimization_pilot/tracking_candidate_v1_holdout.json",
+        "status": "evaluated",
+        "task": "curve_tracking",
+        "task_metrics": {
+          "curve_tracking": {
+            "curve_lr05": 0.9435185185185184,
+            "curve_lr06": 0.8987037037037038,
+            "curve_lr07": 0.882037037037037,
+            "false_merge_rate": 0.07185185185185185,
+            "false_split_rate": 0.12388888888888887,
+            "mean_matched_iou": 0.9414502353715507,
+            "pair_accuracy": 0.8624031007751938,
+            "pair_average_precision": 0.8730490435712137,
+            "pair_roc_auc": 0.9633932394304345,
+            "pair_samples": 1548,
+            "track_continuity": 0.9565432098765431
+          }
+        }
+      }
+    },
+    "wp10_1_baseline": {
+      "content_digest": "916d5f3f9a94e3377bc7101e087675d763442415539e472ce51d3753f146bb87",
+      "frozen_artifact_count": 82,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+      "status": "verified_candidate_baseline_frozen"
+    },
+    "wp9_reference_benchmark": {
+      "available": true,
+      "benchmark_id": "wp9-independent-reference-v1",
+      "benchmark_version": "1.0.0",
+      "external_reference": {
+        "claim_ceiling": "agreement_only",
+        "pixel_truth_materialized": false,
+        "record_counts": {
+          "admitted_total": 48,
+          "jarvis_numeric_properties": 24,
+          "materials_project": 0,
+          "starrydata2_numeric_curves": 24
+        },
+        "starrydata2_csv_is_image_truth": false,
+        "status": "partially_materialized_numeric_agreement_only"
+      },
+      "freeze_validation": {
+        "checked_files": 500,
+        "errors": [],
+        "external_bindings_checked": 13,
+        "freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+        "ok": true
+      },
+      "g7_ready": false,
+      "historical_holdout_reused": false,
+      "historical_round2_holdout_reused": false,
+      "human_gold": {
+        "materialized": false,
+        "status": "blocked_pending_double_human_annotation_and_rights"
+      },
+      "path": "data/benchmarks/wp9-independent-reference-v1",
+      "real_world_consistency": {
+        "blocking_reasons": [
+          "no per-image explicit usage rights registry entry",
+          "source PDFs and extracted images do not carry verified benchmark-use permission",
+          "no independent numeric reference paired to the same image"
+        ],
+        "materialized": false,
+        "sample_count": 0,
+        "status": "blocked_not_materialized"
+      },
+      "release_ready": false,
+      "scientifically_verified": false,
+      "status": "frozen_candidate_reference_benchmark",
+      "synthetic_ground_truth": {
+        "claim_ceiling": "accuracy_within_generated_domain",
+        "curves": 154,
+        "legend_truth_sample_count": 41,
+        "materialized": true,
+        "samples": 45,
+        "scenario_count": 15,
+        "scenario_family_count": 9,
+        "split_counts": {
+          "test": 6,
+          "train": 27,
+          "validation": 12
+        },
+        "status": "frozen_candidate_benchmark",
+        "task_label_counts": {
+          "calibration": 45,
+          "dashed": 3,
+          "dotted": 3,
+          "foreground": 45,
+          "instance": 45,
+          "legend": 41,
+          "multi_panel": 3,
+          "occluded": 3,
+          "real_coordinates": 45,
+          "trajectory": 45
+        },
+        "truth_origin": "generator_truth",
+        "usable_as_frozen_evaluation_reference": true,
+        "usable_as_real_paper_gold": false
+      }
+    }
+  },
+  "focus_area_map": {
+    "axis_calibration": {
+      "covered": true,
+      "label": "Axis Calibration",
+      "priority_id": "axis_calibration_and_tick_coverage",
+      "priority_level": "P3",
+      "priority_rank": 5
+    },
+    "curve_count": {
+      "covered": true,
+      "label": "Curve Count",
+      "priority_id": "curve_count_and_auto_k",
+      "priority_level": "P1",
+      "priority_rank": 2
+    },
+    "false_merge": {
+      "covered": true,
+      "label": "False Merge",
+      "priority_id": "trajectory_continuity_false_merge_false_split",
+      "priority_level": "P2",
+      "priority_rank": 3
+    },
+    "false_split": {
+      "covered": true,
+      "label": "False Split",
+      "priority_id": "trajectory_continuity_false_merge_false_split",
+      "priority_level": "P2",
+      "priority_rank": 3
+    },
+    "instance_separation": {
+      "covered": true,
+      "label": "Instance Separation",
+      "priority_id": "instance_separation",
+      "priority_level": "P1",
+      "priority_rank": 1
+    },
+    "legend_binding": {
+      "covered": true,
+      "label": "Legend Binding",
+      "priority_id": "legend_binding_groundwork",
+      "priority_level": "P4",
+      "priority_rank": 6
+    },
+    "numeric_recovery": {
+      "covered": true,
+      "label": "Numeric Recovery",
+      "priority_id": "numeric_recovery_composite",
+      "priority_level": "P4",
+      "priority_rank": 7
+    },
+    "trajectory_continuity": {
+      "covered": true,
+      "label": "Trajectory Continuity",
+      "priority_id": "trajectory_continuity_false_merge_false_split",
+      "priority_level": "P2",
+      "priority_rank": 3
+    }
+  },
+  "generated_at": "2026-12-29T12:23:22+00:00",
+  "metric_and_gate_contract": {
+    "axis_calibration_and_tick_coverage": {
+      "claim_ceiling": "scoped_reference_evaluation_only",
+      "guard_metrics": [
+        "x_axis_metrics",
+        "y_axis_metrics",
+        "unavailable_rate"
+      ],
+      "priority_id": "axis_calibration_and_tick_coverage",
+      "required_metrics": [
+        "axis_detection_f1",
+        "tick_detection_strict_f1",
+        "tick_truth_coverage",
+        "calibration_success_rate",
+        "coordinate_error_mean",
+        "coordinate_error_median",
+        "coordinate_error_p90"
+      ],
+      "rule": "Calibration success rate is insufficient when coverage or tail error is poor."
+    },
+    "curve_count_and_auto_k": {
+      "claim_ceiling": "scoped_reference_evaluation_only",
+      "guard_metrics": [
+        "within_1_rate",
+        "coverage_rate",
+        "abstention_rate",
+        "panel_lr05"
+      ],
+      "priority_id": "curve_count_and_auto_k",
+      "required_metrics": [
+        "exact_k_rate",
+        "mean_abs_error",
+        "ece",
+        "over_prediction_rate",
+        "under_prediction_rate"
+      ],
+      "rule": "Within-1 alone cannot justify a count-model change."
+    },
+    "evidence_fusion_governance_first": {
+      "claim_ceiling": "not_evaluable_until_regoverned",
+      "guard_metrics": [
+        "fallback_rate",
+        "false_confidence_rate",
+        "trace_completeness"
+      ],
+      "priority_id": "evidence_fusion_governance_first",
+      "required_metrics": [
+        "split_coverage",
+        "candidate_governance_binding_rate",
+        "same_path_on_off_delta"
+      ],
+      "rule": "No ranker training or evaluation until candidate data is governance-bound and split-complete."
+    },
+    "foreground_precision_hard_subsets": {
+      "claim_ceiling": "scoped_reference_evaluation_only",
+      "guard_metrics": [
+        "crossing_iou",
+        "long_curve_iou",
+        "latency"
+      ],
+      "priority_id": "foreground_precision_hard_subsets",
+      "required_metrics": [
+        "iou",
+        "precision",
+        "recall",
+        "f1",
+        "thin_line_recall",
+        "background_false_positive"
+      ],
+      "rule": "Recall and thin-line gains cannot compensate for background false-positive or IoU regressions."
+    },
+    "instance_separation": {
+      "claim_ceiling": "scoped_reference_evaluation_only",
+      "guard_metrics": [
+        "crossing_subset_lr05",
+        "crowded_subset_lr05",
+        "long_curve_subset_lr05",
+        "false_merge_rate",
+        "false_split_rate",
+        "latency"
+      ],
+      "priority_id": "instance_separation",
+      "required_metrics": [
+        "embedding_lr05",
+        "embedding_lr06",
+        "embedding_lr07",
+        "instance_f1",
+        "mean_matched_iou",
+        "centerline_f1"
+      ],
+      "rule": "A candidate cannot be accepted on centerline or aggregate metrics alone."
+    },
+    "legend_binding_groundwork": {
+      "claim_ceiling": "evaluation_contract_only_not_accuracy",
+      "guard_metrics": [
+        "paper_group_separation",
+        "color_style_confusion",
+        "ocr_dependency_rate"
+      ],
+      "priority_id": "legend_binding_groundwork",
+      "required_metrics": [
+        "binding_accuracy",
+        "unsupported_binding_rate",
+        "abstention_rate"
+      ],
+      "rule": "No accuracy report until governed legend truth exists; unsupported bindings must abstain."
+    },
+    "numeric_recovery_composite": {
+      "claim_ceiling": "agreement_or_missing_only",
+      "guard_metrics": [
+        "coverage_rate",
+        "abstention_rate",
+        "upstream_failure_attribution"
+      ],
+      "priority_id": "numeric_recovery_composite",
+      "required_metrics": [
+        "pointwise_mae",
+        "pointwise_rmse",
+        "p95_abs_error",
+        "normalized_coordinate_error",
+        "missing_point_rate"
+      ],
+      "rule": "Numeric metrics cannot be reported as accuracy without an independent image-level reference."
+    },
+    "trajectory_continuity_false_merge_false_split": {
+      "claim_ceiling": "scoped_reference_evaluation_only",
+      "guard_metrics": [
+        "pair_accuracy",
+        "pair_roc_auc",
+        "latency",
+        "short_curve_retention"
+      ],
+      "priority_id": "trajectory_continuity_false_merge_false_split",
+      "required_metrics": [
+        "curve_lr05",
+        "curve_lr06",
+        "curve_lr07",
+        "false_merge_rate",
+        "false_split_rate",
+        "track_continuity",
+        "mean_matched_iou"
+      ],
+      "rule": "LR@0.5 improvement cannot compensate for a false-merge increase."
+    }
+  },
+  "next_stage_recommendation": {
+    "entry_conditions": [
+      "Use only governed Train/Validation and frozen non-holdout references for candidate design.",
+      "Define false-merge, false-split, hard-subset and latency guards before running an experiment.",
+      "Do not train or promote without explicit authorization and leave the historical Stage 4 Holdout untouched."
+    ],
+    "input_baseline_content_digest": "916d5f3f9a94e3377bc7101e087675d763442415539e472ce51d3753f146bb87",
+    "next_stage": "WP10.3",
+    "requires_separate_authorization": true,
+    "stage_title": "MatCurvs Instance Separation",
+    "started": false,
+    "stop_conditions": [
+      "A candidate improves aggregate metrics while regressing a hard subset or false-merge guard.",
+      "Any evaluation depends on the consumed historical holdout.",
+      "A data or license boundary is unclear."
+    ]
+  },
+  "optimization_candidates": [
+    {
+      "candidate_group_id": "instance_separation",
+      "directions": [
+        "Instance embedding and boundary separation",
+        "Geometry constraints and graph-based association",
+        "Local refinement and Hungarian matching",
+        "Post-processing changes only after side-effect controls are defined"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "Report embedding LR@0.5/0.6/0.7, instance F1, pair accuracy and matched IoU together",
+        "Do not accept a candidate that improves mean metrics while regressing crossing, crowded, or long-curve subsets",
+        "False merge and false split must stay within the locked baseline guard",
+        "Report latency and coordinate-space changes with the comparison"
+      ],
+      "next_action": "In WP10.3, define a controlled Train/Validation experiment and side-effect guard first; do not train or promote until separate authorization.",
+      "priority_rank": 1,
+      "side_effects_to_guard": [
+        "False merge may rise when separation score is forced upward",
+        "Centerline F1 can improve while instance LR and matched IoU regress",
+        "Dense, crossing, and long-curve subsets must be reported separately"
+      ]
+    },
+    {
+      "candidate_group_id": "curve_count_and_auto_k",
+      "directions": [
+        "Bounded count intervals that preserve uncertainty instead of forcing one integer",
+        "Short-fragment filtering protected against removing genuine short trajectories",
+        "Chart-type guards so EIS, GCD, XPS and other geometries do not share one rule blindly",
+        "Calibration-aware count model only after governed train/validation features exist"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "Exact-K, MAE and ECE must be reported together; Within-1 is secondary only",
+        "Over-count and under-count rates must be reported separately",
+        "Coverage and abstention must remain separate from accuracy",
+        "Use Train/Validation selection and do not reuse the historical Stage 4 Holdout"
+      ],
+      "next_action": "In WP10.4, prototype deterministic count guards on permitted Validation data and require exact-K/ECE non-regression before any later independent evaluation.",
+      "priority_rank": 2,
+      "side_effects_to_guard": [
+        "Raising Within-1 while reducing Exact-K and worsening ECE is not an improvement",
+        "Aggressive filtering can increase under-count and delete short real curves",
+        "Count calibration can hide errors if abstain/missing predictions are scored as correct"
+      ]
+    },
+    {
+      "candidate_group_id": "trajectory_continuity_false_merge_false_split",
+      "directions": [
+        "False-merge guard on same-curve versus different-curve decisions",
+        "Continuity-aware graph association with intersection/dense-cluster safeguards",
+        "Paired ablation of deterministic and model connection scores on identical panels",
+        "Short-trajectory protection so fragment cleanup does not create under-count"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "Curve LR@0.5/0.6/0.7, false merge, false split, continuity and matched IoU must move in a documented trade-off",
+        "False-merge rate must remain within a locked tolerance against the baseline",
+        "Pair ROC AUC alone is not a promotion gate",
+        "Use identical panels for paired algorithm comparisons and report latency"
+      ],
+      "next_action": "After instance separation controls are defined, run a controlled WP10.4 false-merge guard study on permitted data; do not promote on LR@0.5 alone.",
+      "priority_rank": 3,
+      "side_effects_to_guard": [
+        "Higher LR@0.5 can conceal destructive false merges",
+        "Aggressive fragment removal can delete legitimate short curves",
+        "Lower false split can be purchased by merging different curves"
+      ]
+    },
+    {
+      "candidate_group_id": "foreground_precision_hard_subsets",
+      "directions": [
+        "Controlled hard-subset training with fixed scenario sampling and source weighting",
+        "Background false-positive penalty and thin-line protection",
+        "Crossing/long-curve guards evaluated separately from aggregate IoU",
+        "Avoid a recall-only candidate unless background false positives remain controlled"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "Report IoU, precision, recall, thin-line recall and background false positive together",
+        "Evaluate all, crossing, crowded, long-curve and thin-line subsets",
+        "Use the historical 2pp IoU gate as a comparison threshold, not as release approval",
+        "Do not train on the frozen WP9.2 evaluation benchmark"
+      ],
+      "next_action": "Keep foreground as an upstream guard in WP10.3/WP10.4; only test controlled hard-subset changes after WP10.3 defines the instance-separation contract.",
+      "priority_rank": 4,
+      "side_effects_to_guard": [
+        "Higher recall can increase background false positives and downstream false splits",
+        "Thin-line recall gains can come from a thicker mask that changes IoU",
+        "Synthetic additions can overfit a generator family if scenario coverage is not frozen"
+      ]
+    },
+    {
+      "candidate_group_id": "axis_calibration_and_tick_coverage",
+      "directions": [
+        "Tick detection and strict position refinement",
+        "x/y separation with explicit y-axis coverage reporting",
+        "Log/linear/non-uniform axis type checks and outlier rejection",
+        "Abstain from mapping when calibration evidence is insufficient"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "Report axis F1, strict tick F1, tick truth coverage, calibration status, mean/median/p90 error and abstention",
+        "Mapping must fail closed when scale, ticks or unit evidence is unstable",
+        "Do not promote on calibrated-rate alone",
+        "Evaluate x and y separately; sparse y evidence cannot justify a general y claim"
+      ],
+      "next_action": "In WP10.6, first expand governed tick evidence and define fail-closed mapping status; do not tune against the diagnostic Holdout.",
+      "priority_rank": 5,
+      "side_effects_to_guard": [
+        "A high tick recall can include unannotated/duplicate ticks",
+        "A forced mapping can create plausible-looking but wrong numeric coordinates",
+        "A small number of extreme y errors can dominate mean error"
+      ]
+    },
+    {
+      "candidate_group_id": "legend_binding_groundwork",
+      "directions": [
+        "First define a governed legend annotation schema and paper-group isolation",
+        "Then test color/style/marker matching with abstention",
+        "Keep OCR and legend evidence separate until OCR truth exists",
+        "Do not derive legend truth from model predictions or paper metadata alone"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "No Legend Binding accuracy may be reported from synthetic-only labels as Human Gold",
+        "No model training until governed labels have sample/image/annotation hashes and paper-group splits",
+        "Unsupported bindings must abstain or enter needs_review",
+        "Legend binding must not silently turn into a material-phase identification claim"
+      ],
+      "next_action": "Treat WP10.5 as data-governance groundwork only for now: define annotation fields and an abstention contract before any training request.",
+      "priority_rank": 6,
+      "side_effects_to_guard": [
+        "Color matching can confuse similar curves or multiple panels",
+        "A binding can be semantically plausible but unsupported by image evidence",
+        "Synthetic legend style coverage can overstate real-paper generalization"
+      ]
+    },
+    {
+      "candidate_group_id": "numeric_recovery_composite",
+      "directions": [
+        "Define a composite metric after upstream contracts are frozen",
+        "Trace pointwise error back to instance, tracking and axis status",
+        "Require independent numeric reference before reporting accuracy"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "Report pointwise coverage, missing-point rate, MAE/RMSE and p95 separately",
+        "Numeric claims require applicable axis/unit coordinate space and provenance",
+        "Do not use Starrydata2 CSV as image segmentation, mask or legend truth",
+        "Do not report accuracy without an independent image-level numeric reference"
+      ],
+      "next_action": "Keep numeric recovery as a composite acceptance metric after WP10.3–WP10.6; do not create a separate optimization model now.",
+      "priority_rank": 7,
+      "side_effects_to_guard": [
+        "Aggregate numeric MAE can hide missing points or abstentions",
+        "A plausible curve can be numerically wrong because of axis or unit calibration",
+        "Proxy agreement must not be reported as Human Gold accuracy"
+      ]
+    },
+    {
+      "candidate_group_id": "evidence_fusion_governance_first",
+      "directions": [
+        "Retain deterministic evidence rules",
+        "Regenerate candidate data with dataset/sample/image/annotation hashes",
+        "Require same-path on/off ablation after coverage is complete"
+      ],
+      "execution_state": "not_executed_planning_only",
+      "hard_gates": [
+        "No training until every candidate binds governance digest, sample ID and image/annotation hashes",
+        "No evaluation claim without complete split coverage and explicit omissions",
+        "Compare fusion on/off on identical paths and preserve deterministic fallback",
+        "Do not treat model score or trigger count as scientific correctness"
+      ],
+      "next_action": "Keep deterministic Evidence Fusion and schedule data regeneration as a separate governance task; do not train a ranker in WP10.2.",
+      "priority_rank": 8,
+      "side_effects_to_guard": [
+        "High model confidence is not evidence quality",
+        "Candidate ranking can amplify already-missing or mis-bound panels",
+        "Fusion should not hide upstream abstentions or failures"
+      ]
+    }
+  ],
+  "out_of_scope_items": [
+    {
+      "decision": "deferred_later_stage",
+      "item_id": "rag_retrieval",
+      "reason": "Not part of the MatCurvs curve-extraction error chain prioritized in WP10.2.",
+      "stage_mapping": "WP10.7"
+    },
+    {
+      "decision": "deferred_with_governance_prerequisites",
+      "item_id": "bandgap_model",
+      "reason": "Different model family; source/license and independent evaluation split must be resolved first.",
+      "stage_mapping": "WP10.8"
+    },
+    {
+      "decision": "blocked",
+      "item_id": "mlip",
+      "reason": "Not required for the current Agent-platform delivery and remains fail-closed.",
+      "stage_mapping": "not_current_delivery"
+    }
+  ],
+  "priority_id": "matcurvs-wp10_2-priority-v1",
+  "ranked_priorities": [
+    {
+      "blockers": [
+        "Historical Stage 4 Holdout was already consumed and cannot be reused for WP10 selection or promotion",
+        "Formal Human Gold remains unmaterialized; frozen synthetic results are scoped benchmark results only"
+      ],
+      "candidate_directions": [
+        "Instance embedding and boundary separation",
+        "Geometry constraints and graph-based association",
+        "Local refinement and Hungarian matching",
+        "Post-processing changes only after side-effect controls are defined"
+      ],
+      "current_bottleneck": "Baseline embedding LR@0.5 remains low and the v2 candidate improves centerline F1 while worsening instance matching and all available hard subsets.",
+      "evidence": [
+        {
+          "fact": "Oracle-K embedding LR@0.5=0.335370; mean matched IoU=0.35724880427190914.",
+          "path": "data/model_optimization_pilot/embedding_baseline_holdout_v1.json",
+          "source": "task_evidence:embedding_baseline"
+        },
+        {
+          "fact": "Candidate v2 embedding LR@0.5=0.310000, a 0.025370 absolute regression; centerline F1 0.2522513472811892 -> 0.2615764185449997.",
+          "path": "data/model_optimization_pilot/embedding_candidate_v2_holdout.json",
+          "source": "task_evidence:embedding_candidate_v2"
+        },
+        {
+          "fact": "3/3 available hard subsets regressed on embedding LR@0.5.",
+          "path": "data/model_optimization_pilot/embedding_candidate_v2_holdout.json",
+          "source": "task_evidence:embedding_hard_subsets"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "instance_separation"
+      ],
+      "hard_gates": [
+        "Report embedding LR@0.5/0.6/0.7, instance F1, pair accuracy and matched IoU together",
+        "Do not accept a candidate that improves mean metrics while regressing crossing, crowded, or long-curve subsets",
+        "False merge and false split must stay within the locked baseline guard",
+        "Report latency and coordinate-space changes with the comparison"
+      ],
+      "impact_path": [
+        "foreground masks -> instance separation -> false merge/split",
+        "instance separation -> curve count -> trajectory continuity",
+        "instance separation -> axis-constrained numeric recovery"
+      ],
+      "next_action": "In WP10.3, define a controlled Train/Validation experiment and side-effect guard first; do not train or promote until separate authorization.",
+      "planning_score": 84.61,
+      "priority_id": "instance_separation",
+      "priority_level": "P1",
+      "promotion_allowed_now": false,
+      "rank": 1,
+      "score_basis": {
+        "candidate_lr05_regression": 0.02537,
+        "data_readiness": {
+          "formal_evaluation_ready": false,
+          "frozen_reference_applicable": true,
+          "governed_labels_present": true,
+          "partial_coverage": false,
+          "scale": "0-5"
+        },
+        "embedding_lr05_baseline": 0.3353703703703703,
+        "embedding_lr05_candidate_v2": 0.31,
+        "embedding_lr05_deficit": 0.66463,
+        "hard_subset_regression_fraction": 1.0,
+        "hard_subset_results": {
+          "crossing": {
+            "baseline_embedding_lr05": 0.24166666666666667,
+            "candidate_embedding_lr05": 0.1869047619047619,
+            "regressed": true
+          },
+          "crowded": {
+            "baseline_embedding_lr05": 0.12000000000000002,
+            "candidate_embedding_lr05": 0.08,
+            "regressed": true
+          },
+          "long_curve": {
+            "baseline_embedding_lr05": 0.33913857677902626,
+            "candidate_embedding_lr05": 0.31348314606741573,
+            "regressed": true
+          }
+        },
+        "upstream_leverage_note": "Topology: instance separation feeds false-merge/split control, curve count, tracking continuity, and numeric recovery."
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 3.899,
+        "data_readiness": 4.0,
+        "downstream_impact": 3.874,
+        "evidence_grounding": 5.0,
+        "upstream_leverage": 5.0
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "False merge may rise when separation score is forced upward",
+        "Centerline F1 can improve while instance LR and matched IoU regress",
+        "Dense, crossing, and long-curve subsets must be reported separately"
+      ],
+      "stage_mapping": "WP10.3",
+      "title": "Instance Separation（实例分离）",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "No new locked independent Holdout exists for count promotion",
+        "Historical WP9 count-error bins are diagnostic and cannot be reused as a new test set"
+      ],
+      "candidate_directions": [
+        "Bounded count intervals that preserve uncertainty instead of forcing one integer",
+        "Short-fragment filtering protected against removing genuine short trajectories",
+        "Chart-type guards so EIS, GCD, XPS and other geometries do not share one rule blindly",
+        "Calibration-aware count model only after governed train/validation features exist"
+      ],
+      "current_bottleneck": "Auto-K misses 35/90 historical panels and over-count panels have a substantially lower Panel LR@0.5 than exact-count panels.",
+      "evidence": [
+        {
+          "fact": "Exact-count panels=55/90; count-error panels=35 (38.9%).",
+          "path": "data/reports/stage1_matcurvs/error_propagation_baseline.json",
+          "source": "wp9_error_propagation"
+        },
+        {
+          "fact": "Exact-count Panel LR@0.5 exceeds over-count Panel LR@0.5 by 0.468934; over-count direction has 27 panels.",
+          "path": "data/reports/stage1_matcurvs/error_propagation_baseline.json",
+          "source": "wp9_error_propagation"
+        },
+        {
+          "fact": "Ridge candidate exact-K 50.000% -> 36.667%, MAE 0.7666666666666667 -> 0.8222222222222222, ECE 0.22292555555555554 -> 0.3040693793988918.",
+          "path": "data/model_optimization_pilot/curve_count_candidate_v1_holdout.json",
+          "source": "task_evidence:curve_count"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "curve_count"
+      ],
+      "hard_gates": [
+        "Exact-K, MAE and ECE must be reported together; Within-1 is secondary only",
+        "Over-count and under-count rates must be reported separately",
+        "Coverage and abstention must remain separate from accuracy",
+        "Use Train/Validation selection and do not reuse the historical Stage 4 Holdout"
+      ],
+      "impact_path": [
+        "over-count -> extra candidate instances -> unmatched/fragmented curves",
+        "curve count -> panel-level matching loss",
+        "under-count -> merged/dropped trajectories -> numeric point loss"
+      ],
+      "next_action": "In WP10.4, prototype deterministic count guards on permitted Validation data and require exact-K/ECE non-regression before any later independent evaluation.",
+      "planning_score": 84.18,
+      "priority_id": "curve_count_and_auto_k",
+      "priority_level": "P1",
+      "promotion_allowed_now": false,
+      "rank": 2,
+      "score_basis": {
+        "baseline_exact_k_rate": 0.5,
+        "baseline_over_prediction_rate": 0.24444444444444444,
+        "candidate_ece_regression": 0.081144,
+        "candidate_exact_k_regression": 0.133333,
+        "data_readiness": {
+          "formal_evaluation_ready": false,
+          "frozen_reference_applicable": true,
+          "governed_labels_present": true,
+          "partial_coverage": false,
+          "scale": "0-5"
+        },
+        "upstream_leverage_note": "Count errors are downstream of foreground/instance/tracking and amplify matching loss before numeric recovery.",
+        "wp9_count_error_panel_rate": 0.388889,
+        "wp9_exact_minus_over_panel_lr05": 0.468934
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 4.632,
+        "data_readiness": 4.0,
+        "downstream_impact": 4.289,
+        "evidence_grounding": 5.0,
+        "upstream_leverage": 3.25
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "Raising Within-1 while reducing Exact-K and worsening ECE is not an improvement",
+        "Aggressive filtering can increase under-count and delete short real curves",
+        "Count calibration can hide errors if abstain/missing predictions are scored as correct"
+      ],
+      "stage_mapping": "WP10.4",
+      "title": "Curve Count / Auto-K 过计数治理",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "Historical Stage 4 Holdout was already used by the historical candidate and cannot select WP10 parameters",
+        "The candidate remains experimental and is not eligible for promotion"
+      ],
+      "candidate_directions": [
+        "False-merge guard on same-curve versus different-curve decisions",
+        "Continuity-aware graph association with intersection/dense-cluster safeguards",
+        "Paired ablation of deterministic and model connection scores on identical panels",
+        "Short-trajectory protection so fragment cleanup does not create under-count"
+      ],
+      "current_bottleneck": "The baseline false-split rate is high. The strong v1 candidate reduces splits and raises LR@0.5 but increases false merge several-fold.",
+      "evidence": [
+        {
+          "fact": "Baseline curve LR@0.5=0.641111, false split=0.832037, false merge=0.018990, continuity=0.584660.",
+          "path": "data/model_optimization_pilot/tracking_production_baseline_holdout_v1.json",
+          "source": "task_evidence:tracking_baseline"
+        },
+        {
+          "fact": "Candidate v1 curve LR@0.5=0.943519 and false split=0.123889, but false merge=0.071852 (2.78x baseline).",
+          "path": "data/model_optimization_pilot/tracking_candidate_v1_holdout.json",
+          "source": "task_evidence:tracking_candidate_v1"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "trajectory_continuity",
+        "false_merge",
+        "false_split"
+      ],
+      "hard_gates": [
+        "Curve LR@0.5/0.6/0.7, false merge, false split, continuity and matched IoU must move in a documented trade-off",
+        "False-merge rate must remain within a locked tolerance against the baseline",
+        "Pair ROC AUC alone is not a promotion gate",
+        "Use identical panels for paired algorithm comparisons and report latency"
+      ],
+      "impact_path": [
+        "trajectory breaks -> false split -> extra curve count",
+        "different-curve linkage -> false merge -> lost instance identity",
+        "tracking continuity -> numeric point recovery and matched IoU"
+      ],
+      "next_action": "After instance separation controls are defined, run a controlled WP10.4 false-merge guard study on permitted data; do not promote on LR@0.5 alone.",
+      "planning_score": 74.86,
+      "priority_id": "trajectory_continuity_false_merge_false_split",
+      "priority_level": "P2",
+      "promotion_allowed_now": false,
+      "rank": 3,
+      "score_basis": {
+        "baseline_continuity": 0.5846604938271605,
+        "baseline_curve_lr05": 0.6411111111111112,
+        "baseline_false_merge_rate": 0.018990299823633157,
+        "baseline_false_split_rate": 0.8320370370370369,
+        "candidate_continuity": 0.9565432098765431,
+        "candidate_curve_lr05": 0.9435185185185184,
+        "candidate_false_merge_excess": 0.052862,
+        "candidate_false_merge_excess_ratio": 2.783608,
+        "candidate_false_merge_rate": 0.07185185185185185,
+        "candidate_false_split_rate": 0.12388888888888887,
+        "data_readiness": {
+          "formal_evaluation_ready": false,
+          "frozen_reference_applicable": true,
+          "governed_labels_present": true,
+          "partial_coverage": false,
+          "scale": "0-5"
+        }
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 3.746,
+        "data_readiness": 4.0,
+        "downstream_impact": 3.162,
+        "evidence_grounding": 5.0,
+        "upstream_leverage": 4.0
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "Higher LR@0.5 can conceal destructive false merges",
+        "Aggressive fragment removal can delete legitimate short curves",
+        "Lower false split can be purchased by merging different curves"
+      ],
+      "stage_mapping": "WP10.4",
+      "title": "Trajectory Continuity / False Merge / False Split 联合治理",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "Historical Stage 4 Holdout is exhausted for new selection",
+        "No new independent image-level Holdout or Human Gold is available"
+      ],
+      "candidate_directions": [
+        "Controlled hard-subset training with fixed scenario sampling and source weighting",
+        "Background false-positive penalty and thin-line protection",
+        "Crossing/long-curve guards evaluated separately from aggregate IoU",
+        "Avoid a recall-only candidate unless background false positives remain controlled"
+      ],
+      "current_bottleneck": "Foreground metrics are far below saturation and both historical candidates miss the 2 percentage-point IoU gate; the higher-recall candidate also raises background false positives.",
+      "evidence": [
+        {
+          "fact": "Baseline IoU=0.440744; candidates v2/v3 IoU=0.453493/0.452852; best gain=0.012749, below the historical 0.02 gate.",
+          "path": "data/model_optimization_pilot/foreground_candidate_holdout_v3_synth2000.json",
+          "source": "task_evidence:foreground"
+        },
+        {
+          "fact": "Candidate v3 thin-line recall=0.8176719551890553 but background false positive=0.031631 vs baseline 0.027680.",
+          "path": "data/model_optimization_pilot/foreground_candidate_holdout_v3_synth2000.json",
+          "source": "task_evidence:foreground"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "instance_separation",
+        "false_merge",
+        "false_split"
+      ],
+      "hard_gates": [
+        "Report IoU, precision, recall, thin-line recall and background false positive together",
+        "Evaluate all, crossing, crowded, long-curve and thin-line subsets",
+        "Use the historical 2pp IoU gate as a comparison threshold, not as release approval",
+        "Do not train on the frozen WP9.2 evaluation benchmark"
+      ],
+      "impact_path": [
+        "foreground misses -> lost curve pixels -> reduced recall",
+        "foreground false positives -> spurious instances -> false split/merge",
+        "thin-line handling -> dense and faint curve recovery"
+      ],
+      "next_action": "Keep foreground as an upstream guard in WP10.3/WP10.4; only test controlled hard-subset changes after WP10.3 defines the instance-separation contract.",
+      "planning_score": 71.16,
+      "priority_id": "foreground_precision_hard_subsets",
+      "priority_level": "P2",
+      "promotion_allowed_now": false,
+      "rank": 4,
+      "score_basis": {
+        "background_false_positive_baseline": 0.027680277825557296,
+        "background_false_positive_candidate_v3": 0.03163053884156507,
+        "background_false_positive_increase_ratio": 0.14271,
+        "baseline_iou": 0.4407436943479808,
+        "best_iou_gain": 0.012749,
+        "candidate_v2_iou": 0.4534929013121438,
+        "candidate_v3_iou": 0.4528522241864234,
+        "data_readiness": {
+          "formal_evaluation_ready": false,
+          "frozen_reference_applicable": true,
+          "governed_labels_present": true,
+          "partial_coverage": false,
+          "scale": "0-5"
+        },
+        "historical_2pp_iou_gate_shortfall_ratio": 0.36254
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 3.263,
+        "data_readiness": 4.0,
+        "downstream_impact": 2.978,
+        "evidence_grounding": 5.0,
+        "upstream_leverage": 4.0
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "Higher recall can increase background false positives and downstream false splits",
+        "Thin-line recall gains can come from a thicker mask that changes IoU",
+        "Synthetic additions can overfit a generator family if scenario coverage is not frozen"
+      ],
+      "stage_mapping": "WP10.3 prerequisite and WP10.4 guard",
+      "title": "Foreground Precision / Thin-line / Hard-subset 治理",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "The Stage 4 coordinate Holdout is diagnostic after prior problem debugging",
+        "Valid y tick evidence remains sparse and is not a formal independent promotion set"
+      ],
+      "candidate_directions": [
+        "Tick detection and strict position refinement",
+        "x/y separation with explicit y-axis coverage reporting",
+        "Log/linear/non-uniform axis type checks and outlier rejection",
+        "Abstain from mapping when calibration evidence is insufficient"
+      ],
+      "current_bottleneck": "Axis geometry is strong, but strict tick F1, tick truth coverage and y-axis evidence coverage are insufficient for general quantitative claims.",
+      "evidence": [
+        {
+          "fact": "Strict tick F1=0.626866, tick truth coverage=0.606557, y tick coverage=0.213115.",
+          "path": "data/model_optimization_pilot/axis_calibration_baseline_holdout_v1.json",
+          "source": "task_evidence:axis_calibration"
+        },
+        {
+          "fact": "y normalized error mean=0.085490 and median=0.004022; x/y calibrated rates=0.983607/1.000000.",
+          "path": "data/model_optimization_pilot/axis_calibration_baseline_holdout_v1.json",
+          "source": "task_evidence:axis_calibration"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "axis_calibration"
+      ],
+      "hard_gates": [
+        "Report axis F1, strict tick F1, tick truth coverage, calibration status, mean/median/p90 error and abstention",
+        "Mapping must fail closed when scale, ticks or unit evidence is unstable",
+        "Do not promote on calibrated-rate alone",
+        "Evaluate x and y separately; sparse y evidence cannot justify a general y claim"
+      ],
+      "impact_path": [
+        "axis/tick detection -> coordinate mapping -> numeric recovery",
+        "weak y-axis truth -> uncertain y mapping -> unsafe quantitative formula"
+      ],
+      "next_action": "In WP10.6, first expand governed tick evidence and define fail-closed mapping status; do not tune against the diagnostic Holdout.",
+      "planning_score": 64.35,
+      "priority_id": "axis_calibration_and_tick_coverage",
+      "priority_level": "P3",
+      "promotion_allowed_now": false,
+      "rank": 5,
+      "score_basis": {
+        "data_readiness": {
+          "formal_evaluation_ready": false,
+          "frozen_reference_applicable": true,
+          "governed_labels_present": true,
+          "partial_coverage": true,
+          "scale": "0-5"
+        },
+        "tick_detection_strict_f1": 0.6268656716417911,
+        "tick_truth_coverage": 0.6065573770491803,
+        "x_axis_calibrated_rate": 0.9836065573770492,
+        "y_axis_calibrated_rate": 1.0,
+        "y_tick_error_mean_norm": 0.08549048068867673,
+        "y_tick_error_median_norm": 0.0040224720232097545,
+        "y_tick_truth_coverage": 0.21311475409836064
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 3.01,
+        "data_readiness": 3.0,
+        "downstream_impact": 2.9,
+        "evidence_grounding": 4.0,
+        "upstream_leverage": 3.75
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "A high tick recall can include unannotated/duplicate ticks",
+        "A forced mapping can create plausible-looking but wrong numeric coordinates",
+        "A small number of extreme y errors can dominate mean error"
+      ],
+      "stage_mapping": "WP10.6",
+      "title": "Axis Calibration / Tick Detection / 覆盖治理",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "Governed legend label count is zero",
+        "Frozen WP9.2 synthetic benchmark is an evaluation reference, not a training/release dataset",
+        "OCR character-level truth is also absent"
+      ],
+      "candidate_directions": [
+        "First define a governed legend annotation schema and paper-group isolation",
+        "Then test color/style/marker matching with abstention",
+        "Keep OCR and legend evidence separate until OCR truth exists",
+        "Do not derive legend truth from model predictions or paper metadata alone"
+      ],
+      "current_bottleneck": "There are no governed legend labels in the MatCurvs dataset. The frozen synthetic benchmark can support scoped evaluation design but cannot substitute for real-paper training truth.",
+      "evidence": [
+        {
+          "fact": "Governed dataset has 0 legend task labels across 204 samples.",
+          "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+          "source": "governed_dataset_manifest"
+        },
+        {
+          "fact": "Frozen synthetic benchmark contains legend truth for 41/45 samples; this is evaluation reference data, not real-paper training truth.",
+          "path": "data/benchmarks/wp9-independent-reference-v1/synthetic/manifest.json",
+          "source": "wp9_reference_benchmark"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "legend_binding"
+      ],
+      "hard_gates": [
+        "No Legend Binding accuracy may be reported from synthetic-only labels as Human Gold",
+        "No model training until governed labels have sample/image/annotation hashes and paper-group splits",
+        "Unsupported bindings must abstain or enter needs_review",
+        "Legend binding must not silently turn into a material-phase identification claim"
+      ],
+      "impact_path": [
+        "legend style/text -> curve identity binding -> material/sample semantic label",
+        "missing binding -> unlabeled curves -> weaker scientific interpretation"
+      ],
+      "next_action": "Treat WP10.5 as data-governance groundwork only for now: define annotation fields and an abstention contract before any training request.",
+      "planning_score": 37.19,
+      "priority_id": "legend_binding_groundwork",
+      "priority_level": "P4",
+      "promotion_allowed_now": false,
+      "rank": 6,
+      "score_basis": {
+        "data_readiness": {
+          "formal_evaluation_ready": false,
+          "frozen_reference_applicable": true,
+          "governed_labels_present": false,
+          "partial_coverage": false,
+          "scale": "0-5"
+        },
+        "evidence_note": "No governed real-paper legend binding labels exist; only the frozen synthetic reference exposes legend correspondence.",
+        "governed_legend_label_count": 0,
+        "governed_sample_count": 204,
+        "proxy_impact_discount": 0.25,
+        "wp9_synthetic_legend_coverage": 0.911111,
+        "wp9_synthetic_legend_truth_samples": 41,
+        "wp9_synthetic_samples": 45
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 1.444,
+        "data_readiness": 1.5,
+        "downstream_impact": 1.139,
+        "evidence_grounding": 3.0,
+        "upstream_leverage": 3.25
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "Color matching can confuse similar curves or multiple panels",
+        "A binding can be semantically plausible but unsupported by image evidence",
+        "Synthetic legend style coverage can overstate real-paper generalization"
+      ],
+      "stage_mapping": "WP10.5",
+      "title": "Legend Binding：先补治理真值，再谈模型优化",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "Real-world consistency benchmark is not materialized",
+        "No independent image-level numeric ground truth is available",
+        "Upstream axis, instance and tracking uncertainties remain open"
+      ],
+      "candidate_directions": [
+        "Define a composite metric after upstream contracts are frozen",
+        "Trace pointwise error back to instance, tracking and axis status",
+        "Require independent numeric reference before reporting accuracy"
+      ],
+      "current_bottleneck": "Numeric recovery has no isolated candidate evaluation and inherits errors from every upstream layer; optimizing it in isolation would hide the error source.",
+      "evidence": [
+        {
+          "fact": "Governed labels expose real_coordinates, but there is no separate numeric-recovery evaluation result for a current candidate.",
+          "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+          "source": "governed_dataset_manifest"
+        },
+        {
+          "fact": "Real-world consistency materialized=False; no independent paired image-level numeric reference is available.",
+          "path": "data/benchmarks/wp9-independent-reference-v1/real_world/manifest.json",
+          "source": "wp9_reference_benchmark"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [
+        "numeric_recovery"
+      ],
+      "hard_gates": [
+        "Report pointwise coverage, missing-point rate, MAE/RMSE and p95 separately",
+        "Numeric claims require applicable axis/unit coordinate space and provenance",
+        "Do not use Starrydata2 CSV as image segmentation, mask or legend truth",
+        "Do not report accuracy without an independent image-level numeric reference"
+      ],
+      "impact_path": [
+        "axis mapping + curve instance + trajectory -> numeric point recovery",
+        "any upstream merge/split/calibration error -> numeric point loss"
+      ],
+      "next_action": "Keep numeric recovery as a composite acceptance metric after WP10.3–WP10.6; do not create a separate optimization model now.",
+      "planning_score": 32.0,
+      "priority_id": "numeric_recovery_composite",
+      "priority_level": "P4",
+      "promotion_allowed_now": false,
+      "rank": 7,
+      "score_basis": {
+        "governed_real_coordinate_labels": 204,
+        "isolated_task_report_available": false,
+        "note": "Numeric recovery combines foreground, instance separation, tracking, curve count, legend and axis calibration; no independent image-level numeric task report exists.",
+        "wp9_real_world_materialized": false,
+        "wp9_synthetic_samples": 45
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 1.0,
+        "data_readiness": 3.0,
+        "downstream_impact": 1.0,
+        "evidence_grounding": 2.0,
+        "upstream_leverage": 2.5
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "Aggregate numeric MAE can hide missing points or abstentions",
+        "A plausible curve can be numerically wrong because of axis or unit calibration",
+        "Proxy agreement must not be reported as Human Gold accuracy"
+      ],
+      "stage_mapping": "WP10.6 downstream composite",
+      "title": "Numeric Recovery：作为组合指标，不单独抢先优化",
+      "training_allowed_now": false
+    },
+    {
+      "blockers": [
+        "Candidate dataset governance binding is missing",
+        "Holdout candidate coverage is zero in the historical audit",
+        "The historical candidate file cannot be reused as a WP10 training set"
+      ],
+      "candidate_directions": [
+        "Retain deterministic evidence rules",
+        "Regenerate candidate data with dataset/sample/image/annotation hashes",
+        "Require same-path on/off ablation after coverage is complete"
+      ],
+      "current_bottleneck": "Existing Evidence Fusion candidates are not governance-bound and cover only part of Validation and none of Holdout.",
+      "evidence": [
+        {
+          "fact": "eligible_for_training=False, eligible_for_holdout_evaluation=False; blocking findings=5.",
+          "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+          "source": "task_evidence:evidence_fusion_availability"
+        }
+      ],
+      "execution_state": "planning_only",
+      "experiment_executed": false,
+      "focus_areas": [],
+      "hard_gates": [
+        "No training until every candidate binds governance digest, sample ID and image/annotation hashes",
+        "No evaluation claim without complete split coverage and explicit omissions",
+        "Compare fusion on/off on identical paths and preserve deterministic fallback",
+        "Do not treat model score or trigger count as scientific correctness"
+      ],
+      "impact_path": [
+        "governed candidate generation -> evidence fusion -> fallback selection",
+        "missing candidate coverage -> no safe model comparison"
+      ],
+      "next_action": "Keep deterministic Evidence Fusion and schedule data regeneration as a separate governance task; do not train a ranker in WP10.2.",
+      "planning_score": 31.5,
+      "priority_id": "evidence_fusion_governance_first",
+      "priority_level": "P4",
+      "promotion_allowed_now": false,
+      "rank": 8,
+      "score_basis": {
+        "blocking_finding_count": 5,
+        "coverage_by_split": {
+          "holdout": {
+            "candidate_count": 0,
+            "expected_panels": 90,
+            "explicitly_omitted_panels": 0,
+            "matched_panels": 0,
+            "unaccounted_panels": 90
+          },
+          "train": {
+            "candidate_count": 395,
+            "expected_panels": 90,
+            "explicitly_omitted_panels": 0,
+            "matched_panels": 90,
+            "unaccounted_panels": 0
+          },
+          "val": {
+            "candidate_count": 18,
+            "expected_panels": 22,
+            "explicitly_omitted_panels": 0,
+            "matched_panels": 3,
+            "unaccounted_panels": 19
+          }
+        },
+        "decision": "retain_baseline",
+        "eligible_for_holdout_evaluation": false,
+        "eligible_for_training": false,
+        "note": "Production keeps deterministic evidence rules; the old candidate file lacks governed bindings and has no Holdout coverage."
+      },
+      "score_components_0_to_5": {
+        "bottleneck_severity": 1.5,
+        "data_readiness": 0.5,
+        "downstream_impact": 1.0,
+        "evidence_grounding": 4.0,
+        "upstream_leverage": 2.0
+      },
+      "score_scale": "0-100 planning score; not a probability or accuracy estimate",
+      "score_weights": {
+        "bottleneck_severity": 0.25,
+        "data_readiness": 0.1,
+        "downstream_impact": 0.35,
+        "evidence_grounding": 0.1,
+        "upstream_leverage": 0.2
+      },
+      "side_effects_to_guard": [
+        "High model confidence is not evidence quality",
+        "Candidate ranking can amplify already-missing or mis-bound panels",
+        "Fusion should not hide upstream abstentions or failures"
+      ],
+      "stage_mapping": "WP10.4 support only",
+      "title": "Evidence Fusion：治理候选数据优先于模型训练",
+      "training_allowed_now": false
+    }
+  ],
+  "schema_version": "mat-ai/wp10.2-optimization-priority/v1",
+  "scope": {
+    "curve_focus": [
+      "Instance Separation",
+      "False Merge",
+      "False Split",
+      "Curve Count",
+      "Trajectory Continuity",
+      "Legend Binding",
+      "Axis Calibration",
+      "Numeric Recovery"
+    ],
+    "objective": "Rank optimization work from frozen WP9/WP10 evidence before any new experiment.",
+    "planning_only": true,
+    "project": "Mat-AI / MatCurvs"
+  },
+  "scoring_method": {
+    "components": {
+      "bottleneck_severity": "Distance from current baseline behavior and observed candidate side effects",
+      "data_readiness": "Availability of permitted governed data and frozen reference without training",
+      "downstream_impact": "Measured or bounded effect on downstream panel/curve/numeric recovery",
+      "evidence_grounding": "Directness and completeness of task and WP9 evidence",
+      "upstream_leverage": "Position in the error-propagation dependency graph"
+    },
+    "hard_rule": "No priority is selected from one metric. Hard gates and side effects are reported independently and can block a candidate even when its planning score is high.",
+    "scale": "0-100 planning score; not probability or accuracy",
+    "weights": {
+      "bottleneck_severity": 0.25,
+      "data_readiness": 0.1,
+      "downstream_impact": 0.35,
+      "evidence_grounding": 0.1,
+      "upstream_leverage": 0.2
+    }
+  },
+  "source_refs": [
+    {
+      "bytes": 1388,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/external/manifest.json",
+      "roles": [
+        "wp9_external_manifest"
+      ],
+      "sha256": "79d46d9e6be3c77f665f27469744a2db85e712e0c4beb53c4f63d5d2d1257e84"
+    },
+    {
+      "bytes": 106975,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/freeze.json",
+      "roles": [
+        "wp9_reference_freeze"
+      ],
+      "sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2"
+    },
+    {
+      "bytes": 2771,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/manifest.json",
+      "roles": [
+        "wp9_reference_manifest"
+      ],
+      "sha256": "7e53528d20d4e3ba28dce75d969d2aea9f42c8dfeb76714bd44b01add642cbf2"
+    },
+    {
+      "bytes": 3631,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/metrics_contract.json",
+      "roles": [
+        "wp9_metric_contract"
+      ],
+      "sha256": "91b74bbdf25f258d6189821321a79dd129f68ab49284ee1d6ba0ca544d3a2d1e"
+    },
+    {
+      "bytes": 1738,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/real_world/manifest.json",
+      "roles": [
+        "wp9_real_world_manifest"
+      ],
+      "sha256": "0b77827e165ae9c6343d76632c310e743f9f1839b983820688351d059040e14b"
+    },
+    {
+      "bytes": 2845,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/source_and_license.json",
+      "roles": [
+        "wp9_source_license"
+      ],
+      "sha256": "58e3a28b1714c9ecc229471893c6145beb87023eea3614e337bd22dc9010aac8"
+    },
+    {
+      "bytes": 52695,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/synthetic/manifest.json",
+      "roles": [
+        "wp9_synthetic_manifest"
+      ],
+      "sha256": "6e243ef8d9021b8177163d406056a39b78f9c74be6866c4a431f88d289197dd9"
+    },
+    {
+      "bytes": 1382,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "roles": [
+        "governed_dataset_manifest"
+      ],
+      "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29"
+    },
+    {
+      "bytes": 254220,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+      "roles": [
+        "governed_label_manifest"
+      ],
+      "sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea"
+    },
+    {
+      "bytes": 551902,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+      "roles": [
+        "governed_sample_manifest"
+      ],
+      "sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9"
+    },
+    {
+      "bytes": 46719,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+      "roles": [
+        "governed_split_manifest"
+      ],
+      "sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6"
+    },
+    {
+      "bytes": 30317,
+      "exists": true,
+      "path": "data/model_optimization_pilot/axis_calibration_baseline_holdout_v1.json",
+      "roles": [
+        "task_evidence:axis_calibration_baseline"
+      ],
+      "sha256": "dd1a646ba74b17e66d374f1fe741e23db9d172fd9bd5d2d7de7928f17c6cab16"
+    },
+    {
+      "bytes": 19110,
+      "exists": true,
+      "path": "data/model_optimization_pilot/curve_count_candidate_v1_holdout.json",
+      "roles": [
+        "task_evidence:curve_count_candidate_v1"
+      ],
+      "sha256": "3a749e66e8f53bd972bce5c43f379ef6edd24501c6051d6924778c02b64cd470"
+    },
+    {
+      "bytes": 15115,
+      "exists": true,
+      "path": "data/model_optimization_pilot/curve_count_deterministic_baseline_holdout_v1.json",
+      "roles": [
+        "task_evidence:curve_count_baseline"
+      ],
+      "sha256": "f0f8ec25d8d87dea57b5222f7c1cc7ed48592cc99f7d9f6b9a41da321ad53eb5"
+    },
+    {
+      "bytes": 15063,
+      "exists": true,
+      "path": "data/model_optimization_pilot/embedding_baseline_holdout_v1.json",
+      "roles": [
+        "task_evidence:embedding_baseline"
+      ],
+      "sha256": "0bcc49085bc2cd0b48676fda50474179e1810661d54e39e69e055f062dfc5b74"
+    },
+    {
+      "bytes": 15238,
+      "exists": true,
+      "path": "data/model_optimization_pilot/embedding_candidate_v2_holdout.json",
+      "roles": [
+        "task_evidence:embedding_candidate_v2"
+      ],
+      "sha256": "5e9775ea6a46ec2d18a84a7924a33729d72b983a304245c33d027e40a6bd140f"
+    },
+    {
+      "bytes": 5310,
+      "exists": true,
+      "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+      "roles": [
+        "task_evidence:evidence_fusion_availability"
+      ],
+      "sha256": "23f7aff3fa188cedc5eac068cd6c2af2967be547d6057ee8d5215649ca42ca02"
+    },
+    {
+      "bytes": 16798,
+      "exists": true,
+      "path": "data/model_optimization_pilot/foreground_baseline_holdout_v1.json",
+      "roles": [
+        "task_evidence:foreground_baseline"
+      ],
+      "sha256": "8f12759bd9676d83725fc9ed8e00a71abbcf89108f154b2b069c2366aed4de81"
+    },
+    {
+      "bytes": 16878,
+      "exists": true,
+      "path": "data/model_optimization_pilot/foreground_candidate_holdout_v2_official_iou.json",
+      "roles": [
+        "task_evidence:foreground_candidate_v2"
+      ],
+      "sha256": "ac1120b02ff1f6ff273cc4a54a0d5f40ba86ae6332bbfdfd5e1f17411af59f69"
+    },
+    {
+      "bytes": 16876,
+      "exists": true,
+      "path": "data/model_optimization_pilot/foreground_candidate_holdout_v3_synth2000.json",
+      "roles": [
+        "task_evidence:foreground_candidate_v3"
+      ],
+      "sha256": "a91403178a90c3ac521789aebcc15b194ab5566dd47a33c5b3a289a2a6b3f57e"
+    },
+    {
+      "bytes": 19180,
+      "exists": true,
+      "path": "data/model_optimization_pilot/tracking_candidate_v1_holdout.json",
+      "roles": [
+        "task_evidence:tracking_candidate_v1"
+      ],
+      "sha256": "d4a885bd9a2a1863f094c37d805057afa7e6f9a83453c47a1f0eff0906f5bd25"
+    },
+    {
+      "bytes": 17903,
+      "exists": true,
+      "path": "data/model_optimization_pilot/tracking_production_baseline_holdout_v1.json",
+      "roles": [
+        "task_evidence:tracking_baseline"
+      ],
+      "sha256": "7c25f6e534df99709a4f464e6caecfacf8652abb86d3b5626f3b7e63a470e30d"
+    },
+    {
+      "bytes": 21053,
+      "exists": true,
+      "path": "data/reports/stage1_matcurvs/error_propagation_baseline.json",
+      "roles": [
+        "error_propagation"
+      ],
+      "sha256": "22670d58f0ab02a958a8ef55d1a26ee3aaae5289ab09dd697902a7d8b074637d"
+    },
+    {
+      "bytes": 487880,
+      "exists": true,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110610Z/WP10_0_AUDIT.json",
+      "roles": [
+        "previous_wp10_priority_audit"
+      ],
+      "sha256": "9963c7a6868bd2a5bcb7866793072c9075b38972b233358816db820233c66ca3"
+    },
+    {
+      "bytes": 94470,
+      "exists": true,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+      "roles": [
+        "frozen_baseline"
+      ],
+      "sha256": "1cc19f65d4603879ce90fac364f87bfbeb12d366a89d2a1ef84bfc1015621ea6"
+    }
+  ],
+  "source_state": {
+    "available": true,
+    "branch": "main",
+    "git_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "note": "Read-only snapshot; uncommitted work is preserved and not attributed to WP10.2.",
+    "status_digest": "8247815dce3a9fa5e8fbd290e79fd82411ec982083205a7deaa8a16c50c7cbf4",
+    "status_entry_count": 297,
+    "worktree_dirty": true
+  },
+  "stage": "WP10.2",
+  "status": "planning_complete",
+  "validation_results": {
+    "all_evidence_sources_present": true,
+    "all_focus_areas_ranked": true,
+    "baseline_content_digest_verified": true,
+    "errors": [],
+    "governed_dataset_available": true,
+    "ranked_priority_count": 8,
+    "wp9_benchmark_freeze_verified": true
+  }
+}

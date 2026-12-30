@@ -1,0 +1,56 @@
+{
+  "existing_l1_evidence": {
+    "curves": 455,
+    "existing_holdout_not_modified_or_run": true,
+    "holdout_groups": 72,
+    "holdout_locked": true,
+    "holdout_samples": 90,
+    "human_manual_annotations": 204,
+    "papers": 157,
+    "samples": 204
+  },
+  "gaps": [
+    {
+      "evidence": "No separately authorized, independently constructed human ground-truth Holdout has been materialized.",
+      "gap_id": "independent_human_holdout_missing",
+      "impact": "Independent image-level scientific validation cannot be claimed.",
+      "status": "open"
+    },
+    {
+      "evidence": "MatCurvs L1 contains a locked existing Holdout, but it is access_controlled, publication_eligible=false and belongs to the governed L1 dataset.",
+      "gap_id": "existing_l1_holdout_not_independent_external_validation",
+      "impact": "The existing locked Holdout cannot close the independent-holdout release blocker.",
+      "status": "open"
+    },
+    {
+      "evidence": "Starrydata2 supplies numeric CSV curves; no image masks or human image annotations are distributed with the reviewed release.",
+      "gap_id": "numeric_curves_not_image_ground_truth",
+      "impact": "Starrydata2 cannot substitute for image-level MatCurvs ground truth.",
+      "status": "codified_boundary"
+    },
+    {
+      "evidence": "Materials Project and JARVIS values are computed DFT/property records; Starrydata2 curves are digitized experimental results.",
+      "gap_id": "computed_vs_experimental_not_interchangeable",
+      "impact": "Cross-source comparisons require method, structure, unit and experimental-condition alignment.",
+      "status": "codified_boundary"
+    },
+    {
+      "evidence": "WP6.6.3 verified 10 model inference interfaces; independently verified scientific accuracy count is 0.",
+      "gap_id": "model_inference_not_scientific_accuracy",
+      "impact": "Successful model load and output contracts do not prove scientific accuracy.",
+      "status": "open"
+    },
+    {
+      "evidence": "JARVIS ehull unit remains pending_review; MatCurvs L1 has one near-duplicate group handled by retain_and_review.",
+      "gap_id": "unit_and_duplicate_quality_pending",
+      "impact": "Affected fields and samples require explicit unit resolution or review before downstream quantitative use.",
+      "status": "pending_review"
+    }
+  ],
+  "generated_at": "2026-12-29T05:31:32+00:00",
+  "independent_human_ground_truth_verified": false,
+  "new_holdout_plan_present": true,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.4-scientific-validation-gap/v1",
+  "scientific_accuracy_release_claim_allowed": false
+}

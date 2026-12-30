@@ -1,0 +1,265 @@
+{
+  "blocked_by": [
+    {
+      "blocker_id": "wp10_9_b01_data_license_review",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "数据所有者给出明确、带证据和适用范围的许可结论。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "requires_human_review",
+      "subject": "BandGap train/test, Materials Project labels, and model asset license"
+    },
+    {
+      "blocker_id": "wp10_9_b02_prompt_target_domain_conflict",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "审核全部越界标签并冻结一致的 Prompt/标签契约；不得静默裁剪。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "requires_human_review",
+      "subject": "15 labels above the prompt's declared 8 eV maximum"
+    },
+    {
+      "blocker_id": "wp10_9_b03_duplicate_formula_target_conflict",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": false,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "决定如何保留多晶型差异或记录为独立样本，禁止无证据去重。",
+      "severity": "medium",
+      "source": "WP10.9.5",
+      "status": "requires_human_review",
+      "subject": "4 rows in same-formula target conflicts"
+    },
+    {
+      "blocker_id": "wp10_9_b04_unsupported_element_rows",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "所有训练行均被支持或显式拒绝，并形成可复现的 eligibility mask。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "open",
+      "subject": "142 rows containing Ac/Np/Pa/Pu or other unsupported elements"
+    },
+    {
+      "blocker_id": "wp10_9_b05_noble_gas_silent_en_default",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "移除静默默认值，采用显式缺失指示、弃权或经授权的替代规范并完成测试。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "open",
+      "subject": "3 rows containing He/Ne/Ar with non-applicable electronegativity"
+    },
+    {
+      "blocker_id": "wp10_9_b06_legacy_structure_id_mismatch",
+      "blocks_composition_model_training": false,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "逐条完成唯一、可追溯、哈希绑定的结构-标签配对。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "numeric legacy mpid versus local mp-* structure namespace"
+    },
+    {
+      "blocker_id": "wp10_9_b07_formula_only_ambiguity",
+      "blocks_composition_model_training": false,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "歧义化学式全部通过可信 ID 或结构级证据消歧，否则保持未配对。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "3774 formulas with multiple local MP structure candidates"
+    },
+    {
+      "blocker_id": "wp10_9_b08_calculation_method_mismatch",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "固定兼容的目标计算方法或分别建立互不混合的 Benchmark。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "existing unrecorded label method versus JARVIS OptB88vdW"
+    },
+    {
+      "blocker_id": "wp10_9_b09_no_independent_holdout",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "冻结新的独立评测 Manifest 和访问控制；旧测试集只能保留为历史诊断。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "no authorized independent evaluation split"
+    },
+    {
+      "blocker_id": "wp10_9_b10_unfixed_provenance_revision",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "从原始来源到当前 parquet 的完整可复核链条及版本号被固定。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "open",
+      "subject": "dataset revision, split generator, and label computation method are not recorded"
+    },
+    {
+      "blocker_id": "wp10_9_b11_training_authorization_missing",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "所有数据门禁关闭后，由授权人单独批准训练实验。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "no authorization for a new BandGap training experiment"
+    },
+    {
+      "blocker_id": "wp10_11_missing_candidate_dependencies",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "明确授权后，在独立隔离环境中安装并锁定 xgboost、lightgbm 或 torch_geometric；不得修改共享运行环境。",
+      "severity": "high",
+      "source": "WP10.11",
+      "status": "blocked",
+      "subject": "candidate runtime dependencies are absent in the frozen environment"
+    },
+    {
+      "blocker_id": "wp10_11_explicit_execution_authorization_missing",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "在许可、标签、特征、独立评测与隔离环境门禁均关闭后，由授权人批准实验范围、输出目录、计算预算和停止条件。",
+      "severity": "critical",
+      "source": "WP10.11",
+      "status": "blocked",
+      "subject": "no authorization for candidate fitting or hyperparameter comparison"
+    }
+  ],
+  "evaluation_axes": [
+    {
+      "available_evidence": "internal 70/15/15 and five-fold group split",
+      "axis_id": "G1_unseen_chemical_systems",
+      "claim_level": "internal_development_only_not_holdout",
+      "scope": "exact chemical-system groups held out from fitting",
+      "status": "blocked"
+    },
+    {
+      "available_evidence": "WP10.9 overlap audit reports zero overlap",
+      "axis_id": "G2_unseen_formula_groups",
+      "claim_level": "internal_development_only_not_holdout",
+      "scope": "no exact formula crossing train/validation/test",
+      "status": "blocked"
+    },
+    {
+      "available_evidence": "WP10.9 element support schema and input guard",
+      "axis_id": "G3_element_and_composition_coverage",
+      "claim_level": "governance_and_abstention_only",
+      "scope": "supported elements, unsupported elements, and missing-feature cohorts",
+      "status": "blocked"
+    },
+    {
+      "available_evidence": "WP10.8 category diagnostics; WP10.9 label review pending",
+      "axis_id": "G4_target_and_material_category_strata",
+      "claim_level": "diagnostic_after_label_contract_closure",
+      "scope": "zero-gap, band-gap bins, oxide/halide/chalcogenide/pnictogen/carbon categories",
+      "status": "blocked"
+    },
+    {
+      "available_evidence": "BandGap parquet has no governed paper_group_id",
+      "axis_id": "G5_cross_paper_generalization",
+      "claim_level": "not_applicable_do_not_fabricate_group_ids",
+      "scope": "unseen paper groups",
+      "status": "not_applicable"
+    },
+    {
+      "available_evidence": "JARVIS method differs and remains a separate domain",
+      "axis_id": "G6_cross_source_method_transfer",
+      "claim_level": "blocked_no_direct_label_mixing",
+      "scope": "transfer to JARVIS OptB88vdW or another calculation method",
+      "status": "blocked"
+    },
+    {
+      "available_evidence": "none",
+      "axis_id": "G7_independent_external_generalization",
+      "claim_level": "required_for_candidate_acceptance",
+      "scope": "authorized source-isolated independent BandGap evaluation set",
+      "status": "blocked"
+    }
+  ],
+  "evaluation_protocol": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261231,
+    "confidence_interval": "chemical-system group bootstrap",
+    "development": "five-fold chemical-system grouped CV plus fixed internal validation",
+    "independent_acceptance": "required but not available; no candidate can be promoted",
+    "internal_test": "single diagnostic pass after selection; cannot be called Holdout",
+    "paper_group_status": "not_available_in_current_dataset",
+    "selection": "freeze configuration before touching the internal test slot"
+  },
+  "execution_status": "blocked",
+  "frozen_for_execution": false,
+  "generalization_verified": false,
+  "generated_at": "2026-12-30T00:36:49+00:00",
+  "metrics": {
+    "forbidden_claims": [
+      "old test R2/MAE as independent generalization",
+      "internal grouped test as Holdout",
+      "unsupported element silent imputation accuracy",
+      "model execution success as scientific validation"
+    ],
+    "operational": [
+      "batch inference latency",
+      "single-input P50/P95 latency",
+      "peak memory",
+      "non-finite prediction rate",
+      "guard rejection rate"
+    ],
+    "primary": "MAE (eV)",
+    "secondary": [
+      "RMSE (eV)",
+      "R2",
+      "median absolute error (eV)",
+      "P90 absolute error (eV)",
+      "signed bias (eV)"
+    ],
+    "stratified": [
+      "per chemical-system group",
+      "worst supported group with minimum sample threshold",
+      "per material category",
+      "per target bin",
+      "supported versus abstained input cohorts"
+    ]
+  },
+  "plan_status": "prepared_not_authorized",
+  "promotion_policy": {
+    "candidate_promoted": false,
+    "decision": "retain_baseline",
+    "human_approval_required": true,
+    "independent_acceptance_required": true,
+    "production_baseline_replacement_allowed": false
+  },
+  "proposed_preregistered_thresholds": {
+    "claim_comparison": "candidate must not use a different data split or metric definition",
+    "finite_prediction_rate_required": 1.0,
+    "guard_rejection_regressions_allowed": 0,
+    "independent_evaluation_acceptance_threshold": "must_be_frozen_before_accessing_any_authorized_independent_dataset",
+    "primary_effect_interval": "95% group-bootstrap CI lower bound > 0",
+    "primary_mae_improvement_eV_minimum": 0.02,
+    "r2_non_degradation_tolerance": 0.005,
+    "relative_p95_latency_ratio_maximum": 2.0,
+    "relative_peak_memory_ratio_maximum": 2.0,
+    "status": "proposal_only_not_frozen_until_training_authorization",
+    "worst_material_category_mae_degradation_eV_maximum": 0.05
+  },
+  "schema_version": "mat-ai/wp10.11.2-generalization-plan/v1",
+  "stage": "WP10.11.2"
+}

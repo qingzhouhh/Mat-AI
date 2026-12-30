@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-29T09:41:47Z",
+  "rag": {
+    "status": "live_inference_verified_with_index_mismatch",
+    "model_bindings_ok": true,
+    "hybrid_full_executed": true,
+    "index_consistency_verified": false,
+    "scientific_verified": false,
+    "evidence": {
+      "model_bindings": {
+        "embedding": {
+          "schema_version": "materials-agent/runtime-model-binding/v1",
+          "asset_id": "rag-qwen3-embedding-0-6b",
+          "config_key": "retrieval.embedding_model",
+          "configured_path": "/root/autodl-tmp/local-llama/models/Qwen3-Embedding-0.6B",
+          "resolved_path": "/root/autodl-tmp/local-llama/models/Qwen3-Embedding-0.6B",
+          "manifest_paths": [
+            "models/Qwen3-Embedding-0.6B"
+          ],
+          "manifest_repository": "Qwen/Qwen3-Embedding-0.6B",
+          "manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "license_spdx": "Apache-2.0",
+          "resolution_source": "manifest_plus_runtime_config_storage_root",
+          "status": "ok",
+          "issue": null,
+          "ok": true
+        },
+        "reranker": {
+          "schema_version": "materials-agent/runtime-model-binding/v1",
+          "asset_id": "rag-bge-reranker-v2-m3",
+          "config_key": "retrieval.reranker_model",
+          "configured_path": "/root/autodl-tmp/local-llama/models/BAAI-bge-reranker-v2-m3",
+          "resolved_path": "/root/autodl-tmp/local-llama/models/BAAI-bge-reranker-v2-m3",
+          "manifest_paths": [
+            "models/BAAI-bge-reranker-v2-m3"
+          ],
+          "manifest_repository": "BAAI/bge-reranker-v2-m3",
+          "manifest_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "license_spdx": "Apache-2.0",
+          "resolution_source": "manifest_plus_runtime_config_storage_root",
+          "status": "ok",
+          "issue": null,
+          "ok": true
+        }
+      },
+      "model_hashes": {
+        "embedding": {
+          "path": "/root/autodl-tmp/local-llama/models/Qwen3-Embedding-0.6B/model.safetensors",
+          "exists": true,
+          "size_bytes": 1191586416,
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+        },
+        "reranker": {
+          "path": "/root/autodl-tmp/local-llama/models/BAAI-bge-reranker-v2-m3/model.safetensors",
+          "exists": true,
+          "size_bytes": 2271071852,
+          "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+        }
+      },
+      "missing_binding_degradation": {
+        "schema_version": "materials-agent/runtime-model-binding/v1",
+        "asset_id": "rag-qwen3-embedding-0-6b",
+        "config_key": "retrieval.embedding_model",
+        "configured_path": "/root/for_SICCAS/local-llama/models/__missing_embedding__",
+        "resolved_path": "",
+        "manifest_paths": [
+          "models/Qwen3-Embedding-0.6B"
+        ],
+        "manifest_repository": "Qwen/Qwen3-Embedding-0.6B",
+        "manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "license_spdx": "Apache-2.0",
+        "resolution_source": "manifest_plus_runtime_config_storage_root",
+        "status": "missing",
+        "issue": "missing",
+        "ok": false
+      },
+      "indexes": {
+        "bm25_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/index.json",
+        "bm25_sha256": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca",
+        "bm25_count": 14877,
+        "dense_metadata_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/semantic_index_qwen3_0.6b/metadata.json",
+        "dense_metadata_sha256": "b8ca27e20ed46f5980988a836f11bc934f2409418888831171c7823c0d5abc6b",
+        "dense_embeddings_sha256": "8352620b871ca753bf77640e857457e18b85bc9caeb639e1e5c57903bf5a4b37",
+        "dense_count": 14872,
+        "dense_dimension": 1024,
+        "dense_metric": "cosine",
+        "count_difference_bm25_minus_dense": 5,
+        "index_consistency_verified": false
+      },
+      "hybrid_search": {
+        "query": "LiFePO4 正极材料 改性",
+        "seconds": 3.881,
+        "status": "ok",
+        "result_count": 2,
+        "caveat": null,
+        "meta": {
+          "index_size": 14877,
+          "cache_hit": false,
+          "corpus_mode": "local_static_snapshot",
+          "freshness_verified": false,
+          "requested_dense": true,
+          "requested_reranker": true,
+          "dense_loaded": true,
+          "reranker_loaded": true,
+          "degraded": false,
+          "degradation_reasons": [],
+          "cuda_free_gib": 23.302,
+          "cuda_min_free_gib": 1.5,
+          "retrieval_mode": "hybrid_full",
+          "queue_admission": {
+            "service": "retrieval",
+            "wait_ms": 0.15,
+            "slot_count": 1
+          },
+          "algorithm": "bm25+dense-rrf+bge-rerank",
+          "bm25_candidates": 30,
+          "dense_candidates": 30,
+          "fused_candidates": 20,
+          "dense_available": true,
+          "reranker": true,
+          "rrf": true,
+          "dense_executed": true,
+          "reranker_executed": true,
+          "entity_grounding": {
+            "checked": true,
+            "matched": true,
+            "partial": false,
+            "entities": [
+              {
+                "text": "LiFePO4",
+                "kind": "formula",
+                "terms": [
+                  "LiFePO4",
+                  "磷酸铁锂"
+                ],
+                "required": true
+              },
+              {
+                "text": "正极材料",
+                "kind": "material",
+                "terms": [
+                  "正极材料",
+                  "正极"
+                ],
+                "required": true
+              }
+            ],
+            "matched_entities": [
+              "LiFePO4",
+              "正极材料"
+            ],
+            "missing_entities": [],
+            "candidate_count": 3,
+            "returned_count": 2,
+            "discarded_results": 1,
+            "action": "grounded"
+          },
+          "retrieval_diagnostics": {
+            "schema_version": "mat-ai/retrieval-diagnostics/v1",
+            "requested": [
+              "bm25",
+              "dense",
+              "rerank"
+            ],
+            "executed": [
+              "bm25",
+              "dense",
+              "rerank"
+            ],
+            "effective_mode": "hybrid_full",
+            "fallback_reasons": [],
+            "degraded": false,
+            "cache_hit": false,
+            "dense_loaded": true,
+            "reranker_loaded": true,
+            "dense_executed": true,
+            "reranker_executed": true,
+            "bm25_candidates": 30,
+            "dense_candidates": 30
+          }
+        }
+      },
+      "degradation_verified": true,
+      "scientific_verified": false
+    }
+  },
+  "mlip": {
+    "status": "blocked",
+    "capability_state": "requires_external_authorization",
+    "weight": {
+      "path": "models/mlip/mace-mp-0b3-medium.model",
+      "exists": true,
+      "size_bytes": 79472952,
+      "sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+      "zip_archive_valid": true,
+      "archive_members_sample": [
+        "mace-medium-ema-99999_99/data.pkl",
+        "mace-medium-ema-99999_99/byteorder",
+        "mace-medium-ema-99999_99/data/0",
+        "mace-medium-ema-99999_99/data/1",
+        "mace-medium-ema-99999_99/data/10",
+        "mace-medium-ema-99999_99/data/11",
+        "mace-medium-ema-99999_99/data/12",
+        "mace-medium-ema-99999_99/data/13",
+        "mace-medium-ema-99999_99/data/14",
+        "mace-medium-ema-99999_99/data/15",
+        "mace-medium-ema-99999_99/data/16",
+        "mace-medium-ema-99999_99/data/17"
+      ]
+    },
+    "manifest": {
+      "registered": false,
+      "asset_count": 13
+    },
+    "runtime": {
+      "mace_module_available": false,
+      "ase_module_available": true,
+      "torch_module_available": true,
+      "model_loaded": false,
+      "inference_executed": false
+    },
+    "blocked_reasons": [
+      "not_registered_in_model_assets_manifest",
+      "mace_torch_dependency_missing",
+      "upstream_source_and_revision_pending",
+      "license_evidence_pending",
+      "isolated_runtime_authorization_pending"
+    ],
+    "scientific_verified": false,
+    "production_enabled": false
+  }
+}

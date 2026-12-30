@@ -1,0 +1,88 @@
+{
+  "forbidden": [
+    "reuse_existing_locked_holdout_as_independent_gold",
+    "create_samples_without_source_image_rights",
+    "promote_model_or_rule_output_to_human_truth",
+    "modify_frozen_split_after_lock"
+  ],
+  "independence_requirements": {
+    "cross_split_group_overlap_allowed": false,
+    "exclude_existing_matcurvs_paper_groups": true,
+    "exclude_existing_pdf_and_image_fingerprints": true,
+    "exclude_round2_holdout_panels": true,
+    "paper_group_isolation_required": true,
+    "same_source_paper_must_stay_in_one_split": true
+  },
+  "label_requirements": {
+    "abstain_allowed": true,
+    "arbitration_required_for_disagreement": true,
+    "immutable_annotation_history_required": true,
+    "label_origin": "human_manual",
+    "minimum_independent_annotators": 2,
+    "pseudo_labels_allowed_as_truth": false,
+    "starrydata2_numeric_curves_allowed_as_image_truth": false
+  },
+  "lock_requirements": {
+    "custodian_approval_required": true,
+    "dataset_manifest_sha256_required": true,
+    "evaluator_read_only": true,
+    "holdout_manifest_sha256_required": true,
+    "lock_change_requires_new_dataset_version": true
+  },
+  "logical_layout": {
+    "annotations": "annotations/",
+    "evidence": "evidence/",
+    "images": "images/",
+    "manifest": "manifest.json",
+    "reports": "reports/",
+    "reviews": "reviews/",
+    "source_registry": "source_registry.json",
+    "splits": "splits/"
+  },
+  "manifest_requirements": [
+    "sample_id",
+    "source_record_id",
+    "paper_group_id",
+    "source_image_sha256",
+    "annotation_sha256",
+    "label_origin",
+    "annotation_status",
+    "review_status",
+    "rights_evidence_id",
+    "split",
+    "annotation_version"
+  ],
+  "materialization_prerequisites": [
+    "authorized_source_image_rights",
+    "approved_source_registry",
+    "human_annotation_resourcing",
+    "two_person_annotation_and_arbitration",
+    "sealed_holdout_custodian",
+    "approved_metrics_and_thresholds_at_g7",
+    "separate_execution_authorization"
+  ],
+  "materialization_status": "blocked_pending_rights_annotation_and_g7",
+  "purpose": "Independent, authorized, human-labelled scientific evaluation data",
+  "schema_version": "mat-ai/wp9-gold-dataset-spec/v1",
+  "source_requirements": {
+    "doi_or_paper_id_required": true,
+    "explicit_per_record_image_rights_required": true,
+    "forbid_unknown_rights_in_train_val_or_holdout": true,
+    "image_sha256_required": true,
+    "paper_pdf_sha256_required": true,
+    "perceptual_dhash_required": true,
+    "permission_evidence_required": true
+  },
+  "spec_version": "1.0.0",
+  "split_policy": {
+    "frozen_split_manifest_required": true,
+    "group_key": "paper_doi_or_paper_id",
+    "holdout_reuse_for_tuning_allowed": false,
+    "holdout_sealed_before_model_evaluation": true,
+    "proposed_ratios": {
+      "holdout": 0.25,
+      "train": 0.6,
+      "val": 0.15
+    }
+  }
+}

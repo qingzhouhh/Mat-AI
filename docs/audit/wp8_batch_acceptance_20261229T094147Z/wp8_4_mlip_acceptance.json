@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-29T09:41:47Z",
+  "status": "blocked",
+  "capability_state": "requires_external_authorization",
+  "weight": {
+    "path": "models/mlip/mace-mp-0b3-medium.model",
+    "exists": true,
+    "size_bytes": 79472952,
+    "sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+    "zip_archive_valid": true,
+    "archive_members_sample": [
+      "mace-medium-ema-99999_99/data.pkl",
+      "mace-medium-ema-99999_99/byteorder",
+      "mace-medium-ema-99999_99/data/0",
+      "mace-medium-ema-99999_99/data/1",
+      "mace-medium-ema-99999_99/data/10",
+      "mace-medium-ema-99999_99/data/11",
+      "mace-medium-ema-99999_99/data/12",
+      "mace-medium-ema-99999_99/data/13",
+      "mace-medium-ema-99999_99/data/14",
+      "mace-medium-ema-99999_99/data/15",
+      "mace-medium-ema-99999_99/data/16",
+      "mace-medium-ema-99999_99/data/17"
+    ]
+  },
+  "manifest": {
+    "registered": false,
+    "asset_count": 13
+  },
+  "runtime": {
+    "mace_module_available": false,
+    "ase_module_available": true,
+    "torch_module_available": true,
+    "model_loaded": false,
+    "inference_executed": false
+  },
+  "blocked_reasons": [
+    "not_registered_in_model_assets_manifest",
+    "mace_torch_dependency_missing",
+    "upstream_source_and_revision_pending",
+    "license_evidence_pending",
+    "isolated_runtime_authorization_pending"
+  ],
+  "scientific_verified": false,
+  "production_enabled": false
+}

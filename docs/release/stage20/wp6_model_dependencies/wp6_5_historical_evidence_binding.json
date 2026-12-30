@@ -1,0 +1,788 @@
+{
+  "acceptance_dimensions": {
+    "code_tests": {
+      "evidence": "WP6 收口记录的历史测试通过，但未绑定当前未提交工作区",
+      "passed_on_current_candidate": false,
+      "status": "partially_verified"
+    },
+    "data_scientific_validity": {
+      "evidence": "存在 Stage 10 指标记录，但缺少独立、已授权的人工真值 Holdout",
+      "passed_on_current_candidate": false,
+      "status": "partially_verified"
+    },
+    "interface_contracts": {
+      "evidence": "Stage 7 记录 41/41 工具契约通过，但未绑定当前工作区",
+      "passed_on_current_candidate": false,
+      "status": "partially_verified"
+    },
+    "license_authorization": {
+      "evidence": "模型、权重、第三方声明与数据生产使用授权均未批准",
+      "passed_on_current_candidate": false,
+      "status": "blocked"
+    },
+    "real_model_inference": {
+      "evidence": "Stage 8 记录 11 个模型加载和推理结果；历史报告未对全部目录权重重算 SHA-256，也未绑定当前环境锁",
+      "passed_on_current_candidate": false,
+      "status": "partially_verified"
+    },
+    "release_gate": {
+      "evidence": "WP6.4.5 状态为 partially_verified，Stage 8 三个门禁仍开放，正式 Release Manifest 不存在",
+      "passed_on_current_candidate": false,
+      "status": "blocked"
+    }
+  },
+  "dataset_fingerprints": [
+    {
+      "access_level": "local_only",
+      "asset_id": "data:jarvis",
+      "release_eligible": false,
+      "sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+      "tree_sha256": null,
+      "version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries."
+    },
+    {
+      "access_level": "local_only",
+      "asset_id": "data:matcurvs-holdout-lock",
+      "release_eligible": false,
+      "sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd",
+      "tree_sha256": null,
+      "version": "stage4-v1"
+    },
+    {
+      "access_level": "local_only",
+      "asset_id": "data:matcurvs-l1-stage4-v1",
+      "release_eligible": false,
+      "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29",
+      "tree_sha256": null,
+      "version": "stage4-v1"
+    },
+    {
+      "access_level": "local_only",
+      "asset_id": "data:materials_project",
+      "release_eligible": false,
+      "sha256": "13d1fa892dc5c052795b3c75238dbd7aba00251cf077705bab398848a30a39d6",
+      "tree_sha256": null,
+      "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available."
+    },
+    {
+      "access_level": "local_only",
+      "asset_id": "data:starrydata2",
+      "release_eligible": false,
+      "sha256": "a3914e0926723a2f7220cd7d4f5af2073e0e4a6a9ac902ce8b098b4843e46de5",
+      "tree_sha256": null,
+      "version": "GitHub dated release data-20261224 (published 2026-12-24; tag commit 0d8edce2e459727c90976cf55c589623fcdf36e7); manifest db_snapshot 2026-12-25 02:00:02 UTC+0900; Figshare monthly snapshot 20261201_starrydata2 DOI 10.6084/m9.figshare.35162644.v1."
+    }
+  ],
+  "dependency_locks": [
+    {
+      "bytes": 15820,
+      "exists": true,
+      "path": "deploy/requirements-agent-cu124.lock.txt",
+      "profile": "agent_cu124",
+      "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9"
+    },
+    {
+      "bytes": 14324,
+      "exists": true,
+      "path": "deploy/requirements-agent-cpu.lock.txt",
+      "profile": "agent_cpu",
+      "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337"
+    },
+    {
+      "bytes": 8847,
+      "exists": true,
+      "path": "deploy/requirements-paddle.lock.txt",
+      "profile": "paddleocr",
+      "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b"
+    },
+    {
+      "bytes": 2693,
+      "exists": true,
+      "path": "deploy/requirements-plottracer.lock.txt",
+      "profile": "plottracer",
+      "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+    }
+  ],
+  "evidence_digest": "bf2f4b550624a65b2a6231723eca7e08a8927803e760e3e3339ac060dbed196f",
+  "evidence_files": [
+    {
+      "bytes": 236413,
+      "exists": true,
+      "path": "docs/release/stage20/release_candidate_inventory.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 45265,
+      "exists": true,
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 95638,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 35890,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 32896,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_release_admission_policy.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "ac2a9883a4dcd6ed7b616d4c6382e4d75d0b2a0c5afa538d6ef7bdc296ca93d4",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 4505,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 295153,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 25623,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 7435,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 58386,
+      "exists": true,
+      "path": "data/reports/stage7/stage7_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "239ca8504138b57089c74f1dfd1c6733d408047f551c98abb4a5b92d6e74e59c",
+      "trace_id_count": 1,
+      "trace_ids": [
+        "stage7_core_dfeadb4c7ede4beca436394fb5358a3c"
+      ]
+    },
+    {
+      "bytes": 65491,
+      "exists": true,
+      "path": "data/reports/stage8/stage8_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "60c19e868fb854bad682ec97dae6c2bee9ecb1a3188b3d547f5b906ec3ed2e3c",
+      "trace_id_count": 1,
+      "trace_ids": [
+        "stage7_core_5fe81c37092143f0aa3cb63b04af5456"
+      ]
+    },
+    {
+      "bytes": 15079,
+      "exists": true,
+      "path": "data/reports/stage8/live_model_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 6874,
+      "exists": true,
+      "path": "data/reports/stage10/stage10_material_model_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "63d30695f7c6ca00c769ceeb7ea722cb5ac81dda662e5366d75602cebb1bcbdd",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 4081,
+      "exists": true,
+      "path": "data/reports/stage18/stage18_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "eb664ecb9b609c6f19b6ab40bc8c3a374ffc004e61c98ad142c333d3747b7368",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 37353,
+      "exists": true,
+      "path": "data/reports/stage19/stage19_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "5a085d7aa02c9b9c124be1301458afab5be5b19cf3b6b9921cadf4c8fdc1e7a3",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 15154,
+      "exists": true,
+      "path": "data/reports/stage19/stage19_model_extension_audit.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "a8e82a0d72210397a9ff5b9db3155dcbc14e3df7512848a1e9f56d2445adf086",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 681084,
+      "exists": true,
+      "path": "docs/release/stage20/stage20_git_change_inventory.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "1ac4f880a3fb3182b50c06a0edbfb27a75068bc0537360351a820bc4236c4a18",
+      "trace_id_count": 0,
+      "trace_ids": []
+    },
+    {
+      "bytes": 10187,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_final_acceptance.json",
+      "role": "historical_acceptance_or_governance_evidence",
+      "sha256": "c0be498a471f323f3006058a50935f999f213c0005dc62383ab019aeb65cdd04",
+      "trace_id_count": 0,
+      "trace_ids": []
+    }
+  ],
+  "generated_at": "2026-12-29T00:27:54+00:00",
+  "git": {
+    "available": true,
+    "branch": "main",
+    "captured_before_wp6_5_reports_written": true,
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "status_entry_count": 244,
+    "status_sha256": "095cbd09aa213bf4d590ecf279ee4ff411ace0291054c29360c5bf29055a19b2",
+    "worktree_clean": false
+  },
+  "historical_model_inference": {
+    "all_inference_ok": true,
+    "models": [
+      {
+        "asset_id": "model:chat-qwen3-14b-q4-k-m",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:vision-qwen3-vl-4b",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": null,
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": false,
+        "expected_sha256": null,
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:vision-qwen2-5-vl-7b",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": null,
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": false,
+        "expected_sha256": null,
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:matcurvs-axis-yolo",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:matcurvs-legend-yolo",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:project-foreground-hybrid",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:project-instance-router",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:evidence-fusion-ranker-v3",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:curve-connection-scorer-v1",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:band-gap-rf-model",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      },
+      {
+        "asset_id": "model:band-gap-rf-metadata",
+        "content_digest_bound_in_historical_report": false,
+        "current_content_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "environment_lock_bound_in_historical_report": false,
+        "expected_digest_matches_current_content": true,
+        "expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "historical_status": "verified",
+        "inference_ok": true,
+        "release_bound": false,
+        "sha256_verified_in_historical_report": false,
+        "trace_ids": []
+      }
+    ],
+    "note": "历史推理成功不等于当前候选发布绑定通过。",
+    "release_bound_count": 0,
+    "source": "data/reports/stage8/live_model_acceptance.json",
+    "source_status": "verified"
+  },
+  "historical_test_commands": {
+    "wp6_security_checks": {
+      "git_diff_check": {
+        "command": "git diff --check",
+        "ok": true
+      },
+      "release_security_check": {
+        "command": "\"$MATERIAL_AGENT_PYTHON\" scripts/release_security_check.py",
+        "failure_count": 0,
+        "ok": true,
+        "tracked_files_checked": 626,
+        "warning_count": 0
+      },
+      "secret_scan": {
+        "command": "\"$MATERIAL_AGENT_PYTHON\" scripts/scan_secrets.py README.md AGENTS.md SKILLS.md CONTRIBUTING.md CHANGELOG.md agent mcp_servers matcurvs_patch scripts deploy docs web --exclude 'agent/tests/*' --fail-on-findings",
+        "finding_count": 0,
+        "ok": true
+      }
+    },
+    "wp6_tests": {
+      "related_regression": {
+        "command": "\"$MATERIAL_AGENT_PYTHON\" -m pytest -q agent/tests/test_stage20_wp6_model_dependencies.py agent/tests/test_stage20_wp6_asset_governance.py agent/tests/test_stage20_wp5_data_access.py agent/tests/test_stage10_material_model_acceptance.py agent/tests/test_stage19_release_and_rollback.py",
+        "failed": 0,
+        "passed": 37,
+        "status": "passed",
+        "summary": "37 passed in 11.40s"
+      },
+      "wp6_dedicated": {
+        "command": "\"$MATERIAL_AGENT_PYTHON\" -m pytest -q agent/tests/test_stage20_wp6_model_dependencies.py agent/tests/test_stage20_wp6_asset_governance.py",
+        "failed": 0,
+        "passed": 18,
+        "status": "passed",
+        "summary": "18 passed in 3.30s"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_asset_manifest",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "bytes": 236413,
+      "exists": true,
+      "path": "docs/release/stage20/release_candidate_inventory.json",
+      "role": "release_candidate_inventory",
+      "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0"
+    },
+    {
+      "bytes": 45265,
+      "exists": true,
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "role": "data_source_access_matrix",
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    },
+    {
+      "bytes": 95638,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+      "role": "wp6_1_model_asset_audit",
+      "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+    },
+    {
+      "bytes": 35890,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+      "role": "wp6_3_license_review_matrix",
+      "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+    },
+    {
+      "bytes": 25623,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+      "role": "wp6_4_5_asset_integrity",
+      "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+    },
+    {
+      "bytes": 4505,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+      "role": "wp6_4_5_acceptance",
+      "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+    },
+    {
+      "bytes": 295153,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+      "role": "wp6_4_5_environment_inventory",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    {
+      "bytes": 7435,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+      "role": "wp6_4_5_lockfile_audit",
+      "sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c"
+    }
+  ],
+  "model_fingerprints": [
+    {
+      "asset_id": "model:band-gap-rf-metadata",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "tree_sha256": null,
+      "version": "sha256:fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+    },
+    {
+      "asset_id": "model:band-gap-rf-model",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "tree_sha256": null,
+      "version": "sha256:f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e"
+    },
+    {
+      "asset_id": "model:chat-qwen3-14b-q4-k-m",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "tree_sha256": null,
+      "version": "530227a7d994db8eca5ab5ced2fb692b614357fd"
+    },
+    {
+      "asset_id": "model:curve-connection-scorer-v1",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "tree_sha256": null,
+      "version": "sha256:10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184"
+    },
+    {
+      "asset_id": "model:evidence-fusion-ranker-v3",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "tree_sha256": null,
+      "version": "sha256:d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b"
+    },
+    {
+      "asset_id": "model:matcurvs-axis-yolo",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "tree_sha256": null,
+      "version": "axis_yolo11_best.pt"
+    },
+    {
+      "asset_id": "model:matcurvs-legend-yolo",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "tree_sha256": null,
+      "version": "legend_yolo11_best.pt"
+    },
+    {
+      "asset_id": "model:official-matcurvs-foreground",
+      "fingerprint_status": "missing",
+      "release_eligible": false,
+      "sha256": null,
+      "tree_sha256": null,
+      "version": "not-bundled"
+    },
+    {
+      "asset_id": "model:official-matcurvs-subfigure",
+      "fingerprint_status": "missing",
+      "release_eligible": false,
+      "sha256": null,
+      "tree_sha256": null,
+      "version": "not-bundled"
+    },
+    {
+      "asset_id": "model:paddleocr-pp-lcnet-x1-0-textline-ori",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+      "tree_sha256": null,
+      "version": "sha256:0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743"
+    },
+    {
+      "asset_id": "model:paddleocr-pp-ocrv5-server-det",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+      "tree_sha256": null,
+      "version": "sha256:183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d"
+    },
+    {
+      "asset_id": "model:paddleocr-pp-ocrv5-server-rec",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+      "tree_sha256": null,
+      "version": "sha256:63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77"
+    },
+    {
+      "asset_id": "model:project-foreground-hybrid",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "tree_sha256": null,
+      "version": "l1_foreground_20261210"
+    },
+    {
+      "asset_id": "model:project-instance-router",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "tree_sha256": null,
+      "version": "embedding_mix725_v2_1e"
+    },
+    {
+      "asset_id": "model:rag-bge-reranker-v2-m3",
+      "fingerprint_status": "missing",
+      "release_eligible": false,
+      "sha256": null,
+      "tree_sha256": null,
+      "version": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    },
+    {
+      "asset_id": "model:rag-qwen3-embedding-0-6b",
+      "fingerprint_status": "missing",
+      "release_eligible": false,
+      "sha256": null,
+      "tree_sha256": null,
+      "version": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    },
+    {
+      "asset_id": "model:vision-qwen2-5-vl-7b",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": null,
+      "tree_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b",
+      "version": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    {
+      "asset_id": "model:vision-qwen3-vl-4b",
+      "fingerprint_status": "verified",
+      "release_eligible": false,
+      "sha256": null,
+      "tree_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa",
+      "version": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+    }
+  ],
+  "release_ready": false,
+  "runtime_environment": {
+    "clean_rebuild_verified": false,
+    "environments": [
+      {
+        "available": false,
+        "interpreter_path": null,
+        "interpreter_scope": null,
+        "lock_file": {
+          "hash_count": 140,
+          "package_count": 126,
+          "path": "/root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-agent-cpu.lock.txt",
+          "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337"
+        },
+        "profile": "agent_cpu",
+        "python_version": null,
+        "runtime_closure_matches": null,
+        "system_site_packages_enabled": null
+      },
+      {
+        "available": true,
+        "interpreter_path": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "interpreter_scope": "external",
+        "lock_file": {
+          "hash_count": 153,
+          "package_count": 139,
+          "path": "/root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-agent-cu124.lock.txt",
+          "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9"
+        },
+        "profile": "agent_cu124",
+        "python_version": "3.12.4",
+        "runtime_closure_matches": false,
+        "system_site_packages_enabled": true
+      },
+      {
+        "available": true,
+        "interpreter_path": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+        "interpreter_scope": "external",
+        "lock_file": {
+          "hash_count": 88,
+          "package_count": 72,
+          "path": "/root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-paddle.lock.txt",
+          "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b"
+        },
+        "profile": "paddleocr",
+        "python_version": "3.12.4",
+        "runtime_closure_matches": true,
+        "system_site_packages_enabled": false
+      },
+      {
+        "available": true,
+        "interpreter_path": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python",
+        "interpreter_scope": "external",
+        "lock_file": {
+          "hash_count": 26,
+          "package_count": 22,
+          "path": "/root/autodl-tmp/mat-ai/projects/material-agent/deploy/requirements-plottracer.lock.txt",
+          "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+        },
+        "profile": "plottracer",
+        "python_version": "3.14.10",
+        "runtime_closure_matches": true,
+        "system_site_packages_enabled": false
+      }
+    ],
+    "gpu_integrity_reverified": false,
+    "source_evidence": [
+      {
+        "bytes": 4505,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "role": "wp6_4_5_acceptance",
+        "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+      },
+      {
+        "bytes": 295153,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+        "role": "wp6_4_5_environment_inventory",
+        "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+      }
+    ],
+    "wp6_4_5_status": "partially_verified"
+  },
+  "schema_version": "mat-ai/stage20-wp6.5-historical-evidence-binding/v1",
+  "status": "blocked",
+  "trace_references": [
+    {
+      "sha256": "239ca8504138b57089c74f1dfd1c6733d408047f551c98abb4a5b92d6e74e59c",
+      "source": "data/reports/stage7/stage7_acceptance.json",
+      "trace_id_count": 1,
+      "trace_ids": [
+        "stage7_core_dfeadb4c7ede4beca436394fb5358a3c"
+      ]
+    },
+    {
+      "sha256": "60c19e868fb854bad682ec97dae6c2bee9ecb1a3188b3d547f5b906ec3ed2e3c",
+      "source": "data/reports/stage8/stage8_acceptance.json",
+      "trace_id_count": 1,
+      "trace_ids": [
+        "stage7_core_5fe81c37092143f0aa3cb63b04af5456"
+      ]
+    }
+  ]
+}

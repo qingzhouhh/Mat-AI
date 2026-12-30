@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T08:39:00.922003+00:00",
+  "user_id": "studio-verification-f4ef90d9d2",
+  "base_url": "http://127.0.0.1:8090",
+  "checks": [
+    {
+      "check": "health_and_ready",
+      "status": "verified",
+      "detail": {
+        "ready": true,
+        "core_ready": true,
+        "capabilities": {
+          "chat": "ok",
+          "ocr": "ok",
+          "plottracer": "ok",
+          "vision": "ok",
+          "mcp": "ok"
+        },
+        "gpu_integrity": "passed"
+      }
+    },
+    {
+      "check": "mcp_registry",
+      "status": "verified",
+      "detail": {
+        "servers": 7,
+        "tools": 44,
+        "server_names": [
+          "materials-literature",
+          "materials-property",
+          "materials-structure",
+          "materials-calc",
+          "materials-document",
+          "matcurvs",
+          "materials-eln"
+        ]
+      }
+    },
+    {
+      "check": "jobs_list",
+      "status": "verified",
+      "detail": {
+        "count": 18,
+        "statuses": [
+          "failed",
+          "succeeded"
+        ]
+      }
+    },
+    {
+      "check": "workbench_aggregation",
+      "status": "verified",
+      "detail": {
+        "job_id": "job_3381dcc0a35a4d98945d",
+        "aggregation_complete": false,
+        "artifact_count": 3,
+        "trace_count": 0,
+        "review_count": 0,
+        "result_status": "ok"
+      }
+    },
+    {
+      "check": "artifact_query_and_download",
+      "status": "verified",
+      "detail": {
+        "artifact_id": "8ed5794d7b479db8_5f16fe95",
+        "artifact_type": "job_output.jsonl",
+        "download_http": 200,
+        "download_bytes": 1219,
+        "sha256": "8ed5794d7b479db807c69792eac394a6dfb774f42a433b21511115fff07a4765"
+      }
+    },
+    {
+      "check": "trace_query",
+      "status": "verified",
+      "detail": {
+        "trace_id": "trace_d8a37ff023994854993fe3cafc021608",
+        "invocation_count": 1,
+        "chain_nodes": 4
+      }
+    },
+    {
+      "check": "review_queue_readonly",
+      "status": "verified",
+      "detail": {
+        "count": 1,
+        "items": 1
+      }
+    },
+    {
+      "check": "studio_ui_delivery",
+      "status": "verified",
+      "detail": {
+        "http": 200,
+        "bytes": 218544,
+        "markers_found": [
+          "chat-shell is-welcome",
+          ".chat-shell.is-welcome",
+          "answer.style.marginTop = \"8px\"",
+          "max-height: min(90vh, 920px)"
+        ],
+        "workbench_css_http": 200
+      }
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "verified": 8,
+    "blocked_or_mismatch": 0
+  }
+}

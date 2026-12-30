@@ -18,6 +18,24 @@ def test_material_resolver_normalizes_formula_case() -> None:
         normalize_formula("LiMn0.5Fe0.375Mg0.125BO3")
         == "LiMn0.5Fe0.375Mg0.125BO3"
     )
+
+
+def test_parse_composition_rejects_non_formula_characters_and_trailing_tokens() -> None:
+    for value in ("LiFePO4@", "LiFePO4#", "LiFePO4??", "Li2.", "@LiFePO4"):
+        result = parse_composition(value)
+        assert result["status"] == "error", value
+        assert result["error"] == "invalid_formula", value
+        assert "formula" in result
+
+    assert parse_composition(" LiFePO4 ")["formula"] == "LiFePO4"
+    assert parse_composition("NaCL")["formula"] == "NaCl"
+
+
+def test_parse_composition_rejects_empty_and_unknown_formulas() -> None:
+    assert parse_composition("")["error"] == "empty_formula"
+    unknown = parse_composition("Zz2O3")
+    assert unknown["status"] == "error"
+    assert unknown["error"] == "invalid_formula"
     assert parse_composition("NaCL")["molar_mass_g_mol"] == 58.44
     assert (
         parse_composition("LiMn0.5Fe0.375Mg0.125BO3")["formula"]
@@ -40,6 +58,15 @@ def test_material_resolver_flags_nonneutral_composition() -> None:
     assert result["canonical_formula"] == "Li2O3"
     assert result["charge_check"]["charge_neutral"] is False
     assert result["resolution"] == "composition_only"
+
+
+def test_composition_only_resolution_is_successful_for_exact_formula() -> None:
+    result = resolve_material("YAg")
+
+    assert result["status"] == "ok"
+    assert result["resolution"] == "composition_only"
+    assert result["composition"]["molar_mass_g_mol"] > 0
+    assert result["phase_candidates"] == []
 
 
 def test_bare_uppercase_acronym_is_not_partitioned_as_formula() -> None:

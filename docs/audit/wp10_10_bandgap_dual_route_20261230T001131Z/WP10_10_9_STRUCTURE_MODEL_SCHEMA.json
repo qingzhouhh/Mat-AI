@@ -1,0 +1,96 @@
+{
+  "additionalProperties": true,
+  "drafting_note": "This is a future schema only. Current verified count is zero and no record satisfies all required fields, so no formal dataset is emitted.",
+  "properties": {
+    "bandgap": {
+      "minimum": 0.0,
+      "type": "number"
+    },
+    "bandgap_unit": {
+      "const": "eV"
+    },
+    "calculation_method": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "composition": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "type": "object"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "formula": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "label_source": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "license_status": {
+      "const": "approved_for_training"
+    },
+    "review_status": {
+      "const": "approved"
+    },
+    "sample_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "split_group": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "structure_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structure_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "structure_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "structure_match_status": {
+      "enum": [
+        "verified"
+      ]
+    }
+  },
+  "required": [
+    "sample_id",
+    "source_id",
+    "structure_id",
+    "structure_file",
+    "structure_hash",
+    "composition",
+    "formula",
+    "bandgap",
+    "bandgap_unit",
+    "calculation_method",
+    "label_source",
+    "structure_match_status",
+    "evidence_refs",
+    "license_status",
+    "split_group",
+    "review_status"
+  ],
+  "schema_version": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mat-AI future CGCNN/MEGNet BandGap candidate record",
+  "type": "object"
+}

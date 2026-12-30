@@ -1,0 +1,53 @@
+{
+  "alignment": {
+    "errors": [],
+    "evaluated_count": 32,
+    "mean_cosine": 0.99985924,
+    "minimum_cosine": 0.999705911,
+    "sample_count": 32,
+    "threshold": 0.995,
+    "verified": true
+  },
+  "build_parameters": {
+    "batch_size": 16,
+    "max_chars": 4000,
+    "metric": "cosine",
+    "normalization": "l2"
+  },
+  "build_seconds": 279.369104,
+  "build_version": "wp10.7.1-governed-dense-v1",
+  "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+  "counts": {
+    "chunks": 14877,
+    "dimension": 1024,
+    "embedding_rows": 14877,
+    "unique_legacy_chunk_ids": 14877,
+    "unique_stable_chunk_ids": 14877
+  },
+  "files": {
+    "embeddings_sha256": "b2ac503b96e26717e286bdb1938aac1d8d883ffadef399a62d196abfa372c68e",
+    "metadata_sha256": "6501ba9a123409d6f736e3cd98a2553c02af7184f595ee344e250dcf5851a139"
+  },
+  "generated_at": "2026-12-29T18:28:51+00:00",
+  "index_schema_version": "mat-ai/wp10.7.1-governed-dense-index/v1",
+  "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+  "input_bm25_index_sha256": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca",
+  "integrity": {
+    "duplicate_chunk_ids": 0,
+    "duplicate_stable_chunk_ids": 0,
+    "extra_chunk_ids": 0,
+    "missing_chunk_ids": 0,
+    "nonfinite_vectors": 0,
+    "partial_artifact_marker_present": false,
+    "zero_norm_vectors": 0
+  },
+  "model": {
+    "asset_id": "rag-qwen3-embedding-0-6b",
+    "manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "weight_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+  },
+  "partial_artifacts_detected": false,
+  "production_index_modified": false,
+  "schema_version": "mat-ai/wp10.7.1-index-build-manifest/v1",
+  "scope": "isolated_wp10_7_evaluation_only"
+}

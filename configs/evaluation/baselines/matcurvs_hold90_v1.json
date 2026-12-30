@@ -1,0 +1,63 @@
+{
+  "schema_version": "materials-agent/matcurvs-hold90-baseline/v1",
+  "baseline_id": "matcurvs-hold90-locked-v1",
+  "locked_at": "2026-12-21",
+  "visibility": "internal-private-evaluation-set",
+  "policy": {
+    "tracking": "A retained candidate must not regress any primary native oracle-K tracking metric relative to this lock.",
+    "automatic_k": "A retained auto-K candidate must be at least this baseline on exact count rate and no worse on mean absolute count error.",
+    "promotion": "A rule is retained only when it produces an isolated gain and no primary regression on the same code path.",
+    "coordinate_comparison": "Native and range-aligned metrics are reported separately and are never merged.",
+    "cache_comparison": "Cold-cache and warm-cache results are reported separately."
+  },
+  "dataset": {
+    "id": "matcurvs-l1-hold90",
+    "manifest_sha256": "6d17ebb724cc471aaf1f5753dbf3b2fc8c1097bf908d26d8253c17612e7193af",
+    "panels": 90,
+    "curves": 203,
+    "publicly_distributed": false,
+    "cache_policy": "strict_cold_isolated_namespace"
+  },
+  "locked_regression_baseline": {
+    "run_id": "v92_hold90_merged_20261219",
+    "mode": "oracle_k",
+    "coordinate_space": "pixel",
+    "scale": "native",
+    "metrics": {
+      "panel_lr05": 0.7,
+      "panel_lr06": 0.5035185185185185,
+      "panel_lr07": 0.2585185185185185,
+      "curve_weighted_lr05": 0.7142857142857143,
+      "curve_weighted_lr06": 0.5369458128078818,
+      "curve_weighted_lr07": 0.3054187192118227,
+      "mean_matched_iou": 0.5644822376465753
+    }
+  },
+  "locked_auto_k": {
+    "run_id": "v93_hold90_final_20261220",
+    "mode": "auto_k",
+    "coordinate_space": "pixel",
+    "scale": "native",
+    "metrics": {
+      "auto_k_exact_rate": 0.6111111111111112,
+      "auto_k_mean_abs_error": 0.6
+    }
+  },
+  "reference_candidate": {
+    "run_id": "p0p1p2_hold90_final_20261221",
+    "promoted": false,
+    "mode": "oracle_k",
+    "coordinate_space": "pixel",
+    "scale": "native",
+    "metrics": {
+      "panel_lr05": 0.6972,
+      "panel_lr06": 0.4957,
+      "panel_lr07": 0.2452,
+      "curve_weighted_lr05": 0.7192,
+      "curve_weighted_lr06": 0.5222,
+      "curve_weighted_lr07": 0.2906,
+      "mean_matched_iou": 0.5621
+    },
+    "note": "This is a candidate result, not the locked regression baseline. It is not promoted because some primary native metrics are below the lock."
+  }
+}

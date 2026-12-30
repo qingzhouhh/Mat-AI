@@ -48,12 +48,12 @@ Mat-AI 是材料科研分析与证据管理项目。Agent 的任务是把用户�
 提交前至少执行：
 
 ```bash
-python -m compileall -q agent mcp_servers matcurvs_patch scripts
+python -m compileall -q agent mcp_servers matcurvs_patch materials_data_service scripts
 python -m pytest -q agent/tests
 python scripts/release_security_check.py
 python scripts/scan_secrets.py \
   README.md AGENTS.md SKILLS.md CONTRIBUTING.md CHANGELOG.md \
-  agent mcp_servers matcurvs_patch scripts deploy docs web \
+  agent mcp_servers matcurvs_patch materials_data_service scripts deploy docs web \
   --exclude 'agent/tests/*' --fail-on-findings
 ```
 
@@ -61,7 +61,7 @@ python scripts/scan_secrets.py \
 
 ## Codex / MCP 说明
 
-- Mat-AI 的工具通过 `deploy/mcp_registry.json` 暴露为 7 个 MCP Server、41 个工具。
+- Mat-AI 的工具通过 `deploy/mcp_registry.json` 暴露为 7 个 MCP Server、44 个工具。
 - 本机 Codex 项目配置可生成到 `.codex/config.toml`，该目录被 Git 忽略。
 - Codex 在此仓库中直接调用 MCP 工具即可；若需调用完整 Agent，应使用 REST `/v1/chat` 或 `/v1/tools/run`。
 - `.jsonl` 文件名、训练清单或日志不是 Codex/MCP 配置文件，也不需要为调用 Agent 创建 `.jsonl`。

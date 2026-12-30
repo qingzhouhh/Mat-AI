@@ -1,0 +1,762 @@
+{
+  "schema_version": "mat-ai/model-admission/v1",
+  "generated_at": "2026-12-30T01:38:34Z",
+  "policy": {
+    "source_registry": "matcurvs_patch.runtime.model_registry.ModelRegistry",
+    "runtime_binding_is_not_scientific_validation": true,
+    "scientific_evaluation_is_not_candidate_acceptance": true,
+    "candidate_acceptance_is_not_production_approval": true,
+    "missing_approval_is_fail_closed": true,
+    "model_weights_modified": false
+  },
+  "summary": {
+    "model_count": 14,
+    "registered_model_count": 13,
+    "runtime_binding_verified_count": 13,
+    "weight_integrity_verified_count": 0,
+    "scientifically_evaluated_count": 0,
+    "candidate_accepted_count": 0,
+    "production_approved_count": 0
+  },
+  "promotion_allowed": false,
+  "approved_model_ids": [],
+  "models": [
+    {
+      "model_id": "chat-qwen3-14b-q4-k-m",
+      "role": "Chat and planning LLM",
+      "version": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+      "registered": true,
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-14B-GGUF",
+        "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd"
+      },
+      "profiles": [
+        "chat",
+        "full_demo"
+      ],
+      "manifest_paths": [
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "declared_bytes": 9001752960
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Pin the upstream revision and review the model card and license before public redistribution.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "vision-qwen3-vl-4b",
+      "role": "Curve counting, panel classification, and visual verification",
+      "version": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "registered": true,
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-VL-4B-Instruct",
+        "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "manifest_paths": [
+        "models/Qwen3-VL-4B-Instruct"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": null,
+        "declared_bytes": null
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "vision-qwen2-5-vl-7b",
+      "role": "Higher-quality curve counting and visual verification",
+      "version": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "registered": true,
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+      },
+      "profiles": [
+        "full_demo"
+      ],
+      "manifest_paths": [
+        "models/Qwen2.5-VL-7B-Instruct"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": null,
+        "declared_bytes": null
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "rag-qwen3-embedding-0-6b",
+      "role": "Dense semantic embedding for local literature retrieval",
+      "version": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "registered": true,
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      },
+      "profiles": [
+        "rag"
+      ],
+      "manifest_paths": [
+        "models/Qwen3-Embedding-0.6B"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "manifest_plus_runtime_config_storage_root",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": null,
+        "declared_bytes": null
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "rag-bge-reranker-v2-m3",
+      "role": "Cross-encoder reranking for local literature retrieval",
+      "version": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "registered": true,
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+      },
+      "profiles": [
+        "rag"
+      ],
+      "manifest_paths": [
+        "models/BAAI-bge-reranker-v2-m3"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "manifest_plus_runtime_config_storage_root",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": null,
+        "declared_bytes": null
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "matcurvs-axis-yolo",
+      "role": "Axis and plot-box detector",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "repository": "https://github.com/yinliang420/matcurvs",
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "declared_bytes": 114394713
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "matcurvs-legend-yolo",
+      "role": "Legend detector",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "repository": "https://github.com/yinliang420/matcurvs",
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "declared_bytes": 114417241
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "project-foreground-hybrid",
+      "role": "Foreground segmentation candidate for the guarded hybrid path",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-trained-checkpoint",
+        "repository": null,
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "declared_bytes": 301236691
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before deployment.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "project-instance-router",
+      "role": "Instance candidate checkpoint for the ink-support router",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-trained-checkpoint",
+        "repository": null,
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "declared_bytes": 238237843
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before deployment.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "evidence-fusion-ranker-v3",
+      "role": "Small linear evidence-ranking model",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-trained-json-model",
+        "repository": null,
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "declared_bytes": 6232
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "curve-connection-scorer-v1",
+      "role": "Small linear trajectory-connection scorer",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-trained-json-model",
+        "repository": null,
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "declared_bytes": 1832
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "band-gap-rf-model",
+      "role": "Composition-feature Random Forest band-gap regressor",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "repository": null,
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "models/band_gap_rf.pkl"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "declared_bytes": 25112002
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before deployment.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "band-gap-rf-metadata",
+      "role": "Metadata and validation metrics for the band-gap random forest",
+      "version": null,
+      "registered": true,
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "repository": null,
+        "revision": null
+      },
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "manifest_paths": [
+        "models/band_gap_meta.json"
+      ],
+      "runtime_binding": {
+        "verified": true,
+        "source": "model_registry",
+        "issue": null
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "declared_bytes": 388
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Metadata inherits the provenance and redistribution review of the trained band-gap model.",
+        "release_approved": false
+      },
+      "admission_state": "runtime_binding_verified",
+      "gates": {
+        "implemented": true,
+        "runtime_binding_verified": true,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "scientific_evaluation_not_verified",
+        "candidate_not_accepted"
+      ]
+    },
+    {
+      "model_id": "mlip-mace-mp-0b3-medium",
+      "role": "Unregistered MACE-MP-0b3 Medium MLIP checkpoint",
+      "version": null,
+      "registered": false,
+      "source": {},
+      "profiles": [],
+      "manifest_paths": [
+        "models/mlip/mace-mp-0b3-medium.model"
+      ],
+      "runtime_binding": {
+        "verified": false,
+        "source": "unregistered_observed_asset",
+        "issue": "manifest_not_registered"
+      },
+      "weight_integrity": {
+        "verified": false,
+        "declared_sha256": null,
+        "declared_bytes": null
+      },
+      "license": {
+        "spdx": "UNVERIFIED",
+        "verification": "Not registered in the model manifest.",
+        "release_approved": false
+      },
+      "admission_state": "not_registered",
+      "gates": {
+        "implemented": false,
+        "runtime_binding_verified": false,
+        "weight_integrity_verified": false,
+        "scientifically_evaluated": false,
+        "candidate_accepted": false,
+        "production_approved": false,
+        "release_license_approved": false
+      },
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json"
+      ],
+      "blocking_reasons": [
+        "manifest_not_registered",
+        "runtime_binding_not_verified",
+        "weight_integrity_not_verified",
+        "release_license_not_approved",
+        "scientific_evidence_missing",
+        "candidate_evidence_missing",
+        "production_evidence_missing"
+      ]
+    }
+  ]
+}

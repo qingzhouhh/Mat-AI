@@ -1,0 +1,499 @@
+{
+  "audit_scope": "stage20_wp0_read_only_baseline",
+  "boundaries": {
+    "downloads_performed": false,
+    "existing_files_modified": false,
+    "formal_release_manifest_created": false,
+    "git_commit_or_push_performed": false,
+    "holdout_executed": false,
+    "services_modified": false,
+    "training_started": false
+  },
+  "documentation_discrepancies": [
+    {
+      "detail": "当前仅有验收 JSON/Markdown 工件，没有像 Stage 18/19 那样的独立说明文档",
+      "stage": 14,
+      "type": "dedicated_acceptance_doc_missing"
+    },
+    {
+      "detail": "docs/README.md 未索引该阶段的独立验收文档",
+      "stage": 14,
+      "type": "docs_index_reference_missing"
+    },
+    {
+      "detail": "scripts/README.md 未列出该阶段验收脚本",
+      "stage": 14,
+      "type": "scripts_index_reference_missing"
+    },
+    {
+      "detail": "当前仅有验收 JSON/Markdown 工件，没有像 Stage 18/19 那样的独立说明文档",
+      "stage": 15,
+      "type": "dedicated_acceptance_doc_missing"
+    },
+    {
+      "detail": "docs/README.md 未索引该阶段的独立验收文档",
+      "stage": 15,
+      "type": "docs_index_reference_missing"
+    },
+    {
+      "detail": "scripts/README.md 未列出该阶段验收脚本",
+      "stage": 15,
+      "type": "scripts_index_reference_missing"
+    },
+    {
+      "detail": "当前仅有验收 JSON/Markdown 工件，没有像 Stage 18/19 那样的独立说明文档",
+      "stage": 16,
+      "type": "dedicated_acceptance_doc_missing"
+    },
+    {
+      "detail": "docs/README.md 未索引该阶段的独立验收文档",
+      "stage": 16,
+      "type": "docs_index_reference_missing"
+    },
+    {
+      "detail": "scripts/README.md 未列出该阶段验收脚本",
+      "stage": 16,
+      "type": "scripts_index_reference_missing"
+    },
+    {
+      "detail": "当前仅有验收 JSON/Markdown 工件，没有像 Stage 18/19 那样的独立说明文档",
+      "stage": 17,
+      "type": "dedicated_acceptance_doc_missing"
+    },
+    {
+      "detail": "docs/README.md 未索引该阶段的独立验收文档",
+      "stage": 17,
+      "type": "docs_index_reference_missing"
+    },
+    {
+      "detail": "scripts/README.md 未列出该阶段验收脚本",
+      "stage": 17,
+      "type": "scripts_index_reference_missing"
+    }
+  ],
+  "generated_at": "2026-12-28T07:42:52+00:00",
+  "git": {
+    "available": true,
+    "branch": "main",
+    "changed_file_entry_count": 328,
+    "conflict_entry_count": 0,
+    "deleted_entry_count": 0,
+    "diff_check_clean": true,
+    "diff_check_output": "",
+    "dirty_entry_count": 200,
+    "errors": [],
+    "expected_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "head_matches_expected": true,
+    "log_head": "f2dc0b7 feat: supervise model runtime and stream answers",
+    "staged_diff_check_clean": true,
+    "staged_diff_check_output": "",
+    "staged_entry_count": 0,
+    "status_code_counts": {
+      " M": 46,
+      "??": 154
+    },
+    "tracked_file_count": 274,
+    "unstaged_entry_count": 46,
+    "untracked_entry_count": 154,
+    "untracked_file_count": 282,
+    "working_tree_clean": false
+  },
+  "historical_discrepancies": [
+    {
+      "detail": "Stage 8 current_release_audit 记录的变更数与当前工作树不一致：106 != 200",
+      "id": "stage8_current_release_report_stale"
+    },
+    {
+      "detail": "Stage 19 记录的 dirty_entry_count=196，当前为 200；工作树在 Stage 19 后继续发生变化，已有证据未形成不可变候选摘要",
+      "id": "stage19_worktree_snapshot_stale"
+    }
+  ],
+  "manual_approval_required_before_continue": true,
+  "missing_release_assets": [
+    {
+      "asset": "release_candidate_asset_binding",
+      "owning_wp": "WP2",
+      "reason": "尚无非正式 Release Candidate 资产清单",
+      "status": "missing"
+    },
+    {
+      "asset": "formal_release_manifest",
+      "owning_wp": "WP2/WP7",
+      "reason": "正式 Release Manifest 数量为 0；须审批后才能创建",
+      "status": "not_created_by_design"
+    },
+    {
+      "asset": "previous_stable_release",
+      "owning_wp": "WP4",
+      "reason": "没有可用于真实回滚验证的上一稳定版本",
+      "status": "missing"
+    },
+    {
+      "asset": "isolated_real_rollback_evidence",
+      "owning_wp": "WP4",
+      "reason": "Stage 19 只有临时 Git 夹具计划验证，actual_rollback_verified=false",
+      "status": "missing"
+    },
+    {
+      "asset": "evidence_fusion_independent_holdout",
+      "owning_wp": "WP3",
+      "reason": "没有治理绑定且与训练隔离的 Evidence Fusion Holdout",
+      "status": "requires_live_dataset"
+    },
+    {
+      "asset": "external_data_production_authorization",
+      "owning_wp": "WP5",
+      "reason": "MP、JARVIS、Starrydata2 目前仅允许本地审计用途",
+      "status": "requires_authorization"
+    },
+    {
+      "asset": "release_bound_test_aggregate",
+      "owning_wp": "WP3",
+      "reason": "现有测试结果属于未提交工作树，未绑定到候选摘要",
+      "status": "missing"
+    },
+    {
+      "asset": "portable_model_asset_manifest",
+      "owning_wp": "WP6",
+      "reason": "Stage 19 记录了模型清单兼容性和项目根目录外符号链接问题",
+      "status": "needs_review"
+    },
+    {
+      "asset": "production_rollback_authorization",
+      "owning_wp": "WP4/WP7",
+      "reason": "生产回滚未获授权，生产状态不得修改",
+      "status": "requires_authorization"
+    },
+    {
+      "asset": "scientific_accuracy_acceptance",
+      "owning_wp": "WP7",
+      "reason": "本地行为验收不等同于领域科学准确率验证",
+      "status": "needs_review"
+    }
+  ],
+  "mock_dependency_audit": {
+    "assessment": "Stage 14-19 生产代码未发现 unittest.mock/MagicMock 导入；Stage 18/19 的临时夹具明确标记为 fixture_only，不应当作真实发布证据。",
+    "production_mock_imports": []
+  },
+  "ok": true,
+  "outputs": {
+    "baseline_audit": "docs/release/stage20/stage20_baseline_audit.json",
+    "baseline_markdown": "docs/release/stage20/STAGE20_BASELINE_AUDIT.md",
+    "file_inventory": "docs/release/stage20/stage20_file_inventory.json",
+    "gate_inventory": "docs/release/stage20/stage20_gate_inventory.json"
+  },
+  "plan_assessment": {
+    "overall": "reasonable_with_explicit_blockers",
+    "release_ready_expected_after_stage20": false,
+    "required_adjustments": [
+      {
+        "detail": "WP0 不能修改既有业务文件；为可复现，只允许新增审计入口、测试和报告，不得修改 Stage 8-19 历史证据、数据、模型、配置或服务",
+        "id": "wp0_output_boundary"
+      },
+      {
+        "detail": "独立 Evidence Fusion Holdout 目前不存在，Stage 20 不能关闭该门禁；应保留 requires_live_dataset，除非另行提供合规真实评估集",
+        "id": "stage8_gate_b_likely_blocked"
+      },
+      {
+        "detail": "真实回滚需要两个可识别版本；当前没有上一稳定版本，WP4 只能记录阻断，不得用临时 Git 夹具冒充真实回滚",
+        "id": "wp4_requires_previous_release"
+      },
+      {
+        "detail": "WP2 只创建非正式候选资产清单；正式 Release Manifest 必须等全部阻断关闭并获得明确发布授权",
+        "id": "formal_manifest_not_stage20_default"
+      }
+    ],
+    "strengths": [
+      "先做只读审计，再按 WP 分步修改，避免一次性修改全部发布状态",
+      "区分本地行为通过、候选绑定和正式发布，禁止用状态字段伪造 release_ready",
+      "Release Candidate 与正式 Release Manifest 分离，符合当前缺少正式授权和稳定的现实",
+      "明确禁止重跑 MatCurvs Holdout、训练模型、开放生产数据和覆盖历史报告",
+      "最终验收以全部强制门禁为准，不以通过数量折算"
+    ]
+  },
+  "recommended_wp_order": [
+    {
+      "expected_output": "把全部未提交变更按 Stage 14-19、Shared、Other 分类并标记敏感资产",
+      "name": "Git 变更归属与版本管理审计",
+      "order": 1,
+      "prerequisite": "WP0 审计已确认",
+      "wp": "WP1"
+    },
+    {
+      "expected_output": "非正式候选清单、源码/模型/数据/依赖/服务指纹和证据引用；不生成正式 Manifest",
+      "name": "Release Candidate 资产绑定",
+      "order": 2,
+      "prerequisite": "WP1 分类完成",
+      "wp": "WP2"
+    },
+    {
+      "expected_output": "Gate A 绑定评估；Gate B/C 在缺少证据时保持明确阻断",
+      "name": "Stage 8 三项遗留门禁关闭评估",
+      "order": 3,
+      "prerequisite": "WP2 完成；真实独立 Holdout 另行提供",
+      "wp": "WP3"
+    },
+    {
+      "expected_output": "可复核的切换、恢复和健康检查记录；当前因缺少上一稳定版本预期为阻断",
+      "name": "隔离环境真实回滚验证",
+      "order": 4,
+      "prerequisite": "WP2 完成且存在上一稳定版本；隔离环境与回滚窗口获批",
+      "wp": "WP4"
+    },
+    {
+      "expected_output": "外部数据访问矩阵；未确认项保持关闭",
+      "name": "外部材料数据生产访问权限审计",
+      "order": 5,
+      "prerequisite": "复用现有许可与 Registry 证据",
+      "wp": "WP5"
+    },
+    {
+      "expected_output": "真实模型、确定性算法、缺失模型与运行依赖分别登记",
+      "name": "模型资产与依赖完整性审计",
+      "order": 6,
+      "prerequisite": "WP2 提供候选清单",
+      "wp": "WP6"
+    },
+    {
+      "expected_output": "最终 readiness 报告、阻断登记和人工审批请求；预期 release_ready=false",
+      "name": "最终发布就绪评估",
+      "order": 7,
+      "prerequisite": "WP1-WP6 证据已归档",
+      "wp": "WP7"
+    }
+  ],
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp0-baseline-audit/v1",
+  "stage14_19_summary": [
+    {
+      "blockers": [],
+      "check_count": 9,
+      "documentation_coverage": {
+        "dedicated_doc": null,
+        "dedicated_doc_exists": false,
+        "docs_indexed": false,
+        "related_docs": [
+          "docs/STAGE9_DATA_SERVICE.md"
+        ],
+        "scripts_indexed": false
+      },
+      "gaps": [
+        "scripts_index_reference_missing"
+      ],
+      "generated_at": "2026-12-28T04:23:34+00:00",
+      "ok": true,
+      "passed_check_count": 9,
+      "release_ready": false,
+      "stage": 14,
+      "status": "verified_with_access_boundary",
+      "title": "材料数据服务与 MCP 接入"
+    },
+    {
+      "blockers": [
+        "independent_paper_extraction_gold_set_missing",
+        "legacy_paper_artifacts_need_reprocessing_for_panel_geometry",
+        "stage8_release_gate_still_open"
+      ],
+      "check_count": 6,
+      "documentation_coverage": {
+        "dedicated_doc": null,
+        "dedicated_doc_exists": false,
+        "docs_indexed": false,
+        "related_docs": [],
+        "scripts_indexed": false
+      },
+      "gaps": [
+        "scripts_index_reference_missing"
+      ],
+      "generated_at": "2026-12-28T04:41:54+00:00",
+      "ok": true,
+      "passed_check_count": 6,
+      "release_ready": false,
+      "stage": 15,
+      "status": "structural_verified_science_pending",
+      "title": "论文、Figure、Panel 与实验数据图"
+    },
+    {
+      "blockers": [
+        "independent_cross_source_entity_gold_set_missing",
+        "mp_and_jarvis_calculation_methods_not_verified_equivalent",
+        "starrydata2_sample_to_material_crosswalk_missing",
+        "stage8_release_gate_still_open"
+      ],
+      "check_count": 12,
+      "documentation_coverage": {
+        "dedicated_doc": null,
+        "dedicated_doc_exists": false,
+        "docs_indexed": false,
+        "related_docs": [
+          "docs/STAGE9_DATA_SERVICE.md"
+        ],
+        "scripts_indexed": false
+      },
+      "gaps": [
+        "scripts_index_reference_missing"
+      ],
+      "generated_at": "2026-12-28T04:50:53+00:00",
+      "ok": true,
+      "passed_check_count": 12,
+      "release_ready": false,
+      "stage": 16,
+      "status": "contract_and_local_audit_verified_science_pending",
+      "title": "跨库实体对齐与科学边界"
+    },
+    {
+      "blockers": [
+        "independent_image_level_gold_labels_missing",
+        "starrydata2_raw_paper_images_and_image_rights_missing",
+        "existing_ablation_variants_do_not_cover_full_plan",
+        "stage8_release_gate_still_open"
+      ],
+      "check_count": 15,
+      "documentation_coverage": {
+        "dedicated_doc": null,
+        "dedicated_doc_exists": false,
+        "docs_indexed": false,
+        "related_docs": [
+          "docs/DATA_GOVERNANCE_CN.md",
+          "docs/MATCURVS_ROUND2_EXPERIMENT_CN.md",
+          "docs/MATCURVS_OPTIMIZATION_PLAN.md"
+        ],
+        "scripts_indexed": false
+      },
+      "gaps": [
+        "scripts_index_reference_missing"
+      ],
+      "generated_at": "2026-12-28T04:55:26+00:00",
+      "ok": true,
+      "passed_check_count": 15,
+      "release_ready": false,
+      "stage": 17,
+      "status": "read_only_governance_audit_verified_science_pending",
+      "title": "MatCurvs 数据治理与候选冻结"
+    },
+    {
+      "blockers": [
+        "scientific_accuracy_requires_domain_review",
+        "external_material_data_production_exposure_not_authorized",
+        "pdf_and_matcurvs_axis_calibration_remain_degraded",
+        "stage8_release_gate_still_open"
+      ],
+      "check_count": 8,
+      "documentation_coverage": {
+        "dedicated_doc": "docs/STAGE18_AGENT_E2E_ACCEPTANCE.md",
+        "dedicated_doc_exists": true,
+        "docs_indexed": true,
+        "related_docs": [],
+        "scripts_indexed": true
+      },
+      "gaps": [],
+      "generated_at": "2026-12-28T05:29:56+00:00",
+      "ok": true,
+      "passed_check_count": 8,
+      "release_ready": false,
+      "stage": 18,
+      "status": "verified_with_explicit_boundaries",
+      "title": "Agent 端到端验收"
+    },
+    {
+      "blockers": [
+        "formal_release_manifest_missing",
+        "working_tree_dirty",
+        "stage8_release_gate_open",
+        "stage8_pending:current_release_audit",
+        "stage8_pending:evidence_fusion_live_holdout",
+        "stage8_pending:rollback_validation",
+        "previous_stable_release_missing",
+        "actual_rollback_not_performed",
+        "external_material_data_production_exposure_not_authorized",
+        "scientific_accuracy_not_release_verified",
+        "model_asset_manifest_release_incompatible",
+        "bandgap_model_symlink_outside_project_root"
+      ],
+      "check_count": 8,
+      "documentation_coverage": {
+        "dedicated_doc": "docs/STAGE19_RELEASE_GATE_AND_ROLLBACK.md",
+        "dedicated_doc_exists": true,
+        "docs_indexed": true,
+        "related_docs": [],
+        "scripts_indexed": true
+      },
+      "gaps": [],
+      "generated_at": "2026-12-28T05:40:21+00:00",
+      "ok": true,
+      "passed_check_count": 8,
+      "release_ready": false,
+      "stage": 19,
+      "status": "audit_complete_release_blocked",
+      "title": "发布门禁、回滚准备与模型扩展审计"
+    }
+  ],
+  "stage19_gate_summary": {
+    "formal_release_manifest_count": 0,
+    "gate_count": 12,
+    "release_ready": false,
+    "status_counts": {
+      "blocked": 2,
+      "blocked_for_release": 1,
+      "local_verified_unbound": 4,
+      "needs_review": 3,
+      "partial_local_evidence": 1,
+      "scanned_current_worktree_unbound": 1
+    },
+    "verified_release_bound_gate_count": 0
+  },
+  "stage19_status_interpretation": {
+    "current_release_bound_pass_count": 0,
+    "fixture_evidence_promoted_to_release": false,
+    "local_behavior_promoted_to_release": false,
+    "release_gate_pass_requires": "status=verified_release_bound and release_bound=true for all 12 gates",
+    "release_ready": false,
+    "stage19_ok_means": "audit_completed_not_release_approved",
+    "stale_report_reused_as_current": false
+  },
+  "stage8_gate_summary": {
+    "closed_gate_count": 0,
+    "gates": [
+      {
+        "closure_condition": "建立可审查的发布候选源码、模型、数据、配置和依赖绑定，并重跑与候选一致的验收",
+        "closure_status": "open",
+        "closure_work_package": "WP3",
+        "evidence_current": false,
+        "id": "current_release_audit",
+        "reason": [
+          "official_release_manifest_missing",
+          "working_tree_dirty"
+        ],
+        "status": "needs_review"
+      },
+      {
+        "closure_condition": "提供与训练隔离、带治理绑定和人工真值的独立 Evidence Fusion Holdout 证据",
+        "closure_status": "open",
+        "closure_work_package": "WP3",
+        "evidence_current": false,
+        "id": "evidence_fusion_live_holdout",
+        "reason": "No governance-bound independent Holdout is available for the Evidence Fusion candidate; production keeps the baseline.",
+        "status": "requires_live_dataset"
+      },
+      {
+        "closure_condition": "具备当前版本和上一稳定版本后，在隔离环境完成切换、恢复和健康检查；生产回滚另行审批",
+        "closure_status": "open",
+        "closure_work_package": "WP4",
+        "evidence_current": false,
+        "id": "rollback_validation",
+        "reason": "official_release_manifest_missing",
+        "status": "needs_review"
+      }
+    ],
+    "open_gate_count": 3,
+    "pending_requirements": [
+      "current_release_audit",
+      "evidence_fusion_live_holdout",
+      "rollback_validation"
+    ],
+    "stage8_status": "needs_review"
+  },
+  "status": "wp0_audit_complete",
+  "wp0_completed": true
+}

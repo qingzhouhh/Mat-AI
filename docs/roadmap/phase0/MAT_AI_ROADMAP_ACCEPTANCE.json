@@ -1,0 +1,291 @@
+{
+  "schema_version": "mat-ai/roadmap-phase0-acceptance/v1",
+  "generated_at": "2026-12-30T01:21:25Z",
+  "roadmap_version": "1.0",
+  "phase": "Phase 0",
+  "phase_status": "phase0_baseline_complete",
+  "phase0_complete": true,
+  "roadmap_complete": false,
+  "architecture_alignment": "substantially_aligned",
+  "overall_project_state": "local_demo_ready_with_restrictions",
+  "repository_snapshot": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "head_short": "f2dc0b77",
+    "worktree_dirty": true,
+    "status_entry_count": 325,
+    "modified_or_deleted_entry_count": 61,
+    "untracked_entry_count": 264,
+    "git_write_operations_performed_by_phase0": false
+  },
+  "decision": {
+    "architecture_direction_satisfied": true,
+    "full_roadmap_acceptance_satisfied": false,
+    "release_ready": false,
+    "scientifically_verified": false,
+    "wp11_release_candidate_allowed": false,
+    "next_recommended_phase": "Phase 1: orchestration convergence and unified governance",
+    "requires_separate_authorization_for_live_services": true
+  },
+  "source_refs": [
+    {
+      "path": "AGENTS.md",
+      "role": "agent_policy",
+      "exists": true,
+      "bytes": 4225,
+      "sha256": "e56ce2297991dd949f49b7d3dc9731066210b22d7ad5bd4e731ff3f69f3c6d34"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "architecture",
+      "exists": true,
+      "bytes": 16360,
+      "sha256": "30d0ae84ab918708c0582d4d79a6614a2d4a3eb0d0c91f7b6c0cc00632d03e6f"
+    },
+    {
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_manifest",
+      "exists": true,
+      "bytes": 17313,
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "path": "deploy/mcp_registry.json",
+      "role": "mcp_registry",
+      "exists": true,
+      "bytes": 32880,
+      "sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+      "role": "wp6_6_2",
+      "exists": true,
+      "bytes": 25545,
+      "sha256": "b6f1ff24d36d902caccac795029a8a570c15d7b53d73795b81d2c831ad0fab5f"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "role": "wp6_6_3_capabilities",
+      "exists": true,
+      "bytes": 4961,
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+      "role": "permission_matrix",
+      "exists": true,
+      "bytes": 8607,
+      "sha256": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+      "role": "wp6_6_5",
+      "exists": true,
+      "bytes": 3772,
+      "sha256": "2b14b5b3e3eef878176d71fe632fbb65afcb4a1ad6a629d2a68e7b7f61b3fdf9"
+    },
+    {
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "role": "data_access_matrix",
+      "exists": true,
+      "bytes": 45265,
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    },
+    {
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json",
+      "role": "wp8",
+      "exists": true,
+      "bytes": 7219,
+      "sha256": "cdad4073456605175906b7b185bdb4166e0ebfb726f0f5fb2d4202d499454e23"
+    },
+    {
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+      "role": "wp9_2",
+      "exists": true,
+      "bytes": 2609,
+      "sha256": "ab05dfafb0d94cdf730e892bb852a0a183710a353a40042a98f607c40ffd68d3"
+    },
+    {
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_LICENSE_AUDIT.json",
+      "role": "wp9_2_license",
+      "exists": true,
+      "bytes": 21601,
+      "sha256": "b4fd8021a251cf80642007d761f762f41b0083ac7d1db0c267de534ab6d5e1e6"
+    },
+    {
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+      "role": "wp10_7_1",
+      "exists": true,
+      "bytes": 914,
+      "sha256": "b4016a14c7143a1ee144ee9227af1587bcc37502d65e0ba05f9fbacd2f1455c1"
+    },
+    {
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_7_5",
+      "exists": true,
+      "bytes": 2376,
+      "sha256": "5af6e34cc751cf90b031ebc74c47c0917869c732bf8245508d1e84d527e01fe8"
+    },
+    {
+      "path": "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json",
+      "role": "wp10_7_binding",
+      "exists": true,
+      "bytes": 1383,
+      "sha256": "e50de6d8c7296fc200b87da3a2964354fe4451837f1960695dea71a21a073526"
+    },
+    {
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+      "role": "wp10_9_5",
+      "exists": true,
+      "bytes": 8134,
+      "sha256": "30fd0137deef9c373abffe45f0fd7a1ef095ca30ce9da6a56176bb038df1938e"
+    },
+    {
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+      "role": "wp10_9_blockers",
+      "exists": true,
+      "bytes": 6880,
+      "sha256": "72b1b520a834dc403998e66c5b9a317886dc24565ef4032b3026700340a53c41"
+    },
+    {
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+      "role": "wp10_10",
+      "exists": true,
+      "bytes": 1484,
+      "sha256": "dabdae1828d8495ee4137729ba207648687a59974404b4ad1aeb21b491a0cca2"
+    },
+    {
+      "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+      "role": "wp10_11",
+      "exists": true,
+      "bytes": 2301,
+      "sha256": "c1fbf2e0dc89af9c6d94c523ede074a6d59dd0126ca25e3ff58ef6ffe4ea1f2f"
+    },
+    {
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_12",
+      "exists": true,
+      "bytes": 62491,
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    }
+  ],
+  "deliverables": [
+    {
+      "name": "baseline",
+      "path": "docs/roadmap/phase0/MAT_AI_BASELINE_REPORT.md",
+      "exists": true,
+      "sha256": "5c14e5963e3c23628fb09e8f87487e93e697b6f5b7e68ca1875d3d967636d5c0",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "architecture",
+      "path": "docs/roadmap/phase0/MAT_AI_ARCHITECTURE.md",
+      "exists": true,
+      "sha256": "6766058455d7a7485922a0f6e6de62bac030e677a47d40c62b05cb661a5360f8",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "capabilities",
+      "path": "docs/roadmap/phase0/MAT_AI_CAPABILITY_MATRIX.json",
+      "exists": true,
+      "sha256": "7e9adb6aaf0b0972cb67830ebbb4d63db4fb63238ff63c1908709723028f75f9",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "models",
+      "path": "docs/roadmap/phase0/MAT_AI_MODEL_REGISTRY_AUDIT.json",
+      "exists": true,
+      "sha256": "a895c55677c66deb5c2507996f06ce82a07fc46ced51a29021046c5d95d0b9bf",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "data",
+      "path": "docs/roadmap/phase0/MAT_AI_DATA_SOURCE_MATRIX.json",
+      "exists": true,
+      "sha256": "cfc48f4ba4e46e87a902d21046a5e84dc79ec815619b4a740b2746d52430319f",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "tech_debt",
+      "path": "docs/roadmap/phase0/MAT_AI_TECH_DEBT.md",
+      "exists": true,
+      "sha256": "3cf1a2b914e358fdb482df1db9a6399e62b244a5cec7bee4c8c1c76d0bc9012e",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "roadmap",
+      "path": "docs/roadmap/phase0/MAT_AI_ROADMAP_1.0.md",
+      "exists": true,
+      "sha256": "040ee739b38e04495fbe8242731b8327cc56600c5e4466a2169d06952c9236d6",
+      "self_digest_omitted": false
+    },
+    {
+      "name": "acceptance",
+      "path": "docs/roadmap/phase0/MAT_AI_ROADMAP_ACCEPTANCE.json",
+      "exists": true,
+      "self_digest_omitted": true
+    }
+  ],
+  "integrity_manifest": "docs/roadmap/phase0/SHA256SUMS",
+  "required_deliverable_count": 8,
+  "present_deliverable_count": 8,
+  "summary": {
+    "architecture_layer_count": 6,
+    "roadmap_line_count": 5,
+    "capability_count": 19,
+    "registered_model_asset_count": 13,
+    "manifest_relative_present_model_count": 11,
+    "rag_binding_verified_count": 2,
+    "unregistered_observed_asset_count": 1,
+    "data_source_count": 7,
+    "mcp_server_count": 7,
+    "mcp_tool_count": 44,
+    "test_file_count": 145,
+    "test_function_definition_count": 1306,
+    "formal_release_blocker_count": 13,
+    "unresolved_blocker_count": 15
+  },
+  "critical_gates": {
+    "demo_ready": true,
+    "demo_ready_with_restrictions": true,
+    "live_service_verified": false,
+    "scientifically_verified": false,
+    "g7_ready": false,
+    "wp9_complete": false,
+    "offline_candidate_accepted": false,
+    "production_promotion_allowed": false,
+    "bandgap_training_readiness_state": "training_blocked",
+    "bandgap_training_authorized": false,
+    "g9_candidate_acceptance_passed": false,
+    "wp11_release_candidate_allowed": false,
+    "release_ready": false
+  },
+  "unresolved_roadmap_gaps": [
+    "No unified Material/Structure/Paper/Figure/Panel/Curve Registry.",
+    "No live API/Worker/MCP HTTP/Workbench end-to-end verification in this baseline run.",
+    "No independent authorized image-level human ground truth; G7 remains false.",
+    "Production Dense index remains inconsistent and the isolated repair is not promoted.",
+    "BandGap independent evaluation, verified structure pairing, license and training authorization remain blocked.",
+    "MLIP dependency, registration, provenance, license and isolated execution remain blocked.",
+    "Release Manifest and verified production rollback are not complete.",
+    "WP6.6.5 still reports unresolved formal release blockers."
+  ],
+  "safety_boundaries": {
+    "services_started_stopped_or_restarted": false,
+    "dependencies_installed_or_upgraded": false,
+    "models_or_data_downloaded": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_config_database_or_data_modified": false,
+    "data_access_level_changed": false,
+    "matcurvs_holdout_accessed_or_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_operations_performed": false,
+    "wp11_started": false
+  },
+  "automated_test_evidence": {
+    "status": "passed",
+    "command": "python -m pytest -q agent/tests/test_roadmap_phase0_baseline.py",
+    "summary": "6 passed using the existing runtime test interpreter"
+  }
+}

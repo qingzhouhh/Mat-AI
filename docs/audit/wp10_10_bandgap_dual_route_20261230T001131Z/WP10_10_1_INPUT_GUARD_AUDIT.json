@@ -1,0 +1,986 @@
+{
+  "all_checks_passed": true,
+  "cases": {
+    "composition_mismatch": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "O": 2.0,
+          "Si": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "O",
+          "Si"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "SiO2",
+        "missing_electronegativity_elements": [],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 3.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "composition_formula_mismatch"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "needs_review",
+      "trace_id": "bandgap-trace-45388c72473d47e689ce3f84ada937df",
+      "warning_codes": []
+    },
+    "conditional_context_out_of_scope": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "O": 2.0,
+          "Si": 1.0
+        },
+        "context_supplied": true,
+        "elements": [
+          "O",
+          "Si"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "SiO2",
+        "missing_electronegativity_elements": [],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 3.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "conditional_context_not_modeled"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "out_of_scope",
+      "trace_id": "bandgap-trace-b2e2f73aab63460a9e1c22048d742b94",
+      "warning_codes": [
+        "unsupported_context:temperature_k"
+      ]
+    },
+    "feature_dimension_mismatch": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "O": 2.0,
+          "Si": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "O",
+          "Si"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "SiO2",
+        "missing_electronegativity_elements": [],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 3.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "feature_dimension_mismatch"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "out_of_scope",
+      "trace_id": "bandgap-trace-d536a8e5570142cc9c2b97fa96e86217",
+      "warning_codes": []
+    },
+    "feature_not_finite": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "O": 2.0,
+          "Si": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "O",
+          "Si"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "SiO2",
+        "missing_electronegativity_elements": [],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 3.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "feature_not_finite"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "missing_feature",
+      "trace_id": "bandgap-trace-6b5a057b3515473799500da3d3dee3f2",
+      "warning_codes": []
+    },
+    "invalid_formula": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": null,
+        "context_supplied": false,
+        "elements": [],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "BadFormula!",
+        "missing_electronegativity_elements": [],
+        "parse_status": "failed",
+        "source": "unspecified",
+        "total_atoms": null,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "formula_parse_failed"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "invalid_formula",
+      "trace_id": "bandgap-trace-32d1c7de99d041d3883f61b235c3e370",
+      "warning_codes": [
+        "invalid token at position 2"
+      ]
+    },
+    "missing_ar": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "Ar": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "Ar"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "Ar",
+        "missing_electronegativity_elements": [
+          "Ar"
+        ],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 1.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "noble_gas_electronegativity_not_applicable"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "missing_feature",
+      "trace_id": "bandgap-trace-42578f9d81674623935c9e0e445e912c",
+      "warning_codes": []
+    },
+    "missing_he": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "He": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "He"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "He",
+        "missing_electronegativity_elements": [
+          "He"
+        ],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 1.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "noble_gas_electronegativity_not_applicable"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "missing_feature",
+      "trace_id": "bandgap-trace-0d5af150a02745ae94091c5274aa8241",
+      "warning_codes": []
+    },
+    "missing_ne": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "Ne": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "Ne"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "Ne",
+        "missing_electronegativity_elements": [
+          "Ne"
+        ],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 1.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "noble_gas_electronegativity_not_applicable"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "missing_feature",
+      "trace_id": "bandgap-trace-4f15f95736b646238f31caea9a19962f",
+      "warning_codes": []
+    },
+    "supported_formula": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "O": 2.0,
+          "Si": 1.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "O",
+          "Si"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "SiO2",
+        "missing_electronegativity_elements": [],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 3.0,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": true,
+      "model_eligibility": "eligible_for_historical_baseline_prediction",
+      "model_id": "band_gap_rf",
+      "ok": true,
+      "reason_codes": [],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "accepted",
+      "trace_id": "bandgap-trace-01b86c6eea88431b87828585af6252bf",
+      "warning_codes": [
+        "composition_only_no_structure_features",
+        "historical_rf_baseline_only",
+        "scientific_validity_not_established"
+      ]
+    },
+    "unclosed_parenthesis": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": null,
+        "context_supplied": false,
+        "elements": [],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "Ca(OH2",
+        "missing_electronegativity_elements": [],
+        "parse_status": "failed",
+        "source": "unspecified",
+        "total_atoms": null,
+        "unsupported_elements": []
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "formula_parse_failed"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "invalid_formula",
+      "trace_id": "bandgap-trace-81a325000684435aa061a3229bc5ea8a",
+      "warning_codes": [
+        "unclosed parenthesized group"
+      ]
+    },
+    "unsupported_elements": {
+      "boundary": {
+        "historical_feature_code_modified": false,
+        "model_invoked": false,
+        "scientific_validation_complete": false
+      },
+      "evidence_ref_hashes": [
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+          "sha256": "4d0c40fd00a554e9ddf260aa3c04f2844b616f951e5033a022f98161f9a08a52"
+        },
+        {
+          "exists": true,
+          "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+          "sha256": "55a0b84cecefade1f0af97fad0c503207182e3e1a665af112d7884b5fae1497d"
+        },
+        {
+          "exists": true,
+          "path": "configs/model_optimization/bandgap_optimization_v1.json",
+          "sha256": "ae892d2917e5e417553a14281e913beb18b85746cb68cf787c4c914f1af49c53"
+        },
+        {
+          "exists": true,
+          "path": "models/band_gap_meta.json",
+          "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907"
+        },
+        {
+          "exists": true,
+          "path": "model_services/bandgap_input_guard.py",
+          "sha256": "c5a9ff70c2648e02a3a5546fdeb6c8db4f3ff8ca592f295c0a2e55d42701f299"
+        }
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "configs/model_optimization/bandgap_optimization_v1.json",
+        "models/band_gap_meta.json",
+        "model_services/bandgap_input_guard.py"
+      ],
+      "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+      "generated_at": "2026-12-30T00:11:34+00:00",
+      "input_summary": {
+        "composition": {
+          "Ac": 2.0,
+          "O": 3.0
+        },
+        "context_supplied": false,
+        "elements": [
+          "Ac",
+          "O"
+        ],
+        "feature_count": 11,
+        "feature_names": [
+          "element_count",
+          "total_atoms",
+          "atomic_number_mean",
+          "atomic_number_std",
+          "atomic_number_min",
+          "atomic_number_max",
+          "electronegativity_mean",
+          "electronegativity_std",
+          "electronegativity_min",
+          "electronegativity_max",
+          "atomic_mass_mean"
+        ],
+        "formula": "Ac2O3",
+        "missing_electronegativity_elements": [],
+        "parse_status": "parsed",
+        "source": "unspecified",
+        "total_atoms": 5.0,
+        "unsupported_elements": [
+          "Ac"
+        ]
+      },
+      "model_call_permitted": false,
+      "model_eligibility": "not_eligible",
+      "model_id": "band_gap_rf",
+      "ok": false,
+      "reason_codes": [
+        "unsupported_elements_present"
+      ],
+      "schema_version": "mat-ai/bandgap-input-guard/v1",
+      "status": "unsupported_input",
+      "trace_id": "bandgap-trace-4def54c0e5e24133970671efc49ea842",
+      "warning_codes": []
+    }
+  },
+  "feature_contract": {
+    "feature_count": 11,
+    "feature_names": [
+      "element_count",
+      "total_atoms",
+      "atomic_number_mean",
+      "atomic_number_std",
+      "atomic_number_min",
+      "atomic_number_max",
+      "electronegativity_mean",
+      "electronegativity_std",
+      "electronegativity_min",
+      "electronegativity_max",
+      "atomic_mass_mean"
+    ],
+    "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+    "governed_vector_matches_legacy_for_supported_case": true,
+    "legacy_feature_code_modified": false,
+    "legacy_feature_code_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946"
+  },
+  "formula_parser": {
+    "input_rewritten": false,
+    "noble_gas_missing_electronegativity": [
+      "Ar",
+      "He",
+      "Ne"
+    ],
+    "strict": true,
+    "supported_element_count": 85,
+    "unsupported_element_count": 33
+  },
+  "generated_at": "2026-12-30T00:11:34+00:00",
+  "required_output_fields_present": true,
+  "schema_version": "mat-ai/wp10.10.1-input-guard-audit/v1",
+  "stage": "WP10.10.1",
+  "status_checks": {
+    "composition_mismatch": true,
+    "conditional_context_out_of_scope": true,
+    "feature_dimension_mismatch": true,
+    "feature_not_finite": true,
+    "invalid_formula": true,
+    "missing_ar": true,
+    "missing_he": true,
+    "missing_ne": true,
+    "supported_formula": true,
+    "unclosed_parenthesis": true,
+    "unsupported_elements": true
+  }
+}

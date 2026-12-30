@@ -1,0 +1,743 @@
+{
+  "data_lineage": {
+    "provenance": {
+      "legacy_mpid_namespace": "numeric strings; no exact overlap with local MP mp-* index",
+      "manifest_training_dataset": "vinven7/materials-bandgap-prediction",
+      "manifest_training_dataset_revision": null,
+      "metadata_source": "data/datasets/bandgap_train.parquet (Materials Project via HF-Mirror)"
+    },
+    "test": {
+      "bytes": 105275,
+      "columns": [
+        "prompt",
+        "completion",
+        "formula",
+        "mpid"
+      ],
+      "composition_parse_error_count": 0,
+      "duplicate_formula_examples": [],
+      "duplicate_formula_extra_rows": 0,
+      "duplicate_formula_group_count": 0,
+      "duplicate_formula_max_target_spread_ev": 0.0,
+      "duplicate_mpid_count": 0,
+      "element_support": {
+        "unsupported_element_row_count": 26,
+        "unsupported_elements": [
+          "Ac",
+          "Np",
+          "Pa",
+          "Pu"
+        ],
+        "unsupported_examples": [
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Np2Tc4O23",
+            "mpid": "33147"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2NdPaO6",
+            "mpid": "6878"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "HoPaO4",
+            "mpid": "10184"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Np2SO9",
+            "mpid": "245"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2ScPaO6",
+            "mpid": "4123"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "AcGaO3",
+            "mpid": "32542"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "AcTlTe2",
+            "mpid": "18430"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "CsNpMoO6",
+            "mpid": "14198"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "CsNpCl2O3",
+            "mpid": "25992"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "PaBr5",
+            "mpid": "22914"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "K3Np(MoO5)2",
+            "mpid": "6133"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2LaPaO6",
+            "mpid": "15774"
+          },
+          {
+            "elements": [
+              "Pu"
+            ],
+            "formula": "RbPuP2S7",
+            "mpid": "32098"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "PaH8N2F7",
+            "mpid": "13976"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "AcH3",
+            "mpid": "13271"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "TmPaO4",
+            "mpid": "714"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Na4NpO5",
+            "mpid": "10715"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "PaInO4",
+            "mpid": "23184"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Cs2Np(SO5)2",
+            "mpid": "9926"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "Ac2MgTl",
+            "mpid": "28351"
+          }
+        ],
+        "zero_electronegativity_elements": [
+          "He"
+        ],
+        "zero_electronegativity_examples": [
+          {
+            "elements": [
+              "He"
+            ],
+            "formula": "He",
+            "mpid": "6476"
+          }
+        ],
+        "zero_electronegativity_row_count": 1
+      },
+      "expanded_count": 3415,
+      "issues": [],
+      "path": "data/datasets/bandgap_test.parquet",
+      "prompt_target_declaration": {
+        "declared_ranges": [
+          {
+            "maximum_ev": 8.0,
+            "minimum_ev": 0.0,
+            "raw_row_count": 342
+          }
+        ],
+        "expanded_targets_outside_declared_range": 5,
+        "malformed_completion_rows": 0,
+        "rows_without_declared_range": 0
+      },
+      "raw_rows": 342,
+      "sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+      "target_summary": {
+        "count": 3415,
+        "maximum_ev": 17.64,
+        "mean_ev": 2.468454,
+        "median_ev": 2.25,
+        "minimum_ev": 0.0
+      },
+      "unique_chemical_system_count": 3172,
+      "unique_exact_formula_count": 3415,
+      "unique_mpid_count": 3415,
+      "unique_reduced_formula_count": 3415
+    },
+    "train": {
+      "bytes": 404162,
+      "columns": [
+        "prompt",
+        "completion",
+        "formula",
+        "mpid"
+      ],
+      "composition_parse_error_count": 0,
+      "duplicate_formula_examples": [
+        {
+          "formula": "Cl2",
+          "rows": [
+            {
+              "mpid": "9813",
+              "target_ev": 2.56
+            },
+            {
+              "mpid": "22518",
+              "target_ev": 2.28
+            }
+          ]
+        },
+        {
+          "formula": "CsSnSe3",
+          "rows": [
+            {
+              "mpid": "20954",
+              "target_ev": 1.05
+            },
+            {
+              "mpid": "3662",
+              "target_ev": 1.19
+            }
+          ]
+        }
+      ],
+      "duplicate_formula_extra_rows": 2,
+      "duplicate_formula_group_count": 2,
+      "duplicate_formula_max_target_spread_ev": 0.28,
+      "duplicate_mpid_count": 0,
+      "element_support": {
+        "unsupported_element_row_count": 116,
+        "unsupported_elements": [
+          "Ac",
+          "Np",
+          "Pa",
+          "Pu"
+        ],
+        "unsupported_examples": [
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Cs3NpH8O9",
+            "mpid": "12593"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "AcAgTe2",
+            "mpid": "10316"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Rb3NpH8O9",
+            "mpid": "28045"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "ScPaO4",
+            "mpid": "1248"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "RbAcTe2",
+            "mpid": "10735"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "Ac2O3",
+            "mpid": "24101"
+          },
+          {
+            "elements": [
+              "Pu"
+            ],
+            "formula": "K2PuCl5",
+            "mpid": "12844"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "PaCl5",
+            "mpid": "27413"
+          },
+          {
+            "elements": [
+              "Pu"
+            ],
+            "formula": "KPuP2S7",
+            "mpid": "12088"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "Na3Np(HO3)2",
+            "mpid": "15843"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "CsNpAgS3",
+            "mpid": "30852"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "PaTlO3",
+            "mpid": "23001"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2SmPaO6",
+            "mpid": "5336"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "SmPaO4",
+            "mpid": "26245"
+          },
+          {
+            "elements": [
+              "Ac"
+            ],
+            "formula": "AcClO",
+            "mpid": "20303"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2HoPaO6",
+            "mpid": "3229"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2ErPaO6",
+            "mpid": "26294"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "LiPaO3",
+            "mpid": "10968"
+          },
+          {
+            "elements": [
+              "Np"
+            ],
+            "formula": "K3Np(H3O4)2",
+            "mpid": "10921"
+          },
+          {
+            "elements": [
+              "Pa"
+            ],
+            "formula": "Ba2GdPaO6",
+            "mpid": "8505"
+          }
+        ],
+        "zero_electronegativity_elements": [
+          "Ar",
+          "Ne"
+        ],
+        "zero_electronegativity_examples": [
+          {
+            "elements": [
+              "Ar"
+            ],
+            "formula": "Ar",
+            "mpid": "23903"
+          },
+          {
+            "elements": [
+              "Ne"
+            ],
+            "formula": "Ne",
+            "mpid": "5894"
+          }
+        ],
+        "zero_electronegativity_row_count": 2
+      },
+      "expanded_count": 13658,
+      "issues": [],
+      "path": "data/datasets/bandgap_train.parquet",
+      "prompt_target_declaration": {
+        "declared_ranges": [
+          {
+            "maximum_ev": 8.0,
+            "minimum_ev": 0.0,
+            "raw_row_count": 1366
+          }
+        ],
+        "expanded_targets_outside_declared_range": 10,
+        "malformed_completion_rows": 0,
+        "rows_without_declared_range": 0
+      },
+      "raw_rows": 1366,
+      "sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87",
+      "target_summary": {
+        "count": 13658,
+        "maximum_ev": 11.73,
+        "mean_ev": 2.470931,
+        "median_ev": 2.27,
+        "minimum_ev": 0.0
+      },
+      "unique_chemical_system_count": 10798,
+      "unique_exact_formula_count": 13656,
+      "unique_mpid_count": 13658,
+      "unique_reduced_formula_count": 13656
+    }
+  },
+  "generated_at": "2026-12-29T18:07:01+00:00",
+  "license_audit": {
+    "external_sources": {
+      "jarvis": {
+        "commercial_use": "allowed_with_conditions",
+        "dataset_id": "jarvis",
+        "evaluation_allowed": "allowed_with_conditions",
+        "ingestion_status": "raw_audit_verified_not_staged",
+        "license": "CC BY 4.0 for the JARVIS-DFT 3D Figshare dataset. The repository LICENSE.rst governs the jarvis-tools software and is not treated as the dataset license.",
+        "license_status": "public_open",
+        "license_verified": true,
+        "redistribution": "allowed_with_conditions",
+        "review_status": "reviewed",
+        "source_url": "https://github.com/usnistgov/jarvis",
+        "training_allowed": "allowed_with_conditions",
+        "version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries."
+      },
+      "materials_project": {
+        "commercial_use": "pending_review",
+        "dataset_id": "materials_project",
+        "evaluation_allowed": "pending_review",
+        "ingestion_status": "raw_audited_license_pending",
+        "license": "Product-specific terms; no single global data license was confirmed. The general Materials Project terms page returned HTTP 403 during review, while the GNoME subset is explicitly non-commercial.",
+        "license_status": "review_required",
+        "license_verified": false,
+        "redistribution": "pending_review",
+        "review_status": "pending_review",
+        "source_url": "https://api.materialsproject.org/",
+        "training_allowed": "pending_review",
+        "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available."
+      }
+    },
+    "gates": {
+      "formal_evaluation_gate_ready": false,
+      "jarvis_training_permission": "allowed_with_conditions",
+      "jarvis_training_ready_for_this_split": false,
+      "local_dataset_license_ready_for_training": false,
+      "materials_project_formal_evaluation_ready": false,
+      "materials_project_training_ready": false,
+      "model_license_ready_for_production": false,
+      "reason": "Existing train/test files are marked review_required, the Materials Project training permission is pending, the trained model license is UNVERIFIED, and JARVIS cannot be joined reliably to the existing numeric legacy mpids.",
+      "training_gate_ready": false
+    },
+    "local_datasets": [
+      {
+        "license_status": "review_required",
+        "path": "data/datasets/bandgap_train.parquet",
+        "redistribution": "review_required",
+        "source_hint": "bandgap"
+      },
+      {
+        "license_status": "review_required",
+        "path": "data/datasets/bandgap_test.parquet",
+        "redistribution": "review_required",
+        "source_hint": "bandgap"
+      }
+    ],
+    "model_asset_license": {
+      "spdx": "UNVERIFIED",
+      "verified": false
+    },
+    "source_provenance": {
+      "existing_split_generator_provenance": "not_recorded",
+      "manifest_training_dataset": "vinven7/materials-bandgap-prediction",
+      "manifest_training_dataset_revision": null,
+      "metadata_source": "data/datasets/bandgap_train.parquet (Materials Project via HF-Mirror)",
+      "target_method_or_functional": "not_recorded"
+    }
+  },
+  "schema_version": "mat-ai/wp10.8-source-audit/v1",
+  "source_integrity": {
+    "checked_count": 14,
+    "files": [
+      {
+        "actual_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+        "bytes": 4756,
+        "exists": true,
+        "expected_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+        "is_symlink": false,
+        "matched": true,
+        "path": "agent/featurize.py"
+      },
+      {
+        "actual_sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+        "bytes": 105275,
+        "exists": true,
+        "expected_sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/datasets/bandgap_test.parquet"
+      },
+      {
+        "actual_sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87",
+        "bytes": 404162,
+        "exists": true,
+        "expected_sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/datasets/bandgap_train.parquet"
+      },
+      {
+        "actual_sha256": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+        "bytes": 12328960,
+        "exists": true,
+        "expected_sha256": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/external/derived/stage9_3/materials_project_summary_index.sqlite"
+      },
+      {
+        "actual_sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+        "bytes": 40811489,
+        "exists": true,
+        "expected_sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip"
+      },
+      {
+        "actual_sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6",
+        "bytes": 67467,
+        "exists": true,
+        "expected_sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/external/registry/stage9_2_3_external_dataset_registry.json"
+      },
+      {
+        "actual_sha256": "37fe10268125a707afc21f76dd6a80cafb9fc446c0bfbf3a6c017a69da568d50",
+        "bytes": 18959,
+        "exists": true,
+        "expected_sha256": "37fe10268125a707afc21f76dd6a80cafb9fc446c0bfbf3a6c017a69da568d50",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/reports/stage9_1/license_audit.json"
+      },
+      {
+        "actual_sha256": "9ad0ccab19072789e15bf5fecd5fd38c68b4c76f60b6b1701e5cefd5ce3f5e99",
+        "bytes": 10529,
+        "exists": true,
+        "expected_sha256": "9ad0ccab19072789e15bf5fecd5fd38c68b4c76f60b6b1701e5cefd5ce3f5e99",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/reports/stage9_2_3/jarvis_audit_report.json"
+      },
+      {
+        "actual_sha256": "6cc7c28818ba1a2e921b0aca1756442a983d06d5de52da8b6dac951a5b078092",
+        "bytes": 39436,
+        "exists": true,
+        "expected_sha256": "6cc7c28818ba1a2e921b0aca1756442a983d06d5de52da8b6dac951a5b078092",
+        "is_symlink": false,
+        "matched": true,
+        "path": "data/reports/stage9_2_3/materials_project_audit_report.json"
+      },
+      {
+        "actual_sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+        "bytes": 17313,
+        "exists": true,
+        "expected_sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+        "is_symlink": false,
+        "matched": true,
+        "path": "deploy/model_assets.manifest.json"
+      },
+      {
+        "actual_sha256": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430",
+        "bytes": 24703,
+        "exists": true,
+        "expected_sha256": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430",
+        "is_symlink": false,
+        "matched": true,
+        "path": "model_services/bandgap.py"
+      },
+      {
+        "actual_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "bytes": 388,
+        "exists": true,
+        "expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "is_symlink": true,
+        "matched": true,
+        "path": "models/band_gap_meta.json"
+      },
+      {
+        "actual_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "bytes": 25112002,
+        "exists": true,
+        "expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "is_symlink": true,
+        "matched": true,
+        "path": "models/band_gap_rf.pkl"
+      },
+      {
+        "actual_sha256": "e78fcbef7c1927fa26d568509f58c34b6ec1a277d1b8e702db7b25716a537a8e",
+        "bytes": 2230,
+        "exists": true,
+        "expected_sha256": "e78fcbef7c1927fa26d568509f58c34b6ec1a277d1b8e702db7b25716a537a8e",
+        "is_symlink": false,
+        "matched": true,
+        "path": "scripts/train_bandgap.py"
+      }
+    ],
+    "matched_count": 14,
+    "ok": true
+  },
+  "stage": "WP10.8",
+  "structure_awareness": {
+    "composition_only_model": {
+      "confirmed": true,
+      "feature_count": 11,
+      "structure_feature_available": false
+    },
+    "existing_feature_columns": [
+      "completion",
+      "formula",
+      "mpid",
+      "prompt"
+    ],
+    "existing_files_contain_structure": false,
+    "formula_only_link_audit": {
+      "ambiguous_formula_count": 3774,
+      "bandgap_formula_found_in_mp_count": 16964,
+      "bandgap_formula_not_found_count": 106,
+      "bandgap_unique_formula_count": 17070,
+      "bandgap_unique_mpid_count": 17073,
+      "candidate_mp_record_count": 28013,
+      "exact_mpid_intersection_count": 0,
+      "exact_mpid_intersection_examples": [],
+      "formula_link_is_identity_proof": false,
+      "joining_blocker": "The existing BandGap split uses numeric legacy mpids while the local MP Summary uses mp-* ids; formula-only matching is ambiguous for many formulas.",
+      "maximum_candidates_for_one_formula": 325,
+      "mp_index_row_count": 163211,
+      "mp_prefixed_material_id_count": 163211,
+      "non_mp_prefixed_material_id_count": 0,
+      "numeric_legacy_mpid_count": 17073,
+      "reliable_structure_join_available": false,
+      "single_candidate_formula_count": 13190
+    },
+    "jarvis_reviewed_source": {
+      "archive": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip",
+      "functional": "OptB88vdW",
+      "mbj_bandgap_finite_count": 19805,
+      "optb88vdw_bandgap_finite_count": 75993,
+      "reference_namespace": "mp-* in reviewed schema sample",
+      "required_atoms_count": 75993,
+      "reviewed_rows": 75993,
+      "sample_decode": {
+        "archive_member_count": 1,
+        "decoded_record_count": 1,
+        "sample_field_count": 64,
+        "sample_has_atoms": true,
+        "sample_optb88vdw_bandgap_finite": true,
+        "sample_record_only": true,
+        "sample_reference_prefix": "mp-",
+        "sample_reference_present": true
+      },
+      "target_semantics_match_existing_split": "unknown_not_assumed"
+    },
+    "materials_project_summary": {
+      "all_rows_have_structure": true,
+      "database_version": {
+        "string:2026.09.28": 163211
+      },
+      "finite_band_gap_count": 154373,
+      "null_band_gap_count": 8838,
+      "row_count": 163211,
+      "structure_present_count": 163211
+    },
+    "structure_aware_model": {
+      "feasible_with_current_split": false,
+      "independent_jarvis_structure_dataset_available": true,
+      "independent_jarvis_use_requires": [
+        "explicit training authorization",
+        "fixed OptB88vdW target contract",
+        "chemical-system-group-isolated split",
+        "attribution and license conditions recorded in the dataset manifest"
+      ],
+      "reason_codes": [
+        "existing_split_has_no_structure_columns",
+        "legacy_numeric_mpid_not_present_in_local_mp_summary",
+        "formula_only_mapping_is_ambiguous_for_3774_formulas",
+        "jarvis_reference_namespace_and_target_method_do_not_form_a_verified_join"
+      ],
+      "reliable_structure_join_available": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "all_checks_passed": true,
+  "automated_pytest_execution": {
+    "note": "This artifact records direct runtime admission evidence. The task-level pytest, compile, security and diff commands are reported in WP10_10_ACCEPTANCE.json and the final execution summary.",
+    "recorded_in_this_artifact": false
+  },
+  "boundary": {
+    "data_downloaded": false,
+    "git_write_operations": false,
+    "holdout_touched": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "service_started_or_stopped": false
+  },
+  "checks": [
+    {
+      "check_id": "input_guard_case_matrix",
+      "evidence_ref": "WP10_10_1_INPUT_GUARD_AUDIT.json",
+      "passed": true
+    },
+    {
+      "check_id": "rf_admission_and_no_call_after_rejection",
+      "evidence_ref": "WP10_10_2_RF_ADMISSION_AUDIT.json",
+      "passed": true
+    },
+    {
+      "check_id": "agent_mcp_guest_status_and_legacy_compatibility",
+      "evidence_ref": "WP10_10_4_AGENT_MCP_ADAPTATION.json",
+      "passed": true
+    },
+    {
+      "check_id": "historical_rf_weight_and_feature_hash_unchanged",
+      "evidence_ref": "WP10_10_0_BASELINE.json",
+      "passed": true
+    }
+  ],
+  "generated_at": "2026-12-30T00:11:31+00:00",
+  "schema_version": "mat-ai/wp10.10-test-evidence/v1",
+  "stage": "WP10.10.5"
+}

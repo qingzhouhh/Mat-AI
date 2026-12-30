@@ -1,0 +1,24 @@
+{
+  "clean_rebuild_verified": false,
+  "comparison_scope": [
+    "python_versions",
+    "platform",
+    "package_names_and_versions",
+    "lock_file_sha256",
+    "model_weight_sha256",
+    "binary_sha256",
+    "shared_library_sha256",
+    "external_component_commits",
+    "patch_contents",
+    "key_configuration_digest"
+  ],
+  "difference_count": 0,
+  "differences": [],
+  "equal": true,
+  "interpretation": "Equal read-only snapshots show state stability during this audit only; they are not evidence of a clean environment rebuild.",
+  "round1_file_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+  "round1_snapshot_sha256": "d6a413f3b0010b7df42db81740f2de1305040cb65563fb3cd2ba5c9e28a90f01",
+  "round2_file_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+  "round2_snapshot_sha256": "d6a413f3b0010b7df42db81740f2de1305040cb65563fb3cd2ba5c9e28a90f01",
+  "schema_version": "mat-ai/stage20-wp6.4.5-inventory-diff/v1"
+}

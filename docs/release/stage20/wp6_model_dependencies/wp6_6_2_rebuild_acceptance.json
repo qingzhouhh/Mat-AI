@@ -1,0 +1,708 @@
+{
+  "artifacts": {
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_environment_fingerprints.json": "53a9c7ed89756a2e41984e545b38951474ff57c190a359af0f0e21056ca8d878",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/agent_cpu_install.log": "d68fffb2ddcab63f0ca76c090113c2899c71acb40bbf5a5df4be4a5a7653c060",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/agent_cu124_install.log": "597b34c9a11462b7f91225d266bd6dd1f658bd16b43919db9de4b29f6616a842",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/paddleocr_install.log": "9e84bf8cd3e2ab44c07b48101d4b6bd768fa01f77f7cd8210c2dd7883ac2e6a4",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/plottracer_install.log": "cfb2b96bca643932a4a8e16a74c08fee1bbe598fab1056d46db1a55e94f45107",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cpu.json": "20629edd94c69440de031ba432c713639484d84e4a8312f077970e1cd66f0a19",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cu124.json": "fb5994a258cf95a3c12ee076f1335feda0dc7c21db0e966f84e35d9a06d280fe",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_paddleocr.json": "684d1f6181ff42a4d35f85ef23f9fcbf12afec2e86d0e91e9515a8d568ffc092",
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_plottracer.json": "231ebd7bd28386074d985722ea6b7393326c1ceb7d67415ed780e72cfb49e97d"
+  },
+  "blocker_id": "WP6_5-BLK-012",
+  "blocker_mandatory_id": "clean_rebuild_not_verified",
+  "blocker_status": "verified_resolved",
+  "boundaries": {
+    "existing_environments_modified": false,
+    "formal_release_manifest_created": false,
+    "git_mutated": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "model_weights_downloaded": false,
+    "model_weights_modified": false,
+    "next_stage_started": false,
+    "production_config_or_database_modified": false,
+    "production_services_stopped_or_restarted": false
+  },
+  "checks": {
+    "bootstrap_temp_buffers_removed": true,
+    "existing_environments_unchanged": true,
+    "four_locks_exact_and_hashed": true,
+    "four_profiles_verified": true,
+    "project_local_environments_absent_after": true,
+    "release_ready_remains_false": true,
+    "temporary_environments_removed": true
+  },
+  "clean_rebuild_verified": true,
+  "existing_environment_preservation": {
+    "after_snapshot_sha256": "2a255cad18fe601a35c440792944765e98b7476ca0481fba1453e84eb5ee57e2",
+    "before_snapshot_sha256": "2a255cad18fe601a35c440792944765e98b7476ca0481fba1453e84eb5ee57e2",
+    "inventory_available": true,
+    "project_local_environments_absent_after": true,
+    "unchanged": true
+  },
+  "failed_checks": [],
+  "fingerprints": {
+    "agent_cpu": {
+      "fingerprint_sha256": "036e2a4e037e02476f35f9ea67f62a1611cc303cef130c0c50d359f5c74d0310",
+      "package_count": 126
+    },
+    "agent_cu124": {
+      "fingerprint_sha256": "2495c124268cfc7ead73edb9b6511640ab76ecb81e46aaa5f47ea73e773af36f",
+      "package_count": 139
+    },
+    "paddleocr": {
+      "fingerprint_sha256": "7ed9390bd0004f4a5da692c00b273b57cd5cf77595f541bf708ab968efebcf87",
+      "package_count": 72
+    },
+    "plottracer": {
+      "fingerprint_sha256": "8b86d3ea95fd4424a79812001356a970352ced99d5eb74d33d26f2bbc3cad4f5",
+      "package_count": 23
+    }
+  },
+  "generated_at": "2026-12-29T04:48:24+00:00",
+  "locks": {
+    "agent_cpu": {
+      "all_exact": true,
+      "all_hashed": true,
+      "cpu_lock_cuda_runtime_packages": [],
+      "exists": true,
+      "extra_index_urls": [
+        "https://download.pytorch.org/whl/cpu"
+      ],
+      "hash_count": 140,
+      "issues": [],
+      "nvidia_ml_py_is_pure_client": true,
+      "ok": true,
+      "package_count": 126,
+      "path": "deploy/requirements-agent-cpu.lock.txt",
+      "profile": "agent_cpu",
+      "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+      "target_python": "3.12.4"
+    },
+    "agent_cu124": {
+      "all_exact": true,
+      "all_hashed": true,
+      "cpu_lock_cuda_runtime_packages": [],
+      "exists": true,
+      "extra_index_urls": [
+        "https://download.pytorch.org/whl/cu124"
+      ],
+      "hash_count": 153,
+      "issues": [],
+      "nvidia_ml_py_is_pure_client": true,
+      "ok": true,
+      "package_count": 139,
+      "path": "deploy/requirements-agent-cu124.lock.txt",
+      "profile": "agent_cu124",
+      "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+      "target_python": "3.12.4"
+    },
+    "paddleocr": {
+      "all_exact": true,
+      "all_hashed": true,
+      "cpu_lock_cuda_runtime_packages": [],
+      "exists": true,
+      "extra_index_urls": [],
+      "hash_count": 88,
+      "issues": [],
+      "nvidia_ml_py_is_pure_client": false,
+      "ok": true,
+      "package_count": 72,
+      "path": "deploy/requirements-paddle.lock.txt",
+      "profile": "paddleocr",
+      "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+      "target_python": "3.12.4"
+    },
+    "plottracer": {
+      "all_exact": true,
+      "all_hashed": true,
+      "cpu_lock_cuda_runtime_packages": [],
+      "exists": true,
+      "extra_index_urls": [],
+      "hash_count": 26,
+      "issues": [],
+      "nvidia_ml_py_is_pure_client": false,
+      "ok": true,
+      "package_count": 22,
+      "path": "deploy/requirements-plottracer.lock.txt",
+      "profile": "plottracer",
+      "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+      "target_python": "3.14.10"
+    }
+  },
+  "next_stage_started": false,
+  "note": "WP6.6.2 only verifies the four locked runtime profiles. It does not resolve WP6_5-BLK-011 in the shared Agent CUDA environment and does not authorize WP6.6.3 or release.",
+  "ok": true,
+  "profiles": {
+    "agent_cpu": {
+      "build_inputs": {
+        "deploy/environments/runtime-targets.json": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+        "deploy/requirements-agent-cpu.lock.txt": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337"
+      },
+      "clean_install": {
+        "bootstrap_command_count": 3,
+        "bootstrap_status": "created_and_verified",
+        "bootstrap_temp_cleaned": true,
+        "bootstrap_temp_storage": "external_temporary",
+        "duration_seconds": 371.252,
+        "empty_environment_before_install": true,
+        "environment_relative_path": ".venv",
+        "ok": true,
+        "temporary_staging_cleaned": true,
+        "temporary_staging_created": true
+      },
+      "dependency_resolution": {
+        "missing_packages": [],
+        "ok": true,
+        "package_count": 126,
+        "pip_check": {
+          "ok": true,
+          "output": "No broken requirements found.",
+          "returncode": 0
+        },
+        "unexpected_packages": [],
+        "version_mismatches": []
+      },
+      "environment_isolation": {
+        "duplicate_distribution_count": 0,
+        "external_site_packages_count": 0,
+        "include_system_site_packages": false,
+        "is_virtual_environment": true,
+        "issues": [],
+        "ok": true,
+        "pyvenv_cfg_present": true,
+        "site_packages_inside_environment": true,
+        "sys_prefix_matches_expected": true,
+        "user_site_enabled": false
+      },
+      "hash_verification": {
+        "command_audit": {
+          "lock_command_found": true,
+          "no_build_isolation_for_lock": true,
+          "ok": true,
+          "plottracer_commit_found": false,
+          "require_hashes_for_lock": true,
+          "staging_root": "agent_cpu-wgta2t5r",
+          "unexpected_unhashed_install": false
+        },
+        "lock_hash_count": 140,
+        "lock_package_count": 126,
+        "lock_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+        "no_build_isolation_for_lock": true,
+        "ok": true,
+        "plottracer_source_commit_pinned": false,
+        "require_hashes_for_lock": true
+      },
+      "import_test": {
+        "ok": true,
+        "python_implementation": "CPython",
+        "python_version": "3.12.4",
+        "runtime_checks": {
+          "anyio_version": "4.16.0",
+          "cuda_available": false,
+          "cuda_device_count": 0,
+          "fastapi_version": "0.115.14",
+          "import_ok": true,
+          "mcp_version": "2.3.0",
+          "sse_starlette_version": "3.0.2",
+          "starlette_version": "0.46.2",
+          "torch_cuda_version": null,
+          "torch_version": "2.5.1+cpu",
+          "torchvision_version": "0.20.1+cpu",
+          "uvicorn_version": "0.56.0"
+        }
+      },
+      "issues": [],
+      "lock_integrity": {
+        "all_exact": true,
+        "all_hashed": true,
+        "cpu_lock_cuda_runtime_packages": [],
+        "exists": true,
+        "extra_index_urls": [
+          "https://download.pytorch.org/whl/cpu"
+        ],
+        "hash_count": 140,
+        "issues": [],
+        "nvidia_ml_py_is_pure_client": true,
+        "ok": true,
+        "package_count": 126,
+        "path": "deploy/requirements-agent-cpu.lock.txt",
+        "profile": "agent_cpu",
+        "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+        "target_python": "3.12.4"
+      },
+      "profile": "agent_cpu",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_smoke_test": {
+        "agent_api_import": true,
+        "agent_health": true,
+        "cuda_available": false,
+        "mcp_server_count": 7,
+        "mcp_tool_count": 44,
+        "mcp_tool_counts": {
+          "document_tool": 10,
+          "eln": 4,
+          "literature": 2,
+          "matcurvs_tool": 6,
+          "materials_calc": 13,
+          "property": 6,
+          "structure": 3
+        },
+        "ok": true,
+        "sse_stream": true,
+        "torch_cuda_version": null,
+        "torch_version": "2.5.1+cpu"
+      },
+      "schema_version": "mat-ai/stage20-wp6.6.2-profile-rebuild/v1",
+      "status": "verified"
+    },
+    "agent_cu124": {
+      "build_inputs": {
+        "deploy/environments/runtime-targets.json": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+        "deploy/requirements-agent-cu124.lock.txt": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9"
+      },
+      "clean_install": {
+        "bootstrap_command_count": 3,
+        "bootstrap_status": "created_and_verified",
+        "bootstrap_temp_cleaned": true,
+        "bootstrap_temp_storage": "external_temporary",
+        "duration_seconds": 978.116,
+        "empty_environment_before_install": true,
+        "environment_relative_path": ".venv",
+        "ok": true,
+        "temporary_staging_cleaned": true,
+        "temporary_staging_created": true
+      },
+      "dependency_resolution": {
+        "missing_packages": [],
+        "ok": true,
+        "package_count": 139,
+        "pip_check": {
+          "ok": true,
+          "output": "No broken requirements found.",
+          "returncode": 0
+        },
+        "unexpected_packages": [],
+        "version_mismatches": []
+      },
+      "environment_isolation": {
+        "duplicate_distribution_count": 0,
+        "external_site_packages_count": 0,
+        "include_system_site_packages": false,
+        "is_virtual_environment": true,
+        "issues": [],
+        "ok": true,
+        "pyvenv_cfg_present": true,
+        "site_packages_inside_environment": true,
+        "sys_prefix_matches_expected": true,
+        "user_site_enabled": false
+      },
+      "hash_verification": {
+        "command_audit": {
+          "lock_command_found": true,
+          "no_build_isolation_for_lock": true,
+          "ok": true,
+          "plottracer_commit_found": false,
+          "require_hashes_for_lock": true,
+          "staging_root": "agent_cu124-jvxtaoum",
+          "unexpected_unhashed_install": false
+        },
+        "lock_hash_count": 153,
+        "lock_package_count": 139,
+        "lock_sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+        "no_build_isolation_for_lock": true,
+        "ok": true,
+        "plottracer_source_commit_pinned": false,
+        "require_hashes_for_lock": true
+      },
+      "import_test": {
+        "ok": true,
+        "python_implementation": "CPython",
+        "python_version": "3.12.4",
+        "runtime_checks": {
+          "anyio_version": "4.16.0",
+          "cuda_available": true,
+          "cuda_device_count": 1,
+          "fastapi_version": "0.115.14",
+          "import_ok": true,
+          "mcp_version": "2.3.0",
+          "sse_starlette_version": "3.0.2",
+          "starlette_version": "0.46.2",
+          "torch_cuda_version": "12.4",
+          "torch_version": "2.5.1+cu124",
+          "torchvision_version": "0.20.1+cu124",
+          "uvicorn_version": "0.56.0"
+        }
+      },
+      "issues": [],
+      "lock_integrity": {
+        "all_exact": true,
+        "all_hashed": true,
+        "cpu_lock_cuda_runtime_packages": [],
+        "exists": true,
+        "extra_index_urls": [
+          "https://download.pytorch.org/whl/cu124"
+        ],
+        "hash_count": 153,
+        "issues": [],
+        "nvidia_ml_py_is_pure_client": true,
+        "ok": true,
+        "package_count": 139,
+        "path": "deploy/requirements-agent-cu124.lock.txt",
+        "profile": "agent_cu124",
+        "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+        "target_python": "3.12.4"
+      },
+      "profile": "agent_cu124",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_smoke_test": {
+        "agent_api_import": true,
+        "agent_health": true,
+        "cuda_available": true,
+        "mcp_server_count": 7,
+        "mcp_tool_count": 44,
+        "mcp_tool_counts": {
+          "document_tool": 10,
+          "eln": 4,
+          "literature": 2,
+          "matcurvs_tool": 6,
+          "materials_calc": 13,
+          "property": 6,
+          "structure": 3
+        },
+        "ok": true,
+        "sse_stream": true,
+        "torch_cuda_version": "12.4",
+        "torch_version": "2.5.1+cu124"
+      },
+      "schema_version": "mat-ai/stage20-wp6.6.2-profile-rebuild/v1",
+      "status": "verified"
+    },
+    "paddleocr": {
+      "build_inputs": {
+        "deploy/environments/runtime-targets.json": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+        "deploy/requirements-paddle.lock.txt": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b"
+      },
+      "clean_install": {
+        "bootstrap_command_count": 3,
+        "bootstrap_status": "created_and_verified",
+        "bootstrap_temp_cleaned": true,
+        "bootstrap_temp_storage": "external_temporary",
+        "duration_seconds": 162.714,
+        "empty_environment_before_install": true,
+        "environment_relative_path": ".venv-paddle",
+        "ok": true,
+        "temporary_staging_cleaned": true,
+        "temporary_staging_created": true
+      },
+      "dependency_resolution": {
+        "missing_packages": [],
+        "ok": true,
+        "package_count": 72,
+        "pip_check": {
+          "ok": true,
+          "output": "No broken requirements found.",
+          "returncode": 0
+        },
+        "unexpected_packages": [],
+        "version_mismatches": []
+      },
+      "environment_isolation": {
+        "duplicate_distribution_count": 0,
+        "external_site_packages_count": 0,
+        "include_system_site_packages": false,
+        "is_virtual_environment": true,
+        "issues": [],
+        "ok": true,
+        "pyvenv_cfg_present": true,
+        "site_packages_inside_environment": true,
+        "sys_prefix_matches_expected": true,
+        "user_site_enabled": false
+      },
+      "hash_verification": {
+        "command_audit": {
+          "lock_command_found": true,
+          "no_build_isolation_for_lock": true,
+          "ok": true,
+          "plottracer_commit_found": false,
+          "require_hashes_for_lock": true,
+          "staging_root": "paddleocr-senu8mal",
+          "unexpected_unhashed_install": false
+        },
+        "lock_hash_count": 88,
+        "lock_package_count": 72,
+        "lock_sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+        "no_build_isolation_for_lock": true,
+        "ok": true,
+        "plottracer_source_commit_pinned": false,
+        "require_hashes_for_lock": true
+      },
+      "import_test": {
+        "ok": true,
+        "python_implementation": "CPython",
+        "python_version": "3.12.4",
+        "runtime_checks": {
+          "cv2_runtime_version": "4.10.0",
+          "import_ok": true,
+          "numpy_version": "2.3.5",
+          "opencv_version": "4.10.0.84",
+          "paddle_cuda_built": false,
+          "paddleocr_version": "3.8.0",
+          "paddlepaddle_version": "3.2.1",
+          "paddlex_version": "3.8.0"
+        }
+      },
+      "issues": [],
+      "lock_integrity": {
+        "all_exact": true,
+        "all_hashed": true,
+        "cpu_lock_cuda_runtime_packages": [],
+        "exists": true,
+        "extra_index_urls": [],
+        "hash_count": 88,
+        "issues": [],
+        "nvidia_ml_py_is_pure_client": false,
+        "ok": true,
+        "package_count": 72,
+        "path": "deploy/requirements-paddle.lock.txt",
+        "profile": "paddleocr",
+        "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+        "target_python": "3.12.4"
+      },
+      "profile": "paddleocr",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_smoke_test": {
+        "loaded_model_count": 3,
+        "loaded_models": [
+          "PP-OCRv5_server_det",
+          "PP-OCRv5_server_rec",
+          "PP-LCNet_x1_0_textline_ori"
+        ],
+        "ok": true,
+        "prediction_completed": true,
+        "result_count": 1
+      },
+      "schema_version": "mat-ai/stage20-wp6.6.2-profile-rebuild/v1",
+      "status": "verified"
+    },
+    "plottracer": {
+      "build_inputs": {
+        "deploy/environments/runtime-targets.json": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+        "deploy/requirements-plottracer.lock.txt": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+      },
+      "clean_install": {
+        "bootstrap_command_count": 4,
+        "bootstrap_status": "created_and_verified",
+        "bootstrap_temp_cleaned": true,
+        "bootstrap_temp_storage": "external_temporary",
+        "duration_seconds": 125.356,
+        "empty_environment_before_install": true,
+        "environment_relative_path": ".venv-plottracer",
+        "ok": true,
+        "temporary_staging_cleaned": true,
+        "temporary_staging_created": true
+      },
+      "dependency_resolution": {
+        "missing_packages": [],
+        "ok": true,
+        "package_count": 23,
+        "pip_check": {
+          "ok": true,
+          "output": "No broken requirements found.",
+          "returncode": 0
+        },
+        "unexpected_packages": [],
+        "version_mismatches": []
+      },
+      "environment_isolation": {
+        "duplicate_distribution_count": 0,
+        "external_site_packages_count": 0,
+        "include_system_site_packages": false,
+        "is_virtual_environment": true,
+        "issues": [],
+        "ok": true,
+        "pyvenv_cfg_present": true,
+        "site_packages_inside_environment": true,
+        "sys_prefix_matches_expected": true,
+        "user_site_enabled": false
+      },
+      "hash_verification": {
+        "command_audit": {
+          "lock_command_found": true,
+          "no_build_isolation_for_lock": true,
+          "ok": true,
+          "plottracer_commit_found": true,
+          "require_hashes_for_lock": true,
+          "staging_root": "plottracer-0ia9gz6j",
+          "unexpected_unhashed_install": false
+        },
+        "lock_hash_count": 26,
+        "lock_package_count": 22,
+        "lock_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+        "no_build_isolation_for_lock": true,
+        "ok": true,
+        "plottracer_source_commit_pinned": true,
+        "require_hashes_for_lock": true
+      },
+      "import_test": {
+        "ok": true,
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "runtime_checks": {
+          "cv2_runtime_version": "5.1.0",
+          "import_ok": true,
+          "numpy_version": "2.5.5",
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ],
+          "onnxruntime_version": "1.32.0",
+          "opencv_version": "5.1.0.95",
+          "plottracer_version": "0.2.0",
+          "rapidocr_version": "3.9.2"
+        }
+      },
+      "issues": [],
+      "lock_integrity": {
+        "all_exact": true,
+        "all_hashed": true,
+        "cpu_lock_cuda_runtime_packages": [],
+        "exists": true,
+        "extra_index_urls": [],
+        "hash_count": 26,
+        "issues": [],
+        "nvidia_ml_py_is_pure_client": false,
+        "ok": true,
+        "package_count": 22,
+        "path": "deploy/requirements-plottracer.lock.txt",
+        "profile": "plottracer",
+        "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+        "target_python": "3.14.10"
+      },
+      "profile": "plottracer",
+      "reproducibility_status": "verified_clean_rebuild",
+      "runtime_smoke_test": {
+        "cli_help_code": 0,
+        "ok": true,
+        "plottracer_version": "0.2.0",
+        "rapidocr_inference_completed": true,
+        "rapidocr_loaded": true,
+        "recognized_text_count": 1,
+        "service_ping_ready": true
+      },
+      "schema_version": "mat-ai/stage20-wp6.6.2-profile-rebuild/v1",
+      "status": "verified"
+    }
+  },
+  "release_manifest_created": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.2-rebuild-acceptance/v1",
+  "source_identity": {
+    "inputs": {
+      "bootstrap_script": {
+        "exists": true,
+        "path": "scripts/bootstrap_runtime_env.py",
+        "sha256": "43ef5a15e6760a42ccd227b52f50511a2896ca417ea63ef99660b2b0dfa16171"
+      },
+      "lock_agent_cpu": {
+        "exists": true,
+        "path": "deploy/requirements-agent-cpu.lock.txt",
+        "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337"
+      },
+      "lock_agent_cu124": {
+        "exists": true,
+        "path": "deploy/requirements-agent-cu124.lock.txt",
+        "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9"
+      },
+      "lock_paddleocr": {
+        "exists": true,
+        "path": "deploy/requirements-paddle.lock.txt",
+        "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b"
+      },
+      "lock_plottracer": {
+        "exists": true,
+        "path": "deploy/requirements-plottracer.lock.txt",
+        "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+      },
+      "runtime_target": {
+        "exists": true,
+        "path": "deploy/environments/runtime-targets.json",
+        "sha256": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46"
+      },
+      "wp6_4_5_acceptance": {
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+      },
+      "wp6_4_5_inventory": {
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+        "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+      },
+      "wp6_6_baseline": {
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_baseline.json",
+        "sha256": "213ae69d971f670cc96a296e33c9ab04c8e251fb990798e24ea38964b0302fb7"
+      },
+      "wp6_6_mapping": {
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_blocker_mapping.json",
+        "sha256": "e1c01b73fb1fd999a26a5ebac002f891929f9a2459766be20015515c586b9b45"
+      }
+    },
+    "project_git_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "project_worktree_dirty": true,
+    "project_worktree_entry_count": 243,
+    "project_worktree_status_sha256": "fdf67d063815a1581b55ef2349435f9a7cd95ba5e720ed234fa293811b8e9e4b"
+  },
+  "status": "wp6_6_2_clean_rebuild_verified",
+  "target": {
+    "platform": {
+      "cpu_fallback_supported": true,
+      "glibc": "2.35",
+      "machine": "x86_64",
+      "os": "Ubuntu 22.04.4 LTS"
+    },
+    "profile_order": [
+      "agent_cpu",
+      "agent_cu124",
+      "paddleocr",
+      "plottracer"
+    ],
+    "profiles": {
+      "agent_cpu": {
+        "environment": ".venv",
+        "lock_file": "deploy/requirements-agent-cpu.lock.txt",
+        "python": "3.12.4"
+      },
+      "agent_cu124": {
+        "environment": ".venv",
+        "lock_file": "deploy/requirements-agent-cu124.lock.txt",
+        "python": "3.12.4"
+      },
+      "paddleocr": {
+        "environment": ".venv-paddle",
+        "lock_file": "deploy/requirements-paddle.lock.txt",
+        "python": "3.12.4"
+      },
+      "plottracer": {
+        "environment": ".venv-plottracer",
+        "lock_file": "deploy/requirements-plottracer.lock.txt",
+        "python": "3.14.10"
+      }
+    }
+  },
+  "temporary_environment_cleanup": {
+    "bootstrap_temp_buffers_removed": true,
+    "bootstrap_temp_storage": {
+      "agent_cpu": "external_temporary",
+      "agent_cu124": "external_temporary",
+      "paddleocr": "external_temporary",
+      "plottracer": "external_temporary"
+    },
+    "removed": true,
+    "temp_root_relative": ".stage20_wp662_tmp"
+  },
+  "wp6_6_2_complete": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "mat-ai/wp8-fault-injection/v1",
+  "generated_at": "2026-12-29T09:43:41Z",
+  "scenario_count": 12,
+  "passed_count": 12,
+  "scenarios": [
+    {
+      "scenario": "pdf_missing_or_corrupt",
+      "test": "test_fault_pdf_missing_and_corrupt_fail_closed",
+      "status": "passed"
+    },
+    {
+      "scenario": "tool_timeout_retry",
+      "test": "test_fault_tool_timeout_retries_then_fails_closed",
+      "status": "passed"
+    },
+    {
+      "scenario": "embedding_load_failure",
+      "test": "test_fault_embedding_load_failure_degrades_explicitly",
+      "status": "passed"
+    },
+    {
+      "scenario": "reranker_load_failure",
+      "test": "test_fault_reranker_load_failure_degrades_explicitly",
+      "status": "passed"
+    },
+    {
+      "scenario": "dense_search_empty",
+      "test": "test_fault_empty_dense_search_falls_back_to_bm25",
+      "status": "passed"
+    },
+    {
+      "scenario": "model_inference_exception",
+      "test": "test_fault_model_inference_exception_is_not_a_verified_answer",
+      "status": "passed"
+    },
+    {
+      "scenario": "production_data_blocked",
+      "test": "test_fault_production_data_access_is_blocked",
+      "status": "passed"
+    },
+    {
+      "scenario": "axis_calibration_failure",
+      "test": "test_fault_axis_calibration_failure_is_trend_only",
+      "status": "passed"
+    },
+    {
+      "scenario": "legend_unconfirmed",
+      "test": "test_fault_unconfirmed_legend_requires_review",
+      "status": "passed"
+    },
+    {
+      "scenario": "review_not_completed",
+      "test": "test_fault_pending_review_cannot_be_treated_as_completed",
+      "status": "passed"
+    },
+    {
+      "scenario": "artifact_blob_outside_store",
+      "test": "test_fault_artifact_blob_outside_store_is_rejected",
+      "status": "passed"
+    },
+    {
+      "scenario": "worker_interruption_lease_recovery",
+      "test": "test_fault_worker_interruption_recovers_through_durable_lease",
+      "status": "passed"
+    }
+  ],
+  "test_file": "agent/tests/test_wp8_fault_injection.py",
+  "production_state_modified": false,
+  "service_started": false
+}

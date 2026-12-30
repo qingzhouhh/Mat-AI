@@ -1,0 +1,27 @@
+{
+  "alignment_minimum_cosine": 0.999705911,
+  "checks": {
+    "alignment_cosine_verified": true,
+    "bm25_dense_id_sets_equal": true,
+    "content_hash_binding_verified": true,
+    "dimension_valid": true,
+    "duplicate_ids_zero": true,
+    "duplicate_stable_ids_zero": true,
+    "embedding_model_version_present": true,
+    "embedding_model_weight_digest_present": true,
+    "manifest_hash_or_file_digest_missing": false,
+    "missing_ids_zero": true,
+    "nonfinite_zero": true,
+    "partial_artifact_detected": false,
+    "source_binding_verified": true,
+    "stable_chunk_id_binding_verified": true,
+    "zero_vector_zero": true
+  },
+  "generated_at": "2026-12-29T18:28:51+00:00",
+  "new_index_scope": "isolated_wp10_7_audit_only",
+  "passed": true,
+  "production_index_modified": false,
+  "required_minimum_cosine": 0.995,
+  "schema_version": "mat-ai/wp10.7.1-index-acceptance/v1",
+  "stage": "WP10.7.1"
+}

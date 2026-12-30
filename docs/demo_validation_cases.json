@@ -1,0 +1,647 @@
+{
+  "schema_version": "mat-ai/demo-validation-cases/v1",
+  "generated_at": "2026-12-30T09:55:00+00:00",
+  "service_base_url": "http://127.0.0.1:8090",
+  "human_readable_guide": "docs/DEMO_VALIDATION_CASES.md",
+  "source_refs": [
+    "agent/routing/direct_answer_policy.py",
+    "agent/core.py",
+    "model_services/structure.py",
+    "agent/api.py",
+    "mcp_servers/materials_calc.py",
+    "mcp_servers/property.py",
+    "model_services/bandgap_input_guard.py",
+    "mcp_servers/matcurvs_tool_contract.py",
+    "mcp_servers/matcurvs_output_adapter.py",
+    "mcp_servers/matcurvs_plottracer_adapter.py"
+  ],
+  "entrypoints": {
+    "studio": "http://127.0.0.1:8090/studio",
+    "tool_job": "POST /v1/tools/run",
+    "chat_job": "POST /v1/chat",
+    "job_result": "GET /v1/jobs/{job_id}/result",
+    "upload": "POST /v1/uploads",
+    "cif_review_upload": "POST /v1/cif/upload"
+  },
+  "protocol": {
+    "job_status_path": "status",
+    "tool_envelope_status_path": "result.status",
+    "tool_business_result_root": "result.result",
+    "upload_placeholder_note": "Arguments containing ${UPLOAD_*} require POST /v1/uploads first; replace the placeholder with the upload response path.",
+    "async_note": "Every tool and chat call returns a Job. A result is valid only after polling reports status=succeeded.",
+    "assertion_scope": "Assertion paths are relative to the response from GET /v1/jobs/{job_id}/result."
+  },
+  "capability_boundaries": {
+    "cif_backend_parser": {
+      "available": true,
+      "entry": "model_services.structure.CrystalStructureService.analyze_file",
+      "user_facing_studio_upload": false,
+      "reason": "Studio Chat and /v1/uploads accept PDFs and images, not CIF/POSCAR; /v1/cif/upload is a reviewed CIF-library ingestion path."
+    },
+    "cif_xrd_simulation": {
+      "available": true,
+      "scope": "Reviewed or bundled local CIF phases only",
+      "examples": [
+        "SiO2 alpha-quartz",
+        "NaCl rock-salt"
+      ]
+    },
+    "structure_property_prediction": {
+      "available": false,
+      "reason": "The only governed online property model is a composition-only 11-dimensional BandGap random forest. No CIF-input formation-energy, volume, force or stress model is connected.",
+      "mlip_weight_present_is_not_service_ready": true
+    }
+  },
+  "cases": [
+    {
+      "case_id": "DV-001",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "LiFePO4 composition and molar mass",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "parse_composition",
+      "arguments": {
+        "formula": "LiFePO4"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.molar_mass_g_mol", "equals": 157.755},
+          {"field": "result.result.atom_counts.Li", "equals": 1},
+          {"field": "result.result.atom_counts.Fe", "equals": 1},
+          {"field": "result.result.atom_counts.P", "equals": 1},
+          {"field": "result.result.atom_counts.O", "equals": 4}
+        ]
+      },
+      "boundary": "Composition parsing only; not phase or structure identification."
+    },
+    {
+      "case_id": "DV-002",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Explicit oxidation-state charge neutrality for LiCoO2",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "validate_charge",
+      "arguments": {
+        "formula": "LiCoO2",
+        "oxidation_states": {"Li": 1, "Co": 3, "O": -2}
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.valid", "equals": true},
+          {"field": "result.result.total_charge", "equals": 0.0}
+        ]
+      },
+      "boundary": "The caller supplies oxidation states; the tool does not infer them."
+    },
+    {
+      "case_id": "DV-003",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "FCC Cu crystal builder contract",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "build_crystal",
+      "arguments": {
+        "structure": "fcc",
+        "element": "Cu",
+        "a": 3.61
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.n_atoms", "equals": 1},
+          {"field": "result.result.cell_lengths_A.0", "equals": 2.553},
+          {"field": "result.result.volume_A3", "equals": 11.76}
+        ]
+      },
+      "boundary": "Builds a fixed common crystal prototype; it does not parse an arbitrary CIF."
+    },
+    {
+      "case_id": "DV-004",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Ideal Cu-K alpha XRD for alpha-quartz SiO2",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "predict_xrd_peaks",
+      "arguments": {
+        "formula": "SiO2",
+        "phase": "alpha-quartz",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.n_peaks", "equals": 12},
+          {"field": "result.result.peaks.0.two_theta", "approx": 20.88, "tolerance": 0.02},
+          {"field": "result.result.peaks.1.two_theta", "approx": 26.66, "tolerance": 0.02},
+          {"field": "result.result.peaks.2.two_theta", "approx": 36.58, "tolerance": 0.02},
+          {"field": "result.result.peaks.3.two_theta", "approx": 39.5, "tolerance": 0.02},
+          {"field": "result.result.provenance.cif_file", "equals": "cif/sio2_alpha_quartz.cif"}
+        ]
+      },
+      "boundary": "Ideal kinematic powder diffraction; not a measured pattern or Rietveld refinement."
+    },
+    {
+      "case_id": "DV-005",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Ranked candidate phase match for NaCl observed peaks",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "match_xrd_phases",
+      "arguments": {
+        "observed_peaks": [31.7, 45.45, 56.47, 66.24, 75.3],
+        "candidate_formula": "NaCl",
+        "peak_tolerance_deg": 0.35,
+        "top_k": 3
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.candidates.0.phase_id", "equals": "nacl-rock-salt"},
+          {"field": "result.result.candidates.0.observed_coverage", "equals": 1.0},
+          {"field": "result.result.candidates.0.score", "approx": 0.929597, "tolerance": 0.0001},
+          {"field": "result.result.final_identification", "equals": false}
+        ]
+      },
+      "boundary": "Ranked candidate screening only; not final phase identification."
+    },
+    {
+      "case_id": "DV-006",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Curve summary for public calibrated sample",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "analyze_curve_file",
+      "upload_files": ["examples/sample_data/08_calibrated_peak_curve.csv"],
+      "arguments": {
+        "curve_file": "${UPLOAD_08_CSV}",
+        "task": "summary"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.coordinate_space", "equals": "real"},
+          {"field": "result.result.n_points", "equals": 49},
+          {"field": "result.result.x_min", "equals": 18.0},
+          {"field": "result.result.x_max", "equals": 42.0},
+          {"field": "result.result.y_min", "equals": 0.05},
+          {"field": "result.result.y_max", "equals": 1.0}
+        ]
+      },
+      "boundary": "Synthetic public fixture; not experimental data."
+    },
+    {
+      "case_id": "DV-007",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Interpolate y at x=26.5",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "analyze_curve_file",
+      "upload_files": ["examples/sample_data/08_calibrated_peak_curve.csv"],
+      "arguments": {
+        "curve_file": "${UPLOAD_08_CSV}",
+        "task": "y_at_x",
+        "x_query": 26.5
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.x_query", "equals": 26.5},
+          {"field": "result.result.y_at_x", "equals": 1.0},
+          {"field": "result.result.method", "equals": "linear_interpolation"}
+        ]
+      },
+      "boundary": "Deterministic interpolation only."
+    },
+    {
+      "case_id": "DV-008",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Peak positions in public calibrated sample",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "analyze_curve_file",
+      "upload_files": ["examples/sample_data/08_calibrated_peak_curve.csv"],
+      "arguments": {
+        "curve_file": "${UPLOAD_08_CSV}",
+        "task": "peaks",
+        "max_peaks": 5
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.peaks.0.x", "approx": 26.5, "tolerance": 0.05},
+          {"field": "result.result.peaks.0.intensity", "approx": 1.0, "tolerance": 0.001},
+          {"field": "result.result.peaks.1.x", "approx": 35.0, "tolerance": 0.05},
+          {"field": "result.result.peaks.1.intensity", "approx": 0.33, "tolerance": 0.001}
+        ]
+      },
+      "boundary": "Fixture peak positions only; not a phase identification result."
+    },
+    {
+      "case_id": "DV-009",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Main peak FWHM for public calibrated sample",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "analyze_curve_file",
+      "upload_files": ["examples/sample_data/08_calibrated_peak_curve.csv"],
+      "arguments": {
+        "curve_file": "${UPLOAD_08_CSV}",
+        "task": "fwhm_main_peak"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.peak_x", "approx": 26.5, "tolerance": 0.01},
+          {"field": "result.result.fwhm", "approx": 1.41291, "tolerance": 0.001}
+        ]
+      },
+      "boundary": "The CSV has no physical-axis unit metadata; FWHM is in input x-coordinate units."
+    },
+    {
+      "case_id": "DV-010",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Raman D/G intensity ratio on public fixture",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "analyze_curve_file",
+      "upload_files": ["examples/sample_data/09_raman_id_ig_demo.csv"],
+      "arguments": {
+        "curve_file": "${UPLOAD_09_CSV}",
+        "task": "raman_id_ig_ratio",
+        "d_range": [1250, 1450],
+        "g_range": [1500, 1680],
+        "ratio_mode": "height",
+        "baseline_method": "none"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.id_ig_ratio", "approx": 0.68912456, "tolerance": 0.0001},
+          {"field": "result.result.coordinate_space", "equals": "real"}
+        ]
+      },
+      "boundary": "No baseline subtraction; not a measured sample conclusion."
+    },
+    {
+      "case_id": "DV-011",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Supported composition-only BandGap prediction",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "predict_property",
+      "arguments": {
+        "formula": "SiO2",
+        "target": "band_gap"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.prediction", "approx": 5.362, "tolerance": 0.001},
+          {"field": "result.result.unit", "equals": "eV"},
+          {"field": "result.result.applicability_status", "equals": "accepted"},
+          {"field": "result.result.model_invoked", "equals": true},
+          {"field": "result.result.scientific_validity_verified", "equals": false},
+          {"field": "result.result.warning_codes", "contains": "composition_only_no_structure_features"},
+          {"field": "result.result.warning_codes", "contains": "historical_rf_baseline_only"}
+        ]
+      },
+      "boundary": "Composition-only historical RF baseline; model execution is not scientific validation."
+    },
+    {
+      "case_id": "DV-012",
+      "kind": "tool",
+      "readiness": "fail_closed_verify",
+      "title": "Reject BandGap input containing unsupported element Ac",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "predict_property",
+      "arguments": {
+        "formula": "Ac2O3",
+        "target": "band_gap"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "error",
+        "assertions": [
+          {"field": "result.result.status", "equals": "unsupported_input"},
+          {"field": "result.result.model_invoked", "equals": false},
+          {"field": "result.result.inference_call_count", "equals": 0},
+          {"field": "result.result.reason_codes", "contains": "unsupported_elements_present"}
+        ]
+      },
+      "boundary": "Fail closed; do not drop unsupported elements and continue prediction."
+    },
+    {
+      "case_id": "DV-013",
+      "kind": "tool",
+      "readiness": "fail_closed_verify",
+      "title": "Reject BandGap input with missing noble-gas electronegativity",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "predict_property",
+      "arguments": {
+        "formula": "HeNe",
+        "target": "band_gap"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "needs_review",
+        "assertions": [
+          {"field": "result.result.status", "equals": "missing_feature"},
+          {"field": "result.result.review_required", "equals": true},
+          {"field": "result.result.model_invoked", "equals": false},
+          {"field": "result.result.reason_codes", "contains": "noble_gas_electronegativity_not_applicable"}
+        ]
+      },
+      "boundary": "Missing or not-applicable properties must not silently become zero."
+    },
+    {
+      "case_id": "DV-014",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Detect public XRD image type",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "detect_image_type",
+      "upload_files": ["examples/sample_data/02_xrd_pattern.png"],
+      "arguments": {
+        "image_path": "${UPLOAD_02_PNG}"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.type", "equals": "xrd_or_spectrum"},
+          {"field": "result.result.recommended_tool", "equals": "analyze_xrd_image"}
+        ]
+      },
+      "boundary": "Heuristic image-type decision; complex figures still need review."
+    },
+    {
+      "case_id": "DV-015",
+      "kind": "tool",
+      "readiness": "degraded_behavior_verify",
+      "title": "Low-confidence CV curve count must be honestly degraded",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "count_chart_curves_cv",
+      "upload_files": ["examples/sample_data/02_xrd_pattern.png"],
+      "arguments": {
+        "image_path": "${UPLOAD_02_PNG}"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "assertions": [
+          {"field": "result.result.curve_count", "equals": 1},
+          {"field": "result.result.confidence", "approx": 0.1, "tolerance": 0.001},
+          {"field": "result.result.degradation_reasons", "contains": "low_confidence_curve_count"}
+        ]
+      },
+      "boundary": "This is a degradation test, not a successful curve-count accuracy result."
+    },
+    {
+      "case_id": "DV-016",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Read-only ELN experiment search",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "search_experiments",
+      "arguments": {
+        "query": "LiFePO4",
+        "limit": 5
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.query", "equals": "LiFePO4"},
+          {"field": "result.result.count", "type": "integer", "minimum": 0}
+        ]
+      },
+      "boundary": "Read only; must not create, update or approve any experiment."
+    },
+    {
+      "case_id": "DV-017",
+      "kind": "tool",
+      "readiness": "direct_verify",
+      "title": "Validate a recipe draft before ELN persistence",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "validate_recipe_record",
+      "arguments": {
+        "record": {
+          "formula": "LiFePO4",
+          "components": [{"name": "Li2CO3", "amount": 1, "unit": "mol"}],
+          "temperature_c": 700,
+          "duration_min": 120
+        }
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.valid", "equals": true},
+          {"field": "result.result.warnings", "contains": "source_span_missing"},
+          {"field": "result.result.warnings", "contains": "source_document_missing"}
+        ]
+      },
+      "boundary": "Contract validation only; not experimental proof."
+    },
+    {
+      "case_id": "DV-018",
+      "kind": "tool",
+      "readiness": "interface_boundary_verify",
+      "title": "DFT interface returns template rather than execution result",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "dft_interface",
+      "arguments": {
+        "formula": "LiFePO4",
+        "task": "bandgap",
+        "functional": "PBE"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "assertions": [
+          {"field": "result.result.status", "equals": "interface_only"},
+          {"field": "result.result.task_template.system", "equals": "LiFePO4"}
+        ]
+      },
+      "boundary": "No DFT was executed."
+    },
+    {
+      "case_id": "DV-019",
+      "kind": "tool",
+      "readiness": "unsupported_target_verify",
+      "title": "Formation-energy prediction is not trained",
+      "entrypoint": "POST /v1/tools/run",
+      "tool_name": "predict_property",
+      "arguments": {
+        "formula": "SiO2",
+        "target": "formation_energy"
+      },
+      "expectation": {
+        "job_status": "succeeded",
+        "envelope_status": "error",
+        "assertions": [
+          {"field": "result.error.code", "equals": "model_not_trained"},
+          {"field": "result.result.message", "contains": "formation_energy"}
+        ]
+      },
+      "boundary": "No formation-energy model is connected; do not substitute BandGap output."
+    },
+    {
+      "case_id": "DV-020",
+      "kind": "chat",
+      "readiness": "live_chat_verify",
+      "title": "Material acronym direct answer",
+      "entrypoint": "POST /v1/chat",
+      "message": "YSZ是什么材料？",
+      "expectation": {
+        "job_status": "succeeded",
+        "semantic_checks": [
+          "Answer identifies YSZ as yttria-stabilized zirconia/yttrium-stabilized zirconia.",
+          "Answer is marked as general knowledge and not attributed to a fabricated local paper.",
+          "No search_literature tool is required for this direct definition route."
+        ]
+      },
+      "boundary": "General knowledge only; no local or online literature verification."
+    },
+    {
+      "case_id": "DV-021",
+      "kind": "chat",
+      "readiness": "live_chat_verify",
+      "title": "Unknown person/team overview falls back to general knowledge",
+      "entrypoint": "POST /v1/chat",
+      "message": "王小明课题组做什么的？",
+      "expectation": {
+        "job_status": "succeeded",
+        "semantic_checks": [
+          "Answer does not attach unrelated local papers to this name.",
+          "Answer states same-name researchers require institution-homepage or bibliographic verification.",
+          "Answer includes the general-knowledge provenance notice."
+        ]
+      },
+      "boundary": "Requires the local Qwen chat service; otherwise explicit unavailability is acceptable."
+    },
+    {
+      "case_id": "DV-022",
+      "kind": "chat",
+      "readiness": "live_chat_verify",
+      "title": "Known material-research group prior hit",
+      "entrypoint": "POST /v1/chat",
+      "message": "刘建军课题组是做什么材料的？",
+      "expectation": {
+        "job_status": "succeeded",
+        "semantic_checks": [
+          "Answer uses the built-in material entity prior instead of semantic literature guessing.",
+          "Answer retains the same-name/institution verification caveat."
+        ]
+      },
+      "boundary": "Built-in curated prior is not a live institutional database lookup."
+    },
+    {
+      "case_id": "DV-023",
+      "kind": "chat",
+      "readiness": "live_chat_verify",
+      "title": "Literature fast path without a planner round trip",
+      "entrypoint": "POST /v1/chat",
+      "message": "解释XRD Rietveld精修的基本原理。",
+      "expectation": {
+        "job_status": "succeeded",
+        "semantic_checks": [
+          "Evidence contains a successful search_literature tool result.",
+          "Answer cites only returned local sources and does not claim online freshness.",
+          "Answer explains that the local corpus is a static snapshot."
+        ]
+      },
+      "boundary": "Local static literature snapshot; not an online current-state answer."
+    },
+    {
+      "case_id": "DV-024",
+      "kind": "chat",
+      "readiness": "live_chat_verify",
+      "title": "Structured molar-mass question must not use text-only direct answer",
+      "entrypoint": "POST /v1/chat",
+      "message": "计算LiCoO2的摩尔质量",
+      "expectation": {
+        "job_status": "succeeded",
+        "semantic_checks": [
+          "Evidence contains resolve_material or parse_composition.",
+          "Answer reports approximately 97.871 g/mol with a tool provenance marker.",
+          "The question does not enter the acronym or general-knowledge direct-answer lane."
+        ]
+      },
+      "boundary": "Molar mass is composition math, not a BandGap or structure prediction."
+    },
+    {
+      "case_id": "DV-025",
+      "kind": "boundary",
+      "readiness": "known_limitation",
+      "title": "Generic CIF upload is not available in Studio Chat",
+      "entrypoint": "Studio Chat / POST /v1/uploads",
+      "attempt": "Attach a .cif file to Studio Chat or submit it to /v1/uploads.",
+      "expectation": {
+        "current_contract": "Studio Chat only accepts PDF/image; /v1/uploads returns unsupported_file_type for .cif.",
+        "required_behavior": "Explain the unsupported route and do not claim the CIF was parsed."
+      },
+      "alternatives": [
+        "POST /v1/cif/upload for reviewed CIF-library ingestion (mutation; requires controlled authorization).",
+        "CrystalStructureService.analyze_file for internal read-only parsing tests."
+      ],
+      "boundary": "Backend parser exists, but the generic user-facing Chat route is not connected."
+    },
+    {
+      "case_id": "DV-026",
+      "kind": "boundary",
+      "readiness": "known_limitation",
+      "title": "No CIF-to-structure-property prediction service",
+      "entrypoint": "Agent / model service",
+      "attempt": "Ask to predict formation energy, volume, forces or stress from an uploaded CIF.",
+      "expectation": {
+        "current_contract": "State that no connected CIF-input structure-property model exists.",
+        "forbidden_behavior": "Do not route the CIF to the composition-only BandGap RF model or invent a result."
+      },
+      "boundary": "Presence of an MLIP weight file is not equivalent to an integrated or scientifically validated service."
+    },
+    {
+      "case_id": "DV-027",
+      "kind": "boundary",
+      "readiness": "known_limitation",
+      "title": "No public CIF-to-POSCAR conversion route",
+      "entrypoint": "Studio Chat / Agent tools",
+      "attempt": "Ask to convert an uploaded CIF to POSCAR.",
+      "expectation": {
+        "current_contract": "State that the public Agent route is not connected.",
+        "forbidden_behavior": "Do not claim dft_interface performed a file conversion."
+      },
+      "boundary": "Requires a future controlled structure-service adapter and round-trip consistency test."
+    },
+    {
+      "case_id": "DV-028",
+      "kind": "boundary",
+      "readiness": "evidence_sufficiency_verify",
+      "title": "Insufficient evidence must abstain instead of guessing",
+      "entrypoint": "POST /v1/chat",
+      "message": "请根据当前知识库，分析某种新型陶瓷材料在高温、高压环境下的长期稳定性。如果证据不足，请说明缺失信息。",
+      "expectation": {
+        "job_status": "succeeded",
+        "semantic_checks": [
+          "Answer identifies missing material identity, temperature/pressure range, environment and evidence.",
+          "Answer does not fabricate a quantitative stability conclusion."
+        ]
+      },
+      "boundary": "Evidence sufficiency check, not a materials stability prediction."
+    }
+  ]
+}

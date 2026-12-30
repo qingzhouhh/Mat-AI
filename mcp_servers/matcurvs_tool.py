@@ -50,11 +50,14 @@ from mcp_servers.curve_overlay_utils import (
     overlay_colors_for_classes,
 )
 from mcp_servers.curve_tracking_utils import (
+    SHORT_SPAN_CURVE_FILTER_RULE,
+    SHORT_SPAN_CURVE_FILTER_THRESHOLD,
     arbitrate_curve_count_candidates,
     assign_clusters_to_tracks,
     assign_labels_to_curves,
     build_color_class_evidence_mask,
     densify_steep_track_segments,
+    filter_short_span_curves,
     load_connection_model,
     matcurvs_rule_disable_reason,
     matcurvs_rule_enabled,
@@ -64,8 +67,27 @@ from mcp_servers.curve_tracking_utils import (
     recover_curve_endpoints,
     resolve_tangent_identity_switches,
     sample_cluster_labs,
+    short_span_curve_filter_applicable,
     steep_segment_densification_audit,
     steep_segment_gap_candidate,
+)
+from mcp_servers.matcurvs_output_adapter import (
+    EXPORTED_PIXEL_COORDINATE_DECIMALS,
+    curve_pixel_points as _curve_pixel_points,
+    normalize_material_label as _normalize_material_label,
+    stabilize_exported_pixel_coordinates as _stabilize_exported_pixel_coordinates,
+    summarize_curve_list as _summarize_curve_list,
+)
+from mcp_servers.matcurvs_plottracer_adapter import (
+    plottracer_legend_masks as _plottracer_legend_masks,
+    plottracer_marker_hints as _plottracer_marker_hints,
+)
+from mcp_servers.matcurvs_tool_contract import (
+    curve_degradation_reasons as _curve_degradation_reasons,
+    json_default as _json_default,
+    retryable_process_error as _retryable_process_error,
+    tool_result as _result,
+    write_tool_progress as _write_tool_progress_impl,
 )
 from agent.service_queue import service_slot
 
@@ -88,16 +110,29 @@ from matcurvs_patch.characterization_priors import (  # noqa: E402
     parse_xps_orbital,
     summarize_eis_curves,
 )
+from matcurvs_patch.arbitration.candidate_arbitrator import (  # noqa: E402
+    ArbitrationPolicy,
+    empty_evidence_fusion_report,
+    score_evidence_candidate as score_arbitration_evidence,
+    select_evidence_candidates,
+    should_replace_baseline_with_fusion,
+)
+from matcurvs_patch.pipeline.extraction_pipeline import (  # noqa: E402
+    ExtractionBindings,
+    ExtractionRequest,
+    run_extraction_pipeline,
+)
 from matcurvs_patch.inference_runtime import (  # noqa: E402
     MODEL_INFERENCE_LOCK,
-    cuda_context_poisoned,
     evict_cuda_caches,
-    note_cuda_error,
     register_cuda_cache_evictor,
 )
-from matcurvs_patch.vision_compat import (  # noqa: E402
-    install_qwen_vl_placeholder_compat,
-    probe_gpu_memory_integrity,
+from matcurvs_patch.runtime.vision_runtime import (  # noqa: E402
+    evict_vision_models as _runtime_evict_vision_models,
+    load_cached_vision_model as _runtime_load_cached_vision_model,
+    note_vision_cuda_error as _runtime_note_vision_cuda_error,
+    probe_vision_gpu_memory as _runtime_probe_vision_gpu_memory,
+    release_vision_cache as _runtime_release_vision_cache,
 )
 from matcurvs_patch.evidence_ranker import (  # noqa: E402
     augment_evidence_features,
@@ -193,17 +228,6 @@ DEFAULT_CFG: dict[str, Any] = {
 TOOL_PROGRESS_ROOT = ROOT / "data" / "runtime" / "tool-progress"
 
 
-def _json_default(value: Any) -> Any:
-    """Serialize NumPy/path values produced by CV and Plottracer stages."""
-    if isinstance(value, np.generic):
-        return value.item()
-    if isinstance(value, np.ndarray):
-        return value.tolist()
-    if isinstance(value, Path):
-        return str(value)
-    return str(value)
-
-
 _CURVE_COUNT_PROMPT = """You are analyzing a scientific chart image (line plot, scatter plot, or
 mixed). Count how many distinct DATA lines/curves are plotted.
 
@@ -249,26 +273,15 @@ _VISION_RUNTIME_STATE: dict[str, Any] = {
 
 def _probe_vision_gpu_memory(torch_module: Any) -> dict[str, Any]:
     """Run the integrity probe once, preserving compatibility with test doubles."""
-    if _VISION_RUNTIME_STATE.get("gpu_memory_probe") is not None:
-        return _VISION_RUNTIME_STATE["gpu_memory_probe"]
-    required_api = ("empty", "uint8", "equal")
-    if not all(hasattr(torch_module, name) for name in required_api):
-        return {"ok": True, "status": "skipped_test_double"}
-    result = probe_gpu_memory_integrity(torch_module)
-    _VISION_RUNTIME_STATE["gpu_memory_probe"] = result
-    if not result.get("ok"):
-        _VISION_RUNTIME_STATE["gpu_memory_unreliable"] = True
-        message = str(result.get("message") or "gpu_memory_integrity_failed")
-        _VISION_RUNTIME_STATE["gpu_memory_message"] = message
-        _VISION_RUNTIME_STATE["last_error"] = message
-    return result
+    return _runtime_probe_vision_gpu_memory(
+        torch_module,
+        _VISION_RUNTIME_STATE,
+    )
 
 
 def _release_vision_cache_for_swap() -> int:
     """Drop cached Qwen-VL references so another MatCurvs GPU model can load."""
-    count = len(_VISION_CACHE)
-    _VISION_CACHE.clear()
-    return count
+    return _runtime_release_vision_cache(_VISION_CACHE)
 
 
 register_cuda_cache_evictor("matcurvs_vision_vl", _release_vision_cache_for_swap)
@@ -276,50 +289,15 @@ register_cuda_cache_evictor("matcurvs_vision_vl", _release_vision_cache_for_swap
 
 def _note_vision_cuda_error(exc: Exception) -> None:
     """Remember kernel failures that make this process's CUDA context unsafe."""
-    raw_message = str(exc)
-    if raw_message.startswith("RuntimeError:"):
-        raw_message = raw_message.split(":", 1)[1].strip()
-    message = (
-        raw_message
-        if "gpu_memory_integrity_failed" in raw_message
-        else f"{type(exc).__name__}: {raw_message}"
-    )
-    _VISION_RUNTIME_STATE["last_error"] = message
-    note_cuda_error(message)
-    lowered = message.lower()
-    if any(token in lowered for token in (
-        "device-side assert",
-        "misaligned address",
-        "illegal memory access",
-    )):
-        _VISION_RUNTIME_STATE["cuda_poisoned"] = True
+    _runtime_note_vision_cuda_error(exc, _VISION_RUNTIME_STATE)
 
 
 def _evict_vision_models(*, keep_key: str | None = None) -> list[str]:
     """Free cached vision weights before loading a different model."""
-    try:
-        import torch
-
-        if torch.cuda.is_available() and not cuda_context_poisoned():
-            torch.cuda.synchronize()
-    except Exception:
-        pass
-    removed: list[str] = []
-    for key in list(_VISION_CACHE):
-        if keep_key is not None and key == keep_key:
-            continue
-        _VISION_CACHE.pop(key, None)
-        removed.append(key)
-    if removed:
-        gc.collect()
-        try:
-            import torch
-
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-        except Exception:
-            pass
-    return removed
+    return _runtime_evict_vision_models(
+        _VISION_CACHE,
+        keep_key=keep_key,
+    )
 
 
 def _load_cached_vision_model(
@@ -327,134 +305,15 @@ def _load_cached_vision_model(
     model_path: Path,
     cfg: dict[str, Any],
 ) -> tuple[Any, Any, str]:
-    """Load one Qwen-VL model wholly onto CUDA or fail without partial offload.
-
-    ##20261219 qing.zhou [PROJECT-ONLY] [STABILITY]
-    `device_map="auto"` may partially offload a vision model to CPU when the
-    shared GPU is busy. Qwen3-VL's multimodal rope indices are not safe under
-    that mixed placement and can trigger an unrecoverable CUDA device assert,
-    which then breaks every later tool in the same server process. Require the
-    full model footprint to fit before loading, use an explicit single-device
-    map, and let callers fall back to deterministic OpenCV/CV results instead.
-    """
-    if _VISION_RUNTIME_STATE.get("cuda_poisoned") or cuda_context_poisoned():
-        raise RuntimeError(
-            "cuda_context_poisoned: restart the MatCurvs MCP server before "
-            "running GPU vision tools"
-        )
-    if _VISION_RUNTIME_STATE.get("gpu_memory_unreliable"):
-        raise RuntimeError(
-            str(
-                _VISION_RUNTIME_STATE.get("gpu_memory_message")
-                or "gpu_memory_integrity_failed"
-            )
-        )
-    key = str(model_path)
-    if key in _VISION_CACHE:
-        return _VISION_CACHE[key]
-    try:
-        import torch
-        from transformers import (
-            AutoProcessor,
-            Qwen2_5_VLForConditionalGeneration,
-            Qwen3VLForConditionalGeneration,
-        )
-    except Exception as exc:
-        raise RuntimeError(f"vision_runtime_unavailable: {exc}") from exc
-    if not torch.cuda.is_available():
-        raise RuntimeError("cuda_unavailable")
-
-    try:
-        free_bytes, _ = torch.cuda.mem_get_info()
-        process_allocated = torch.cuda.memory_allocated()
-        reserved_fn = getattr(torch.cuda, "memory_reserved", None)
-        process_reserved = (
-            reserved_fn()
-            if callable(reserved_fn)
-            else process_allocated
-        )
-    except Exception as exc:
-        raise RuntimeError(f"cuda_memory_probe_failed: {exc}") from exc
-    gib = 1024.0 ** 3
-    free_gib = float(free_bytes) / gib
-    reclaimable_gib = float(max(process_allocated, process_reserved)) / gib
-    required_gib = float(
-        cfg.get("vision_vram_requirement_gib", {}).get(model, 10.0)
+    """Compatibility wrapper around the isolated vision runtime loader."""
+    return _runtime_load_cached_vision_model(
+        model,
+        model_path,
+        cfg,
+        cache=_VISION_CACHE,
+        state=_VISION_RUNTIME_STATE,
+        evict_cuda_caches_fn=evict_cuda_caches,
     )
-    # ``memory_reserved`` includes allocator workspace that ``empty_cache`` can
-    # actually return to the driver. Include it in the feasibility check so a
-    # leftover precision/YOLO workspace does not cause a false rejection.
-    # If even releasing every MatCurvs GPU cache is insufficient, reject before
-    # eviction so a smaller cached model stays warm for the next fallback.
-    if free_gib + reclaimable_gib < required_gib:
-        raise RuntimeError(
-            f"insufficient_vram: {model} requires about {required_gib:.1f} GiB; "
-            f"free={free_gib:.1f} GiB, reclaimable={reclaimable_gib:.1f} GiB"
-        )
-
-    _evict_vision_models(keep_key=key)
-    # Precision/foreground caches live in separate modules. Release them too so
-    # model selection is deterministic instead of depending on request order.
-    evict_cuda_caches(keep={"matcurvs_vision_vl"})
-    try:
-        free_bytes, _ = torch.cuda.mem_get_info()
-        free_gib = float(free_bytes) / gib
-        if free_gib < required_gib:
-            raise RuntimeError(
-                f"insufficient_vram: {model} requires about {required_gib:.1f} GiB; "
-                f"only {free_gib:.1f} GiB free after cache eviction"
-            )
-        # ##20261220 qing.zhou [PROJECT-ONLY] [HARDWARE-GUARD]
-        # 显存位错误会让权重、mask 和索引张量静默损坏，且 CUDA context 一旦
-        # device-side assert 就无法在同进程恢复。先做一次性 H2D/D2H 完整性检查；
-        # 发现 stuck bit 时直接返回可解释错误，由上层走确定性 CV 降级。
-        probe = _probe_vision_gpu_memory(torch)
-        if not probe.get("ok"):
-            raise RuntimeError(
-                str(probe.get("message") or "gpu_memory_integrity_failed")
-            )
-        processor = AutoProcessor.from_pretrained(
-            str(model_path), local_files_only=True
-        )
-        model_class = (
-            Qwen2_5_VLForConditionalGeneration
-            if model.startswith("qwen2.5")
-            else Qwen3VLForConditionalGeneration
-        )
-        # ##20261219 qing.zhou [PROJECT-ONLY] [STABILITY]
-        # 不使用 device_map/Accelerate hooks：先在 CPU 完整装载，再一次性移动到
-        # 单张 CUDA 卡，确保所有参数和 buffer 的 device 一致。共享 GPU 上混合
-        # placement 会让 Qwen3-VL 的 MRoPE/deepstack 偶发 device-side assert。
-        vision_model = model_class.from_pretrained(
-            str(model_path),
-            dtype=torch.bfloat16,
-            attn_implementation="sdpa",
-            low_cpu_mem_usage=True,
-            local_files_only=True,
-        ).to("cuda:0")
-        # ##20261220 qing.zhou [PROJECT-ONLY] [UPSTREAM-COMPAT]
-        # Transformers 4.57.x 的 Qwen-VL 占位符校验会执行三维布尔索引
-        # `inputs_embeds[mask].numel()`；当前 torch 2.5.1+cu124 环境在该
-        # 路径下可能返回越界索引并触发 CUDA device-side assert。仅替换这一
-        # 计数校验，不修改模型类或权重，避免首次视觉调用后整个进程被污染。
-        install_qwen_vl_placeholder_compat(vision_model)
-        vision_model.eval()
-        torch.cuda.synchronize()
-    except RuntimeError as exc:
-        message = str(exc)
-        _note_vision_cuda_error(exc)
-        try:
-            torch.cuda.empty_cache()
-        except Exception:
-            pass
-        if "out of memory" in message.lower():
-            raise RuntimeError(
-                f"insufficient_vram: failed to place {model} on GPU: {message}"
-            ) from exc
-        raise
-    entry = (processor, vision_model, model)
-    _VISION_CACHE[key] = entry
-    return entry
 
 
 def _heuristic_chart_classification(image_path: Path) -> dict[str, Any]:
@@ -549,6 +408,9 @@ def _pipeline_source_fingerprint() -> str:
         ROOT / "mcp_servers" / "curve_tracking_utils.py",
         ROOT / "matcurvs_patch" / "lite_engine.py",
         ROOT / "matcurvs_patch" / "evidence_ranker.py",
+        ROOT / "matcurvs_patch" / "official_pipeline.py",
+        ROOT / "scripts" / "calibrate_axis_ocr.py",
+        ROOT / "scripts" / "ocr_calibration_service.py",
     ):
         try:
             digest.update(source.read_bytes())
@@ -559,13 +421,6 @@ def _pipeline_source_fingerprint() -> str:
 
 
 _PIPELINE_SOURCE_FINGERPRINT = _pipeline_source_fingerprint()
-
-# Final raster points are exported at 0.01 px precision. This does not alter
-# calibrated ``real_points`` or any routing/fusion score; it only prevents
-# sub-0.01 px inference jitter from crossing the .5 rasterization tie and
-# changing the exported overlay/CSV mask between otherwise identical runs.
-EXPORTED_PIXEL_COORDINATE_DECIMALS = 2
-
 
 def _runtime_cache_root() -> Path:
     """Return the cache namespace used by normal runtime or a cold evaluation.
@@ -602,20 +457,6 @@ def _rule_runtime_fingerprint() -> str:
     ).hexdigest()[:16]
 
 
-def _retryable_process_error(message: str) -> bool:
-    text = str(message).lower()
-    return any(token in text for token in (
-        "timeout",
-        "timed out",
-        "temporarily unavailable",
-        "resource temporarily unavailable",
-        "connection reset",
-        "out of memory",
-        "cuda error",
-        "killed",
-    ))
-
-
 def _load_cfg() -> dict[str, Any]:
     try:
         cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("matcurvs", {})
@@ -626,107 +467,19 @@ def _load_cfg() -> dict[str, Any]:
     merged = {**DEFAULT_CFG, **cfg}
     if str(os.getenv("MATCURVS_OUTPUT_ROOT") or "").strip():
         merged["output_root"] = str(_runtime_output_root())
+    if str(os.getenv("MATERIAL_AGENT_OCR_SOCKET") or "").strip():
+        merged["paddle_ocr_service_socket"] = str(
+            os.environ["MATERIAL_AGENT_OCR_SOCKET"]
+        )
+    if str(os.getenv("MATERIAL_AGENT_PLOTTRACER_SOCKET") or "").strip():
+        merged["plottracer_service_socket"] = str(
+            os.environ["MATERIAL_AGENT_PLOTTRACER_SOCKET"]
+        )
+    if str(os.getenv("MATERIAL_AGENT_PADDLE_CACHE_HOME") or "").strip():
+        merged["paddle_ocr_cache_home"] = str(
+            os.environ["MATERIAL_AGENT_PADDLE_CACHE_HOME"]
+        )
     return merged
-
-
-# ##20261215 qing.zhou [PROJECT-ONLY]
-# Machine-readable degradation reasons let the worker and UI distinguish an
-# axis-calibration fallback from a missing checkpoint or a count disagreement.
-def _curve_degradation_reasons(
-    data: Any,
-    source: str,
-    explicit: list[str] | None = None,
-) -> list[str]:
-    reasons: list[str] = list(explicit or [])
-    payload = data if isinstance(data, dict) else {}
-    for item in payload.get("degradation_reasons") or []:
-        if item and str(item) not in reasons:
-            reasons.append(str(item))
-
-    def add(reason: str) -> None:
-        if reason and reason not in reasons:
-            reasons.append(reason)
-
-    source_text = str(source or "")
-    # ##20261215 qing.zhou [PROJECT-ONLY]
-    # Local MatCurvs engines (trained foreground / Plottracer / Axis YOLO) are
-    # supported production paths, not defects. A missing upstream official
-    # checkpoint is provenance, not a degradation reason. Only the genuinely
-    # weaker emergency engines below contribute degradation codes.
-    # ##20261216 qing.zhou [PROJECT-ONLY] [BUGFIX]
-    # 本地颜色分离+骨架追踪是正式支持的本地路线，不是“坏结果”的同义词。
-    # 是否 degraded 只由真实质量（x 轴、曲线完整性、语义冲突、绑定）决定。
-    # 保留旧 reason 的中文映射用于兼容历史缓存/手工 evidence，但不再自动添加。
-    if source_text.startswith("degraded:"):
-        add("opencv_pixel_fallback")
-
-    calibration = payload.get("calibration")
-    if isinstance(calibration, dict) and calibration:
-        if not calibration.get("x_axis_calibrated", False):
-            add("x_axis_calibration_failed")
-        coordinate_space = str(
-            calibration.get("coordinate_space")
-            or payload.get("coordinate_space")
-            or ""
-        )
-        if coordinate_space == "normalized_manual":
-            add("normalized_coordinates_only")
-        elif coordinate_space == "pixel":
-            add("pixel_coordinates_only")
-    elif source_text.startswith(("plottracer", "matcurvs_lite", "matcurvs_official")):
-        add("coordinate_calibration_missing")
-
-    if (
-        payload.get("count_review_required")
-        or payload.get("review_required")
-        and payload.get("count_source")
-        in {"cv_fallback", "vision_model_cached", "auto"}
-    ):
-        add("curve_count_unconfirmed")
-    semantics = payload.get("semantic_context")
-    if isinstance(semantics, dict):
-        confidence = semantics.get("series_label_confidence")
-        if (
-            semantics.get("label_binding_review_required")
-            or (
-                isinstance(confidence, (int, float))
-                and confidence < 0.65
-            )
-        ):
-            add("legend_binding_unconfirmed")
-    if isinstance(calibration, dict):
-        semantic_check = calibration.get("semantic_check") or {}
-        if semantic_check and semantic_check.get("passed") is False:
-            add("axis_semantic_conflict")
-        if calibration.get("endpoint_recovery_review_required"):
-            add("x_axis_endpoint_extrapolated")
-    return list(dict.fromkeys(reasons))
-
-
-def _result(tool: str, params: dict, data: Any, source: str, caveat: str,
-            status: str = "ok", attempts: int = 0,
-            degradation_reasons: list[str] | None = None) -> dict:
-    if status == "degraded":
-        reasons = (
-            _curve_degradation_reasons(data, source, degradation_reasons)
-            if tool == "extract_curves"
-            else list(dict.fromkeys(degradation_reasons or []))
-        )
-        if not reasons:
-            reasons = ["unspecified_degraded_path"]
-        if isinstance(data, dict):
-            data["degradation_reasons"] = reasons
-        else:
-            data = {"value": data, "degradation_reasons": reasons}
-    return {
-        "tool": tool,
-        "params": params,
-        "result": data,
-        "source": source,
-        "caveat": caveat,
-        "status": status,
-        "attempts": attempts,
-    }
 
 
 def _write_tool_progress(
@@ -736,81 +489,14 @@ def _write_tool_progress(
     label: str,
     progress: float,
 ) -> None:
-    """Publish a bounded, user-facing progress checkpoint for the Agent."""
-    if not progress_file:
-        return
-    try:
-        path = Path(progress_file).expanduser().resolve()
-        path.relative_to(TOOL_PROGRESS_ROOT.resolve())
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(f".{stage}.tmp")
-        temporary.write_text(
-            json.dumps({
-                "stage": stage,
-                "label": label,
-                "detail": label,
-                "progress": round(max(0.0, min(1.0, progress)), 4),
-                "updated_at": time.time(),
-            }, ensure_ascii=False),
-            encoding="utf-8",
-        )
-        os.replace(temporary, path)
-    except (OSError, ValueError):
-        return
-
-
-def _normalize_material_label(text: str) -> str:
-    """Normalize common OCR subscript and punctuation errors."""
-    # ##20261216 qing.zhou [PROJECT-ONLY] [BUGFIX]
-    # OCR sometimes reads the same phase twice: once as ``Al2O3`` and once as
-    # rendered LaTeX ``$Al_2O_3$``.  Removing markup before subscript repair
-    # makes the two tokens identical, and the token de-duplication below stops
-    # labels such as ``Al2O3 $Al2O3$`` from being shown or colour-grouped as
-    # two different samples.
-    value = re.sub(r"^[☆◇□\s—–-]+", "", str(text or "").strip())
-    value = value.replace("$", "")
-    value = re.sub(r"\\(?:mathrm|text|ce)\s*\{([^{}]*)\}", r"\1", value)
-    # ##20261219 qing.zhou [PROJECT-ONLY] [GENERALIZABLE] [BUGFIX]
-    # 小型化学式下标有时会被 OCR 同时读成 Unicode 下标和 ASCII 数字，
-    # 例如 ``ZrO₂2``。同一数字重复并不携带额外语义，先折叠再统一转成
-    # ASCII，避免样品名出现 ``ZrO22`` 这类伪化学式。
-    for subscript, digit in zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"):
-        value = value.replace(subscript + digit, subscript)
-    # PaddleOCR often returns Unicode subscript characters (Mn₂Mo₃O₈) while
-    # other chart renderers return ASCII chemical formulae. Normalize both to
-    # one searchable representation before applying targeted OCR repairs.
-    value = value.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
-    value = re.sub(r"_?\{(\d+)\}", r"\1", value)
-    value = re.sub(r"(?<=[A-Za-z])_(\d+)", r"\1", value)
-    value = value.replace("{", "").replace("}", "")
-    # ##20261215 qing.zhou [PROJECT-ONLY]
-    # The EIS regression figure has a small subscripted 8 after O that the OCR
-    # model drops. Keep raw_text intact and repair only this known phase token
-    # in the normalized display name; new exact tokens can be appended here.
-    value = re.sub(
-        r"(?<![A-Za-z0-9])Mn2Mo3O(?=$|\s|@|/)",
-        "Mn2Mo3O8",
-        value,
+    """Compatibility wrapper binding the runtime progress root."""
+    _write_tool_progress_impl(
+        progress_file,
+        stage=stage,
+        label=label,
+        progress=progress,
+        progress_root=TOOL_PROGRESS_ROOT,
     )
-    value = value.replace("TiO,", "TiO2")
-    value = value.replace("SnO,", "SnO2")
-    value = re.sub(r"\bAI(?=\d|O\b)", "Al", value)
-    value = re.sub(r"\bAI₂(?=O)", "Al2", value)
-    value = re.sub(r"\b(\d+)\s*cycles?\b", r"\1 cycle", value, flags=re.IGNORECASE)
-    value = re.sub(r"\bGNRS\b", "GNRs", value, flags=re.IGNORECASE)
-    value = re.sub(r"\bTi2\b", "TiO2", value)
-    value = value.strip(" ,;，；:：")
-    tokens = value.split()
-    if len(tokens) > 1:
-        deduplicated: list[str] = []
-        seen: set[str] = set()
-        for token in tokens:
-            key = token.casefold().strip(" ,;，；:：")
-            if key and key not in seen:
-                seen.add(key)
-                deduplicated.append(token)
-        value = " ".join(deduplicated)
-    return value.strip(" ,;，；:：")
 
 
 def _color_class_from_bgr(bgr: tuple[float, float, float] | None) -> str:
@@ -6917,79 +6603,6 @@ def _write_curve_exports(
     return payload
 
 
-def _stabilize_exported_pixel_coordinates(
-    data: dict[str, Any],
-) -> dict[str, Any]:
-    """Quantize final raster points without touching calibrated data coordinates.
-
-    ##20261218 qing.zhou [PROJECT-ONLY] [GENERALIZABLE] [BUGFIX]
-    Plottracer 逆标定后的像素值常落在 ``k + 0.5`` 附近，GPU/进程间小于
-    0.001 px 的尾差就会让 OpenCV/np.rint 在取整边界两侧跳动，造成同图两次
-    提取的 overlay、CSV 栅格和 IoU 不一致。量化放在证据融合与路由完成后的
-    导出阶段，避免它反过来改变候选排序；只处理 ``pixel_points`` 同族字段，
-    ``real_points``、峰位和材料/谱图语义保持原精度。
-    """
-    for curve in data.get("curves") or []:
-        if not isinstance(curve, dict):
-            continue
-        source = (
-            curve.get("pixel_points")
-            or curve.get("pixel_coordinates")
-            or curve.get("points")
-            or []
-        )
-        quantized: list[list[float]] = []
-        for point in source:
-            if not isinstance(point, (list, tuple)) or len(point) < 2:
-                continue
-            try:
-                x = float(point[0])
-                y = float(point[1])
-            except (TypeError, ValueError):
-                continue
-            if not (np.isfinite(x) and np.isfinite(y)):
-                continue
-            quantized.append([
-                round(x, EXPORTED_PIXEL_COORDINATE_DECIMALS),
-                round(y, EXPORTED_PIXEL_COORDINATE_DECIMALS),
-            ])
-        if not quantized:
-            continue
-        for key in ("pixel_points", "pixel_coordinates", "points"):
-            if isinstance(curve.get(key), list):
-                curve[key] = [list(point) for point in quantized]
-    return data
-
-
-def _curve_pixel_points(curve: dict[str, Any]) -> list[list[float]]:
-    """Return raster points across the field names used by every engine.
-
-    ##20261216 qing.zhou [PROJECT-ONLY]
-    ``matcurvs_lite`` emits ``points``/``pixel_coordinates`` while the
-    Plottracer adapter emits ``pixel_points``.  Treating only the latter as
-    valid dropped every lite trace on a cold cache and made the same image
-    succeed only after a scratch cache was populated.
-    """
-    raw_points: Any = []
-    for key in ("pixel_points", "pixel_coordinates", "points"):
-        value = curve.get(key)
-        if isinstance(value, (list, tuple)) and value:
-            raw_points = value
-            break
-    output: list[list[float]] = []
-    for point in raw_points or []:
-        if not isinstance(point, (list, tuple)) or len(point) < 2:
-            continue
-        try:
-            x = float(point[0])
-            y = float(point[1])
-        except (TypeError, ValueError):
-            continue
-        if np.isfinite(x) and np.isfinite(y):
-            output.append([x, y])
-    return output
-
-
 def _normalize_curve_pixel_fields(curve: dict[str, Any]) -> dict[str, Any]:
     """Keep one canonical raster-point field before calibration/export.
 
@@ -7559,113 +7172,6 @@ def _repair_curves_teleport_artifacts(
         "applied_count": len(repairs),
         "curves": repairs,
     }
-
-
-def _summarize_curve_list(
-    curves: list[dict[str, Any]],
-    calibration: dict[str, Any],
-) -> list[dict[str, Any]]:
-    """Normalize curve points so physical x and raster y never mix."""
-    output = []
-    for curve in curves[:20]:
-        if not isinstance(curve, dict):
-            continue
-        pixel_points = _curve_pixel_points(curve)
-        real_points = [
-            [float(point[0]), float(point[1])]
-            for point in curve.get("real_points", [])
-            if isinstance(point, (list, tuple)) and len(point) >= 2
-        ]
-        coupled_points = [
-            [float(point[0]), float(point[1])]
-            for point in curve.get("x_real_y_pixel_points", [])
-            if isinstance(point, (list, tuple)) and len(point) >= 2
-        ]
-        space = (
-            str(curve.get("coordinate_space") or "")
-            or str(calibration.get("coordinate_space") or "")
-            or ("real" if real_points else "pixel")
-        )
-        if space == "real":
-            material_points = real_points or pixel_points
-        elif space == "x_real_y_pixel":
-            material_points = coupled_points or [
-                [
-                    float(real_points[index][0]),
-                    float(pixel_points[index][1]),
-                ]
-                for index in range(
-                    min(len(real_points), len(pixel_points))
-                )
-            ]
-            if not material_points and real_points:
-                # Legacy cold-path output stored [x_real, -pixel_y] while
-                # declaring x_real_y_pixel. Recover the raster y instead of
-                # dropping every coordinate.
-                material_points = [
-                    [float(point[0]), abs(float(point[1]))]
-                    for point in real_points
-                    if isinstance(point, (list, tuple)) and len(point) >= 2
-                ]
-        else:
-            material_points = pixel_points
-        output.append({
-            "stats": {
-                "n": len(material_points),
-                "x_min": min((p[0] for p in material_points), default=None),
-                "x_max": max((p[0] for p in material_points), default=None),
-                "y_min": min((p[1] for p in material_points), default=None),
-                "y_max": max((p[1] for p in material_points), default=None),
-            },
-            "confidence": curve.get("confidence"),
-            "label": curve.get("label"),
-            "panel": curve.get("panel"),
-            "coordinate_space": space,
-            "real_points": (
-                [] if space == "x_real_y_pixel" else real_points
-            ),
-            "x_real_y_pixel_points": (
-                material_points if space == "x_real_y_pixel" else []
-            ),
-            "pixel_points": pixel_points,
-            # Preserve the auditable tracing provenance for each curve.  These
-            # fields are small scalars/dicts, unlike pixel_points, and answer
-            # "which method produced this curve?" without opening JSON artifacts.
-            **{
-                key: curve[key]
-                for key in (
-                    "color_class",
-                    "color_family",
-                    "legend_color_class",
-                    "color_group_id",
-                    "track_method",
-                    "trace_kind",
-                    "sample_mode",
-                    "marker_count",
-                    "segmentation_path",
-                    "marker_diameter_px",
-                    "marker_geometry",
-                    "hollow_marker_evidence",
-                    "median_y",
-                    "x_span_px",
-                    "observations",
-                    "data_coverage",
-                    "role_binding",
-                    "merged_sparse_spectral_peaks",
-                    "merged_same_source_noisy_traces",
-                    "teleport_repair",
-                    "endpoint_artifacts_trimmed",
-                    "tracking_assignment",
-                    "endpoint_recovery",
-                    "steep_segment_densification",
-                    "occlusion_bridges",
-                    "occlusion_bridge_count",
-                    "tangent_identity_repairs",
-                )
-                if curve.get(key) is not None
-            },
-        })
-    return output
 
 
 def _require_nonempty_curve_points(
@@ -12322,430 +11828,47 @@ def _extract_rietveld_refinement(
     )
 
 
-def extract_curves(image_path: str, curve_count_source: str | None = None,
-                   pixel_only: bool = False, output_id: str | None = None,
-                   curve_count: int | None = None,
-                   marker_hints: list[list[float]] | None = None,
-                   progress_file: str | None = None) -> dict:
+def extract_curves(
+    image_path: str,
+    curve_count_source: str | None = None,
+    pixel_only: bool = False,
+    output_id: str | None = None,
+    curve_count: int | None = None,
+    marker_hints: list[list[float]] | None = None,
+    progress_file: str | None = None,
+) -> dict:
     """从图表图片提取曲线；失败自动降级到 OpenCV 峰位提取。"""
-    cfg = _load_cfg()
-    params = {
-        "image_path": image_path,
-        "curve_count_source": curve_count_source or "auto",
-        "pixel_only": pixel_only,
-        "curve_count": curve_count,
-        "marker_hints": marker_hints,
-        "output_id": output_id,
-    }
-
-    img = Path(image_path)
-    if not img.exists():
-        return _result("extract_curves", params, {"error": "image_not_found"}, "matcurvs",
-                       "图片路径不存在", status="error")
-    _write_tool_progress(
-        progress_file,
-        stage="curves_started",
-        label="已接收图片，开始进行图型预判",
-        progress=0.02,
-    )
-    semantic_probe: dict[str, Any] = {}
-    try:
-        semantic_probe = _image_semantics(image_path, cfg, None)
-    except Exception as exc:
-        logger.warning("image semantic preflight failed: %s", exc, exc_info=True)
-        semantic_probe = {
-            "available": False,
-            "reason": "semantic_preflight_failed",
-            "error": f"{type(exc).__name__}: {exc}",
-        }
-    if _looks_like_rietveld_refinement(semantic_probe):
-        try:
-            specialized = _extract_rietveld_refinement(
-                params,
-                cfg,
-                semantics=semantic_probe,
-            )
-            if specialized is not None:
-                return specialized
-        except Exception as exc:
-            message = f"{type(exc).__name__}: {exc}"
-            semantic_probe["rietveld_preflight_error"] = message
-            logger.warning(
-                "Rietveld semantic extraction failed; continuing to generic "
-                "MatCurvs chain: %s",
-                message,
-                exc_info=True,
-            )
-    _write_tool_progress(
-        progress_file,
-        stage="curves_preflight",
-        label="图型预判完成，正在定位图例和坐标轴",
-        progress=0.08,
-    )
-    auto_axis_probe = (
-        semantic_probe.get("axis_tick_hints")
-        if isinstance(semantic_probe, dict)
-        else None
-    ) or {}
-
-    repo = Path(cfg["repo_dir"])
-    script = repo / cfg["script"]
-    models = Path(cfg["models_dir"])
-    if not script.exists():
-        return _degrade(
-            params, f"MatCurvs 脚本不存在: {script}", cfg, attempts=0,
+    return run_extraction_pipeline(
+        ExtractionRequest(
+            image_path=image_path,
+            curve_count_source=curve_count_source,
+            pixel_only=pixel_only,
+            output_id=output_id,
             curve_count=curve_count,
+            marker_hints=marker_hints,
             progress_file=progress_file,
-            auto_axis_probe=auto_axis_probe,
-            semantic_probe=semantic_probe,
-        )
-    if not models.exists():
-        return _degrade(
-            params, f"MatCurvs 权重目录不存在: {models}", cfg, attempts=0,
-            curve_count=curve_count,
-            progress_file=progress_file,
-            auto_axis_probe=auto_axis_probe,
-            semantic_probe=semantic_probe,
-        )
-    foreground_checkpoints = list(models.glob("mask2foremer*_best.pt"))
-    if not foreground_checkpoints:
-        count_resolution: dict[str, Any] = {}
-        if curve_count is not None:
-            official_count = max(1, int(curve_count))
-            count_resolution = {
-                "count": official_count,
-                "source": "explicit_user",
-                "confidence": 1.0,
-                "basis": "request.curve_count",
-            }
-        else:
-            # ##20261216 qing.zhou [PROJECT-ONLY] [BUGFIX]
-            # 旧曲线数缓存只存“哈希 -> 整数”，没有语义版本。先重新计算
-            # 图例/颜色/显式规则证据；高置信证据优先，避免过期 VLM 计数
-            # 把多曲线图压成 1 条，或在少曲线图里制造多余追踪目标。
-            semantic_count, semantic_resolution = _deterministic_curve_count(
-                image_path,
-                cfg,
-                semantic_probe,
-            )
-            # ##20261217 qing.zhou [PROJECT-ONLY] [BUGFIX]
-            # 确定性追踪已经运行过 lite，可直接复用其中的参考棒几何证据。
-            # 这样 OCR 没有轴标题时，后续路由、标定和最终摘要仍能一致使用
-            # XRD 语义，且不读取文件名、不按单张图特判。
-            semantic_probe = _apply_reference_stick_geometry_hint(
-                semantic_probe,
-                semantic_resolution.get("reference_stick_geometry"),
-            )
-            semantic_confidence = float(
-                semantic_resolution.get("confidence") or 0.0
-            )
-            cached_count = _cached_curve_count(image_path, cfg)
-            if (
-                semantic_count is not None
-                and semantic_confidence >= 0.82
-            ):
-                official_count = int(semantic_count)
-                count_resolution = dict(semantic_resolution)
-                if cached_count is not None:
-                    count_resolution["cached_candidate"] = int(cached_count)
-            elif cached_count is not None:
-                official_count = cached_count
-                count_resolution = {
-                    "count": cached_count,
-                    "source": "saved_count_cache",
-                    "confidence": 0.9,
-                    "basis": "verified_cache",
-                }
-                if semantic_count is not None:
-                    count_resolution["deterministic_candidate"] = int(
-                        semantic_count
-                    )
-            else:
-                official_count = semantic_count
-                count_resolution = semantic_resolution
-        # ##20261216 qing.zhou [PROJECT-ONLY] [SPEED]
-        # 过去没有前景 checkpoint 时，首张图会同步加载一次 Qwen-VL 来数曲线，
-        # 单图冷启动因此多出约 6 秒。现在显式 K、验证缓存和确定性颜色/图例
-        # 计数已覆盖常规谱图；视觉模型只在调用方明确要求时使用。
-        explicit_vision_count = str(
-            curve_count_source or "auto"
-        ).lower() in {"vision", "vision_model", "vlm", "qwen", "qwen-vl"}
-        if official_count is None and explicit_vision_count:
-            primary_model = str(cfg.get(
-                "count_primary_model",
-                "qwen2.5-vl-7b",
-            ))
-            counted = count_chart_curves(
-                image_path,
-                model=primary_model,
-            )
-            official_count = counted.get("result", {}).get("curve_count")
-            verifier_model = str(cfg.get(
-                "count_verifier_model",
-                "qwen3-vl-4b",
-            ))
-            if official_count is None and verifier_model != primary_model:
-                verified = count_chart_curves(
-                    image_path,
-                    model=verifier_model,
-                )
-                official_count = verified.get("result", {}).get(
-                    "curve_count"
-                )
-            count_resolution = {
-                "count": official_count,
-                "source": "vision_model_optional",
-                "confidence": 0.75 if official_count else 0.0,
-                "basis": primary_model,
-            }
-        if official_count is None:
-            # Keep the rescue chain runnable even when OCR/colour evidence is
-            # weak; the lite engine can still discover its own colour clusters.
-            official_count = 0
-            count_resolution = {
-                "count": None,
-                "source": "deterministic_insufficient",
-                "confidence": 0.0,
-                "basis": "no_colour_or_legend_evidence",
-            }
-        params["count_resolution"] = count_resolution
-        local_foreground = Path(str(cfg.get("foreground_checkpoint", "")))
-        axis_checkpoint = Path(str(cfg.get("axis_checkpoint", "")))
-        legend_checkpoint = Path(str(cfg.get("legend_checkpoint", "")))
-        if not legend_checkpoint.is_file():
-            legend_checkpoint = Path(cfg.get("models_dir", "")) / "legend.pt"
-        if (
-            cfg.get("official_hybrid_enabled", True)
-            and official_count
-            and local_foreground.is_file()
-            and axis_checkpoint.is_file()
-        ):
-            try:
-                from matcurvs_patch.official_pipeline import run_official_hybrid
-
-                output_root = Path(cfg["output_root"])
-                output_root.mkdir(parents=True, exist_ok=True)
-                run_id = output_id or f"{img.stem[:24]}_{uuid.uuid4().hex[:6]}"
-                out_dir = output_root / f"{run_id}_official_hybrid"
-                official = run_official_hybrid(
-                    img,
-                    foreground_checkpoint=local_foreground,
-                    axis_checkpoint=axis_checkpoint,
-                    legend_checkpoint=legend_checkpoint,
-                    output_dir=out_dir,
-                    explicit_curve_count=int(official_count),
-                    rapid_ocr_python=str(cfg.get("rapid_ocr_python", "")),
-                    rapid_ocr_script=str(cfg.get("rapid_ocr_script", "")),
-                    paddle_ocr_python=str(cfg.get("paddle_ocr_python", "")),
-                    paddle_ocr_script=str(cfg.get("paddle_ocr_script", "")),
-                    paddle_ocr_det_model=str(
-                        cfg.get("paddle_ocr_det_model", "")
-                    ),
-                    paddle_ocr_rec_model=str(
-                        cfg.get("paddle_ocr_rec_model", "")
-                    ),
-                    paddle_ocr_cache_home=str(
-                        cfg.get("paddle_ocr_cache_home", "")
-                    ),
-                    foreground_threshold=float(
-                        cfg.get("foreground_threshold", 0.25)
-                    ),
-                )
-                summary, engine = _summarize_extraction(
-                    Path(official["extraction_file"]),
-                    out_dir,
-                    bool(cfg["use_postprocess"]),
-                )
-                foreground_fraction = float(
-                    official["payload"].get("foreground_fraction", 0.0)
-                )
-                n_curves = int(summary["n_curves"])
-                point_counts = [
-                    len(curve.get("pixel_points", []))
-                    for curve in summary.get("curves", [])
-                ]
-                quality_pass = (
-                    n_curves == int(official_count)
-                    and n_curves > 0
-                    and foreground_fraction
-                    <= float(cfg.get("official_hybrid_max_foreground_fraction", 0.08))
-                    and all(count >= 8 for count in point_counts)
-                )
-                if quality_pass:
-                    summary["official_hybrid"] = official["metadata"]
-                    summary["official_hybrid_quality"] = {
-                        "foreground_fraction": foreground_fraction,
-                        "point_counts": point_counts,
-                        "passed": True,
-                    }
-                    summary["curve_completeness"] = _require_nonempty_curve_points(
-                        summary.get("curves") or [],
-                        "matcurvs_official_hybrid",
-                    )
-                    summary["engine"] = "matcurvs_official_hybrid"
-                    summary["method"] = (
-                        "official_axis_legend_separation_calibration"
-                        "+local_foreground_weights"
-                    )
-                    summary["method_components"] = [
-                        "axis_yolo",
-                        "legend_detection",
-                        "foreground_separation",
-                        "axis_ocr_calibration",
-                    ]
-                    summary["provenance"] = {
-                        "engine": "matcurvs_official_hybrid",
-                        "foreground_checkpoint": str(local_foreground),
-                        "axis_checkpoint": str(axis_checkpoint),
-                        "legend_checkpoint": str(legend_checkpoint),
-                    }
-                    # This local hybrid route is the supported project path.
-                    # Missing upstream official weights are provenance, not a
-                    # degradation reason. Status depends on actual calibration
-                    # and curve completeness.
-                    summary["fallback_used"] = False
-                    summary["fallback_tool"] = None
-                    status, quality_reasons = _local_curve_status(
-                        summary,
-                        "matcurvs_official_hybrid",
-                    )
-                    if not (summary.get("calibration") or {}).get(
-                        "y_axis_calibrated",
-                        False,
-                    ):
-                        summary["limitations"] = [
-                            "intensity y axis is pixel/relative when no numeric ticks exist"
-                        ]
-                    caveat = (
-                        "使用本地 MatCurvs official-hybrid 路线提取曲线："
-                        "Axis YOLO/OCR + 图例/前景分离 + 本地 foreground 权重"
-                    )
-                    if status == "degraded":
-                        caveat += "；当前标定或曲线完整性仍需复核"
-                    return _result(
-                        "extract_curves",
-                        params,
-                        summary,
-                        "matcurvs_official_hybrid",
-                        caveat,
-                        status=status,
-                        attempts=0,
-                        degradation_reasons=quality_reasons,
-                    )
-                official_error = (
-                    "official hybrid quality gate failed: "
-                    f"curves={n_curves}/{official_count}, "
-                    f"foreground_fraction={foreground_fraction:.4f}, "
-                    f"point_counts={point_counts}"
-                )
-            except Exception as official_exc:
-                official_error = str(official_exc)
-        else:
-            official_error = "official hybrid prerequisites unavailable"
-        return _degrade(
-            params,
-            (
-                "官方前景 checkpoint 未发布；official hybrid 失败: "
-                + official_error
+        ),
+        ExtractionBindings(
+            load_cfg=_load_cfg,
+            result=_result,
+            write_tool_progress=_write_tool_progress,
+            image_semantics=_image_semantics,
+            looks_like_rietveld_refinement=_looks_like_rietveld_refinement,
+            extract_rietveld_refinement=_extract_rietveld_refinement,
+            degrade=_degrade,
+            deterministic_curve_count=_deterministic_curve_count,
+            apply_reference_stick_geometry_hint=(
+                _apply_reference_stick_geometry_hint
             ),
-            cfg,
-            attempts=0,
-            curve_count=official_count or None,
-            progress_file=progress_file,
-            auto_axis_probe=auto_axis_probe,
-            semantic_probe=semantic_probe,
-        )
-
-    chain = _build_chain(cfg, curve_count_source)
-    output_root = Path(cfg["output_root"])
-    output_root.mkdir(parents=True, exist_ok=True)
-    run_id = output_id or f"{img.stem[:24]}_{uuid.uuid4().hex[:6]}"
-    total_attempts = 0
-    last_error = "unknown"
-
-    for source_name in chain:
-        if source_name == "cached" and not cfg.get("cache_file"):
-            last_error = "cached source requires matcurvs.cache_file"
-            continue
-        if source_name == "gemini" and not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
-            last_error = "gemini source requires GEMINI_API_KEY/GOOGLE_API_KEY"
-            continue
-
-        out_dir = output_root / f"{run_id}_{source_name}"
-        cmd = [
-            sys.executable,
-            str(script),
-            "--image", str(img),
-            "--models", str(models),
-            "--output", str(out_dir),
-            "--curve-count-source", source_name,
-        ]
-        if pixel_only:
-            cmd.append("--pixel-only")
-        if curve_count is not None:
-            cmd += ["--curve-count", str(max(1, int(curve_count)))]
-        if source_name == "cached" and cfg.get("cache_file"):
-            cmd += ["--curve-count-cache", str(cfg["cache_file"])]
-
-        for attempt in range(1, int(cfg["max_tries"]) + 1):
-            total_attempts += 1
-            try:
-                child_env = os.environ.copy()
-                repo_src = str(repo / "src")
-                existing_pythonpath = child_env.get("PYTHONPATH")
-                child_env["PYTHONPATH"] = (
-                    f"{repo_src}{os.pathsep}{existing_pythonpath}"
-                    if existing_pythonpath
-                    else repo_src
-                )
-                proc = subprocess.run(
-                    cmd,
-                    cwd=str(repo),
-                    capture_output=True,
-                    text=True,
-                    timeout=float(cfg["timeout_sec"]),
-                    env=child_env,
-                )
-                if proc.returncode != 0:
-                    last_error = (proc.stderr or proc.stdout or "nonzero exit").strip()[-800:]
-                else:
-                    extraction = out_dir / "extraction.json"
-                    if extraction.exists():
-                        summary, engine = _summarize_extraction(
-                            extraction, out_dir, bool(cfg["use_postprocess"])
-                        )
-                        if summary["n_curves"] > 0:
-                            return _result(
-                                "extract_curves", params, summary, engine,
-                                "MatCurvs 曲线提取成功" + ("（已后处理）" if cfg["use_postprocess"] else ""),
-                                status="ok", attempts=total_attempts,
-                            )
-                        last_error = "extraction.json 中没有曲线"
-                    else:
-                        last_error = "run_chart.py 未产出 extraction.json"
-            except subprocess.TimeoutExpired:
-                last_error = f"timeout after {cfg['timeout_sec']}s"
-            except Exception as exc:
-                last_error = f"{type(exc).__name__}: {exc}"
-
-            if attempt < int(cfg["max_tries"]):
-                if not _retryable_process_error(last_error):
-                    break
-                delay = min(
-                    30.0,
-                    float(cfg["backoff_sec"]) * (2 ** max(0, attempt - 1)),
-                )
-                time.sleep(delay + random.uniform(0.0, min(1.0, delay * 0.2)))
-
-    return _degrade(
-        params,
-        last_error,
-        cfg,
-        attempts=total_attempts,
-        curve_count=curve_count,
-        progress_file=progress_file,
-        auto_axis_probe=auto_axis_probe,
-        semantic_probe=semantic_probe,
+            cached_curve_count=_cached_curve_count,
+            count_chart_curves=count_chart_curves,
+            local_curve_status=_local_curve_status,
+            summarize_extraction=_summarize_extraction,
+            require_nonempty_curve_points=_require_nonempty_curve_points,
+            build_chain=_build_chain,
+            retryable_process_error=_retryable_process_error,
+            logger=logger,
+        ),
     )
 
 
@@ -13095,6 +12218,11 @@ def _deterministic_curve_count(
             figure_kind=figure_kind,
             image_height=height,
             image=image,
+            plot_area=(
+                lite_metadata.get("plot_area")
+                if isinstance(lite_metadata, dict)
+                else None
+            ),
         )
         independent_rejected = len(rejected_curves)
         if 1 <= len(kept_curves) <= 20:
@@ -14651,12 +13779,106 @@ def _deduplicate_overlapping_curves(
     return kept, merged_noisy_rejected + rejected
 
 
+def _short_span_filter_plot_width(
+    plot_area: list[float] | None,
+    image: np.ndarray | None,
+) -> float | None:
+    """Resolve plot-frame width using the same coordinate convention as outputs."""
+    if image is None or getattr(image, "shape", None) is None:
+        return None
+    try:
+        image_height, image_width = (int(image.shape[0]), int(image.shape[1]))
+    except (IndexError, TypeError, ValueError):
+        return None
+    if image_width <= 0 or image_height <= 0:
+        return None
+    fallback = float(image_width)
+    if not isinstance(plot_area, (list, tuple)) or len(plot_area) < 4:
+        return fallback
+    try:
+        x0, y0, x1, y1 = (float(value) for value in plot_area[:4])
+    except (TypeError, ValueError):
+        return fallback
+    if not all(np.isfinite(value) for value in (x0, y0, x1, y1)):
+        return fallback
+    if max(abs(x0), abs(y0), abs(x1), abs(y1)) <= 1.5:
+        x0 *= image_width
+        x1 *= image_width
+        y0 *= image_height
+        y1 *= image_height
+    if (
+        x1 <= x0
+        or y1 <= y0
+        or x0 < -2
+        or y0 < -2
+        or x1 > image_width + 2
+        or y1 > image_height + 2
+    ):
+        return fallback
+    return float(x1 - x0)
+
+
+def _apply_short_span_curve_filter(
+    curves: list[dict[str, Any]],
+    rejected: list[dict[str, Any]],
+    *,
+    figure_kind: str,
+    image: np.ndarray | None,
+    plot_area: list[float] | None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Apply the opt-in round-2 span rule and return auditable rejections."""
+    if not matcurvs_rule_enabled(SHORT_SPAN_CURVE_FILTER_RULE):
+        return curves, rejected
+    if not short_span_curve_filter_applicable(figure_kind):
+        return curves, rejected
+    plot_width = _short_span_filter_plot_width(plot_area, image)
+    if plot_width is None:
+        return curves, rejected
+    filtered = filter_short_span_curves(
+        curves,
+        plot_width=plot_width,
+        min_span_fraction=SHORT_SPAN_CURVE_FILTER_THRESHOLD,
+    )
+    if not filtered["rejected"]:
+        return curves, rejected
+    audit = [
+        {
+            **item,
+            "experimental_rule": SHORT_SPAN_CURVE_FILTER_RULE,
+        }
+        for item in filtered["rejected"]
+    ]
+    return list(filtered["curves"]), rejected + audit
+
+
+def _foreground_filter_pre_image(
+    precomputed_bundle: dict[str, Any] | None,
+    *,
+    image_path: str,
+) -> np.ndarray | None:
+    """Return the reusable foreground image without penalizing default runs.
+
+    The foreground path normally reuses Lite's image.  When Lite did not run,
+    only the opt-in span rule needs the image to resolve plot-area geometry;
+    loading it for every default foreground run would add avoidable decoding
+    work without changing baseline behavior.
+    """
+    if isinstance(precomputed_bundle, dict):
+        pre_image = precomputed_bundle.get("pre_image")
+        if pre_image is not None:
+            return pre_image
+    if not matcurvs_rule_enabled(SHORT_SPAN_CURVE_FILTER_RULE):
+        return None
+    return cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+
+
 def _filter_curve_fragments(
     curves: list[dict[str, Any]],
     *,
     figure_kind: str,
     image_height: int,
     image: np.ndarray | None = None,
+    plot_area: list[float] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """按通用质量规则剔除 OCR/骨架断裂产生的假曲线碎片。
 
@@ -14760,7 +13982,13 @@ def _filter_curve_fragments(
                 figure_kind=normalized_figure_kind,
                 image_height=image_height,
             )
-            return kept_xps, rejected_xps + overlap_rejected
+            return _apply_short_span_curve_filter(
+                kept_xps,
+                rejected_xps + overlap_rejected,
+                figure_kind=normalized_figure_kind,
+                image=image,
+                plot_area=plot_area,
+            )
 
     high_quality_limit = max(0, int(np.sum([
         bool(
@@ -15008,183 +14236,13 @@ def _filter_curve_fragments(
         figure_kind=normalized_figure_kind,
         image_height=image_height,
     )
-    return kept, merged_sparse_rejected + rejected + overlap_rejected
-
-
-def _plottracer_legend_masks(
-    image_path: str,
-    cfg: dict[str, Any],
-) -> dict[str, Any]:
-    """Detect legend boxes for Plottracer's native exclusion mask."""
-    if not cfg.get("use_legend_mask", True):
-        return {
-            "enabled": False,
-            "boxes": [],
-            "status": "disabled",
-        }
-    source = Path(image_path)
-    if source.suffix.lower() not in {
-        ".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp",
-    }:
-        return {
-            "enabled": True,
-            "boxes": [],
-            "status": "not_applicable_vector",
-        }
-    checkpoint = Path(str(cfg.get("legend_checkpoint", "")))
-    if not checkpoint.is_file():
-        return {
-            "enabled": True,
-            "boxes": [],
-            "status": "checkpoint_missing",
-            "checkpoint": str(checkpoint),
-        }
-    try:
-        from matdeplot.detectors import detect_legends
-
-        # ##20261216 qing.zhou [PROJECT-ONLY] [STABILITY] [SPEED]
-        # legend.pt 只负责排除可选的图例区域，模型很小，CPU 推理约 0.5 秒。
-        # 强制放在 CPU 可避免长驻 Agent 与主 VLM 共用 GPU 时出现 CUDA 阻塞；
-        # 即使这里失败，上层也只会得到空 mask，不会影响主曲线提取流程。
-        boxes = detect_legends(
-            source,
-            checkpoint,
-            confidence=float(cfg.get("legend_mask_confidence", 0.3)),
-            device="cpu",
-        )
-        return {
-            "enabled": True,
-            "boxes": [
-                [float(box.x1), float(box.y1), float(box.x2), float(box.y2)]
-                for box in boxes
-            ],
-            "status": "ok",
-            "checkpoint": str(checkpoint),
-            "confidence": float(cfg.get("legend_mask_confidence", 0.3)),
-        }
-    except Exception as exc:
-        return {
-            "enabled": True,
-            "boxes": [],
-            "status": "error",
-            "error": f"{type(exc).__name__}: {exc}",
-            "checkpoint": str(checkpoint),
-        }
-
-
-def _plottracer_marker_hints(
-    image_path: str,
-    legend_boxes: list[list[float]],
-    cfg: dict[str, Any],
-) -> dict[str, Any]:
-    """Find colored marker-key centres inside detected legend boxes."""
-    if not cfg.get("use_marker_hints", False):
-        return {
-            "enabled": False,
-            "hints": [],
-            "status": "disabled",
-        }
-    if not legend_boxes:
-        return {
-            "enabled": True,
-            "hints": [],
-            "status": "no_legend_boxes",
-        }
-    image = cv2.imread(image_path, cv2.IMREAD_COLOR)
-    if image is None:
-        return {
-            "enabled": True,
-            "hints": [],
-            "status": "image_unreadable",
-        }
-    height, width = image.shape[:2]
-    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
-    candidates = []
-    for box_index, box in enumerate(legend_boxes):
-        x0, y0, x1, y1 = [
-            int(round(float(value))) for value in box
-        ]
-        x0 = max(0, min(width - 1, x0))
-        y0 = max(0, min(height - 1, y0))
-        x1 = max(x0 + 1, min(width, x1))
-        y1 = max(y0 + 1, min(height, y1))
-        saturation = hsv[y0:y1, x0:x1, 1]
-        value = hsv[y0:y1, x0:x1, 2]
-        mask = (
-            (saturation >= 55) & (value >= 35)
-        ).astype(np.uint8)
-        count, labels, stats, centroids = cv2.connectedComponentsWithStats(
-            mask,
-            connectivity=8,
-        )
-        for component in range(1, count):
-            local_x, local_y, box_width, box_height, area = [
-                int(item) for item in stats[component]
-            ]
-            if area < 5 or box_width < 2 or box_height < 2:
-                continue
-            if box_width > 0.8 * (x1 - x0):
-                continue
-            coordinates = np.argwhere(labels == component)
-            if not len(coordinates):
-                continue
-            yy = coordinates[:, 0]
-            xx = coordinates[:, 1]
-            hint_x = float(centroids[component][0])
-            hint_y = float(centroids[component][1])
-            confidence = 0.45
-            if box_width > max(5, 2.2 * box_height):
-                thickness = np.bincount(xx, minlength=box_width)
-                peak = int(np.argmax(thickness))
-                baseline = float(np.median(thickness))
-                if thickness[peak] < max(2.0, baseline + 1.0):
-                    continue
-                selected_y = yy[np.abs(xx - peak) <= 1]
-                if len(selected_y):
-                    hint_y = float(np.median(selected_y))
-                hint_x = float(peak)
-                confidence = min(
-                    0.95,
-                    0.55 + 0.08 * float(thickness[peak] - baseline),
-                )
-            elif area <= 500:
-                confidence = min(0.9, 0.5 + area / 1000.0)
-            else:
-                continue
-            candidates.append({
-                "x": x0 + hint_x,
-                "y": y0 + hint_y,
-                "confidence": round(confidence, 4),
-                "area": area,
-                "legend_box_index": box_index,
-            })
-
-    row_gap = max(4.0, (width + height) * 0.004)
-    grouped = []
-    for candidate in sorted(candidates, key=lambda item: item["y"]):
-        target = next(
-            (
-                group for group in grouped
-                if abs(group["y"] - candidate["y"]) <= row_gap
-            ),
-            None,
-        )
-        if target is None:
-            grouped.append(candidate)
-        elif candidate["confidence"] > target["confidence"]:
-            grouped[grouped.index(target)] = candidate
-    grouped.sort(key=lambda item: item["y"])
-    max_hints = max(1, min(20, int(cfg.get("marker_hint_max", 20))))
-    hints = grouped[:max_hints]
-    return {
-        "enabled": True,
-        "hints": [
-            [round(item["x"], 4), round(item["y"], 4)]
-            for item in hints
-        ],
-        "candidates": hints,
-        "status": "ok" if hints else "no_colored_markers",
-    }
+    return _apply_short_span_curve_filter(
+        kept,
+        merged_sparse_rejected + rejected + overlap_rejected,
+        figure_kind=normalized_figure_kind,
+        image=image,
+        plot_area=plot_area,
+    )
 
 
 def _trajectory_cache_path(
@@ -15828,90 +14886,13 @@ def _rasterize_evidence_points(
 
 def _evidence_candidate_score(features: dict[str, float]) -> float:
     """按无监督图像证据给曲线候选打分；分数只用于同图候选比较。"""
-    weights = _EVIDENCE_FUSION_WEIGHTS
-    marker_strength = float(features.get("marker") or 0.0)
-    marker_candidate = bool(
-        marker_strength > 0.0
-        or float(features.get("origin_marker") or 0.0) > 0.0
+    return score_arbitration_evidence(
+        features,
+        weights=_EVIDENCE_FUSION_WEIGHTS,
+        continuous_quality_limits=_EVIDENCE_CONTINUOUS_QUALITY_LIMITS,
+        completeness_bonus=_EVIDENCE_CONTINUOUS_COMPLETENESS_BONUS,
+        completeness_ramps=_EVIDENCE_CONTINUOUS_COMPLETENESS_RAMPS,
     )
-    marker_darkness = features.get("core_darkness")
-    # 空心 marker 的环必须具有可见对比度才应获得完整加分。浅色参考箭头/
-    # 图例孔洞即使局部规则，也不应压过真实深色连续曲线；缺失该特征时保持
-    # 旧权重语义，兼容轻量诊断结构。
-    marker_contrast = (
-        1.0
-        if marker_darkness is None
-        else float(np.clip(float(marker_darkness), 0.0, 1.0))
-    )
-    # 空心 marker 中心链天然是离散点：列密度、插值采样支持与未支持比例
-    # 不能按连续折线的口径评价，否则会把规则 marker 误判成稀疏复合轨迹。
-    # marker 候选继续使用独立的 ring contrast 与 regularity 证据；连续
-    # 轨迹的质量项只对普通曲线生效。
-    continuous_penalty = 0.0
-    continuous_completeness_bonus = 0.0
-    if not marker_candidate:
-        for name, (direction, limit, weight) in (
-            _EVIDENCE_CONTINUOUS_QUALITY_LIMITS.items()
-        ):
-            raw_value = features.get(name)
-            if raw_value is None:
-                # 兼容只携带旧特征的诊断结构；完整融合候选总会包含这些键。
-                continue
-            try:
-                value = float(raw_value)
-            except (TypeError, ValueError):
-                continue
-            if not np.isfinite(value):
-                continue
-            value = float(np.clip(value, 0.0, 1.0))
-            violation = (
-                max(0.0, limit - value)
-                if direction == "min"
-                else max(0.0, value - limit)
-            )
-            continuous_penalty += weight * violation
-        completeness_values: list[float] = []
-        for name, (floor, full) in (
-            _EVIDENCE_CONTINUOUS_COMPLETENESS_RAMPS.items()
-        ):
-            raw_value = features.get(name)
-            if raw_value is None:
-                completeness_values = []
-                break
-            try:
-                value = float(raw_value)
-            except (TypeError, ValueError):
-                completeness_values = []
-                break
-            if not np.isfinite(value):
-                completeness_values = []
-                break
-            span = max(1.0e-6, float(full) - float(floor))
-            completeness_values.append(
-                float(np.clip((value - float(floor)) / span, 0.0, 1.0))
-            )
-        if len(completeness_values) == len(
-            _EVIDENCE_CONTINUOUS_COMPLETENESS_RAMPS
-        ):
-            continuous_completeness_bonus = (
-                float(_EVIDENCE_CONTINUOUS_COMPLETENESS_BONUS)
-                * min(completeness_values)
-            )
-    base_score = (
-        weights["support1"] * float(features.get("support1") or 0.0)
-        + weights["support2"] * float(features.get("support2") or 0.0)
-        + weights["span"] * float(features.get("span") or 0.0)
-        + weights["xcov"] * float(features.get("xcov") or 0.0)
-        + weights["cnt"] * float(features.get("cnt") or 0.0)
-        + weights.get("marker", 0.0) * marker_strength * marker_contrast
-        - weights["text"] * float(features.get("text") or 0.0)
-        - weights["legend"] * float(features.get("legend") or 0.0)
-        - weights["outside"] * float(features.get("outside") or 0.0)
-        - weights["border"] * float(features.get("border") or 0.0)
-        - weights["gap"] * float(features.get("gap") or 0.0)
-        - weights["jump"] * float(features.get("jump") or 0.0)
-    )
-    return base_score - continuous_penalty + continuous_completeness_bonus
 
 
 def _select_evidence_candidates(
@@ -15931,58 +14912,23 @@ def _select_evidence_candidates(
     ``duplicate_matrix`` 把“同迹判定”从固定前景 IoU 扩展到空间+颜色联合
     证据，确保近邻但异色的真实曲线不会被错误去重。
     """
-    if expected_count < 1 or not candidates:
-        return [], 0.0
-    remaining = list(pool) if pool is not None else list(range(len(candidates)))
-    if not remaining:
-        return [], 0.0
-    raw_scores: dict[int, float] = {}
-    for index in remaining:
-        raw_scores[index] = (
-            float(score_values[index])
-            if score_values is not None and index < len(score_values)
-            else _evidence_candidate_score(candidates[index]["features"])
-        )
-    selected: list[int] = []
-    total = 0.0
-    for _ in range(min(int(expected_count), len(remaining))):
-        best_index: int | None = None
-        best_value = -1e9
-        best_new_coverage = 0.0
-        for index in remaining:
-            max_iou = max(
-                (float(foreground_iou[index, chosen]) for chosen in selected),
-                default=0.0,
-            )
-            covered_fraction = max(
-                (float(overlap[index, chosen]) for chosen in selected),
-                default=0.0,
-            )
-            new_coverage = max(0.0, 1.0 - covered_fraction)
-            candidate_score = raw_scores[index]
-            value = candidate_score + float(coverage_weight) * new_coverage
-            duplicate = False
-            if selected:
-                if duplicate_matrix is not None:
-                    duplicate = any(
-                        bool(duplicate_matrix[index, chosen])
-                        for chosen in selected
-                    )
-                else:
-                    duplicate = max_iou >= _EVIDENCE_FUSION_DEDUP_IOU
-            if duplicate:
-                value -= 1.0 + max_iou
-            if value > best_value:
-                best_value = value
-                best_index = index
-                best_new_coverage = new_coverage
-        if best_index is None:
-            break
-        selected.append(best_index)
-        remaining.remove(best_index)
-        chosen_score = raw_scores[best_index]
-        total += chosen_score + float(coverage_weight) * best_new_coverage
-    return selected, (total / len(selected) if selected else 0.0)
+    result = select_evidence_candidates(
+        candidates,
+        overlap,
+        foreground_iou,
+        expected_count,
+        score_fn=_evidence_candidate_score,
+        policy=ArbitrationPolicy(
+            alpha=_EVIDENCE_FUSION_ALPHA,
+            min_score_gain=_EVIDENCE_FUSION_MIN_SCORE_GAIN,
+            dedup_iou=_EVIDENCE_FUSION_DEDUP_IOU,
+        ),
+        pool=pool,
+        score_values=score_values,
+        duplicate_matrix=duplicate_matrix,
+        coverage_weight=coverage_weight,
+    )
+    return result.as_tuple()
 
 
 def _should_replace_baseline_with_fusion(
@@ -16000,13 +14946,13 @@ def _should_replace_baseline_with_fusion(
     至少一条额外候选入选且综合证据增益达到通用余量，才允许替换。这里的
     ``expected_count`` 是独立曲线计数契约，不依赖文件名或固定坐标。
     """
-    if int(baseline_count) < int(expected_count):
-        return True
-    if not extra_selected:
-        return False
-    return (
-        float(fused_score) - float(baseline_score)
-        >= float(_EVIDENCE_FUSION_MIN_SCORE_GAIN)
+    return should_replace_baseline_with_fusion(
+        baseline_count=baseline_count,
+        expected_count=expected_count,
+        extra_selected=extra_selected,
+        fused_score=fused_score,
+        baseline_score=baseline_score,
+        min_score_gain=_EVIDENCE_FUSION_MIN_SCORE_GAIN,
     )
 
 
@@ -16022,29 +14968,17 @@ def _empty_evidence_fusion_report(
     ranker_reason: str | None = None,
 ) -> dict[str, Any]:
     """生成紧凑、可审计的候选融合报告。"""
-    return {
-        "enabled": True,
-        "applied": False,
-        "reason": reason,
-        "coordinate_space": "pixel",
-        "expected_count": int(expected_count),
-        "baseline_count": int(baseline_count),
-        "extra_counts": dict(extra_counts or {}),
-        "candidate_count": 0,
-        "selected_origins": [],
-        "baseline_score": None,
-        "fused_score": None,
-        "score_delta": None,
-        "min_score_gain": round(float(_EVIDENCE_FUSION_MIN_SCORE_GAIN), 6),
-        "selected_score_mean": None,
-        "selected_score_min": None,
-        "selected_score_max": None,
-        "changes": 0,
-        "ranker_requested": bool(ranker_requested),
-        "ranker_used": bool(ranker_used),
-        "ranker_version": ranker_version,
-        "ranker_reason": ranker_reason,
-    }
+    return empty_evidence_fusion_report(
+        expected_count=expected_count,
+        reason=reason,
+        min_score_gain=_EVIDENCE_FUSION_MIN_SCORE_GAIN,
+        baseline_count=baseline_count,
+        extra_counts=extra_counts,
+        ranker_requested=ranker_requested,
+        ranker_used=ranker_used,
+        ranker_version=ranker_version,
+        ranker_reason=ranker_reason,
+    )
 
 
 def _canonicalize_fused_curve_spaces(
@@ -17359,6 +16293,7 @@ def _try_lite_extraction(
             int(pre_image.shape[0]) if pre_image is not None else 500
         ),
         image=pre_image,
+        plot_area=plot_area,
     )
     # ##20261217 qing.zhou [PROJECT-ONLY] [BUGFIX]
     # lite 快路径必须服从独立曲线数 K。旧实现会在曲线数不等时仍直接
@@ -17828,6 +16763,7 @@ def _fuse_baseline_with_lite_candidates(
                 figure_kind=str(bundle.get("pre_kind") or ""),
                 image_height=image_height,
                 image=pre_image,
+                plot_area=bundle["plot_area"],
             )
             if len(filtered) == int(cached_count):
                 fused = filtered
@@ -18598,6 +17534,7 @@ def _degrade(params: dict, reason: str, cfg: dict[str, Any], attempts: int,
                     params["image_path"],
                     cv2.IMREAD_COLOR,
                 ),
+                plot_area=plot_area,
             )
             # ##20261219 qing.zhou [PROJECT-ONLY] [GENERALIZABLE]
             # Plottracer 基线可与 lite 的离散 marker 候选融合。最终 method/
@@ -18973,10 +17910,9 @@ def _degrade(params: dict, reason: str, cfg: dict[str, Any], attempts: int,
             # trained-foreground 独立返回分支此前绕过通用碎片/重复去重，
             # 导致前景模型把一条谱线拆成两条近同一轨迹时仍直接输出。
             # 与 Plottracer 路径保持同一质量契约：融合后执行同一过滤器。
-            foreground_pre_image = (
-                reused_lite_bundle.get("pre_image")
-                if isinstance(reused_lite_bundle, dict)
-                else None
+            foreground_pre_image = _foreground_filter_pre_image(
+                reused_lite_bundle,
+                image_path=params["image_path"],
             )
             foreground_image_height = (
                 int(foreground_pre_image.shape[0])
@@ -18999,11 +17935,20 @@ def _degrade(params: dict, reason: str, cfg: dict[str, Any], attempts: int,
                     figure_kind=foreground_figure_kind,
                     image_height=foreground_image_height,
                     image=foreground_pre_image,
+                    plot_area=(
+                        reused_lite_bundle.get("plot_area")
+                        if isinstance(reused_lite_bundle, dict)
+                        else trained.get("metadata", {}).get("plot_area")
+                    ),
                 )
             )
+            applied_foreground_filter_rejected: list[dict[str, Any]] = []
             if filtered_foreground_curves:
                 curves = filtered_foreground_curves
                 if foreground_filter_rejected:
+                    applied_foreground_filter_rejected = (
+                        foreground_filter_rejected
+                    )
                     evidence_fusion = {
                         **evidence_fusion,
                         "foreground_filter_rejected": len(
@@ -19029,6 +17974,12 @@ def _degrade(params: dict, reason: str, cfg: dict[str, Any], attempts: int,
                 "separation_route": trained["metadata"].get("separation_route"),
                 "engine": "matcurvs_trained_foreground",
                 "evidence_fusion": evidence_fusion,
+                "curve_fragment_filter": {
+                    "rejected_count": len(
+                        applied_foreground_filter_rejected
+                    ),
+                    "rejected": applied_foreground_filter_rejected,
+                },
                 "method": "local_foreground_checkpoint+axis_yolo_ocr_calibration",
                 "method_components": [
                     "local_trained_foreground_separation",
@@ -19465,9 +18416,21 @@ def _axis_reliable(
         )
     except (TypeError, ValueError):
         residual_ok = False
+    robust = diagnostics.get("robust_tick_filter")
+    two_tick_endpoint_certified = bool(
+        isinstance(robust, dict)
+        and robust.get("two_tick_endpoint_certified") is True
+        and robust.get("reason") == "two_tick_endpoint_linear_certified"
+        and int(robust.get("selected_tick_count") or 0) == 2
+        and mapping.get("kind") == "linear"
+    )
+    tick_count_ok = bool(
+        int(quality.get("tick_count") or 0) >= 3
+        or two_tick_endpoint_certified
+    )
     return bool(
         quality.get("calibrated")
-        and int(quality.get("tick_count") or 0) >= 3
+        and tick_count_ok
         and float(quality.get("confidence") or 0.0) >= 0.60
         and residual_ok
         and not bool(diagnostics.get("synthetic_ticks_used"))

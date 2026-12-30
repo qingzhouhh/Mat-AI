@@ -1,0 +1,1220 @@
+{
+  "arms": [
+    {
+      "arm_id": "bm25_only_coarse30",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": null,
+      "metadata_filters": {},
+      "rank_constant": null,
+      "rerank_max_length": null,
+      "rerank_n": null,
+      "retriever": "bm25",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 0,
+        "evidence_hit_rate_at_1": 0.833333,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.238967,
+          "mean": 0.117654,
+          "p50": 0.097917,
+          "p95": 0.202713
+        },
+        "mrr_at_1": 0.833333,
+        "mrr_at_10": 0.833333,
+        "mrr_at_3": 0.833333,
+        "mrr_at_5": 0.833333,
+        "ndcg_at_1": 0.833333,
+        "ndcg_at_10": 0.716958,
+        "ndcg_at_3": 0.764433,
+        "ndcg_at_5": 0.737325,
+        "query_count": 12,
+        "recall_at_1": 0.137946,
+        "recall_at_10": 0.664583,
+        "recall_at_3": 0.387798,
+        "recall_at_5": 0.560119,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "dense_only_coarse30",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": null,
+      "metadata_filters": {},
+      "rank_constant": null,
+      "rerank_max_length": null,
+      "rerank_n": null,
+      "retriever": "dense",
+      "summary": {
+        "citation_accuracy": 0.0,
+        "citation_total_count": 0,
+        "citation_valid_count": 0,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.0,
+        "evidence_hit_rate_at_10": 0.0,
+        "evidence_hit_rate_at_3": 0.0,
+        "evidence_hit_rate_at_5": 0.0,
+        "latency_seconds": {
+          "max": 6e-06,
+          "mean": 2e-06,
+          "p50": 2e-06,
+          "p95": 5e-06
+        },
+        "mrr_at_1": 0.0,
+        "mrr_at_10": 0.0,
+        "mrr_at_3": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_1": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_3": 0.0,
+        "ndcg_at_5": 0.0,
+        "query_count": 12,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_equal_coarse10",
+      "coarse_k": 10,
+      "dedup": "none",
+      "fusion_weights": {
+        "bm25": 0.5,
+        "dense": 0.5
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": null,
+      "rerank_n": null,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.833333,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.318354,
+          "mean": 0.13043,
+          "p50": 0.099294,
+          "p95": 0.274856
+        },
+        "mrr_at_1": 0.833333,
+        "mrr_at_10": 0.833333,
+        "mrr_at_3": 0.833333,
+        "mrr_at_5": 0.833333,
+        "ndcg_at_1": 0.833333,
+        "ndcg_at_10": 0.716958,
+        "ndcg_at_3": 0.764433,
+        "ndcg_at_5": 0.737325,
+        "query_count": 12,
+        "recall_at_1": 0.137946,
+        "recall_at_10": 0.664583,
+        "recall_at_3": 0.387798,
+        "recall_at_5": 0.560119,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_equal_coarse30",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": {
+        "bm25": 0.5,
+        "dense": 0.5
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": null,
+      "rerank_n": null,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.833333,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.2364,
+          "mean": 0.119206,
+          "p50": 0.100163,
+          "p95": 0.20374
+        },
+        "mrr_at_1": 0.833333,
+        "mrr_at_10": 0.833333,
+        "mrr_at_3": 0.833333,
+        "mrr_at_5": 0.833333,
+        "ndcg_at_1": 0.833333,
+        "ndcg_at_10": 0.716958,
+        "ndcg_at_3": 0.764433,
+        "ndcg_at_5": 0.737325,
+        "query_count": 12,
+        "recall_at_1": 0.137946,
+        "recall_at_10": 0.664583,
+        "recall_at_3": 0.387798,
+        "recall_at_5": 0.560119,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_bm25_heavy_coarse30",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": {
+        "bm25": 0.7,
+        "dense": 0.3
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": null,
+      "rerank_n": null,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.833333,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.326876,
+          "mean": 0.119805,
+          "p50": 0.09694,
+          "p95": 0.237825
+        },
+        "mrr_at_1": 0.833333,
+        "mrr_at_10": 0.833333,
+        "mrr_at_3": 0.833333,
+        "mrr_at_5": 0.833333,
+        "ndcg_at_1": 0.833333,
+        "ndcg_at_10": 0.716958,
+        "ndcg_at_3": 0.764433,
+        "ndcg_at_5": 0.737325,
+        "query_count": 12,
+        "recall_at_1": 0.137946,
+        "recall_at_10": 0.664583,
+        "recall_at_3": 0.387798,
+        "recall_at_5": 0.560119,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_coarse30",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": null,
+      "rerank_n": null,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.833333,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.17594,
+          "mean": 0.107338,
+          "p50": 0.096551,
+          "p95": 0.167211
+        },
+        "mrr_at_1": 0.833333,
+        "mrr_at_10": 0.833333,
+        "mrr_at_3": 0.833333,
+        "mrr_at_5": 0.833333,
+        "ndcg_at_1": 0.833333,
+        "ndcg_at_10": 0.716958,
+        "ndcg_at_3": 0.764433,
+        "ndcg_at_5": 0.737325,
+        "query_count": 12,
+        "recall_at_1": 0.137946,
+        "recall_at_10": 0.664583,
+        "recall_at_3": 0.387798,
+        "recall_at_5": 0.560119,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_equal_rerank512_n20",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": {
+        "bm25": 0.5,
+        "dense": 0.5
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 512,
+      "rerank_n": 20,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.367045,
+          "mean": 0.245971,
+          "p50": 0.224977,
+          "p95": 0.337505
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.725733,
+        "ndcg_at_3": 0.75512,
+        "ndcg_at_5": 0.752462,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.673958,
+        "recall_at_3": 0.400298,
+        "recall_at_5": 0.58373,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n20",
+      "coarse_k": 30,
+      "dedup": "none",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 512,
+      "rerank_n": 20,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.451197,
+          "mean": 0.2557,
+          "p50": 0.222706,
+          "p95": 0.407083
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.725733,
+        "ndcg_at_3": 0.75512,
+        "ndcg_at_5": 0.752462,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.673958,
+        "recall_at_3": 0.400298,
+        "recall_at_5": 0.58373,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_equal_rerank512_n20_dedup",
+      "coarse_k": 30,
+      "dedup": "exact_text",
+      "fusion_weights": {
+        "bm25": 0.5,
+        "dense": 0.5
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 512,
+      "rerank_n": 20,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.373087,
+          "mean": 0.246375,
+          "p50": 0.222201,
+          "p95": 0.340251
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.730241,
+        "ndcg_at_3": 0.75512,
+        "ndcg_at_5": 0.764634,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.673958,
+        "recall_at_3": 0.400298,
+        "recall_at_5": 0.595635,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n20_dedup",
+      "coarse_k": 30,
+      "dedup": "exact_text",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 512,
+      "rerank_n": 20,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.400503,
+          "mean": 0.247144,
+          "p50": 0.224073,
+          "p95": 0.350979
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.730241,
+        "ndcg_at_3": 0.75512,
+        "ndcg_at_5": 0.764634,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.673958,
+        "recall_at_3": 0.400298,
+        "recall_at_5": 0.595635,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank256_n20_dedup",
+      "coarse_k": 30,
+      "dedup": "exact_text",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 256,
+      "rerank_n": 20,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.315541,
+          "mean": 0.191133,
+          "p50": 0.170552,
+          "p95": 0.280318
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.714761,
+        "ndcg_at_3": 0.774674,
+        "ndcg_at_5": 0.75566,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.658333,
+        "recall_at_3": 0.405506,
+        "recall_at_5": 0.590427,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank768_n20_dedup",
+      "coarse_k": 30,
+      "dedup": "exact_text",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 768,
+      "rerank_n": 20,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.524592,
+          "mean": 0.253235,
+          "p50": 0.22447,
+          "p95": 0.402634
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.732316,
+        "ndcg_at_3": 0.774674,
+        "ndcg_at_5": 0.767832,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.673958,
+        "recall_at_3": 0.404464,
+        "recall_at_5": 0.595635,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n10_dedup",
+      "coarse_k": 30,
+      "dedup": "exact_text",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 512,
+      "rerank_n": 10,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.833333,
+        "evidence_hit_rate_at_3": 0.833333,
+        "evidence_hit_rate_at_5": 0.833333,
+        "latency_seconds": {
+          "max": 0.389033,
+          "mean": 0.178048,
+          "p50": 0.158855,
+          "p95": 0.302438
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.791667,
+        "mrr_at_3": 0.791667,
+        "mrr_at_5": 0.791667,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.718436,
+        "ndcg_at_3": 0.75512,
+        "ndcg_at_5": 0.7537,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.664583,
+        "recall_at_3": 0.400298,
+        "recall_at_5": 0.591468,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n30_dedup",
+      "coarse_k": 40,
+      "dedup": "exact_text",
+      "fusion_weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "metadata_filters": {},
+      "rank_constant": 60,
+      "rerank_max_length": 512,
+      "rerank_n": 30,
+      "retriever": "hybrid",
+      "summary": {
+        "citation_accuracy": 1.0,
+        "citation_total_count": 120,
+        "citation_valid_count": 120,
+        "degraded_query_count": 12,
+        "evidence_hit_rate_at_1": 0.75,
+        "evidence_hit_rate_at_10": 0.916667,
+        "evidence_hit_rate_at_3": 0.916667,
+        "evidence_hit_rate_at_5": 0.916667,
+        "latency_seconds": {
+          "max": 0.458481,
+          "mean": 0.309978,
+          "p50": 0.290266,
+          "p95": 0.413028
+        },
+        "mrr_at_1": 0.75,
+        "mrr_at_10": 0.833333,
+        "mrr_at_3": 0.833333,
+        "mrr_at_5": 0.833333,
+        "ndcg_at_1": 0.75,
+        "ndcg_at_10": 0.735063,
+        "ndcg_at_3": 0.779794,
+        "ndcg_at_5": 0.782466,
+        "query_count": 12,
+        "recall_at_1": 0.13378,
+        "recall_at_10": 0.677431,
+        "recall_at_3": 0.414187,
+        "recall_at_5": 0.609524,
+        "unsupported_claim_rate": null,
+        "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+      }
+    }
+  ],
+  "boundary": {
+    "chunk_rebuild_executed": false,
+    "dependency_install_executed": false,
+    "external_download_executed": false,
+    "g7_ready": false,
+    "git_write_operations": false,
+    "historical_reports_overwritten": false,
+    "historical_round2_holdout_reused": false,
+    "historical_stage4_holdout_reused": false,
+    "human_gold_claimed": false,
+    "independent_relevance_gold_available": false,
+    "model_promotion_allowed": false,
+    "model_weights_modified": false,
+    "production_configuration_modified": false,
+    "production_retrieval_modified": false,
+    "production_service_modified": false,
+    "release_ready": false,
+    "scientific_validation_complete": false,
+    "service_started_or_stopped": false,
+    "training_executed": false,
+    "wp10_8_started": false
+  },
+  "candidate_decision": {
+    "candidate_arm_id": "hybrid_dense_heavy_rerank512_n20_dedup",
+    "candidate_status": "degraded_run_no_candidate_selected",
+    "comparison_baseline_arm_id": "hybrid_equal_rerank512_n20",
+    "gate": {
+      "baseline_p95_seconds": 0.337505,
+      "candidate_p95_seconds": 0.350979,
+      "checks": {
+        "citation_accuracy_gate": true,
+        "evidence_hit_rate_not_below_baseline": true,
+        "mrr_not_below_baseline": true,
+        "ndcg_not_below_baseline": true,
+        "no_query_degradation": false,
+        "p95_latency_budget": true,
+        "p95_latency_not_above_baseline_ratio": true
+      },
+      "p95_latency_ratio": 1.039922,
+      "passed": false,
+      "ratios": {
+        "evidence_hit_rate": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.016176
+      }
+    },
+    "model_promotion_allowed": false,
+    "selected_candidate_id": null
+  },
+  "content_digest": "dae2378a780eaafe161cee4b342a7b087f22f2da378841a1704e45bfc798eb50",
+  "controlled_reference": {
+    "human_gold": false,
+    "out_of_corpus_control": {
+      "expected_behavior": "no_confirmed_evidence_or_explicit_needs_review",
+      "query": "不存在材料 XZQ-2099 的原位超导合成与结构解析",
+      "query_id": "negative_control"
+    },
+    "queries": [
+      {
+        "dense_target_coverage": 1.0,
+        "query": "electrocatalyst descriptors for energy storage applications",
+        "query_id": "q01",
+        "relevant_evidence_group_count": 6,
+        "target_chunk_count": 6,
+        "target_title": "Adsorption-energy-based activity descriptors for electrocatalysts in energy storage applications"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "hydrogen evolution catalyst descriptor Mo W dichalcogenides",
+        "query_id": "q02",
+        "relevant_evidence_group_count": 3,
+        "target_chunk_count": 3,
+        "target_title": "Bond Electronegativity as Hydrogen Evolution Reaction Catalyst Descriptor for Transition Metal (TM = Mo, W) Dichalcogenides"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "Li-ion battery structure property high-throughput calculations",
+        "query_id": "q03",
+        "relevant_evidence_group_count": 6,
+        "target_chunk_count": 6,
+        "target_title": "Quantitative description on structure property relationships of Li-ion battery materials for high-throughput computations"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "surface acidity oxygen evolution Li-O2 battery catalyst descriptor",
+        "query_id": "q04",
+        "relevant_evidence_group_count": 5,
+        "target_chunk_count": 5,
+        "target_title": "Surface Acidity as Descriptor of Catalytic Activity for Oxygen Evolution Reaction in Li–O₂ Battery"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "机器学习原子间势 跨尺度 材料模拟",
+        "query_id": "q05",
+        "relevant_evidence_group_count": 6,
+        "target_chunk_count": 6,
+        "target_title": "Recent advances in machine learning interatomic potentials for cross-scale computational simulation of materials"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "nitrogen reduction atomic catalyst effective descriptor",
+        "query_id": "q06",
+        "relevant_evidence_group_count": 7,
+        "target_chunk_count": 10,
+        "target_title": "Effective Descriptor for Nitrogen Reduction on Atomic Catalysts"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "surface electronegativity oxygen evolution Li-O2 battery catalyst",
+        "query_id": "q07",
+        "relevant_evidence_group_count": 4,
+        "target_chunk_count": 4,
+        "target_title": "Surface Electronegativity as an Activity Descriptor to Screen Oxygen Evolution Reaction Catalysts of Li–O2 Battery"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "statistical AI multielement catalyst screening",
+        "query_id": "q08",
+        "relevant_evidence_group_count": 5,
+        "target_chunk_count": 5,
+        "target_title": "Statistical AI Enables Precise Screening of Multielement Catalysts"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "magnetron sputtering high indium nitride optical thin film",
+        "query_id": "q09",
+        "relevant_evidence_group_count": 16,
+        "target_chunk_count": 16,
+        "target_title": "射频磁控溅射制备高In组分Al_...-x)In_xN薄膜及其光学性能"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "manganese yttrium aluminum garnet luminescence range",
+        "query_id": "q10",
+        "relevant_evidence_group_count": 8,
+        "target_chunk_count": 8,
+        "target_title": "Mn离子对掺铈钇铝石榴石发光区范围的影响"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "cerium catalyst oxygen vacancy characterization review",
+        "query_id": "q11",
+        "relevant_evidence_group_count": 20,
+        "target_chunk_count": 20,
+        "target_title": "稀土铈基催化材料氧空位的表征方法综述"
+      },
+      {
+        "dense_target_coverage": 1.0,
+        "query": "石榴石荧光材料 过渡金属离子 晶格调控",
+        "query_id": "q12",
+        "relevant_evidence_group_count": 12,
+        "target_chunk_count": 12,
+        "target_title": "过渡金属离子掺杂石榴石基荧光材料的晶格调控、光谱特性及应用"
+      }
+    ],
+    "query_count": 12,
+    "reference_kind": "controlled_corpus_derived_title_reference_not_human_gold"
+  },
+  "controls": {
+    "rows": [
+      {
+        "control_id": "year_min_journal_retains_target",
+        "control_type": "metadata_filter",
+        "corpus_match_count": 61,
+        "errors": [],
+        "expected_target_retained": true,
+        "filters": {
+          "has_doi": true,
+          "journal_contains": "学报",
+          "year_min": 2021
+        },
+        "nonmatching_metadata_leak_count": 0,
+        "passed": true,
+        "query_id": "q09",
+        "target_retained": true
+      },
+      {
+        "control_id": "year_max_retains_target",
+        "control_type": "metadata_filter",
+        "corpus_match_count": 989,
+        "errors": [],
+        "expected_target_retained": true,
+        "filters": {
+          "has_doi": true,
+          "year_max": 2015
+        },
+        "nonmatching_metadata_leak_count": 0,
+        "passed": true,
+        "query_id": "q10",
+        "target_retained": true
+      },
+      {
+        "control_id": "year_min_retains_target",
+        "control_type": "metadata_filter",
+        "corpus_match_count": 4518,
+        "errors": [],
+        "expected_target_retained": true,
+        "filters": {
+          "has_doi": true,
+          "year_min": 2020
+        },
+        "nonmatching_metadata_leak_count": 0,
+        "passed": true,
+        "query_id": "q11",
+        "target_retained": true
+      },
+      {
+        "control_id": "journal_year_retains_target",
+        "control_type": "metadata_filter",
+        "corpus_match_count": 45,
+        "errors": [],
+        "expected_target_retained": true,
+        "filters": {
+          "has_doi": true,
+          "journal_contains": "学报",
+          "year_min": 2022
+        },
+        "nonmatching_metadata_leak_count": 0,
+        "passed": true,
+        "query_id": "q12",
+        "target_retained": true
+      },
+      {
+        "control_id": "missing_metadata_fails_closed",
+        "control_type": "metadata_filter",
+        "corpus_match_count": 145,
+        "errors": [],
+        "expected_target_retained": false,
+        "filters": {
+          "journal_contains": "Advanced Materials"
+        },
+        "nonmatching_metadata_leak_count": 0,
+        "passed": true,
+        "query_id": "q01",
+        "target_retained": false
+      },
+      {
+        "control_id": "citation_tamper_detection",
+        "control_type": "citation_binding",
+        "passed": true,
+        "tampered_citation_rejected": true,
+        "valid_citation_accepted": true
+      },
+      {
+        "control_id": "missing_dense_and_reranker_falls_back_to_bm25",
+        "control_type": "explicit_fallback",
+        "degradation_reasons": [
+          "dense_component_unavailable",
+          "hybrid_fallback_to_bm25",
+          "reranker_unavailable"
+        ],
+        "effective_mode": "degraded_bm25_fallback",
+        "passed": true,
+        "query_id": "q01",
+        "returned_count": 10
+      },
+      {
+        "arm_id": "hybrid_equal_rerank512_n20",
+        "citation_valid_count": 10,
+        "control_id": "negative_control",
+        "control_type": "out_of_corpus",
+        "no_calibrated_abstention_threshold": true,
+        "passed": true,
+        "query": "不存在材料 XZQ-2099 的原位超导合成与结构解析",
+        "returned_count": 10,
+        "supported_claim_allowed": false,
+        "top_score": 0.020293
+      },
+      {
+        "arm_id": "hybrid_dense_heavy_rerank512_n20_dedup",
+        "citation_valid_count": 10,
+        "control_id": "negative_control",
+        "control_type": "out_of_corpus",
+        "no_calibrated_abstention_threshold": true,
+        "passed": true,
+        "query": "不存在材料 XZQ-2099 的原位超导合成与结构解析",
+        "returned_count": 10,
+        "supported_claim_allowed": false,
+        "top_score": 0.020293
+      }
+    ],
+    "summary": {
+      "all_controls_passed": true,
+      "citation_tamper_passed": true,
+      "fallback_passed": true,
+      "metadata_filter_passed": 5,
+      "metadata_filter_total": 5,
+      "out_of_corpus_returned_baseline": 10,
+      "out_of_corpus_returned_candidate": 10
+    }
+  },
+  "core_checks": {
+    "candidate_selected_for_review": false,
+    "controlled_controls_passed": true,
+    "controlled_queries_resolved": true,
+    "dense_alignment_verified": false,
+    "model_bindings_ready": true,
+    "no_external_download": true,
+    "no_production_mutation": true,
+    "pinned_sources_match": true
+  },
+  "dense_alignment": {
+    "errors": [
+      "cosine_below_threshold"
+    ],
+    "evaluated_count": 8,
+    "mean_cosine": null,
+    "minimum_cosine": null,
+    "sample_count": 8,
+    "threshold": 0.995,
+    "verified": false
+  },
+  "generated_at": "2026-12-29T15:01:04+00:00",
+  "index_audit": {
+    "bm25": {
+      "chunk_count": 14877,
+      "chunk_length": {
+        "max": 2398,
+        "median": 1200.0,
+        "min": 22,
+        "p95": 1200.0
+      },
+      "duplicate_chunk_id_count": 0,
+      "metadata_coverage": {
+        "abstract": 3039,
+        "authors": 278,
+        "doi": 7523,
+        "journal": 663,
+        "keywords": 3418,
+        "page": 0,
+        "section": 0,
+        "source_document": 8689,
+        "title": 14877,
+        "year": 7760
+      },
+      "unique_chunk_id_count": 14877,
+      "unique_evidence_group_count": 14760,
+      "unique_source_count": 259,
+      "unique_title_count": 258
+    },
+    "comparison": {
+      "bm25_minus_dense_count": 5,
+      "chunk_id_sets_equal": false,
+      "extra_dense_chunk_ids": [],
+      "extra_dense_count": 0,
+      "id_set_complete": false,
+      "index_consistency_verified": false,
+      "missing_dense_chunk_ids": [
+        14872,
+        14873,
+        14874,
+        14875,
+        14876
+      ],
+      "missing_dense_count": 5
+    },
+    "dense": {
+      "chunk_count": 14872,
+      "dimension": 1024,
+      "duplicate_chunk_id_count": 0,
+      "metadata_keys": [
+        "chunk_ids",
+        "count",
+        "dimension",
+        "max_chars",
+        "metric",
+        "model",
+        "sources"
+      ],
+      "metadata_model_digest_present": false,
+      "metadata_model_matches_configured_model": true,
+      "metric": "cosine",
+      "unique_chunk_id_count": 14872
+    },
+    "duplicates": {
+      "cross_source_duplicate_group_count": 97,
+      "examples": [
+        {
+          "chunk_ids": [
+            14558,
+            14617
+          ],
+          "evidence_group_id": "ev_12de08d45e776f7e",
+          "row_count": 2,
+          "source_count": 1,
+          "source_labels": [
+            "science-materials-corpus.md",
+            "science-materials-corpus.md"
+          ]
+        },
+        {
+          "chunk_ids": [
+            14569,
+            14636
+          ],
+          "evidence_group_id": "ev_b8b2d64d2f054a38",
+          "row_count": 2,
+          "source_count": 1,
+          "source_labels": [
+            "science-materials-corpus.md",
+            "science-materials-corpus.md"
+          ]
+        },
+        {
+          "chunk_ids": [
+            14582,
+            14644
+          ],
+          "evidence_group_id": "ev_a45f96ee3eba258b",
+          "row_count": 2,
+          "source_count": 1,
+          "source_labels": [
+            "science-materials-corpus.md",
+            "science-materials-corpus.md"
+          ]
+        },
+        {
+          "chunk_ids": [
+            14583,
+            14647
+          ],
+          "evidence_group_id": "ev_1b9b7b5b517b4b7a",
+          "row_count": 2,
+          "source_count": 1,
+          "source_labels": [
+            "science-materials-corpus.md",
+            "science-materials-corpus.md"
+          ]
+        },
+        {
+          "chunk_ids": [
+            14601,
+            14667
+          ],
+          "evidence_group_id": "ev_c96c904b679ca73b",
+          "row_count": 2,
+          "source_count": 1,
+          "source_labels": [
+            "science-materials-corpus.md",
+            "science-materials-corpus.md"
+          ]
+        }
+      ],
+      "extra_duplicate_rows": 117,
+      "normalized_text_duplicate_group_count": 117,
+      "rows_in_duplicate_groups": 234,
+      "same_source_duplicate_group_count": 20
+    },
+    "schema_version": "mat-ai/wp10.7-index-audit/v1"
+  },
+  "metric_boundaries": {
+    "chunk_rebuild_executed": false,
+    "index_consistency_verified": false,
+    "production_service_latency_measured": false,
+    "unsupported_claim_rate": null,
+    "unsupported_claim_rate_status": "not_evaluable_retrieval_only"
+  },
+  "model_binding_audit": {
+    "all_required_assets_ready": true,
+    "assets": [
+      {
+        "asset_id": "rag-qwen3-embedding-0-6b",
+        "binding_ok": true,
+        "expected_bytes": 1191586416,
+        "expected_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "hash_matches": true,
+        "key": "embedding",
+        "license_spdx": "Apache-2.0",
+        "manifest_repository": "Qwen/Qwen3-Embedding-0.6B",
+        "manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "ready": true,
+        "size_matches": true,
+        "weight_bytes": 1191586416,
+        "weight_exists": true,
+        "weight_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      },
+      {
+        "asset_id": "rag-bge-reranker-v2-m3",
+        "binding_ok": true,
+        "expected_bytes": 2271071852,
+        "expected_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+        "hash_matches": true,
+        "key": "reranker",
+        "license_spdx": "Apache-2.0",
+        "manifest_repository": "BAAI/bge-reranker-v2-m3",
+        "manifest_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "ready": true,
+        "size_matches": true,
+        "weight_bytes": 2271071852,
+        "weight_exists": true,
+        "weight_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+      }
+    ],
+    "schema_version": "mat-ai/wp10.7-model-binding-audit/v1"
+  },
+  "runtime": {
+    "degradation_reasons": [
+      "dense_index_alignment_failed"
+    ],
+    "execution_mode": "real_local_model_inference",
+    "model_load_seconds": 6.279928,
+    "real_model_inference_executed": false,
+    "warmup": {
+      "embedding": false,
+      "reranker": true
+    },
+    "warmup_executed": true,
+    "warmup_seconds": 0.168716
+  },
+  "schema_version": "mat-ai/wp10.7-rag-retrieval/v1",
+  "scope": {
+    "controlled_reference_kind": "controlled_corpus_derived_title_reference_not_human_gold",
+    "evaluation_unit": "query",
+    "human_gold_available": false,
+    "not_evaluated_in_this_stage": [
+      "live_mcp_http_or_tunnel_latency",
+      "production_result_cache",
+      "index_rebuild_with_alternate_chunking",
+      "independent_human_relevance_labels",
+      "generated_claim_support_and_unsupported_claim_rate",
+      "llm_answer_generation"
+    ]
+  },
+  "sources": [
+    {
+      "path": "agent/retriever.py",
+      "role": "pinned_source",
+      "sha256": "07664257003c004833274e5747d22bfac62a817776d40c930776553e8881bd84"
+    },
+    {
+      "path": "agent/semantic_retrieval.py",
+      "role": "pinned_source",
+      "sha256": "9b3e6882933acf9525e67630730f7b2bb5c65741cd5bac4e1b1ee852db28236c"
+    },
+    {
+      "path": "config.json",
+      "role": "pinned_source",
+      "sha256": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4"
+    },
+    {
+      "path": "data/index.json",
+      "role": "pinned_source",
+      "sha256": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca"
+    },
+    {
+      "path": "data/semantic_index_qwen3_0.6b/embeddings.npy",
+      "role": "pinned_source",
+      "sha256": "8352620b871ca753bf77640e857457e18b85bc9caeb639e1e5c57903bf5a4b37"
+    },
+    {
+      "path": "data/semantic_index_qwen3_0.6b/metadata.json",
+      "role": "pinned_source",
+      "sha256": "b8ca27e20ed46f5980988a836f11bc934f2409418888831171c7823c0d5abc6b"
+    },
+    {
+      "path": "deploy/model_assets.manifest.json",
+      "role": "pinned_source",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "path": "docs/audit/wp10_2_optimization_priority_20261229T122322Z/WP10_2_OPTIMIZATION_PRIORITY.json",
+      "role": "historical_context_reference",
+      "sha256": "a6e8f74e22e2abbe3c7ff1f1e00cda2cc631c4d7179663f855b4a8be02e88a62"
+    },
+    {
+      "path": "docs/audit/wp10_6_axis_calibration_20261229T143916Z/WP10_6_ACCEPTANCE.json",
+      "role": "historical_context_reference",
+      "sha256": "1781d93acd454d747912e835ec8d0220d24be609fa427b3007b9bfb8988bbbc3"
+    },
+    {
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json",
+      "role": "historical_context_reference",
+      "sha256": "ad7f76eba3e99b8b647619405575815d91738dd181362489f580f97e80577e07"
+    },
+    {
+      "path": "mat-ai-change-codex-wp8-wp12.md",
+      "role": "historical_context_reference",
+      "sha256": "9b1156620d25c247b31573f87ea41af1720079afda2a9872e90df86c29f0263e"
+    },
+    {
+      "path": "scripts/build_index.py",
+      "role": "pinned_source",
+      "sha256": "3528a86f03af9e13107d5d792e9fc60d1a0cbf3e4204ff28dfa2bad69297bfc8"
+    },
+    {
+      "path": "scripts/build_semantic_index.py",
+      "role": "pinned_source",
+      "sha256": "bd982c0b37059af53fd01a3be75ba291356962888515aeab49ff6adc1468101f"
+    }
+  ],
+  "stage": "WP10.7",
+  "status": "experiment_degraded"
+}

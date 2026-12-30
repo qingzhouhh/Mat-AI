@@ -1,0 +1,36 @@
+{
+  "all_artifacts_present": true,
+  "artifact_count": 3,
+  "artifacts": [
+    {
+      "artifact_id": "WP8-ART-001",
+      "bytes": 4541,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/wp8_baseline.json",
+      "sha256": "c488c2604fc29d25462325f1fa0957ddf65657eda758d041de71b734cb11a27f"
+    },
+    {
+      "artifact_id": "WP8-ART-002",
+      "bytes": 33025,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+      "sha256": "b5991fab7aac836824e6130fae74b0000252264d5d8bc61a1b17d90a4f422b94"
+    },
+    {
+      "artifact_id": "WP8-ART-003",
+      "bytes": 4642,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/WP8.0_RELEASE_CLOSURE_BASELINE.md",
+      "sha256": "07818863b44daed13c8a3a5a7fcad41c363e8f55316b9ba0a1783ac736639a69"
+    }
+  ],
+  "generated_at": "2026-12-29T07:06:06+00:00",
+  "missing_count": 0,
+  "missing_paths": [],
+  "official": false,
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp8-artifact-manifest/v1",
+  "self_reference_note": "The artifact manifest does not include its own SHA-256.",
+  "stage": "WP8.0"
+}

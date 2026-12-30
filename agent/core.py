@@ -22,14 +22,47 @@ from typing import Any, Callable
 
 from .contracts import TaskContext
 from .chart_analyzer import analyze_chart
+from .display_formatting import display_unit, format_display_units
 from .entity_grounding import (
     entity_grounding_for_evidence,
     extract_query_entities,
     focus_snippet,
 )
 from .errors import AgentError
+from .execution.governance import ToolExecutionGovernor
+from .execution.retry_policy import (
+    classify_exception_retryable,
+    decide_retry,
+)
 from .llm_provider import ChatProvider, build_chat_provider
+from .orchestration import (
+    OrchestrationRuntime,
+    build_orchestration_runtime,
+)
 from .response_cache import ResponseCache
+from .routing.direct_answer_policy import (
+    DIRECT_ROUTE_ACRONYM_DEFINITION,
+    DIRECT_ROUTE_CAPABILITY_BOUNDARY,
+    DIRECT_ROUTE_GENERAL_KNOWLEDGE,
+    DIRECT_ROUTE_LITERATURE,
+    DIRECT_ROUTE_MATERIAL_ENTITY_PRIOR,
+    FRESHNESS_SYSTEM_APPENDIX,
+    GENERAL_KNOWLEDGE_DIRECT_APPENDIX,
+    GENERAL_KNOWLEDGE_SYSTEM_APPENDIX,
+    MATERIAL_ACRONYM_DIRECT_APPENDIX,
+    MATERIAL_ALIAS_EXPLANATION_APPENDIX,
+    compact_entity_text as _compact_entity_text,
+    current_request_text,
+    is_direct_literature_question,
+    is_material_acronym_definition,
+    is_person_team_overview,
+    literature_query_for,
+    load_material_entity_priors as _load_material_entity_priors,
+    match_material_entity_prior as _match_material_entity_prior,
+    plan_direct_answer,
+    requires_freshness_check,
+    wants_knowledge_expansion,
+)
 from .spectrum_intent import (
     attachment_analysis_requested,
     has_illustrative_spectrum_cue,
@@ -37,9 +70,9 @@ from .spectrum_intent import (
 )
 from .tool_contracts import (
     ToolCallPolicy,
+    callable_input_schema,
     hash_tool_input,
     hash_tool_output,
-    normalize_tool_result,
 )
 from .trace_store import ToolTraceStore
 
@@ -124,60 +157,6 @@ def _resolve_temperature_profiles(agent_cfg: dict[str, Any]) -> dict[str, float]
         if 0.0 <= numeric <= 2.0:
             resolved[str(stage)] = numeric
     return resolved
-
-
-_ENTITY_PRIORS_CACHE: tuple[str, float, list[dict[str, Any]]] | None = None
-
-
-def _load_material_entity_priors() -> list[dict[str, Any]]:
-    """读取项目内置的材料实体先验表；文件变化时自动刷新缓存。"""
-    global _ENTITY_PRIORS_CACHE
-    runtime_path = ROOT / "data/literature/materials-entity-priors.json"
-    bundled_path = ROOT / "agent/resources/literature/materials-entity-priors.json"
-    path = runtime_path if runtime_path.is_file() else bundled_path
-    try:
-        mtime = path.stat().st_mtime
-        cache_key = (str(path), mtime)
-        if _ENTITY_PRIORS_CACHE and _ENTITY_PRIORS_CACHE[:2] == cache_key:
-            return list(_ENTITY_PRIORS_CACHE[2])
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        entities = [
-            item for item in (payload.get("entities") or [])
-            if isinstance(item, dict)
-        ]
-        _ENTITY_PRIORS_CACHE = (str(path), mtime, entities)
-        return list(entities)
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        return []
-
-
-def _compact_entity_text(value: Any) -> str:
-    """实体匹配前去除空白和常见中英文标点，避免全半角差异漏命中。"""
-    return re.sub(
-        r"[\s,，。.;；:：()（）\[\]【】\"'“”‘’]+",
-        "",
-        str(value or "").casefold(),
-    )
-
-
-def _match_material_entity_prior(question: str) -> dict[str, Any] | None:
-    """按最长别名精确匹配实体，不使用语义邻居扩展猜测身份。"""
-    text = _compact_entity_text(question)
-    if not text:
-        return None
-    best: tuple[int, dict[str, Any]] | None = None
-    for entity in _load_material_entity_priors():
-        aliases = list(entity.get("aliases") or [])
-        canonical = entity.get("canonical_name")
-        if canonical:
-            aliases.append(canonical)
-        for alias in aliases:
-            normalized = _compact_entity_text(alias)
-            if not normalized or normalized not in text:
-                continue
-            if best is None or len(normalized) > best[0]:
-                best = (len(normalized), entity)
-    return best[1] if best else None
 
 
 def _truncate_text(value: str, limit: int) -> str:
@@ -347,6 +326,8 @@ PLAN_SYSTEM = (
     "- 询问具体 mp-id 或化学式的带隙、energy above hull、形成能、密度、空间群或晶体体系 → 用 discover_materials（按 material_id 或 formula 查单材料档案）。\n"
     "- 按元素和性质范围筛选或排序材料 → 用 discover_materials；不要把筛选用 search_literature 代替。\n"
     "- 对比多个 mp-id 或多个化学式的性质 → 用 compare_materials；它只做确定性矩阵和性质范围，不编造主观总分。\n"
+    "- 明确要求查询本地 Materials Project、JARVIS/JVASP、Starrydata2、跨库材料数据或本地数据服务时 → 分别使用 query_materials_data、query_jarvis_material、query_starrydata2_curves；不要改走在线 discover_materials、文献检索或通用模型。\n"
+    "- 本地材料数据工具返回 blocked_by_access_policy 或 materials_data_access_blocked 时 → 直接说明共享 Registry 未授权，不得绕过门禁、不得假装查到数据。\n"
     "- 用户上传图片或给出图片路径要求分析 → 用 analyze_image（读取路径）。\n"
     "- 用户要求'提取曲线/导出曲线坐标/生成 curve xlsx/读谱图曲线' → 用 extract_curves。\n"
     "- 用户给出 PDF 并要求总结全文、概括研究内容、提取配方/工艺或有价值图表 → 优先用 process_paper。\n"
@@ -382,63 +363,6 @@ ANSWER_SYSTEM = (
     "示例：二氧化硅由硅和氧组成。[来源: parse_composition]"
 )
 
-FRESHNESS_SYSTEM_APPENDIX = (
-    "\n\n【时效边界，必须遵守】\n"
-    "当前证据只来自本地静态知识库，未连接在线论文、预印本或数据库。"
-    "用户问“最新、近期、今年”时，禁止宣称本地片段就是最新进展。"
-    "回答先明确指出无法完成实时时效核验，再归纳本地资料覆盖的稳定框架、"
-    "方法和体系，最后说明需要在线日期过滤数据库才能确认最新状态。"
-)
-
-GENERAL_KNOWLEDGE_SYSTEM_APPENDIX = (
-    "\n\n【本地证据缺口与通用知识回退，必须遵守】\n"
-    "1. 实体校验表明本地静态文献库未收录查询实体。不要只回复固定拒答话术；"
-    "允许使用你自身的通用知识正面回答，但开头必须明确说明："
-    "“本地文献库未检索到该实体的直接证据，以下为通用知识回答，未经本地文献核验”。\n"
-    "2. 通用知识内容句末标注 [来源: Qwen3-14B 通用知识]；"
-    "禁止标注 [来源: search_literature]、本地文件名或任何伪造引文。\n"
-    "3. 不得把语义相近但未包含该实体的论文或片段归因给该实体。\n"
-    "4. 对个人近况、精确头衔、年份、论文归属等没有把握的信息，使用审慎措辞，"
-    "并建议通过机构主页、论文数据库或在线文献核验；严禁编造。\n"
-)
-
-GENERAL_KNOWLEDGE_DIRECT_APPENDIX = (
-    "\n\n【人物/课题组通用知识直答，必须遵守】\n"
-    "1. 本次没有调用本地文献库，也没有执行在线文献检索。只有在确有合理领域"
-    "候选时，正文第一句先回答材料科技语境下最可能匹配的实体、机构或研究方向；"
-    "不要把“无法确认唯一身份”当作开场拒答，也不要把陌生姓名强行匹配到无关"
-    "材料方向。通用知识边界统一放在正文末尾或来源标注中说明。\n"
-    "2. 中文姓名可能对应多位同名研究者。回答完最可能的材料领域实体后，"
-    "必须补充一句核验边界，例如“若指其他机构的同名学者，需再按机构主页或"
-    "论文数据库确认”。禁止臆测具体院系、导师、任职年份、论文归属、项目编号"
-    "和近况；这些信息没有把握就明确说未核验。\n"
-    "3. 如果确实找不到任何合理的领域候选，必须明确说信息不足，并建议通过"
-    "机构主页、基金项目页或论文数据库确认，不得编造候选或仅凭姓名猜测方向。\n"
-    "4. 通用知识内容统一以 [来源: Qwen3-14B 通用知识] 收尾，并说明未经"
-    "本地文献或在线数据库核验；禁止标注 [来源: search_literature]、本地文件名"
-    "或伪造论文引用。\n"
-)
-
-MATERIAL_ACRONYM_DIRECT_APPENDIX = (
-    "\n\n【材料缩写/术语定义直答，必须遵守】\n"
-    "1. 本次未检索本地文献或在线数据库。先直接回答该缩写最可能的材料或表征含义、"
-    "英文全称和典型适用范围；存在多种含义时并列常见义项并说明需结合上下文。\n"
-    "2. 不得把名称相近的论文片段归因给该缩写，也不得编造文献、作者或具体样品结论。\n"
-    "3. 仅作通用知识说明；若用户提供具体化学式、晶型、掺杂比例或附件，再按对应工具处理。\n"
-    "4. 通用知识内容以 [来源: Qwen3-14B 通用知识] 收尾，并注明未经本地文献核验。\n"
-)
-
-MATERIAL_ALIAS_EXPLANATION_APPENDIX = (
-    "\n\n【受控材料别名解释，必须遵守】\n"
-    "1. 缩写、全称、规范化学式、组成和已验证物相只能引用输入中的 resolve_material 结构化结果，"
-    "相应句子标 [来源: resolve_material]。\n"
-    "2. 典型用途、常见晶型语境、掺杂体系等扩展解释属于通用知识，必须改标 "
-    "[来源: Qwen3-14B 通用知识]，并说明未经本地文献核验。\n"
-    "3. 不得引用或猜测本地论文片段，不得把名称相近论文归因给该材料。\n"
-    "4. 回答简洁，先给定义和化学式，再给少量典型应用或边界；不输出未要求的参数和文献。\n"
-)
-
-
 class MaterialsAgent:
     def __init__(self, client: ChatProvider | None = None) -> None:
         cfg = _load_config()
@@ -446,6 +370,15 @@ class MaterialsAgent:
         self.max_iterations = cfg["agent"].get("max_iterations", 3)
         self.max_tries = cfg["agent"].get("max_tries", 3)
         self.retry_backoff_sec = cfg["agent"].get("retry_backoff_sec", 1)
+        raw_retry_budget = cfg["agent"].get(
+            "retry_total_budget_sec",
+            120.0,
+        )
+        self.retry_total_budget_sec = (
+            None
+            if raw_retry_budget is None
+            else max(0.0, float(raw_retry_budget))
+        )
         self.temperature = cfg["agent"].get("temperature", 0.2)
         self.temperature_profiles = _resolve_temperature_profiles(
             cfg.get("agent") or {}
@@ -460,6 +393,16 @@ class MaterialsAgent:
         self.current_context: TaskContext | None = None
         self._answer_delta_callback: Callable[[str], None] | None = None
         self.trace_store = ToolTraceStore()
+        self._orchestration = build_orchestration_runtime()
+        self._tool_governor = ToolExecutionGovernor()
+        self._last_tool_execution_meta: dict[str, Any] | None = None
+        self._last_llm_metadata: dict[str, Any] | None = None
+        self._llm_call_sequence = 0
+        self._pending_plan_steps: list[Any] = []
+        self._plan_step_results: dict[str, dict[str, Any]] = {}
+        self._active_plan_step_id: str | None = None
+        self.last_plan: dict[str, Any] | None = None
+        self.last_plan_validation: dict[str, Any] | None = None
         self._tool_step = 0
         self._progress_callback: Callable[[dict[str, Any]], None] | None = None
         self._progress_value = 0.0
@@ -478,6 +421,167 @@ class MaterialsAgent:
             max_entries=int(cache_cfg.get("max_entries", 128)),
             ttl_seconds=float(cache_cfg.get("ttl_seconds", 600)),
         )
+
+    def _orchestration_runtime(self) -> OrchestrationRuntime:
+        runtime = getattr(self, "_orchestration", None)
+        if runtime is None:
+            runtime = build_orchestration_runtime()
+            self._orchestration = runtime
+        return runtime
+
+    def _execution_governor(self) -> ToolExecutionGovernor:
+        governor = getattr(self, "_tool_governor", None)
+        if governor is None:
+            governor = ToolExecutionGovernor()
+            self._tool_governor = governor
+        return governor
+
+    def tool_execution_governance(self) -> dict[str, Any]:
+        """Read-only snapshot of tool idempotency/retry execution counters."""
+        return self._execution_governor().snapshot()
+
+    def runtime_metrics(self, *, since_hours: float = 24.0) -> dict[str, Any]:
+        """Unified operational metrics; never claims scientific verification."""
+        from .runtime_metrics import build_runtime_metrics_snapshot
+
+        return build_runtime_metrics_snapshot(
+            getattr(self, "trace_store", None),
+            response_cache=getattr(self, "_response_cache", None),
+            tool_governance=self.tool_execution_governance(),
+            since_hours=since_hours,
+        )
+
+    def _consume_model_call_metadata(self) -> dict[str, Any] | None:
+        client = getattr(self, "client", None)
+        consumer = getattr(client, "consume_last_call_metadata", None)
+        if callable(consumer):
+            try:
+                metadata = consumer()
+                return metadata if isinstance(metadata, dict) else None
+            except Exception:
+                return None
+        return None
+
+    def _record_llm_call(
+        self,
+        metadata: dict[str, Any] | None,
+        *,
+        attempt: int,
+        status: str,
+        error_type: str | None = None,
+    ) -> None:
+        """Append one LLM call to local trace and persist provider usage."""
+        data = dict(metadata or {})
+        metadata_available = bool(metadata)
+        self._llm_call_sequence = int(
+            getattr(self, "_llm_call_sequence", 0) or 0
+        ) + 1
+        trace_id = getattr(self, "current_trace_id", None)
+        context = getattr(self, "current_context", None)
+        user_id = str(getattr(context, "user_id", "") or "") or None
+        invocation_id = f"llm_{self._llm_call_sequence}_{time.time_ns()}"
+        usage = data.get("usage") if isinstance(data.get("usage"), dict) else None
+        latency_value = data.get("latency_ms")
+        latency_ms = (
+            round(max(0.0, float(latency_value)), 3)
+            if latency_value is not None
+            else None
+        )
+        client = getattr(self, "client", None)
+        provider = str(
+            data.get("provider")
+            or getattr(client, "provider_name", None)
+            or "unknown"
+        )
+        record = {
+            "schema_version": "materials-agent/llm-invocation/v1",
+            "invocation_id": invocation_id,
+            "trace_id": trace_id or invocation_id,
+            "sequence": self._llm_call_sequence,
+            "attempt": int(attempt),
+            "user_id": user_id,
+            "model_id": str(data.get("model") or getattr(client, "model", "") or ""),
+            "provider": provider,
+            "backend": str(data.get("backend") or getattr(client, "backend", "") or ""),
+            "status": status,
+            "latency_ms": latency_ms,
+            "metadata_available": metadata_available,
+            "stream": bool(data.get("stream")),
+            "fallback_ratio": float(data.get("fallback_ratio") or 1.0),
+            "usage": usage,
+            "usage_source": str(
+                data.get("usage_source")
+                or "unavailable"
+            ),
+            "usage_estimated": False,
+            "error_type": error_type or data.get("error_type"),
+            "retry_decision": data.get("retry_decision"),
+        }
+        self._last_llm_metadata = record
+        trace = getattr(self, "trace", None)
+        if isinstance(trace, list):
+            trace.append({
+                "kind": "model_call",
+                "trace_id": trace_id,
+                "tool": None,
+                "invocation_id": invocation_id,
+                "attempt": int(attempt),
+                "status": status,
+                "model": record["model_id"],
+                "backend": record["backend"],
+                "latency_ms": record["latency_ms"],
+                "usage": usage,
+                "usage_source": record["usage_source"],
+                "error_type": record["error_type"],
+                "retry_decision": record["retry_decision"],
+            })
+        store = getattr(self, "trace_store", None)
+        recorder = getattr(store, "record_llm_invocation", None)
+        if callable(recorder):
+            try:
+                recorder(record)
+            except Exception:
+                pass
+
+    def _reset_plan_state(self) -> None:
+        self._pending_plan_steps = []
+        self._plan_step_results = {}
+        self._active_plan_step_id = None
+        self.last_plan = None
+        self.last_plan_validation = None
+
+    def _blocked_plan_dependency(
+        self,
+        step: Any,
+    ) -> tuple[str, str] | None:
+        from .planning import iter_step_references
+
+        dependencies: list[str] = []
+        for dependency in (
+            list(getattr(step, "depends_on", []))
+            + list(iter_step_references(getattr(step, "args", {})))
+        ):
+            if dependency and dependency not in dependencies:
+                dependencies.append(dependency)
+        results = getattr(self, "_plan_step_results", {}) or {}
+        for dependency in dependencies:
+            envelope = results.get(dependency)
+            if not isinstance(envelope, dict):
+                return dependency, "未产生步骤结果"
+            status = str(envelope.get("status") or "unknown").lower()
+            if status not in {"ok", "degraded"}:
+                return dependency, f"状态为 {status}"
+        return None
+
+    def _plan_input_schema_for_tool(self, name: str) -> dict[str, Any] | None:
+        tool = getattr(self, "tools", {}).get(name)
+        if tool is None:
+            return None
+        resolver = getattr(tool, "input_schema", None)
+        if callable(resolver):
+            schema = resolver()
+            return dict(schema) if isinstance(schema, dict) else None
+        return callable_input_schema(tool)
 
     def _emit_progress(
         self,
@@ -548,6 +652,7 @@ class MaterialsAgent:
         started_at: str,
         result: dict[str, Any],
         retry_reason: str | None,
+        execution_meta: dict[str, Any] | None = None,
     ) -> None:
         trace_id = getattr(self, "current_trace_id", None)
         context = getattr(self, "current_context", None)
@@ -555,6 +660,9 @@ class MaterialsAgent:
             return
         error = result.get("error") or {}
         fallback = result.get("fallback") or {}
+        stored_result = dict(result)
+        if execution_meta:
+            stored_result["execution_meta"] = dict(execution_meta)
         try:
             self.trace_store.record(
                 trace_id=trace_id,
@@ -580,7 +688,7 @@ class MaterialsAgent:
                 review_required=bool(result.get("review_required")),
                 input_hash=hash_tool_input(kwargs),
                 output_hash=hash_tool_output(result),
-                result=result,
+                result=stored_result,
             )
         except Exception as exc:
             trace = getattr(self, "trace", [])
@@ -592,6 +700,7 @@ class MaterialsAgent:
         trace = getattr(self, "trace", [])
         trace.append({
             "kind": "tool_call",
+            "trace_id": trace_id,
             "step": self._tool_step,
             "tool": name,
             "version": getattr(self, "tool_versions", {}).get(name, "1.0"),
@@ -605,72 +714,66 @@ class MaterialsAgent:
             "fallback_tool": fallback.get("tool"),
             "confidence": result.get("confidence"),
             "review_required": result.get("review_required"),
+            "execution_meta": dict(execution_meta or {}),
         })
 
     def _call_tool(self, name: str, **kwargs: Any) -> dict[str, Any]:
-        """Apply per-tool policy and persist every tool attempt."""
+        """Compatibility facade for the extracted ToolExecutor component."""
         self._tool_step = getattr(self, "_tool_step", 0) + 1
-        last: dict[str, Any] | None = None
-        policy = getattr(self, "tool_policies", {}).get(name) or ToolCallPolicy(
-            timeout_seconds=int(
-                getattr(getattr(self, "client", None), "timeout", 300)
+        client_timeout = getattr(getattr(self, "client", None), "timeout", 300)
+        try:
+            default_timeout = float(client_timeout)
+        except (TypeError, ValueError):
+            default_timeout = 300.0
+        executor = self._orchestration_runtime().tool_executor(
+            tools=getattr(self, "tools", {}),
+            policies=getattr(self, "tool_policies", {}),
+            versions=getattr(self, "tool_versions", {}),
+            default_timeout_seconds=default_timeout,
+            fallback_max_tries=int(getattr(self, "max_tries", 1) or 1),
+            default_backoff_seconds=float(
+                getattr(self, "retry_backoff_sec", 1.0) or 0.0
             ),
-            max_attempts=1,
-            retry_backoff_seconds=float(self.retry_backoff_sec),
-            retryable_outcomes=frozenset(),
-            read_only=True,
-            idempotent=True,
+            observer=self._observe_tool_attempt,
+            retry_sleep=lambda attempt, base: self._retry_sleep(
+                attempt,
+                base=base,
+            ),
+            max_total_retry_seconds=getattr(
+                self,
+                "retry_total_budget_sec",
+                120.0,
+            ),
         )
-        max_attempts = int(policy.max_attempts or self.max_tries)
-        if not policy.read_only and not self._has_idempotency_key(kwargs):
-            max_attempts = 1
-        for attempt in range(1, max_attempts + 1):
-            started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-            started = time.monotonic()
-            try:
-                res = self.tools[name](**kwargs)
-                envelope = normalize_tool_result(
-                    name,
-                    res,
-                    duration_ms=(time.monotonic() - started) * 1000.0,
-                    attempts=attempt,
-                ).model_dump()
-            except Exception as exc:
-                envelope = normalize_tool_result(
-                    name,
-                    {
-                        "status": "error",
-                        "error": f"{type(exc).__name__}: {exc}",
-                        "error_class": "internal",
-                        "retryable": False,
-                    },
-                    duration_ms=(time.monotonic() - started) * 1000.0,
-                    attempts=attempt,
-                ).model_dump()
-            last = envelope
-            should_retry = (
-                envelope["outcome_class"] in policy.retryable_outcomes
-                and attempt < max_attempts
-            )
-            retry_reason = (
-                f"{envelope['outcome_class']}:"
-                f"{(envelope.get('error') or {}).get('code', 'unknown')}"
-                if should_retry else None
-            )
-            self._record_tool_attempt(
-                name=name,
-                kwargs=kwargs,
-                attempt=attempt,
-                max_attempts=max_attempts,
-                started_at=started_at,
-                result=envelope,
-                retry_reason=retry_reason,
-            )
-            if should_retry:
-                self._retry_sleep(attempt, base=policy.retry_backoff_seconds)
-                continue
-            return envelope
-        return last or {"status": "error", "error": "tool_call_failed", "source": name}
+        executor.governor = self._execution_governor()
+        execution = executor.execute_with_metadata(
+            name,
+            kwargs,
+            trace_id=getattr(self, "current_trace_id", None),
+        )
+        result = execution.envelope
+        self._last_tool_execution_meta = dict(execution.metadata)
+        active_step_id = getattr(self, "_active_plan_step_id", None)
+        if active_step_id:
+            results = getattr(self, "_plan_step_results", None)
+            if results is None:
+                results = {}
+                self._plan_step_results = results
+            results[str(active_step_id)] = result
+            self._active_plan_step_id = None
+        return result
+
+    def _observe_tool_attempt(self, event: Any) -> None:
+        self._record_tool_attempt(
+            name=event.tool_name,
+            kwargs=event.kwargs,
+            attempt=event.attempt,
+            max_attempts=event.max_attempts,
+            started_at=event.started_at,
+            result=event.result,
+            retry_reason=event.retry_reason,
+            execution_meta=getattr(event, "execution_meta", None),
+        )
 
     def _call_tool_with_file_progress(
         self,
@@ -797,7 +900,25 @@ class MaterialsAgent:
 
     def _chat_with_retry(self, messages, **kwargs: Any) -> str:
         last: Exception | None = None
-        for attempt in range(1, self.max_tries + 1):
+        execution_started = time.monotonic()
+        max_tries = max(1, int(getattr(self, "max_tries", 1) or 1))
+        client_timeout = getattr(getattr(self, "client", None), "timeout", 300)
+        try:
+            timeout_seconds = max(1, int(float(client_timeout)))
+        except (TypeError, ValueError):
+            timeout_seconds = 300
+        retry_policy = ToolCallPolicy(
+            timeout_seconds=timeout_seconds,
+            max_attempts=max_tries,
+            retry_backoff_seconds=max(
+                0.0,
+                float(getattr(self, "retry_backoff_sec", 1.0) or 0.0),
+            ),
+            retryable_outcomes=frozenset({"model_failure"}),
+            read_only=True,
+            idempotent=True,
+        )
+        for attempt in range(1, max_tries + 1):
             delta_callback = getattr(self, "_answer_delta_callback", None)
             stream_method = getattr(self.client, "chat_stream", None)
             use_stream = bool(
@@ -816,29 +937,69 @@ class MaterialsAgent:
 
             try:
                 if use_stream:
-                    return stream_method(
+                    answer = stream_method(
                         messages,
                         on_delta=report_delta,
                         **kwargs,
                     )
-                return self.client.chat(messages, **kwargs)
+                else:
+                    answer = self.client.chat(messages, **kwargs)
+                self._record_llm_call(
+                    self._consume_model_call_metadata(),
+                    attempt=attempt,
+                    status="ok",
+                )
+                return answer
             except Exception as exc:
                 last = exc
-                text = f"{type(exc).__name__}: {exc}".lower()
-                retryable = any(token in text for token in (
-                    "timeout",
-                    "timed out",
-                    "connection",
-                    "temporar",
-                    "unavailable",
-                ))
+                metadata = self._consume_model_call_metadata()
+                retryable, _ = classify_exception_retryable(exc)
+                decision = decide_retry(
+                    retry_policy,
+                    {
+                        "outcome_class": (
+                            "model_failure" if retryable else "internal_failure"
+                        ),
+                        "error": {
+                            "code": (
+                                "model_unavailable"
+                                if retryable
+                                else type(exc).__name__
+                            )
+                        },
+                    },
+                    attempt=attempt,
+                    max_attempts=max_tries,
+                    elapsed_seconds=max(
+                        0.0,
+                        time.monotonic() - execution_started,
+                    ),
+                    max_total_retry_seconds=getattr(
+                        self,
+                        "retry_total_budget_sec",
+                        None,
+                    ),
+                    max_backoff_seconds=30.0,
+                )
+                retry_decision = decision.to_dict()
+                if emitted and retry_decision.get("should_retry"):
+                    retry_decision["should_retry"] = False
+                    retry_decision["terminal_reason"] = "stream_already_emitted"
+                if metadata is None:
+                    metadata = {}
+                metadata["retry_decision"] = retry_decision
                 # Once text is visible, retrying would duplicate or interleave
                 # answers in the UI.  Surface the transport failure instead.
-                if not retryable or attempt >= self.max_tries or emitted:
+                if not retry_decision.get("should_retry"):
+                    self._record_llm_call(
+                        metadata,
+                        attempt=attempt,
+                        status="error",
+                        error_type=type(exc).__name__,
+                    )
                     if retryable:
-                        timed_out = (
-                            "timeout" in text or "timed out" in text
-                        )
+                        text = f"{type(exc).__name__}: {exc}".lower()
+                        timed_out = "timeout" in text or "timed out" in text
                         reason = (
                             "模型服务响应超时"
                             if timed_out
@@ -855,47 +1016,84 @@ class MaterialsAgent:
                             ),
                         ) from exc
                     raise
+                self._record_llm_call(
+                    metadata,
+                    attempt=attempt,
+                    status="error",
+                    error_type=type(exc).__name__,
+                )
                 self._retry_sleep(attempt)
         raise last or RuntimeError("model call failed")
 
     def _plan(self, question: str, history: list[dict[str, Any]]) -> dict[str, Any]:
-        brief = [
-            {"tool": h.get("tool"), "summary": str(h.get("result", {}))[:250]}
-            for h in history
-        ]
-        messages = [
-            {
-                "role": "system",
-                "content": (
-                    PLAN_SYSTEM
-                    + (
-                        "\n\n统一 MCP Tool Registry（以这里的工具名和用途为准）：\n"
-                        + self.tool_descriptions
-                        if self.tool_descriptions else ""
-                    )
+        pending = getattr(self, "_pending_plan_steps", None)
+        if pending:
+            from .planning import PlanStep, resolve_step_references
+
+            blocked: list[str] = []
+            while pending:
+                next_step = pending.pop(0)
+                if not isinstance(next_step, PlanStep):
+                    next_step = PlanStep.model_validate(next_step)
+                dependency_problem = self._blocked_plan_dependency(next_step)
+                if dependency_problem is not None:
+                    dependency, reason = dependency_problem
+                    blocked.append(f"{next_step.step_id} 依赖 {dependency}（{reason}）")
+                    continue
+                resolved_args = resolve_step_references(
+                    next_step.args,
+                    getattr(self, "_plan_step_results", {}) or {},
+                )
+                step = next_step.model_copy(update={"args": resolved_args})
+                thought = step.description
+                if blocked and step.tool == "finish":
+                    thought = "；".join(blocked[:3])
+                self._active_plan_step_id = step.step_id or None
+                return step.to_legacy_decision(thought=thought)
+            self._active_plan_step_id = None
+            return {
+                "thought": (
+                    "计划中的依赖步骤未成功，已停止执行依赖步骤："
+                    + "；".join(blocked[:3])
+                    if blocked
+                    else "计划剩余步骤均无法执行"
                 ),
-            },
-            {"role": "user", "content": f"用户问题：{question}\n\n已获得的证据：{json.dumps(brief, ensure_ascii=False)}"},
-        ]
-        raw = self._chat_with_retry(
-            messages,
+                "tool": "finish",
+                "args": {},
+            }
+        from .planning import resolve_step_references
+
+        router = self._orchestration_runtime().planner_router(
+            chat=self._chat_with_retry,
+            system_prompt=PLAN_SYSTEM,
+            tool_descriptions=str(getattr(self, "tool_descriptions", "") or ""),
             temperature=self._temperature_for("planner"),
-            json_mode=True,
-            think=self.think,
+            think=bool(getattr(self, "think", False)),
+            tool_names=list(getattr(self, "tools", {}) or {}),
+            policies=getattr(self, "tool_policies", {}),
+            input_schemas=getattr(self, "tool_input_schemas", None),
+            input_schema_resolver=self._plan_input_schema_for_tool,
         )
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError:
-            # 容错：从文本中截取第一个 JSON 对象
-            start, end = raw.find("{"), raw.rfind("}")
-            if start >= 0 and end > start:
-                try:
-                    data = json.loads(raw[start : end + 1])
-                except json.JSONDecodeError:
-                    data = {}
-            else:
-                data = {}
-        return data
+        route = router.route(question, history)
+        self.last_plan = route.plan.to_dict()
+        self.last_plan_validation = route.validation.to_dict()
+        self._pending_plan_steps = (
+            list(route.remaining_steps)
+            if route.validation.valid and route.remaining_steps
+            else []
+        )
+        first_step = route.plan.steps[0] if route.plan.steps else None
+        if route.validation.valid and first_step is not None:
+            resolved_args = resolve_step_references(
+                first_step.args,
+                getattr(self, "_plan_step_results", {}) or {},
+            )
+            self._active_plan_step_id = first_step.step_id or None
+            return first_step.to_legacy_decision(
+                thought=str(route.decision.get("thought") or first_step.description or "")
+            ) | {"args": resolved_args}
+        self._active_plan_step_id = None
+        return route.decision
 
     def _temperature_for(self, stage: str) -> float:
         """返回指定阶段的 temperature；未启用 profiles 时回退旧全局值。"""
@@ -1374,9 +1572,12 @@ class MaterialsAgent:
         return answer
 
     @staticmethod
-    def _answer_material_entity_prior(question: str) -> str | None:
+    def _answer_material_entity_prior(
+        question: str,
+        entity: dict[str, Any] | None = None,
+    ) -> str | None:
         """命中内置实体先验时直接作答，避免小模型凭姓名猜测机构或研究方向。"""
-        entity = _match_material_entity_prior(question)
+        entity = entity or _match_material_entity_prior(question)
         if not entity:
             return None
         answer = str(entity.get("answer") or "").strip()
@@ -1421,69 +1622,8 @@ class MaterialsAgent:
         return text
 
     def _verify(self, answer: str, evidence: list[dict[str, Any]]) -> dict[str, Any]:
-        """简单验证器：检查答案中的数字是否能在证据里找到。"""
-        import re
-
-        # Ignore digits that are part of scientific labels such as Sn 3d5/2,
-        # C 1s, SnO2 or ratios such as 3:2. Only standalone measured/derived
-        # numbers must be traceable to structured evidence.
-        number_pattern = (
-            r"(?<![A-Za-z0-9_./:])"
-            r"\d+(?:\.\d+)?"
-            r"(?![A-Za-z0-9_./:])"
-        )
-        answer_nums = {
-            float(value)
-            for value in re.findall(number_pattern, answer)
-        }
-        evidence_text = json.dumps(evidence, ensure_ascii=False)
-        ev_nums = {
-            float(value)
-            for value in re.findall(number_pattern, evidence_text)
-        }
-        # Ratios such as x_coverage_ratio=0.3168 are often rendered as
-        # percentages in deterministic answers (31.7%).  Treat unit-scaled
-        # percentage values as equivalent evidence numbers while keeping the
-        # existing relative tolerance for rounding.
-        ev_nums |= {
-            value * 100.0
-            for value in tuple(ev_nums)
-            if 0.0 <= value <= 1.0
-        }
-
-        # A deterministic answer often states a count derived from a list
-        # ("检测到 5 个吸收带", "共 4 条曲线").  The literal digit may not occur
-        # in the evidence JSON even though len(list) exactly proves it.  Treat
-        # every evidence-array length as a traceable scalar so the verifier
-        # does not reject a correct, reproducible count.
-        def collect_array_lengths(value: Any) -> None:
-            if isinstance(value, list):
-                ev_nums.add(float(len(value)))
-                for item in value:
-                    collect_array_lengths(item)
-            elif isinstance(value, dict):
-                for item in value.values():
-                    collect_array_lengths(item)
-
-        collect_array_lengths(evidence)
-        unsupported = sorted(
-            value
-            for value in answer_nums
-            if value not in {2024.0, 2025.0}
-            and not any(
-                abs(value - supported)
-                <= max(1e-6, abs(value) * 1e-2)
-                for supported in ev_nums
-            )
-        )
-        return {
-            "passed": len(unsupported) == 0,
-            "unsupported_numbers": [
-                f"{value:g}"
-                for value in unsupported[:10]
-            ],
-            "note": "数值溯源检查（启发式）",
-        }
+        """Compatibility facade for the extracted EvidenceVerifier."""
+        return self._orchestration_runtime().verify(answer, evidence)
 
     @staticmethod
     def _detect_image_request(question: str) -> str | None:
@@ -1923,149 +2063,32 @@ class MaterialsAgent:
 
     @staticmethod
     def _current_request_text(question: str) -> str:
-        """Exclude prepended conversation history from deterministic argument parsing."""
-        return question.rsplit("当前问题：", 1)[-1].strip()
+        """Compatibility wrapper for the centralized direct-answer policy."""
+        return current_request_text(question)
 
     @staticmethod
     def _requires_freshness_check(question: str) -> bool:
-        text = MaterialsAgent._current_request_text(question).lower()
-        return any(
-            term in text
-            for term in (
-                "最新", "最近", "近期", "今年", "近三年", "当前进展",
-                "最新进展", "前沿进展", "latest", "recent progress",
-                "state of the art", "cutting edge",
-            )
-        )
+        return requires_freshness_check(question)
 
     @staticmethod
     def _literature_query_for(question: str) -> str:
-        """Remove unsupported freshness claims before static-corpus search."""
-        import re
-
-        text = MaterialsAgent._current_request_text(question)
-        text = re.sub(
-            r"(?:最新|最近|近期|今年|近三年|目前|当前进展|前沿进展|"
-            r"latest|recent|current|state[- ]of[- ]the[- ]art|"
-            r"cutting[- ]edge)",
-            " ",
-            text,
-            flags=re.IGNORECASE,
-        )
-        text = re.sub(r"\s+", " ", text).strip()
-        return text or MaterialsAgent._current_request_text(question)
+        return literature_query_for(question)
 
     @staticmethod
     def _wants_knowledge_expansion(question: str) -> bool:
-        """Expand image results only when the user explicitly asks for context."""
-        lowered = MaterialsAgent._current_request_text(question).lower()
-        return any(
-            token in lowered
-            for token in (
-                "解释原理", "原理", "为什么", "可能原因", "实验意义",
-                "说明什么", "怎么看", "结合知识库", "知识库", "扩展",
-                "文献解释", "机理解释", "物理意义",
-            )
-        )
+        return wants_knowledge_expansion(question)
 
     @staticmethod
     def _should_use_general_knowledge_directly(question: str) -> bool:
-        """Detect person/team/organization overview questions for direct Qwen routing.
-
-        ##20261215 qing.zhou [PROJECT-ONLY]
-        The local corpus is a static materials snapshot, not a directory of
-        researchers or research groups.  Sending “某某课题组做什么” to local
-        BM25 can only produce semantic neighbours; those must not be attributed
-        to the person or group.  Such overview questions go straight to Qwen
-        general knowledge, while explicit literature/file requests still use
-        the local retrieval path.
-        """
-        text = MaterialsAgent._current_request_text(question).lower()
-        if not text:
-            return False
-        entities = extract_query_entities(text)
-        if not any(
-            entity.kind in {"person", "team", "organization"}
-            for entity in entities
-        ):
-            return False
-        explicit_local_evidence_terms = (
-            "本地", "文献库", "检索", "查找", "搜索", "上传", "论文",
-            "原文", "出处", "引用", "pdf", "附件", "证据", "基金", "专利",
-        )
-        if any(term in text for term in explicit_local_evidence_terms):
-            return False
-        technical_action_terms = (
-            "提取", "曲线", "峰位", "衍射", "xrd", "raman", "xps",
-            "rietveld", "摩尔质量", "晶胞", "计算", "预测", "配位数",
-            "公式", "代码", "接口",
-        )
-        if any(term in text for term in technical_action_terms):
-            return False
-        overview_terms = (
-            "是谁", "做什么", "研究方向", "研究什么", "主要研究", "介绍",
-            "背景", "领域", "从事", "干什么", "课题组", "研究组", "团队",
-            "研究所", "研究院", "大学", "学院", "实验室",
-        )
-        return any(term in text for term in overview_terms)
+        return is_person_team_overview(question)
 
     @staticmethod
     def _should_route_literature_directly(question: str) -> bool:
-        """Route obvious text knowledge questions without a planner LLM call."""
-        if MaterialsAgent._should_answer_acronym_definition_directly(question):
-            return False
-        if MaterialsAgent._should_use_general_knowledge_directly(question):
-            return False
-        text = MaterialsAgent._current_request_text(question).lower()
-        knowledge_terms = (
-            "是什么", "什么是", "为什么", "有哪些", "解释",
-            "区别", "概念", "作用", "意义", "原理", "机制",
-            "总结", "概述", "梳理", "归纳", "分类", "比较", "做什么",
-            "常见体系", "主要体系", "组成部件", "设计方法", "典型材料",
-            "研究方向", "研究热点",
-            "研究什么", "课题组", "研究组", "团队", "谁",
-            "作者", "发表",
-        )
-        structured_terms = (
-            "摩尔质量", "晶胞", "空间群", "峰位", "衍射峰", "峰强",
-            "峰比", "fwhm", "算", "计算", "预测", "提取", "导出",
-            "生成", "曲线", "面积", "带隙", "密度", "配位数",
-        )
-        return (
-            any(term in text for term in knowledge_terms)
-            and not any(term in text for term in structured_terms)
-        )
+        return is_direct_literature_question(question)
 
     @staticmethod
     def _should_answer_acronym_definition_directly(question: str) -> bool:
-        """Route bare all-caps material/technique definitions to general Qwen.
-
-        Known aliases still use the controlled material resolver first.  This
-        rule covers unknown or ambiguous abbreviations (for example YSZ),
-        preventing case-insensitive formula extraction and corpus neighbours
-        from turning an abbreviation into an unrelated compound or paper.
-        """
-        request = MaterialsAgent._current_request_text(question)
-        text = request.lower()
-        if any(term in text for term in (
-            "本地", "文献库", "检索", "查找", "搜索", "论文", "原文",
-            "出处", "引用", "pdf", "附件", "证据",
-        )):
-            return False
-        if any(term in text for term in (
-            "分析", "提取", "计算", "预测", "筛选", "查询", "对比", "比较",
-            "峰位", "曲线", "图谱", "谱图", "转化率", "带宽", "晶胞参数",
-        )):
-            return False
-        if not any(term in text for term in (
-            "是什么", "什么是", "是啥", "介绍", "全称", "缩写", "含义",
-            "代表什么", "指什么", "用途", "作用",
-        )):
-            return False
-        return bool(re.search(
-            r"(?<![A-Za-z0-9])[A-Z]{3,}(?![A-Za-z0-9])",
-            request,
-        ))
+        return is_material_acronym_definition(question)
 
     @staticmethod
     def _literature_evidence_state(
@@ -3097,17 +3120,33 @@ class MaterialsAgent:
         composition = resolver.get("composition") or {}
         formula = resolver.get("canonical_formula") or resolver.get("query")
         names = resolver.get("common_names") or []
+        fraction_parts: list[str] = []
+        atom_fractions = composition.get("atom_fractions") or {}
+        if atom_fractions:
+            fraction_parts.append(
+                "原子分数 "
+                + "、".join(
+                    f"{element} {fraction:.4g}"
+                    for element, fraction in atom_fractions.items()
+                )
+            )
+        mass_fractions = composition.get("mass_fractions") or {}
+        if mass_fractions:
+            fraction_parts.append(
+                "质量分数 "
+                + "、".join(
+                    f"{element} {fraction:.4g}"
+                    for element, fraction in mass_fractions.items()
+                )
+            )
+        fraction_summary = (
+            "；" + "；".join(fraction_parts) if fraction_parts else ""
+        )
         lines = [
             f"材料解析：{formula}"
             + (f"（{' / '.join(names)}）" if names else "")
-            + f"；摩尔质量 {composition.get('molar_mass_g_mol')} g/mol；"
-            + "原子分数 "
-            + "、".join(
-                f"{element} {fraction:.4g}"
-                for element, fraction in (
-                    composition.get("atom_fractions") or {}
-                ).items()
-            )
+            + f"；摩尔质量 {composition.get('molar_mass_g_mol')} g/mol"
+            + fraction_summary
             + "。[来源: resolve_material]"
         ]
         charge = resolver.get("charge_check") or {}
@@ -3303,7 +3342,7 @@ class MaterialsAgent:
         try:
             if hasattr(client, "is_ready") and not client.is_ready():
                 return {}
-            raw = client.chat(
+            raw = self._chat_with_retry(
                 [
                     {
                         "role": "system",
@@ -4450,7 +4489,9 @@ class MaterialsAgent:
     def _image_evidence_answer(self, evidence: list[dict[str, Any]]) -> str:
         """Return a structured answer for a deterministic image route."""
 
-        answer = self._image_evidence_answer_flat(evidence)
+        answer = format_display_units(
+            self._image_evidence_answer_flat(evidence)
+        )
         tool = str((evidence[0] if evidence else {}).get("tool") or "")
         if tool in _IMAGE_EVIDENCE_TOOLS:
             return self._structure_image_answer(answer)
@@ -5065,6 +5106,7 @@ class MaterialsAgent:
                             )
                         )
                 elif chart_family == "FTIR":
+                    wavenumber_unit = display_unit("cm^-1")
                     for item in valid_peak_series:
                         peaks = sorted(
                             item.get("peaks") or [],
@@ -5076,7 +5118,8 @@ class MaterialsAgent:
                             f"{item.get('series')}：检测到 {len(peaks)} 个吸收带"
                             "（透射谷）："
                             + "、".join(
-                                f"{float(peak.get('peak_position') or 0):.3f} cm^-1"
+                                f"{float(peak.get('peak_position') or 0):.3f} "
+                                f"{wavenumber_unit}"
                                 for peak in peaks
                             )
                             + "。"
@@ -5159,7 +5202,7 @@ class MaterialsAgent:
                             key=lambda peak: peak.get("relative_intensity", 0),
                             reverse=True,
                         )
-                        unit = str(
+                        unit = display_unit(
                             semantics.get("axis_unit") or ""
                         )
                         if is_reflectance_optical:
@@ -5218,7 +5261,7 @@ class MaterialsAgent:
                         main = peaks[0]
                         shoulders = peaks[1:]
                         unit = str(
-                            main.get("peak_unit")
+                            display_unit(main.get("peak_unit"))
                             or unit
                             or ""
                         )
@@ -5253,14 +5296,14 @@ class MaterialsAgent:
                             f"{item.get('series')}：{main_label} {main_text}"
                         )
                         if shoulders:
-                            shoulder_texts = []
+                            shoulder_texts: list[str] = []
                             for peak in shoulders[:5]:
                                 position = (
                                     peak.get("peak_position")
                                     or peak.get("binding_energy_eV")
                                     or peak.get("raman_shift_cm1")
                                 )
-                                value = f"{position} {unit}".rstrip()
+                                value = str(position)
                                 spacing = peak.get("d_spacing_angstrom")
                                 if spacing is not None:
                                     value += (
@@ -5272,8 +5315,11 @@ class MaterialsAgent:
                                 if is_transmittance_optical
                                 else "肩峰/次峰"
                             )
-                            text += f"；{shoulder_label} " + "、".join(
-                                shoulder_texts
+                            shoulder_unit = f" {unit}".rstrip() if unit else ""
+                            text += (
+                                f"；{shoulder_label} "
+                                + "、".join(shoulder_texts)
+                                + shoulder_unit
                             )
                         compact_lines.append(text + "。")
                 reference_names = list(dict.fromkeys(
@@ -5288,6 +5334,7 @@ class MaterialsAgent:
                         "JCPDS/ICDD、COD 或明确标准数据核验。"
                     )
                 if chart_analysis.get("chart_family") == "Raman":
+                    wavenumber_unit = display_unit("cm^-1")
                     raman_metrics = (
                         chart_analysis.get("features", {}).get("raman", [])
                     )
@@ -5303,10 +5350,16 @@ class MaterialsAgent:
                             if metric.get("g_source") == "band_maximum"
                             else "G峰"
                         )
+                        d_peak = metric.get("d_peak_cm1") or "未检出"
+                        g_peak = metric.get("g_peak_cm1") or "未检出"
+                        if d_peak != "未检出":
+                            d_peak = f"{d_peak} {wavenumber_unit}"
+                        if g_peak != "未检出":
+                            g_peak = f"{g_peak} {wavenumber_unit}"
                         compact_lines.append(
                             f"{metric.get('series')}："
-                            f"{d_name} {metric.get('d_peak_cm1') or '未检出'} cm^-1，"
-                            f"{g_name} {metric.get('g_peak_cm1') or '未检出'} cm^-1"
+                            f"{d_name} {d_peak}，"
+                            f"{g_name} {g_peak}"
                             + (
                                 f"，ID/IG≈{ratio}"
                                 if ratio is not None else ""
@@ -5832,9 +5885,7 @@ class MaterialsAgent:
 
     def _render_spectrum_templates(self, families: list[str]) -> list[str]:
         """Render clearly labelled illustrative XPS/XRD/EELS PNG templates."""
-        import numpy as np
-        from matplotlib.backends.backend_agg import FigureCanvasAgg
-        from matplotlib.figure import Figure
+        from agent.spectrum_templates import render_spectrum_templates
 
         if self.current_context is None:
             raise RuntimeError("spectrum template rendering requires task context")
@@ -5845,146 +5896,7 @@ class MaterialsAgent:
             / self.current_context.task_id
             / "spectrum_templates"
         )
-        output_root.mkdir(parents=True, exist_ok=True)
-        rendered: list[str] = []
-
-        def new_figure(title: str, xlabel: str):
-            fig = Figure(figsize=(7.2, 4.2), dpi=160, facecolor="white")
-            FigureCanvasAgg(fig)
-            ax = fig.add_subplot(111)
-            ax.set_facecolor("#ffffff")
-            ax.set_title(title, fontsize=12, fontweight="bold", pad=12)
-            ax.set_xlabel(xlabel, fontsize=10)
-            ax.set_ylabel("Relative intensity (a.u.)", fontsize=10)
-            ax.grid(axis="y", color="#e5e7eb", linewidth=0.7)
-            ax.spines[["top", "right"]].set_visible(False)
-            ax.text(
-                0.5,
-                0.96,
-                "ILLUSTRATIVE TEMPLATE - NOT MEASURED DATA",
-                transform=ax.transAxes,
-                ha="center",
-                va="top",
-                fontsize=8,
-                color="#b42318",
-                bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.88, "pad": 2},
-            )
-            return fig, ax
-
-        for family in families:
-            if family == "xrd":
-                x = np.linspace(10.0, 80.0, 2400)
-                y = 0.035 + 0.00025 * (x - 10.0)
-                for center, amplitude, width in (
-                    (18.2, 0.45, 0.22),
-                    (30.0, 0.82, 0.18),
-                    (35.5, 1.00, 0.20),
-                    (37.1, 0.56, 0.17),
-                    (43.2, 0.72, 0.20),
-                    (53.6, 0.34, 0.24),
-                    (57.1, 0.27, 0.25),
-                    (62.8, 0.38, 0.23),
-                    (74.2, 0.20, 0.28),
-                ):
-                    y += amplitude * np.exp(
-                        -0.5 * ((x - center) / width) ** 2
-                    )
-                y /= y.max()
-                fig, ax = new_figure(
-                    "Illustrative powder XRD pattern",
-                    "Diffraction angle, 2θ (degree)",
-                )
-                ax.plot(x, y, color="#1d4ed8", linewidth=1.35)
-                ax.set_xlim(10, 80)
-                ax.set_ylim(0, 1.08)
-                ax.set_yticks([])
-                path = output_root / "typical_xrd_pattern.png"
-                fig.tight_layout()
-                fig.savefig(path, bbox_inches="tight", facecolor="white")
-                rendered.append(str(path))
-            elif family == "xps":
-                x = np.linspace(1100.0, 0.0, 2400)
-                y = 0.035 + 0.000025 * (1100.0 - x)
-                for center, amplitude, width in (
-                    (285.0, 1.00, 4.0),
-                    (400.0, 0.44, 4.8),
-                    (532.0, 0.86, 5.0),
-                    (1010.0, 0.18, 11.0),
-                ):
-                    y += amplitude * np.exp(
-                        -0.5 * ((x - center) / width) ** 2
-                    )
-                y /= y.max()
-                fig, ax = new_figure(
-                    "Illustrative XPS survey spectrum",
-                    "Binding energy (eV)",
-                )
-                ax.plot(x, y, color="#0f766e", linewidth=1.35)
-                for center, label in (
-                    (285.0, "C 1s"),
-                    (400.0, "N 1s"),
-                    (532.0, "O 1s"),
-                ):
-                    ax.axvline(center, color="#94a3b8", linewidth=0.7, linestyle="--")
-                    ax.text(center + 8, 0.24, label, fontsize=8, rotation=90, color="#475569")
-                ax.set_xlim(1100, -20)
-                ax.set_ylim(0, 1.08)
-                ax.set_yticks([])
-                path = output_root / "typical_xps_survey.png"
-                fig.tight_layout()
-                fig.savefig(path, bbox_inches="tight", facecolor="white")
-                rendered.append(str(path))
-            elif family == "eels":
-                x = np.linspace(0.0, 800.0, 3200)
-                y = 0.025 + 0.060 * np.exp(-x / 360.0)
-                y += 1.00 * np.exp(-0.5 * ((x - 1.2) / 2.4) ** 2)
-                y += 0.24 * np.exp(-0.5 * ((x - 24.0) / 7.0) ** 2)
-                for edge, amplitude, decay in (
-                    (285.0, 0.20, 110.0),
-                    (401.0, 0.12, 95.0),
-                    (532.0, 0.16, 85.0),
-                ):
-                    delta = np.maximum(x - edge, 0.0)
-                    y += (
-                        amplitude
-                        * (1.0 - np.exp(-delta / 4.0))
-                        * np.exp(-delta / decay)
-                        * (x >= edge)
-                    )
-                y /= y.max()
-                fig, ax = new_figure(
-                    "Illustrative EELS spectrum",
-                    "Energy loss (eV)",
-                )
-                ax.plot(x, y, color="#7c3aed", linewidth=1.35)
-                for edge, label in (
-                    (24.0, "plasmon"),
-                    (285.0, "C K"),
-                    (401.0, "N K"),
-                    (532.0, "O K"),
-                ):
-                    ax.axvline(
-                        edge,
-                        color="#94a3b8",
-                        linewidth=0.7,
-                        linestyle="--",
-                    )
-                    ax.text(
-                        edge + 7,
-                        0.24,
-                        label,
-                        fontsize=8,
-                        rotation=90,
-                        color="#475569",
-                    )
-                ax.set_xlim(0, 800)
-                ax.set_ylim(0, 1.08)
-                ax.set_yticks([])
-                path = output_root / "typical_eels_spectrum.png"
-                fig.tight_layout()
-                fig.savefig(path, bbox_inches="tight", facecolor="white")
-                rendered.append(str(path))
-        return rendered
+        return render_spectrum_templates(families, output_root)
 
     def _append_spectrum_templates(
         self,
@@ -6125,10 +6037,13 @@ class MaterialsAgent:
         tools.  Live Materials Project calls, attachments, conversation history
         and model-generalized answers always bypass the cache.
         """
+        self._reset_plan_state()
         self._answer_delta_callback = answer_delta_callback
         cache_key = self._response_cache_key(question, answer_mode)
         if cache_key:
-            cached = self._response_cache.get(cache_key)
+            cached, cache_metadata = self._response_cache.get_with_metadata(
+                cache_key
+            )
             if cached is not None:
                 self.trace = list(cached.get("trace") or [])
                 self.current_trace_id = self.trace_store.new_trace_id()
@@ -6136,23 +6051,85 @@ class MaterialsAgent:
                 cached["trace_id"] = self.current_trace_id
                 cached["question"] = question
                 cached["answer_mode"] = answer_mode
+                cached["answer"] = format_display_units(cached.get("answer"))
                 cached["cache"] = {
-                    "hit": True,
-                    "ttl_seconds": self._response_cache.ttl_seconds,
+                    **cache_metadata,
                 }
                 return cached
 
+        compute_started = time.monotonic()
         result = self._run_uncached(
             question,
             context=context,
             answer_mode=answer_mode,
             progress_callback=progress_callback,
         )
+        if isinstance(result, dict) and "answer" in result:
+            # Keep raw tool payloads/evidence untouched while ensuring every
+            # user-visible answer uses consistent scientific unit typography.
+            result["answer"] = format_display_units(result.get("answer"))
+        compute_duration_ms = (time.monotonic() - compute_started) * 1000.0
         if (
             cache_key
             and self._cacheable_static_result(result, answer_mode)
         ):
-            self._response_cache.set(cache_key, result)
+            model_calls = 0
+            measured_usage = []
+            trace = result.get("trace") if isinstance(result, dict) else None
+            if isinstance(trace, list):
+                for entry in trace:
+                    if not isinstance(entry, dict) or entry.get("kind") != "model_call":
+                        continue
+                    model_calls += 1
+                    usage = entry.get("usage")
+                    if isinstance(usage, dict):
+                        measured_usage.append(usage)
+            usage_summary: dict[str, Any] | None = None
+            def valid_token(value: Any) -> bool:
+                return (
+                    isinstance(value, int)
+                    and not isinstance(value, bool)
+                    and value >= 0
+                )
+
+            if (
+                model_calls
+                and len(measured_usage) == model_calls
+                and all(
+                    item.get("estimated") is False
+                    and valid_token(item.get("input_tokens"))
+                    and valid_token(item.get("output_tokens"))
+                    for item in measured_usage
+                )
+            ):
+                input_total = sum(
+                    int(item["input_tokens"])
+                    for item in measured_usage
+                )
+                output_total = sum(
+                    int(item["output_tokens"])
+                    for item in measured_usage
+                )
+                total_total = sum(
+                    int(item["total_tokens"])
+                    if valid_token(item.get("total_tokens"))
+                    else int(item["input_tokens"]) + int(item["output_tokens"])
+                    for item in measured_usage
+                )
+                usage_summary = {
+                    "input_tokens": input_total,
+                    "output_tokens": output_total,
+                    "total_tokens": total_total,
+                    "estimated": False,
+                    "source": "provider_reported_on_compute",
+                }
+            self._response_cache.set(
+                cache_key,
+                result,
+                compute_duration_ms=compute_duration_ms,
+                model_calls=model_calls,
+                usage=usage_summary,
+            )
         return result
 
     def _run_uncached(
@@ -6190,6 +6167,11 @@ class MaterialsAgent:
         image_path = self._detect_image_request(question)
         pdf_path = self._detect_pdf_request(question)
         request_text = self._current_request_text(question)
+        direct_answer_decision = plan_direct_answer(
+            request_text,
+            has_attachment=bool(image_path or pdf_path),
+            literature_available="search_literature" in self.tools,
+        )
         pdf_direct = False
         image_direct = False
         image_routing: dict[str, Any] | None = None
@@ -6449,6 +6431,51 @@ class MaterialsAgent:
         # them before generic formula parsing so mp-1020122 is never captured
         # by parse_composition or semantic literature neighbours.
         if not image_path and not pdf_path:
+            from .materials_data_route import (
+                format_materials_data_answer,
+                plan_materials_data_request,
+            )
+
+            data_plan = plan_materials_data_request(request_text)
+            if data_plan and data_plan.get("tool") in self.tools:
+                data_tool = str(data_plan["tool"])
+                data_args = dict(data_plan.get("args") or {})
+                self._emit_progress(
+                    "materials_data",
+                    "正在查询本地已审计材料数据",
+                    0.24,
+                )
+                data_result = self._call_tool(data_tool, **data_args)
+                evidence.append({
+                    "tool": data_tool,
+                    "args": data_args,
+                    "result": data_result,
+                })
+                answer = format_materials_data_answer(data_tool, data_result)
+                self.trace.append({
+                    "step": 1,
+                    "thought": (
+                        "识别为明确指定数据源的本地材料查询；"
+                        "经 Tool Registry、共享 ToolExecutor 和 fail-closed 数据服务执行"
+                    ),
+                    "tool": data_tool,
+                    "args": data_args,
+                })
+                self._emit_progress(
+                    "materials_data_done",
+                    "本地材料数据查询完成，正在整理结果",
+                    0.92,
+                )
+                return {
+                    "trace_id": self.current_trace_id,
+                    "question": question,
+                    "answer_mode": answer_mode,
+                    "answer": answer,
+                    "evidence": evidence,
+                    "trace": self.trace,
+                    "verification": self._verify(answer, evidence),
+                }
+
             from .materials_project_route import (
                 format_materials_project_answer,
                 materials_project_concept_answer,
@@ -6781,11 +6808,7 @@ class MaterialsAgent:
                 "trace": self.trace,
                 "verification": self._verify(answer, evidence),
             }
-        if (
-            not image_path
-            and not pdf_path
-            and self._should_answer_acronym_definition_directly(request_text)
-        ):
+        if direct_answer_decision.route == DIRECT_ROUTE_ACRONYM_DEFINITION:
             self._emit_progress(
                 "answer_formatting",
                 "识别为材料或表征缩写，正在调用通用模型解释",
@@ -6819,6 +6842,25 @@ class MaterialsAgent:
                 "evidence": evidence,
                 "trace": self.trace,
                 "freshness": freshness,
+                "verification": self._verify(answer, evidence),
+            }
+        if direct_answer_decision.route == DIRECT_ROUTE_CAPABILITY_BOUNDARY:
+            answer = direct_answer_decision.capability_answer or (
+                "当前公开入口不支持该操作，请以系统能力清单为准。"
+            )
+            self.trace.append({
+                "step": 1,
+                "thought": "命中系统能力边界直答，不调用结构模型或文献检索",
+                "tool": "finish",
+                "args": {},
+            })
+            return {
+                "trace_id": self.current_trace_id,
+                "question": question,
+                "answer_mode": answer_mode,
+                "answer": answer,
+                "evidence": evidence,
+                "trace": self.trace,
                 "verification": self._verify(answer, evidence),
             }
         if pdf_path and (
@@ -7488,12 +7530,22 @@ class MaterialsAgent:
         # retrieval tasks.  Route directly to Qwen general knowledge so the
         # static materials index cannot attribute unrelated papers to a person
         # or group and no fake local citation is produced.
-        if (
-            not image_path
-            and not pdf_path
-            and self._should_use_general_knowledge_directly(request_text)
-        ):
-            prior_answer = self._answer_material_entity_prior(question)
+        if direct_answer_decision.route in {
+            DIRECT_ROUTE_MATERIAL_ENTITY_PRIOR,
+            DIRECT_ROUTE_GENERAL_KNOWLEDGE,
+        }:
+            # Match only the current request.  The full prompt also contains
+            # governed conversation history; scanning that history can bind a
+            # new question to an entity mentioned in an earlier turn.
+            prior_answer = (
+                self._answer_material_entity_prior(
+                    request_text,
+                    direct_answer_decision.entity_prior,
+                )
+                if direct_answer_decision.route
+                == DIRECT_ROUTE_MATERIAL_ENTITY_PRIOR
+                else None
+            )
             if prior_answer is not None:
                 self._emit_progress(
                     "answer_formatting",
@@ -7548,19 +7600,17 @@ class MaterialsAgent:
         # 14B JSON planning pass only to select search_literature adds latency
         # without improving tool choice, so call it once and let the valid
         # literature-evidence fast path produce the final answer.
-        if (
-            "search_literature" in self.tools
-            and not image_path
-            and not pdf_path
-            and self._should_route_literature_directly(request_text)
-        ):
+        if direct_answer_decision.route == DIRECT_ROUTE_LITERATURE:
             self._emit_progress(
                 "literature_search",
                 "正在检索本地材料文献",
                 0.22,
             )
             direct_args = {
-                "query": self._literature_query_for(request_text),
+                "query": (
+                    direct_answer_decision.literature_query
+                    or self._literature_query_for(request_text)
+                ),
                 "top_k": 3,
             }
             direct_result = self._call_tool(

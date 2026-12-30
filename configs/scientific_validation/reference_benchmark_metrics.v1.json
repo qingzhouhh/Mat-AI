@@ -1,0 +1,50 @@
+{
+  "schema_version": "mat-ai/wp9-reference-benchmark-metrics/v1",
+  "metrics_version": "1.0.0",
+  "common_rules": {
+    "missing_data_is_null_not_zero": true,
+    "abstain_is_not_correct": true,
+    "separate_abstain_from_wrong": true,
+    "do_not_mix_layers": true,
+    "do_not_mix_agreement_consistency_and_accuracy": true,
+    "do_not_report_model_self_confidence_as_accuracy": true,
+    "denominators_must_be_frozen": true
+  },
+  "synthetic_ground_truth": {
+    "metric_domains": {
+      "panel_detection": ["precision", "recall", "f1", "mean_iou"],
+      "curve_count": ["exact_k_rate", "mean_abs_error", "overcount_rate", "undercount_rate", "abstention_rate"],
+      "curve_instance": ["instance_precision", "instance_recall", "instance_f1", "matched_iou", "false_merge_rate", "false_split_rate"],
+      "curve_tracking": ["lr_at_0_5", "mean_matched_iou", "continuity", "break_rate"],
+      "axis_calibration": ["axis_f1", "tick_f1", "calibration_success_rate", "coordinate_mae", "coordinate_rmse"],
+      "legend_binding": ["binding_accuracy", "unsupported_binding_rate", "abstention_rate"],
+      "numeric_recovery": ["pointwise_mae", "normalized_coordinate_error", "p95_error", "missing_point_rate"]
+    },
+    "claim_ceiling": "accuracy_within_generated_domain"
+  },
+  "external_reference": {
+    "metric_domains": {
+      "numeric_agreement": ["pointwise_mae", "pointwise_rmse", "p95_abs_error", "missing_reference_rate", "out_of_domain_rate"],
+      "metadata_consistency": ["unit_match_rate", "axis_property_match_rate", "source_citation_coverage"],
+      "curve_count_metadata": ["exact_k_rate", "overcount_rate", "undercount_rate", "abstention_rate"]
+    },
+    "claim_ceiling": "agreement_only",
+    "forbidden_metric_names": ["human_gold_accuracy", "mask_accuracy", "pixel_iou_from_csv"]
+  },
+  "real_world_consistency": {
+    "metric_domains": {
+      "stability": ["repeat_run_agreement", "failure_rate", "needs_review_rate"],
+      "geometry": ["continuity_pass_rate", "monotonicity_pass_rate", "outlier_rate"],
+      "semantic_consistency": ["unit_consistency_rate", "text_table_csv_agreement", "citation_completeness_rate"],
+      "heuristic_checks": ["anomaly_rate", "boundary_warning_rate"]
+    },
+    "claim_ceiling": "consistency_or_heuristic_only_without_independent_numeric_reference",
+    "agreement_allowed_only_with": "independent_numeric_reference_with_provenance"
+  },
+  "aggregation": {
+    "report_macro_and_micro_when_defined": true,
+    "report_coverage_and_abstention": true,
+    "store_denominator_and_missing_count": true,
+    "no_result_when_unmaterialized_or_no_predictions": null
+  }
+}

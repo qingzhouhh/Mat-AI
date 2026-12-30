@@ -1,0 +1,95 @@
+{
+  "schema_version": "mat-ai/wp10.5-legend-binding-annotation-contract/v1",
+  "contract_version": "1.0.0",
+  "status": "specification_only_no_governed_labels_created",
+  "purpose": "Define the minimum supervised truth required before a governed real-paper legend-binding accuracy claim is permitted.",
+  "record_type": "legend_binding",
+  "required_identity_fields": [
+    "annotation_id",
+    "sample_id",
+    "paper_group_id",
+    "source_image_sha256",
+    "legend_entry_id",
+    "curve_id",
+    "panel_id",
+    "annotation_version",
+    "label_origin",
+    "annotator_id",
+    "annotated_at"
+  ],
+  "required_visual_fields": [
+    "legend_box_pixels",
+    "swatch_box_pixels",
+    "curve_instance_mask_sha256",
+    "curve_centerline_sha256",
+    "curve_color_basis",
+    "line_style_basis",
+    "marker_basis"
+  ],
+  "required_binding_fields": [
+    "binding_status",
+    "binding_basis",
+    "independent_evidence_types",
+    "abstain_reason",
+    "review_status"
+  ],
+  "allowed_binding_statuses": [
+    "accepted",
+    "rejected",
+    "needs_review",
+    "abstain"
+  ],
+  "allowed_evidence_types": [
+    "legend_text",
+    "line_color",
+    "line_style",
+    "marker",
+    "relative_position",
+    "explicit_panel_mapping",
+    "human_visual_review"
+  ],
+  "minimum_independent_evidence": {
+    "accepted_binding_requires_non_color_evidence": true,
+    "allowed_non_color_evidence": [
+      "legend_text",
+      "line_style",
+      "marker",
+      "explicit_panel_mapping",
+      "human_visual_review"
+    ],
+    "color_only_may_be_recorded_as_needs_review_only": true
+  },
+  "human_governance": {
+    "minimum_independent_annotators_for_accepted_holdout_record": 2,
+    "annotators_must_not_see_each_other": true,
+    "third_party_arbitration_required": true,
+    "single_annotator_accepted_as_truth_allowed": false,
+    "model_prediction_as_truth_allowed": false,
+    "pseudo_label_as_truth_allowed": false,
+    "paper_group_isolation_required": true,
+    "holdout_must_be_locked_before_evaluation": true,
+    "per_record_image_rights_required": true,
+    "unknown_rights_behavior": "fail_closed"
+  },
+  "data_quality": {
+    "deduplicate_by": [
+      "source_image_sha256",
+      "paper_group_id",
+      "legend_entry_id",
+      "curve_id"
+    ],
+    "preserve_original_annotations": true,
+    "immutable_revisions_required": true,
+    "abstention_must_be_preserved": true,
+    "panel_mismatch_is_an_error_not_a_candidate": true
+  },
+  "forbidden_claims": [
+    "color_similarity_as_material_identity",
+    "model_candidate_as_human_truth",
+    "synthetic_mapping_as_real_paper_accuracy",
+    "legend_binding_as_element_or_phase_identification",
+    "ocr_text_invented_without_image_evidence"
+  ],
+  "current_governed_label_count": 0,
+  "current_readiness": "blocked_requires_real_paper_human_truth_and_rights"
+}

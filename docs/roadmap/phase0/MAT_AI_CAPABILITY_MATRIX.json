@@ -1,0 +1,633 @@
+{
+  "schema_version": "mat-ai/roadmap-phase0-capability-matrix/v1",
+  "generated_at": "2026-12-30T01:21:25Z",
+  "roadmap_version": "1.0",
+  "scope": "Implementation/test/integration/live/scientific/release states kept separate",
+  "repository_snapshot": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "head_short": "f2dc0b77",
+    "worktree_dirty": true,
+    "status_entry_count": 325,
+    "modified_or_deleted_entry_count": 61,
+    "untracked_entry_count": 264,
+    "git_write_operations_performed_by_phase0": false
+  },
+  "inventory": {
+    "test_file_count": 145,
+    "test_function_definition_count": 1306,
+    "api_route_decorator_count": 46,
+    "mcp_server_count": 7,
+    "mcp_tool_count": 44
+  },
+  "capabilities": [
+    {
+      "capability_id": "agent.single_orchestrator",
+      "layer": "agent_orchestration",
+      "roadmap_line": "A",
+      "implementation_state": "implemented",
+      "test_state": "partially_verified",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/core.py",
+        "agent/agent_service.py",
+        "agent/orchestration",
+        "agent/planning",
+        "agent/routing",
+        "agent/execution",
+        "agent/verification"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "Core 与新增 planning/routing/execution/verification 需收敛为单一运行面。",
+        "本轮未启动服务。"
+      ]
+    },
+    {
+      "capability_id": "agent.tool_router_mcp",
+      "layer": "tools_and_compute",
+      "roadmap_line": "A",
+      "implementation_state": "implemented",
+      "test_state": "verified_isolated_stdio",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified_http",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/tool_registry.py",
+        "mcp_servers",
+        "deploy/mcp_registry.json"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "deploy/mcp_registry.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "注册基线 7 Server / 44 Tool；HTTP MCP 仍 requires_live_service。"
+      ]
+    },
+    {
+      "capability_id": "agent.job_lifecycle",
+      "layer": "agent_orchestration",
+      "roadmap_line": "A",
+      "implementation_state": "implemented",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/job_store.py",
+        "agent/job_runner.py",
+        "agent/worker.py",
+        "agent/service_queue.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "12/12 故障场景为隔离验证，不代表在线栈已验收。"
+      ]
+    },
+    {
+      "capability_id": "agent.trace",
+      "layer": "agent_orchestration",
+      "roadmap_line": "A",
+      "implementation_state": "implemented",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/trace_store.py",
+        "agent/api.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "独立 MCP 调用仍缺统一 trace_id。"
+      ]
+    },
+    {
+      "capability_id": "agent.artifacts_review_revision",
+      "layer": "agent_orchestration",
+      "roadmap_line": "A",
+      "implementation_state": "implemented",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/artifacts.py",
+        "agent/review_store.py",
+        "agent/review_revision.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "不可变 Revision 已实现；缺在线人类审核输入和浏览器验证。"
+      ]
+    },
+    {
+      "capability_id": "agent.quality_contract_verifier",
+      "layer": "governance_and_verification",
+      "roadmap_line": "A",
+      "implementation_state": "implemented",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/quality_contract.py",
+        "agent/verification"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "质量状态不能替代科学正确性。"
+      ]
+    },
+    {
+      "capability_id": "workbench.research_workbench",
+      "layer": "user_interaction",
+      "roadmap_line": "A/B/E",
+      "implementation_state": "implemented",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified_browser",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/api.py",
+        "agent/workbench.py",
+        "web/studio.html"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "只读聚合接口存在；未做 live browser E2E。"
+      ]
+    },
+    {
+      "capability_id": "workflow.d01_paper_to_knowledge",
+      "layer": "scientific_workflows",
+      "roadmap_line": "B",
+      "implementation_state": "implemented_limited_demo",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_real_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/paper_processor.py",
+        "agent/recipe_extractor.py",
+        "mcp_servers/document_tool.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "真实 13 页 PDF 链路可用；配方草稿仍需复核。"
+      ]
+    },
+    {
+      "capability_id": "workflow.d02_graph_curve_matcurvs",
+      "layer": "scientific_workflows",
+      "roadmap_line": "B/D",
+      "implementation_state": "partial",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_real_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/chart_analyzer.py",
+        "matcurvs_patch",
+        "mcp_servers/matcurvs_tool.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "D02 为 degraded、pixel 坐标空间；无独立图像级真值，MatCurvs 保持 Partial。"
+      ]
+    },
+    {
+      "capability_id": "workflow.d03_materials_property_structure",
+      "layer": "scientific_workflows",
+      "roadmap_line": "B/C",
+      "implementation_state": "implemented_with_access_blocks",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_audit_only",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/materials_data_route.py",
+        "materials_data_service",
+        "mcp_servers/property.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/release/stage20/data_source_access_matrix.json",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "外部来源仅 local_audit；没有已批准生产数据源。"
+      ]
+    },
+    {
+      "capability_id": "workflow.d04_experiment_electrochem",
+      "layer": "scientific_workflows",
+      "roadmap_line": "B",
+      "implementation_state": "implemented_limited_demo",
+      "test_state": "verified_historical_local",
+      "integration_state": "local_temporary_state",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/electrochem_metrics.py",
+        "mcp_servers/eln.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "使用合成输入和隔离 ELN；缺真实实验数据。"
+      ]
+    },
+    {
+      "capability_id": "rag.retrieval",
+      "layer": "models",
+      "roadmap_line": "D",
+      "implementation_state": "candidate_not_promoted",
+      "test_state": "verified_offline",
+      "integration_state": "isolated_offline_only",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/semantic_retrieval.py",
+        "agent/retriever.py",
+        "scripts/build_semantic_index.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json"
+      ],
+      "limitations": [
+        "隔离修复索引通过；生产索引未变；无人工 Relevance Gold，候选未晋级。"
+      ]
+    },
+    {
+      "capability_id": "model.bandgap",
+      "layer": "models",
+      "roadmap_line": "D",
+      "implementation_state": "baseline_retained",
+      "test_state": "verified_audit",
+      "integration_state": "local_guard_verified",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/featurize.py",
+        "mcp_servers/property.py",
+        "scripts/train_bandgap.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "历史指标仅作诊断；training_authorized=false，G9=false，candidate_promoted=false。"
+      ]
+    },
+    {
+      "capability_id": "model.mlip",
+      "layer": "models",
+      "roadmap_line": "D",
+      "implementation_state": "blocked",
+      "test_state": "contract_only",
+      "integration_state": "blocked",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "mcp_servers/materials_calc.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "权重存在；MACE 依赖、登记、来源、许可和隔离授权未闭合。"
+      ]
+    },
+    {
+      "capability_id": "model.registry_and_runtime_serving",
+      "layer": "models",
+      "roadmap_line": "D",
+      "implementation_state": "implemented",
+      "test_state": "verified_historical_isolated",
+      "integration_state": "local_limited",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "deploy/model_assets.manifest.json",
+        "matcurvs_patch/runtime/model_registry.py",
+        "matcurvs_patch/runtime/model_bindings.py",
+        "matcurvs_patch/runtime/model_runtime.py",
+        "matcurvs_patch/runtime/model_serving.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+        "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json"
+      ],
+      "limitations": [
+        "已有运行注册、绑定与降级基础；准入状态仍分散，RAG 路径与配置根目录不一致，MLIP 未登记。"
+      ]
+    },
+    {
+      "capability_id": "data.governance_unified_registry",
+      "layer": "data_and_knowledge",
+      "roadmap_line": "C",
+      "implementation_state": "partial",
+      "test_state": "partially_verified",
+      "integration_state": "local_audit_only",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "materials_data_service",
+        "matcurvs_patch/data_governance",
+        "agent/training_data_gate.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+        "docs/release/stage20/data_source_access_matrix.json"
+      ],
+      "limitations": [
+        "已有组件级策略、切分与资产注册工具；缺跨项目统一 Material/Structure/Paper/Figure/Panel/Curve Registry 契约。"
+      ]
+    },
+    {
+      "capability_id": "scientific.validation_benchmark",
+      "layer": "governance_and_verification",
+      "roadmap_line": "D",
+      "implementation_state": "benchmark_built_not_evaluated",
+      "test_state": "benchmark_self_check_passed",
+      "integration_state": "isolated_offline_only",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "agent/matcurvs_eval_gate.py",
+        "matcurvs_patch/model_optimization/reference_benchmarks.py",
+        "matcurvs_patch/model_optimization/metrics.py"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "Synthetic 45、External 48、Real-world 0；G7=false；基准建设不等于科学验证完成。"
+      ]
+    },
+    {
+      "capability_id": "runtime.environment_gpu",
+      "layer": "platform_engineering",
+      "roadmap_line": "E",
+      "implementation_state": "implemented_verified_historical",
+      "test_state": "verified_isolated_rebuild",
+      "integration_state": "isolated_rebuild",
+      "live_service_state": "not_reverified_now",
+      "scientific_state": "not_applicable",
+      "release_state": "blocked",
+      "code_paths": [
+        "deploy/environments",
+        "deploy/requirements-agent-cpu.lock.txt",
+        "deploy/requirements-agent-cu124.lock.txt",
+        "deploy/requirements-paddle.lock.txt",
+        "deploy/requirements-plottracer.lock.txt"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json"
+      ],
+      "limitations": [
+        "历史四 profile 重建与 GPU 有限完整性通过；不等于 live 或科学验证。"
+      ]
+    },
+    {
+      "capability_id": "release.governance",
+      "layer": "governance_and_verification",
+      "roadmap_line": "E",
+      "implementation_state": "not_release_ready",
+      "test_state": "audited",
+      "integration_state": "isolated_design_only",
+      "live_service_state": "not_verified",
+      "scientific_state": "not_verified",
+      "release_state": "blocked",
+      "code_paths": [
+        "scripts/release_security_check.py",
+        "docs/release/stage20"
+      ],
+      "missing_code_paths": [],
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "limitations": [
+        "仍有正式发布阻断；无 Release Manifest 和真实生产回滚。"
+      ]
+    }
+  ],
+  "summary": {
+    "capability_count": 19,
+    "missing_code_paths": 0,
+    "g7_ready": false,
+    "g9_candidate_acceptance_passed": false,
+    "wp11_release_candidate_allowed": false,
+    "release_ready": false
+  },
+  "source_refs": [
+    {
+      "path": "AGENTS.md",
+      "role": "agent_policy",
+      "exists": true,
+      "bytes": 4225,
+      "sha256": "e56ce2297991dd949f49b7d3dc9731066210b22d7ad5bd4e731ff3f69f3c6d34"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "architecture",
+      "exists": true,
+      "bytes": 16360,
+      "sha256": "30d0ae84ab918708c0582d4d79a6614a2d4a3eb0d0c91f7b6c0cc00632d03e6f"
+    },
+    {
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_manifest",
+      "exists": true,
+      "bytes": 17313,
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "path": "deploy/mcp_registry.json",
+      "role": "mcp_registry",
+      "exists": true,
+      "bytes": 32880,
+      "sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+      "role": "wp6_6_2",
+      "exists": true,
+      "bytes": 25545,
+      "sha256": "b6f1ff24d36d902caccac795029a8a570c15d7b53d73795b81d2c831ad0fab5f"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "role": "wp6_6_3_capabilities",
+      "exists": true,
+      "bytes": 4961,
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+      "role": "permission_matrix",
+      "exists": true,
+      "bytes": 8607,
+      "sha256": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+      "role": "wp6_6_5",
+      "exists": true,
+      "bytes": 3772,
+      "sha256": "2b14b5b3e3eef878176d71fe632fbb65afcb4a1ad6a629d2a68e7b7f61b3fdf9"
+    },
+    {
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "role": "data_access_matrix",
+      "exists": true,
+      "bytes": 45265,
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    },
+    {
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json",
+      "role": "wp8",
+      "exists": true,
+      "bytes": 7219,
+      "sha256": "cdad4073456605175906b7b185bdb4166e0ebfb726f0f5fb2d4202d499454e23"
+    },
+    {
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+      "role": "wp9_2",
+      "exists": true,
+      "bytes": 2609,
+      "sha256": "ab05dfafb0d94cdf730e892bb852a0a183710a353a40042a98f607c40ffd68d3"
+    },
+    {
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_LICENSE_AUDIT.json",
+      "role": "wp9_2_license",
+      "exists": true,
+      "bytes": 21601,
+      "sha256": "b4fd8021a251cf80642007d761f762f41b0083ac7d1db0c267de534ab6d5e1e6"
+    },
+    {
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+      "role": "wp10_7_1",
+      "exists": true,
+      "bytes": 914,
+      "sha256": "b4016a14c7143a1ee144ee9227af1587bcc37502d65e0ba05f9fbacd2f1455c1"
+    },
+    {
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_7_5",
+      "exists": true,
+      "bytes": 2376,
+      "sha256": "5af6e34cc751cf90b031ebc74c47c0917869c732bf8245508d1e84d527e01fe8"
+    },
+    {
+      "path": "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json",
+      "role": "wp10_7_binding",
+      "exists": true,
+      "bytes": 1383,
+      "sha256": "e50de6d8c7296fc200b87da3a2964354fe4451837f1960695dea71a21a073526"
+    },
+    {
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+      "role": "wp10_9_5",
+      "exists": true,
+      "bytes": 8134,
+      "sha256": "30fd0137deef9c373abffe45f0fd7a1ef095ca30ce9da6a56176bb038df1938e"
+    },
+    {
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+      "role": "wp10_9_blockers",
+      "exists": true,
+      "bytes": 6880,
+      "sha256": "72b1b520a834dc403998e66c5b9a317886dc24565ef4032b3026700340a53c41"
+    },
+    {
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+      "role": "wp10_10",
+      "exists": true,
+      "bytes": 1484,
+      "sha256": "dabdae1828d8495ee4137729ba207648687a59974404b4ad1aeb21b491a0cca2"
+    },
+    {
+      "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+      "role": "wp10_11",
+      "exists": true,
+      "bytes": 2301,
+      "sha256": "c1fbf2e0dc89af9c6d94c523ede074a6d59dd0126ca25e3ff58ef6ffe4ea1f2f"
+    },
+    {
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_12",
+      "exists": true,
+      "bytes": 62491,
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    }
+  ]
+}

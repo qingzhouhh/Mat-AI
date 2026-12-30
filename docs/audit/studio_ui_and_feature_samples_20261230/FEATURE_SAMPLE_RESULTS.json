@@ -1,0 +1,408 @@
+{
+  "schema_version": "materials-agent/studio-feature-samples/v1",
+  "generated_at": "2026-12-30T08:50:00Z",
+  "repository": "/root/autodl-tmp/mat-ai/projects/material-agent",
+  "base_url": "http://127.0.0.1:8090",
+  "verification_user_id": "studio-verification-f4ef90d9d2",
+  "scope": {
+    "live_service_samples": true,
+    "isolated_runtime_user": true,
+    "production_switch": false,
+    "model_weight_changes": false,
+    "holdout_accessed": false,
+    "scientific_accuracy_verified": false
+  },
+  "ui_adjustments": {
+    "free_chat_initial_view": {
+      "status": "served_and_static_verified",
+      "changes": [
+        "welcome state uses content-driven height and no internal messages scroll",
+        "first chat message removes is-welcome and restores normal scroll",
+        "compact welcome content and composer spacing"
+      ],
+      "browser_screenshot_verified": false
+    },
+    "visualization_density": {
+      "status": "served_and_static_verified",
+      "changes": [
+        "analysis cards use compact auto-fit layout",
+        "download tiles and delivery dialog spacing reduced",
+        "workbench panel and detail spacing compacted"
+      ],
+      "browser_screenshot_verified": false
+    }
+  },
+  "feature_samples": [
+    {
+      "entry_id": "chat",
+      "label": "对话",
+      "panel_id": "panel-chat",
+      "status": "technical_verified",
+      "samples": [
+        {
+          "case_id": "free_chat_v2",
+          "job_id": "job_4a436568ecd64c14b90c",
+          "job_status": "succeeded",
+          "technical_pass": true,
+          "summary": "Qwen3-14B-Q4_K_M answered with two local literature citations; verification status verified and answer_allowed=true.",
+          "trace_id": "trace_d8a37ff023994854993fe3cafc021608"
+        }
+      ],
+      "limits": [
+        "model execution and evidence contract success are not domain-expert correctness validation"
+      ]
+    },
+    {
+      "entry_id": "research_workbench",
+      "label": "研究工作台",
+      "panel_id": "panel-workbench",
+      "status": "technical_verified",
+      "samples": [
+        {
+          "check": "workbench_aggregation",
+          "job_id": "job_3381dcc0a35a4d98945d",
+          "status": "verified",
+          "artifact_count": 3,
+          "trace_count_for_job": 0,
+          "review_count_for_job": 0,
+          "aggregation_complete": false,
+          "reason": "bulk result items omitted; warning result_summary_truncated; no unavailable section"
+        },
+        {
+          "check": "artifact_query_and_download",
+          "status": "verified",
+          "download_http": 200,
+          "download_bytes": 1219,
+          "sha256_verified": true
+        },
+        {
+          "check": "trace_query",
+          "status": "verified",
+          "trace_id": "trace_d8a37ff023994854993fe3cafc021608",
+          "invocation_count": 1,
+          "chain_nodes": 4
+        },
+        {
+          "check": "review_queue_readonly",
+          "status": "verified",
+          "count": 1,
+          "mutated": false
+        }
+      ],
+      "limits": [
+        "API and read-only aggregation verified; no headless-browser E2E was available"
+      ]
+    },
+    {
+      "entry_id": "materials_project",
+      "label": "MP 材料库",
+      "panel_ids": [
+        "panel-discovery",
+        "panel-archive"
+      ],
+      "status": "technical_verified",
+      "samples": [
+        {
+          "case_id": "mp_discovery",
+          "job_id": "job_a780867c258249e19d7c",
+          "technical_pass": true,
+          "summary": "Li-Fe-O filter: 413 matches, 5 returned; first mp-1177781 Li2VFe(P2O7)2, 2.0322 eV."
+        },
+        {
+          "case_id": "mp_archive_formula",
+          "job_id": "job_538cfb814e304f1db221",
+          "technical_pass": true,
+          "summary": "Exact SiO2 returned 4 polymorphs; profile mp-7000, 5.678 eV, e_hull 0."
+        },
+        {
+          "case_id": "mp_compare",
+          "job_id": "job_321ffa021fbe4b1e908f",
+          "technical_pass": true,
+          "summary": "2/2 exact IDs resolved for MgS2O7 and LiFePO4 with requested properties."
+        }
+      ],
+      "limits": [
+        "computational database values are not experimental measurements or synthesis guarantees"
+      ]
+    },
+    {
+      "entry_id": "batch_files",
+      "label": "批量文件",
+      "panel_id": "panel-batch",
+      "status": "technical_verified",
+      "samples": [
+        {
+          "case_id": "pdf_extract",
+          "job_id": "job_bdab65ce44e74d58a412",
+          "technical_pass": true,
+          "summary": "One-page PDF extracted; document_id 7e8c9ec89f425ab6; one text section."
+        },
+        {
+          "case_id": "batch_paper_summary",
+          "job_id": "job_3381dcc0a35a4d98945d",
+          "technical_pass": true,
+          "summary": "One PDF succeeded, zero failed; one Figure located; three artifacts produced."
+        }
+      ],
+      "limits": [
+        "summary mode did not run curve extraction and is not human truth"
+      ]
+    },
+    {
+      "entry_id": "image_analysis",
+      "label": "图谱分析",
+      "panel_id": "panel-image",
+      "status": "technical_verified_with_expected_degradation",
+      "samples": [
+        {
+          "case_id": "image_detect_type",
+          "job_id": "job_9566dace09054b3fb67a",
+          "technical_pass": true,
+          "summary": "line_chart; recommended route chart; no classifier conflict."
+        },
+        {
+          "case_id": "image_curve_count_cv",
+          "job_id": "job_b6c05e4ccdf64313bfd5",
+          "technical_pass": true,
+          "summary": "Two curves detected by CV/legend/color signal, confidence 0.87."
+        },
+        {
+          "case_id": "image_curve_count_vision",
+          "job_id": "job_4c50c4055539414a8cfe",
+          "technical_pass": true,
+          "summary": "Vision model returned two lines."
+        },
+        {
+          "case_id": "image_tab_auto",
+          "job_id": "job_e4f59b50a59348bca78e",
+          "technical_pass": true,
+          "summary": "0 succeeded, 1 degraded, 0 failed; axis calibration unreliable at 280px; pixel/normalized output and review created.",
+          "review_id": "rev_cf65d40c16534c2ccdc9"
+        }
+      ],
+      "limits": [
+        "CV and vision counts are not human Gold",
+        "degradation is expected quality-contract behavior, not scientific accuracy"
+      ]
+    },
+    {
+      "entry_id": "xrd",
+      "label": "XRD 模拟",
+      "panel_id": "panel-xrd",
+      "status": "technical_verified",
+      "samples": [
+        {
+          "case_id": "xrd_predict",
+          "job_id": "job_f72f3ac615e149608417",
+          "technical_pass": true,
+          "summary": "alpha-quartz SiO2 ideal Cu K-alpha pattern; peaks include 20.88, 26.66, 36.58, 39.50 degrees."
+        },
+        {
+          "case_id": "xrd_phase_match",
+          "job_id": "job_fed8c685c41144649122",
+          "technical_pass": true,
+          "summary": "NaCl peak set ranked rock-salt NaCl first, score 0.930608, observed coverage 1.0; candidate-requires-confirmation."
+        }
+      ],
+      "limits": [
+        "ideal kinematical simulation and candidate matching are not experimental refinement or final identification"
+      ]
+    },
+    {
+      "entry_id": "literature",
+      "label": "文献检索",
+      "panel_id": "panel-literature",
+      "status": "technical_verified",
+      "samples": [
+        {
+          "case_id": "literature_search",
+          "job_id": "job_055bcbcf08864cdcad62",
+          "technical_pass": true,
+          "summary": "3 results; hybrid_full with BM25, Dense, and BGE Reranker loaded/executed; degraded=false; local static snapshot of 14877 chunks."
+        }
+      ],
+      "limits": [
+        "local static snapshot is not live web search and freshness_verified=false"
+      ]
+    },
+    {
+      "entry_id": "curve_calculator",
+      "label": "曲线计算",
+      "panel_id": "panel-experiment",
+      "status": "technical_verified",
+      "samples": [
+        {
+          "case_id": "curve_summary",
+          "job_id": "job_5d42d2e314be45bd94bb",
+          "technical_pass": true,
+          "summary": "401 points, x range 10-30, signed trapezoid area 129.578214."
+        },
+        {
+          "case_id": "curve_peaks",
+          "job_id": "job_f76f65c21cfe43599465",
+          "technical_pass": true,
+          "summary": "Peaks detected at 20.0 and 24.0."
+        },
+        {
+          "case_id": "curve_fwhm",
+          "job_id": "job_2669a21010a74ce09012",
+          "technical_pass": true,
+          "summary": "FWHM 2.354639 at peak x=20.0."
+        },
+        {
+          "case_id": "curve_raman",
+          "job_id": "job_e954e35ec7324340be02",
+          "technical_pass": true,
+          "summary": "Raman D/G sample completed with I_D/I_G 0.785714286."
+        },
+        {
+          "case_id": "curve_eis",
+          "job_id": "job_2da6071ee1994a2d860e",
+          "technical_pass": true,
+          "summary": "EIS high-frequency intercept 1.2."
+        },
+        {
+          "case_id": "curve_stacked",
+          "job_id": "job_a9f2a98de83045729b8e",
+          "technical_pass": true,
+          "summary": "Stacked baseline offset 5.0."
+        },
+        {
+          "case_id": "curve_peak_ratio",
+          "job_id": "job_c66c6b5fcd20499fa4b5",
+          "technical_pass": true,
+          "summary": "Two-range peak ratio 0.785714."
+        }
+      ],
+      "limits": [
+        "deterministic calculations on generated curves; not validation of arbitrary real experimental data"
+      ]
+    },
+    {
+      "entry_id": "tool_lab",
+      "label": "工具实验室",
+      "panel_id": "panel-tools",
+      "status": "technical_verified_with_policy_boundaries",
+      "samples": [
+        {
+          "case_id": "unit_validation",
+          "job_id": "job_3ef8e9e6302843568c5d",
+          "technical_pass": true,
+          "summary": "350 mAh/g dimensionally valid; SI value 1260000.0."
+        },
+        {
+          "case_id": "formula_parse",
+          "job_id": "job_0a6c9144fda84f7f80f9",
+          "technical_pass": true,
+          "summary": "Fe2O3 parsed; molar mass 159.687 g/mol."
+        },
+        {
+          "case_id": "formula_feasibility",
+          "job_id": "job_47eb65e17c0347fba126",
+          "technical_pass": true,
+          "summary": "LiCoO2 screening feasible=true with two oxidation-state solutions."
+        },
+        {
+          "case_id": "crystal_build",
+          "job_id": "job_4b12fe2c0fc04342a25b",
+          "technical_pass": true,
+          "summary": "fcc Cu built; a=3.61 A; 1 atom; cell length 2.553 A."
+        },
+        {
+          "case_id": "structure_analyze",
+          "job_id": "job_638d63ce0405492dadca",
+          "technical_pass": true,
+          "summary": "SiO2 structure/composition contract exercised."
+        },
+        {
+          "case_id": "eln_readonly_search",
+          "job_id": "job_fcdd8adf1cfb4e2285c5",
+          "technical_pass": true,
+          "summary": "Read-only LiFePO4 search returned one existing record."
+        },
+        {
+          "case_id": "recipe_validation",
+          "job_id": "job_1df5f1690b154a76bad1",
+          "technical_pass": true,
+          "summary": "Valid contract with source warnings preserved."
+        },
+        {
+          "case_id": "dft_interface",
+          "job_id": "job_a847d0cacb464d45821d",
+          "technical_pass": true,
+          "summary": "interface_only template returned; no DFT execution."
+        },
+        {
+          "case_id": "md_interface",
+          "job_id": "job_bddc4235bb474663a6e4",
+          "technical_pass": true,
+          "summary": "interface_only template returned; no MD execution."
+        }
+      ],
+      "policy_blocked_samples": [
+        {
+          "case_id": "mp_material_data",
+          "job_id": "job_3e814cb3fe9444cfba42",
+          "reason": "materials data access blocked by the shared registry policy"
+        },
+        {
+          "case_id": "jarvis_query",
+          "job_id": "job_6f90637d4e1242deaf22",
+          "reason": "materials data access blocked by the shared registry policy"
+        },
+        {
+          "case_id": "starrydata_query",
+          "job_id": "job_5a57fc4cf9b14b48bdc1",
+          "reason": "materials data access blocked by the shared registry policy"
+        }
+      ],
+      "limits": [
+        "protected data-source access remains authorization-blocked",
+        "DFT/MD tools are interface-only and do not execute calculations",
+        "SMACT feasibility is screening, not thermodynamic or synthesis validation"
+      ]
+    }
+  ],
+  "defect_found_and_fixed": {
+    "issue": "Tool Lab search_pdf_document did not resolve uploaded document_json",
+    "initial_error": "manifest_not_found",
+    "initial_failed_case": "pdf_search_document",
+    "original_failure_retained": true,
+    "fix_file": "agent/worker.py",
+    "fix_summary": "resolve document_json through the per-user upload root like file/manifest fields",
+    "regression_test": "agent/tests/test_worker_contracts.py::test_tool_run_resolves_document_json_upload",
+    "post_fix_live_rechecks": [
+      {
+        "case_id": "pdf_search_document_recheck",
+        "job_id": "job_305eb321270c41fea335",
+        "status": "succeeded"
+      },
+      {
+        "case_id": "pdf_search_document_hit",
+        "job_id": "job_2bc874dbffd84c158e94",
+        "status": "succeeded",
+        "hit_count": 1,
+        "score": 0.863
+      }
+    ]
+  },
+  "summary": {
+    "studio_entries_total": 9,
+    "studio_entries_with_samples": 9,
+    "direct_tool_cases": 18,
+    "interactive_and_file_cases": 19,
+    "recorded_cases_total": 37,
+    "technical_passed": 33,
+    "policy_blocked": 3,
+    "pre_fix_failure_retained": 1,
+    "workbench_live_checks_total": 8,
+    "workbench_live_checks_passed": 8,
+    "scientific_accuracy_verified": false
+  },
+  "evidence_refs": [
+    "DIRECT_TOOL_SAMPLES.json",
+    "INTERACTIVE_AND_FILE_SAMPLES.json",
+    "WORKBENCH_AND_LIVE_RECHECK.json",
+    "TEST_EVIDENCE.json"
+  ]
+}

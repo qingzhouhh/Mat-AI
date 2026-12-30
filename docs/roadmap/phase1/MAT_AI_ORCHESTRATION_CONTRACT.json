@@ -1,0 +1,34 @@
+{
+  "schema_version": "mat-ai/orchestration-contract/v1",
+  "generated_at": "2026-12-30T01:38:34Z",
+  "compatibility_facade": "agent.core.MaterialsAgent",
+  "assembly_boundary": "agent.orchestration.runtime.OrchestrationRuntime",
+  "single_orchestrator": true,
+  "second_execution_state_store": false,
+  "session_state_owner": "agent.core.MaterialsAgent",
+  "persistent_trace_owner": "agent.trace_store.ToolTraceStore",
+  "components": {
+    "planner": "agent.planning.StructuredPlanner",
+    "plan_validator": "agent.planning.PlanValidator",
+    "planner_router": "agent.routing.PlannerRouter",
+    "task_router": "agent.workflows.TaskRouter",
+    "tool_executor": "agent.execution.ToolExecutor",
+    "verifier": "agent.verification.EvidenceVerifier",
+    "task_verifier": "agent.workflows.AgentTaskVerifier",
+    "workflow_executor": "agent.workflows.WorkflowExecutor",
+    "trace_bundle_builder": "agent.workflows.TraceBundleBuilder"
+  },
+  "workflow_boundary": {
+    "uses_shared_tool_executor": true,
+    "uses_shared_verifier": true,
+    "trace_id_propagated_to_tool_calls": true,
+    "does_not_create_job_or_review_state": true
+  },
+  "trace_propagation": {
+    "envelope_has_trace_id": true,
+    "attempt_event_has_trace_id": true,
+    "injection_mode": "explicit_trace_id_argument_only",
+    "bundle_mismatch_mode": "preserve_and_mark_needs_review",
+    "persistent_trace_store": "agent.trace_store.ToolTraceStore"
+  }
+}

@@ -1,0 +1,826 @@
+{
+  "acceptance_levels": {
+    "actual_rollback_verified": false,
+    "core_platform_demonstrable": true,
+    "gpu_integrity_reverified_in_wp7": false,
+    "independent_human_holdout_verified": false,
+    "production_data_exposure_verified": false,
+    "real_tool_behavior_verified": true,
+    "scientific_accuracy_verified": false
+  },
+  "boundaries": {
+    "data_access_level_changed": false,
+    "formal_release_manifest_created": false,
+    "holdout_executed": false,
+    "production_state_modified": false
+  },
+  "capabilities": [
+    {
+      "boundaries": [
+        "实时探针用确定性规划替身验证规划、校验、执行和 Trace 组件。",
+        "自然语言规划依据 WP6.6.3 的真实模型推理记录；WP7 未重新执行 GPU 推理验收。"
+      ],
+      "capability_id": "agent_orchestrator",
+      "evidence": {
+        "contract_count": 44,
+        "execution_status": "ok",
+        "plan_executable": true,
+        "plan_valid": true,
+        "planner_mode": "deterministic_test_double",
+        "registry_tool_count": 44,
+        "selected_tool": "analyze_curve_file",
+        "trace_persisted": true,
+        "wp6_scientific_accuracy_verified_count": 0,
+        "wp6_verified_inference_count": 10
+      },
+      "name": "Agent Orchestrator",
+      "probe_results": [
+        {
+          "elapsed_ms": 1803.765,
+          "error": null,
+          "ok": true,
+          "probe": "orchestration",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 1.673,
+          "error": null,
+          "ok": true,
+          "probe": "wp6",
+          "status": "wp6_6_audit_complete_release_blocked"
+        }
+      ],
+      "report_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_blocker_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_profile_admission.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+        "data/reports/wp7/stage18/stage18_acceptance.json",
+        "data/reports/wp7/stage18/stage18_e2e_matrix.json",
+        "data/reports/wp7/stage18/stage18_trace_audit.json",
+        "data/reports/wp7/stage18/stage18_job_recovery_audit.json",
+        "data/reports/wp7/stage18/stage18_review_revision_audit.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "任务理解、计划、工具选择、执行编排",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "工具发现与注册核对使用真实 MCP Server 对象；独立 stdio 协议由 WP7.6 回归命令验证。"
+      ],
+      "capability_id": "mcp",
+      "evidence": {
+        "contract_count": 44,
+        "contracts_match_registry": true,
+        "declared_tool_count": 44,
+        "exposed_tool_count": 44,
+        "server_count": 7,
+        "servers": [
+          {
+            "expected_tool_count": 2,
+            "exposed_tool_count": 2,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.literature",
+            "name": "materials-literature",
+            "ok": true
+          },
+          {
+            "expected_tool_count": 6,
+            "exposed_tool_count": 6,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.property",
+            "name": "materials-property",
+            "ok": true
+          },
+          {
+            "expected_tool_count": 3,
+            "exposed_tool_count": 3,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.structure",
+            "name": "materials-structure",
+            "ok": true
+          },
+          {
+            "expected_tool_count": 13,
+            "exposed_tool_count": 13,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.materials_calc",
+            "name": "materials-calc",
+            "ok": true
+          },
+          {
+            "expected_tool_count": 10,
+            "exposed_tool_count": 10,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.document_tool",
+            "name": "materials-document",
+            "ok": true
+          },
+          {
+            "expected_tool_count": 6,
+            "exposed_tool_count": 6,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.matcurvs_tool",
+            "name": "matcurvs",
+            "ok": true
+          },
+          {
+            "expected_tool_count": 4,
+            "exposed_tool_count": 4,
+            "extra_tools": [],
+            "missing_tools": [],
+            "module": "mcp_servers.eln",
+            "name": "materials-eln",
+            "ok": true
+          }
+        ]
+      },
+      "name": "MCP",
+      "probe_results": [
+        {
+          "elapsed_ms": 419.611,
+          "error": null,
+          "ok": true,
+          "probe": "mcp",
+          "status": "ok"
+        }
+      ],
+      "report_refs": [
+        "deploy/mcp_registry.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "工具发现、协议注册、参数校验、错误处理",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "真实 PDF 提取成功；复杂复合 Figure 的 Panel 分割和配方提取仍可能降级。",
+        "本地论文只用于内部复核，不能再分发。"
+      ],
+      "capability_id": "pdf",
+      "evidence": {
+        "backend": "pymupdf_fallback",
+        "image_count": 3,
+        "page_count": 13,
+        "sample_path": "data/papers/P06_Wang2017_STAM_Li-ion结构性能关系.pdf",
+        "stage18_figure_count": null,
+        "stage18_panel_count": null
+      },
+      "name": "PDF",
+      "probe_results": [
+        {
+          "elapsed_ms": 130.045,
+          "error": null,
+          "ok": true,
+          "probe": "pdf",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 1.98,
+          "error": null,
+          "ok": true,
+          "probe": "stage18",
+          "status": "verified_with_explicit_boundaries"
+        }
+      ],
+      "report_refs": [
+        "data/reports/wp7/stage18/stage18_acceptance.json",
+        "data/reports/wp7/stage18/stage18_e2e_matrix.json",
+        "data/reports/wp7/stage18/stage18_trace_audit.json",
+        "data/reports/wp7/stage18/stage18_job_recovery_audit.json",
+        "data/reports/wp7/stage18/stage18_review_revision_audit.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "论文提取、Figure/Panel 与正文关联",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "真实图像可以分类并提取曲线，但示例 XRD 计数置信度低，结果明确标记 degraded。",
+        "Stage 18 的真实 Panel 提取返回两条曲线，但 legend_binding_unconfirmed，不能据此声称图例绑定或科学精度已验收。"
+      ],
+      "capability_id": "matcurvs",
+      "evidence": {
+        "curve_count": 1,
+        "curve_count_confidence": 0.1,
+        "curve_count_status": "degraded",
+        "degradation_reasons": [
+          "low_confidence_curve_count"
+        ],
+        "primary_class": "xrd_or_spectrum",
+        "recommended_route": "analyze_xrd_image",
+        "stage18_coordinate_space": "real",
+        "stage18_degradation_reasons": [
+          "legend_binding_unconfirmed"
+        ],
+        "stage18_extracted_curve_count": 2,
+        "stage18_extraction_status": "degraded"
+      },
+      "name": "MatCurvs",
+      "probe_results": [
+        {
+          "elapsed_ms": 4728.824,
+          "error": null,
+          "ok": true,
+          "probe": "matcurvs",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 1.98,
+          "error": null,
+          "ok": true,
+          "probe": "stage18",
+          "status": "verified_with_explicit_boundaries"
+        }
+      ],
+      "report_refs": [
+        "data/reports/wp7/stage18/stage18_acceptance.json",
+        "data/reports/wp7/stage18/stage18_e2e_matrix.json",
+        "data/reports/wp7/stage18/stage18_trace_audit.json",
+        "data/reports/wp7/stage18/stage18_job_recovery_audit.json",
+        "data/reports/wp7/stage18/stage18_review_revision_audit.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "图表识别、曲线追踪、坐标恢复和产物输出",
+      "status": "partially_implemented"
+    },
+    {
+      "boundaries": [
+        "峰位、FWHM、面积和拉曼 ID/IG 依赖采样密度、基线与显式参数。",
+        "归一化强度和比例只作曲线内部比较，不替代原始谱图或精修。"
+      ],
+      "capability_id": "curve_analysis",
+      "evidence": {
+        "curve_peaks": {
+          "coordinate_space": "real",
+          "peak_count": 2,
+          "peaks": [
+            {
+              "intensity": 1.0,
+              "prominence": 0.95,
+              "x": 26.5
+            },
+            {
+              "intensity": 0.33,
+              "prominence": 0.28,
+              "x": 35.0
+            }
+          ],
+          "sample_path": "examples/sample_data/08_calibrated_peak_curve.csv",
+          "status": "ok"
+        },
+        "raman": {
+          "baseline_method": "none",
+          "id_ig_ratio": 0.68912456,
+          "ratio_mode": "height",
+          "sample_path": "examples/sample_data/09_raman_id_ig_demo.csv",
+          "status": "ok"
+        }
+      },
+      "name": "曲线分析",
+      "probe_results": [
+        {
+          "elapsed_ms": 317.947,
+          "error": null,
+          "ok": true,
+          "probe": "curves_xrd",
+          "status": "ok"
+        }
+      ],
+      "report_refs": [],
+      "runtime_probe_ok": true,
+      "scope": "峰位、FWHM、面积、d 间距等数值分析",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "XRD 计算为已知结构的理想运动学粉末谱，不是 Rietveld 精修。",
+        "物相筛查只返回候选排序和匹配证据，不保证唯一物相。"
+      ],
+      "capability_id": "xrd",
+      "evidence": {
+        "xrd_phase_match": {
+          "candidate_count": 1,
+          "caveat": "候选相位仅基于本地已验证 CIF 的理想粉末峰位；必须结合原始谱、元素信息和文献人工复核",
+          "review_required": true,
+          "status": "ok"
+        },
+        "xrd_prediction": {
+          "caveat": "理想粉末衍射计算，相对强度按本相最强峰归一化为100；未包含织构、应变、择优取向、仪器展宽、非晶相或固溶体变化，不能替代实测图谱或 Rietveld 精修",
+          "first_peaks": [
+            {
+              "d_spacing_angstrom": 3.2563,
+              "hkl": [
+                1,
+                1,
+                1
+              ],
+              "intensity": 12.1,
+              "two_theta": 27.39
+            },
+            {
+              "d_spacing_angstrom": 2.8201,
+              "hkl": [
+                0,
+                0,
+                2
+              ],
+              "intensity": 50.0,
+              "two_theta": 31.73
+            },
+            {
+              "d_spacing_angstrom": 2.82,
+              "hkl": [
+                2,
+                0,
+                0
+              ],
+              "intensity": 100.0,
+              "two_theta": 31.73
+            },
+            {
+              "d_spacing_angstrom": 1.9941,
+              "hkl": [
+                2,
+                0,
+                2
+              ],
+              "intensity": 65.6,
+              "two_theta": 45.49
+            },
+            {
+              "d_spacing_angstrom": 1.994,
+              "hkl": [
+                2,
+                2,
+                0
+              ],
+              "intensity": 32.8,
+              "two_theta": 45.49
+            }
+          ],
+          "formula": "NaCl",
+          "method": "ideal kinematic powder diffraction from explicit crystal structure",
+          "peak_count": 8,
+          "status": "ok"
+        }
+      },
+      "name": "XRD",
+      "probe_results": [
+        {
+          "elapsed_ms": 317.947,
+          "error": null,
+          "ok": true,
+          "probe": "curves_xrd",
+          "status": "ok"
+        }
+      ],
+      "report_refs": [
+        "docs/XRD_PREDICTION_SCOPE.md"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "图谱定量边界、理想 XRD 模拟和候选物相匹配",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "没有频率轴时 EIS 只给 Nyquist 几何估计 Rs 和 Rct，不等同于等效电路拟合。",
+        "GCD 全曲线积分不等于可逆比容量；缺少电流、质量、时间或电压单位时返回 needs_review。",
+        "显式时间/电压单位参与计算，但当前结果契约仍保留 unknown_x_unit/unknown_y_unit 展示字段，使用方需以显式输入为准并人工复核。"
+      ],
+      "capability_id": "eis_gcd",
+      "evidence": {
+        "eis": {
+          "assumptions": [
+            "没有频率轴时只能从 Nyquist 几何交点近似 Rs/Rct，不能验证等效电路"
+          ],
+          "metrics": [
+            {
+              "confidence": 0.55,
+              "method": "nyquist_geometric_real_axis_crossing",
+              "name": "Rs",
+              "unit": "ohm",
+              "value": 7.5
+            },
+            {
+              "confidence": 0.5,
+              "method": "maximum_absolute_imaginary_component_proxy",
+              "name": "nyquist_x_at_max_abs_y",
+              "unit": "ohm",
+              "value": 40.0
+            },
+            {
+              "confidence": 0.5,
+              "method": "two_real_axis_crossings",
+              "name": "Rct_geometric_estimate",
+              "unit": "ohm",
+              "value": 57.5
+            }
+          ],
+          "nyquist_geometry_only": true,
+          "real_axis_crossings": [
+            7.5,
+            65.0
+          ],
+          "status": "ok",
+          "warnings": [
+            "Rct 不是等效电路拟合值；需要频率轴、模型、参数边界和 RMSE/chi-square 才能正式拟合"
+          ]
+        },
+        "gcd": {
+          "assumptions": [
+            "比容量按所选时间区间的总电荷 IΔt/(3.6m) 计算；未区分充电/放电支路"
+          ],
+          "duration_s": 3600.0,
+          "energy_density_Wh_kg": 3500.0,
+          "specific_capacity_mAh_g": 1000.0,
+          "status": "ok",
+          "warnings": [
+            "全曲线积分不等于可逆比容量；需要分别选择放电支路或截止电压区间"
+          ]
+        },
+        "missing_inputs": {
+          "contract_status": "insufficient_input",
+          "missing_parameters": [
+            "current_a",
+            "sample_mass_g",
+            "time_unit",
+            "voltage_unit"
+          ],
+          "review_required": true,
+          "status": "needs_review"
+        }
+      },
+      "name": "EIS/GCD",
+      "probe_results": [
+        {
+          "elapsed_ms": 1.284,
+          "error": null,
+          "ok": true,
+          "probe": "electrochem",
+          "status": "ok"
+        }
+      ],
+      "report_refs": [
+        "docs/MATERIALS_ANALYSIS_CONTRACT.md"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "电化学曲线指标、单位与缺失参数边界",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "MP、JARVIS 和 Starrydata2 仅在 local_audit 模式可读。",
+        "production 模式保持 fail-closed；这不代表已获得生产访问、训练或再分发授权。"
+      ],
+      "capability_id": "materials_db",
+      "evidence": {
+        "access_mode": "local_audit",
+        "jarvis": {
+          "record_count": 3,
+          "records": [
+            {
+              "dataset_id": "jarvis",
+              "formula": "TiO2",
+              "material_id": "JVASP-10036",
+              "property": null,
+              "registry_status": "raw_audit_verified_not_staged",
+              "source": "jarvis",
+              "source_version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries.",
+              "unit": null,
+              "value": null
+            },
+            {
+              "dataset_id": "jarvis",
+              "formula": "TiO2",
+              "material_id": "JVASP-104",
+              "property": null,
+              "registry_status": "raw_audit_verified_not_staged",
+              "source": "jarvis",
+              "source_version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries.",
+              "unit": null,
+              "value": null
+            },
+            {
+              "dataset_id": "jarvis",
+              "formula": "TiO2",
+              "material_id": "JVASP-10490",
+              "property": null,
+              "registry_status": "raw_audit_verified_not_staged",
+              "source": "jarvis",
+              "source_version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries.",
+              "unit": null,
+              "value": null
+            }
+          ],
+          "status": "ok",
+          "warnings": [
+            "jarvis:local_audit_only",
+            "jarvis:service_exposure_not_authorized"
+          ]
+        },
+        "materials_project": {
+          "record_count": 8,
+          "records": [
+            {
+              "dataset_id": "materials_project",
+              "formula": "Si",
+              "material_id": "mp-aaaaaabb",
+              "property": "band_gap",
+              "registry_status": "raw_audited_license_pending",
+              "source": "materials_project",
+              "source_version": "2026.09.28",
+              "unit": "eV",
+              "value": 0.0
+            },
+            {
+              "dataset_id": "materials_project",
+              "formula": "Si",
+              "material_id": "mp-aaaaaabb",
+              "property": "density",
+              "registry_status": "raw_audited_license_pending",
+              "source": "materials_project",
+              "source_version": "2026.09.28",
+              "unit": "g/cm^3",
+              "value": 3.34221774158967
+            },
+            {
+              "dataset_id": "materials_project",
+              "formula": "Si",
+              "material_id": "mp-aaaaaabi",
+              "property": "band_gap",
+              "registry_status": "raw_audited_license_pending",
+              "source": "materials_project",
+              "source_version": "2026.09.28",
+              "unit": "eV",
+              "value": 0.0
+            },
+            {
+              "dataset_id": "materials_project",
+              "formula": "Si",
+              "material_id": "mp-aaaaaabi",
+              "property": "density",
+              "registry_status": "raw_audited_license_pending",
+              "source": "materials_project",
+              "source_version": "2026.09.28",
+              "unit": "g/cm^3",
+              "value": 3.1795272081292705
+            }
+          ],
+          "status": "ok",
+          "warnings": [
+            "materials_project:formula_resolved_to_multiple_source_candidates",
+            "materials_project:multiple_polymorphs_or_candidates_require_review",
+            "materials_project:formula_resolution_is_source_scoped_not_global_identity",
+            "materials_project:formula_candidate_result_limit_reached",
+            "materials_project:local_audit_only",
+            "materials_project:service_exposure_not_authorized",
+            "materials_project:license_review_required"
+          ]
+        },
+        "production_access_mode": "production",
+        "production_fail_closed": true,
+        "resolution": {
+          "canonical_formula": "Si",
+          "phase_candidate_count": 1,
+          "resolution": "local_exact_candidate",
+          "status": "ok"
+        },
+        "starrydata2": {
+          "record_count": 1,
+          "records": [
+            {
+              "dataset_id": "starrydata2",
+              "formula": null,
+              "material_id": "43257:47124",
+              "property": "Discharge capacity",
+              "registry_status": "staged_isolated_subset",
+              "source": "starrydata2",
+              "source_version": "GitHub dated release data-20261224 (published 2026-12-24; tag commit 0d8edce2e459727c90976cf55c589623fcdf36e7); manifest db_snapshot 2026-12-25 02:00:02 UTC+0900; Figshare monthly snapshot 20261201_starrydata2 DOI 10.6084/m9.figshare.35162644.v1.",
+              "unit": "A*s/kg",
+              "value": null
+            }
+          ],
+          "status": "ok",
+          "warnings": [
+            "starrydata2:experimental_curve_result_truncated",
+            "starrydata2:local_audit_only",
+            "starrydata2:service_exposure_not_authorized"
+          ]
+        }
+      },
+      "name": "Materials DB",
+      "probe_results": [
+        {
+          "elapsed_ms": 2028.763,
+          "error": null,
+          "ok": true,
+          "probe": "materials",
+          "status": "ok"
+        }
+      ],
+      "report_refs": [
+        "docs/release/stage20/DATA_PRODUCTION_ACCESS_AUDIT.md",
+        "configs/data_governance/external_sources.v1.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "MP/JARVIS/Starrydata2 本地查询与来源追溯",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "本探针只验证本地静态文献快照，不声称检索实时在线结果。",
+        "检索命中是为人工核验提供证据位置，不等于完整综述或科学结论确认。"
+      ],
+      "capability_id": "literature",
+      "evidence": {
+        "corpus_scope": "local_static_snapshot",
+        "query": "LiFePO4 正极 材料 改性",
+        "result_count": 2,
+        "retrieval_mode": "hybrid_full",
+        "top_results": [
+          {
+            "chunk_id": 591,
+            "score": 0.446887,
+            "source": "data/literature/materials-fundamentals.md"
+          },
+          {
+            "chunk_id": 583,
+            "score": 0.01685,
+            "source": "data/literature/materials-domain-overviews.md"
+          }
+        ]
+      },
+      "name": "Literature",
+      "probe_results": [
+        {
+          "elapsed_ms": 3854.267,
+          "error": null,
+          "ok": true,
+          "probe": "literature",
+          "status": "ok"
+        }
+      ],
+      "report_refs": [],
+      "runtime_probe_ok": true,
+      "scope": "本地文献检索及可定位证据引用",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "ELN 探针使用临时 SQLite 数据库，不修改生产 ELN。",
+        "人工复核和修订产物能落盘，但不代表科学正确性已经由领域专家确认。"
+      ],
+      "capability_id": "eln_review",
+      "evidence": {
+        "approval": "ok",
+        "created": "ok",
+        "isolated_database": true,
+        "loaded": "ok",
+        "production_database_modified": false,
+        "search": "ok",
+        "stage18_review_summary": {
+          "corrected_sha256": "293604a2cebec4f5721a60df1469bf1edbd1d585aa9f824f44ad334eeb506ce7",
+          "idempotent_repeat": true,
+          "parent_sha256": "fa8d7348d299742f6aafa83f942c7f005308a8664b69ffc053e89f7a2e2841a7",
+          "review_id": "rev_564562422ae17acc0fd5",
+          "revision_id": "revcorr_20261229T060732Z_b5ca367a8bfcd3",
+          "training_manifest_lines": 1
+        }
+      },
+      "name": "ELN/Review",
+      "probe_results": [
+        {
+          "elapsed_ms": 1064.513,
+          "error": null,
+          "ok": true,
+          "probe": "eln",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 1.98,
+          "error": null,
+          "ok": true,
+          "probe": "stage18",
+          "status": "verified_with_explicit_boundaries"
+        }
+      ],
+      "report_refs": [
+        "data/reports/wp7/stage18/stage18_acceptance.json",
+        "data/reports/wp7/stage18/stage18_e2e_matrix.json",
+        "data/reports/wp7/stage18/stage18_trace_audit.json",
+        "data/reports/wp7/stage18/stage18_job_recovery_audit.json",
+        "data/reports/wp7/stage18/stage18_review_revision_audit.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "临时 ELN 读写、人工复核和修订产物",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "任务恢复在临时 SQLite 数据库中验收，不涉及生产队列。",
+        "验收覆盖幂等、冲突、取消、租约恢复和重试上限，不构成高并发或长时间压测。"
+      ],
+      "capability_id": "job",
+      "evidence": {
+        "job_ok": true,
+        "job_summary": {
+          "events_observed": 9,
+          "jobs_created": 4,
+          "max_attempts_exhaustion_code": "stale_attempts_exhausted"
+        }
+      },
+      "name": "Job",
+      "probe_results": [
+        {
+          "elapsed_ms": 1.98,
+          "error": null,
+          "ok": true,
+          "probe": "stage18",
+          "status": "verified_with_explicit_boundaries"
+        }
+      ],
+      "report_refs": [
+        "data/reports/wp7/stage18/stage18_acceptance.json",
+        "data/reports/wp7/stage18/stage18_e2e_matrix.json",
+        "data/reports/wp7/stage18/stage18_trace_audit.json",
+        "data/reports/wp7/stage18/stage18_job_recovery_audit.json",
+        "data/reports/wp7/stage18/stage18_review_revision_audit.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "任务状态、超时、失败恢复和状态机检查",
+      "status": "implemented_real"
+    },
+    {
+      "boundaries": [
+        "Trace 证明调用、输入输出摘要、状态和错误可追溯，不证明模型答案科学正确。",
+        "临时 Trace 在探针结束后删除，不会写入生产数据库。"
+      ],
+      "capability_id": "trace",
+      "evidence": {
+        "orchestration_trace_id": "trace_3f8aca56fce347bca1f40f130af850cb",
+        "orchestration_trace_persisted": true,
+        "orchestration_trace_step_count": 1,
+        "stage18_model_traces": 2,
+        "stage18_persisted_attempts": 28,
+        "stage18_trace_ok": true
+      },
+      "name": "Trace",
+      "probe_results": [
+        {
+          "elapsed_ms": 1803.765,
+          "error": null,
+          "ok": true,
+          "probe": "orchestration",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 1.98,
+          "error": null,
+          "ok": true,
+          "probe": "stage18",
+          "status": "verified_with_explicit_boundaries"
+        }
+      ],
+      "report_refs": [
+        "data/reports/wp7/stage18/stage18_acceptance.json",
+        "data/reports/wp7/stage18/stage18_e2e_matrix.json",
+        "data/reports/wp7/stage18/stage18_trace_audit.json",
+        "data/reports/wp7/stage18/stage18_job_recovery_audit.json",
+        "data/reports/wp7/stage18/stage18_review_revision_audit.json"
+      ],
+      "runtime_probe_ok": true,
+      "scope": "工具调用、模型、输入和结果追溯",
+      "status": "implemented_real"
+    }
+  ],
+  "generated_at": "2026-12-29T06:57:20+00:00",
+  "official": false,
+  "ok": true,
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp7-core-capability/v1",
+  "stage": "WP7.3",
+  "status": "verified_with_explicit_boundaries",
+  "summary": {
+    "capability_count": 12,
+    "implemented_mock_count": 0,
+    "implemented_real_count": 11,
+    "not_implemented_count": 0,
+    "partially_implemented_count": 1,
+    "probe_verified_count": 12,
+    "requires_live_dataset_count": 0,
+    "requires_live_model_count": 0,
+    "status_counts": {
+      "implemented_real": 11,
+      "partially_implemented": 1
+    }
+  }
+}

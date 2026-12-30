@@ -1,0 +1,2595 @@
+{
+  "acceptance": {
+    "actual_repeated_inference_verified": false,
+    "candidate_baseline_frozen": true,
+    "g7_ready": false,
+    "historical_reports_overwritten": false,
+    "human_gold_evaluation_complete": false,
+    "model_promotion_allowed": false,
+    "release_ready": false,
+    "repeatability_readiness_verified": true,
+    "scientific_validation_complete": false,
+    "wp10_1_baseline_freeze_complete": true,
+    "wp10_2_started": false
+  },
+  "baseline_components": [
+    {
+      "active_component": true,
+      "artifact": {
+        "active_baseline_component": true,
+        "asset_id": "project-foreground-hybrid",
+        "baseline_role": "foreground",
+        "bytes": 301236691,
+        "bytes_matches_manifest": true,
+        "chosen_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+        "fallback_behavior": "Plottracer or lightweight deterministic extraction; official hybrid is not claimed",
+        "fallback_used": true,
+        "freeze_use": "baseline_reproducibility_only",
+        "license_note": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before deployment.",
+        "license_status": "UNVERIFIED",
+        "manifest_bytes": 301236691,
+        "manifest_paths": [
+          "models/mask2foremer_l1_q12_d3_h256_best.pt",
+          "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+        ],
+        "manifest_registered": true,
+        "manifest_role": "Foreground segmentation candidate for the guarded hybrid path",
+        "manifest_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "path_checks": [
+          {
+            "bytes": null,
+            "exists": false,
+            "path": "models/mask2foremer_l1_q12_d3_h256_best.pt",
+            "path_kind": "missing",
+            "required": false,
+            "sha256": null,
+            "symlink": false,
+            "symlink_scope": null
+          },
+          {
+            "bytes": 301236691,
+            "exists": true,
+            "path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+            "path_kind": "file",
+            "required": false,
+            "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+            "symlink": false,
+            "symlink_scope": "inside_project"
+          }
+        ],
+        "primary_path": "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "primary_path_exists": false,
+        "production_release_approved": false,
+        "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "sha256_matches_manifest": true
+      },
+      "evaluator": {
+        "path": "scripts/evaluate_foreground.py",
+        "sha256": "b0e1586fe9bc1a410c754991307af0615e09350d538c22943195656768d283be"
+      },
+      "execution_parameters": {
+        "cache": "cold",
+        "seeds": [
+          0
+        ]
+      },
+      "historical_report": {
+        "historical_holdout_metrics_are_not_wp10_results": true,
+        "path": "data/model_optimization_pilot/foreground_baseline_holdout_v1.json",
+        "role": "configuration_and_historical_provenance_only",
+        "sha256": "8f12759bd9676d83725fc9ed8e00a71abbcf89108f154b2b069c2366aed4de81"
+      },
+      "historical_report_asset_check": {
+        "matched_report_paths": [
+          "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+        ],
+        "matches_resolved_asset_sha256": true,
+        "raw_absolute_path_omitted": true,
+        "reported_sha256": [
+          "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354"
+        ]
+      },
+      "inference_parameters": {
+        "coordinate_space": "pixel",
+        "fallback_environment": "agent_cpu",
+        "historical_evaluated_device": "cuda",
+        "image_size": 640,
+        "inference_head": "fused",
+        "preferred_environment": "agent_cu124",
+        "scale": "native",
+        "supported_device_arguments": [
+          "auto",
+          "cpu",
+          "cuda"
+        ]
+      },
+      "postprocessing_parameters": {
+        "coordinate_space": "pixel",
+        "scale": "native",
+        "threshold": 0.5
+      },
+      "status": "resolved_candidate_baseline",
+      "task_id": "foreground"
+    },
+    {
+      "active_component": true,
+      "artifact": {
+        "active_baseline_component": true,
+        "asset_id": "project-instance-router",
+        "baseline_role": "embedding_centerline",
+        "bytes": 238237843,
+        "bytes_matches_manifest": true,
+        "chosen_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+        "fallback_behavior": "Keep the baseline candidate whenever the candidate score is below threshold or errors",
+        "fallback_used": true,
+        "freeze_use": "baseline_reproducibility_only",
+        "license_note": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before deployment.",
+        "license_status": "UNVERIFIED",
+        "manifest_bytes": 238237843,
+        "manifest_paths": [
+          "models/instance_router_best.pt",
+          "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+        ],
+        "manifest_registered": true,
+        "manifest_role": "Instance candidate checkpoint for the ink-support router",
+        "manifest_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "path_checks": [
+          {
+            "bytes": null,
+            "exists": false,
+            "path": "models/instance_router_best.pt",
+            "path_kind": "missing",
+            "required": false,
+            "sha256": null,
+            "symlink": false,
+            "symlink_scope": null
+          },
+          {
+            "bytes": 238237843,
+            "exists": true,
+            "path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+            "path_kind": "file",
+            "required": false,
+            "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+            "symlink": false,
+            "symlink_scope": "inside_project"
+          }
+        ],
+        "primary_path": "models/instance_router_best.pt",
+        "primary_path_exists": false,
+        "production_release_approved": false,
+        "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "sha256_matches_manifest": true
+      },
+      "evaluator": {
+        "path": "scripts/evaluate_embedding_centerline.py",
+        "sha256": "93de9dc23b60cb949e2ad509c70257e72b0f52c8308a1df527ffb4e31b50d177"
+      },
+      "execution_parameters": {
+        "cache": "cold",
+        "seeds": [
+          0
+        ]
+      },
+      "historical_report": {
+        "historical_holdout_metrics_are_not_wp10_results": true,
+        "path": "data/model_optimization_pilot/embedding_baseline_holdout_v1.json",
+        "role": "configuration_and_historical_provenance_only",
+        "sha256": "0bcc49085bc2cd0b48676fda50474179e1810661d54e39e69e055f062dfc5b74"
+      },
+      "historical_report_asset_check": {
+        "matched_report_paths": [
+          "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+        ],
+        "matches_resolved_asset_sha256": true,
+        "raw_absolute_path_omitted": true,
+        "reported_sha256": [
+          "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd"
+        ]
+      },
+      "inference_parameters": {
+        "fallback_environment": "agent_cpu",
+        "foreground_mode": "query",
+        "foreground_threshold": 0.25,
+        "historical_evaluated_device": "cuda",
+        "image_size": 640,
+        "preferred_environment": "agent_cu124",
+        "profile": "governed_embedding_centerline_v1",
+        "supported_device_arguments": [
+          "auto",
+          "cpu",
+          "cuda"
+        ]
+      },
+      "postprocessing_parameters": {
+        "coordinate_space": "pixel",
+        "embedding_clustering": "KMeans(n_init=5,random_state=42)",
+        "matching": "hungarian",
+        "mode": "oracle_k",
+        "scale": "fixed"
+      },
+      "status": "resolved_candidate_baseline",
+      "task_id": "embedding_centerline"
+    },
+    {
+      "active_component": true,
+      "artifact": {
+        "active_baseline_component": true,
+        "asset_id": "curve-connection-scorer-v1",
+        "baseline_role": "curve_tracking",
+        "bytes": 1832,
+        "bytes_matches_manifest": true,
+        "chosen_path": "data/models/curve_connection_scorer_v1.json",
+        "fallback_behavior": "Caller uses deterministic default connection costs",
+        "fallback_used": false,
+        "freeze_use": "baseline_reproducibility_only",
+        "license_note": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+        "license_status": "UNVERIFIED",
+        "manifest_bytes": 1832,
+        "manifest_paths": [
+          "data/models/curve_connection_scorer_v1.json"
+        ],
+        "manifest_registered": true,
+        "manifest_role": "Small linear trajectory-connection scorer",
+        "manifest_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "path_checks": [
+          {
+            "bytes": 1832,
+            "exists": true,
+            "path": "data/models/curve_connection_scorer_v1.json",
+            "path_kind": "file",
+            "required": false,
+            "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+            "symlink": false,
+            "symlink_scope": "inside_project"
+          }
+        ],
+        "primary_path": "data/models/curve_connection_scorer_v1.json",
+        "primary_path_exists": true,
+        "production_release_approved": false,
+        "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "sha256_matches_manifest": true
+      },
+      "boundary": "oracle-K and annotation fragments isolate tracking; not an end-to-end automatic-k baseline",
+      "evaluator": {
+        "path": "scripts/evaluate_curve_tracking.py",
+        "sha256": "9b3f24a1468f14a1e21eb11b078c55c4c014e85ee9fb1c8ab7a24fdab5db6484"
+      },
+      "execution_parameters": {
+        "cache": "cold",
+        "seeds": [
+          0
+        ]
+      },
+      "historical_report": {
+        "historical_holdout_metrics_are_not_wp10_results": true,
+        "path": "data/model_optimization_pilot/tracking_production_baseline_holdout_v1.json",
+        "role": "configuration_and_historical_provenance_only",
+        "sha256": "7c25f6e534df99709a4f464e6caecfacf8652abb86d3b5626f3b7e63a470e30d"
+      },
+      "historical_report_asset_check": {
+        "matched_report_paths": [
+          "data/models/curve_connection_scorer_v1.json"
+        ],
+        "matches_resolved_asset_sha256": true,
+        "raw_absolute_path_omitted": true,
+        "reported_sha256": [
+          "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184"
+        ]
+      },
+      "inference_parameters": {
+        "candidate_graph": "all_segment_pairs_gap_norm_le_2.0",
+        "device_argument_exposed_by_evaluator": false,
+        "fallback_environment": "agent_cpu",
+        "model_source": "data/models/curve_connection_scorer_v1.json",
+        "preferred_environment": "agent_cu124",
+        "segmentation_source": "oracle_annotation_fragments"
+      },
+      "postprocessing_parameters": {
+        "coordinate_space": "pixel",
+        "mode": "oracle_k",
+        "scale": "fixed",
+        "threshold": 0.5
+      },
+      "status": "resolved_candidate_baseline_oracle_k_isolated",
+      "task_id": "curve_tracking"
+    },
+    {
+      "active_component": true,
+      "artifact": null,
+      "artifact_type": "deterministic_component_with_model_dependencies",
+      "dependency_artifacts": [
+        {
+          "active_baseline_component": true,
+          "asset_id": "matcurvs-axis-yolo",
+          "baseline_role": "curve_detection_axis",
+          "bytes": 114394713,
+          "bytes_matches_manifest": true,
+          "chosen_path": "models/axisLine.pt",
+          "fallback_behavior": "local plot-area and OCR fallback with explicit source metadata",
+          "fallback_used": false,
+          "freeze_use": "baseline_reproducibility_only",
+          "license_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+          "license_status": "UNVERIFIED",
+          "manifest_bytes": 114394713,
+          "manifest_paths": [
+            "models/axisLine.pt",
+            "models/axis_yolo11_best.pt"
+          ],
+          "manifest_registered": true,
+          "manifest_role": "Axis and plot-box detector",
+          "manifest_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+          "path_checks": [
+            {
+              "bytes": 114394713,
+              "exists": true,
+              "path": "models/axisLine.pt",
+              "path_kind": "symlink",
+              "required": false,
+              "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+              "symlink": true,
+              "symlink_scope": "outside_project"
+            },
+            {
+              "bytes": 114394713,
+              "exists": true,
+              "path": "models/axis_yolo11_best.pt",
+              "path_kind": "symlink",
+              "required": false,
+              "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+              "symlink": true,
+              "symlink_scope": "outside_project"
+            }
+          ],
+          "primary_path": "models/axisLine.pt",
+          "primary_path_exists": true,
+          "production_release_approved": false,
+          "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+          "sha256_matches_manifest": true
+        },
+        {
+          "active_baseline_component": true,
+          "asset_id": "matcurvs-legend-yolo",
+          "baseline_role": "legend_detector",
+          "bytes": 114417241,
+          "bytes_matches_manifest": true,
+          "chosen_path": "models/legend.pt",
+          "fallback_behavior": "legend binding remains unconfirmed and review is requested",
+          "fallback_used": false,
+          "freeze_use": "baseline_reproducibility_only",
+          "license_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+          "license_status": "UNVERIFIED",
+          "manifest_bytes": 114417241,
+          "manifest_paths": [
+            "models/legend.pt",
+            "models/legend_yolo11_best.pt"
+          ],
+          "manifest_registered": true,
+          "manifest_role": "Legend detector",
+          "manifest_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+          "path_checks": [
+            {
+              "bytes": 114417241,
+              "exists": true,
+              "path": "models/legend.pt",
+              "path_kind": "symlink",
+              "required": false,
+              "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+              "symlink": true,
+              "symlink_scope": "outside_project"
+            },
+            {
+              "bytes": 114417241,
+              "exists": true,
+              "path": "models/legend_yolo11_best.pt",
+              "path_kind": "symlink",
+              "required": false,
+              "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+              "symlink": true,
+              "symlink_scope": "outside_project"
+            }
+          ],
+          "primary_path": "models/legend.pt",
+          "primary_path_exists": true,
+          "production_release_approved": false,
+          "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+          "sha256_matches_manifest": true
+        }
+      ],
+      "evaluator": {
+        "path": "scripts/evaluate_curve_count.py",
+        "sha256": "a394ba3eedbea423a3e468bcce7c71c79348b33296aab40500cd50351866167c"
+      },
+      "execution_parameters": {
+        "cache": "cold",
+        "seeds": [
+          0
+        ]
+      },
+      "historical_report": {
+        "historical_holdout_metrics_are_not_wp10_results": true,
+        "path": "data/model_optimization_pilot/curve_count_deterministic_baseline_holdout_v1.json",
+        "role": "configuration_and_historical_provenance_only",
+        "sha256": "f0f8ec25d8d87dea57b5222f7c1cc7ed48592cc99f7d9f6b9a41da321ad53eb5"
+      },
+      "inference_parameters": {
+        "axis_checkpoint": "models/axisLine.pt",
+        "device_argument_exposed_by_evaluator": false,
+        "fallback_environment": "agent_cpu",
+        "legend_checkpoint": "models/legend.pt",
+        "model_source": "curve_count_cv",
+        "preferred_environment": "agent_cu124"
+      },
+      "postprocessing_parameters": {
+        "abstention_threshold": 0.0,
+        "coordinate_space": "not_applicable",
+        "mode": "auto_k",
+        "oracle_k_role": "downstream_oracle_evaluation_only_not_count_accuracy",
+        "scale": "not_applicable"
+      },
+      "status": "resolved_deterministic_candidate_baseline",
+      "task_id": "curve_count"
+    },
+    {
+      "active_component": true,
+      "artifact": {
+        "active_baseline_component": true,
+        "asset_id": "matcurvs-axis-yolo",
+        "baseline_role": "curve_detection_axis",
+        "bytes": 114394713,
+        "bytes_matches_manifest": true,
+        "chosen_path": "models/axisLine.pt",
+        "fallback_behavior": "local plot-area and OCR fallback with explicit source metadata",
+        "fallback_used": false,
+        "freeze_use": "baseline_reproducibility_only",
+        "license_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+        "license_status": "UNVERIFIED",
+        "manifest_bytes": 114394713,
+        "manifest_paths": [
+          "models/axisLine.pt",
+          "models/axis_yolo11_best.pt"
+        ],
+        "manifest_registered": true,
+        "manifest_role": "Axis and plot-box detector",
+        "manifest_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "path_checks": [
+          {
+            "bytes": 114394713,
+            "exists": true,
+            "path": "models/axisLine.pt",
+            "path_kind": "symlink",
+            "required": false,
+            "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+            "symlink": true,
+            "symlink_scope": "outside_project"
+          },
+          {
+            "bytes": 114394713,
+            "exists": true,
+            "path": "models/axis_yolo11_best.pt",
+            "path_kind": "symlink",
+            "required": false,
+            "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+            "symlink": true,
+            "symlink_scope": "outside_project"
+          }
+        ],
+        "primary_path": "models/axisLine.pt",
+        "primary_path_exists": true,
+        "production_release_approved": false,
+        "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "sha256_matches_manifest": true
+      },
+      "boundary": "historical report is diagnostic only because tick truth coverage is incomplete",
+      "evaluator": {
+        "path": "scripts/evaluate_axis_calibration.py",
+        "sha256": "67cbb940637bc6f1d45530cc3539855b36ad8ed2f249e201f5342c14938eafd7"
+      },
+      "execution_parameters": {
+        "cache": "isolated",
+        "seeds": [
+          0
+        ]
+      },
+      "historical_report": {
+        "historical_holdout_metrics_are_not_wp10_results": true,
+        "path": "data/model_optimization_pilot/axis_calibration_baseline_holdout_v1.json",
+        "role": "configuration_and_historical_provenance_only",
+        "sha256": "dd1a646ba74b17e66d374f1fe741e23db9d172fd9bd5d2d7de7928f17c6cab16"
+      },
+      "historical_report_asset_check": {
+        "matched_report_paths": [
+          "models/axisLine.pt"
+        ],
+        "matches_resolved_asset_sha256": true,
+        "raw_absolute_path_omitted": true,
+        "reported_sha256": [
+          "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569"
+        ]
+      },
+      "inference_parameters": {
+        "axis_checkpoint": "models/axisLine.pt",
+        "axis_device": "cpu",
+        "ocr_backend": "paddleocr_persistent_socket",
+        "ocr_environment": "paddleocr",
+        "preferred_environment": "agent_cpu"
+      },
+      "postprocessing_parameters": {
+        "axis_confidence": 0.5,
+        "coordinate_space": "pixel",
+        "scale": "native"
+      },
+      "status": "resolved_candidate_baseline_diagnostic_history",
+      "task_id": "axis_calibration"
+    },
+    {
+      "active_component": true,
+      "artifact": {
+        "active_baseline_component": true,
+        "asset_id": "matcurvs-legend-yolo",
+        "baseline_role": "legend_detector",
+        "bytes": 114417241,
+        "bytes_matches_manifest": true,
+        "chosen_path": "models/legend.pt",
+        "fallback_behavior": "legend binding remains unconfirmed and review is requested",
+        "fallback_used": false,
+        "freeze_use": "baseline_reproducibility_only",
+        "license_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+        "license_status": "UNVERIFIED",
+        "manifest_bytes": 114417241,
+        "manifest_paths": [
+          "models/legend.pt",
+          "models/legend_yolo11_best.pt"
+        ],
+        "manifest_registered": true,
+        "manifest_role": "Legend detector",
+        "manifest_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "path_checks": [
+          {
+            "bytes": 114417241,
+            "exists": true,
+            "path": "models/legend.pt",
+            "path_kind": "symlink",
+            "required": false,
+            "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+            "symlink": true,
+            "symlink_scope": "outside_project"
+          },
+          {
+            "bytes": 114417241,
+            "exists": true,
+            "path": "models/legend_yolo11_best.pt",
+            "path_kind": "symlink",
+            "required": false,
+            "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+            "symlink": true,
+            "symlink_scope": "outside_project"
+          }
+        ],
+        "primary_path": "models/legend.pt",
+        "primary_path_exists": true,
+        "production_release_approved": false,
+        "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "sha256_matches_manifest": true
+      },
+      "boundary": "stage4-v1 has zero legend labels; no standalone accuracy baseline is claimed",
+      "evaluator": null,
+      "execution_parameters": {
+        "seeds": []
+      },
+      "inference_parameters": {
+        "asset_role": "legend_region_detector_dependency_for_curve_count",
+        "preferred_environment": "agent_cpu"
+      },
+      "postprocessing_parameters": {},
+      "status": "asset_frozen_no_standalone_baseline_evaluation",
+      "task_id": "legend_detector"
+    },
+    {
+      "active_component": false,
+      "artifact": {
+        "active_baseline_component": false,
+        "asset_id": "evidence-fusion-ranker-v3",
+        "baseline_role": "evidence_fusion_inactive",
+        "bytes": 6232,
+        "bytes_matches_manifest": true,
+        "chosen_path": "data/models/evidence_fusion_ranker_v3.json",
+        "fallback_behavior": "Caller uses built-in rule weights and records the missing model",
+        "fallback_used": false,
+        "freeze_use": "baseline_reproducibility_only",
+        "license_note": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+        "license_status": "UNVERIFIED",
+        "manifest_bytes": 6232,
+        "manifest_paths": [
+          "data/models/evidence_fusion_ranker_v3.json"
+        ],
+        "manifest_registered": true,
+        "manifest_role": "Small linear evidence-ranking model",
+        "manifest_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "path_checks": [
+          {
+            "bytes": 6232,
+            "exists": true,
+            "path": "data/models/evidence_fusion_ranker_v3.json",
+            "path_kind": "file",
+            "required": false,
+            "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+            "symlink": false,
+            "symlink_scope": "inside_project"
+          }
+        ],
+        "primary_path": "data/models/evidence_fusion_ranker_v3.json",
+        "primary_path_exists": true,
+        "production_release_approved": false,
+        "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "sha256_matches_manifest": true
+      },
+      "boundary": "governance binding missing and holdout candidates missing; do not activate as baseline ranker",
+      "evaluator": {
+        "path": "scripts/evaluate_evidence_fusion.py",
+        "sha256": "44e55228cf9a95a60dec14de3148dd37e36123b7d24a9a27076c86daa3eedd18"
+      },
+      "execution_parameters": {
+        "seeds": []
+      },
+      "historical_report": {
+        "historical_holdout_metrics_are_not_wp10_results": true,
+        "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+        "role": "configuration_and_historical_provenance_only",
+        "sha256": "23f7aff3fa188cedc5eac068cd6c2af2967be547d6057ee8d5215649ca42ca02"
+      },
+      "inference_parameters": {
+        "fallback": "deterministic_evidence_rules",
+        "ranker_enabled": false
+      },
+      "postprocessing_parameters": {
+        "fallback_rules": "deterministic_evidence_rules"
+      },
+      "status": "inactive_deterministic_fallback",
+      "task_id": "evidence_fusion"
+    }
+  ],
+  "baseline_id": "matcurvs-candidate-baseline-stage4-v1-wp10.1",
+  "baseline_status": "scoped_candidate_baseline_frozen",
+  "boundary": {
+    "candidate_baseline_freeze": true,
+    "dataset_modified": false,
+    "dependency_install": false,
+    "external_download": false,
+    "formal_human_gold_baseline": false,
+    "formal_release_manifest_created": false,
+    "g7_ready": false,
+    "git_write_operations": false,
+    "historical_round2_holdout_reused": false,
+    "historical_stage4_holdout_reused_for_new_evaluation": false,
+    "human_gold_evaluation_complete": false,
+    "human_gold_materialized": false,
+    "inference_executed": false,
+    "model_promotion_allowed": false,
+    "model_weights_modified": false,
+    "release_ready": false,
+    "scientific_validation_complete": false,
+    "service_started_or_stopped": false,
+    "training_executed": false
+  },
+  "content_digest": "916d5f3f9a94e3377bc7101e087675d763442415539e472ce51d3753f146bb87",
+  "data_versions": {
+    "governed_matcurvs_stage4": {
+      "curve_count": 455,
+      "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+      "dataset_digest_matches": true,
+      "dataset_digest_recomputed": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+      "dataset_id": "matcurvs_l1",
+      "dataset_version": "stage4-v1",
+      "errors": [],
+      "holdout_group_count": 72,
+      "holdout_lock_digest": "6504856a026e8480b84f816ec4562c404f3f961f9c22f71505ad0d9e43f11190",
+      "holdout_locked": true,
+      "manifest_file_checks": [
+        {
+          "declared_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+          "key": "samples",
+          "matched": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+          "sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9"
+        },
+        {
+          "declared_sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea",
+          "key": "labels",
+          "matched": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+          "sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea"
+        },
+        {
+          "declared_sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+          "key": "splits",
+          "matched": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+          "sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6"
+        },
+        {
+          "declared_sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd",
+          "key": "holdout_lock",
+          "matched": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+          "sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd"
+        },
+        {
+          "declared_sha256": "a02a0bbf332f0d7cab17a72cb54da0c22c4872499071121d044699d875041295",
+          "key": "duplicates",
+          "matched": true,
+          "path": "data/governance/matcurvs_l1_stage4_v1/duplicate_report.json",
+          "sha256": "a02a0bbf332f0d7cab17a72cb54da0c22c4872499071121d044699d875041295"
+        }
+      ],
+      "ok": true,
+      "publication_eligible": false,
+      "sample_count": 204,
+      "split_counts": {
+        "holdout": 90,
+        "train": 91,
+        "val": 23
+      },
+      "usage_policy": {
+        "historical_holdout_new_evaluation_allowed": false,
+        "historical_holdout_reuse_forbidden": true,
+        "reason": "stage4-v1 holdout was already consumed by historical model decisions",
+        "train_validation_for_wp10_optimization": true
+      },
+      "validation": {
+        "curves": 455,
+        "exact_duplicate_groups": 0,
+        "failure_count": 0,
+        "near_duplicate_groups": 1,
+        "ok": true,
+        "quality_levels": {
+          "A": 204
+        },
+        "samples": 204,
+        "warning_count": 0
+      }
+    },
+    "synthetic_training_12k": {
+      "curve_count": 44723,
+      "dataset_digest": "5b213ec4fe3c4df61b743997247ec0382b3783b399a2ccca94e2876581121d8d",
+      "dataset_digest_matches": true,
+      "dataset_digest_recomputed": "5b213ec4fe3c4df61b743997247ec0382b3783b399a2ccca94e2876581121d8d",
+      "dataset_id": "governance_charts_12k",
+      "errors": [],
+      "generator_seed": 42,
+      "generator_version": "synthetic-chart-generator-v2",
+      "manifest_actual_sha256": "c09a8f632a6141e5016b68f741a7388b5b051d4fe482555528b3c79cd656dfe7",
+      "manifest_hash_matches": true,
+      "manifest_sha256": "c09a8f632a6141e5016b68f741a7388b5b051d4fe482555528b3c79cd656dfe7",
+      "manifest_shard_count": 12,
+      "manifest_shard_tree_sha256": "2e244171abe4a87f26119dd051251ffacef9fb1951f4876ddf75e8c30a4cd03b",
+      "manifest_shards": [
+        {
+          "bytes": 1355613,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00000.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "7cae13a705ad31963efabd8678885ae03cd5798de729b6c75280b9d7bfd2c18e",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357136,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00001.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "50d160e06223906875e828021a3b9d1b9bb4459e775be5f8cf20ade9df298dc6",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357550,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00002.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "3ef76a65477d8b7ff49e71a80d226627cadd273acb1ccb1a36682feee6254d40",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357338,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00003.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "f9c553967fde036da9263ea472db58c12ba823130c2e84d537aa6f36b4e2be7e",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1356710,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00004.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "4944ba7852502ca3b5e6566b42a8be7495adb984cf50a4353cb0146a9c94df18",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357529,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00005.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "1248307b5f5d204c6028c7dda7b9c58a7a076aa30c6ae2d22cc5ada99f85091e",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357519,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00006.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "dd28bf21c41ffaefd7dd0f782efc9b6682dd60281091eb2d92f17980f90c6779",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357836,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00007.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "7a8896a3a0262954c27286334d2b7e32986d1f69844d7f4e0f07d9f38e8725c0",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357292,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00008.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "c26504d6d3583fbb58c2be08e7cba5896920f54bae375562b5df7594c738c7da",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1357807,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00009.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "89168b19e5d505e0fcc117fcf052c57987a172b8e7d8dac0d22e8be78255606d",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1358955,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00010.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "c928eaca8601935c9ce44e8e16598e6218a17bf42d48357f794c6b699a9cddc0",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        },
+        {
+          "bytes": 1359311,
+          "exists": true,
+          "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00011.jsonl",
+          "path_kind": "file",
+          "required": true,
+          "sha256": "e05d7c5d66cf82920b86d734e3fd7a37ec68625b8022e33020478d8794bfe768",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        }
+      ],
+      "ok": true,
+      "sample_count": 12000,
+      "usage_policy": {
+        "evaluation_reference_allowed": false,
+        "reason": "use the separately frozen WP9.2 benchmark for evaluation claims",
+        "role": "optimization_training_data_only"
+      }
+    }
+  },
+  "environment_binding": {
+    "all_lock_hashes_verified": true,
+    "all_profiles_verified_clean_rebuild": true,
+    "clean_rebuild_verified_from_saved_evidence": true,
+    "errors": [],
+    "fallback_policy": {
+      "chat_model_unavailable": "Deterministic analysis, API, MCP tools and local literature retrieval remain available; free-form model answers are unavailable.",
+      "cuda_unavailable": "Use the agent_cpu profile or mark GPU-backed capabilities unavailable; deterministic tools remain available.",
+      "paddleocr_unavailable": "Continue without coordinate-axis OCR and report OCR-dependent fields as needs_review or unavailable.",
+      "plottracer_unavailable": "Use the lightweight/OpenCV extraction path when available and report the richer tracker as unavailable."
+    },
+    "hardware_reference": {
+      "cuda": "12.4",
+      "driver": "595.71.05",
+      "gpu": "NVIDIA GeForce RTX 3090 24 GiB",
+      "note": "The CUDA profile is an optional accelerator profile. A failed GPU integrity check must fall back to CPU or disable the affected model capability; it must not be reported as GPU ready."
+    },
+    "live_environment_reprobe_performed": false,
+    "ok": true,
+    "platform": {
+      "cpu_fallback_supported": true,
+      "glibc": "2.35",
+      "machine": "x86_64",
+      "os": "Ubuntu 22.04.4 LTS"
+    },
+    "profiles": {
+      "agent_cpu": {
+        "clean_rebuild_verified": true,
+        "declared_lock_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+        "declared_python_matches_evidence": true,
+        "environment": ".venv",
+        "fingerprint_sha256": "036e2a4e037e02476f35f9ea67f62a1611cc303cef130c0c50d359f5c74d0310",
+        "lock_file": "deploy/requirements-agent-cpu.lock.txt",
+        "lock_hash_count": 140,
+        "lock_package_count": 126,
+        "lock_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+        "lock_sha256_matches": true,
+        "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cpu.json",
+        "profile_evidence_sha256": "20629edd94c69440de031ba432c713639484d84e4a8312f077970e1cd66f0a19",
+        "profile_status": "verified",
+        "python": "3.12.4",
+        "reproducibility_status": "verified_clean_rebuild",
+        "runtime_versions": {
+          "import_ok": true,
+          "torch_cuda_version": null,
+          "torch_version": "2.5.1+cpu"
+        }
+      },
+      "agent_cu124": {
+        "clean_rebuild_verified": true,
+        "declared_lock_sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+        "declared_python_matches_evidence": true,
+        "environment": ".venv",
+        "fingerprint_sha256": "2495c124268cfc7ead73edb9b6511640ab76ecb81e46aaa5f47ea73e773af36f",
+        "lock_file": "deploy/requirements-agent-cu124.lock.txt",
+        "lock_hash_count": 153,
+        "lock_package_count": 139,
+        "lock_sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+        "lock_sha256_matches": true,
+        "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cu124.json",
+        "profile_evidence_sha256": "fb5994a258cf95a3c12ee076f1335feda0dc7c21db0e966f84e35d9a06d280fe",
+        "profile_status": "verified",
+        "python": "3.12.4",
+        "reproducibility_status": "verified_clean_rebuild",
+        "runtime_versions": {
+          "import_ok": true,
+          "torch_cuda_version": "12.4",
+          "torch_version": "2.5.1+cu124"
+        }
+      },
+      "paddleocr": {
+        "clean_rebuild_verified": true,
+        "declared_lock_sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+        "declared_python_matches_evidence": true,
+        "environment": ".venv-paddle",
+        "fingerprint_sha256": "7ed9390bd0004f4a5da692c00b273b57cd5cf77595f541bf708ab968efebcf87",
+        "lock_file": "deploy/requirements-paddle.lock.txt",
+        "lock_hash_count": 88,
+        "lock_package_count": 72,
+        "lock_sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+        "lock_sha256_matches": true,
+        "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_paddleocr.json",
+        "profile_evidence_sha256": "684d1f6181ff42a4d35f85ef23f9fcbf12afec2e86d0e91e9515a8d568ffc092",
+        "profile_status": "verified",
+        "python": "3.12.4",
+        "reproducibility_status": "verified_clean_rebuild",
+        "runtime_versions": {
+          "import_ok": true,
+          "paddleocr_version": "3.8.0",
+          "paddlepaddle_version": "3.2.1"
+        }
+      },
+      "plottracer": {
+        "clean_rebuild_verified": true,
+        "declared_lock_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+        "declared_python_matches_evidence": true,
+        "environment": ".venv-plottracer",
+        "fingerprint_sha256": "8b86d3ea95fd4424a79812001356a970352ced99d5eb74d33d26f2bbc3cad4f5",
+        "lock_file": "deploy/requirements-plottracer.lock.txt",
+        "lock_hash_count": 26,
+        "lock_package_count": 22,
+        "lock_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+        "lock_sha256_matches": true,
+        "profile_evidence_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_plottracer.json",
+        "profile_evidence_sha256": "231ebd7bd28386074d985722ea6b7393326c1ceb7d67415ed780e72cfb49e97d",
+        "profile_status": "verified",
+        "python": "3.14.10",
+        "reproducibility_status": "verified_clean_rebuild",
+        "runtime_versions": {
+          "import_ok": true,
+          "onnxruntime_version": "1.32.0",
+          "plottracer_version": "0.2.0"
+        }
+      }
+    },
+    "runtime_target_schema": "mat-ai/stage20-wp6.4-runtime-targets/v1",
+    "runtime_target_status": "fixed_target_combination",
+    "schema_version": "mat-ai/wp10.1-environment-binding/v1",
+    "source_report_sha256": {
+      "WP6_6_2_REBUILD_REPORT.md": "8ee385dc084adbd961e9eaf401c31035c7f75232a8b1362828684de9ab6864de",
+      "wp6_6_2_environment_fingerprints.json": "53a9c7ed89756a2e41984e545b38951474ff57c190a359af0f0e21056ca8d878"
+    }
+  },
+  "frozen_artifacts": [
+    {
+      "bytes": 2395,
+      "exists": true,
+      "path": "configs/evaluation/baselines/matcurvs_hold90_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_metric_reference_not_wp10_target"
+      ],
+      "sha256": "ba3d35870c7934d5920d73fb2617355cf8641707307dfad9706c4a916a9ff4fc",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 9577,
+      "exists": true,
+      "path": "configs/evaluation/protocol.v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "883394526b646bd0077b440f7eb22951e97306724055dfec7f55c0a674f06ca9",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 5025,
+      "exists": true,
+      "path": "configs/scientific_validation/independent_reference_benchmark.v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "fce6eee82fa36f8538d4ebf31a64c49817224a7f9955fa0531a212459cf2db3a",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 4705,
+      "exists": true,
+      "path": "configs/scientific_validation/metrics.v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "dbf58b85414f5706bdf2152a13190e36c31cd5fdf5d0993c08bf361a5063fc62",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 2630,
+      "exists": true,
+      "path": "configs/scientific_validation/reference_benchmark_metrics.v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "1df50f67be9200db4786f5da46c822b2b48d7969692e19b6e1b7ffc6b996ebdd",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 106975,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/freeze.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 2771,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/manifest.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "7e53528d20d4e3ba28dce75d969d2aea9f42c8dfeb76714bd44b01add642cbf2",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 3631,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/metrics_contract.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "91b74bbdf25f258d6189821321a79dd129f68ab49284ee1d6ba0ca544d3a2d1e",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 2845,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/source_and_license.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "58e3a28b1714c9ecc229471893c6145beb87023eea3614e337bd22dc9010aac8",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 4367,
+      "exists": true,
+      "path": "data/benchmarks/wp9-independent-reference-v1/split_manifest.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "82652b9915f7057a93bc296f1818e45277b3e0295d04f136bc7738b885df7dc1",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1382,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1681,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_report.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "0c85e3d9b21ef54da14ff6cac62f6be00d05183f447baad88d4158cbc5a02a56",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 964,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/duplicate_report.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "a02a0bbf332f0d7cab17a72cb54da0c22c4872499071121d044699d875041295",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 21319,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 254220,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 551902,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 46719,
+      "exists": true,
+      "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "governed_dataset"
+      ],
+      "sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 30317,
+      "exists": true,
+      "path": "data/model_optimization_pilot/axis_calibration_baseline_holdout_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_report:axis_calibration"
+      ],
+      "sha256": "dd1a646ba74b17e66d374f1fe741e23db9d172fd9bd5d2d7de7928f17c6cab16",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 15115,
+      "exists": true,
+      "path": "data/model_optimization_pilot/curve_count_deterministic_baseline_holdout_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_report:curve_count"
+      ],
+      "sha256": "f0f8ec25d8d87dea57b5222f7c1cc7ed48592cc99f7d9f6b9a41da321ad53eb5",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 15063,
+      "exists": true,
+      "path": "data/model_optimization_pilot/embedding_baseline_holdout_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_report:embedding_centerline"
+      ],
+      "sha256": "0bcc49085bc2cd0b48676fda50474179e1810661d54e39e69e055f062dfc5b74",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 5310,
+      "exists": true,
+      "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_report:evidence_fusion"
+      ],
+      "sha256": "23f7aff3fa188cedc5eac068cd6c2af2967be547d6057ee8d5215649ca42ca02",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 16798,
+      "exists": true,
+      "path": "data/model_optimization_pilot/foreground_baseline_holdout_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_report:foreground"
+      ],
+      "sha256": "8f12759bd9676d83725fc9ed8e00a71abbcf89108f154b2b069c2366aed4de81",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 17903,
+      "exists": true,
+      "path": "data/model_optimization_pilot/tracking_production_baseline_holdout_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "historical_report:curve_tracking"
+      ],
+      "sha256": "7c25f6e534df99709a4f464e6caecfacf8652abb86d3b5626f3b7e63a470e30d",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1832,
+      "exists": true,
+      "path": "data/models/curve_connection_scorer_v1.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "model_asset:curve_tracking"
+      ],
+      "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 6232,
+      "exists": true,
+      "path": "data/models/evidence_fusion_ranker_v3.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "model_asset:evidence_fusion_inactive"
+      ],
+      "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1987,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/dataset_manifest.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_dataset_manifest"
+      ],
+      "sha256": "9169db9e8e819f4516383903e43d1c8474f8319510d05f0f0831ee31e8cde497",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 16290596,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_dataset_manifest_index"
+      ],
+      "sha256": "c09a8f632a6141e5016b68f741a7388b5b051d4fe482555528b3c79cd656dfe7",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1355613,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00000.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "7cae13a705ad31963efabd8678885ae03cd5798de729b6c75280b9d7bfd2c18e",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357136,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00001.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "50d160e06223906875e828021a3b9d1b9bb4459e775be5f8cf20ade9df298dc6",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357550,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00002.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "3ef76a65477d8b7ff49e71a80d226627cadd273acb1ccb1a36682feee6254d40",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357338,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00003.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "f9c553967fde036da9263ea472db58c12ba823130c2e84d537aa6f36b4e2be7e",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1356710,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00004.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "4944ba7852502ca3b5e6566b42a8be7495adb984cf50a4353cb0146a9c94df18",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357529,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00005.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "1248307b5f5d204c6028c7dda7b9c58a7a076aa30c6ae2d22cc5ada99f85091e",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357519,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00006.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "dd28bf21c41ffaefd7dd0f782efc9b6682dd60281091eb2d92f17980f90c6779",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357836,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00007.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "7a8896a3a0262954c27286334d2b7e32986d1f69844d7f4e0f07d9f38e8725c0",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357292,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00008.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "c26504d6d3583fbb58c2be08e7cba5896920f54bae375562b5df7594c738c7da",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1357807,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00009.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "89168b19e5d505e0fcc117fcf052c57987a172b8e7d8dac0d22e8be78255606d",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1358955,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00010.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "c928eaca8601935c9ce44e8e16598e6218a17bf42d48357f794c6b699a9cddc0",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 1359311,
+      "exists": true,
+      "path": "data/synthetic/governance_charts_12k/manifest_shards/shard_00011.jsonl",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "synthetic_training_manifest_shard"
+      ],
+      "sha256": "e05d7c5d66cf82920b86d734e3fd7a37ec68625b8022e33020478d8794bfe768",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 4182,
+      "exists": true,
+      "path": "deploy/environments/runtime-targets.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "model_asset_manifest"
+      ],
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 14324,
+      "exists": true,
+      "path": "deploy/requirements-agent-cpu.lock.txt",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_lockfile"
+      ],
+      "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 15820,
+      "exists": true,
+      "path": "deploy/requirements-agent-cu124.lock.txt",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_lockfile"
+      ],
+      "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 8847,
+      "exists": true,
+      "path": "deploy/requirements-paddle.lock.txt",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_lockfile"
+      ],
+      "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 2693,
+      "exists": true,
+      "path": "deploy/requirements-plottracer.lock.txt",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_lockfile"
+      ],
+      "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 487880,
+      "exists": true,
+      "path": "docs/audit/wp10_0_model_history_audit_20261229T110610Z/WP10_0_AUDIT.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp10_0_source_audit"
+      ],
+      "sha256": "9963c7a6868bd2a5bcb7866793072c9075b38972b233358816db820233c66ca3",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 5607,
+      "exists": true,
+      "path": "docs/evaluation/evaluation_protocol.md",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluation_protocol"
+      ],
+      "sha256": "be4bd00557ee6c128772ba27df18dea7d97451998c269c2b2439ff46140e32db",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 4209,
+      "exists": true,
+      "path": "docs/release/stage20/WP6_6_2_REBUILD_REPORT.md",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "8ee385dc084adbd961e9eaf401c31035c7f75232a8b1362828684de9ab6864de",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 18206,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_environment_fingerprints.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "53a9c7ed89756a2e41984e545b38951474ff57c190a359af0f0e21056ca8d878",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 8885,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cpu.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "20629edd94c69440de031ba432c713639484d84e4a8312f077970e1cd66f0a19",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 9444,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cu124.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "fb5994a258cf95a3c12ee076f1335feda0dc7c21db0e966f84e35d9a06d280fe",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 6740,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_paddleocr.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "684d1f6181ff42a4d35f85ef23f9fcbf12afec2e86d0e91e9515a8d568ffc092",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 5834,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_plottracer.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "231ebd7bd28386074d985722ea6b7393326c1ceb7d67415ed780e72cfb49e97d",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 25545,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "environment_binding"
+      ],
+      "sha256": "b6f1ff24d36d902caccac795029a8a570c15d7b53d73795b81d2c831ad0fab5f",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 9382,
+      "exists": true,
+      "path": "matcurvs_patch/curve_count_cv.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "runtime_entrypoint_dependency"
+      ],
+      "sha256": "53f83c46158d6e4d295b1c324d01c59f56582617a6966e61e7d69556cc8cec2b",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 50213,
+      "exists": true,
+      "path": "matcurvs_patch/data_governance/synthetic.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "a6e47471bae665ecc972cafcefccab4eff03a74618bf500250133474443ed1eb",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 11139,
+      "exists": true,
+      "path": "matcurvs_patch/foreground_engine.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "runtime_entrypoint_dependency"
+      ],
+      "sha256": "51d7f444f816d8d532ace0665b71dbc301d9b37914f173b228b165f065f58932",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 41800,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/axis_calibration.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "fc91e7789844bc3edf44259339b1953a7f5208e80c1183b66371e6c3a7fcb477",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 75335,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/baseline_freeze.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp10_1_implementation"
+      ],
+      "sha256": "b13aedf41c57c85364117beae2ff68212e613113bea8d2763a7ada21f66e53e8",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 17031,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/curve_count.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "f34fe6f7972cabad145824a6861cb3b685c8123c26a624c7f54bf052ee843174",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 26017,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/embedding.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "0338490341488c2805c5016535eb4c9934f48ba56da3ec3dce1ee65da3118a5b",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 17333,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/evidence_fusion.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "1cd8bc888d55db5a7d9dc0538f02ad42bb02f558574f38c72311b16933d94688",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 17647,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/foreground.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "a1abdd8721f73a1948f5c8650c56ea845256a3bb264ba2c75c5b37b436db65ad",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 12843,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/metrics.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "ccf5965d0c90e9688c85603efd31a6b8655a65ce7d39b55bd918f5ee643f7fae",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 82487,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/reference_benchmarks.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "7bd0b5bae420b05e8b487288de9923e1c775fad9e8da719065203222efe40b58",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 50670,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/scientific_validation.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "c2ecd4665490abf7330fbf0e2eb7b16e059435203f5648a57574ed3cb635aa0b",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 35530,
+      "exists": true,
+      "path": "matcurvs_patch/model_optimization/tracking.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "task_implementation"
+      ],
+      "sha256": "33db948af2013da329f3b92ff766f61cb5a47d8b56935857140133ca0e34907d",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 20319,
+      "exists": true,
+      "path": "matcurvs_patch/pipeline/extraction_pipeline.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "runtime_entrypoint_dependency"
+      ],
+      "sha256": "9fe677bcfa533f8ea4f0801a4f02062d5789cc26427baea62be98f20287557c9",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 32931,
+      "exists": true,
+      "path": "matcurvs_patch/plottracer_adapter.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "runtime_entrypoint_dependency"
+      ],
+      "sha256": "943c94b5bed93fc2c0f7d5a8e982a6982ac1f6a34aae912cc1767fc7389b42bf",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 851358,
+      "exists": true,
+      "path": "mcp_servers/matcurvs_tool.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "runtime_entrypoint_dependency"
+      ],
+      "sha256": "1b320581a758385d4900be8ee3dd299e78963448b12514fde9fe3e37e8733932",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 114394713,
+      "exists": true,
+      "path": "models/axisLine.pt",
+      "path_kind": "symlink",
+      "required": true,
+      "roles": [
+        "model_asset:curve_detection_axis"
+      ],
+      "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "symlink": true,
+      "symlink_scope": "outside_project"
+    },
+    {
+      "bytes": 114417241,
+      "exists": true,
+      "path": "models/legend.pt",
+      "path_kind": "symlink",
+      "required": true,
+      "roles": [
+        "model_asset:legend_detector"
+      ],
+      "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "symlink": true,
+      "symlink_scope": "outside_project"
+    },
+    {
+      "bytes": 4676,
+      "exists": true,
+      "path": "scripts/evaluate_axis_calibration.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:axis_calibration"
+      ],
+      "sha256": "67cbb940637bc6f1d45530cc3539855b36ad8ed2f249e201f5342c14938eafd7",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 3532,
+      "exists": true,
+      "path": "scripts/evaluate_curve_count.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:curve_count"
+      ],
+      "sha256": "a394ba3eedbea423a3e468bcce7c71c79348b33296aab40500cd50351866167c",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 3372,
+      "exists": true,
+      "path": "scripts/evaluate_curve_tracking.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:curve_tracking"
+      ],
+      "sha256": "9b3f24a1468f14a1e21eb11b078c55c4c014e85ee9fb1c8ab7a24fdab5db6484",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 3450,
+      "exists": true,
+      "path": "scripts/evaluate_embedding_centerline.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:embedding_centerline"
+      ],
+      "sha256": "93de9dc23b60cb949e2ad509c70257e72b0f52c8308a1df527ffb4e31b50d177",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 2984,
+      "exists": true,
+      "path": "scripts/evaluate_evidence_fusion.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:evidence_fusion"
+      ],
+      "sha256": "44e55228cf9a95a60dec14de3148dd37e36123b7d24a9a27076c86daa3eedd18",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 3615,
+      "exists": true,
+      "path": "scripts/evaluate_foreground.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:foreground"
+      ],
+      "sha256": "b0e1586fe9bc1a410c754991307af0615e09350d538c22943195656768d283be",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 3747,
+      "exists": true,
+      "path": "scripts/evaluate_reference_benchmark.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "evaluator:reference_benchmark"
+      ],
+      "sha256": "4e1760156e8970a71fd2e5cbce4ef1162b22fa9a49d4ff9ce0191a653c1b2dfe",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 2670,
+      "exists": true,
+      "path": "scripts/run_wp10_1_baseline_freeze.py",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "wp10_1_implementation"
+      ],
+      "sha256": "4ca6820e748d127bb93a5824767d82202fef46104bf7b98ab0c70de2c0ab5299",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 238237843,
+      "exists": true,
+      "path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "model_asset:embedding_centerline"
+      ],
+      "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    },
+    {
+      "bytes": 301236691,
+      "exists": true,
+      "path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "path_kind": "file",
+      "required": true,
+      "roles": [
+        "model_asset:foreground"
+      ],
+      "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "symlink": false,
+      "symlink_scope": "inside_project"
+    }
+  ],
+  "generated_at": "2026-12-29T11:43:55+00:00",
+  "metric_contracts": [
+    {
+      "path": "configs/evaluation/baselines/matcurvs_hold90_v1.json",
+      "roles": [
+        "historical_metric_reference_not_wp10_target"
+      ],
+      "sha256": "ba3d35870c7934d5920d73fb2617355cf8641707307dfad9706c4a916a9ff4fc"
+    },
+    {
+      "path": "configs/evaluation/protocol.v1.json",
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "883394526b646bd0077b440f7eb22951e97306724055dfec7f55c0a674f06ca9"
+    },
+    {
+      "path": "configs/scientific_validation/independent_reference_benchmark.v1.json",
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "fce6eee82fa36f8538d4ebf31a64c49817224a7f9955fa0531a212459cf2db3a"
+    },
+    {
+      "path": "configs/scientific_validation/metrics.v1.json",
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "dbf58b85414f5706bdf2152a13190e36c31cd5fdf5d0993c08bf361a5063fc62"
+    },
+    {
+      "path": "configs/scientific_validation/reference_benchmark_metrics.v1.json",
+      "roles": [
+        "metric_contract"
+      ],
+      "sha256": "1df50f67be9200db4786f5da46c822b2b48d7969692e19b6e1b7ffc6b996ebdd"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/freeze.json",
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/manifest.json",
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "7e53528d20d4e3ba28dce75d969d2aea9f42c8dfeb76714bd44b01add642cbf2"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/metrics_contract.json",
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "91b74bbdf25f258d6189821321a79dd129f68ab49284ee1d6ba0ca544d3a2d1e"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/source_and_license.json",
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "58e3a28b1714c9ecc229471893c6145beb87023eea3614e337bd22dc9010aac8"
+    },
+    {
+      "path": "data/benchmarks/wp9-independent-reference-v1/split_manifest.json",
+      "roles": [
+        "wp9_reference_benchmark_control"
+      ],
+      "sha256": "82652b9915f7057a93bc296f1818e45277b3e0295d04f136bc7738b885df7dc1"
+    },
+    {
+      "path": "docs/evaluation/evaluation_protocol.md",
+      "roles": [
+        "evaluation_protocol"
+      ],
+      "sha256": "be4bd00557ee6c128772ba27df18dea7d97451998c269c2b2439ff46140e32db"
+    }
+  ],
+  "metric_policy": {
+    "abstain_is_not_correct": true,
+    "coordinate_space_must_be_reported": true,
+    "external_reference_claim_ceiling": "agreement_only",
+    "historical_hold90_config_role": "history_only_not_wp10_comparison_target",
+    "human_gold_accuracy_allowed": false,
+    "manifest_sha256_required_on_reports": true,
+    "missing_data_is_null_not_zero": true,
+    "reported_task_metrics_must_follow": "configs/evaluation/protocol.v1.json",
+    "synthetic_results_claim_ceiling": "accuracy_within_generated_domain",
+    "wp10_evaluation_contract": "configs/scientific_validation/reference_benchmark_metrics.v1.json"
+  },
+  "model_assets": {
+    "curve-connection-scorer-v1": {
+      "active_baseline_component": true,
+      "asset_id": "curve-connection-scorer-v1",
+      "baseline_role": "curve_tracking",
+      "bytes": 1832,
+      "bytes_matches_manifest": true,
+      "chosen_path": "data/models/curve_connection_scorer_v1.json",
+      "fallback_behavior": "Caller uses deterministic default connection costs",
+      "fallback_used": false,
+      "freeze_use": "baseline_reproducibility_only",
+      "license_note": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+      "license_status": "UNVERIFIED",
+      "manifest_bytes": 1832,
+      "manifest_paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ],
+      "manifest_registered": true,
+      "manifest_role": "Small linear trajectory-connection scorer",
+      "manifest_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "path_checks": [
+        {
+          "bytes": 1832,
+          "exists": true,
+          "path": "data/models/curve_connection_scorer_v1.json",
+          "path_kind": "file",
+          "required": false,
+          "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        }
+      ],
+      "primary_path": "data/models/curve_connection_scorer_v1.json",
+      "primary_path_exists": true,
+      "production_release_approved": false,
+      "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "sha256_matches_manifest": true
+    },
+    "evidence-fusion-ranker-v3": {
+      "active_baseline_component": false,
+      "asset_id": "evidence-fusion-ranker-v3",
+      "baseline_role": "evidence_fusion_inactive",
+      "bytes": 6232,
+      "bytes_matches_manifest": true,
+      "chosen_path": "data/models/evidence_fusion_ranker_v3.json",
+      "fallback_behavior": "Caller uses built-in rule weights and records the missing model",
+      "fallback_used": false,
+      "freeze_use": "baseline_reproducibility_only",
+      "license_note": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+      "license_status": "UNVERIFIED",
+      "manifest_bytes": 6232,
+      "manifest_paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ],
+      "manifest_registered": true,
+      "manifest_role": "Small linear evidence-ranking model",
+      "manifest_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "path_checks": [
+        {
+          "bytes": 6232,
+          "exists": true,
+          "path": "data/models/evidence_fusion_ranker_v3.json",
+          "path_kind": "file",
+          "required": false,
+          "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        }
+      ],
+      "primary_path": "data/models/evidence_fusion_ranker_v3.json",
+      "primary_path_exists": true,
+      "production_release_approved": false,
+      "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "sha256_matches_manifest": true
+    },
+    "matcurvs-axis-yolo": {
+      "active_baseline_component": true,
+      "asset_id": "matcurvs-axis-yolo",
+      "baseline_role": "curve_detection_axis",
+      "bytes": 114394713,
+      "bytes_matches_manifest": true,
+      "chosen_path": "models/axisLine.pt",
+      "fallback_behavior": "local plot-area and OCR fallback with explicit source metadata",
+      "fallback_used": false,
+      "freeze_use": "baseline_reproducibility_only",
+      "license_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+      "license_status": "UNVERIFIED",
+      "manifest_bytes": 114394713,
+      "manifest_paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ],
+      "manifest_registered": true,
+      "manifest_role": "Axis and plot-box detector",
+      "manifest_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "path_checks": [
+        {
+          "bytes": 114394713,
+          "exists": true,
+          "path": "models/axisLine.pt",
+          "path_kind": "symlink",
+          "required": false,
+          "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+          "symlink": true,
+          "symlink_scope": "outside_project"
+        },
+        {
+          "bytes": 114394713,
+          "exists": true,
+          "path": "models/axis_yolo11_best.pt",
+          "path_kind": "symlink",
+          "required": false,
+          "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+          "symlink": true,
+          "symlink_scope": "outside_project"
+        }
+      ],
+      "primary_path": "models/axisLine.pt",
+      "primary_path_exists": true,
+      "production_release_approved": false,
+      "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "sha256_matches_manifest": true
+    },
+    "matcurvs-legend-yolo": {
+      "active_baseline_component": true,
+      "asset_id": "matcurvs-legend-yolo",
+      "baseline_role": "legend_detector",
+      "bytes": 114417241,
+      "bytes_matches_manifest": true,
+      "chosen_path": "models/legend.pt",
+      "fallback_behavior": "legend binding remains unconfirmed and review is requested",
+      "fallback_used": false,
+      "freeze_use": "baseline_reproducibility_only",
+      "license_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+      "license_status": "UNVERIFIED",
+      "manifest_bytes": 114417241,
+      "manifest_paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ],
+      "manifest_registered": true,
+      "manifest_role": "Legend detector",
+      "manifest_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "path_checks": [
+        {
+          "bytes": 114417241,
+          "exists": true,
+          "path": "models/legend.pt",
+          "path_kind": "symlink",
+          "required": false,
+          "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+          "symlink": true,
+          "symlink_scope": "outside_project"
+        },
+        {
+          "bytes": 114417241,
+          "exists": true,
+          "path": "models/legend_yolo11_best.pt",
+          "path_kind": "symlink",
+          "required": false,
+          "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+          "symlink": true,
+          "symlink_scope": "outside_project"
+        }
+      ],
+      "primary_path": "models/legend.pt",
+      "primary_path_exists": true,
+      "production_release_approved": false,
+      "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "sha256_matches_manifest": true
+    },
+    "project-foreground-hybrid": {
+      "active_baseline_component": true,
+      "asset_id": "project-foreground-hybrid",
+      "baseline_role": "foreground",
+      "bytes": 301236691,
+      "bytes_matches_manifest": true,
+      "chosen_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "fallback_behavior": "Plottracer or lightweight deterministic extraction; official hybrid is not claimed",
+      "fallback_used": true,
+      "freeze_use": "baseline_reproducibility_only",
+      "license_note": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before deployment.",
+      "license_status": "UNVERIFIED",
+      "manifest_bytes": 301236691,
+      "manifest_paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ],
+      "manifest_registered": true,
+      "manifest_role": "Foreground segmentation candidate for the guarded hybrid path",
+      "manifest_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "path_checks": [
+        {
+          "bytes": null,
+          "exists": false,
+          "path": "models/mask2foremer_l1_q12_d3_h256_best.pt",
+          "path_kind": "missing",
+          "required": false,
+          "sha256": null,
+          "symlink": false,
+          "symlink_scope": null
+        },
+        {
+          "bytes": 301236691,
+          "exists": true,
+          "path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+          "path_kind": "file",
+          "required": false,
+          "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        }
+      ],
+      "primary_path": "models/mask2foremer_l1_q12_d3_h256_best.pt",
+      "primary_path_exists": false,
+      "production_release_approved": false,
+      "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "sha256_matches_manifest": true
+    },
+    "project-instance-router": {
+      "active_baseline_component": true,
+      "asset_id": "project-instance-router",
+      "baseline_role": "embedding_centerline",
+      "bytes": 238237843,
+      "bytes_matches_manifest": true,
+      "chosen_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "fallback_behavior": "Keep the baseline candidate whenever the candidate score is below threshold or errors",
+      "fallback_used": true,
+      "freeze_use": "baseline_reproducibility_only",
+      "license_note": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before deployment.",
+      "license_status": "UNVERIFIED",
+      "manifest_bytes": 238237843,
+      "manifest_paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ],
+      "manifest_registered": true,
+      "manifest_role": "Instance candidate checkpoint for the ink-support router",
+      "manifest_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "path_checks": [
+        {
+          "bytes": null,
+          "exists": false,
+          "path": "models/instance_router_best.pt",
+          "path_kind": "missing",
+          "required": false,
+          "sha256": null,
+          "symlink": false,
+          "symlink_scope": null
+        },
+        {
+          "bytes": 238237843,
+          "exists": true,
+          "path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+          "path_kind": "file",
+          "required": false,
+          "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+          "symlink": false,
+          "symlink_scope": "inside_project"
+        }
+      ],
+      "primary_path": "models/instance_router_best.pt",
+      "primary_path_exists": false,
+      "production_release_approved": false,
+      "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "sha256_matches_manifest": true
+    }
+  },
+  "reference_benchmark": {
+    "benchmark_id": "wp9-independent-reference-v1",
+    "benchmark_version": "1.0.0",
+    "errors": [],
+    "evidence_and_claim_policy": {
+      "do_not_convert_proxy_or_agreement_to_accepted_accuracy": true,
+      "external_reference": "agreement_only",
+      "human_gold": "not_materialized_no_human_gold_accuracy_claim",
+      "real_world_consistency": "not_materialized_consistency_or_heuristic_only",
+      "synthetic": "accuracy_within_generated_domain_only"
+    },
+    "freeze_root_digest": "4751e1505ce28be1c8742e32079b7df449706ba08e4f366d3302f318bf490280",
+    "freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "freeze_verification": {
+      "checked_files": 500,
+      "errors": [],
+      "external_bindings_checked": 13,
+      "freeze_root_digest": "4751e1505ce28be1c8742e32079b7df449706ba08e4f366d3302f318bf490280",
+      "freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+      "historical_holdout_reused": false,
+      "ok": true
+    },
+    "human_gold_materialized": false,
+    "layer_summary": {
+      "external_reference": {
+        "claim_ceiling": "agreement_only",
+        "materialized": true,
+        "materials_project": "blocked_license",
+        "records": {
+          "admitted_total": 48,
+          "jarvis_numeric_properties": 24,
+          "materials_project": 0,
+          "starrydata2_numeric_curves": 24
+        },
+        "status": "partially_materialized_numeric_agreement_only"
+      },
+      "human_gold": {
+        "materialized": false,
+        "preserved_history": true,
+        "status": "blocked_pending_double_human_annotation_and_rights"
+      },
+      "real_world_consistency": {
+        "claim_ceiling": "consistency_or_heuristic_only_without_independent_numeric_reference",
+        "materialized": false,
+        "samples": 0,
+        "status": "blocked_not_materialized"
+      },
+      "synthetic_ground_truth": {
+        "claim_ceiling": "accuracy_within_generated_domain",
+        "materialized": true,
+        "real_paper_claim_allowed": false,
+        "samples": 45,
+        "scenarios": 15,
+        "status": "frozen_candidate_benchmark"
+      }
+    },
+    "ok": true,
+    "path": "data/benchmarks/wp9-independent-reference-v1",
+    "real_world_consistency_materialized": false,
+    "synthetic_generator_version": "synthetic-chart-generator-v2",
+    "synthetic_root_seed": 20261229,
+    "synthetic_split_counts": {
+      "test": 6,
+      "train": 27,
+      "validation": 12
+    },
+    "synthetic_test_samples": 6
+  },
+  "schema_version": "mat-ai/wp10.1-candidate-baseline-freeze/v1",
+  "scope": {
+    "baseline_scope": "MatCurvs deterministic and model-backed curve extraction components",
+    "formal_baseline": false,
+    "human_gold_required_for_formal_baseline": true,
+    "project": "Mat-AI / MatCurvs",
+    "reason_no_human_gold_result": "Human Gold and Real-world Consistency are not materialized; G7 remains open."
+  },
+  "seeds": {
+    "baseline_evaluation": {
+      "axis_calibration": [
+        0
+      ],
+      "curve_count": [
+        0
+      ],
+      "curve_tracking": [
+        0
+      ],
+      "embedding_centerline": [
+        0
+      ],
+      "foreground": [
+        0
+      ]
+    },
+    "determinism_boundary": "Seeds are frozen as recorded; GPU nondeterminism and host scheduling still require repeated-run verification before claiming bitwise reproducibility.",
+    "embedding_clustering": {
+      "algorithm": "KMeans",
+      "n_init": 5,
+      "random_state": 42,
+      "source": "historical baseline report setting"
+    },
+    "governed_split_seed": 42,
+    "synthetic_training_generator_seed": 42,
+    "wp9_synthetic_reference_root_seed": 20261229
+  },
+  "source_state": {
+    "available": true,
+    "branch": "main",
+    "git_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "scope_note": "Snapshot taken before WP10.1 report files were written; verification binds listed source artifacts instead of a live dirty count.",
+    "staged_entry_count": 0,
+    "status_digest": "45b116d7f627fa1100cdb39df0e83e97194e7aba79f8d49354dd27a3eea34671",
+    "status_entry_count": 295,
+    "tracked_diff_digest": "63b93a62dc7333f91cb5b041c06f05fbde9c05fcd6062f087edc8d049bd76021",
+    "unstaged_entry_count": 61,
+    "untracked_entry_count": 234,
+    "worktree_dirty": true
+  },
+  "stage": "WP10.1",
+  "verification": {
+    "active_model_asset_count": 5,
+    "active_model_assets_resolved_and_hashed": true,
+    "all_required_artifacts_present": true,
+    "environment_binding_verified": true,
+    "errors": [],
+    "frozen_artifact_count": 82,
+    "governed_dataset_verified": true,
+    "historical_report_asset_consistency_verified": true,
+    "inactive_model_asset_count": 1,
+    "synthetic_training_dataset_verified": true,
+    "warnings": [
+      "actual_repeated_inference_not_executed_in_wp10_1",
+      "embedding_centerline_primary_path_missing_using_manifest_fallback:project-instance-router",
+      "evidence_fusion_inactive_deterministic_fallback",
+      "foreground_primary_path_missing_using_manifest_fallback:project-foreground-hybrid",
+      "human_gold_not_materialized_candidate_freeze_only",
+      "legend_binding_baseline_not_evaluated",
+      "model_asset_license_not_verified:curve-connection-scorer-v1",
+      "model_asset_license_not_verified:evidence-fusion-ranker-v3",
+      "model_asset_license_not_verified:matcurvs-axis-yolo",
+      "model_asset_license_not_verified:matcurvs-legend-yolo",
+      "model_asset_license_not_verified:project-foreground-hybrid",
+      "model_asset_license_not_verified:project-instance-router",
+      "real_world_consistency_not_materialized"
+    ],
+    "wp9_reference_benchmark_freeze_verified": true
+  }
+}

@@ -33,6 +33,7 @@ from agent.errors import classify_exception, root_exception
 from agent.tool_contracts import (
     ToolCallPolicy,
     ToolResultEnvelope,
+    callable_accepts_trace_id,
     normalize_tool_result,
     policy_for_tool,
 )
@@ -60,6 +61,18 @@ def test_registry_tools_are_lazy_until_first_call() -> None:
     assert tool.loaded is True
     assert result.status == "ok"
     assert result.result["molar_mass_g_mol"] > 0
+
+
+def test_callable_accepts_trace_id_reads_callable_schema_resolver() -> None:
+    def fixture(value: str = "ok") -> dict[str, str]:
+        return {"value": value}
+
+    fixture.input_schema = lambda: {  # type: ignore[attr-defined]
+        "type": "object",
+        "properties": {"trace_id": {"type": "string"}},
+    }
+
+    assert callable_accepts_trace_id(fixture) is True
 
 
 def test_planner_catalog_omits_execution_policy_metadata() -> None:
@@ -171,6 +184,30 @@ def test_mcp_http_transport_calls_structured_result() -> None:
         result = tool(formula="LiCoO2")
     assert result.status == "ok"
     assert result.result["molar_mass_g_mol"] == 97.873
+
+
+def test_normalizing_a_tool_envelope_preserves_nested_error_identity() -> None:
+    first = normalize_tool_result(
+        "predict_property",
+        {
+            "status": "not_trained",
+            "formula": "SiO2",
+            "target": "formation_energy",
+            "message": "formation_energy model is not trained",
+        },
+    )
+    second = normalize_tool_result(
+        "predict_property",
+        first.model_dump(mode="json"),
+    )
+
+    assert first.status == "error"
+    assert first.error is not None
+    assert first.error.code == "model_not_trained"
+    assert second.error is not None
+    assert second.error.code == "model_not_trained"
+    assert second.error.error_class == first.error.error_class
+    assert second.error.retryable == first.error.retryable
 
 
 def test_mcp_http_keeps_completed_result_when_session_close_raises_group(

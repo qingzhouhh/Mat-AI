@@ -1,0 +1,193 @@
+{
+  "schema_version": "mat-ai/roadmap-phase1-acceptance/v1",
+  "generated_at": "2026-12-30T01:38:34Z",
+  "roadmap_version": "1.0",
+  "phase": "Phase 1",
+  "phase_status": "phase1_governance_foundation_complete",
+  "phase1_core_complete": true,
+  "roadmap_complete": false,
+  "repository_snapshot": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "worktree_dirty": true,
+    "status_entry_count": 327,
+    "git_write_operations_performed_by_phase1": false
+  },
+  "decision": {
+    "orchestration_boundary_defined": true,
+    "model_admission_view_implemented": true,
+    "unified_registry_contract_implemented": true,
+    "trace_propagation_implemented": true,
+    "live_service_verified": false,
+    "scientifically_verified": false,
+    "production_promotion_allowed": false,
+    "wp11_release_candidate_allowed": false,
+    "release_ready": false,
+    "next_recommended_phase": "Phase 2: research workflow productization"
+  },
+  "source_refs": [
+    {
+      "path": "AGENTS.md",
+      "role": "agent_policy",
+      "exists": true,
+      "bytes": 4225,
+      "sha256": "e56ce2297991dd949f49b7d3dc9731066210b22d7ad5bd4e731ff3f69f3c6d34"
+    },
+    {
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_manifest",
+      "exists": true,
+      "bytes": 17313,
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+      "role": "external_dataset_registry",
+      "exists": true,
+      "bytes": 67467,
+      "sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6"
+    },
+    {
+      "path": "docs/roadmap/phase0/MAT_AI_MODEL_REGISTRY_AUDIT.json",
+      "role": "phase0_model_audit",
+      "exists": true,
+      "bytes": 20283,
+      "sha256": "a895c55677c66deb5c2507996f06ce82a07fc46ced51a29021046c5d95d0b9bf"
+    },
+    {
+      "path": "docs/roadmap/phase0/MAT_AI_DATA_SOURCE_MATRIX.json",
+      "role": "phase0_data_matrix",
+      "exists": true,
+      "bytes": 15021,
+      "sha256": "cfc48f4ba4e46e87a902d21046a5e84dc79ec815619b4a740b2746d52430319f"
+    },
+    {
+      "path": "docs/roadmap/phase0/MAT_AI_ROADMAP_ACCEPTANCE.json",
+      "role": "phase0_acceptance",
+      "exists": true,
+      "bytes": 10661,
+      "sha256": "f3d0605a801c86fa53f7299072cbcc47b75d808b5bc28a63a2265d4aa7c9f649"
+    },
+    {
+      "path": "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json",
+      "role": "wp10_7_model_binding",
+      "exists": true,
+      "bytes": 1383,
+      "sha256": "e50de6d8c7296fc200b87da3a2964354fe4451837f1960695dea71a21a073526"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "role": "wp6_6_3_capabilities",
+      "exists": true,
+      "bytes": 4961,
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    }
+  ],
+  "implementation_refs": [
+    {
+      "path": "agent/orchestration/runtime.py",
+      "bytes": 7483,
+      "sha256": "84d7e0ca442f3b1c48e66d5ec2e42303c9c5ce26b6a140b185304b534a0ba82c"
+    },
+    {
+      "path": "agent/execution/tool_executor.py",
+      "bytes": 7653,
+      "sha256": "f7f33650187739ea90d8bfc8dc322bd7dabccc86cbbc4ee8047c883a7b139e52"
+    },
+    {
+      "path": "agent/tool_contracts.py",
+      "bytes": 22376,
+      "sha256": "1c97f5f5899ddf50f7a2708743365038c90e5a36f6035847b8cf82272dbf501c"
+    },
+    {
+      "path": "agent/workflows/executor.py",
+      "bytes": 8286,
+      "sha256": "f8ad6490514438db5b53c7e4aa9171f3d1cf9980cb100c02435f2dd3a28660e8"
+    },
+    {
+      "path": "agent/workflows/trace_bundle.py",
+      "bytes": 10190,
+      "sha256": "351dd7c62ed5bb365888087de308a5f834eed0aec99a6c047f26d08bbc3102cb"
+    },
+    {
+      "path": "matcurvs_patch/runtime/model_admission.py",
+      "bytes": 17043,
+      "sha256": "531974fa813e0c3f915047ed3ae540cf340207030bf6aadc96dff72658d188f9"
+    },
+    {
+      "path": "matcurvs_patch/data_governance/unified_registry.py",
+      "bytes": 14643,
+      "sha256": "a3e4fa004868e98b7dbc138525e5fb66e05cc2cdac43d73bd43ba13782a2f4ba"
+    },
+    {
+      "path": "scripts/build_roadmap_phase1.py",
+      "bytes": 24351,
+      "sha256": "b883037ac432eb96cd9eae00c45a4f6011f420985400b1d40bdf76a780e5193b"
+    },
+    {
+      "path": "agent/tests/test_roadmap_phase1.py",
+      "bytes": 14094,
+      "sha256": "4e4cbc0055de70c335c9b4cb596c7ec13fa9595d99e8f50c13f60e0de8a5c214"
+    }
+  ],
+  "deliverables": [
+    {
+      "name": "model_admission",
+      "path": "docs/roadmap/phase1/MAT_AI_MODEL_ADMISSION.json",
+      "sha256": "8943ae3f052d5b4a335c814c9871aa58d775ec465e09592e585c1067532ec459"
+    },
+    {
+      "name": "registry_contract",
+      "path": "docs/roadmap/phase1/MAT_AI_UNIFIED_REGISTRY_CONTRACT.json",
+      "sha256": "155cb11ddbcc8240bf09ae68143991de3e0006fb62bdae27c53cf7496f92b533"
+    },
+    {
+      "name": "orchestration_contract",
+      "path": "docs/roadmap/phase1/MAT_AI_ORCHESTRATION_CONTRACT.json",
+      "sha256": "7ac38177d70d464a3bfad51c21e16d781157d1d80f2a37b84eb54150980b3153"
+    },
+    {
+      "name": "report",
+      "path": "docs/roadmap/phase1/MAT_AI_PHASE1_REPORT.md",
+      "sha256": "caea8bd8dd08506b6c020006d40fb3bd44ffd40b23734a2b613d797d5eed2d96"
+    }
+  ],
+  "summary": {
+    "registered_model_count": 13,
+    "runtime_binding_verified_count": 13,
+    "scientifically_evaluated_model_count": 0,
+    "candidate_accepted_model_count": 0,
+    "production_approved_model_count": 0,
+    "external_registry_source_count": 17,
+    "internal_research_allowed_source_count": 0,
+    "internal_production_allowed_source_count": 0,
+    "external_exposure_allowed_source_count": 0,
+    "single_orchestrator": true,
+    "second_execution_state_store": false
+  },
+  "unresolved_items": [
+    "Live API/Worker/MCP HTTP/Workbench end-to-end verification requires separate authorization.",
+    "No model has independent scientific evaluation, candidate acceptance or production approval.",
+    "External data sources remain fail-closed for internal research, production and external exposure.",
+    "Weight hashes were not recomputed in this read-only Phase 1 run.",
+    "G7, G9, independent Relevance Gold, MLIP scientific verification and Release gates remain open."
+  ],
+  "safety_boundaries": {
+    "services_started_stopped_or_restarted": false,
+    "dependencies_installed_or_upgraded": false,
+    "models_or_data_downloaded": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_config_database_or_data_modified": false,
+    "data_access_level_changed": false,
+    "matcurvs_holdout_accessed_or_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_operations_performed": false,
+    "wp11_started": false
+  },
+  "automated_test_evidence": {
+    "status": "passed",
+    "command": "python -m pytest -q agent/tests/test_roadmap_phase1.py agent/tests/test_tool_contracts.py agent/tests/test_stage5_orchestration.py agent/tests/test_stage6_model_serving.py agent/tests/test_stage11_workflows.py agent/tests/test_stage11_research_task_execution.py agent/tests/test_stage14_materials_data_integration.py agent/tests/test_stage18_agent_e2e.py agent/tests/test_data_governance_contracts.py agent/tests/test_stage20_wp6_6_4_data_governance.py",
+    "summary": "131 passed, 1 warning in 5.02s; full suite: 1403 passed, 2 pre-existing Stage 12 MLIP semantic failures preserved"
+  }
+}

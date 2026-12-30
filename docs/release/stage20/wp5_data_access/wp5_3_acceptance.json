@@ -1,0 +1,127 @@
+{
+  "artifacts": {
+    "data_production_access_audit": {
+      "path": "docs/release/stage20/DATA_PRODUCTION_ACCESS_AUDIT.md",
+      "sha256": "623abb661a208037f5780a8ee5b04b4e1b881585cf279a26f6aa9606381dde59"
+    },
+    "wp5_1_source_rights_audit": {
+      "path": "docs/release/stage20/wp5_data_access/wp5_1_source_rights_audit.json",
+      "sha256": "0a19f068ec5dff31574f71b487fdbf17ce737f4125ad8457792394a6f81b21f8"
+    },
+    "wp5_2_production_gate_audit": {
+      "path": "docs/release/stage20/wp5_data_access/wp5_2_production_gate_audit.json",
+      "sha256": "49bdd5c933470654004982fa59e80acd50bcda4e6ab144aeb9dc99c5acbaa42d"
+    },
+    "wp5_3_acceptance": {
+      "path": "docs/release/stage20/wp5_data_access/wp5_3_acceptance.json"
+    },
+    "wp5_data_access_matrix": {
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    }
+  },
+  "blockers": [
+    "materials_project:license_review_required",
+    "materials_project:training_allowed:pending_review",
+    "materials_project:evaluation_allowed:pending_review",
+    "materials_project:commercial_use:pending_review",
+    "materials_project:redistribution:pending_review",
+    "materials_project:production_exposure_not_authorized",
+    "materials_project:external_exposure_not_authorized",
+    "materials_project:component:core_summary_and_property_api_records:pending_review",
+    "materials_project:component:gnome_subset:pending_review",
+    "materials_project:component:aws_raw_calculation_files:pending_review",
+    "jarvis:production_exposure_not_authorized",
+    "jarvis:external_exposure_not_authorized",
+    "jarvis:component:jarvis_stm_images:pending_review",
+    "jarvis:component:jarvis_raw_calculation_archives:pending_review",
+    "starrydata2:image_rights:pending_review",
+    "starrydata2:production_exposure_not_authorized",
+    "starrydata2:external_exposure_not_authorized",
+    "starrydata2:component:raw_paper_images:pending_review",
+    "starrydata2:component:standalone_manual_annotations:pending_review",
+    "jarvis:service_exposure_not_authorized",
+    "starrydata2:service_exposure_not_authorized",
+    "stage19:data_source_and_permissions_blocked_for_release"
+  ],
+  "checks": {
+    "access_matrix_ok": true,
+    "all_three_sources_audited": true,
+    "no_downloads_or_training": true,
+    "no_production_state_modified": true,
+    "wp5_1:official_evidence_present_for_all_sources": true,
+    "wp5_1:pending_components_do_not_inherit_allowed_use": true,
+    "wp5_1:registry_digest_matches": true,
+    "wp5_1:registry_schema_valid": true,
+    "wp5_1:required_sources_present": true,
+    "wp5_1:review_and_registry_fields_consistent": true,
+    "wp5_1:rights_components_are_separated": true,
+    "wp5_1:source_reviews_contract_valid": true,
+    "wp5_1:source_url_and_version_present_for_all_sources": true,
+    "wp5_1_audit_ok": true,
+    "wp5_2:catalog_loadable": true,
+    "wp5_2:download_and_training_defaults_disabled": true,
+    "wp5_2:local_audit_policy_allows_isolated_assets": true,
+    "wp5_2:mcp_access_mode_defaults_to_production": true,
+    "wp5_2:mcp_public_tools_hide_access_mode": true,
+    "wp5_2:mcp_tools_registered": true,
+    "wp5_2:production_policy_does_not_outrun_approval_evidence": true,
+    "wp5_2:production_policy_matches_registry": true,
+    "wp5_2:production_surface_fails_closed_without_approval": true,
+    "wp5_2:registry_loadable": true,
+    "wp5_2:registry_schema_valid": true,
+    "wp5_2:runtime_has_no_local_audit_override": true,
+    "wp5_2:service_uses_production_default_and_matches_policy": true,
+    "wp5_2:stage14_production_probes_blocked": true,
+    "wp5_2:stage19_data_permission_gate_blocked": true,
+    "wp5_2:stage9_3_boundary_consistent": true,
+    "wp5_2_audit_ok": true,
+    "wp5_3:all_sources_have_access_levels": true,
+    "wp5_3:all_sources_have_allowed_scope": true,
+    "wp5_3:all_sources_have_approval_responsibility": true,
+    "wp5_3:all_sources_have_evidence_sources": true,
+    "wp5_3:all_sources_have_unresolved_or_blocked_scope": true,
+    "wp5_3:all_sources_present": true,
+    "wp5_3:external_exposure_requires_production_approval": true,
+    "wp5_3:production_exposure_matches_verified_approval": true
+  },
+  "downloads_performed": false,
+  "external_exposure_enabled": false,
+  "failed_checks": [],
+  "generated_at": "2026-12-28T10:07:00+00:00",
+  "ok": true,
+  "production_access_summary": {
+    "all_sources_production_approved": false,
+    "any_source_production_approved": false,
+    "external_exposure_approved_sources": [],
+    "external_exposure_enabled": false,
+    "internal_research_blocked_sources": [
+      "materials_project"
+    ],
+    "internal_research_conditional_sources": [
+      "jarvis",
+      "starrydata2"
+    ],
+    "local_audit_allowed_sources": [
+      "materials_project",
+      "jarvis",
+      "starrydata2"
+    ],
+    "production_approved_sources": [],
+    "production_blocked_sources": [
+      "materials_project",
+      "jarvis",
+      "starrydata2"
+    ]
+  },
+  "production_state_modified": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp5.3-acceptance/v1",
+  "status": "wp5_audit_complete_production_access_blocked",
+  "training_started": false,
+  "user_review_required": true,
+  "wp5_1_source_rights_complete": true,
+  "wp5_2_production_gate_complete": true,
+  "wp5_3_access_matrix_complete": true,
+  "wp5_audit_complete": true
+}

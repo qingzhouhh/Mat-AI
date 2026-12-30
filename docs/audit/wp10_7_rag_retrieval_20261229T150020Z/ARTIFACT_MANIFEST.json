@@ -1,0 +1,47 @@
+{
+  "artifacts": [
+    {
+      "bytes": 3180,
+      "path": "WP10_7_INDEX_AUDIT.json",
+      "sha256": "48fbc6ab27b17c1a4bb414774446d9a4887e7bd7988af9d262d4a64b8f98111f"
+    },
+    {
+      "bytes": 1383,
+      "path": "WP10_7_MODEL_BINDING_AUDIT.json",
+      "sha256": "e50de6d8c7296fc200b87da3a2964354fe4451837f1960695dea71a21a073526"
+    },
+    {
+      "bytes": 1301460,
+      "path": "WP10_7_QUERY_RESULTS.jsonl",
+      "sha256": "51521cde76ee93d588cabf60c8e071fd452419e98389eed28d0d9ddc201e180f"
+    },
+    {
+      "bytes": 2760,
+      "path": "WP10_7_CONTROL_RESULTS.jsonl",
+      "sha256": "947f20f874c74cb20866956248af1a3a281feccd263e5c13fe688d5c272fefd9"
+    },
+    {
+      "bytes": 38253,
+      "path": "WP10_7_RAG_RETRIEVAL.json",
+      "sha256": "80b70eed9bad46ab28951d9a31d149e7b2450ad08f0cd6dc3614f9d1530154a2"
+    },
+    {
+      "bytes": 1333,
+      "path": "WP10_7_ACCEPTANCE.json",
+      "sha256": "2ce553ea66795b04f1cad598424f9ad0afaa36d3f660673536df0169cd64c483"
+    },
+    {
+      "bytes": 5707,
+      "path": "WP10_7_RAG_RETRIEVAL_REPORT.md",
+      "sha256": "ec4f49476be2e3161c0db1d7667205e2c70c7a46b486d48edec0cc4ab57bdede"
+    },
+    {
+      "bytes": 1838,
+      "path": "WP10_7_DATA_GAPS.md",
+      "sha256": "604ac0225f94ae53a8264be4baef7f9bc48f4b6021f89838115ba4d00193ae38"
+    }
+  ],
+  "generated_at": "2026-12-29T15:01:04+00:00",
+  "schema_version": "mat-ai/wp10.7-artifact-manifest/v1",
+  "stage": "WP10.7"
+}

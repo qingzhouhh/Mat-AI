@@ -1,0 +1,278 @@
+{
+  "ablation_executed": false,
+  "baseline": {
+    "family": "RandomForestRegressor",
+    "feature_mode": "composition_only",
+    "historical_metrics_role": "non_independent_historical_diagnostic_only",
+    "model_id": "existing_bandgap_random_forest",
+    "retain_until_verified_candidate": true,
+    "weight_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e"
+  },
+  "blocked_by": [
+    {
+      "blocker_id": "wp10_9_b01_data_license_review",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "数据所有者给出明确、带证据和适用范围的许可结论。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "requires_human_review",
+      "subject": "BandGap train/test, Materials Project labels, and model asset license"
+    },
+    {
+      "blocker_id": "wp10_9_b02_prompt_target_domain_conflict",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "审核全部越界标签并冻结一致的 Prompt/标签契约；不得静默裁剪。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "requires_human_review",
+      "subject": "15 labels above the prompt's declared 8 eV maximum"
+    },
+    {
+      "blocker_id": "wp10_9_b03_duplicate_formula_target_conflict",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": false,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "决定如何保留多晶型差异或记录为独立样本，禁止无证据去重。",
+      "severity": "medium",
+      "source": "WP10.9.5",
+      "status": "requires_human_review",
+      "subject": "4 rows in same-formula target conflicts"
+    },
+    {
+      "blocker_id": "wp10_9_b04_unsupported_element_rows",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "所有训练行均被支持或显式拒绝，并形成可复现的 eligibility mask。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "open",
+      "subject": "142 rows containing Ac/Np/Pa/Pu or other unsupported elements"
+    },
+    {
+      "blocker_id": "wp10_9_b05_noble_gas_silent_en_default",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "移除静默默认值，采用显式缺失指示、弃权或经授权的替代规范并完成测试。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "open",
+      "subject": "3 rows containing He/Ne/Ar with non-applicable electronegativity"
+    },
+    {
+      "blocker_id": "wp10_9_b06_legacy_structure_id_mismatch",
+      "blocks_composition_model_training": false,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "逐条完成唯一、可追溯、哈希绑定的结构-标签配对。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "numeric legacy mpid versus local mp-* structure namespace"
+    },
+    {
+      "blocker_id": "wp10_9_b07_formula_only_ambiguity",
+      "blocks_composition_model_training": false,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "歧义化学式全部通过可信 ID 或结构级证据消歧，否则保持未配对。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "3774 formulas with multiple local MP structure candidates"
+    },
+    {
+      "blocker_id": "wp10_9_b08_calculation_method_mismatch",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "固定兼容的目标计算方法或分别建立互不混合的 Benchmark。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "existing unrecorded label method versus JARVIS OptB88vdW"
+    },
+    {
+      "blocker_id": "wp10_9_b09_no_independent_holdout",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "冻结新的独立评测 Manifest 和访问控制；旧测试集只能保留为历史诊断。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "no authorized independent evaluation split"
+    },
+    {
+      "blocker_id": "wp10_9_b10_unfixed_provenance_revision",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "从原始来源到当前 parquet 的完整可复核链条及版本号被固定。",
+      "severity": "high",
+      "source": "WP10.9.5",
+      "status": "open",
+      "subject": "dataset revision, split generator, and label computation method are not recorded"
+    },
+    {
+      "blocker_id": "wp10_9_b11_training_authorization_missing",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "所有数据门禁关闭后，由授权人单独批准训练实验。",
+      "severity": "critical",
+      "source": "WP10.9.5",
+      "status": "blocked",
+      "subject": "no authorization for a new BandGap training experiment"
+    },
+    {
+      "blocker_id": "wp10_11_missing_candidate_dependencies",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "明确授权后，在独立隔离环境中安装并锁定 xgboost、lightgbm 或 torch_geometric；不得修改共享运行环境。",
+      "severity": "high",
+      "source": "WP10.11",
+      "status": "blocked",
+      "subject": "candidate runtime dependencies are absent in the frozen environment"
+    },
+    {
+      "blocker_id": "wp10_11_explicit_execution_authorization_missing",
+      "blocks_composition_model_training": true,
+      "blocks_structure_model_training": true,
+      "blocks_wp10_11_execution": true,
+      "close_condition": "在许可、标签、特征、独立评测与隔离环境门禁均关闭后，由授权人批准实验范围、输出目录、计算预算和停止条件。",
+      "severity": "critical",
+      "source": "WP10.11",
+      "status": "blocked",
+      "subject": "no authorization for candidate fitting or hyperparameter comparison"
+    }
+  ],
+  "boundary": {
+    "git_write_operations": false,
+    "hyperparameter_search_executed": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_configuration_modified": false,
+    "service_started_or_stopped": false
+  },
+  "candidate_registry_snapshot": {
+    "candidate_count": 6,
+    "decision": "retain_baseline",
+    "promotion_eligible_count": 0,
+    "trained_candidate_count": 0
+  },
+  "comparison_data_contract": {
+    "cross_validation": "WP10.9 five-fold chemical-system grouped CV",
+    "development_split": "WP10.9 internal 70/15/15 chemical-system group split",
+    "development_split_is_holdout": false,
+    "historical_test_usage": "read_only_diagnostic_not_tuning_not_acceptance",
+    "independent_acceptance_split": null,
+    "independent_acceptance_status": "blocked"
+  },
+  "execution_status": "blocked",
+  "frozen_for_execution": false,
+  "generated_at": "2026-12-30T00:36:49+00:00",
+  "multi_variable_combinations_allowed_only_after_single_variable_preregistration": [
+    {
+      "combination_id": "M1_governed_rf_candidate",
+      "components": [
+        "A1_element_eligibility_mask",
+        "A4_target_domain_contract"
+      ],
+      "status": "not_run"
+    },
+    {
+      "combination_id": "M2_governed_boosted_tree",
+      "components": [
+        "A1_element_eligibility_mask",
+        "A4_target_domain_contract",
+        "model_family_comparison"
+      ],
+      "status": "not_run"
+    }
+  ],
+  "non_exhaustive_search_policy": {
+    "exhaustive_grid_search_allowed": false,
+    "maximum_single_variable_variants_per_family": 2,
+    "post_hoc_threshold_relaxation_allowed": false,
+    "selection_seed": 20261231,
+    "test_set_tuning_allowed": false,
+    "validation_only_for_selection": true
+  },
+  "plan_status": "prepared_not_authorized",
+  "required_edge_cases": [
+    "unsupported element input must fail closed",
+    "He/Ne/Ar missing electronegativity must fail closed",
+    "formula parse errors must not reach a model",
+    "non-finite predictions must be rejected",
+    "feature dimension mismatch must be rejected",
+    "prediction execution success is not scientific validation"
+  ],
+  "schema_version": "mat-ai/wp10.11.1-ablation-plan/v1",
+  "single_variable_ablations": [
+    {
+      "ablation_id": "A1_element_eligibility_mask",
+      "baseline_value": "legacy featurize silently skips unknown elements and fills missing EN with 2.0",
+      "blocked_by": [
+        "wp10_9_b04_unsupported_element_rows",
+        "wp10_9_b05_noble_gas_silent_en_default"
+      ],
+      "proposed_value": "explicit eligible mask with unsupported/missing rows excluded or abstained before fitting",
+      "status": "blocked",
+      "variable": "governed element eligibility and missing-feature disposition"
+    },
+    {
+      "ablation_id": "A2_rf_max_depth",
+      "all_other_parameters_fixed": true,
+      "baseline_value": 12,
+      "blocked_by": [
+        "wp10_9_b11_training_authorization_missing"
+      ],
+      "proposed_value": 18,
+      "status": "blocked",
+      "variable": "RandomForestRegressor.max_depth"
+    },
+    {
+      "ablation_id": "A3_rf_estimators",
+      "all_other_parameters_fixed": true,
+      "baseline_value": 200,
+      "blocked_by": [
+        "wp10_9_b11_training_authorization_missing"
+      ],
+      "proposed_value": 400,
+      "status": "blocked",
+      "variable": "RandomForestRegressor.n_estimators"
+    },
+    {
+      "ablation_id": "A4_target_domain_contract",
+      "baseline_value": "historical labels retained without final review",
+      "blocked_by": [
+        "wp10_9_b02_prompt_target_domain_conflict",
+        "wp10_9_b03_duplicate_formula_target_conflict"
+      ],
+      "proposed_value": "reviewed disposition frozen before any fitting",
+      "status": "blocked",
+      "variable": "label target-domain disposition"
+    },
+    {
+      "ablation_id": "A5_feature_mode",
+      "baseline_value": "composition-only 11-dimensional features",
+      "blocked_by": [
+        "wp10_9_b06_legacy_structure_id_mismatch",
+        "wp10_9_b07_formula_only_ambiguity",
+        "wp10_11_missing_candidate_dependencies"
+      ],
+      "proposed_value": "verified structure-aware candidate",
+      "status": "blocked",
+      "variable": "composition-only versus structure-aware input"
+    }
+  ],
+  "stage": "WP10.11.1",
+  "training_authorized": false
+}

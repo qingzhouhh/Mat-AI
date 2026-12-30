@@ -63,3 +63,4 @@ security.env
 
 # Reproducible evaluation-only caches (kept local)
 eval/cache/
+/pytest-of-root/

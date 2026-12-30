@@ -1,0 +1,108 @@
+{
+  "all_checks_passed": true,
+  "asset_failure_cases": {
+    "model_missing": {
+      "inference_call_count": 0,
+      "model_invoked": false,
+      "status": "model_unavailable"
+    },
+    "weight_hash_mismatch": {
+      "external_invoker_call_count": 0,
+      "inference_call_count": 0,
+      "model_invoked": false,
+      "status": "model_unavailable"
+    }
+  },
+  "boundary": {
+    "fabricated_confidence_interval": false,
+    "guard_runs_before_model": true,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "silent_fallback_used": false
+  },
+  "checks": {
+    "all_rejections_stop_before_model": true,
+    "model_missing_stops_before_model": true,
+    "no_fabricated_uncertainty": true,
+    "normal_call_has_valid_status": true,
+    "normal_prediction_available": true,
+    "scientific_validation_not_claimed": true,
+    "trace_fields_complete": true,
+    "weight_mismatch_stops_before_model": true
+  },
+  "generated_at": "2026-12-30T00:11:35+00:00",
+  "model": {
+    "expected_model_weight_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+    "hash_verified": true,
+    "model_execution_success_is_not_scientific_validation": true,
+    "model_id": "band_gap_rf",
+    "model_weight_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e"
+  },
+  "normal_case": {
+    "applicability_status": "accepted",
+    "case_formula": "SiO2",
+    "model_call_delta": 1,
+    "model_invoked": true,
+    "reason_codes": [],
+    "required_trace_fields_present": true,
+    "scientific_validity_verified": false,
+    "status": "prediction_available",
+    "trace_id": "bandgap-trace-5b73afc7ffab404c88e42d2ef4971fa3"
+  },
+  "rejection_cases": {
+    "feature_dimension": {
+      "applicability_status": "out_of_scope",
+      "case_formula": "SiO2",
+      "model_call_delta": 0,
+      "model_invoked": false,
+      "reason_codes": [
+        "feature_dimension_mismatch"
+      ],
+      "required_trace_fields_present": true,
+      "scientific_validity_verified": false,
+      "status": "out_of_scope",
+      "trace_id": "bandgap-trace-7cc0ca1dc660450eb92dc61c5618efd2"
+    },
+    "invalid_formula": {
+      "applicability_status": "invalid_formula",
+      "case_formula": "BadFormula!",
+      "model_call_delta": 0,
+      "model_invoked": false,
+      "reason_codes": [
+        "formula_parse_failed"
+      ],
+      "required_trace_fields_present": true,
+      "scientific_validity_verified": false,
+      "status": "invalid_formula",
+      "trace_id": "bandgap-trace-717e111717304e65a951673805880c49"
+    },
+    "missing_ne": {
+      "applicability_status": "missing_feature",
+      "case_formula": "Ne",
+      "model_call_delta": 0,
+      "model_invoked": false,
+      "reason_codes": [
+        "noble_gas_electronegativity_not_applicable"
+      ],
+      "required_trace_fields_present": true,
+      "scientific_validity_verified": false,
+      "status": "missing_feature",
+      "trace_id": "bandgap-trace-23bd58f3d3c04023af6209d88d2ae5b7"
+    },
+    "unsupported_elements": {
+      "applicability_status": "unsupported_input",
+      "case_formula": "Ac2O3",
+      "model_call_delta": 0,
+      "model_invoked": false,
+      "reason_codes": [
+        "unsupported_elements_present"
+      ],
+      "required_trace_fields_present": true,
+      "scientific_validity_verified": false,
+      "status": "unsupported_input",
+      "trace_id": "bandgap-trace-49ac309a060c4fdbbbe2a7a5703838d7"
+    }
+  },
+  "schema_version": "mat-ai/wp10.10.2-rf-admission-audit/v1",
+  "stage": "WP10.10.2"
+}

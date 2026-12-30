@@ -1,0 +1,246 @@
+{
+  "checks": {
+    "all_four_files_exist": true,
+    "all_package_names_normalized": true,
+    "all_packages_exactly_pinned": true,
+    "all_packages_have_sha256": true,
+    "cpu_lock_has_no_cuda_runtime_or_triton": true,
+    "cpu_lock_torch_is_cpu": true,
+    "cuda_lock_declares_cuda_runtime": true,
+    "cuda_lock_torch_is_cu124": true,
+    "lock_paths_match_runtime_targets": true,
+    "lock_versions_match_runtime_targets": true,
+    "no_duplicate_or_other_lock_issues": true
+  },
+  "cpu_cuda_boundary": {
+    "cpu_cuda_runtime_packages": [],
+    "cpu_nvidia_ml_py_present": true,
+    "cpu_nvidia_ml_py_runtime_classification": "diagnostic_client_not_cuda_runtime",
+    "cpu_nvidia_prefixed_packages": [
+      "nvidia-ml-py"
+    ],
+    "cpu_only_package_count": 0,
+    "cpu_only_packages": [],
+    "cpu_triton_present": false,
+    "cuda_only_package_count": 13,
+    "cuda_only_packages": [
+      "nvidia-cublas-cu12",
+      "nvidia-cuda-cupti-cu12",
+      "nvidia-cuda-nvrtc-cu12",
+      "nvidia-cuda-runtime-cu12",
+      "nvidia-cudnn-cu12",
+      "nvidia-cufft-cu12",
+      "nvidia-curand-cu12",
+      "nvidia-cusolver-cu12",
+      "nvidia-cusparse-cu12",
+      "nvidia-nccl-cu12",
+      "nvidia-nvjitlink-cu12",
+      "nvidia-nvtx-cu12",
+      "triton"
+    ],
+    "cuda_runtime_packages": [
+      "nvidia-cublas-cu12",
+      "nvidia-cuda-cupti-cu12",
+      "nvidia-cuda-nvrtc-cu12",
+      "nvidia-cuda-runtime-cu12",
+      "nvidia-cudnn-cu12",
+      "nvidia-cufft-cu12",
+      "nvidia-curand-cu12",
+      "nvidia-cusolver-cu12",
+      "nvidia-cusparse-cu12",
+      "nvidia-nccl-cu12",
+      "nvidia-nvjitlink-cu12",
+      "nvidia-nvtx-cu12",
+      "triton"
+    ]
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-28T23:00:56+00:00",
+  "historical_report_reference": {
+    "current_agent_cpu_lock_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+    "current_agent_cpu_package_count": 126,
+    "current_counts_differ_from_historical_report": true,
+    "current_lock_hash_count": 407,
+    "generated_at": "2026-12-28T13:32:00+00:00",
+    "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_environment_reproducibility.json",
+    "recorded_agent_cpu_lock_sha256": "bd33da099f2baeabd8f5401f21efeea6614f394ddaf3a9212c8b48063cd862b0",
+    "recorded_agent_cpu_package_count": 125,
+    "recorded_lock_hash_count": 406,
+    "sha256": "bcdd69657ab33f0f26f962cc548f14f7b59b8439c41bd79feaa5a1a32a434767"
+  },
+  "interpretation": "nvidia-ml-py is a pure Python NVML client and is not marked as a CUDA runtime wheel; the CPU lock has no nvidia-*-cu12 runtime, torch CUDA wheel, or triton.",
+  "locks": {
+    "agent_cpu": {
+      "all_exact": true,
+      "all_hashed": true,
+      "duplicate_packages": [],
+      "exists": true,
+      "extra_index_urls": [
+        "https://download.pytorch.org/whl/cpu"
+      ],
+      "hash_count": 140,
+      "hash_coverage_rate": 1.0,
+      "hashed_package_count": 126,
+      "issues": [],
+      "locked_version_count": 126,
+      "package_count": 126,
+      "package_names_normalized": true,
+      "path": "deploy/requirements-agent-cpu.lock.txt",
+      "python_target": "3.12.4",
+      "sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+      "target_lock_matches": true,
+      "target_version_alignment": {
+        "torch": {
+          "lock": "2.5.1+cpu",
+          "matches": true,
+          "target": "2.5.1+cpu"
+        },
+        "torchvision": {
+          "lock": "0.20.1+cpu",
+          "matches": true,
+          "target": "0.20.1+cpu"
+        }
+      },
+      "target_versions_match": true,
+      "version_pin_rate": 1.0
+    },
+    "agent_cu124": {
+      "all_exact": true,
+      "all_hashed": true,
+      "duplicate_packages": [],
+      "exists": true,
+      "extra_index_urls": [
+        "https://download.pytorch.org/whl/cu124"
+      ],
+      "hash_count": 153,
+      "hash_coverage_rate": 1.0,
+      "hashed_package_count": 139,
+      "issues": [],
+      "locked_version_count": 139,
+      "package_count": 139,
+      "package_names_normalized": true,
+      "path": "deploy/requirements-agent-cu124.lock.txt",
+      "python_target": "3.12.4",
+      "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+      "target_lock_matches": true,
+      "target_version_alignment": {
+        "torch": {
+          "lock": "2.5.1+cu124",
+          "matches": true,
+          "target": "2.5.1+cu124"
+        },
+        "torchvision": {
+          "lock": "0.20.1+cu124",
+          "matches": true,
+          "target": "0.20.1+cu124"
+        }
+      },
+      "target_versions_match": true,
+      "version_pin_rate": 1.0
+    },
+    "paddleocr": {
+      "all_exact": true,
+      "all_hashed": true,
+      "duplicate_packages": [],
+      "exists": true,
+      "extra_index_urls": [],
+      "hash_count": 88,
+      "hash_coverage_rate": 1.0,
+      "hashed_package_count": 72,
+      "issues": [],
+      "locked_version_count": 72,
+      "package_count": 72,
+      "package_names_normalized": true,
+      "path": "deploy/requirements-paddle.lock.txt",
+      "python_target": "3.12.4",
+      "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+      "target_lock_matches": true,
+      "target_version_alignment": {
+        "numpy": {
+          "lock": "2.3.5",
+          "matches": true,
+          "target": "2.3.5"
+        },
+        "opencv-contrib-python": {
+          "lock": "4.10.0.84",
+          "matches": true,
+          "target": "4.10.0.84"
+        },
+        "paddleocr": {
+          "lock": "3.8.0",
+          "matches": true,
+          "target": "3.8.0"
+        },
+        "paddlepaddle": {
+          "lock": "3.2.1",
+          "matches": true,
+          "target": "3.2.1"
+        },
+        "paddlex": {
+          "lock": "3.8.0",
+          "matches": true,
+          "target": "3.8.0"
+        }
+      },
+      "target_versions_match": true,
+      "version_pin_rate": 1.0
+    },
+    "plottracer": {
+      "all_exact": true,
+      "all_hashed": true,
+      "duplicate_packages": [],
+      "exists": true,
+      "extra_index_urls": [],
+      "hash_count": 26,
+      "hash_coverage_rate": 1.0,
+      "hashed_package_count": 22,
+      "issues": [],
+      "locked_version_count": 22,
+      "package_count": 22,
+      "package_names_normalized": true,
+      "path": "deploy/requirements-plottracer.lock.txt",
+      "python_target": "3.14.10",
+      "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+      "target_lock_matches": true,
+      "target_version_alignment": {
+        "numpy": {
+          "lock": "2.5.5",
+          "matches": true,
+          "target": "2.5.5"
+        },
+        "onnxruntime": {
+          "lock": "1.32.0",
+          "matches": true,
+          "target": "1.32.0"
+        },
+        "opencv-python": {
+          "lock": "5.1.0.95",
+          "matches": true,
+          "target": "5.1.0.95"
+        },
+        "rapidocr": {
+          "lock": "3.9.2",
+          "matches": true,
+          "target": "3.9.2"
+        }
+      },
+      "target_versions_match": true,
+      "version_pin_rate": 1.0
+    }
+  },
+  "ok": true,
+  "schema_version": "mat-ai/stage20-wp6.4.5-lockfile-audit/v1",
+  "scope": [
+    "agent_cu124",
+    "agent_cpu",
+    "paddleocr",
+    "plottracer"
+  ],
+  "summary": {
+    "all_exact": true,
+    "all_hashed": true,
+    "lock_file_count": 4,
+    "package_entry_count": 359,
+    "sha256_hash_target_count": 407
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "any_service_available": false,
+  "authorization_scope": "AUTH-PHASE5-LIVE",
+  "blocking_reasons": [
+    "no_running_service_detected",
+    "local_stack_not_started",
+    "api_health_and_ready_not_verified",
+    "mcp_live_initialize_and_tool_call_not_verified",
+    "worker_execution_not_verified",
+    "workbench_authenticated_browser_e2e_not_verified"
+  ],
+  "boundaries": {
+    "environment_or_dependencies_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_operation_performed": false,
+    "model_or_data_downloaded": false,
+    "production_data_or_configuration_modified": false,
+    "services_started_stopped_or_restarted": false
+  },
+  "docker_snapshot": {
+    "command_available": false,
+    "containers": [],
+    "status": "unavailable"
+  },
+  "generated_at": "2026-12-30T03:01:26Z",
+  "http_probe_results": [],
+  "live_verified": false,
+  "mcp_live_verified": false,
+  "mcp_registry_contract": {
+    "contract_ok": true,
+    "error": null,
+    "registry_path": "deploy/mcp_registry.json",
+    "registry_sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d",
+    "server_count": 7,
+    "servers": [
+      {
+        "http_path": "/mcp",
+        "name": "materials-literature",
+        "port": 8106,
+        "tool_count": 2
+      },
+      {
+        "http_path": "/mcp",
+        "name": "materials-property",
+        "port": 8107,
+        "tool_count": 6
+      },
+      {
+        "http_path": "/mcp",
+        "name": "materials-structure",
+        "port": 8108,
+        "tool_count": 3
+      },
+      {
+        "http_path": "/mcp",
+        "name": "materials-calc",
+        "port": 8103,
+        "tool_count": 13
+      },
+      {
+        "http_path": "/mcp",
+        "name": "materials-document",
+        "port": 8104,
+        "tool_count": 10
+      },
+      {
+        "http_path": "/mcp",
+        "name": "matcurvs",
+        "port": 8105,
+        "tool_count": 6
+      },
+      {
+        "http_path": "/mcp",
+        "name": "materials-eln",
+        "port": 8109,
+        "tool_count": 4
+      }
+    ],
+    "tool_count": 44
+  },
+  "network_requests_executed": false,
+  "next_action": "No service is running. Obtaining live verification requires separate explicit authorization to start the local stack; this probe did not start it.",
+  "port_snapshot": {
+    "all_listening_tcp_ports_recorded": false,
+    "expected_listen_state": {
+      "8090": false,
+      "8091": false,
+      "8103": false,
+      "8104": false,
+      "8105": false,
+      "8106": false,
+      "8107": false,
+      "8108": false,
+      "8109": false
+    },
+    "expected_ports": [
+      8090,
+      8091,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109
+    ]
+  },
+  "presence_probe_executed": true,
+  "process_snapshot": {
+    "matched_process_count": 0,
+    "matched_processes": [],
+    "raw_command_lines_recorded": false
+  },
+  "release_ready": false,
+  "schema_version": "mat-ai/roadmap-phase5-live-service-probe/v1",
+  "scope": "read_only_service_presence_probe",
+  "status": "blocked_no_running_service",
+  "unix_socket_snapshot": {
+    "data/runtime/ocr-paddle.sock": {
+      "file_exists": true,
+      "kernel_registered": false
+    },
+    "data/runtime/plottracer.sock": {
+      "file_exists": true,
+      "kernel_registered": false
+    }
+  },
+  "workbench_live_verified": false,
+  "worker_live_verified": false
+}

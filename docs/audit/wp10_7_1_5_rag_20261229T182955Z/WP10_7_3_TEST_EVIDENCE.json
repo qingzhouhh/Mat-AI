@@ -1,0 +1,27 @@
+{
+  "candidate_gate_passed": false,
+  "passed": true,
+  "schema_version": "mat-ai/wp10.7.3-test-evidence/v1",
+  "tests": [
+    {
+      "name": "pre_registered_baseline_and_candidate",
+      "passed": true
+    },
+    {
+      "name": "all_rows_have_source_and_chunk_id",
+      "passed": true
+    },
+    {
+      "name": "citation_binding",
+      "passed": true
+    },
+    {
+      "name": "metadata_filter_controls",
+      "passed": true
+    },
+    {
+      "name": "candidate_gate",
+      "passed": false
+    }
+  ]
+}

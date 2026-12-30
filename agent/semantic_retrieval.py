@@ -7,6 +7,12 @@ from typing import Any, Iterable
 
 import numpy as np
 
+from matcurvs_patch.runtime.model_runtime import (
+    MODEL_RUNTIME,
+    ModelLoadRequest,
+    TransformersAutoModelAdapter,
+)
+
 
 class Qwen3Embedder:
     def __init__(
@@ -20,23 +26,35 @@ class Qwen3Embedder:
         ),
     ) -> None:
         import torch
-        from transformers import AutoModel, AutoTokenizer
 
         self.torch = torch
         self.model_path = str(model_path)
         self.max_length = int(max_length)
         self.query_instruction = query_instruction
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            self.model_path,
-            local_files_only=True,
-            padding_side="left",
-        )
-        self.model = AutoModel.from_pretrained(
-            self.model_path,
-            local_files_only=True,
-            dtype=torch.bfloat16,
+        adapter = TransformersAutoModelAdapter(
+            model_path,
+            task="embedding",
+            dtype="bfloat16",
             device_map=device_map,
-        ).eval()
+            tokenizer_kwargs={"padding_side": "left"},
+            model_id="qwen3-embedding-0.6b",
+            adapter="transformers_embedding",
+        )
+        loaded = MODEL_RUNTIME.load(
+            ModelLoadRequest(
+                model_id="qwen3-embedding-0.6b",
+                source=model_path,
+                device=str(device_map),
+                adapter="transformers_embedding",
+                cache_key=None,
+                loader=lambda: adapter.load({}),
+                metadata={
+                    "task": "embedding",
+                    "dtype": "bfloat16",
+                },
+            )
+        )
+        self.tokenizer, self.model = loaded.value
 
     def _format(self, text: str, is_query: bool) -> str:
         if not is_query:
@@ -95,23 +113,33 @@ class BGEReranker:
         max_length: int = 512,
     ) -> None:
         import torch
-        from transformers import (
-            AutoModelForSequenceClassification,
-            AutoTokenizer,
-        )
 
         self.torch = torch
         self.model_path = str(model_path)
         self.max_length = int(max_length)
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            self.model_path, local_files_only=True
-        )
-        self.model = AutoModelForSequenceClassification.from_pretrained(
-            self.model_path,
-            local_files_only=True,
-            dtype=torch.float16,
+        adapter = TransformersAutoModelAdapter(
+            model_path,
+            task="sequence_classification",
+            dtype="float16",
             device_map=device_map,
-        ).eval()
+            model_id="bge-reranker-v2-m3",
+            adapter="transformers_reranker",
+        )
+        loaded = MODEL_RUNTIME.load(
+            ModelLoadRequest(
+                model_id="bge-reranker-v2-m3",
+                source=model_path,
+                device=str(device_map),
+                adapter="transformers_reranker",
+                cache_key=None,
+                loader=lambda: adapter.load({}),
+                metadata={
+                    "task": "sequence_classification",
+                    "dtype": "float16",
+                },
+            )
+        )
+        self.tokenizer, self.model = loaded.value
 
     def score(
         self,

@@ -1589,6 +1589,32 @@ def test_axis_reliable_rejects_high_linearization_residual() -> None:
     assert matcurvs_tool._axis_reliable(mapping, good, diagnostics) is True
 
 
+def test_axis_reliable_accepts_certified_two_endpoint_linear_mapping() -> None:
+    slope = 10.0 / 546.0
+    intercept = -62.0 * slope
+    mapping = {
+        "kind": "linear",
+        "coefficients": [slope, intercept],
+        "ticks": [
+            {"pixel": 62.0, "value": 0.0},
+            {"pixel": 608.0, "value": 10.0},
+        ],
+    }
+    quality = matcurvs_tool._axis_mapping_quality(mapping)
+    uncertified = {"synthetic_ticks_used": False, "robust_tick_filter": {}}
+    certified = {
+        "synthetic_ticks_used": False,
+        "robust_tick_filter": {
+            "selected_tick_count": 2,
+            "two_tick_endpoint_certified": True,
+            "reason": "two_tick_endpoint_linear_certified",
+        },
+    }
+
+    assert matcurvs_tool._axis_reliable(mapping, quality, uncertified) is False
+    assert matcurvs_tool._axis_reliable(mapping, quality, certified) is True
+
+
 def test_spectrum_peak_analysis_reports_binding_energy() -> None:
     x = np.linspace(94.0, 106.0, 240)
     y = -(

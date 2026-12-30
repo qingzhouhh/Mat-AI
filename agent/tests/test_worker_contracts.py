@@ -17,6 +17,7 @@ from agent.contracts import TaskContext, sha256_file
 from agent.core import MaterialsAgent
 from agent.job_store import (
     OPERATION_RESOURCES,
+    claim_next_job,
     create_job,
     get_job,
     update_job,
@@ -31,7 +32,9 @@ from agent.worker import (
     _input_path,
     _job_progress_callback,
     _register_job_outputs,
+    _tool_run,
     _watch_progress_file,
+    execute_job,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -66,6 +69,104 @@ def test_deployment_operations_have_handlers_and_resource_classes() -> None:
 
 def test_tool_run_reuses_persistent_agent_service() -> None:
     assert "tool.run" in PERSISTENT_AGENT_OPERATIONS
+
+
+def test_tool_run_resolves_document_json_upload(tmp_path: Path, monkeypatch) -> None:
+    user_root = tmp_path / "uploads" / "tool-user"
+    user_root.mkdir(parents=True)
+    uploaded = user_root / "upload_document.json"
+    uploaded.write_text('{"page_text": []}', encoding="utf-8")
+
+    captured = {}
+
+    def fake_search_pdf_document(document_json: str, query: str, top_k: int = 5):
+        captured.update(
+            document_json=document_json,
+            query=query,
+            top_k=top_k,
+        )
+        return {"status": "ok", "results": []}
+
+    monkeypatch.setattr("agent.worker.ROOT", tmp_path)
+    monkeypatch.setattr(
+        "agent.worker.CONFIG",
+        {"paths": {"uploads_dir": "uploads", "outputs_dir": "outputs"}},
+    )
+    monkeypatch.setattr(
+        "agent.tool_registry.load_callable_tools",
+        lambda: {"search_pdf_document": fake_search_pdf_document},
+    )
+
+    result = _tool_run(
+        {
+            "tool_name": "search_pdf_document",
+            "arguments": {
+                "document_json": uploaded.name,
+                "query": "Rietveld",
+                "top_k": 3,
+            },
+        },
+        _job("tool-user"),
+    )
+
+    assert captured["document_json"] == str(uploaded.resolve())
+    assert captured["query"] == "Rietveld"
+    assert captured["top_k"] == 3
+    assert result["status"] == "ok"
+
+
+def test_tool_run_preserves_business_error_envelope_in_succeeded_job(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    database = tmp_path / "jobs.db"
+    context = TaskContext("tool-user", "session", "task", "request")
+    create_job(
+        context,
+        "tool.run",
+        {
+            "tool_name": "predict_property",
+            "arguments": {"formula": "Ac2O3", "target": "band_gap"},
+        },
+        db_path=database,
+    )
+    claimed = claim_next_job(db_path=database)
+    envelope = {
+        "schema_version": "1.0",
+        "tool": "predict_property",
+        "status": "error",
+        "outcome_class": "internal_failure",
+        "result": {
+            "status": "unsupported_input",
+            "reason_codes": ["unsupported_elements_present"],
+        },
+        "error": {
+            "code": "error",
+            "error_class": "recognition",
+            "retryable": False,
+            "detail": "unsupported_input",
+        },
+        "review_required": False,
+    }
+
+    monkeypatch.setattr("agent.worker.DB_PATH", database)
+    monkeypatch.setattr("agent.worker.ROOT", tmp_path)
+    monkeypatch.setattr(
+        "agent.worker.CONFIG",
+        {"paths": {"uploads_dir": "uploads", "outputs_dir": "outputs"}},
+    )
+    monkeypatch.setattr(
+        "agent.worker._execute_handler_child",
+        lambda job, timeout_seconds: {"ok": True, "result": envelope},
+    )
+
+    completed = execute_job(claimed)
+    stored = get_job(completed["job_id"], db_path=database)
+
+    assert completed["status"] == "succeeded"
+    assert stored["result_json"]["status"] == "error"
+    assert stored["result_json"]["result"]["status"] == "unsupported_input"
+    assert stored["result_json"]["error"]["detail"] == "unsupported_input"
 
 
 def test_artifact_store_reuses_worker_digest(
@@ -573,6 +674,28 @@ def test_evidence_outcome_aggregates_nested_degradation_reasons() -> None:
         "x_axis_calibration_failed",
         "official_checkpoint_missing",
     ]
+
+
+def test_evidence_outcome_honors_v2_verification_review_contract() -> None:
+    outcome = _evidence_outcome({
+        "evidence": [{
+            "tool": "search_literature",
+            "result": {"status": "ok", "result": {"evidence_sufficiency": "out_of_corpus"}},
+        }],
+        "verification": {
+            "status": "needs_review",
+            "review_required": True,
+            "answer_allowed": False,
+            "quality_contract": {
+                "status": "needs_review",
+                "review_required": True,
+                "answer_allowed": False,
+            },
+        },
+    })
+    assert outcome["status"] == "degraded"
+    assert outcome["review_required"] is True
+    assert "verification_review_required" in outcome["degradation_reasons"]
 
 
 def test_dedicated_worker_readiness_does_not_alias_gpu_to_model() -> None:

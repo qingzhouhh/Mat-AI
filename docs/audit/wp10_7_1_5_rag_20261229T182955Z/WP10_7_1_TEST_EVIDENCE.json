@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "schema_version": "mat-ai/wp10.7.1-build-test-evidence/v1",
+  "tests": [
+    {
+      "name": "id_set_and_unique_ids",
+      "passed": true
+    },
+    {
+      "name": "content_source_stable_id_binding",
+      "passed": true
+    },
+    {
+      "name": "numeric_integrity",
+      "passed": true
+    },
+    {
+      "name": "model_and_file_digest_binding",
+      "passed": true
+    },
+    {
+      "name": "alignment_cosine_gate",
+      "passed": true
+    },
+    {
+      "name": "no_partial_artifact_marker",
+      "passed": true
+    }
+  ]
+}

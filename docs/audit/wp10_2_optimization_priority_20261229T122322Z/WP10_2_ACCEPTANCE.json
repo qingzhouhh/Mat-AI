@@ -1,0 +1,18 @@
+{
+  "g7_ready": false,
+  "generated_at": "2026-12-29T12:23:22+00:00",
+  "historical_reports_overwritten": false,
+  "human_gold_evaluation_complete": false,
+  "inference_executed": false,
+  "model_promotion_allowed": false,
+  "priority_content_digest": "6a2b2022ca991b2771eb1ac1f4605190455240fda23bd2aef73bf21ff53e5acf",
+  "priority_ranking_generated": true,
+  "release_ready": false,
+  "schema_version": "mat-ai/wp10.2-acceptance/v1",
+  "scientific_validation_complete": false,
+  "stage": "WP10.2",
+  "training_executed": false,
+  "verification_errors": [],
+  "wp10_2_optimization_priority_complete": true,
+  "wp10_3_started": false
+}

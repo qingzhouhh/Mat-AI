@@ -1,0 +1,303 @@
+{
+  "elastic_stats": {
+    "negative_shear_modulus": 769,
+    "all_three_negative_shear_modulus": 304,
+    "negative_bulk_modulus": 122,
+    "all_three_negative_bulk_modulus": 34
+  },
+  "negative_by_field": [
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Cubic",
+      "count": 561
+    },
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Hexagonal",
+      "count": 67
+    },
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Trigonal",
+      "count": 19
+    },
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Tetragonal",
+      "count": 76
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Trigonal",
+      "count": 7
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Triclinic",
+      "count": 5
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Orthorhombic",
+      "count": 7
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Cubic",
+      "count": 59
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Hexagonal",
+      "count": 20
+    },
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Monoclinic",
+      "count": 10
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Tetragonal",
+      "count": 21
+    },
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Orthorhombic",
+      "count": 34
+    },
+    {
+      "field": "bulk_modulus",
+      "crystal_system": "Monoclinic",
+      "count": 3
+    },
+    {
+      "field": "shear_modulus",
+      "crystal_system": "Triclinic",
+      "count": 2
+    }
+  ],
+  "gap_conflicts": [
+    {
+      "material_id": "mp-aaaclggj",
+      "formula": "Na2CeCuCl6",
+      "band_gap": 0.0013530953357183684,
+      "efermi": 3.53955646,
+      "is_gap_direct": false,
+      "crystal_system": "Cubic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaaecihq",
+        "aaadudiw",
+        "aaadbrld",
+        "aaaclggj"
+      ]
+    },
+    {
+      "material_id": "mp-aaaclghl",
+      "formula": "Na2GaAgBr6",
+      "band_gap": 0.005417877055980801,
+      "efermi": -0.03300698,
+      "is_gap_direct": false,
+      "crystal_system": "Cubic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaaduwxx",
+        "aaaclgmy",
+        "aaadedlv",
+        "aaaclghl",
+        "aaadyumk"
+      ]
+    },
+    {
+      "material_id": "mp-aaaclgqo",
+      "formula": "Na3TlI6",
+      "band_gap": 0.001173738582500583,
+      "efermi": 0.57088837,
+      "is_gap_direct": false,
+      "crystal_system": "Cubic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaaclgqo",
+        "aaacykbo",
+        "aaacljeh",
+        "aaadryjc",
+        "aaadzhkb"
+      ]
+    },
+    {
+      "material_id": "mp-aaaclhri",
+      "formula": "K2GaAgBr6",
+      "band_gap": 0.005113249562586908,
+      "efermi": -0.1536288,
+      "is_gap_direct": false,
+      "crystal_system": "Cubic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaaclhri",
+        "aaaclidz",
+        "aaaduptj",
+        "aaadbgxj",
+        "aaadyxkm"
+      ]
+    },
+    {
+      "material_id": "mp-aaacqddd",
+      "formula": "CsU(SeO4)2",
+      "band_gap": 0.0010239867612178528,
+      "efermi": -0.02770952,
+      "is_gap_direct": false,
+      "crystal_system": "Monoclinic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaacqddd",
+        "aaaebaqk",
+        "aaadrxho",
+        "aaaczgkg"
+      ]
+    },
+    {
+      "material_id": "mp-aaacqzae",
+      "formula": "HoPPd",
+      "band_gap": 0.0033116616785520137,
+      "efermi": 6.25278316,
+      "is_gap_direct": false,
+      "crystal_system": "Orthorhombic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaaelkzq",
+        "aaadbylk",
+        "aaadxqqy",
+        "aaaellso",
+        "aaadvfkz",
+        "aaacqzae"
+      ]
+    },
+    {
+      "material_id": "mp-aaacgdcl",
+      "formula": "Cu2Se",
+      "band_gap": 0.0015144131872997235,
+      "efermi": 4.89317156,
+      "is_gap_direct": false,
+      "crystal_system": "Tetragonal",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaacgdcl",
+        "aaafepsg",
+        "aaaffgfz",
+        "aaaffgog",
+        "aaaclmft",
+        "aaadvgux",
+        "aaafepsm",
+        "aaaftavg",
+        "aaacgfwj",
+        "aaaeakup",
+        "aaafepoa",
+        "aaaffgio",
+        "aaafeptk",
+        "aaafepuh",
+        "aaafepra",
+        "aaaffgmh",
+        "aaaffget",
+        "aaafuwrd",
+        "aaadbovs"
+      ]
+    },
+    {
+      "material_id": "mp-aaacrijm",
+      "formula": "SrBi3Cl3O4",
+      "band_gap": 0.0028693574066300798,
+      "efermi": 4.26541123,
+      "is_gap_direct": false,
+      "crystal_system": "Tetragonal",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaacrijm",
+        "aaadbyoo",
+        "aaaealuf",
+        "aaadvfhx"
+      ]
+    },
+    {
+      "material_id": "mp-aaacrpir",
+      "formula": "La4Fe(CoO4)3",
+      "band_gap": 0.002732522778187807,
+      "efermi": 7.01466346,
+      "is_gap_direct": false,
+      "crystal_system": "Triclinic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaaczrwt",
+        "aaadxdtu",
+        "aaadrxup",
+        "aaacrpir"
+      ]
+    },
+    {
+      "material_id": "mp-aaacrvbk",
+      "formula": "Cd2GaCuS4",
+      "band_gap": 0.001288924801389868,
+      "efermi": 2.87405964,
+      "is_gap_direct": false,
+      "crystal_system": "Monoclinic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaadbbjv",
+        "aaadvvyy",
+        "aaacrvbk",
+        "aaadxsbu"
+      ]
+    },
+    {
+      "material_id": "mp-aaacsndl",
+      "formula": "TaCr3(AgS4)2",
+      "band_gap": 0.005801363040219165,
+      "efermi": 4.20002905,
+      "is_gap_direct": false,
+      "crystal_system": "Monoclinic",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaacsndl",
+        "aaadvjzm",
+        "aaaeftsp",
+        "aaadawfp"
+      ]
+    },
+    {
+      "material_id": "mp-aaactavg",
+      "formula": "Al(FeO2)2",
+      "band_gap": 0.00976010020933682,
+      "efermi": 3.79243997,
+      "is_gap_direct": true,
+      "crystal_system": "Tetragonal",
+      "has_bandstructure": false,
+      "has_dos": true,
+      "task_ids": [
+        "aaacttsd",
+        "aaactzlt",
+        "aaactryc",
+        "aaactxcv",
+        "aaadxfpc",
+        "aaactxva",
+        "aaactavg",
+        "aaactfev",
+        "aaadcewv",
+        "aaadwrgb",
+        "aaacubpi",
+        "aaadunin",
+        "aaactvnk"
+      ]
+    }
+  ]
+}

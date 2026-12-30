@@ -1,0 +1,30 @@
+{
+  "alignment": {
+    "errors": [],
+    "evaluated_count": 32,
+    "mean_cosine": 0.99985924,
+    "minimum_cosine": 0.999705911,
+    "sample_count": 32,
+    "threshold": 0.995,
+    "verified": true
+  },
+  "bm25_chunk_count": 14877,
+  "content_hash_binding_verified": true,
+  "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+  "duplicate_chunk_id_count": 0,
+  "errors": [],
+  "generated_at": "2026-12-29T18:41:36+00:00",
+  "id_set_complete": true,
+  "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+  "numeric_integrity": {
+    "finite_cell_count": 15234048,
+    "nonfinite_vector_count": 0,
+    "verified": true,
+    "zero_norm_vector_count": 0
+  },
+  "production_index_modified": false,
+  "schema_version": "mat-ai/wp10.7.1-index-audit/v1",
+  "source_binding_verified": true,
+  "stable_chunk_id_binding_verified": true,
+  "unique_bm25_chunk_id_count": 14877
+}

@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-29T10:28:16+00:00",
+  "http_mcp": {
+    "live_shared_service_probe_performed": false,
+    "status": "requires_live_service"
+  },
+  "limitations": [
+    "HTTP MCP live calls were not performed because shared services were not authorized to start or probe.",
+    "Tunnel public reachability was not tested and a stale state file is not live proof.",
+    "STDIO verification used isolated one-shot child processes."
+  ],
+  "mcp_integration": {
+    "baseline_matches_registry": true,
+    "registered_server_count": 7,
+    "registered_tool_count": 44,
+    "status": "verified_isolated_stdio_partial_http",
+    "stdio_verified_servers": 7,
+    "trace_id_presence": {
+      "matcurvs": false,
+      "materials-calc": false,
+      "materials-document": false,
+      "materials-eln": false,
+      "materials-literature": false,
+      "materials-property": false,
+      "materials-structure": false
+    }
+  },
+  "schema_version": "mat-ai/wp9.2-connection-test-evidence/v1",
+  "stdio": {
+    "expected_tool_count": 44,
+    "negative_probes": {
+      "abnormal_exit": {
+        "error": "ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)",
+        "status": "verified_failure_detected"
+      },
+      "timeout": {
+        "elapsed_seconds": 3.5192,
+        "error": null,
+        "status": "verified_timeout_detected"
+      }
+    },
+    "observed_tool_count": 44,
+    "server_count": 7,
+    "status": "verified"
+  },
+  "tunnel": {
+    "configuration_status": "contract_verified",
+    "live_status": "requires_live_service",
+    "public_network_probe_performed": false,
+    "state_appears_stale": true
+  }
+}

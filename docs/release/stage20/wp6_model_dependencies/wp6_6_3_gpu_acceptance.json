@@ -1,0 +1,37 @@
+{
+  "blocker_id": "WP6_5-BLK-013",
+  "blocker_status": "verified_resolved",
+  "checks": {
+    "cuda_runtime_verified": true,
+    "driver_verified": true,
+    "gpu_detected": true,
+    "memory_stability_verified": true,
+    "model_inference_verified": true,
+    "model_load_verified": true,
+    "numerical_consistency_verified": true,
+    "pytorch_cuda_verified": true,
+    "repeated_inference_verified": true,
+    "tensor_compute_verified": true
+  },
+  "devices": [
+    {
+      "compute_major": 8,
+      "compute_minor": 6,
+      "free_bytes": 14781841408,
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3090",
+      "total_bytes": 25298141184
+    }
+  ],
+  "failed_checks": [],
+  "generated_at": "2026-12-29T05:40:01+00:00",
+  "gpu_integrity_reverified": true,
+  "gpu_integrity_verified": true,
+  "mandatory_id": "gpu_integrity_not_verified",
+  "note": "GPU verified means current driver, CUDA 12.4 runtime, PyTorch CUDA, bounded tensor consistency and low-load local model inference passed. It does not imply scientific model accuracy or production release approval.",
+  "ok": true,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.3-gpu-acceptance/v1",
+  "scope": "bounded_read_only_probe_no_stress",
+  "status": "verified"
+}

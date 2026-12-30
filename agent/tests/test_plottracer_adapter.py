@@ -144,7 +144,9 @@ def test_paddle_bridge_uses_persistent_unix_socket(tmp_path: Path) -> None:
 
     assert captured["request"]["task"] == "calibrate_axis"
     assert captured["request"]["axes"]["plot_box"] == [2.0, 2.0, 38.0, 30.0]
-    assert result.calibrated is True
+    assert result.calibrated is False
+    assert result.x_mapping.calibrated is True
+    assert result.y_mapping.calibrated is False
     assert result.x_mapping.kind == "linear"
     assert result.x_mapping.ticks[0].value == 30.0
 

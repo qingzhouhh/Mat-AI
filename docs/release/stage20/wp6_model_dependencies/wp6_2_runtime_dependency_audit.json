@@ -1,0 +1,237 @@
+{
+  "blockers": [
+    "dependency_lockfile_missing",
+    "requirements_not_exact_pinned",
+    "python_interpreter_outside_project_environment",
+    "project_local_venv_missing",
+    "runtime_imports_transitive_undeclared:anyio",
+    "runtime_imports_undeclared:jsonschema",
+    "runtime_imports_undeclared:polars",
+    "runtime_imports_transitive_undeclared:starlette",
+    "runtime_imports_undeclared:ultralytics",
+    "local_source_dependency_not_pinned:matdeplot",
+    "implicit_runtime_requirement_undeclared:accelerate",
+    "runtime_component_not_reproducibly_pinned:llama-server",
+    "runtime_component_not_reproducibly_pinned:paddleocr",
+    "runtime_component_not_reproducibly_pinned:plottracer",
+    "runtime_component_not_reproducibly_pinned:matcurvs-source"
+  ],
+  "checks": {
+    "all_base_runtime_imports_declared": false,
+    "all_declared_runtime_imports_installed": true,
+    "base_runtime_imports_scanned": true,
+    "declared_requirements_satisfied": true,
+    "dependency_lock_present": false,
+    "exact_environment_reproducible": false,
+    "model_files_modified": false,
+    "monitored_inputs_unchanged": true,
+    "project_local_environment_present": false,
+    "python_environment_captured": true,
+    "requirements_files_present": true,
+    "requirements_parsed": true,
+    "runtime_components_audited": true,
+    "torch_cuda_environment_captured": true
+  },
+  "dependency_lock": {
+    "boundary": "Range constraints and an unpinned interpreter do not reproduce an exact binary environment.",
+    "dependency_reproducibility_ready": false,
+    "exact_pin_count": 1,
+    "hash_pinned_requirement_count": 0,
+    "lockfile_candidates_found": [],
+    "lockfile_present": false,
+    "range_or_unpinned_count": 32,
+    "requirement_declaration_count": 33
+  },
+  "dependency_reproducibility_ready": false,
+  "downloads_performed": false,
+  "environment": {
+    "cuda_toolkit_compiler_available": false,
+    "cuda_toolkit_nvcc": null,
+    "gpu_memory_integrity_rechecked_in_wp6": false,
+    "gpus": [
+      {
+        "compute_capability": "8.6",
+        "driver_version": "595.71.05",
+        "index": 0,
+        "memory_free_mib": 14359,
+        "memory_total_mib": 24576,
+        "name": "NVIDIA GeForce RTX 3090"
+      }
+    ],
+    "libc": "glibc-2.35",
+    "machine": "x86_64",
+    "os": {
+      "id": "ubuntu",
+      "name": "Ubuntu 22.04.4 LTS",
+      "version_id": "22.04"
+    },
+    "pip_version": "26.3",
+    "platform": "Linux-5.15.0-136-generic-x86_64-with-glibc2.35",
+    "python_compiler": "GCC 11.2.0",
+    "python_executable_inside_project": false,
+    "python_executable_name": "python3.12",
+    "python_executable_scope": "external",
+    "python_implementation": "CPython",
+    "python_prefix_inside_project": false,
+    "python_version": "3.12.4",
+    "torch": {
+      "cuda_available": true,
+      "cuda_version": "12.4",
+      "cudnn_version": 90100,
+      "device_count": 1,
+      "gpu_names": [
+        "NVIDIA GeForce RTX 3090"
+      ],
+      "installed": true,
+      "version": "2.5.1+cu124"
+    }
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-28T10:31:30+00:00",
+  "inventory_file": "docs/release/stage20/runtime_dependency_inventory.json",
+  "markdown_report": "docs/release/stage20/RUNTIME_DEPENDENCY_AUDIT.md",
+  "model_files_modified": false,
+  "ok": true,
+  "production_state_modified": false,
+  "release_ready": false,
+  "runtime_components": [
+    {
+      "available": true,
+      "component": "llama-server",
+      "configured_path": {
+        "basename": "llama-server",
+        "configured": true,
+        "exists": true,
+        "parent_name": "bin",
+        "scope": "external"
+      },
+      "ollama_available": false,
+      "reproducibility_status": "external_binary_not_repository_pinned",
+      "role": "OpenAI-compatible text model runtime",
+      "scope": "external",
+      "version": "version: 1.1.1-dev (build 13150, commit 0bc838c75)"
+    },
+    {
+      "available": true,
+      "cache_assets_registered_in_model_manifest": false,
+      "component": "paddleocr",
+      "configured_path": {
+        "basename": "python3.12",
+        "configured": true,
+        "exists": true,
+        "parent_name": "bin",
+        "scope": "external"
+      },
+      "packages": {
+        "numpy": "2.3.5",
+        "paddleocr": "3.8.0",
+        "paddlepaddle": "3.2.1",
+        "paddlepaddle-gpu": null
+      },
+      "project_local_environment_present": false,
+      "python_version": "3.12.4",
+      "reproducibility_status": "external_environment_not_repository_pinned",
+      "role": "isolated coordinate-axis OCR service"
+    },
+    {
+      "available": true,
+      "bundled_ocr_weights_registered_in_model_manifest": false,
+      "component": "plottracer",
+      "configured_path": {
+        "basename": "python3.14",
+        "configured": true,
+        "exists": true,
+        "parent_name": "bin",
+        "scope": "external"
+      },
+      "packages": {
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "opencv-python": "5.1.0.95",
+        "plottracer": "0.2.0",
+        "rapidocr": "3.9.2"
+      },
+      "project_local_environment_present": false,
+      "python_version": "3.14.10",
+      "reproducibility_status": "external_environment_not_repository_pinned",
+      "role": "isolated curve-tracing and RapidOCR service"
+    },
+    {
+      "available": true,
+      "component": "matcurvs-source",
+      "git_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+      "git_dirty": true,
+      "git_dirty_file_count": 4,
+      "path": "src",
+      "reproducibility_status": "external_or_dirty_source_checkout",
+      "role": "MatDeplot/MatCurvs source dependency for foreground and routing models",
+      "scope": "external"
+    }
+  ],
+  "schema_version": "mat-ai/stage20-wp6.2-runtime-dependency-audit/v1",
+  "service_state_modified": false,
+  "status": "wp6_2_runtime_dependency_audit_complete_reproducibility_blocked",
+  "training_started": false,
+  "undeclared_runtime_imports": [
+    {
+      "import_count": 1,
+      "import_sources": [
+        "scripts/run_mcp_http.py"
+      ],
+      "installed_version": "4.16.0",
+      "module": "anyio",
+      "package": "anyio",
+      "severity": "transitive_direct_import_not_declared",
+      "transitive_parent": "fastapi/mcp"
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "agent/planning/plan_validator.py"
+      ],
+      "installed_version": "4.23.0",
+      "module": "jsonschema",
+      "package": "jsonschema",
+      "severity": "blocking_requirement_gap",
+      "transitive_parent": null
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "model_services/bandgap.py"
+      ],
+      "installed_version": "2.2.0",
+      "module": "polars",
+      "package": "polars",
+      "severity": "blocking_requirement_gap",
+      "transitive_parent": null
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "agent/api.py"
+      ],
+      "installed_version": "0.46.2",
+      "module": "starlette",
+      "package": "starlette",
+      "severity": "transitive_direct_import_not_declared",
+      "transitive_parent": "fastapi"
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "matcurvs_patch/runtime/model_runtime.py"
+      ],
+      "installed_version": "8.4.231",
+      "module": "ultralytics",
+      "package": "ultralytics",
+      "severity": "blocking_requirement_gap",
+      "transitive_parent": null
+    }
+  ],
+  "warnings": [
+    "gpu_memory_integrity_not_rechecked_during_read_only_wp6",
+    "nvcc_not_on_path_torch_inference_can_still_use_bundled_cuda"
+  ],
+  "wp6_2_runtime_dependency_audit_complete": true
+}

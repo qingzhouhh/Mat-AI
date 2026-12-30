@@ -1,0 +1,527 @@
+{
+  "schema_version": "mat-ai/wp8.1.0-acceptance/v1",
+  "phase": "WP8.1.0",
+  "title": "Runtime / API / Model Path 只读审计",
+  "generated_at": "2026-12-29T08:02:47Z",
+  "plan": {
+    "path": "mat-ai-change-codex-wp8-wp12.md",
+    "sha256": "9b1156620d25c247b31573f87ea41af1720079afda2a9872e90df86c29f0263e",
+    "assessment": "reasonable_with_scope_and_gate_corrections",
+    "scope_reviewed": [
+      "WP8",
+      "WP9",
+      "WP10",
+      "WP11",
+      "WP12"
+    ],
+    "execution_decision": "按阶段和人工门禁执行；本轮只实施 WP8.1.0"
+  },
+  "stage_status": "wp8_1_0_audit_complete",
+  "implementation_status": "read_only_audit_only",
+  "acceptance_status": "verified_for_wp8_1_0",
+  "wp8_1_0_complete": true,
+  "wp8_1_complete": false,
+  "wp8_complete": false,
+  "wp9_started": false,
+  "wp10_started": false,
+  "wp11_started": false,
+  "wp12_started": false,
+  "release_ready": false,
+  "formal_release_manifest_created": false,
+  "gates": {
+    "G0": {
+      "status": "satisfied_for_wp8_1_0_only",
+      "basis": "用户本次要求检查计划并在合理时实施；该指令仅作为进入 WP8.1.0 只读审计的授权",
+      "automatic_advance_allowed": false
+    },
+    "G1": {
+      "status": "pending_human_approval",
+      "required_for": [
+        "WP8.1.1 Research Workbench 设计",
+        "如另行批准，才可进行有限本地运行环境恢复"
+      ],
+      "automatic_advance_allowed": false
+    },
+    "G2_to_G11": {
+      "status": "not_reached"
+    }
+  },
+  "repository": {
+    "root": "/root/autodl-tmp/mat-ai/projects/material-agent",
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "staged_files": 0,
+    "preexisting_tracked_modified_files": 55,
+    "preexisting_untracked_files": 596,
+    "audit_files_added": 5,
+    "git_mutation_performed": false,
+    "existing_reports_overwritten": false
+  },
+  "runtime": {
+    "host": {
+      "os": "Ubuntu 22.04.4 LTS",
+      "architecture": "x86_64",
+      "glibc": "2.35"
+    },
+    "gpu": {
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "driver_version": "595.71.05",
+      "memory_total_mib": 24576,
+      "memory_used_mib_observed": 1,
+      "memory_free_mib_observed": 24126,
+      "gpu_integrity_file_status": "passed",
+      "gpu_integrity_file_checked_at": "2026-12-23T08:55:29Z",
+      "gpu_integrity_reverified_this_round": false,
+      "gpu_stress_test_executed": false
+    },
+    "python_environments": {
+      "agent_cu124": {
+        "python": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "python_version": "3.12.4",
+        "scope": "external_shared_venv",
+        "system_site_packages": true,
+        "distribution_count": 326,
+        "key_versions": {
+          "fastapi": "0.115.14",
+          "starlette": "0.46.2",
+          "uvicorn": "0.56.0",
+          "anyio": "4.16.0",
+          "mcp": "2.3.0",
+          "httpx": "0.29.0",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.57.6",
+          "ase": "3.30.0",
+          "sse-starlette": "3.7.1"
+        },
+        "runtime_closure_matches_lock": false,
+        "closure_difference": "sse-starlette expected 3.0.2, actual 3.7.1"
+      },
+      "paddleocr": {
+        "python": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+        "python_version": "3.12.4",
+        "scope": "external_isolated_venv",
+        "system_site_packages": false,
+        "distribution_count": 72,
+        "key_versions": {
+          "paddleocr": "3.8.0",
+          "paddlepaddle": "3.2.1",
+          "paddlex": "3.8.0"
+        }
+      },
+      "plottracer": {
+        "python": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python",
+        "python_version": "3.14.10",
+        "scope": "external_isolated_venv",
+        "system_site_packages": false,
+        "distribution_count": 22,
+        "key_versions": {
+          "plottracer": "0.2.0",
+          "rapidocr": "3.9.2",
+          "onnxruntime": "1.32.0"
+        }
+      },
+      "agent_cpu": {
+        "project_environment_present": false,
+        "target_python_version": "3.12.4",
+        "note": "只有 CPU 锁文件和 Bootstrap 方案，本轮未创建环境"
+      }
+    },
+    "lockfiles": {
+      "agent_cu124": {
+        "path": "deploy/requirements-agent-cu124.lock.txt",
+        "package_count": 139,
+        "sha256_hash_count": 153,
+        "file_sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+        "exact_pin_rate": 1.0,
+        "hash_coverage": 1.0
+      },
+      "agent_cpu": {
+        "path": "deploy/requirements-agent-cpu.lock.txt",
+        "package_count": 126,
+        "sha256_hash_count": 140,
+        "file_sha256": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+        "exact_pin_rate": 1.0,
+        "hash_coverage": 1.0,
+        "contains_cuda_runtime_or_triton": false
+      },
+      "paddle": {
+        "path": "deploy/requirements-paddle.lock.txt",
+        "package_count": 72,
+        "sha256_hash_count": 88,
+        "file_sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+        "exact_pin_rate": 1.0,
+        "hash_coverage": 1.0
+      },
+      "plottracer": {
+        "path": "deploy/requirements-plottracer.lock.txt",
+        "package_count": 22,
+        "sha256_hash_count": 26,
+        "file_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+        "exact_pin_rate": 1.0,
+        "hash_coverage": 1.0
+      },
+      "totals": {
+        "package_entries": 359,
+        "sha256_hashes": 407
+      }
+    },
+    "services": {
+      "stack_mode": "dual",
+      "agent_api_local_running": false,
+      "agent_api_public_running": false,
+      "workers_running": 0,
+      "workers_stopped": [
+        "agent-worker-cpu",
+        "agent-worker-model",
+        "agent-worker-vision",
+        "agent-worker-gpu"
+      ],
+      "llama_server_running": false,
+      "mcp_http_running": 0,
+      "mcp_stdio_processes_running": 7,
+      "ocr_service_ready": false,
+      "plottracer_service_ready": false,
+      "tcp_ports_listening": [],
+      "checked_tcp_ports_closed": [
+        8080,
+        8090,
+        8091,
+        8103,
+        8104,
+        8105,
+        8106,
+        8107,
+        8108,
+        8109,
+        11434
+      ],
+      "ocr_socket": {
+        "path": "data/runtime/ocr-paddle.sock",
+        "exists": true,
+        "connectable": false,
+        "error": "ConnectionRefusedError"
+      },
+      "plottracer_socket": {
+        "path": "data/runtime/plottracer.sock",
+        "exists": true,
+        "connectable": false,
+        "error": "ConnectionRefusedError"
+      },
+      "stale_pid_files_present": true,
+      "service_state_modified_this_round": false
+    }
+  },
+  "agent_api": {
+    "app": "agent.api:app",
+    "app_version": "0.1.0",
+    "launcher": "scripts/run_api.py",
+    "profiles": [
+      "local",
+      "public"
+    ],
+    "local_profile_check": "passed",
+    "public_profile_check": "passed",
+    "shared_business_app": true,
+    "security_env_exists": true,
+    "security_env_values_recorded": false,
+    "readiness_endpoint": "/ready",
+    "version_endpoint": "/version",
+    "diagnostic_readiness_endpoint": "/v1/diagnostics/readiness",
+    "studio_route": "/studio",
+    "unavailable_direct_cause": "服务栈未启动；API、Worker、llama-server、MCP HTTP、OCR 和 Plottracer 均处于停止状态",
+    "would_ready_if_api_started_alone": false,
+    "would_not_ready_reasons": [
+      "四个 Worker 未运行",
+      "七个 MCP HTTP 服务未运行",
+      "llama-server 未运行",
+      "PaddleOCR Socket 不可连接",
+      "Plottracer Socket 不可连接",
+      "worker_vision 未运行，视觉能力不可用"
+    ],
+    "ready_core_checks": [
+      "index_file",
+      "jobs_dir",
+      "eln_dir",
+      "uploads_dir",
+      "outputs_dir",
+      "artifacts_dir",
+      "production_checkpoint",
+      "axis_checkpoint",
+      "legend_checkpoint",
+      "worker_cpu",
+      "worker_model",
+      "worker_vision",
+      "worker_gpu",
+      "mcp_servers",
+      "ocr_service",
+      "plottracer_service"
+    ]
+  },
+  "models": {
+    "manifest": {
+      "path": "deploy/model_assets.manifest.json",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+      "asset_count": 13,
+      "default_project_path_ok": 11,
+      "default_project_path_missing": 2,
+      "missing_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "mlip_registered": false
+    },
+    "rag": {
+      "qwen3_embedding": {
+        "actual_path": "/root/autodl-tmp/local-llama/models/Qwen3-Embedding-0.6B",
+        "exists": true,
+        "model_safetensors_bytes": 1191586416,
+        "config_path_resolved": true,
+        "manifest_project_path_resolved": false,
+        "use_dense": true,
+        "live_inference_verified_this_round": false
+      },
+      "bge_reranker": {
+        "actual_path": "/root/autodl-tmp/local-llama/models/BAAI-bge-reranker-v2-m3",
+        "exists": true,
+        "model_safetensors_bytes": 2271071852,
+        "config_path_resolved": true,
+        "manifest_project_path_resolved": false,
+        "use_reranker": true,
+        "live_inference_verified_this_round": false
+      },
+      "semantic_index": {
+        "path": "data/semantic_index_qwen3_0.6b",
+        "present": true,
+        "count": 14872,
+        "dimension": 1024,
+        "metric": "cosine",
+        "metadata_model_path_matches_config": true
+      },
+      "project_models_symlink": {
+        "path": "models",
+        "target": "/root/for_SICCAS/local-llama/models",
+        "contains_rag_models": false
+      },
+      "external_models_dir_resolution": {
+        "directory": "/root/autodl-tmp/local-llama/models",
+        "verify_rag_ok": true,
+        "verified_asset_count": 2
+      }
+    },
+    "mlip": {
+      "project_visible_path": "models/mlip/mace-mp-0b3-medium.model",
+      "actual_path": "/root/for_SICCAS/local-llama/models/mlip/mace-mp-0b3-medium.model",
+      "exists": true,
+      "file_extension": ".model",
+      "planned_extension_typo": ".mode",
+      "size_bytes": 79472952,
+      "sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+      "sha256_matches_plan_record": true,
+      "upstream_trusted_source_reverified": false,
+      "manifest_registered": false,
+      "registry_registered": false,
+      "mlip_service_availability_status": "contract_verified",
+      "runtime_loaded": false,
+      "energy_inference_verified": false,
+      "force_inference_verified": false,
+      "stress_inference_verified": false,
+      "scientific_accuracy_verified": false,
+      "production_enabled": false,
+      "mace_torch_installed_in_agent_env": false
+    },
+    "other_manifest_assets_resolved": 11,
+    "model_loaded_or_inferred_this_round": false
+  },
+  "audit_checks": {
+    "api_unavailable_reason_identified": true,
+    "runtime_entrypoints_located": true,
+    "rag_model_paths_located": true,
+    "rag_model_files_exist": true,
+    "manifest_symlink_config_conflict_documented": true,
+    "mlip_weight_located": true,
+    "mlip_sha256_verified_against_plan": true,
+    "mlip_runtime_and_accuracy_not_overclaimed": true,
+    "model_registry_and_live_serving_paths_compared": true,
+    "environment_and_lockfiles_inspected": true,
+    "services_and_ports_inspected_read_only": true,
+    "no_environment_or_config_change": true,
+    "no_model_or_service_change": true
+  },
+  "findings": [
+    {
+      "id": "WP8.1.0-RT-01",
+      "status": "open",
+      "category": "runtime_state",
+      "summary": "本地双模式服务栈未启动，Agent API 与公开 API 均不可达"
+    },
+    {
+      "id": "WP8.1.0-RT-02",
+      "status": "open",
+      "category": "runtime_hygiene",
+      "summary": "服务停止后残留多个 PID 文件与不可连接的 Unix Socket，本轮未清理"
+    },
+    {
+      "id": "WP8.1.0-RT-03",
+      "status": "open",
+      "category": "environment",
+      "summary": "Agent CUDA 使用 system-site-packages，sse-starlette 实际 3.7.1 与锁文件 3.0.2 不一致"
+    },
+    {
+      "id": "WP8.1.0-MP-01",
+      "status": "open",
+      "category": "model_path",
+      "summary": "RAG 模型实际存在，但 Manifest、config.json 和仓库 models 软链接使用不同解析根目录"
+    },
+    {
+      "id": "WP8.1.0-MP-02",
+      "status": "open",
+      "category": "model_governance",
+      "summary": "MLIP 权重存在且哈希匹配，但未进入 Manifest/Registry，也未完成依赖加载与推理验证"
+    },
+    {
+      "id": "WP8.1.0-DOC-01",
+      "status": "open",
+      "category": "plan_alignment",
+      "summary": "旧 WP8_EXECUTION_PLAN 与当前 wp8-wp12 计划的门禁编号和阶段划分不同，后续需以新计划为基线并保留旧报告"
+    }
+  ],
+  "verification": {
+    "static_and_readonly_checks": {
+      "run_api_local_check_passed": true,
+      "run_api_public_check_passed": true,
+      "local_stack_status_exit_code": 1,
+      "local_stack_readiness": "unreachable",
+      "api_consistency_check": "mismatch_due_to_connection_refused",
+      "verify_model_assets_all_default": {
+        "exit_code": 2,
+        "summary": {
+          "ok": 11,
+          "missing": 2
+        }
+      },
+      "verify_model_assets_rag_external_dir": {
+        "exit_code": 0,
+        "summary": {
+          "ok": 2
+        }
+      },
+      "mlip_service_availability_status": "contract_verified"
+    },
+    "pytest": {
+      "runs": [
+        {
+          "targets": [
+            "agent/tests/test_model_asset_manifest.py",
+            "agent/tests/test_literature_retrieval.py",
+            "agent/tests/test_runtime_consistency.py",
+            "agent/tests/test_research_readiness.py",
+            "agent/tests/test_stage1_runtime_architecture.py"
+          ],
+          "result": "43 passed",
+          "warnings": 1
+        },
+        {
+          "targets": [
+            "agent/tests/test_download_model_assets.py",
+            "agent/tests/test_api_error_handling.py"
+          ],
+          "result": "16 passed",
+          "warnings": 1
+        }
+      ],
+      "total_passed": 59,
+      "failed": 0,
+      "warning_summary": "Starlette testclient 的 anyio.abc.BlockingPortal 别名弃用警告"
+    },
+    "security_and_hygiene": {
+      "secret_scan": {
+        "ok": true,
+        "finding_count": 0
+      },
+      "release_security_check": {
+        "ok": true,
+        "failure_count": 0
+      },
+      "git_diff_check_exit_code": 0,
+      "new_report_trailing_whitespace_findings": 0
+    },
+    "not_executed": [
+      "完整 pytest",
+      "模型加载",
+      "模型推理",
+      "GPU 完整性复验",
+      "GPU 压力测试",
+      "干净环境重建",
+      "服务启动或重启",
+      "MatCurvs Holdout",
+      "数据下载或训练"
+    ]
+  },
+  "artifacts": {
+    "runtime_api_audit": {
+      "path": "docs/audit/wp8_1_0_runtime_20261229T080247Z/WP8_1_0_RUNTIME_API_AUDIT.md",
+      "sha256": "b1a9f18eada8144e88a8bdb797eb71f670539d2576eca815fe36890d523f51a4"
+    },
+    "model_path_audit": {
+      "path": "docs/audit/wp8_1_0_runtime_20261229T080247Z/WP8_1_0_MODEL_PATH_AUDIT.md",
+      "sha256": "960adca19ffef5fca32af4415fbcb27ae31bcd50b7a40c5cfd1936fd3482248d"
+    },
+    "environment_map": {
+      "path": "docs/audit/wp8_1_0_runtime_20261229T080247Z/WP8_1_0_ENVIRONMENT_MAP.md",
+      "sha256": "02629f2c14ba5fad32d47f4c3aafe34b4629a175ece7c2f4c73d5062529e5bb2"
+    },
+    "implementation_plan": {
+      "path": "docs/audit/wp8_1_0_runtime_20261229T080247Z/WP8_1_0_IMPLEMENTATION_PLAN.md",
+      "sha256": "8be00f1562fb4b9f5a8ff7d49eccbc9310a29c20fbd3c9240d74929d8a9fb4de"
+    }
+  },
+  "source_digests": {
+    "AGENTS.md": "e56ce2297991dd949f49b7d3dc9731066210b22d7ad5bd4e731ff3f69f3c6d34",
+    "config.json": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+    "deploy/model_assets.manifest.json": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+    "deploy/mcp_registry.json": "d8522cb7294a60e5fc91c97b81214c9c45b017d2fa2144995d058fe184c90bee"
+  },
+  "safety": {
+    "read_only_except_audit_reports": true,
+    "business_code_modified": false,
+    "config_modified": false,
+    "models_symlink_modified": false,
+    "model_weights_modified": false,
+    "database_modified": false,
+    "environment_created_or_deleted": false,
+    "dependencies_installed_or_removed": false,
+    "models_or_data_downloaded": false,
+    "models_loaded_or_inferred": false,
+    "services_started_stopped_or_restarted": false,
+    "gpu_stress_test_executed": false,
+    "training_started": false,
+    "matcurvs_holdout_executed": false,
+    "release_manifest_created": false,
+    "git_add_commit_push_merge_rebase_reset_checkout_clean_stash_tag": false,
+    "historical_acceptance_reports_modified": false
+  },
+  "current_release_judgment": {
+    "demo_ready_with_restrictions": true,
+    "release_ready": false,
+    "formal_release_manifest_present": false,
+    "clean_rebuild_verified": false,
+    "gpu_integrity_reverified_this_round": false,
+    "scientific_accuracy_independently_verified": false
+  },
+  "next_action": {
+    "status": "stopped_at_gate",
+    "next_stage": "WP8.1.1",
+    "approval_required": "G1",
+    "allowed_after_g1": [
+      "Research Workbench 只读设计与接口契约梳理",
+      "基于现有 Job/Artifact/Trace/Review Store 的兼容性分析"
+    ],
+    "not_implied_by_g1": [
+      "启动或重启服务",
+      "修改共享 Python 环境",
+      "修改模型软链接或配置",
+      "加载或替换模型",
+      "Git 提交或发布"
+    ]
+  }
+}

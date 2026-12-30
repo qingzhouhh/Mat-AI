@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "schema_version": "mat-ai/wp10.7.4-test-evidence/v1",
+  "tests": [
+    {
+      "name": "evidence_status_contract",
+      "passed": true
+    },
+    {
+      "name": "unknown_not_auto_mismatch",
+      "passed": true
+    },
+    {
+      "name": "claim_requires_evidence_mapping",
+      "passed": true
+    },
+    {
+      "name": "out_of_corpus_entity_control",
+      "passed": true
+    },
+    {
+      "name": "calibration_fail_closed_pending_labels",
+      "passed": true
+    }
+  ]
+}

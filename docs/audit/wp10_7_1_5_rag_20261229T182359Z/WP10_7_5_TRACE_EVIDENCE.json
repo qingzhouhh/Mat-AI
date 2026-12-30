@@ -1,0 +1,2776 @@
+{
+  "all_traces_complete": true,
+  "required_fields": [
+    "query_id",
+    "trace_id",
+    "corpus_version",
+    "index_version",
+    "embedding_model_hash",
+    "retrieval_config_id",
+    "bm25_candidates",
+    "dense_candidates",
+    "fusion_candidates",
+    "reranker_scores",
+    "evidence_status",
+    "supporting_chunk_ids",
+    "agent_final_decision"
+  ],
+  "schema_version": "mat-ai/wp10.7.5-trace-evidence/v1",
+  "trace_count": 12,
+  "traces": [
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        474,
+        476,
+        475,
+        478,
+        479,
+        477,
+        17,
+        21,
+        9944,
+        8409,
+        9082,
+        9923,
+        9925,
+        9920,
+        13397,
+        9938,
+        9940,
+        9945,
+        9919,
+        18,
+        9927,
+        9929,
+        9922,
+        11461,
+        11458,
+        8004,
+        11455,
+        12302,
+        5841,
+        14351,
+        9068,
+        11694,
+        13438,
+        9946,
+        9921,
+        9928,
+        9824,
+        11352,
+        10282,
+        7297,
+        9126,
+        11693,
+        7592,
+        11342,
+        11309,
+        9937,
+        9435,
+        6246,
+        11513,
+        13520
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        474,
+        475,
+        476,
+        477,
+        560,
+        496,
+        491,
+        576,
+        571,
+        561,
+        11713,
+        5876,
+        482,
+        11703,
+        11708,
+        17,
+        480,
+        11701,
+        572,
+        13080,
+        575,
+        11706,
+        11692,
+        481,
+        11690,
+        574,
+        11694,
+        12830,
+        12829,
+        7188,
+        13247,
+        9077,
+        8285,
+        5877,
+        9842,
+        581,
+        552,
+        578,
+        534,
+        11720,
+        563,
+        11709,
+        490,
+        23,
+        14402,
+        20,
+        14418,
+        9851,
+        564,
+        9833
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        474,
+        478,
+        475,
+        476,
+        477,
+        479,
+        11694,
+        11713,
+        17,
+        5876,
+        496,
+        9082,
+        9944,
+        576,
+        560,
+        21,
+        9923,
+        561,
+        571,
+        8409
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q01",
+      "reranker_scores": [
+        {
+          "chunk_id": "474",
+          "score": 0.988755
+        },
+        {
+          "chunk_id": "475",
+          "score": 0.973494
+        },
+        {
+          "chunk_id": "476",
+          "score": 0.973393
+        },
+        {
+          "chunk_id": "477",
+          "score": 0.952926
+        },
+        {
+          "chunk_id": "17",
+          "score": 0.019795
+        },
+        {
+          "chunk_id": "11694",
+          "score": 0.252016
+        },
+        {
+          "chunk_id": "478",
+          "score": 0.974435
+        },
+        {
+          "chunk_id": "479",
+          "score": 0.944995
+        },
+        {
+          "chunk_id": "560",
+          "score": 0.003112
+        },
+        {
+          "chunk_id": "496",
+          "score": 0.009413
+        },
+        {
+          "chunk_id": "21",
+          "score": 0.002856
+        },
+        {
+          "chunk_id": "576",
+          "score": 0.004315
+        },
+        {
+          "chunk_id": "571",
+          "score": 0.001099
+        },
+        {
+          "chunk_id": "9944",
+          "score": 0.004886
+        },
+        {
+          "chunk_id": "561",
+          "score": 0.001824
+        },
+        {
+          "chunk_id": "8409",
+          "score": 0.000287
+        },
+        {
+          "chunk_id": "11713",
+          "score": 0.061199
+        },
+        {
+          "chunk_id": "9082",
+          "score": 0.007636
+        },
+        {
+          "chunk_id": "5876",
+          "score": 0.01456
+        },
+        {
+          "chunk_id": "9923",
+          "score": 0.002502
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.106449,
+        "dense_seconds": 0.008171,
+        "embedding_seconds": 0.027408,
+        "rerank_seconds": 0.115006,
+        "total_seconds": 0.379152
+      },
+      "trace_id": "trace_6a2358de1687a8140595e507",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        480,
+        482,
+        481,
+        500,
+        503,
+        502,
+        501,
+        5843,
+        17,
+        571,
+        576,
+        18,
+        21,
+        579,
+        578,
+        574,
+        577,
+        572,
+        13241,
+        575,
+        11691,
+        573,
+        11634,
+        11692,
+        11694,
+        13242,
+        13250,
+        490,
+        495,
+        13251,
+        11616,
+        12977,
+        5381,
+        8284,
+        14373,
+        13249,
+        8355,
+        1,
+        328,
+        8399,
+        8288,
+        13215,
+        8349,
+        140,
+        163,
+        13244,
+        14221,
+        11267,
+        492,
+        493
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        480,
+        500,
+        501,
+        17,
+        502,
+        481,
+        482,
+        496,
+        13241,
+        491,
+        155,
+        13247,
+        11694,
+        13248,
+        7188,
+        10838,
+        11690,
+        571,
+        5834,
+        7353,
+        576,
+        483,
+        574,
+        11720,
+        568,
+        575,
+        18,
+        14353,
+        13243,
+        490,
+        560,
+        572,
+        11363,
+        8400,
+        13242,
+        495,
+        19,
+        476,
+        8399,
+        20,
+        9741,
+        475,
+        13239,
+        474,
+        13245,
+        561,
+        4787,
+        13231,
+        12830,
+        11691
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        480,
+        482,
+        481,
+        501,
+        502,
+        500,
+        17,
+        8399,
+        572,
+        574,
+        11694,
+        11691,
+        571,
+        13241,
+        575,
+        13242,
+        18,
+        576,
+        495,
+        490
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q02",
+      "reranker_scores": [
+        {
+          "chunk_id": "480",
+          "score": 0.990478
+        },
+        {
+          "chunk_id": "500",
+          "score": 0.351534
+        },
+        {
+          "chunk_id": "482",
+          "score": 0.961389
+        },
+        {
+          "chunk_id": "481",
+          "score": 0.945096
+        },
+        {
+          "chunk_id": "501",
+          "score": 0.560614
+        },
+        {
+          "chunk_id": "502",
+          "score": 0.390825
+        },
+        {
+          "chunk_id": "17",
+          "score": 0.030215
+        },
+        {
+          "chunk_id": "13241",
+          "score": 0.004468
+        },
+        {
+          "chunk_id": "571",
+          "score": 0.00506
+        },
+        {
+          "chunk_id": "576",
+          "score": 0.002323
+        },
+        {
+          "chunk_id": "11694",
+          "score": 0.006145
+        },
+        {
+          "chunk_id": "18",
+          "score": 0.002812
+        },
+        {
+          "chunk_id": "574",
+          "score": 0.00659
+        },
+        {
+          "chunk_id": "575",
+          "score": 0.003566
+        },
+        {
+          "chunk_id": "572",
+          "score": 0.007039
+        },
+        {
+          "chunk_id": "490",
+          "score": 0.001573
+        },
+        {
+          "chunk_id": "13242",
+          "score": 0.00304
+        },
+        {
+          "chunk_id": "495",
+          "score": 0.001598
+        },
+        {
+          "chunk_id": "11691",
+          "score": 0.005911
+        },
+        {
+          "chunk_id": "8399",
+          "score": 0.013637
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.232822,
+        "dense_seconds": 0.00781,
+        "embedding_seconds": 0.025505,
+        "rerank_seconds": 0.125471,
+        "total_seconds": 0.522783
+      },
+      "trace_id": "trace_f7d93adc69b4b710e999ae34",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        548,
+        549,
+        551,
+        553,
+        550,
+        552,
+        500,
+        503,
+        502,
+        501,
+        9674,
+        8344,
+        8070,
+        6564,
+        571,
+        5808,
+        576,
+        7327,
+        9758,
+        6245,
+        11683,
+        9329,
+        13489,
+        12056,
+        13371,
+        11866,
+        13317,
+        9642,
+        14,
+        5706,
+        9531,
+        6324,
+        14019,
+        6030,
+        7779,
+        12272,
+        11770,
+        11799,
+        11433,
+        13566,
+        579,
+        572,
+        578,
+        8094,
+        13054,
+        7573,
+        13370,
+        574,
+        577,
+        9794
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        548,
+        539,
+        537,
+        553,
+        550,
+        540,
+        549,
+        552,
+        551,
+        542,
+        14400,
+        543,
+        817,
+        1716,
+        2008,
+        816,
+        541,
+        1351,
+        2868,
+        3374,
+        2377,
+        10261,
+        2849,
+        2551,
+        14403,
+        14414,
+        10344,
+        583,
+        2304,
+        1010,
+        584,
+        486,
+        14408,
+        2175,
+        1505,
+        1501,
+        1086,
+        1591,
+        4594,
+        1871,
+        4562,
+        4035,
+        3927,
+        1892,
+        4425,
+        4306,
+        8756,
+        483,
+        2545,
+        224
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        551,
+        548,
+        550,
+        540,
+        549,
+        539,
+        553,
+        552,
+        817,
+        537,
+        503,
+        542,
+        500,
+        543,
+        9674,
+        501,
+        502,
+        8344,
+        8070,
+        14400
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q03",
+      "reranker_scores": [
+        {
+          "chunk_id": "548",
+          "score": 0.990329
+        },
+        {
+          "chunk_id": "553",
+          "score": 0.958538
+        },
+        {
+          "chunk_id": "549",
+          "score": 0.978177
+        },
+        {
+          "chunk_id": "550",
+          "score": 0.98544
+        },
+        {
+          "chunk_id": "551",
+          "score": 0.992184
+        },
+        {
+          "chunk_id": "552",
+          "score": 0.954308
+        },
+        {
+          "chunk_id": "539",
+          "score": 0.976129
+        },
+        {
+          "chunk_id": "537",
+          "score": 0.053206
+        },
+        {
+          "chunk_id": "540",
+          "score": 0.985328
+        },
+        {
+          "chunk_id": "500",
+          "score": 0.011961
+        },
+        {
+          "chunk_id": "503",
+          "score": 0.030502
+        },
+        {
+          "chunk_id": "502",
+          "score": 0.003707
+        },
+        {
+          "chunk_id": "501",
+          "score": 0.004281
+        },
+        {
+          "chunk_id": "542",
+          "score": 0.018725
+        },
+        {
+          "chunk_id": "14400",
+          "score": 0.002812
+        },
+        {
+          "chunk_id": "9674",
+          "score": 0.01086
+        },
+        {
+          "chunk_id": "543",
+          "score": 0.011464
+        },
+        {
+          "chunk_id": "8344",
+          "score": 0.00358
+        },
+        {
+          "chunk_id": "8070",
+          "score": 0.003222
+        },
+        {
+          "chunk_id": "817",
+          "score": 0.053305
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.195964,
+        "dense_seconds": 0.001419,
+        "embedding_seconds": 0.025666,
+        "rerank_seconds": 0.103122,
+        "total_seconds": 0.332529
+      },
+      "trace_id": "trace_bef64a8a4c0b7f923398755d",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        571,
+        572,
+        576,
+        574,
+        575,
+        579,
+        578,
+        573,
+        577,
+        480,
+        11692,
+        11708,
+        482,
+        481,
+        13251,
+        13241,
+        11711,
+        14,
+        11705,
+        13250,
+        11691,
+        11712,
+        9223,
+        8288,
+        11689,
+        13533,
+        548,
+        7188,
+        13254,
+        5843,
+        5860,
+        13249,
+        13244,
+        13247,
+        549,
+        9953,
+        9666,
+        18,
+        5876,
+        490,
+        495,
+        14352,
+        11660,
+        5697,
+        13132,
+        9224,
+        551,
+        553,
+        5863,
+        13917
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        571,
+        572,
+        576,
+        575,
+        574,
+        578,
+        13241,
+        11708,
+        13247,
+        14353,
+        11692,
+        577,
+        11709,
+        11703,
+        13250,
+        11713,
+        477,
+        474,
+        13242,
+        13243,
+        13251,
+        13237,
+        13245,
+        14409,
+        13253,
+        11706,
+        11710,
+        13231,
+        13249,
+        11691,
+        475,
+        11689,
+        7188,
+        13229,
+        496,
+        13238,
+        491,
+        5877,
+        14355,
+        13239,
+        13240,
+        11690,
+        14408,
+        480,
+        13235,
+        11701,
+        543,
+        14352,
+        11695,
+        3209
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        571,
+        572,
+        574,
+        575,
+        576,
+        578,
+        577,
+        579,
+        11691,
+        13241,
+        13247,
+        11692,
+        11708,
+        13250,
+        13249,
+        14352,
+        13251,
+        7188,
+        11689,
+        480
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q04",
+      "reranker_scores": [
+        {
+          "chunk_id": "571",
+          "score": 0.991652
+        },
+        {
+          "chunk_id": "572",
+          "score": 0.988268
+        },
+        {
+          "chunk_id": "576",
+          "score": 0.917451
+        },
+        {
+          "chunk_id": "574",
+          "score": 0.958924
+        },
+        {
+          "chunk_id": "575",
+          "score": 0.94366
+        },
+        {
+          "chunk_id": "578",
+          "score": 0.753648
+        },
+        {
+          "chunk_id": "11708",
+          "score": 0.019871
+        },
+        {
+          "chunk_id": "577",
+          "score": 0.628065
+        },
+        {
+          "chunk_id": "11692",
+          "score": 0.020567
+        },
+        {
+          "chunk_id": "13241",
+          "score": 0.026861
+        },
+        {
+          "chunk_id": "13250",
+          "score": 0.013532
+        },
+        {
+          "chunk_id": "13251",
+          "score": 0.005533
+        },
+        {
+          "chunk_id": "13247",
+          "score": 0.023599
+        },
+        {
+          "chunk_id": "480",
+          "score": 0.002935
+        },
+        {
+          "chunk_id": "11691",
+          "score": 0.036152
+        },
+        {
+          "chunk_id": "11689",
+          "score": 0.003524
+        },
+        {
+          "chunk_id": "7188",
+          "score": 0.005002
+        },
+        {
+          "chunk_id": "13249",
+          "score": 0.008951
+        },
+        {
+          "chunk_id": "14352",
+          "score": 0.006169
+        },
+        {
+          "chunk_id": "579",
+          "score": 0.598957
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.256466,
+        "dense_seconds": 0.001076,
+        "embedding_seconds": 0.025674,
+        "rerank_seconds": 0.127563,
+        "total_seconds": 0.545192
+      },
+      "trace_id": "trace_0045bdc49ba6cb128ef28d8a",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        5094,
+        5034,
+        5054,
+        4992,
+        5056,
+        5057,
+        5156,
+        5038,
+        5035,
+        5041,
+        5044,
+        5159,
+        5043,
+        5037,
+        4994,
+        5042,
+        4984,
+        5008,
+        4986,
+        5196,
+        5049,
+        5055,
+        555,
+        5158,
+        5341,
+        5064,
+        4989,
+        5066,
+        5175,
+        5061,
+        5053,
+        5512,
+        5197,
+        5177,
+        5050,
+        5166,
+        5349,
+        5046,
+        5170,
+        5131,
+        5475,
+        5060,
+        5164,
+        5195,
+        5200,
+        5063,
+        5105,
+        5036,
+        4990,
+        5047
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        554,
+        557,
+        555,
+        5094,
+        5038,
+        558,
+        5490,
+        5057,
+        556,
+        5349,
+        5098,
+        504,
+        5105,
+        5431,
+        5195,
+        5495,
+        3767,
+        5624,
+        559,
+        6149,
+        14534,
+        13641,
+        659,
+        5381,
+        8575,
+        5035,
+        5487,
+        14522,
+        530,
+        3144,
+        5626,
+        5175,
+        5041,
+        5034,
+        6920,
+        5491,
+        6074,
+        14536,
+        2584,
+        5054,
+        5611,
+        2443,
+        14276,
+        5059,
+        12002,
+        593,
+        5420,
+        5489,
+        6907,
+        6072
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        558,
+        5094,
+        555,
+        554,
+        557,
+        556,
+        5041,
+        5035,
+        5034,
+        5054,
+        5175,
+        5056,
+        5057,
+        5490,
+        5156,
+        5349,
+        5038,
+        4992,
+        5195,
+        5105
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q05",
+      "reranker_scores": [
+        {
+          "chunk_id": "5094",
+          "score": 0.971074
+        },
+        {
+          "chunk_id": "5038",
+          "score": 0.432842
+        },
+        {
+          "chunk_id": "5057",
+          "score": 0.632616
+        },
+        {
+          "chunk_id": "555",
+          "score": 0.962883
+        },
+        {
+          "chunk_id": "5034",
+          "score": 0.749454
+        },
+        {
+          "chunk_id": "5035",
+          "score": 0.848596
+        },
+        {
+          "chunk_id": "5054",
+          "score": 0.669529
+        },
+        {
+          "chunk_id": "5041",
+          "score": 0.859899
+        },
+        {
+          "chunk_id": "5349",
+          "score": 0.517159
+        },
+        {
+          "chunk_id": "5105",
+          "score": 0.19498
+        },
+        {
+          "chunk_id": "5195",
+          "score": 0.256646
+        },
+        {
+          "chunk_id": "5175",
+          "score": 0.641871
+        },
+        {
+          "chunk_id": "554",
+          "score": 0.956227
+        },
+        {
+          "chunk_id": "557",
+          "score": 0.943452
+        },
+        {
+          "chunk_id": "4992",
+          "score": 0.389663
+        },
+        {
+          "chunk_id": "5056",
+          "score": 0.636579
+        },
+        {
+          "chunk_id": "558",
+          "score": 0.975809
+        },
+        {
+          "chunk_id": "5156",
+          "score": 0.560223
+        },
+        {
+          "chunk_id": "5490",
+          "score": 0.569015
+        },
+        {
+          "chunk_id": "556",
+          "score": 0.886617
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.248256,
+        "dense_seconds": 0.001146,
+        "embedding_seconds": 0.025516,
+        "rerank_seconds": 0.135552,
+        "total_seconds": 0.549866
+      },
+      "trace_id": "trace_ba3eb472789b09b9533b5ca0",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        490,
+        495,
+        492,
+        493,
+        498,
+        491,
+        496,
+        494,
+        499,
+        497,
+        480,
+        482,
+        13244,
+        13250,
+        481,
+        7634,
+        13017,
+        11692,
+        11712,
+        5968,
+        8129,
+        571,
+        576,
+        11698,
+        7629,
+        14289,
+        8128,
+        1,
+        9312,
+        8288,
+        5969,
+        5952,
+        9070,
+        5970,
+        9221,
+        14237,
+        579,
+        11222,
+        11697,
+        578,
+        14238,
+        11691,
+        13044,
+        574,
+        8399,
+        577,
+        572,
+        8138,
+        12058,
+        6227
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        490,
+        495,
+        497,
+        496,
+        491,
+        562,
+        13244,
+        561,
+        20,
+        481,
+        492,
+        560,
+        19,
+        11695,
+        13238,
+        13239,
+        501,
+        13243,
+        659,
+        11713,
+        11690,
+        13241,
+        11691,
+        13250,
+        493,
+        3144,
+        13248,
+        498,
+        13245,
+        13242,
+        11693,
+        13249,
+        13251,
+        582,
+        7188,
+        11720,
+        11698,
+        480,
+        11692,
+        13247,
+        474,
+        477,
+        566,
+        574,
+        581,
+        3767,
+        2443,
+        24,
+        13237,
+        569
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        495,
+        490,
+        496,
+        494,
+        493,
+        492,
+        497,
+        574,
+        481,
+        13244,
+        482,
+        11691,
+        20,
+        13250,
+        11692,
+        561,
+        480,
+        11698,
+        560,
+        562
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q06",
+      "reranker_scores": [
+        {
+          "chunk_id": "490",
+          "score": 0.995497
+        },
+        {
+          "chunk_id": "495",
+          "score": 0.996146
+        },
+        {
+          "chunk_id": "496",
+          "score": 0.98943
+        },
+        {
+          "chunk_id": "497",
+          "score": 0.943452
+        },
+        {
+          "chunk_id": "492",
+          "score": 0.948728
+        },
+        {
+          "chunk_id": "13244",
+          "score": 0.082549
+        },
+        {
+          "chunk_id": "481",
+          "score": 0.121269
+        },
+        {
+          "chunk_id": "493",
+          "score": 0.957118
+        },
+        {
+          "chunk_id": "13250",
+          "score": 0.008062
+        },
+        {
+          "chunk_id": "480",
+          "score": 0.003961
+        },
+        {
+          "chunk_id": "11692",
+          "score": 0.006771
+        },
+        {
+          "chunk_id": "11698",
+          "score": 0.002051
+        },
+        {
+          "chunk_id": "11691",
+          "score": 0.017309
+        },
+        {
+          "chunk_id": "574",
+          "score": 0.124001
+        },
+        {
+          "chunk_id": "562",
+          "score": 0.000626
+        },
+        {
+          "chunk_id": "494",
+          "score": 0.968679
+        },
+        {
+          "chunk_id": "561",
+          "score": 0.004248
+        },
+        {
+          "chunk_id": "20",
+          "score": 0.009822
+        },
+        {
+          "chunk_id": "482",
+          "score": 0.022329
+        },
+        {
+          "chunk_id": "560",
+          "score": 0.001912
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.181506,
+        "dense_seconds": 0.000964,
+        "embedding_seconds": 0.025566,
+        "rerank_seconds": 0.120027,
+        "total_seconds": 0.453656
+      },
+      "trace_id": "trace_4f24e7ee7e187eb07dcd2884",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        576,
+        579,
+        578,
+        577,
+        571,
+        572,
+        480,
+        574,
+        575,
+        11692,
+        573,
+        11708,
+        482,
+        481,
+        13251,
+        13241,
+        11711,
+        14,
+        11705,
+        13250,
+        11691,
+        11712,
+        9223,
+        8288,
+        11689,
+        13533,
+        548,
+        7188,
+        8482,
+        13254,
+        5843,
+        5860,
+        13249,
+        13244,
+        13247,
+        549,
+        9953,
+        7690,
+        9666,
+        18,
+        5876,
+        11554,
+        14352,
+        6342,
+        9347,
+        11660,
+        13507,
+        5697,
+        13132,
+        9224
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        576,
+        571,
+        572,
+        578,
+        574,
+        575,
+        11708,
+        11692,
+        577,
+        13247,
+        11703,
+        11709,
+        13241,
+        480,
+        11713,
+        14353,
+        3209,
+        7188,
+        11706,
+        14409,
+        14408,
+        13251,
+        726,
+        11691,
+        13250,
+        4747,
+        11689,
+        13245,
+        4045,
+        11710,
+        483,
+        13243,
+        4715,
+        2655,
+        13231,
+        4325,
+        13229,
+        13238,
+        11690,
+        944,
+        13242,
+        4665,
+        946,
+        2352,
+        3713,
+        998,
+        13237,
+        3177,
+        3828,
+        3827
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        578,
+        576,
+        577,
+        579,
+        574,
+        572,
+        571,
+        575,
+        573,
+        11691,
+        11708,
+        11692,
+        13241,
+        13247,
+        11703,
+        13250,
+        480,
+        13251,
+        7188,
+        11689
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q07",
+      "reranker_scores": [
+        {
+          "chunk_id": "576",
+          "score": 0.985158
+        },
+        {
+          "chunk_id": "571",
+          "score": 0.772874
+        },
+        {
+          "chunk_id": "578",
+          "score": 0.993807
+        },
+        {
+          "chunk_id": "572",
+          "score": 0.888178
+        },
+        {
+          "chunk_id": "577",
+          "score": 0.98249
+        },
+        {
+          "chunk_id": "574",
+          "score": 0.906488
+        },
+        {
+          "chunk_id": "575",
+          "score": 0.704465
+        },
+        {
+          "chunk_id": "11692",
+          "score": 0.063599
+        },
+        {
+          "chunk_id": "11708",
+          "score": 0.070816
+        },
+        {
+          "chunk_id": "480",
+          "score": 0.014504
+        },
+        {
+          "chunk_id": "13241",
+          "score": 0.037468
+        },
+        {
+          "chunk_id": "13251",
+          "score": 0.011288
+        },
+        {
+          "chunk_id": "13247",
+          "score": 0.030851
+        },
+        {
+          "chunk_id": "13250",
+          "score": 0.017045
+        },
+        {
+          "chunk_id": "11691",
+          "score": 0.144269
+        },
+        {
+          "chunk_id": "7188",
+          "score": 0.008985
+        },
+        {
+          "chunk_id": "11689",
+          "score": 0.004867
+        },
+        {
+          "chunk_id": "579",
+          "score": 0.930205
+        },
+        {
+          "chunk_id": "11703",
+          "score": 0.023871
+        },
+        {
+          "chunk_id": "573",
+          "score": 0.607838
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.191724,
+        "dense_seconds": 0.006685,
+        "embedding_seconds": 0.025363,
+        "rerank_seconds": 0.135621,
+        "total_seconds": 0.501499
+      },
+      "trace_id": "trace_a008f84ee6324ba85110a7e8",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        566,
+        567,
+        570,
+        569,
+        568,
+        480,
+        8359,
+        1,
+        11337,
+        11338,
+        4,
+        8288,
+        11324,
+        11631,
+        482,
+        266,
+        294,
+        481,
+        13575,
+        5843,
+        5870,
+        5871,
+        11297,
+        11318,
+        13721,
+        8197,
+        14159,
+        9524,
+        11692,
+        5966,
+        11329,
+        11708,
+        6772,
+        13530,
+        7449,
+        12542,
+        5876,
+        11113,
+        11712,
+        9823,
+        490,
+        11711,
+        11701,
+        12515,
+        7940,
+        13244,
+        7950,
+        11317,
+        12525,
+        5863
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        566,
+        568,
+        570,
+        569,
+        567,
+        501,
+        560,
+        585,
+        530,
+        562,
+        582,
+        19,
+        561,
+        495,
+        490,
+        500,
+        581,
+        20,
+        496,
+        491,
+        476,
+        538,
+        23,
+        24,
+        554,
+        11720,
+        477,
+        482,
+        5878,
+        504,
+        574,
+        551,
+        540,
+        483,
+        576,
+        497,
+        17,
+        5046,
+        539,
+        13239,
+        550,
+        524,
+        9470,
+        2839,
+        575,
+        5,
+        481,
+        573,
+        2881,
+        4146
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        566,
+        570,
+        569,
+        567,
+        568,
+        480,
+        8359,
+        582,
+        490,
+        560,
+        585,
+        530,
+        11338,
+        11337,
+        501,
+        1,
+        481,
+        4,
+        482,
+        562
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q08",
+      "reranker_scores": [
+        {
+          "chunk_id": "566",
+          "score": 0.976038
+        },
+        {
+          "chunk_id": "570",
+          "score": 0.969957
+        },
+        {
+          "chunk_id": "567",
+          "score": 0.928797
+        },
+        {
+          "chunk_id": "568",
+          "score": 0.919353
+        },
+        {
+          "chunk_id": "569",
+          "score": 0.945096
+        },
+        {
+          "chunk_id": "482",
+          "score": 0.000208
+        },
+        {
+          "chunk_id": "490",
+          "score": 0.003511
+        },
+        {
+          "chunk_id": "481",
+          "score": 0.000247
+        },
+        {
+          "chunk_id": "480",
+          "score": 0.010249
+        },
+        {
+          "chunk_id": "501",
+          "score": 0.000662
+        },
+        {
+          "chunk_id": "560",
+          "score": 0.003286
+        },
+        {
+          "chunk_id": "8359",
+          "score": 0.007205
+        },
+        {
+          "chunk_id": "1",
+          "score": 0.000588
+        },
+        {
+          "chunk_id": "585",
+          "score": 0.00321
+        },
+        {
+          "chunk_id": "11337",
+          "score": 0.000752
+        },
+        {
+          "chunk_id": "530",
+          "score": 0.00089
+        },
+        {
+          "chunk_id": "11338",
+          "score": 0.000849
+        },
+        {
+          "chunk_id": "562",
+          "score": 0.000105
+        },
+        {
+          "chunk_id": "4",
+          "score": 0.00022
+        },
+        {
+          "chunk_id": "582",
+          "score": 0.004755
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.157395,
+        "dense_seconds": 0.001069,
+        "embedding_seconds": 0.026345,
+        "rerank_seconds": 0.112939,
+        "total_seconds": 0.416128
+      },
+      "trace_id": "trace_94ade05b966cfe4037dc3f63",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "degrade",
+      "bm25_candidates": [
+        12910,
+        11516,
+        12897,
+        12911,
+        12905,
+        12908,
+        12906,
+        248,
+        200,
+        245,
+        12909,
+        9362,
+        12053,
+        11119,
+        11203,
+        12709,
+        13160,
+        11517,
+        11052,
+        11544,
+        12058,
+        11554,
+        5955,
+        13261,
+        13573,
+        11518,
+        11550,
+        11551,
+        11549,
+        11512,
+        11548,
+        11545,
+        11053,
+        13608,
+        11519,
+        10561,
+        13126,
+        11546,
+        12710,
+        5952,
+        13571,
+        9979,
+        8097,
+        8004,
+        10743,
+        11523,
+        8802,
+        14372,
+        11806,
+        11511
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        12911,
+        12897,
+        12896,
+        12909,
+        12899,
+        12900,
+        12910,
+        12902,
+        12898,
+        12907,
+        12906,
+        12908,
+        12904,
+        11045,
+        12903,
+        6472,
+        12905,
+        8966,
+        11518,
+        12901,
+        9063,
+        8991,
+        8975,
+        9065,
+        5955,
+        200,
+        13892,
+        11062,
+        8974,
+        5954,
+        13879,
+        8959,
+        8917,
+        8967,
+        9018,
+        13774,
+        12716,
+        8957,
+        8990,
+        11516,
+        10281,
+        6475,
+        9066,
+        9919,
+        13889,
+        9731,
+        10280,
+        6474,
+        8916,
+        8973
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "partial",
+      "fusion_candidates": [
+        12896,
+        12899,
+        12900,
+        12910,
+        12911,
+        11516,
+        12909,
+        12898,
+        12897,
+        12902,
+        12908,
+        11518,
+        12906,
+        12905,
+        12907,
+        248,
+        5955,
+        245,
+        9362,
+        200
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q09",
+      "reranker_scores": [
+        {
+          "chunk_id": "12911",
+          "score": 0.383699
+        },
+        {
+          "chunk_id": "12897",
+          "score": 0.251096
+        },
+        {
+          "chunk_id": "12910",
+          "score": 0.554591
+        },
+        {
+          "chunk_id": "12909",
+          "score": 0.331336
+        },
+        {
+          "chunk_id": "12908",
+          "score": 0.1933
+        },
+        {
+          "chunk_id": "12906",
+          "score": 0.08389
+        },
+        {
+          "chunk_id": "12905",
+          "score": 0.071203
+        },
+        {
+          "chunk_id": "11516",
+          "score": 0.338733
+        },
+        {
+          "chunk_id": "200",
+          "score": 0.015306
+        },
+        {
+          "chunk_id": "11518",
+          "score": 0.136724
+        },
+        {
+          "chunk_id": "5955",
+          "score": 0.026305
+        },
+        {
+          "chunk_id": "12896",
+          "score": 0.971184
+        },
+        {
+          "chunk_id": "12899",
+          "score": 0.920218
+        },
+        {
+          "chunk_id": "12900",
+          "score": 0.840913
+        },
+        {
+          "chunk_id": "12902",
+          "score": 0.229363
+        },
+        {
+          "chunk_id": "248",
+          "score": 0.041153
+        },
+        {
+          "chunk_id": "12898",
+          "score": 0.324235
+        },
+        {
+          "chunk_id": "12907",
+          "score": 0.053403
+        },
+        {
+          "chunk_id": "245",
+          "score": 0.025275
+        },
+        {
+          "chunk_id": "9362",
+          "score": 0.017986
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [
+        12896,
+        12899,
+        12900,
+        12910,
+        12911
+      ],
+      "timings": {
+        "bm25_seconds": 0.184938,
+        "dense_seconds": 0.001039,
+        "embedding_seconds": 0.025535,
+        "rerank_seconds": 0.14179,
+        "total_seconds": 0.504418
+      },
+      "trace_id": "trace_8df7be631965e1a33586cd38",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        7050,
+        7056,
+        8431,
+        8208,
+        12069,
+        7092,
+        8407,
+        7091,
+        7199,
+        7185,
+        7187,
+        12138,
+        8421,
+        13950,
+        14280,
+        10177,
+        8420,
+        14279,
+        7090,
+        7132,
+        11723,
+        14312,
+        14010,
+        5952,
+        7192,
+        8475,
+        8430,
+        7602,
+        14281,
+        8582,
+        6219,
+        12912,
+        7178,
+        10570,
+        14322,
+        6961,
+        14002,
+        6215,
+        8415,
+        14311,
+        8423,
+        12915,
+        11620,
+        5684,
+        5953,
+        10174,
+        10803,
+        8580,
+        6953,
+        9081
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        7091,
+        8431,
+        7104,
+        8407,
+        7090,
+        5818,
+        7337,
+        7092,
+        7320,
+        8208,
+        12069,
+        8314,
+        13517,
+        12682,
+        12943,
+        8430,
+        13950,
+        8600,
+        14010,
+        14040,
+        9607,
+        6960,
+        8580,
+        9357,
+        6352,
+        7098,
+        14177,
+        9081,
+        11723,
+        12485,
+        5801,
+        10615,
+        6316,
+        10382,
+        11129,
+        12064,
+        10142,
+        11132,
+        5805,
+        12916,
+        10148,
+        12475,
+        11568,
+        6065,
+        7101,
+        6022,
+        8203,
+        13783,
+        8508,
+        12324
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        7091,
+        8407,
+        7050,
+        7056,
+        7092,
+        7320,
+        7337,
+        8430,
+        5818,
+        7090,
+        13950,
+        8431,
+        8580,
+        7199,
+        14010,
+        12069,
+        9081,
+        7104,
+        11723,
+        8208
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q10",
+      "reranker_scores": [
+        {
+          "chunk_id": "8431",
+          "score": 0.379896
+        },
+        {
+          "chunk_id": "7091",
+          "score": 0.966726
+        },
+        {
+          "chunk_id": "8407",
+          "score": 0.949389
+        },
+        {
+          "chunk_id": "8208",
+          "score": 0.020567
+        },
+        {
+          "chunk_id": "7092",
+          "score": 0.812272
+        },
+        {
+          "chunk_id": "12069",
+          "score": 0.117775
+        },
+        {
+          "chunk_id": "7090",
+          "score": 0.501041
+        },
+        {
+          "chunk_id": "13950",
+          "score": 0.469809
+        },
+        {
+          "chunk_id": "14010",
+          "score": 0.161585
+        },
+        {
+          "chunk_id": "8430",
+          "score": 0.644225
+        },
+        {
+          "chunk_id": "11723",
+          "score": 0.031499
+        },
+        {
+          "chunk_id": "8580",
+          "score": 0.26588
+        },
+        {
+          "chunk_id": "9081",
+          "score": 0.088978
+        },
+        {
+          "chunk_id": "7050",
+          "score": 0.891999
+        },
+        {
+          "chunk_id": "7056",
+          "score": 0.864081
+        },
+        {
+          "chunk_id": "7104",
+          "score": 0.068537
+        },
+        {
+          "chunk_id": "5818",
+          "score": 0.578627
+        },
+        {
+          "chunk_id": "7337",
+          "score": 0.720565
+        },
+        {
+          "chunk_id": "7199",
+          "score": 0.185504
+        },
+        {
+          "chunk_id": "7320",
+          "score": 0.74872
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.369632,
+        "dense_seconds": 0.001053,
+        "embedding_seconds": 0.02518,
+        "rerank_seconds": 0.12434,
+        "total_seconds": 0.653635
+      },
+      "trace_id": "trace_c31cef399c85a7f99e3f191f",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        14352,
+        13251,
+        14351,
+        13252,
+        13241,
+        13253,
+        11708,
+        13244,
+        7189,
+        7178,
+        11704,
+        5699,
+        11711,
+        13247,
+        7193,
+        8428,
+        11705,
+        12383,
+        14350,
+        5700,
+        5701,
+        13254,
+        11134,
+        7129,
+        7144,
+        6562,
+        9666,
+        5940,
+        14076,
+        6007,
+        7131,
+        11692,
+        13250,
+        12150,
+        11712,
+        5988,
+        11811,
+        11662,
+        7130,
+        6573,
+        6015,
+        9640,
+        5706,
+        8351,
+        7188,
+        5975,
+        12382,
+        7166,
+        7179,
+        11133
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        14352,
+        13253,
+        13252,
+        14350,
+        14351,
+        13229,
+        14353,
+        13235,
+        14354,
+        13251,
+        13240,
+        13231,
+        14355,
+        13242,
+        13243,
+        13228,
+        13250,
+        13249,
+        13255,
+        14356,
+        13236,
+        13230,
+        13238,
+        13241,
+        13232,
+        14365,
+        7188,
+        13227,
+        14360,
+        14369,
+        14368,
+        13237,
+        13245,
+        13247,
+        13239,
+        13234,
+        7189,
+        13233,
+        13248,
+        14359,
+        13244,
+        13254,
+        11691,
+        11708,
+        12383,
+        11704,
+        14357,
+        7130,
+        7139,
+        11714
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        13253,
+        14352,
+        13252,
+        14350,
+        13251,
+        13254,
+        13241,
+        13229,
+        14351,
+        14353,
+        13235,
+        13244,
+        13250,
+        11708,
+        13247,
+        7189,
+        11704,
+        7130,
+        7188,
+        12383
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q11",
+      "reranker_scores": [
+        {
+          "chunk_id": "14352",
+          "score": 0.983279
+        },
+        {
+          "chunk_id": "13252",
+          "score": 0.978713
+        },
+        {
+          "chunk_id": "13253",
+          "score": 0.990945
+        },
+        {
+          "chunk_id": "14351",
+          "score": 0.654232
+        },
+        {
+          "chunk_id": "13251",
+          "score": 0.798029
+        },
+        {
+          "chunk_id": "14350",
+          "score": 0.840259
+        },
+        {
+          "chunk_id": "13241",
+          "score": 0.761716
+        },
+        {
+          "chunk_id": "7189",
+          "score": 0.347648
+        },
+        {
+          "chunk_id": "13244",
+          "score": 0.450148
+        },
+        {
+          "chunk_id": "11708",
+          "score": 0.411406
+        },
+        {
+          "chunk_id": "13247",
+          "score": 0.390127
+        },
+        {
+          "chunk_id": "13250",
+          "score": 0.42477
+        },
+        {
+          "chunk_id": "11704",
+          "score": 0.201499
+        },
+        {
+          "chunk_id": "12383",
+          "score": 0.067793
+        },
+        {
+          "chunk_id": "13254",
+          "score": 0.768733
+        },
+        {
+          "chunk_id": "7188",
+          "score": 0.093347
+        },
+        {
+          "chunk_id": "7130",
+          "score": 0.104477
+        },
+        {
+          "chunk_id": "13229",
+          "score": 0.74872
+        },
+        {
+          "chunk_id": "14353",
+          "score": 0.55944
+        },
+        {
+          "chunk_id": "13235",
+          "score": 0.482841
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.174359,
+        "dense_seconds": 0.001017,
+        "embedding_seconds": 0.025303,
+        "rerank_seconds": 0.141965,
+        "total_seconds": 0.49374
+      },
+      "trace_id": "trace_83fe580b1838f4d904626f3c",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    },
+    {
+      "agent_final_decision": "needs_review",
+      "bm25_candidates": [
+        11639,
+        11642,
+        11643,
+        8714,
+        11649,
+        11646,
+        11648,
+        11076,
+        8315,
+        8709,
+        11077,
+        11644,
+        11085,
+        11075,
+        8314,
+        8925,
+        8678,
+        12768,
+        8706,
+        8715,
+        11645,
+        12109,
+        8710,
+        8676,
+        8708,
+        9701,
+        10720,
+        8693,
+        8924,
+        501,
+        9705,
+        8740,
+        574,
+        8707,
+        5018,
+        11606,
+        8662,
+        12769,
+        5882,
+        9741,
+        6437,
+        481,
+        8923,
+        11078,
+        11090,
+        11070,
+        9704,
+        10913,
+        11612,
+        11097
+      ],
+      "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+      "dense_candidates": [
+        11639,
+        11642,
+        11643,
+        11646,
+        11644,
+        8714,
+        11076,
+        11640,
+        11649,
+        11648,
+        11645,
+        11090,
+        11641,
+        11075,
+        12766,
+        8676,
+        11077,
+        8662,
+        10900,
+        11650,
+        9113,
+        8715,
+        6154,
+        11092,
+        8314,
+        11095,
+        8711,
+        11475,
+        11074,
+        11284,
+        11078,
+        11093,
+        11085,
+        9084,
+        7675,
+        8873,
+        12108,
+        12109,
+        8690,
+        8315,
+        8710,
+        8709,
+        11293,
+        11091,
+        11070,
+        7531,
+        11772,
+        9114,
+        11073,
+        11611
+      ],
+      "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "evidence_status": "low_confidence",
+      "fusion_candidates": [
+        11639,
+        11642,
+        11646,
+        11644,
+        11643,
+        11649,
+        11076,
+        11077,
+        8714,
+        8715,
+        11648,
+        8314,
+        8709,
+        11075,
+        8662,
+        8315,
+        11645,
+        11090,
+        8676,
+        11085
+      ],
+      "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+      "query_id": "q12",
+      "reranker_scores": [
+        {
+          "chunk_id": "11639",
+          "score": 0.999015
+        },
+        {
+          "chunk_id": "11642",
+          "score": 0.994358
+        },
+        {
+          "chunk_id": "11643",
+          "score": 0.987946
+        },
+        {
+          "chunk_id": "11646",
+          "score": 0.992334
+        },
+        {
+          "chunk_id": "8714",
+          "score": 0.512982
+        },
+        {
+          "chunk_id": "11649",
+          "score": 0.986675
+        },
+        {
+          "chunk_id": "11076",
+          "score": 0.72594
+        },
+        {
+          "chunk_id": "11644",
+          "score": 0.988177
+        },
+        {
+          "chunk_id": "11648",
+          "score": 0.415255
+        },
+        {
+          "chunk_id": "11077",
+          "score": 0.665193
+        },
+        {
+          "chunk_id": "11075",
+          "score": 0.171477
+        },
+        {
+          "chunk_id": "11645",
+          "score": 0.106505
+        },
+        {
+          "chunk_id": "8314",
+          "score": 0.216177
+        },
+        {
+          "chunk_id": "8676",
+          "score": 0.036357
+        },
+        {
+          "chunk_id": "8715",
+          "score": 0.456622
+        },
+        {
+          "chunk_id": "8315",
+          "score": 0.155848
+        },
+        {
+          "chunk_id": "11085",
+          "score": 0.030792
+        },
+        {
+          "chunk_id": "8709",
+          "score": 0.205934
+        },
+        {
+          "chunk_id": "11090",
+          "score": 0.08882
+        },
+        {
+          "chunk_id": "8662",
+          "score": 0.169543
+        }
+      ],
+      "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+      "retrieval_degradation_reasons": [],
+      "review_required": true,
+      "supporting_chunk_ids": [],
+      "timings": {
+        "bm25_seconds": 0.258485,
+        "dense_seconds": 0.001011,
+        "embedding_seconds": 0.025627,
+        "rerank_seconds": 0.141095,
+        "total_seconds": 0.576183
+      },
+      "trace_id": "trace_ee10267dc5fe45f3a8c49915",
+      "trace_origin": "actual_isolated_controlled_query_execution"
+    }
+  ]
+}

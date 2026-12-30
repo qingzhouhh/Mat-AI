@@ -1,0 +1,2028 @@
+{
+  "artifact_verification": {
+    "historical_references_ignored": [
+      {
+        "actual_sha256": "4ff8680e2bde0f06232c6917ac4b2f2ee522a42be29bb65b1c54db71bb02c308",
+        "expected_sha256": "301c7de70c0bbb6302ad7e8fcdaa2e1df12a1be5b621fc4628bdd94f080ccef9",
+        "path": "docs/README.md",
+        "reason": "sha256_mismatch",
+        "source": "historical_wp6_final_acceptance"
+      },
+      {
+        "actual_sha256": "468342760753385dddb5a5f260011d467c0dc7471391b6d68f4f771b0844511f",
+        "expected_sha256": "d5b6866e3f2771b37ae698ce448f5214b78b2c5dd6ca38b6ec529fc3cff60d5e",
+        "path": "scripts/README.md",
+        "reason": "sha256_mismatch",
+        "source": "historical_wp6_final_acceptance"
+      },
+      {
+        "actual_sha256": "2a4f1c58f39de1169670db671ec36d0f60755521ada2624d2bdcccc3006d8beb",
+        "expected_sha256": "abd08f8ba28abdc454c13f9eea94b5604a377b363e42e34483485a6321d722df",
+        "path": "docs/release/stage20/WP6.5_EXECUTION_PLAN.md",
+        "reason": "sha256_mismatch",
+        "source": "historical_wp6_final_acceptance"
+      }
+    ],
+    "references": [
+      {
+        "actual_bytes": 32896,
+        "actual_sha256": "ac2a9883a4dcd6ed7b616d4c6382e4d75d0b2a0c5afa538d6ef7bdc296ca93d4",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "ac2a9883a4dcd6ed7b616d4c6382e4d75d0b2a0c5afa538d6ef7bdc296ca93d4",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_release_admission_policy.json",
+        "pointer": "artifacts.admission_policy",
+        "reason": null,
+        "role": null,
+        "source": "wp6_3_acceptance"
+      },
+      {
+        "actual_bytes": 12105,
+        "actual_sha256": "eb6fb976758746ba2072237f2f31d18b3acafe79f7b00036066c7176f78f901a",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "eb6fb976758746ba2072237f2f31d18b3acafe79f7b00036066c7176f78f901a",
+        "ok": true,
+        "path": "docs/release/stage20/MODEL_ASSET_GOVERNANCE.md",
+        "pointer": "artifacts.governance_markdown",
+        "reason": null,
+        "role": null,
+        "source": "wp6_3_acceptance"
+      },
+      {
+        "actual_bytes": 38895,
+        "actual_sha256": "8fff11e014596627ed62fbb4ff3283a243c6d450e07e54dd8fe38889632b43b8",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "8fff11e014596627ed62fbb4ff3283a243c6d450e07e54dd8fe38889632b43b8",
+        "ok": true,
+        "path": "docs/release/stage20/model_asset_governance_matrix.json",
+        "pointer": "artifacts.governance_matrix",
+        "reason": null,
+        "role": null,
+        "source": "wp6_3_acceptance"
+      },
+      {
+        "actual_bytes": 35890,
+        "actual_sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+        "pointer": "artifacts.license_matrix",
+        "reason": null,
+        "role": null,
+        "source": "wp6_3_acceptance"
+      },
+      {
+        "actual_bytes": 28745,
+        "actual_sha256": "e5a70e47282c407a3dbf500f163285661f8fd283d77d76a34761beae1f3e8918",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "e5a70e47282c407a3dbf500f163285661f8fd283d77d76a34761beae1f3e8918",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_path_governance.json",
+        "pointer": "artifacts.path_governance",
+        "reason": null,
+        "role": null,
+        "source": "wp6_3_acceptance"
+      },
+      {
+        "actual_bytes": 25623,
+        "actual_sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+        "pointer": "artifact_sha256.asset_integrity",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 7379,
+        "actual_sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_bootstrap_audit.json",
+        "pointer": "artifact_sha256.bootstrap_audit",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 7753,
+        "actual_sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e",
+        "ok": true,
+        "path": "docs/release/stage20/WP6_4_5_ENVIRONMENT_AUDIT.md",
+        "pointer": "artifact_sha256.environment_audit_markdown",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 295153,
+        "actual_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+        "pointer": "artifact_sha256.environment_inventory_round1",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 295153,
+        "actual_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round2.json",
+        "pointer": "artifact_sha256.environment_inventory_round2",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 979,
+        "actual_sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_inventory_diff.json",
+        "pointer": "artifact_sha256.inventory_diff",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 7435,
+        "actual_sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+        "pointer": "artifact_sha256.lockfile_audit",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_acceptance"
+      },
+      {
+        "actual_bytes": 4505,
+        "actual_sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "pointer": "artifacts.acceptance",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 25623,
+        "actual_sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+        "pointer": "artifacts.asset_integrity",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 7379,
+        "actual_sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_bootstrap_audit.json",
+        "pointer": "artifacts.bootstrap_audit",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 7753,
+        "actual_sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e",
+        "ok": true,
+        "path": "docs/release/stage20/WP6_4_5_ENVIRONMENT_AUDIT.md",
+        "pointer": "artifacts.environment_audit_markdown",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 295153,
+        "actual_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+        "pointer": "artifacts.environment_inventory_round1",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 295153,
+        "actual_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round2.json",
+        "pointer": "artifacts.environment_inventory_round2",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 979,
+        "actual_sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_inventory_diff.json",
+        "pointer": "artifacts.inventory_diff",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 7435,
+        "actual_sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c",
+        "exists": true,
+        "expected_bytes": null,
+        "expected_sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+        "pointer": "artifacts.lockfile_audit",
+        "reason": null,
+        "role": null,
+        "source": "wp6_4_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 20917,
+        "actual_sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f",
+        "exists": true,
+        "expected_bytes": 20917,
+        "expected_sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json",
+        "pointer": "artifact_sha256.blocker_matrix",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 104729,
+        "actual_sha256": "1e09be0c3ea8516cfecfe1d6da2c11d841276a29908aae9a4738b4e89f28eabf",
+        "exists": true,
+        "expected_bytes": 104729,
+        "expected_sha256": "1e09be0c3ea8516cfecfe1d6da2c11d841276a29908aae9a4738b4e89f28eabf",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_binding.json",
+        "pointer": "artifact_sha256.candidate_binding",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 30982,
+        "actual_sha256": "927b8edaf9813a5abc12de9f7810f76b1735bba9895865f0094ddfc062b373f3",
+        "exists": true,
+        "expected_bytes": 30982,
+        "expected_sha256": "927b8edaf9813a5abc12de9f7810f76b1735bba9895865f0094ddfc062b373f3",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_historical_evidence_binding.json",
+        "pointer": "artifact_sha256.historical_evidence",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 85056,
+        "actual_sha256": "15f49f5061be273898f052350526d82296885135bba8408adaceff4f334d5ca0",
+        "exists": true,
+        "expected_bytes": 85056,
+        "expected_sha256": "15f49f5061be273898f052350526d82296885135bba8408adaceff4f334d5ca0",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_license_permission_matrix.json",
+        "pointer": "artifact_sha256.license_matrix",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 22922,
+        "actual_sha256": "48497ac2967c5d46e6763bd8b0afc828bf5c715bc6050cfdb6cd68fcb7a96484",
+        "exists": true,
+        "expected_bytes": 22922,
+        "expected_sha256": "48497ac2967c5d46e6763bd8b0afc828bf5c715bc6050cfdb6cd68fcb7a96484",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_model_runtime_binding.json",
+        "pointer": "artifact_sha256.model_runtime_binding",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 16835,
+        "actual_sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635",
+        "exists": true,
+        "expected_bytes": 16835,
+        "expected_sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_profile_admission_delta.json",
+        "pointer": "artifact_sha256.profile_delta",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 6161,
+        "actual_sha256": "ce97889612bc386e799565b79057e9cc658058d18aaa2d6dda9f29554565e21b",
+        "exists": true,
+        "expected_bytes": 6161,
+        "expected_sha256": "ce97889612bc386e799565b79057e9cc658058d18aaa2d6dda9f29554565e21b",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_audit.json",
+        "pointer": "artifact_sha256.release_candidate_audit",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 219836,
+        "actual_sha256": "a0f24a58b2097368cc8394075fcdadd90ce1ff7b37b61f02ad248bb6099cd20b",
+        "exists": true,
+        "expected_bytes": 219836,
+        "expected_sha256": "a0f24a58b2097368cc8394075fcdadd90ce1ff7b37b61f02ad248bb6099cd20b",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_unified_asset_inventory.json",
+        "pointer": "artifact_sha256.unified_inventory",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_acceptance"
+      },
+      {
+        "actual_bytes": 5553,
+        "actual_sha256": "c1143445a98ee6e31182a9d6ad42d8d6ae81046a94007928d7f94c60ff2e856b",
+        "exists": true,
+        "expected_bytes": 5553,
+        "expected_sha256": "c1143445a98ee6e31182a9d6ad42d8d6ae81046a94007928d7f94c60ff2e856b",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_acceptance.json",
+        "pointer": "artifacts.acceptance",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 10312,
+        "actual_sha256": "dbe5b6fe6e54328eed05a272815465bda2ede00db974d3d32b1fe37e39e798ef",
+        "exists": true,
+        "expected_bytes": 10312,
+        "expected_sha256": "dbe5b6fe6e54328eed05a272815465bda2ede00db974d3d32b1fe37e39e798ef",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_asset_binding_preflight.json",
+        "pointer": "artifacts.asset_binding_preflight",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 1799,
+        "actual_sha256": "90cf31ba3214f4e48025ac5f5311419f5757eca745fcb11fb6df5f4cdc2a2d5a",
+        "exists": true,
+        "expected_bytes": 1799,
+        "expected_sha256": "90cf31ba3214f4e48025ac5f5311419f5757eca745fcb11fb6df5f4cdc2a2d5a",
+        "ok": true,
+        "path": "docs/release/stage20/WP6_5_ASSET_BINDING_PREFLIGHT.md",
+        "pointer": "artifacts.asset_binding_preflight_markdown",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 10297,
+        "actual_sha256": "2d70873c20c022cd17980652ec98366e99892c8859d47384363231140895e13d",
+        "exists": true,
+        "expected_bytes": 10297,
+        "expected_sha256": "2d70873c20c022cd17980652ec98366e99892c8859d47384363231140895e13d",
+        "ok": true,
+        "path": "docs/release/stage20/WP6_5_ASSET_GOVERNANCE_AUDIT.md",
+        "pointer": "artifacts.asset_governance_markdown",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 20917,
+        "actual_sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f",
+        "exists": true,
+        "expected_bytes": 20917,
+        "expected_sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json",
+        "pointer": "artifacts.blocker_matrix",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 104729,
+        "actual_sha256": "1e09be0c3ea8516cfecfe1d6da2c11d841276a29908aae9a4738b4e89f28eabf",
+        "exists": true,
+        "expected_bytes": 104729,
+        "expected_sha256": "1e09be0c3ea8516cfecfe1d6da2c11d841276a29908aae9a4738b4e89f28eabf",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_binding.json",
+        "pointer": "artifacts.candidate_binding",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 30982,
+        "actual_sha256": "927b8edaf9813a5abc12de9f7810f76b1735bba9895865f0094ddfc062b373f3",
+        "exists": true,
+        "expected_bytes": 30982,
+        "expected_sha256": "927b8edaf9813a5abc12de9f7810f76b1735bba9895865f0094ddfc062b373f3",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_historical_evidence_binding.json",
+        "pointer": "artifacts.historical_evidence",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 85056,
+        "actual_sha256": "15f49f5061be273898f052350526d82296885135bba8408adaceff4f334d5ca0",
+        "exists": true,
+        "expected_bytes": 85056,
+        "expected_sha256": "15f49f5061be273898f052350526d82296885135bba8408adaceff4f334d5ca0",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_license_permission_matrix.json",
+        "pointer": "artifacts.license_matrix",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 22922,
+        "actual_sha256": "48497ac2967c5d46e6763bd8b0afc828bf5c715bc6050cfdb6cd68fcb7a96484",
+        "exists": true,
+        "expected_bytes": 22922,
+        "expected_sha256": "48497ac2967c5d46e6763bd8b0afc828bf5c715bc6050cfdb6cd68fcb7a96484",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_model_runtime_binding.json",
+        "pointer": "artifacts.model_runtime_binding",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 16835,
+        "actual_sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635",
+        "exists": true,
+        "expected_bytes": 16835,
+        "expected_sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_profile_admission_delta.json",
+        "pointer": "artifacts.profile_delta",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 6161,
+        "actual_sha256": "ce97889612bc386e799565b79057e9cc658058d18aaa2d6dda9f29554565e21b",
+        "exists": true,
+        "expected_bytes": 6161,
+        "expected_sha256": "ce97889612bc386e799565b79057e9cc658058d18aaa2d6dda9f29554565e21b",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_audit.json",
+        "pointer": "artifacts.release_candidate_audit",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      },
+      {
+        "actual_bytes": 219836,
+        "actual_sha256": "a0f24a58b2097368cc8394075fcdadd90ce1ff7b37b61f02ad248bb6099cd20b",
+        "exists": true,
+        "expected_bytes": 219836,
+        "expected_sha256": "a0f24a58b2097368cc8394075fcdadd90ce1ff7b37b61f02ad248bb6099cd20b",
+        "ok": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_unified_asset_inventory.json",
+        "pointer": "artifacts.unified_inventory",
+        "reason": null,
+        "role": null,
+        "source": "wp6_5_artifact_manifest"
+      }
+    ],
+    "summary": {
+      "failed_count": 0,
+      "reference_count": 40,
+      "unique_path_count": 25,
+      "verified_count": 40
+    }
+  },
+  "artifacts": {
+    "acceptance": "docs/release/stage20/wp6_model_dependencies/wp6_6_acceptance.json",
+    "artifact_manifest": "docs/release/stage20/wp6_model_dependencies/wp6_6_artifact_manifest.json",
+    "final_closeout": "docs/release/stage20/wp6_model_dependencies/wp6_6_final_closeout.json",
+    "markdown_report": "docs/release/stage20/WP6_6_FINAL_CLOSEOUT.md"
+  },
+  "audit_completed": true,
+  "audit_mode": "read_only_final_closeout",
+  "boundaries": {
+    "audit_mode": "read_only_final_closeout",
+    "database_modified": false,
+    "dependencies_installed_or_removed": false,
+    "formal_release_manifest_created": false,
+    "git_added_committed_pushed_merged_or_tagged": false,
+    "gpu_integrity_reverified": false,
+    "matcurvs_holdout_executed": false,
+    "model_weights_modified": false,
+    "models_or_data_downloaded": false,
+    "production_configuration_modified": false,
+    "production_service_modified": false,
+    "training_started": false,
+    "virtual_environment_created": false,
+    "wp7_started": false
+  },
+  "checks": {
+    "acceptance_manifest_hashes_aligned": true,
+    "artifact_references_valid": true,
+    "authoritative_inputs_present": true,
+    "json_inputs_parseable": true,
+    "mandatory_blockers_preserved": true,
+    "output_paths_disjoint_from_inputs": true,
+    "read_only_boundaries_preserved": true,
+    "release_flags_fail_closed": true,
+    "stage_checks_passed": true,
+    "stage_completion_flags_consistent": true,
+    "wp6_1_to_wp6_3_asset_counts_consistent": true,
+    "wp6_3_detail_summaries_consistent": true,
+    "wp6_3_to_wp6_5_model_set_consistent": true,
+    "wp6_4_5_technical_evidence_consistent": true,
+    "wp6_5_blocker_counts_consistent": true,
+    "wp6_5_candidate_binding_consistent": true,
+    "wp6_5_component_digests_valid": true,
+    "wp6_5_cross_digests_consistent": true,
+    "wp6_5_inventory_counts_consistent": true,
+    "wp6_5_license_matrix_fail_closed": true,
+    "wp6_5_model_bindings_consistent": true,
+    "wp6_5_profile_summary_consistent": true,
+    "wp6_5_profiles_trace_wp6_3_decisions": true,
+    "wp6_5_summary_consistent": true
+  },
+  "component_digests": [
+    {
+      "actual": "f5f1705b0d9c13d01c6a1c7d2dab390bd6d94f19ff98189f4314f5d9eeb0b1f6",
+      "declared": "f5f1705b0d9c13d01c6a1c7d2dab390bd6d94f19ff98189f4314f5d9eeb0b1f6",
+      "document": "wp6_5_inventory",
+      "field": "inventory_digest",
+      "ok": true
+    },
+    {
+      "actual": "922f74b13365f57f067409288870d18612075e19ae4d55d0017ec692b456b3e9",
+      "declared": "922f74b13365f57f067409288870d18612075e19ae4d55d0017ec692b456b3e9",
+      "document": "wp6_5_model_runtime_binding",
+      "field": "binding_digest",
+      "ok": true
+    },
+    {
+      "actual": "f3372d3ea932afa49b9deb609fc228b584cb9cda17b1b924cf31f3c9a6583554",
+      "declared": "f3372d3ea932afa49b9deb609fc228b584cb9cda17b1b924cf31f3c9a6583554",
+      "document": "wp6_5_license_matrix",
+      "field": "matrix_digest",
+      "ok": true
+    },
+    {
+      "actual": "bf2f4b550624a65b2a6231723eca7e08a8927803e760e3e3339ac060dbed196f",
+      "declared": "bf2f4b550624a65b2a6231723eca7e08a8927803e760e3e3339ac060dbed196f",
+      "document": "wp6_5_historical_evidence",
+      "field": "evidence_digest",
+      "ok": true
+    },
+    {
+      "actual": "7b094fa7b36d81ee9d4b85dc3a24e4f1176d93c03aeb113748e04c514468b8cd",
+      "declared": "7b094fa7b36d81ee9d4b85dc3a24e4f1176d93c03aeb113748e04c514468b8cd",
+      "document": "wp6_5_blocker_matrix",
+      "field": "blocker_matrix_digest",
+      "ok": true
+    },
+    {
+      "actual": "0744cfd1a4712a4dcc0e1ddb69252a457fd7abebac5665e769c43c296016f974",
+      "declared": "0744cfd1a4712a4dcc0e1ddb69252a457fd7abebac5665e769c43c296016f974",
+      "document": "wp6_5_profile_delta",
+      "field": "profile_delta_digest",
+      "ok": true
+    },
+    {
+      "actual": "d2f899a0a48cb76a1a7983d394156f555a4100b0ebcf787521f27abfcc734d0e",
+      "declared": "d2f899a0a48cb76a1a7983d394156f555a4100b0ebcf787521f27abfcc734d0e",
+      "document": "wp6_5_candidate_binding",
+      "field": "binding_file_digest",
+      "ok": true
+    }
+  ],
+  "consistency": {
+    "activity_violations": [],
+    "blocker_counts": {
+      "core_agent_blocking": 2,
+      "formal_release_blocking": 16,
+      "mandatory": 7,
+      "responsibility": {
+        "发布治理": 6,
+        "基础设施": 6,
+        "许可": 6
+      },
+      "risk": {
+        "critical": 5,
+        "high": 10,
+        "low": 1,
+        "medium": 2
+      },
+      "status": {
+        "blocked": 10,
+        "missing": 3,
+        "requires_authorization": 5
+      },
+      "total": 18
+    },
+    "mandatory_preservation": [
+      {
+        "group": 1,
+        "mandatory_id": "sse_starlette_version_mismatch",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "status": "blocked",
+        "title": "Agent CUDA 环境的 sse-starlette 版本与锁文件不一致"
+      },
+      {
+        "group": 2,
+        "mandatory_id": "clean_rebuild_not_verified",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "status": "blocked",
+        "title": "干净环境重建尚未验证"
+      },
+      {
+        "group": 3,
+        "mandatory_id": "gpu_integrity_not_verified",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "status": "blocked",
+        "title": "GPU 完整性尚未复验"
+      },
+      {
+        "group": 4,
+        "mandatory_id": "independent_human_holdout_missing",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "data/reports/stage8/stage8_acceptance.json",
+        "status": "missing",
+        "title": "没有独立且已授权的人工真值 Holdout"
+      },
+      {
+        "group": 5,
+        "mandatory_id": "formal_release_manifest_missing",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "docs/release/stage20/release_candidate_inventory.json",
+        "status": "blocked",
+        "title": "缺少正式发布 Manifest"
+      },
+      {
+        "group": 5,
+        "mandatory_id": "verified_rollback_missing",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+        "status": "blocked",
+        "title": "缺少经过验证的真实回滚"
+      },
+      {
+        "group": 6,
+        "mandatory_id": "data_production_authorization_incomplete",
+        "mandatory_preserved": true,
+        "present_in_current_matrix": true,
+        "source_ref": "docs/release/stage20/data_source_access_matrix.json",
+        "status": "requires_authorization",
+        "title": "Materials Project、JARVIS 与 Starrydata2 的生产使用授权尚未完成"
+      }
+    ],
+    "release_flag_violations": [],
+    "wp6_1_model_ids": [
+      "band-gap-rf-metadata",
+      "band-gap-rf-model",
+      "chat-qwen3-14b-q4-k-m",
+      "curve-connection-scorer-v1",
+      "evidence-fusion-ranker-v3",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "project-foreground-hybrid",
+      "project-instance-router",
+      "rag-bge-reranker-v2-m3",
+      "rag-qwen3-embedding-0-6b",
+      "vision-qwen2-5-vl-7b",
+      "vision-qwen3-vl-4b"
+    ],
+    "wp6_3_license_subject_ids": [
+      "band-gap-rf-metadata",
+      "band-gap-rf-model",
+      "chat-qwen3-14b-q4-k-m",
+      "curve-connection-scorer-v1",
+      "evidence-fusion-ranker-v3",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "official-matcurvs-foreground",
+      "official-matcurvs-subfigure",
+      "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "paddleocr-pp-ocrv5-server-det",
+      "paddleocr-pp-ocrv5-server-rec",
+      "project-foreground-hybrid",
+      "project-instance-router",
+      "rag-bge-reranker-v2-m3",
+      "rag-qwen3-embedding-0-6b",
+      "vision-qwen2-5-vl-7b",
+      "vision-qwen3-vl-4b"
+    ],
+    "wp6_3_path_asset_ids": [
+      "band-gap-rf-metadata",
+      "band-gap-rf-model",
+      "chat-qwen3-14b-q4-k-m",
+      "curve-connection-scorer-v1",
+      "evidence-fusion-ranker-v3",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "project-foreground-hybrid",
+      "project-instance-router",
+      "rag-bge-reranker-v2-m3",
+      "rag-qwen3-embedding-0-6b",
+      "vision-qwen2-5-vl-7b",
+      "vision-qwen3-vl-4b"
+    ],
+    "wp6_4_5_environment_availability": {
+      "clean_rebuild_verified": false,
+      "existing_environment_count": 3,
+      "gpu_integrity_reverified": false,
+      "inventory_rounds_equal": true,
+      "wp6_4_complete": false
+    },
+    "wp6_5_asset_type_counts": {
+      "data": 4,
+      "data_manifest": 6,
+      "dataset_control": 1,
+      "dependency_lock": 4,
+      "dependency_manifest": 6,
+      "documentation": 9,
+      "governance_manifest": 2,
+      "model": 18,
+      "rollback_reference": 1,
+      "runtime": 2,
+      "runtime_binary": 1,
+      "runtime_configuration": 6,
+      "runtime_patch": 1,
+      "runtime_script": 5,
+      "runtime_shared_library": 8,
+      "runtime_source": 2,
+      "runtime_weight": 3,
+      "service": 9,
+      "source_code": 5,
+      "source_snapshot": 1,
+      "verification_evidence": 14
+    },
+    "wp6_5_model_asset_ids": [
+      "band-gap-rf-metadata",
+      "band-gap-rf-model",
+      "chat-qwen3-14b-q4-k-m",
+      "curve-connection-scorer-v1",
+      "evidence-fusion-ranker-v3",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "official-matcurvs-foreground",
+      "official-matcurvs-subfigure",
+      "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "paddleocr-pp-ocrv5-server-det",
+      "paddleocr-pp-ocrv5-server-rec",
+      "project-foreground-hybrid",
+      "project-instance-router",
+      "rag-bge-reranker-v2-m3",
+      "rag-qwen3-embedding-0-6b",
+      "vision-qwen2-5-vl-7b",
+      "vision-qwen3-vl-4b"
+    ],
+    "wp6_5_model_binding_ids": [
+      "band-gap-rf-metadata",
+      "band-gap-rf-model",
+      "chat-qwen3-14b-q4-k-m",
+      "curve-connection-scorer-v1",
+      "evidence-fusion-ranker-v3",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "official-matcurvs-foreground",
+      "official-matcurvs-subfigure",
+      "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "paddleocr-pp-ocrv5-server-det",
+      "paddleocr-pp-ocrv5-server-rec",
+      "project-foreground-hybrid",
+      "project-instance-router",
+      "rag-bge-reranker-v2-m3",
+      "rag-qwen3-embedding-0-6b",
+      "vision-qwen2-5-vl-7b",
+      "vision-qwen3-vl-4b"
+    ],
+    "wp6_5_model_counts": {
+      "direct": 2,
+      "existing": 14,
+      "external_symlink": 7,
+      "fallback": 2,
+      "missing": 4,
+      "total": 18
+    },
+    "wp6_5_model_license_subject_ids": [
+      "band-gap-rf-metadata",
+      "band-gap-rf-model",
+      "chat-qwen3-14b-q4-k-m",
+      "curve-connection-scorer-v1",
+      "evidence-fusion-ranker-v3",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "official-matcurvs-foreground",
+      "official-matcurvs-subfigure",
+      "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "paddleocr-pp-ocrv5-server-det",
+      "paddleocr-pp-ocrv5-server-rec",
+      "project-foreground-hybrid",
+      "project-instance-router",
+      "rag-bge-reranker-v2-m3",
+      "rag-qwen3-embedding-0-6b",
+      "vision-qwen2-5-vl-7b",
+      "vision-qwen3-vl-4b"
+    ],
+    "wp6_5_profiles": [
+      {
+        "admitted": false,
+        "blocked": true,
+        "excluded": false,
+        "failed_gates": {
+          "attribution_notice_ready": [
+            "model:chat-qwen3-14b-q4-k-m"
+          ],
+          "license_evidence_approved": [
+            "model:chat-qwen3-14b-q4-k-m"
+          ],
+          "path_contract_satisfied": [
+            "model:chat-qwen3-14b-q4-k-m"
+          ]
+        },
+        "previous_decision": "blocked_path_and_license",
+        "profile": "chat",
+        "scope_decision": "blocked"
+      },
+      {
+        "admitted": false,
+        "blocked": true,
+        "excluded": false,
+        "failed_gates": {
+          "approved_digest_verified": [
+            "model:vision-qwen3-vl-4b",
+            "model:vision-qwen2-5-vl-7b"
+          ],
+          "attribution_notice_ready": [
+            "model:chat-qwen3-14b-q4-k-m",
+            "model:vision-qwen3-vl-4b",
+            "model:vision-qwen2-5-vl-7b",
+            "model:matcurvs-axis-yolo",
+            "model:matcurvs-legend-yolo",
+            "model:project-foreground-hybrid",
+            "model:project-instance-router",
+            "model:evidence-fusion-ranker-v3",
+            "model:curve-connection-scorer-v1",
+            "model:band-gap-rf-model",
+            "model:band-gap-rf-metadata"
+          ],
+          "license_evidence_approved": [
+            "model:chat-qwen3-14b-q4-k-m",
+            "model:vision-qwen3-vl-4b",
+            "model:vision-qwen2-5-vl-7b",
+            "model:matcurvs-axis-yolo",
+            "model:matcurvs-legend-yolo",
+            "model:project-foreground-hybrid",
+            "model:project-instance-router",
+            "model:evidence-fusion-ranker-v3",
+            "model:curve-connection-scorer-v1",
+            "model:band-gap-rf-model",
+            "model:band-gap-rf-metadata"
+          ],
+          "path_contract_satisfied": [
+            "model:chat-qwen3-14b-q4-k-m",
+            "model:vision-qwen3-vl-4b",
+            "model:vision-qwen2-5-vl-7b",
+            "model:matcurvs-axis-yolo",
+            "model:matcurvs-legend-yolo",
+            "model:project-foreground-hybrid",
+            "model:project-instance-router",
+            "model:band-gap-rf-model",
+            "model:band-gap-rf-metadata"
+          ]
+        },
+        "previous_decision": "blocked_path_and_license",
+        "profile": "full_demo",
+        "scope_decision": "blocked"
+      },
+      {
+        "admitted": false,
+        "blocked": true,
+        "excluded": false,
+        "failed_gates": {
+          "attribution_notice_ready": [
+            "model:matcurvs-axis-yolo",
+            "model:matcurvs-legend-yolo",
+            "model:project-foreground-hybrid",
+            "model:project-instance-router",
+            "model:evidence-fusion-ranker-v3",
+            "model:curve-connection-scorer-v1",
+            "model:band-gap-rf-model",
+            "model:band-gap-rf-metadata"
+          ],
+          "license_evidence_approved": [
+            "model:matcurvs-axis-yolo",
+            "model:matcurvs-legend-yolo",
+            "model:project-foreground-hybrid",
+            "model:project-instance-router",
+            "model:evidence-fusion-ranker-v3",
+            "model:curve-connection-scorer-v1",
+            "model:band-gap-rf-model",
+            "model:band-gap-rf-metadata"
+          ],
+          "path_contract_satisfied": [
+            "model:matcurvs-axis-yolo",
+            "model:matcurvs-legend-yolo",
+            "model:project-foreground-hybrid",
+            "model:project-instance-router",
+            "model:band-gap-rf-model",
+            "model:band-gap-rf-metadata"
+          ]
+        },
+        "previous_decision": "blocked_path_and_license",
+        "profile": "project_models",
+        "scope_decision": "blocked"
+      },
+      {
+        "admitted": false,
+        "blocked": false,
+        "excluded": true,
+        "failed_gates": {
+          "approved_digest_verified": [
+            "model:rag-qwen3-embedding-0-6b",
+            "model:rag-bge-reranker-v2-m3"
+          ],
+          "asset_present": [
+            "model:rag-qwen3-embedding-0-6b",
+            "model:rag-bge-reranker-v2-m3"
+          ],
+          "attribution_notice_ready": [
+            "model:rag-qwen3-embedding-0-6b",
+            "model:rag-bge-reranker-v2-m3"
+          ],
+          "license_evidence_approved": [
+            "model:rag-qwen3-embedding-0-6b",
+            "model:rag-bge-reranker-v2-m3"
+          ],
+          "path_contract_satisfied": [
+            "model:rag-qwen3-embedding-0-6b",
+            "model:rag-bge-reranker-v2-m3"
+          ]
+        },
+        "previous_decision": "blocked_missing_asset_and_license",
+        "profile": "rag",
+        "scope_decision": "excluded_unavailable"
+      },
+      {
+        "admitted": false,
+        "blocked": false,
+        "excluded": true,
+        "failed_gates": {
+          "approved_digest_verified": [
+            "model:official-matcurvs-foreground",
+            "model:official-matcurvs-subfigure"
+          ],
+          "asset_present": [
+            "model:official-matcurvs-foreground",
+            "model:official-matcurvs-subfigure"
+          ],
+          "attribution_notice_ready": [
+            "model:official-matcurvs-foreground",
+            "model:official-matcurvs-subfigure"
+          ],
+          "license_evidence_approved": [
+            "model:official-matcurvs-foreground",
+            "model:official-matcurvs-subfigure"
+          ],
+          "manifest_registered": [
+            "model:official-matcurvs-foreground",
+            "model:official-matcurvs-subfigure"
+          ],
+          "path_contract_satisfied": [
+            "model:official-matcurvs-foreground",
+            "model:official-matcurvs-subfigure"
+          ]
+        },
+        "previous_decision": "blocked_not_bundled_and_license",
+        "profile": "official_matcurvs_reproduction",
+        "scope_decision": "excluded_out_of_scope"
+      }
+    ],
+    "wp6_5_release_eligibility_counts": {
+      "missing": 4,
+      "partially_verified": 81,
+      "requires_authorization": 23
+    }
+  },
+  "failed_checks": [],
+  "formal_release_manifest_created": false,
+  "generated_at": "2026-12-29T00:48:46+00:00",
+  "historical_snapshot": {
+    "files": [
+      {
+        "authoritative_for_wp6_6": false,
+        "bytes": 10187,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_final_acceptance.json",
+        "role": "wp6_1_to_3_historical_acceptance",
+        "sha256": "c0be498a471f323f3006058a50935f999f213c0005dc62383ab019aeb65cdd04"
+      },
+      {
+        "authoritative_for_wp6_6": false,
+        "bytes": 11661,
+        "exists": true,
+        "path": "docs/release/stage20/WP6_FINAL_AUDIT.md",
+        "role": "wp6_1_to_3_historical_report",
+        "sha256": "3920c72a6acb8dfc734c6366c371d8d5dc6037c6be69c479c979656d36aa641b"
+      }
+    ],
+    "note": "该文件是 WP6.1–WP6.3 的历史快照，仅为兼容和追溯保留；当前结论以 WP6.6 收口复验为准。",
+    "stale_reference_count": 3,
+    "stale_references": [
+      {
+        "actual_sha256": "4ff8680e2bde0f06232c6917ac4b2f2ee522a42be29bb65b1c54db71bb02c308",
+        "expected_sha256": "301c7de70c0bbb6302ad7e8fcdaa2e1df12a1be5b621fc4628bdd94f080ccef9",
+        "path": "docs/README.md",
+        "reason": "sha256_mismatch",
+        "source": "historical_wp6_final_acceptance"
+      },
+      {
+        "actual_sha256": "468342760753385dddb5a5f260011d467c0dc7471391b6d68f4f771b0844511f",
+        "expected_sha256": "d5b6866e3f2771b37ae698ce448f5214b78b2c5dd6ca38b6ec529fc3cff60d5e",
+        "path": "scripts/README.md",
+        "reason": "sha256_mismatch",
+        "source": "historical_wp6_final_acceptance"
+      },
+      {
+        "actual_sha256": "2a4f1c58f39de1169670db671ec36d0f60755521ada2624d2bdcccc3006d8beb",
+        "expected_sha256": "abd08f8ba28abdc454c13f9eea94b5604a377b363e42e34483485a6321d722df",
+        "path": "docs/release/stage20/WP6.5_EXECUTION_PLAN.md",
+        "reason": "sha256_mismatch",
+        "source": "historical_wp6_final_acceptance"
+      }
+    ],
+    "superseded": true
+  },
+  "input_artifacts": [
+    {
+      "bytes": 95638,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+      "required": true,
+      "role": "wp6_1_acceptance",
+      "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+    },
+    {
+      "bytes": 94414,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/model_asset_inventory.json",
+      "required": true,
+      "role": "wp6_1_inventory",
+      "sha256": "37db7875e24ce85bf50f488adc7000ceaff1ffa1ef8c09189eeeb37f2ebebca8"
+    },
+    {
+      "bytes": 14873,
+      "exists": true,
+      "kind": "markdown",
+      "parse_error": null,
+      "path": "docs/release/stage20/MODEL_ASSET_AUDIT.md",
+      "required": true,
+      "role": "wp6_1_markdown",
+      "sha256": "71e212ae08d0116111d2d0289aba0f4a6dc70ef3bf3a889cf79ef0ae887217ee"
+    },
+    {
+      "bytes": 7627,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_2_runtime_dependency_audit.json",
+      "required": true,
+      "role": "wp6_2_acceptance",
+      "sha256": "57c58f403d67a7dac963c1883181515038703c8d4fd206ad7765c2650dc4a38d"
+    },
+    {
+      "bytes": 83775,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/runtime_dependency_inventory.json",
+      "required": true,
+      "role": "wp6_2_inventory",
+      "sha256": "cc8acb16e2074f744552e41c0fcd62db5a38fea1a976eff10ea73768b5213a80"
+    },
+    {
+      "bytes": 4863,
+      "exists": true,
+      "kind": "markdown",
+      "parse_error": null,
+      "path": "docs/release/stage20/RUNTIME_DEPENDENCY_AUDIT.md",
+      "required": true,
+      "role": "wp6_2_markdown",
+      "sha256": "cd55e5797e3ddeb340784cf32bb5f28b430bf3b7f665c1d61256347a1fa850ce"
+    },
+    {
+      "bytes": 2486,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_acceptance.json",
+      "required": true,
+      "role": "wp6_3_acceptance",
+      "sha256": "e5aa7ebe6a098db0dbe3eb25dafa0b305a335bf50be5a808aa8c0dd7a9c3b443"
+    },
+    {
+      "bytes": 28745,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_path_governance.json",
+      "required": true,
+      "role": "wp6_3_path_governance",
+      "sha256": "e5a70e47282c407a3dbf500f163285661f8fd283d77d76a34761beae1f3e8918"
+    },
+    {
+      "bytes": 35890,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+      "required": true,
+      "role": "wp6_3_license_matrix",
+      "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+    },
+    {
+      "bytes": 32896,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_release_admission_policy.json",
+      "required": true,
+      "role": "wp6_3_admission_policy",
+      "sha256": "ac2a9883a4dcd6ed7b616d4c6382e4d75d0b2a0c5afa538d6ef7bdc296ca93d4"
+    },
+    {
+      "bytes": 12105,
+      "exists": true,
+      "kind": "markdown",
+      "parse_error": null,
+      "path": "docs/release/stage20/MODEL_ASSET_GOVERNANCE.md",
+      "required": true,
+      "role": "wp6_3_markdown",
+      "sha256": "eb6fb976758746ba2072237f2f31d18b3acafe79f7b00036066c7176f78f901a"
+    },
+    {
+      "bytes": 4505,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+      "required": true,
+      "role": "wp6_4_5_acceptance",
+      "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+    },
+    {
+      "bytes": 1995,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_artifact_manifest.json",
+      "required": true,
+      "role": "wp6_4_5_artifact_manifest",
+      "sha256": "c7a77153c76b2e49e8bf3c00581b17a4fa258727d5dd81ccc91d1511ba27a35d"
+    },
+    {
+      "bytes": 295153,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+      "required": true,
+      "role": "wp6_4_5_inventory_round1",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    {
+      "bytes": 295153,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round2.json",
+      "required": true,
+      "role": "wp6_4_5_inventory_round2",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    {
+      "bytes": 979,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_inventory_diff.json",
+      "required": true,
+      "role": "wp6_4_5_inventory_diff",
+      "sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce"
+    },
+    {
+      "bytes": 25623,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+      "required": true,
+      "role": "wp6_4_5_asset_integrity",
+      "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+    },
+    {
+      "bytes": 7435,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+      "required": true,
+      "role": "wp6_4_5_lockfile_audit",
+      "sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c"
+    },
+    {
+      "bytes": 7379,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_bootstrap_audit.json",
+      "required": true,
+      "role": "wp6_4_5_bootstrap_audit",
+      "sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc"
+    },
+    {
+      "bytes": 7753,
+      "exists": true,
+      "kind": "markdown",
+      "parse_error": null,
+      "path": "docs/release/stage20/WP6_4_5_ENVIRONMENT_AUDIT.md",
+      "required": true,
+      "role": "wp6_4_5_markdown",
+      "sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e"
+    },
+    {
+      "bytes": 5553,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_acceptance.json",
+      "required": true,
+      "role": "wp6_5_acceptance",
+      "sha256": "c1143445a98ee6e31182a9d6ad42d8d6ae81046a94007928d7f94c60ff2e856b"
+    },
+    {
+      "bytes": 3424,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_artifact_manifest.json",
+      "required": true,
+      "role": "wp6_5_artifact_manifest",
+      "sha256": "375ef102b6ce678f1e3f390cf702e3d6d0453466e989139d091d6e3aa89c21ee"
+    },
+    {
+      "bytes": 219836,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_unified_asset_inventory.json",
+      "required": true,
+      "role": "wp6_5_inventory",
+      "sha256": "a0f24a58b2097368cc8394075fcdadd90ce1ff7b37b61f02ad248bb6099cd20b"
+    },
+    {
+      "bytes": 22922,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_model_runtime_binding.json",
+      "required": true,
+      "role": "wp6_5_model_runtime_binding",
+      "sha256": "48497ac2967c5d46e6763bd8b0afc828bf5c715bc6050cfdb6cd68fcb7a96484"
+    },
+    {
+      "bytes": 85056,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_license_permission_matrix.json",
+      "required": true,
+      "role": "wp6_5_license_matrix",
+      "sha256": "15f49f5061be273898f052350526d82296885135bba8408adaceff4f334d5ca0"
+    },
+    {
+      "bytes": 30982,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_historical_evidence_binding.json",
+      "required": true,
+      "role": "wp6_5_historical_evidence",
+      "sha256": "927b8edaf9813a5abc12de9f7810f76b1735bba9895865f0094ddfc062b373f3"
+    },
+    {
+      "bytes": 20917,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json",
+      "required": true,
+      "role": "wp6_5_blocker_matrix",
+      "sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f"
+    },
+    {
+      "bytes": 16835,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_profile_admission_delta.json",
+      "required": true,
+      "role": "wp6_5_profile_delta",
+      "sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635"
+    },
+    {
+      "bytes": 104729,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_binding.json",
+      "required": true,
+      "role": "wp6_5_candidate_binding",
+      "sha256": "1e09be0c3ea8516cfecfe1d6da2c11d841276a29908aae9a4738b4e89f28eabf"
+    },
+    {
+      "bytes": 6161,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_candidate_audit.json",
+      "required": true,
+      "role": "wp6_5_release_candidate_audit",
+      "sha256": "ce97889612bc386e799565b79057e9cc658058d18aaa2d6dda9f29554565e21b"
+    },
+    {
+      "bytes": 10312,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_asset_binding_preflight.json",
+      "required": true,
+      "role": "wp6_5_asset_binding_preflight",
+      "sha256": "dbe5b6fe6e54328eed05a272815465bda2ede00db974d3d32b1fe37e39e798ef"
+    },
+    {
+      "bytes": 10297,
+      "exists": true,
+      "kind": "markdown",
+      "parse_error": null,
+      "path": "docs/release/stage20/WP6_5_ASSET_GOVERNANCE_AUDIT.md",
+      "required": true,
+      "role": "wp6_5_markdown",
+      "sha256": "2d70873c20c022cd17980652ec98366e99892c8859d47384363231140895e13d"
+    },
+    {
+      "bytes": 1799,
+      "exists": true,
+      "kind": "markdown",
+      "parse_error": null,
+      "path": "docs/release/stage20/WP6_5_ASSET_BINDING_PREFLIGHT.md",
+      "required": true,
+      "role": "wp6_5_preflight_markdown",
+      "sha256": "90cf31ba3214f4e48025ac5f5311419f5757eca745fcb11fb6df5f4cdc2a2d5a"
+    },
+    {
+      "bytes": 236413,
+      "exists": true,
+      "kind": "json",
+      "parse_error": null,
+      "path": "docs/release/stage20/release_candidate_inventory.json",
+      "required": true,
+      "role": "release_candidate_inventory",
+      "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0"
+    }
+  ],
+  "limitations": [
+    "不重新计算模型权重和大资产的当前指纹，依赖 WP6.5 已生成且可追溯的指纹证据。",
+    "不验证正式发布许可、训练数据权属或商业再分发权限；未知许可继续保持阻断。",
+    "不执行模型推理、GPU 压力测试、干净重建、Holdout 或真实回滚。",
+    "不创建正式 Release Manifest，不进入 WP7。"
+  ],
+  "next_action": "人工审核 WP6.6 收口结果；不自动进入 WP7。",
+  "ok": true,
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6-final-closeout/v1",
+  "stages": [
+    {
+      "checks": [
+        {
+          "name": "all_existing_asset_weights_fingerprinted",
+          "passed": true
+        },
+        {
+          "name": "all_inventory_weights_fingerprinted",
+          "passed": true
+        },
+        {
+          "name": "all_manifest_assets_accounted",
+          "passed": true
+        },
+        {
+          "name": "capability_classes_distinguished",
+          "passed": true
+        },
+        {
+          "name": "license_status_not_overstated",
+          "passed": true
+        },
+        {
+          "name": "manifest_loadable",
+          "passed": true
+        },
+        {
+          "name": "manifest_schema_supported",
+          "passed": true
+        },
+        {
+          "name": "missing_models_explicit",
+          "passed": true
+        },
+        {
+          "name": "model_files_unchanged",
+          "passed": true
+        },
+        {
+          "name": "monitored_inputs_unchanged",
+          "passed": true
+        },
+        {
+          "name": "no_fabricated_weight_paths",
+          "passed": true
+        },
+        {
+          "name": "not_bundled_assets_not_claimed",
+          "passed": true
+        },
+        {
+          "name": "runtime_cache_weights_fingerprinted",
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "completed_field": "wp6_1_model_asset_audit_complete",
+      "failed_checks": [],
+      "label": "模型资产审计",
+      "ok": true,
+      "release_ready": false,
+      "report": {
+        "bytes": 95638,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+        "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+      },
+      "stage": "WP6.1",
+      "status": "wp6_1_model_asset_audit_complete",
+      "summary": {
+        "capability_count": 22,
+        "content_fingerprint_count": 11,
+        "content_hash_performed": true,
+        "declared_sha256_count": 9,
+        "declared_sha256_match_count": 9,
+        "declared_sha256_mismatch_count": 0,
+        "directory_asset_count": 2,
+        "existing_manifest_asset_count": 11,
+        "first_declared_path_missing_count": 4,
+        "license_verified_count": 0,
+        "manifest_asset_count": 13,
+        "missing_manifest_asset_count": 2,
+        "missing_manifest_asset_ids": [
+          "rag-qwen3-embedding-0-6b",
+          "rag-bge-reranker-v2-m3"
+        ],
+        "model_files_modified": false,
+        "not_bundled_asset_count": 2,
+        "release_eligible_asset_count": 0,
+        "resolved_outside_project_count": 7,
+        "runtime_cached_weight_asset_count": 3,
+        "runtime_cached_weight_fingerprint_count": 3,
+        "single_file_asset_count": 9,
+        "symlink_asset_count": 7
+      }
+    },
+    {
+      "checks": [
+        {
+          "name": "all_base_runtime_imports_declared",
+          "passed": false
+        },
+        {
+          "name": "all_declared_runtime_imports_installed",
+          "passed": true
+        },
+        {
+          "name": "base_runtime_imports_scanned",
+          "passed": true
+        },
+        {
+          "name": "declared_requirements_satisfied",
+          "passed": true
+        },
+        {
+          "name": "dependency_lock_present",
+          "passed": false
+        },
+        {
+          "name": "exact_environment_reproducible",
+          "passed": false
+        },
+        {
+          "name": "model_files_modified",
+          "passed": false
+        },
+        {
+          "name": "monitored_inputs_unchanged",
+          "passed": true
+        },
+        {
+          "name": "project_local_environment_present",
+          "passed": false
+        },
+        {
+          "name": "python_environment_captured",
+          "passed": true
+        },
+        {
+          "name": "requirements_files_present",
+          "passed": true
+        },
+        {
+          "name": "requirements_parsed",
+          "passed": true
+        },
+        {
+          "name": "runtime_components_audited",
+          "passed": true
+        },
+        {
+          "name": "torch_cuda_environment_captured",
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "completed_field": "wp6_2_runtime_dependency_audit_complete",
+      "failed_checks": [],
+      "label": "运行时依赖审计",
+      "ok": true,
+      "release_ready": false,
+      "report": {
+        "bytes": 7627,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_2_runtime_dependency_audit.json",
+        "sha256": "57c58f403d67a7dac963c1883181515038703c8d4fd206ad7765c2650dc4a38d"
+      },
+      "stage": "WP6.2",
+      "status": "wp6_2_runtime_dependency_audit_complete_reproducibility_blocked",
+      "summary": {}
+    },
+    {
+      "checks": [
+        {
+          "name": "all_profiles_blocked",
+          "passed": true
+        },
+        {
+          "name": "external_symlink_assets_accounted",
+          "passed": true
+        },
+        {
+          "name": "fallback_path_assets_accounted",
+          "passed": true
+        },
+        {
+          "name": "inputs_unchanged",
+          "passed": true
+        },
+        {
+          "name": "license_status_not_overstated",
+          "passed": true
+        },
+        {
+          "name": "manifest_digest_matches_wp6_inventory",
+          "passed": true
+        },
+        {
+          "name": "missing_assets_accounted",
+          "passed": true
+        },
+        {
+          "name": "model_file_state_unchanged",
+          "passed": true
+        },
+        {
+          "name": "not_bundled_assets_accounted",
+          "passed": true
+        },
+        {
+          "name": "release_ready_remains_false",
+          "passed": true
+        },
+        {
+          "name": "runtime_cache_assets_accounted",
+          "passed": true
+        },
+        {
+          "name": "wp6_inputs_complete",
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "completed_field": "wp6_3_plan_complete",
+      "failed_checks": [],
+      "label": "模型资产治理",
+      "ok": true,
+      "release_ready": false,
+      "report": {
+        "bytes": 2486,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_acceptance.json",
+        "sha256": "e5aa7ebe6a098db0dbe3eb25dafa0b305a335bf50be5a808aa8c0dd7a9c3b443"
+      },
+      "stage": "WP6.3",
+      "status": "wp6_3_governance_plan_complete_release_blocked",
+      "summary": {
+        "blocked_profile_count": 5,
+        "external_symlink_asset_count": 7,
+        "fallback_path_asset_count": 2,
+        "license_review_subject_count": 18,
+        "license_verified_count": 0,
+        "manifest_asset_count": 13,
+        "missing_asset_count": 2,
+        "not_bundled_asset_count": 2,
+        "profile_count": 5,
+        "release_eligible_subject_count": 0,
+        "runtime_cache_asset_count": 3
+      }
+    },
+    {
+      "checks": [
+        {
+          "name": "agent_cuda_environment_runtime_closure_matches_lock",
+          "passed": false
+        },
+        {
+          "name": "all_existing_python_versions_match_target",
+          "passed": true
+        },
+        {
+          "name": "bootstrap_plan_verified",
+          "passed": true
+        },
+        {
+          "name": "existing_environments_inventoried",
+          "passed": true
+        },
+        {
+          "name": "lockfiles_valid",
+          "passed": true
+        },
+        {
+          "name": "paddleocr_environment_runtime_closure_matches_lock",
+          "passed": true
+        },
+        {
+          "name": "plottracer_environment_runtime_closure_matches_lock",
+          "passed": true
+        },
+        {
+          "name": "runtime_asset_integrity_verified",
+          "passed": true
+        },
+        {
+          "name": "two_readonly_inventory_rounds_match",
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "completed_field": "audit_completed",
+      "failed_checks": [
+        "agent_cuda_environment_runtime_closure_matches_lock"
+      ],
+      "label": "运行环境可复现性最终审计",
+      "ok": false,
+      "release_ready": false,
+      "report": {
+        "bytes": 4505,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+        "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+      },
+      "stage": "WP6.4.5",
+      "status": "partially_verified",
+      "summary": {
+        "agent_cpu_existing_environment_available": false,
+        "bootstrap_audit_ok": true,
+        "critical_environment_difference_count": 1,
+        "existing_environment_count": 3,
+        "inventory_rounds_equal": true,
+        "lock_file_count": 4,
+        "lock_hash_count": 407,
+        "lock_package_count": 359,
+        "runtime_asset_integrity_ok": true,
+        "unresolved_environment_difference_count": 1
+      }
+    },
+    {
+      "checks": [
+        {
+          "name": "all_assets_have_required_fields",
+          "passed": true
+        },
+        {
+          "name": "all_model_assets_not_release_eligible",
+          "passed": true
+        },
+        {
+          "name": "all_profiles_blocked_or_excluded",
+          "passed": true
+        },
+        {
+          "name": "asset_ids_unique",
+          "passed": true
+        },
+        {
+          "name": "candidate_inventory_present",
+          "passed": true
+        },
+        {
+          "name": "component_fingerprints_verified",
+          "passed": true
+        },
+        {
+          "name": "data_access_levels_not_escalated",
+          "passed": true
+        },
+        {
+          "name": "data_source_matrix_present",
+          "passed": true
+        },
+        {
+          "name": "existing_assets_have_fingerprints",
+          "passed": true
+        },
+        {
+          "name": "historical_evidence_bound",
+          "passed": true
+        },
+        {
+          "name": "mandatory_blockers_preserved",
+          "passed": true
+        },
+        {
+          "name": "manifest_present",
+          "passed": true
+        },
+        {
+          "name": "missing_assets_marked_missing",
+          "passed": true
+        },
+        {
+          "name": "model_asset_count_is_18",
+          "passed": true
+        },
+        {
+          "name": "model_license_subject_count_matches",
+          "passed": true
+        },
+        {
+          "name": "release_manifest_not_created",
+          "passed": true
+        },
+        {
+          "name": "release_ready_remains_false",
+          "passed": true
+        },
+        {
+          "name": "wp6_4_5_acceptance_present",
+          "passed": true
+        }
+      ],
+      "completed": true,
+      "completed_field": "wp6_5_audit_complete",
+      "failed_checks": [],
+      "label": "发布资产治理与候选完整性审计",
+      "ok": true,
+      "release_ready": false,
+      "report": {
+        "bytes": 5553,
+        "exists": true,
+        "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_acceptance.json",
+        "sha256": "c1143445a98ee6e31182a9d6ad42d8d6ae81046a94007928d7f94c60ff2e856b"
+      },
+      "stage": "WP6.5",
+      "status": "blocked",
+      "summary": {
+        "asset_count": 108,
+        "asset_ids_unique": true,
+        "asset_type_counts": {
+          "data": 4,
+          "data_manifest": 6,
+          "dataset_control": 1,
+          "dependency_lock": 4,
+          "dependency_manifest": 6,
+          "documentation": 9,
+          "governance_manifest": 2,
+          "model": 18,
+          "rollback_reference": 1,
+          "runtime": 2,
+          "runtime_binary": 1,
+          "runtime_configuration": 6,
+          "runtime_patch": 1,
+          "runtime_script": 5,
+          "runtime_shared_library": 8,
+          "runtime_source": 2,
+          "runtime_weight": 3,
+          "service": 9,
+          "source_code": 5,
+          "source_snapshot": 1,
+          "verification_evidence": 14
+        },
+        "blocker_count": 18,
+        "clean_rebuild_verified": false,
+        "direct_model_count": 2,
+        "existing_asset_fingerprint_complete": true,
+        "existing_model_asset_count": 14,
+        "external_symlink_model_count": 7,
+        "fallback_model_count": 2,
+        "git_branch": "main",
+        "git_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+        "git_worktree_clean": false,
+        "gpu_integrity_reverified": false,
+        "license_approved_count": 0,
+        "license_subject_count": 29,
+        "mandatory_blocker_count": 7,
+        "missing_assets_marked_missing": true,
+        "missing_count": 4,
+        "missing_model_asset_count": 4,
+        "model_asset_count": 18,
+        "model_binding_count": 18,
+        "profile_admitted_count": 0,
+        "profile_blocked_count": 3,
+        "profile_excluded_count": 2,
+        "release_eligibility_counts": {
+          "missing": 4,
+          "partially_verified": 81,
+          "requires_authorization": 23
+        },
+        "release_eligible_count": 0,
+        "required_fields_complete": true,
+        "verified_fingerprint_count": 104,
+        "wp6_4_5_status": "partially_verified"
+      }
+    }
+  ],
+  "status": "wp6_6_closeout_complete_release_blocked",
+  "status_reason": "WP6.1–WP6.5 证据链、数量和阻断项内部一致；正式发布仍被既有门禁阻断。",
+  "step": "6.6",
+  "summary": {
+    "asset_count": 108,
+    "authoritative_input_count": 34,
+    "blocker_count": 18,
+    "clean_rebuild_verified": false,
+    "closeout_check_count": 24,
+    "core_agent_blocking_count": 2,
+    "existing_model_asset_count": 14,
+    "failed_check_count": 0,
+    "failed_reference_count": 0,
+    "formal_release_blocking_count": 16,
+    "gpu_integrity_reverified": false,
+    "license_approved_count": 0,
+    "license_subject_count": 29,
+    "mandatory_blocker_count": 7,
+    "missing_asset_count": 4,
+    "missing_model_asset_count": 4,
+    "model_asset_count": 18,
+    "model_license_subject_count": 18,
+    "profile_admitted_count": 0,
+    "profile_blocked_count": 3,
+    "profile_count": 5,
+    "profile_excluded_count": 2,
+    "reference_count": 40,
+    "release_manifest": false,
+    "release_ready": false,
+    "stage_count": 5,
+    "unique_reference_path_count": 25,
+    "verified_fingerprint_count": 104,
+    "verified_reference_count": 40,
+    "wp6_1_status": "wp6_1_model_asset_audit_complete",
+    "wp6_2_status": "wp6_2_runtime_dependency_audit_complete_reproducibility_blocked",
+    "wp6_3_status": "wp6_3_governance_plan_complete_release_blocked",
+    "wp6_4_5_status": "partially_verified",
+    "wp6_4_complete": false,
+    "wp6_5_status": "blocked",
+    "wp7_started": false
+  },
+  "transitions": [
+    {
+      "detail": "登记模型资产保持 13 项；WP6.3 许可审查扩展到 18 项，新增 2 项未随仓库提供的官方权重和 3 项 OCR 运行缓存。",
+      "evidence": {
+        "license_review_subject_count": 18,
+        "manifest_asset_count": 13,
+        "not_bundled_asset_count": 2,
+        "runtime_cache_asset_count": 3
+      },
+      "status": "consistent_scope_expansion",
+      "transition": "WP6.1 -> WP6.3"
+    },
+    {
+      "detail": "WP6.2 记录初始依赖尚无锁文件；WP6.4.5 随后固定 4 份锁文件。这是时间顺序上的后续证据，不视为口径冲突。",
+      "evidence": {
+        "wp6_2_dependency_reproducibility_ready": false,
+        "wp6_4_5_lock_file_count": 4,
+        "wp6_4_5_lock_hash_count": 407,
+        "wp6_4_5_lock_package_count": 359
+      },
+      "status": "consistent_later_lock_evidence",
+      "transition": "WP6.2 -> WP6.4.5"
+    },
+    {
+      "detail": "WP6.5 保留了 WP6.3 的 5 个 profile 与各自先前决定；其中 3 个继续阻断，2 个因缺失或范围外而明确排除，0 个准入。",
+      "evidence": {
+        "model_asset_count": 18,
+        "wp6_3_blocked_profile_count": 5,
+        "wp6_5_admitted_profile_count": 0,
+        "wp6_5_blocked_profile_count": 3,
+        "wp6_5_excluded_profile_count": 2
+      },
+      "status": "consistent_scope_refinement",
+      "transition": "WP6.3 -> WP6.5"
+    }
+  ],
+  "warnings": [
+    "本轮只核验既有审计制品与引用指纹，不重新计算模型权重或重新运行模型推理。",
+    "未执行干净环境重建、GPU 完整性复验、独立 Holdout 或真实回滚；WP6.4.5 的未关闭状态被原样保留。",
+    "旧 WP6.1–WP6.3 收口快照对后续文档索引的摘要已发生历史漂移；旧快照不参与当前结论。"
+  ],
+  "wp6_6_closeout_complete": true,
+  "wp7_started": false
+}

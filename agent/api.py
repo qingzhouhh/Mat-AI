@@ -18,12 +18,12 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.responses import Response, StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 import httpx2
 from mcp import ClientSession
@@ -46,6 +46,7 @@ from agent.job_store import (
     create_job,
     error_counts,
     get_job,
+    get_job_readonly,
     get_job_policy,
     get_stale_after_seconds,
     get_total_deadline_seconds,
@@ -55,6 +56,19 @@ from agent.job_store import (
     request_cancel,
     stale_running_count,
 )
+from agent.memory.contracts import (
+    MemoryNotFoundError,
+    MemoryServiceError,
+    MemoryValidationError,
+)
+from agent.memory.runtime import (
+    MemoryRuntimeConfigError,
+    decide_runtime_memory_candidate,
+    list_runtime_memory_review_queue,
+    memory_runtime_status,
+    recall_runtime_memory_preview,
+    submit_runtime_memory_candidate,
+)
 from agent.security import (
     Identity,
     RateLimitExceeded,
@@ -62,16 +76,33 @@ from agent.security import (
     authenticate,
 )
 from agent.request_router import route_batch, route_request
-from agent.review_store import decide_review, get_review, list_reviews
-from agent.review_revision import ReviewRevisionError, materialize_review_corrections
+from agent.review_store import (
+    REVIEW_DB_PATH,
+    decide_review,
+    get_review,
+    get_review_readonly,
+    list_reviews,
+    list_reviews_readonly,
+)
+from agent.review_revision import (
+    ReviewRevisionError,
+    list_review_revisions_readonly,
+    materialize_review_corrections,
+)
 from agent.runtime_contract import (
     boot_runtime_fingerprints,
     runtime_identity,
 )
-from agent.secret_safety import redact_text
+from agent.secret_safety import redact_text, sanitize_value
 from agent.service_queue import queue_summary
 from agent.tool_registry import build_runtime_registry
-from agent.trace_store import ToolTraceStore
+from agent.trace_store import ToolTraceStore, build_trace_chain, sanitize_trace_payload
+from agent.workbench import (
+    JobWorkbenchReader,
+    sanitize_review_record,
+    sanitize_review_revision,
+)
+from agent.sqlite_readonly import ReadOnlyDatabaseUnavailable
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -81,6 +112,9 @@ JOBS_DB = Path(
         str(ROOT / CONFIG["paths"]["jobs_db"]),
     )
 )
+WORKBENCH_ARTIFACT_ROOT = ROOT / CONFIG["paths"]["artifacts_dir"]
+WORKBENCH_REVIEW_DB = REVIEW_DB_PATH
+WORKBENCH_REVIEW_ROOT = ROOT
 MCP_REGISTRY = ROOT / "deploy" / "mcp_registry.json"
 TRACE_STORE = ToolTraceStore()
 
@@ -106,6 +140,8 @@ PUBLIC_PATHS = {
     "/assets/mat-ai-research-readiness.js",
     "/assets/mat-ai-access-bootstrap.js",
     "/assets/mat-ai-job-stream.js",
+    "/assets/mat-ai-workbench.js",
+    "/assets/mat-ai-workbench.css",
 }
 STATIC_HTML_HEADERS = {
     "Cache-Control": "no-cache, max-age=0, must-revalidate",
@@ -357,6 +393,11 @@ class ChatCreate(BaseModel):
     conversation: list[ChatTurn] = Field(default_factory=list, max_length=12)
     session_id: str = Field(default="chat-session", min_length=1, max_length=128)
     answer_mode: Literal["auto", "deterministic", "knowledge"] = "auto"
+    project_id: str | None = Field(
+        default=None,
+        max_length=128,
+        pattern=r"^[A-Za-z0-9._-]{1,128}$",
+    )
 
 
 class ChatBatchItem(BaseModel):
@@ -368,6 +409,11 @@ class ChatBatchCreate(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     items: list[ChatBatchItem] = Field(min_length=1, max_length=20)
     session_id: str = Field(default="chat-session", min_length=1, max_length=128)
+    project_id: str | None = Field(
+        default=None,
+        max_length=128,
+        pattern=r"^[A-Za-z0-9._-]{1,128}$",
+    )
     answer_mode: Literal[
         "auto", "deterministic", "knowledge"
     ] = "deterministic"
@@ -410,6 +456,73 @@ class ReviewDecisionRequest(BaseModel):
     corrections: dict[str, Any] = Field(default_factory=dict)
 
 
+_MEMORY_IDENTIFIER_PATTERN = r"^[A-Za-z0-9._:@-]{1,128}$"
+_MEMORY_STATE_CONFLICT_CODES = frozenset({
+    "conflict_resolution_required",
+    "invalid_status_transition",
+    "source_required",
+})
+
+
+class MemorySourceCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_type: Literal[
+        "user_confirmed",
+        "job",
+        "trace",
+        "artifact",
+        "eln",
+        "literature",
+        "materials_database",
+        "tool_result",
+        "manual",
+    ]
+    source_id: str = Field(min_length=1, max_length=256)
+    locator: str | None = Field(default=None, max_length=512)
+    sha256: str | None = Field(default=None, max_length=64)
+
+
+class MemoryCandidateCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    memory_type: Literal["episodic", "semantic", "procedural"]
+    content: str = Field(min_length=1, max_length=12000)
+    scope: Literal["user", "project", "session"] = "project"
+    project_id: str | None = Field(
+        default=None,
+        max_length=128,
+        pattern=_MEMORY_IDENTIFIER_PATTERN,
+    )
+    session_id: str | None = Field(
+        default=None,
+        max_length=128,
+        pattern=_MEMORY_IDENTIFIER_PATTERN,
+    )
+    subject: str = Field(default="", max_length=512)
+    predicate: str = Field(default="", max_length=256)
+    object: Any = ""
+    sources: list[MemorySourceCreate] = Field(
+        default_factory=list,
+        max_length=64,
+    )
+    admission_basis: str | None = Field(default=None, max_length=128)
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    valid_from: str | None = Field(default=None, max_length=64)
+    valid_to: str | None = Field(default=None, max_length=64)
+    sensitivity: Literal[
+        "public", "user_private", "project_private", "restricted"
+    ] = "project_private"
+
+
+class MemoryDecisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    decision: Literal["accepted", "rejected", "contested"]
+    reason: str = Field(min_length=1, max_length=1000)
+    admission_basis: str | None = Field(default=None, max_length=128)
+
+
 class ToolRunCreate(BaseModel):
     tool_name: str = Field(min_length=1, max_length=128)
     arguments: dict[str, Any] = Field(default_factory=dict)
@@ -425,6 +538,61 @@ def _identity(request: Request) -> Identity:
     if identity is None:
         raise HTTPException(401, "authentication_required")
     return identity
+
+
+def _memory_error_response(
+    request: Request,
+    exc: Exception,
+) -> JSONResponse:
+    """Map Memory failures to a path-free, stable HTTP error contract."""
+
+    if isinstance(exc, MemoryRuntimeConfigError):
+        status_code = 409 if exc.code == "memory_disabled" else 503
+        return _error_response(
+            request,
+            status_code=status_code,
+            detail=exc.code,
+            error_code=exc.code,
+            retryable=False,
+        )
+    if isinstance(exc, MemoryNotFoundError):
+        return _error_response(
+            request,
+            status_code=404,
+            detail="memory_not_found",
+            error_code="memory_not_found",
+            retryable=False,
+        )
+    if isinstance(exc, MemoryValidationError):
+        status_code = 409 if exc.code in _MEMORY_STATE_CONFLICT_CODES else 400
+        return _error_response(
+            request,
+            status_code=status_code,
+            detail=exc.detail,
+            error_code=exc.code,
+            retryable=False,
+        )
+    if isinstance(exc, MemoryServiceError):
+        code = str(exc.code or "memory_error")
+        if not code.startswith("memory_"):
+            code = f"memory_{code}"
+        return _error_response(
+            request,
+            status_code=503,
+            detail=code,
+            error_code=code,
+            retryable=False,
+        )
+    if isinstance(exc, (OSError, sqlite3.Error)):
+        return _error_response(
+            request,
+            status_code=503,
+            detail="memory_unavailable",
+            error_code="memory_unavailable",
+            retryable=True,
+            retry_after=1,
+        )
+    raise exc
 
 
 def _owned_job(
@@ -556,7 +724,13 @@ def _worker_command_matches(name: str, command: str) -> bool:
 
 
 def _managed_process_alive(name: str) -> bool:
-    pid_file = ROOT / "data/runtime/pids" / f"{name}.pid"
+    pid_dir = Path(
+        os.environ.get(
+            "MATERIAL_AGENT_PID_DIR",
+            str(ROOT / "data" / "runtime" / "pids"),
+        )
+    ).expanduser()
+    pid_file = pid_dir / f"{name}.pid"
     try:
         pid = int(pid_file.read_text().strip())
         os.kill(pid, 0)
@@ -574,13 +748,34 @@ def _managed_process_alive(name: str) -> bool:
             ).decode("utf-8", errors="ignore")
         except (FileNotFoundError, PermissionError, ProcessLookupError):
             continue
+        try:
+            process_root = (process / "cwd").resolve()
+        except (FileNotFoundError, PermissionError, ProcessLookupError, OSError):
+            continue
+        if process_root != ROOT and ROOT not in process_root.parents:
+            continue
         if _worker_command_matches(name, command):
             return True
     return False
 
 
+def _runtime_service_port(server: dict[str, Any]) -> int:
+    """Apply an isolated port binding without rewriting the release file."""
+    raw = os.environ.get("MATERIAL_AGENT_MCP_PORTS_JSON", "").strip()
+    if raw:
+        try:
+            mapping = json.loads(raw)
+        except json.JSONDecodeError:
+            mapping = {}
+        name = str(server.get("name") or "")
+        configured = mapping.get(name) if isinstance(mapping, dict) else None
+        if type(configured) is int and configured > 0:
+            return configured
+    return int(server["port"])
+
+
 async def _probe_mcp_http(server: dict[str, Any]) -> dict[str, Any]:
-    port = int(server["port"])
+    port = _runtime_service_port(server)
     path = str(server.get("http_path") or "/mcp")
     url = f"http://127.0.0.1:{port}{path}"
     headers = {}
@@ -642,12 +837,14 @@ async def _build_readiness_report() -> dict[str, Any]:
     )
     ocr_socket = resolve_runtime_path(
         ROOT,
-        matcurvs.get("paddle_ocr_service_socket")
+        os.environ.get("MATERIAL_AGENT_OCR_SOCKET")
+        or matcurvs.get("paddle_ocr_service_socket")
         or "data/runtime/ocr-paddle.sock",
     )
     plottracer_socket = resolve_runtime_path(
         ROOT,
-        matcurvs.get("plottracer_service_socket")
+        os.environ.get("MATERIAL_AGENT_PLOTTRACER_SOCKET")
+        or matcurvs.get("plottracer_service_socket")
         or "data/runtime/plottracer.sock",
     )
     gpu_report_path = resolve_runtime_path(
@@ -1021,12 +1218,31 @@ def mat_ai_job_stream() -> FileResponse:
     )
 
 
+@app.get("/assets/mat-ai-workbench.js", include_in_schema=False)
+def mat_ai_workbench_js() -> FileResponse:
+    return FileResponse(
+        ROOT / "web" / "assets" / "mat-ai-workbench.js",
+        media_type="application/javascript",
+        headers=STATIC_ASSET_HEADERS,
+    )
+
+
+@app.get("/assets/mat-ai-workbench.css", include_in_schema=False)
+def mat_ai_workbench_css() -> FileResponse:
+    return FileResponse(
+        ROOT / "web" / "assets" / "mat-ai-workbench.css",
+        media_type="text/css",
+        headers=STATIC_ASSET_HEADERS,
+    )
+
+
 @app.get("/metrics")
 def metrics() -> dict[str, Any]:
     from agent.retention import policy_from_environment
 
     store = LocalArtifactStore()
     reviews = list_reviews(limit=1)
+    model_summary = getattr(TRACE_STORE, "model_summary", None)
     return {
         "jobs": job_counts(db_path=JOBS_DB),
         "error_classes": error_counts(db_path=JOBS_DB),
@@ -1040,6 +1256,11 @@ def metrics() -> dict[str, Any]:
             },
         },
         "tool_invocations_24h": TRACE_STORE.summary(since_hours=24.0),
+        "model_invocations_24h": (
+            model_summary(since_hours=24.0)
+            if callable(model_summary)
+            else None
+        ),
         "service_queues_24h": queue_summary(since_hours=24.0),
         "retention": policy_from_environment(),
     }
@@ -1051,6 +1272,12 @@ def metrics_prometheus(request: Request) -> Response:
     identity = _identity(request)
     user_id = None if identity.role in {"admin", "local"} else identity.user_id
     trace_summary = TRACE_STORE.summary(since_hours=24.0, user_id=user_id)
+    model_summary_fn = getattr(TRACE_STORE, "model_summary", None)
+    model_summary = (
+        model_summary_fn(since_hours=24.0)
+        if user_id is None and callable(model_summary_fn)
+        else {}
+    )
     queues = queue_summary(since_hours=24.0)
     store = LocalArtifactStore()
     reviews = list_reviews(user_id=user_id, limit=1)
@@ -1105,6 +1332,22 @@ def metrics_prometheus(request: Request) -> Response:
         lines.append(
             f'mat_ai_service_queue_timeout_rate{{service="{safe_service}"}} {item.get("queue_timeout_rate", 0.0)}'
         )
+    if model_summary.get("inference_calls"):
+        for quantile, key in (("0.5", "latency_ms_p50"), ("0.95", "latency_ms_p95")):
+            value = model_summary.get(key)
+            if value is not None:
+                lines.append(
+                    f'mat_ai_model_inference_duration_ms{{quantile="{quantile}"}} {value}'
+                )
+        for metric, key in (
+            ("cache_hit_rate", "cache_hit_rate"),
+            ("fallback_rate", "fallback_rate"),
+            ("error_rate", "error_rate"),
+            ("review_rate", "review_rate"),
+        ):
+            value = model_summary.get(key)
+            if value is not None:
+                lines.append(f"mat_ai_model_{metric} {value}")
     return Response("\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
 
 
@@ -1153,21 +1396,74 @@ async def mcp_registry(request: Request) -> dict[str, Any]:
     return await build_runtime_registry(MCP_REGISTRY)
 
 
-@app.get("/v1/traces/{trace_id}")
-def tool_trace(request: Request, trace_id: str) -> dict[str, Any]:
+@app.get("/v1/traces/{trace_id}", response_model=None)
+def tool_trace(request: Request, trace_id: str) -> dict[str, Any] | JSONResponse:
     identity = _identity(request)
     owner = (
         None
         if identity.role in {"admin", "local"}
         else identity.user_id
     )
-    invocations = TRACE_STORE.get_trace(trace_id, user_id=owner)
-    if not invocations:
+    try:
+        table_getter = getattr(TRACE_STORE, "readonly_tables", None)
+        tables = table_getter() if callable(table_getter) else None
+
+        invocations: list[dict[str, Any]] = []
+        if tables is None or "tool_invocations" in tables:
+            read_getter = getattr(TRACE_STORE, "get_trace_readonly", None)
+            if callable(read_getter):
+                invocations = read_getter(trace_id, user_id=owner)
+            else:
+                invocations = TRACE_STORE.get_trace(trace_id, user_id=owner)
+
+        model_trace = None
+        if tables is None or "model_invocations" in tables:
+            read_model_getter = getattr(
+                TRACE_STORE,
+                "get_model_trace_readonly",
+                None,
+            )
+            if callable(read_model_getter):
+                model_trace = read_model_getter(trace_id, user_id=owner)
+            elif identity.role in {"admin", "local"}:
+                model_getter = getattr(TRACE_STORE, "get_model_trace", None)
+                if callable(model_getter):
+                    model_trace = model_getter(trace_id)
+    except (ReadOnlyDatabaseUnavailable, sqlite3.Error):
+        return _error_response(
+            request,
+            status_code=503,
+            detail="trace_store_unavailable",
+            error_code="trace_store_unavailable",
+            retryable=True,
+            retry_after=1,
+        )
+
+    if not invocations and model_trace is None:
         raise HTTPException(404, "trace_not_found")
-    return {
+
+    truncated = len(invocations) > 500
+    safe_invocations = sanitize_trace_payload(
+        invocations[:500],
+        max_items=500,
+        text_limit=500,
+    )
+    if not isinstance(safe_invocations, list):
+        safe_invocations = []
+    payload = {
         "trace_id": trace_id,
-        "invocations": invocations,
+        "invocations": safe_invocations,
+        "chain": build_trace_chain(safe_invocations),
+        "invocations_truncated": truncated,
     }
+    if model_trace is not None:
+        payload["model_trace"] = sanitize_trace_payload(
+            model_trace,
+            max_depth=6,
+            max_items=80,
+            text_limit=500,
+        )
+    return payload
 
 
 @app.post("/v1/jobs")
@@ -1307,18 +1603,21 @@ def submit_chat(
     )
     if route.get("route") == "attachment_required":
         raise HTTPException(400, "attachment_required")
+    chat_input = {
+        "message": payload.message,
+        "attachment_path": payload.attachment_path,
+        "answer_mode": payload.answer_mode,
+        "route_hint": route,
+        "conversation": [
+            turn.model_dump() for turn in payload.conversation
+        ],
+    }
+    if payload.project_id:
+        chat_input["project_id"] = payload.project_id
     job_payload = JobCreate(
         operation="agent.chat",
         workflow_id=f"chat_{uuid.uuid4().hex[:12]}",
-        input={
-            "message": payload.message,
-            "attachment_path": payload.attachment_path,
-            "answer_mode": payload.answer_mode,
-            "route_hint": route,
-            "conversation": [
-                turn.model_dump() for turn in payload.conversation
-            ],
-        },
+        input=chat_input,
     )
     return _submit_job_internal(
         request,
@@ -1343,16 +1642,19 @@ def submit_chat_batch(
     session_id = x_session_id or payload.session_id
     items = [item.model_dump() for item in payload.items]
     route = route_batch(items, payload.answer_mode, payload.message)
+    batch_input = {
+        "message": payload.message,
+        "items": items,
+        "answer_mode": payload.answer_mode,
+        "resume_from_job_id": payload.resume_from_job_id,
+        "route_hint": route,
+    }
+    if payload.project_id:
+        batch_input["project_id"] = payload.project_id
     job_payload = JobCreate(
         operation="agent.batch",
         workflow_id=f"batch_{uuid.uuid4().hex[:12]}",
-        input={
-            "message": payload.message,
-            "items": items,
-            "answer_mode": payload.answer_mode,
-            "resume_from_job_id": payload.resume_from_job_id,
-            "route_hint": route,
-        },
+        input=batch_input,
     )
     return _submit_job_internal(
         request,
@@ -1503,6 +1805,54 @@ def job_detail(
             db_path=JOBS_DB,
         ),
     }
+
+
+@app.get("/v1/jobs/{job_id}/workbench", response_model=None)
+def job_workbench(
+    request: Request,
+    job_id: str,
+    event_limit: int = Query(default=50, ge=1, le=200),
+    artifact_limit: int = Query(default=50, ge=1, le=100),
+    trace_limit: int = Query(default=20, ge=1, le=50),
+    review_limit: int = Query(default=50, ge=1, le=100),
+) -> dict[str, Any] | JSONResponse:
+    """Read-only aggregation of persisted evidence for one visible Job."""
+    identity = _identity(request)
+    try:
+        job = get_job_readonly(job_id, db_path=JOBS_DB)
+    except (ReadOnlyDatabaseUnavailable, sqlite3.Error):
+        return _error_response(
+            request,
+            status_code=503,
+            detail="job_store_unavailable",
+            error_code="job_store_unavailable",
+            retryable=True,
+            retry_after=1,
+        )
+    if job is None or (
+        identity.role != "admin"
+        and str(job.get("user_id")) != identity.user_id
+    ):
+        return _error_response(
+            request,
+            status_code=404,
+            detail="job_not_found",
+            error_code="job_not_found",
+            retryable=False,
+        )
+    return JobWorkbenchReader(
+        job_db_path=JOBS_DB,
+        artifact_root=WORKBENCH_ARTIFACT_ROOT,
+        trace_db_path=TRACE_STORE.db_path,
+        review_db_path=WORKBENCH_REVIEW_DB,
+        review_root=WORKBENCH_REVIEW_ROOT,
+    ).build(
+        job,
+        event_limit=event_limit,
+        artifact_limit=artifact_limit,
+        trace_limit=trace_limit,
+        review_limit=review_limit,
+    )
 
 
 @app.get("/v1/jobs/{job_id}/result")
@@ -1670,35 +2020,128 @@ def cancel_job(request: Request, job_id: str) -> dict[str, Any]:
         raise HTTPException(409, str(exc)) from exc
 
 
-@app.get("/v1/reviews")
+@app.get("/v1/reviews", response_model=None)
 def get_review_queue(
     request: Request,
     status: str | None = None,
     job_id: str | None = None,
     limit: int = 50,
     offset: int = 0,
-) -> dict[str, Any]:
+) -> dict[str, Any] | JSONResponse:
     identity = _identity(request)
     owner = None if identity.role == "admin" else identity.user_id
-    return list_reviews(
-        user_id=owner,
-        job_id=job_id,
-        status=status,
-        limit=limit,
-        offset=offset,
-    )
+    try:
+        listed = list_reviews_readonly(
+            user_id=owner,
+            job_id=job_id,
+            status=status,
+            limit=limit,
+            offset=offset,
+            db_path=WORKBENCH_REVIEW_DB,
+        )
+    except (ReadOnlyDatabaseUnavailable, sqlite3.Error):
+        return _error_response(
+            request,
+            status_code=503,
+            detail="review_store_unavailable",
+            error_code="review_store_unavailable",
+            retryable=True,
+            retry_after=1,
+        )
+    listed["items"] = [
+        sanitize_review_record(item)
+        for item in listed.get("items", [])
+        if isinstance(item, dict)
+    ]
+    return listed
 
 
-@app.get("/v1/reviews/{review_id}")
-def read_review(request: Request, review_id: str) -> dict[str, Any]:
+def _read_visible_review(
+    request: Request,
+    review_id: str,
+) -> tuple[dict[str, Any] | None, JSONResponse | None]:
     identity = _identity(request)
-    review = get_review(review_id)
+    try:
+        review = get_review_readonly(
+            review_id,
+            db_path=WORKBENCH_REVIEW_DB,
+        )
+    except (ReadOnlyDatabaseUnavailable, sqlite3.Error):
+        return None, _error_response(
+            request,
+            status_code=503,
+            detail="review_store_unavailable",
+            error_code="review_store_unavailable",
+            retryable=True,
+            retry_after=1,
+        )
     if review is None or (
         identity.role != "admin"
         and str(review.get("user_id")) != identity.user_id
     ):
         raise HTTPException(404, "review_not_found")
-    return {"review": review}
+    return review, None
+
+
+def _review_revisions(
+    review_id: str,
+) -> tuple[list[dict[str, Any]], int]:
+    revision_page = list_review_revisions_readonly(
+        review_id,
+        root=WORKBENCH_REVIEW_ROOT,
+    )
+    artifact_store = LocalArtifactStore(
+        WORKBENCH_ARTIFACT_ROOT,
+        create_root=False,
+    )
+    revisions = [
+        sanitize_review_revision(item, artifact_store=artifact_store)
+        for item in revision_page.get("items", [])
+        if isinstance(item, dict)
+    ]
+    return revisions, int(revision_page.get("corrupt") or 0)
+
+
+@app.get("/v1/reviews/{review_id}", response_model=None)
+def read_review(
+    request: Request,
+    review_id: str,
+) -> dict[str, Any] | JSONResponse:
+    review, error = _read_visible_review(request, review_id)
+    if error is not None:
+        return error
+    try:
+        revisions, corrupt = _review_revisions(review_id)
+    except ReviewRevisionError as exc:
+        raise HTTPException(400, f"{exc.code}: {exc.message}") from exc
+    return {
+        "review": sanitize_review_record(review),
+        "revisions": revisions,
+        "revision_scan": {
+            "status": "partial" if corrupt else "ok",
+            "corrupt": corrupt,
+        },
+    }
+
+
+@app.get("/v1/reviews/{review_id}/revisions", response_model=None)
+def read_review_revisions(
+    request: Request,
+    review_id: str,
+) -> dict[str, Any] | JSONResponse:
+    _review, error = _read_visible_review(request, review_id)
+    if error is not None:
+        return error
+    try:
+        revisions, corrupt = _review_revisions(review_id)
+    except ReviewRevisionError as exc:
+        raise HTTPException(400, f"{exc.code}: {exc.message}") from exc
+    return {
+        "review_id": review_id,
+        "revisions": revisions,
+        "corrupt": corrupt,
+        "status": "partial" if corrupt else "ok",
+    }
 
 
 @app.post("/v1/reviews/{review_id}/decision")
@@ -1708,7 +2151,7 @@ def submit_review_decision(
     payload: ReviewDecisionRequest,
 ) -> dict[str, Any]:
     identity = _identity(request)
-    existing = get_review(review_id)
+    existing = get_review(review_id, db_path=WORKBENCH_REVIEW_DB)
     if existing is None or (
         identity.role != "admin"
         and str(existing.get("user_id")) != identity.user_id
@@ -1733,6 +2176,7 @@ def submit_review_decision(
                 existing,
                 payload.corrections,
                 reviewer=payload.reviewer or identity.user_id,
+                root=WORKBENCH_REVIEW_ROOT,
             )
         except ReviewRevisionError as exc:
             raise HTTPException(400, f"{exc.code}: {exc.message}") from exc
@@ -1744,6 +2188,7 @@ def submit_review_decision(
         corrections=payload.corrections,
         user_id=identity.user_id,
         is_admin=identity.role == "admin",
+        db_path=WORKBENCH_REVIEW_DB,
     )
     if review is None:
         raise HTTPException(404, "review_not_found")
@@ -1764,9 +2209,217 @@ def submit_review_decision(
             raise HTTPException(400, f"{exc.code}: {exc.message}") from exc
     return {
         "status": "ok",
-        "review": review,
-        "correction_revision": revision,
+        "review": sanitize_review_record(review),
+        "correction_revision": (
+            sanitize_review_revision(
+                revision,
+                artifact_store=LocalArtifactStore(
+                    WORKBENCH_ARTIFACT_ROOT,
+                    create_root=False,
+                ),
+            )
+            if isinstance(revision, dict)
+            else None
+        ),
     }
+
+
+@app.get("/v1/memory/status", response_model=None)
+def get_memory_status(request: Request) -> dict[str, Any]:
+    """Return opt-in Memory state and policy without exposing its DB path."""
+
+    _identity(request)
+    return sanitize_value(memory_runtime_status(), max_depth=6, max_items=100)
+
+
+@app.post("/v1/memory/candidates", response_model=None)
+def submit_memory_candidate(
+    request: Request,
+    payload: MemoryCandidateCreate,
+) -> dict[str, Any] | JSONResponse:
+    """Submit an explicit Memory candidate; this never auto-admits it."""
+
+    identity = _identity(request)
+    try:
+        result = submit_runtime_memory_candidate(
+            user_id=identity.user_id,
+            memory_type=payload.memory_type,
+            content=payload.content,
+            sources=[source.model_dump() for source in payload.sources],
+            scope=payload.scope,
+            project_id=payload.project_id,
+            session_id=payload.session_id,
+            subject=payload.subject,
+            predicate=payload.predicate,
+            object=payload.object,
+            admission_basis=payload.admission_basis,
+            confidence=payload.confidence,
+            valid_from=payload.valid_from,
+            valid_to=payload.valid_to,
+            sensitivity=payload.sensitivity,
+        )
+    except (
+        MemoryRuntimeConfigError,
+        MemoryServiceError,
+        OSError,
+        sqlite3.Error,
+    ) as exc:
+        return _memory_error_response(request, exc)
+
+    memory = result.get("memory") if isinstance(result, dict) else None
+    memory_status = (
+        str(memory.get("status") or "candidate")
+        if isinstance(memory, dict)
+        else "candidate"
+    )
+    review_status = (
+        "pending_human_review"
+        if memory_status == "candidate"
+        else memory_status
+    )
+    return sanitize_value(
+        {
+            "schema_version": "mat-ai/memory-candidate-api/v1",
+            "created": bool(result.get("created")),
+            "merged_source_count": int(result.get("merged_source_count") or 0),
+            "review_status": review_status,
+            "review_store_linked": False,
+            "memory_is_evidence": False,
+            "requires_evidence_recheck": True,
+            "memory": memory,
+        },
+        max_depth=12,
+        max_items=500,
+    )
+
+
+@app.get("/v1/memory/review-queue", response_model=None)
+def get_memory_review_queue(
+    request: Request,
+    project_id: str | None = Query(
+        default=None,
+        max_length=128,
+        pattern=_MEMORY_IDENTIFIER_PATTERN,
+    ),
+    session_id: str | None = Query(
+        default=None,
+        max_length=128,
+        pattern=_MEMORY_IDENTIFIER_PATTERN,
+    ),
+    limit: int = Query(default=50, ge=1, le=200),
+) -> dict[str, Any] | JSONResponse:
+    """Return the current caller's Memory-side pending-review view."""
+
+    identity = _identity(request)
+    try:
+        queue = list_runtime_memory_review_queue(
+            user_id=identity.user_id,
+            project_id=project_id,
+            session_id=session_id,
+            limit=limit,
+        )
+    except (
+        MemoryRuntimeConfigError,
+        MemoryServiceError,
+        OSError,
+        sqlite3.Error,
+    ) as exc:
+        return _memory_error_response(request, exc)
+    return sanitize_value(queue, max_depth=12, max_items=500)
+
+
+@app.post("/v1/memory/candidates/{memory_id}/decision", response_model=None)
+def submit_memory_decision(
+    request: Request,
+    memory_id: str,
+    payload: MemoryDecisionRequest,
+) -> dict[str, Any] | JSONResponse:
+    """Apply an explicit Memory-side human review decision for the caller."""
+
+    identity = _identity(request)
+    if not payload.reason.strip():
+        return _error_response(
+            request,
+            status_code=400,
+            detail="reason_required",
+            error_code="missing_reason",
+            retryable=False,
+        )
+    try:
+        memory = decide_runtime_memory_candidate(
+            memory_id,
+            user_id=identity.user_id,
+            actor=identity.user_id,
+            decision=payload.decision,
+            reason=payload.reason,
+            admission_basis=payload.admission_basis,
+        )
+    except (
+        MemoryRuntimeConfigError,
+        MemoryServiceError,
+        OSError,
+        sqlite3.Error,
+    ) as exc:
+        return _memory_error_response(request, exc)
+    return sanitize_value(
+        {
+            "schema_version": "mat-ai/memory-decision-api/v1",
+            "actor": identity.user_id,
+            "review_store_linked": False,
+            "memory_is_evidence": False,
+            "requires_evidence_recheck": True,
+            "memory": memory,
+        },
+        max_depth=12,
+        max_items=500,
+    )
+
+
+@app.get("/v1/memory/recall", response_model=None)
+def preview_memory_recall(
+    request: Request,
+    query: str = Query(min_length=1, max_length=2000),
+    project_id: str | None = Query(
+        default=None,
+        max_length=128,
+        pattern=_MEMORY_IDENTIFIER_PATTERN,
+    ),
+    session_id: str | None = Query(
+        default=None,
+        max_length=128,
+        pattern=_MEMORY_IDENTIFIER_PATTERN,
+    ),
+    limit: int = Query(default=5, ge=1, le=50),
+    max_total_chars: int = Query(default=5000, ge=256, le=50000),
+) -> dict[str, Any] | JSONResponse:
+    """Preview the read-only Memory Context Pack for the authenticated caller."""
+
+    identity = _identity(request)
+    if not query.strip():
+        return _error_response(
+            request,
+            status_code=400,
+            detail="query_required",
+            error_code="invalid_query",
+            retryable=False,
+        )
+    try:
+        pack = recall_runtime_memory_preview(
+            query,
+            user_id=identity.user_id,
+            project_id=project_id,
+            session_id=session_id,
+            limit=limit,
+            max_total_chars=max_total_chars,
+        )
+    except (
+        MemoryRuntimeConfigError,
+        MemoryServiceError,
+        OSError,
+        sqlite3.Error,
+    ) as exc:
+        return _memory_error_response(request, exc)
+    return sanitize_value(pack, max_depth=12, max_items=500)
 
 
 @app.post("/v1/artifacts")
@@ -1981,13 +2634,18 @@ def artifacts(
     request: Request,
     x_user_id: str = Header(default="local-user"),
     artifact_type: str | None = None,
+    job_id: str | None = None,
     limit: int = 100,
 ) -> dict[str, Any]:
     identity = _identity(request)
+    # The list remains scoped to the authenticated caller, including admin and
+    # local identities.  Cross-user Job evidence is exposed through Workbench
+    # only after its Job ownership check.
     return {
-        "artifacts": LocalArtifactStore().list(
+        "artifacts": LocalArtifactStore(create_root=False).list(
             user_id=identity.user_id,
             artifact_type=artifact_type,
+            job_id=job_id,
             limit=limit,
         )
     }
@@ -1996,7 +2654,11 @@ def artifacts(
 @app.get("/v1/artifacts/{artifact_id}")
 def artifact_detail(request: Request, artifact_id: str) -> dict[str, Any]:
     identity = _identity(request)
-    artifact = LocalArtifactStore().get(artifact_id)
+    store = LocalArtifactStore(create_root=False)
+    try:
+        artifact = store.get(artifact_id)
+    except (OSError, ValueError, json.JSONDecodeError):
+        artifact = None
     if artifact is None or (
         identity.role != "admin"
         and (artifact.get("task") or {}).get("user_id") != identity.user_id
@@ -2008,14 +2670,18 @@ def artifact_detail(request: Request, artifact_id: str) -> dict[str, Any]:
 @app.get("/v1/artifacts/{artifact_id}/download")
 def artifact_download(request: Request, artifact_id: str) -> FileResponse:
     identity = _identity(request)
-    artifact = LocalArtifactStore().get(artifact_id)
+    store = LocalArtifactStore(create_root=False)
+    try:
+        artifact = store.get(artifact_id)
+    except (OSError, ValueError, json.JSONDecodeError):
+        artifact = None
     if artifact is None or (
         identity.role != "admin"
         and (artifact.get("task") or {}).get("user_id") != identity.user_id
     ):
         raise HTTPException(404, "artifact_not_found")
-    path = Path(str(artifact["path"]))
-    if not path.is_file():
+    path = store.resolve_blob(artifact)
+    if path is None:
         raise HTTPException(404, "artifact_file_not_found")
     return FileResponse(path, filename=path.name)
 

@@ -1,0 +1,138 @@
+{
+  "consistency": {
+    "accepted_records": 0,
+    "accuracy_reported": false,
+    "agreement_requires_independent_numeric_reference": true,
+    "checks": {},
+    "claim_ceiling": "consistency_or_heuristic_only_without_independent_reference",
+    "enforced_explicit_per_image_rights": true,
+    "historical_holdout_reused": false,
+    "layer": "real_world_consistency",
+    "rejected_records": [],
+    "schema_version": "mat-ai/wp9-consistency-evaluation/v1"
+  },
+  "external": {
+    "accuracy_claim_allowed": false,
+    "claim_ceiling": "agreement_only",
+    "forbidden_claims_not_reported": [
+      "human_gold_accuracy",
+      "image_mask_accuracy",
+      "legend_binding_accuracy_from_csv",
+      "pixel_instance_accuracy",
+      "production_ready_accuracy",
+      "real_paper_generalization"
+    ],
+    "historical_holdout_reused": false,
+    "jarvis_property_agreement": {
+      "evaluated_records": 0,
+      "fields": {
+        "density": {
+          "evaluated": 0,
+          "mae": null,
+          "missing": 24,
+          "rmse": null
+        },
+        "formation_energy_peratom": {
+          "evaluated": 0,
+          "mae": null,
+          "missing": 24,
+          "rmse": null
+        },
+        "optb88vdw_bandgap": {
+          "evaluated": 0,
+          "mae": null,
+          "missing": 24,
+          "rmse": null
+        }
+      }
+    },
+    "layer": "external_reference",
+    "prediction_status_counts": {
+      "missing": 48
+    },
+    "reference_records": 48,
+    "schema_version": "mat-ai/wp9-external-evaluation/v1",
+    "starrydata2_numeric_agreement": {
+      "answered_record_count": 0,
+      "denominator_truth_points": 1131,
+      "evaluated_points": 0,
+      "missing_points": 1131,
+      "missing_reference_rate": 1.0,
+      "out_of_domain_rate": null,
+      "out_of_domain_records": 0,
+      "p95_abs_error": null,
+      "pointwise_mae": null,
+      "pointwise_rmse": null,
+      "reference_record_count": 24
+    }
+  },
+  "note": "No model predictions were supplied; null metrics are intentional.",
+  "synthetic": {
+    "benchmark_samples": 45,
+    "claim_ceiling": "accuracy_within_generated_domain",
+    "curve_count": {
+      "abstained": 0,
+      "abstention_rate": 0.0,
+      "answered": 0,
+      "answered_exact_k_rate": null,
+      "coverage": 0.0,
+      "denominator_total": 45,
+      "errors": 0,
+      "exact_k_rate": null,
+      "mean_abs_error": null,
+      "missing_prediction_rate": 1.0,
+      "missing_predictions": 45,
+      "overcount_rate": null,
+      "rule": "missing, abstain and error are distinct and are never counted as correct",
+      "undercount_rate": null
+    },
+    "forbidden_claims_not_reported": [
+      "human_gold_accuracy",
+      "real_paper_generalization",
+      "production_ready_accuracy"
+    ],
+    "historical_holdout_reused": false,
+    "instance_masks": {
+      "mask_abstained": 0,
+      "mask_denominator_total": 154,
+      "mask_evaluated": 0,
+      "mask_missing": 154,
+      "mean_matched_iou": null,
+      "pixel_iou_rule": "missing or abstained masks are excluded from IoU numerator and reported separately"
+    },
+    "layer": "synthetic_ground_truth",
+    "legend_binding": {
+      "abstained": 0,
+      "answered_exact_rate": null,
+      "binding_accuracy": null,
+      "correct": 0,
+      "denominator_total": 150,
+      "missing": 150,
+      "wrong": 0
+    },
+    "missing_prediction_policy": "null_when_no_answered_predictions_and_never_counted_as_correct",
+    "numeric_recovery": {
+      "curves_evaluated": 0,
+      "curves_missing": 154,
+      "evaluated_points": 0,
+      "missing_point_rate": 1.0,
+      "normalized_coordinate_error": null,
+      "p95_error": null,
+      "pointwise_mae": null,
+      "truth_points": 11707
+    },
+    "panel_detection": {
+      "evaluated_samples": 0,
+      "f1": null,
+      "false_negative": 0,
+      "false_positive": 0,
+      "mean_matched_iou": null,
+      "missing_samples": 45,
+      "precision": null,
+      "recall": null,
+      "true_positive": 0
+    },
+    "prediction_rows": 0,
+    "schema_version": "mat-ai/wp9-synthetic-evaluation/v1"
+  }
+}

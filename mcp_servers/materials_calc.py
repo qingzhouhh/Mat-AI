@@ -764,7 +764,8 @@ def _scale_bar_ocr_payload(
     try:
         config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
         socket_path = str(
-            (config.get("matcurvs") or {}).get(
+            os.environ.get("MATERIAL_AGENT_OCR_SOCKET")
+            or (config.get("matcurvs") or {}).get(
                 "paddle_ocr_service_socket"
             )
             or ""

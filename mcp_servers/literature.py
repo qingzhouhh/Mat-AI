@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import concurrent.futures
 import json
+import math
 import os
 import re
 import sys
@@ -34,6 +35,7 @@ sys.path.insert(0, str(ROOT))
 from agent.retriever import (  # noqa: E402
     load_index_cached,
     search as bm25_search,
+    tokenize as tokenize_query,
 )
 from agent.entity_grounding import (  # noqa: E402
     ground_results,
@@ -46,6 +48,9 @@ from agent.semantic_retrieval import (  # noqa: E402
     DenseIndex,
     Qwen3Embedder,
     hybrid_search,
+)
+from matcurvs_patch.runtime.model_bindings import (  # noqa: E402
+    bind_rag_runtime_models,
 )
 from agent.service_queue import (  # noqa: E402
     ServiceQueueTimeout,
@@ -103,6 +108,100 @@ def _load_config() -> dict[str, Any]:
 
 def _normalized_query(query: str) -> str:
     return re.sub(r"\s+", " ", str(query or "").strip().lower())
+
+
+def _query_support_terms(query: str) -> list[str]:
+    """Extract surface terms that can support an out-of-corpus decision."""
+    terms: list[str] = []
+    for term in tokenize_query(query):
+        if re.fullmatch(r"[\u4e00-\u9fff]+", term):
+            if len(term) < 2:
+                continue
+        elif not (term.isascii() and len(term) >= 2):
+            continue
+        if term not in terms:
+            terms.append(term)
+    return terms
+
+
+def _out_of_corpus_assessment(
+    query: str,
+    results: list[dict[str, Any]],
+    index: dict[str, Any],
+    retrieval_meta: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Flag conservative OOC cases using lexical coverage and reranker scores.
+
+    This is an uncalibrated fail-closed guard, not a relevance gold metric.
+    Dense/reranker scores alone are insufficient: a semantic neighbour can
+    receive a positive score for an unknown topic.  A query is flagged only
+    when distinctive query terms are mostly absent from the returned evidence
+    and the reranker (when it ran) also finds no meaningful support.
+    """
+    terms = _query_support_terms(query)
+    df = index.get("df")
+    chunks = index.get("chunks")
+    if not terms or not isinstance(df, dict) or not isinstance(chunks, list):
+        return None
+    document_count = len(chunks)
+    if document_count <= 0:
+        return None
+    haystack = "\n".join(
+        f"{item.get('title') or ''}\n{item.get('text') or ''}"
+        for item in results
+        if isinstance(item, dict)
+    ).lower()
+    matched_terms = [term for term in terms if term in haystack]
+
+    def _idf(term: str) -> float:
+        frequency = max(0, min(int(df.get(term) or 0), document_count))
+        return math.log(
+            1.0
+            + (document_count - frequency + 0.5)
+            / (frequency + 0.5)
+        )
+
+    total_weight = sum(_idf(term) for term in terms)
+    matched_weight = sum(_idf(term) for term in matched_terms)
+    weighted_coverage = (
+        matched_weight / total_weight if total_weight > 0 else 0.0
+    )
+    rerank_scores: list[float] = []
+    for item in results:
+        try:
+            score = float(item.get("rerank_score"))
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(score):
+            rerank_scores.append(score)
+    top_rerank = max(rerank_scores) if rerank_scores else None
+    lexical_low = weighted_coverage < 0.20
+    rerank_low = top_rerank is not None and top_rerank < 0.05
+    no_reranker_low = (
+        top_rerank is None
+        and len(terms) >= 2
+        and lexical_low
+    )
+    flagged = bool(lexical_low and (rerank_low or no_reranker_low))
+    return {
+        "schema_version": "literature-ooc-assessment/v1",
+        "status": "uncalibrated_fail_closed_heuristic",
+        "out_of_corpus": flagged,
+        "support_term_count": len(terms),
+        "matched_terms": matched_terms[:32],
+        "binary_lexical_coverage": round(
+            len(matched_terms) / len(terms), 4
+        ),
+        "weighted_lexical_coverage": round(weighted_coverage, 4),
+        "top_rerank_score": (
+            round(top_rerank, 6) if top_rerank is not None else None
+        ),
+        "thresholds": {
+            "minimum_weighted_lexical_coverage": 0.20,
+            "minimum_top_rerank_score": 0.05,
+        },
+        "retrieval_mode": retrieval_meta.get("retrieval_mode"),
+    }
 
 
 def _search_cache_key(
@@ -327,12 +426,27 @@ def _semantic_components(
     embedder = None
     reranker = None
     reasons: list[str] = []
+    try:
+        bindings = bind_rag_runtime_models(ROOT, cfg)
+    except Exception:
+        bindings = {}
     if requested_dense:
         try:
             index_dir = ROOT / retrieval["semantic_index_dir"]
-            model_path = Path(retrieval["embedding_model"])
+            binding = bindings.get("embedding")
+            model_path = (
+                Path(binding.resolved_path)
+                if binding is not None and binding.ok
+                else Path(retrieval["embedding_model"])
+            )
             if not (index_dir / "metadata.json").is_file():
                 reasons.append("dense_index_missing")
+            elif binding is not None and not binding.ok:
+                reasons.append(
+                    "embedding_model_missing"
+                    if binding.status == "missing"
+                    else "embedding_model_binding_invalid"
+                )
             elif not model_path.is_dir():
                 reasons.append("embedding_model_missing")
             else:
@@ -349,8 +463,19 @@ def _semantic_components(
             )
     if requested_reranker:
         try:
-            model_path = Path(retrieval["reranker_model"])
-            if not model_path.is_dir():
+            binding = bindings.get("reranker")
+            model_path = (
+                Path(binding.resolved_path)
+                if binding is not None and binding.ok
+                else Path(retrieval["reranker_model"])
+            )
+            if binding is not None and not binding.ok:
+                reasons.append(
+                    "reranker_model_missing"
+                    if binding.status == "missing"
+                    else "reranker_model_binding_invalid"
+                )
+            elif not model_path.is_dir():
                 reasons.append("reranker_model_missing")
             else:
                 reranker = BGEReranker(model_path)
@@ -516,6 +641,26 @@ def search_literature(
     results = enrich_result_metadata(results)
     results, entity_grounding = ground_results(query, results)
     meta["entity_grounding"] = entity_grounding
+    out_of_corpus_reason: str | None = None
+    if entity_grounding.get("action") == "entity_not_in_local_corpus":
+        out_of_corpus_reason = "entity_not_in_local_corpus"
+    elif entity_grounding.get("action") == "no_named_entity" and results:
+        assessment = _out_of_corpus_assessment(
+            query,
+            results,
+            index,
+            meta,
+        )
+        if assessment is not None:
+            assessment["candidate_count"] = len(results)
+            assessment["returned_count"] = len(results)
+            meta["out_of_corpus_assessment"] = assessment
+            if assessment.get("out_of_corpus"):
+                out_of_corpus_reason = "low_lexical_and_reranker_support"
+                assessment["returned_count"] = 0
+                results = []
+    if out_of_corpus_reason:
+        meta["out_of_corpus_reason"] = out_of_corpus_reason
     response: dict[str, Any] = {
         "results": results,
         "meta": {
@@ -532,6 +677,11 @@ def search_literature(
         response["caveat"] = (
             f"本地静态文献库未收录实体“{missing or '未知实体'}”；"
             "已丢弃仅语义相近但未包含该实体的片段。"
+        )
+    elif out_of_corpus_reason == "low_lexical_and_reranker_support":
+        response["caveat"] = (
+            "本地静态文献库未发现足够的词面覆盖与重排支持；"
+            "已拒绝返回仅语义相近但无法支持该查询的片段。"
         )
     elif entity_grounding.get("action") == "partial_entity_match":
         missing = "、".join(entity_grounding.get("missing_entities") or [])
@@ -552,6 +702,13 @@ def search_literature(
             "fallback_used": True,
             "fallback_tool": meta.get("retrieval_mode", "bm25_only"),
             "fallback_reason": ",".join(reasons),
+        })
+    if out_of_corpus_reason:
+        response.update({
+            "status": "needs_review",
+            "outcome_class": "out_of_corpus",
+            "review_required": True,
+            "evidence_sufficiency": "out_of_corpus",
         })
     response["meta"]["retrieval_diagnostics"] = _retrieval_diagnostics(
         semantic_status,

@@ -1015,6 +1015,124 @@ def _write_panel_crops(
     return paths
 
 
+def _image_dimensions(image_path: str | Path) -> list[int] | None:
+    """Return ``[width, height]`` for a readable image without changing it."""
+
+    image = cv2.imread(str(image_path), cv2.IMREAD_UNCHANGED)
+    if image is None:
+        return None
+    height, width = image.shape[:2]
+    if width <= 0 or height <= 0:
+        return None
+    return [int(width), int(height)]
+
+
+def _panel_bbox_records(
+    boxes: list[tuple[int, int, int, int]] | None,
+    *,
+    image_size: list[int] | None,
+    figure_bbox: list[float] | None,
+    panel_routing: str | None,
+) -> list[dict[str, Any]]:
+    """Map pixel panel boxes to normalized and PDF-point coordinates.
+
+    The numeric confidence is a routing heuristic, not a calibrated accuracy
+    probability.  It records which deterministic/local geometry source
+    produced the panel split so downstream consumers can decide whether manual
+    review is required.
+    """
+
+    width = int((image_size or [0, 0])[0] or 0)
+    height = int((image_size or [0, 0])[1] or 0)
+    source = str(panel_routing or "unknown")
+    if source.startswith("axis_instance"):
+        confidence = 0.85
+        bbox_source = "axis_instance_graph"
+    elif source.startswith("axis_yolo"):
+        confidence = 0.80
+        bbox_source = "axis_yolo"
+    elif source == "whitespace":
+        confidence = 0.55
+        bbox_source = "whitespace_projection"
+    elif "failed" in source or "fallback" in source or "keep_figure" in source:
+        confidence = 0.25
+        bbox_source = "figure_fallback"
+    else:
+        confidence = 0.50
+        bbox_source = source
+    if source.endswith("_count_mismatch"):
+        confidence = min(confidence, 0.45)
+
+    figure_rect = None
+    if isinstance(figure_bbox, (list, tuple)) and len(figure_bbox) >= 4:
+        try:
+            figure_rect = [float(value) for value in figure_bbox[:4]]
+        except (TypeError, ValueError):
+            figure_rect = None
+
+    records: list[dict[str, Any]] = []
+    for box in boxes or []:
+        if not isinstance(box, (list, tuple)) or len(box) < 4:
+            records.append({
+                "bbox_pixel": None,
+                "bbox_normalized": None,
+                "bbox_pdf": None,
+                "bbox_source": bbox_source,
+                "bbox_confidence": confidence,
+                "bbox_confidence_kind": "routing_heuristic",
+            })
+            continue
+        try:
+            x0, y0, x1, y1 = [int(round(float(value))) for value in box[:4]]
+        except (TypeError, ValueError):
+            x0 = y0 = x1 = y1 = 0
+        x0, x1 = sorted((max(0, x0), min(width, x1))) if width else sorted((x0, x1))
+        y0, y1 = sorted((max(0, y0), min(height, y1))) if height else sorted((y0, y1))
+        normalized = None
+        if width > 0 and height > 0:
+            normalized = [
+                round(x0 / width, 6),
+                round(y0 / height, 6),
+                round(x1 / width, 6),
+                round(y1 / height, 6),
+            ]
+        pdf_bbox = None
+        if normalized and figure_rect:
+            fx0, fy0, fx1, fy1 = figure_rect
+            width_points = fx1 - fx0
+            height_points = fy1 - fy0
+            pdf_bbox = [
+                round(fx0 + normalized[0] * width_points, 4),
+                round(fy0 + normalized[1] * height_points, 4),
+                round(fx0 + normalized[2] * width_points, 4),
+                round(fy0 + normalized[3] * height_points, 4),
+            ]
+        records.append({
+            "bbox_pixel": [x0, y0, x1, y1] if width and height else list(box[:4]),
+            "bbox_normalized": normalized,
+            "bbox_pdf": pdf_bbox,
+            "bbox_source": bbox_source,
+            "bbox_confidence": confidence,
+            "bbox_confidence_kind": "routing_heuristic",
+        })
+    return records
+
+
+def _caption_binding_confidence(gap_points: float | None) -> float:
+    """Heuristic link strength for a same-page caption/figure association."""
+
+    if gap_points is None:
+        return 0.55
+    gap = max(0.0, float(gap_points))
+    if gap <= 40:
+        return 0.95
+    if gap <= 120:
+        return 0.85
+    if gap <= 320:
+        return 0.65
+    return 0.45
+
+
 def _split_compound_figure(
     image_path: str,
     output_dir: Path,
@@ -1075,6 +1193,7 @@ def _segment_figure_panels(
                 "axis_instance": axis_diagnostics,
                 "axis_yolo_box_count": len(yolo_boxes),
                 "whitespace_box_count": len(whitespace_boxes),
+                "selected_boxes_pixel": [list(box) for box in selected_boxes],
             })
         paths = _write_panel_crops(image_path, selected_boxes, output_dir)
         return paths, selected_source
@@ -1112,6 +1231,7 @@ def _segment_figure_panels(
             "axis_instance": axis_diagnostics,
             "axis_yolo_box_count": len(yolo_boxes),
             "whitespace_box_count": len(whitespace_boxes),
+            "selected_boxes_pixel": [list(box) for box in selected_boxes],
         })
     paths = _write_panel_crops(image_path, selected_boxes, output_dir)
     return paths, selected_source
@@ -1460,14 +1580,22 @@ def find_pdf_figures(
                         continue
                     if gap < best_gap and gap <= 320:
                         best_gap, bound_image = gap, image
+                caption_gap = best_gap if math.isfinite(best_gap) else None
 
                 figure_path: Path | None = None
                 source_kind = "raster"
                 embedded_image_path: str | None = None
+                image_bbox_pdf: list[float] | None = None
                 bbox: list[float] | None = bound_image.get("bbox") if bound_image else None
                 if bound_image and Path(bound_image["path"]).is_file():
                     embedded_image_path = bound_image["path"]
                     image_rect = pymupdf.Rect(bound_image["bbox"])
+                    image_bbox_pdf = [
+                        float(bound_image["bbox"][0]),
+                        float(bound_image["bbox"][1]),
+                        float(bound_image["bbox"][2]),
+                        float(bound_image["bbox"][3]),
+                    ]
                     # Scientific plots often keep tick labels and axis titles as
                     # PDF text outside the embedded raster. Render the page
                     # region around the image so OCR receives the complete axes.
@@ -1528,8 +1656,16 @@ def find_pdf_figures(
                             pixmap.save(str(figure_path))
                             source_kind = "vector_render"
                             bbox = [float(clip.x0), float(clip.y0), float(clip.x1), float(clip.y1)]
+                            if clip.y1 <= caption_rect.y0 + 4:
+                                caption_gap = max(0.0, float(caption_rect.y0 - clip.y1))
+                            else:
+                                caption_gap = max(0.0, float(clip.y0 - caption_rect.y1)) + 30.0
                 if figure_path is None:
                     continue
+
+                figure_id = f"p{actual_page}_f{label}"
+                render_bbox_pdf = list(bbox) if bbox else None
+                figure_image_size = _image_dimensions(figure_path)
 
                 caption_rejection = _non_chart_caption_reason(caption)
                 family_info = infer_chart_family_from_text(caption)
@@ -1560,6 +1696,20 @@ def find_pdf_figures(
                             "reason": "panel_segmentation_failed_keep_figure",
                             "error": type(exc).__name__,
                         }
+                selected_boxes = panel_segmentation.get("selected_boxes_pixel")
+                if not isinstance(selected_boxes, list):
+                    selected_boxes = []
+                if len(selected_boxes) != len(panel_paths):
+                    if len(panel_paths) == 1 and figure_image_size:
+                        selected_boxes = [[0, 0, figure_image_size[0], figure_image_size[1]]]
+                    else:
+                        selected_boxes = [None for _ in panel_paths]
+                panel_bboxes = _panel_bbox_records(
+                    selected_boxes,
+                    image_size=figure_image_size,
+                    figure_bbox=render_bbox_pdf,
+                    panel_routing=panel_routing,
+                )
                 panels = []
                 for panel_index, panel_path in enumerate(panel_paths, 1):
                     try:
@@ -1570,12 +1720,26 @@ def find_pdf_figures(
                             "degraded": True,
                             "reason": "panel_classification_failed",
                         }
+                    panel_geometry = (
+                        panel_bboxes[panel_index - 1]
+                        if panel_index - 1 < len(panel_bboxes)
+                        else {}
+                    )
                     panels.append(
                         {
-                            "panel_id": f"p{actual_page}_f{label}_{panel_index}",
+                            "panel_id": f"{figure_id}_{panel_index}",
                             "path": str(panel_path),
                             "page": actual_page,
+                            "figure_id": figure_id,
                             "figure_label": label,
+                            "bbox_pixel": panel_geometry.get("bbox_pixel"),
+                            "bbox_normalized": panel_geometry.get("bbox_normalized"),
+                            "bbox_pdf": panel_geometry.get("bbox_pdf"),
+                            "bbox_source": panel_geometry.get("bbox_source"),
+                            "bbox_confidence": panel_geometry.get("bbox_confidence"),
+                            "bbox_confidence_kind": panel_geometry.get(
+                                "bbox_confidence_kind"
+                            ),
                             "classification": classification,
                             "chart_family_hint": family_info.get("family"),
                             "chart_family_candidates": family_info.get("families"),
@@ -1583,14 +1747,38 @@ def find_pdf_figures(
                     )
                 figures.append(
                     {
-                        "figure_id": f"p{actual_page}_f{label}",
+                        "figure_id": figure_id,
                         "label": label,
                         "page": actual_page,
                         "caption": caption,
                         "path": str(figure_path),
                         "embedded_image_path": embedded_image_path,
                         "source_kind": source_kind,
+                        "page_width": float(pdf_page.rect.width),
                         "page_height": float(pdf_page.rect.height),
+                        "page_coordinate_system": "pdf_points_origin_top_left",
+                        "figure_image_size": figure_image_size,
+                        "render_bbox_pdf": render_bbox_pdf,
+                        "image_bbox_pdf": image_bbox_pdf,
+                        "caption_bbox_pdf": [
+                            float(caption_rect.x0),
+                            float(caption_rect.y0),
+                            float(caption_rect.x1),
+                            float(caption_rect.y1),
+                        ],
+                        "caption_association": {
+                            "method": (
+                                "same_page_nearest_raster_block"
+                                if bound_image is not None
+                                else "same_page_nearest_vector_region"
+                            ),
+                            "gap_points": (
+                                round(float(caption_gap), 3)
+                                if caption_gap is not None else None
+                            ),
+                            "confidence": _caption_binding_confidence(caption_gap),
+                            "confidence_kind": "same_page_geometry_heuristic",
+                        },
                         "panel_routing": panel_routing,
                         "panel_segmentation": panel_segmentation,
                         "expected_panel_count": expected_panels,
@@ -3006,11 +3194,22 @@ def process_pdf_chart_workflow(
             for item in ranking[:8]
         ],
         "selected_figure": {
+            "figure_id": selected.get("figure_id")
+            or f"p{selected.get('page')}_f{selected.get('label')}",
             "label": selected["label"],
             "page": selected["page"],
             "caption": selected["caption"],
             "path": selected["path"],
             "image_file": selected["path"],
+            "bbox": selected.get("bbox"),
+            "render_bbox_pdf": selected.get("render_bbox_pdf"),
+            "image_bbox_pdf": selected.get("image_bbox_pdf"),
+            "caption_bbox_pdf": selected.get("caption_bbox_pdf"),
+            "page_width": selected.get("page_width"),
+            "page_height": selected.get("page_height"),
+            "page_coordinate_system": selected.get("page_coordinate_system"),
+            "figure_image_size": selected.get("figure_image_size"),
+            "caption_association": selected.get("caption_association"),
             "chart_family": selected.get("chart_family"),
             "chart_families": _figure_family_keys(selected),
             "chart_family_confidence": selected.get(
@@ -3391,7 +3590,17 @@ def process_pdf_document_figures(
                 )
             panel_summaries.append({
                 "panel_id": panel_data.get("panel_id"),
+                "figure_id": figure.get("figure_id")
+                or f"p{figure.get('page')}_f{figure.get('label')}",
                 "panel_image_file": panel_data.get("path"),
+                "bbox_pixel": panel_data.get("bbox_pixel"),
+                "bbox_normalized": panel_data.get("bbox_normalized"),
+                "bbox_pdf": panel_data.get("bbox_pdf"),
+                "bbox_source": panel_data.get("bbox_source"),
+                "bbox_confidence": panel_data.get("bbox_confidence"),
+                "bbox_confidence_kind": panel_data.get(
+                    "bbox_confidence_kind"
+                ),
                 "overlay_file": panel.get("overlay_file"),
                 "source": panel.get("source"),
                 "status": panel_status,
@@ -3436,10 +3645,21 @@ def process_pdf_document_figures(
                 "excel_file": panel.get("excel_file"),
             })
         return index, {
+            "figure_id": figure.get("figure_id")
+            or f"p{figure.get('page')}_f{figure.get('label')}",
             "figure_label": figure["label"],
             "page": figure["page"],
             "caption": figure["caption"],
             "figure_image_file": figure.get("path"),
+            "bbox": figure.get("bbox"),
+            "render_bbox_pdf": figure.get("render_bbox_pdf"),
+            "image_bbox_pdf": figure.get("image_bbox_pdf"),
+            "caption_bbox_pdf": figure.get("caption_bbox_pdf"),
+            "page_width": figure.get("page_width"),
+            "page_height": figure.get("page_height"),
+            "page_coordinate_system": figure.get("page_coordinate_system"),
+            "figure_image_size": figure.get("figure_image_size"),
+            "caption_association": figure.get("caption_association"),
             "chart_family": figure.get("chart_family"),
             "chart_families": _figure_family_keys(figure),
             "expected_panel_count": figure.get("expected_panel_count"),

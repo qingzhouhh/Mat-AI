@@ -1,0 +1,54 @@
+{
+  "schema_version": "mat-ai/curve-count-training-config/v1",
+  "model_id": "curve-count-ridge-governed-v1",
+  "description": "Governed Auto-K Ridge regressor over deterministic plot/legend/trace signals.",
+  "dataset": {
+    "dataset_id": "matcurvs_l1",
+    "dataset_version": "stage4-v1",
+    "fit_split": "train",
+    "selection_split": "val",
+    "holdout_role": "final_evaluation_only",
+    "allow_synthetic": false,
+    "allow_pseudo_in_train": false
+  },
+  "features": [
+    "cv_count",
+    "cv_confidence",
+    "legend_count",
+    "legend_boxes",
+    "legend_rows",
+    "long_span",
+    "color_clusters",
+    "long_component_count",
+    "max_long_width_ratio",
+    "plot_aspect",
+    "image_aspect",
+    "has_legend",
+    "legend_trace_gap",
+    "color_cluster_ratio"
+  ],
+  "training": {
+    "estimator": "Ridge",
+    "standardization": "zscore_features_then_export_raw_weights",
+    "alpha_grid": [0.01, 0.1, 0.5, 2.0, 10.0],
+    "min_count": 1,
+    "max_count": 8
+  },
+  "selection": {
+    "split": "val",
+    "primary_metric": "exact_k_rate",
+    "tie_breakers": [
+      "within_1_rate",
+      "-mean_abs_error",
+      "observed_exact_k_rate",
+      "coverage_rate",
+      "-ece"
+    ]
+  },
+  "evaluation": {
+    "split": "val",
+    "abstention_margin": 0.0,
+    "abstention_sweep": [0.0, 0.2, 0.4, 0.6, 0.8],
+    "warm_repeat": true
+  }
+}

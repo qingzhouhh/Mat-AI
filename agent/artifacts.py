@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import shutil
 from pathlib import Path
@@ -17,12 +18,19 @@ from agent.secret_safety import sanitize_value
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = ROOT / "data" / "artifacts"
+LOGGER = logging.getLogger("agent.artifacts")
 
 
 class LocalArtifactStore:
-    def __init__(self, root: str | Path = DEFAULT_ROOT) -> None:
+    def __init__(
+        self,
+        root: str | Path = DEFAULT_ROOT,
+        *,
+        create_root: bool = True,
+    ) -> None:
         self.root = Path(root).expanduser().resolve()
-        self.root.mkdir(parents=True, exist_ok=True)
+        if create_root:
+            self.root.mkdir(parents=True, exist_ok=True)
 
     def _metadata_path(self, artifact_id: str) -> Path:
         if not re.fullmatch(r"[0-9a-zA-Z_-]{1,64}", artifact_id):
@@ -92,10 +100,24 @@ class LocalArtifactStore:
         return envelope
 
     def get(self, artifact_id: str) -> dict[str, Any] | None:
+        if not self.root.is_dir():
+            return None
         metadata = self._metadata_path(artifact_id)
         if not metadata.is_file():
             return None
         return json.loads(metadata.read_text())
+
+    def resolve_blob(self, artifact: dict[str, Any]) -> Path | None:
+        """Resolve an artifact blob without allowing metadata to escape the store."""
+        raw_path = artifact.get("path")
+        if not isinstance(raw_path, str) or not raw_path.strip():
+            return None
+        try:
+            candidate = Path(raw_path).expanduser().resolve()
+            candidate.relative_to(self.root.resolve())
+        except (OSError, RuntimeError, ValueError):
+            return None
+        return candidate if candidate.is_file() else None
 
     def count(self, *, user_id: str | None = None) -> int:
         """Count artifacts without decoding metadata when no user filter is set."""
@@ -117,18 +139,49 @@ class LocalArtifactStore:
         *,
         user_id: str | None = None,
         artifact_type: str | None = None,
+        job_id: str | None = None,
+        review_id: str | None = None,
         limit: int = 100,
     ) -> list[dict[str, Any]]:
-        records = []
+        records: list[dict[str, Any]] = []
+        seen_artifact_ids: set[str] = set()
+        corrupt = 0
         for metadata in self.root.glob("*/*.json"):
             try:
                 payload = json.loads(metadata.read_text())
             except Exception:
+                corrupt += 1
                 continue
-            if user_id and payload.get("task", {}).get("user_id") != user_id:
+            if not isinstance(payload, dict):
+                corrupt += 1
+                continue
+            task = payload.get("task")
+            task_user_id = task.get("user_id") if isinstance(task, dict) else None
+            if user_id and task_user_id != user_id:
                 continue
             if artifact_type and payload.get("artifact_type") != artifact_type:
                 continue
+            artifact_metadata = payload.get("metadata")
+            if not isinstance(artifact_metadata, dict):
+                artifact_metadata = {}
+            # Job/review relationships are explicit metadata only.  Never infer
+            # them from task_id, workflow_id, session_id or filenames.
+            if job_id is not None and str(artifact_metadata.get("job_id") or "") != job_id:
+                continue
+            if review_id is not None and str(artifact_metadata.get("review_id") or "") != review_id:
+                continue
+            artifact_id = str(payload.get("artifact_id") or metadata.stem)
+            if artifact_id in seen_artifact_ids:
+                continue
+            seen_artifact_ids.add(artifact_id)
             records.append(payload)
-        records.sort(key=lambda item: item.get("created_at", ""), reverse=True)
+        if corrupt:
+            LOGGER.warning("skipped corrupt artifact metadata files count=%d", corrupt)
+        records.sort(
+            key=lambda item: (
+                str(item.get("created_at") or ""),
+                str(item.get("artifact_id") or ""),
+            ),
+            reverse=True,
+        )
         return records[: max(1, min(int(limit), 500))]

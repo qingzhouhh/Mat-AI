@@ -1,0 +1,67 @@
+{
+  "artifacts": {
+    "acceptance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_acceptance.json"
+    },
+    "admission_policy": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_release_admission_policy.json",
+      "sha256": "ac2a9883a4dcd6ed7b616d4c6382e4d75d0b2a0c5afa538d6ef7bdc296ca93d4"
+    },
+    "governance_markdown": {
+      "path": "docs/release/stage20/MODEL_ASSET_GOVERNANCE.md",
+      "sha256": "eb6fb976758746ba2072237f2f31d18b3acafe79f7b00036066c7176f78f901a"
+    },
+    "governance_matrix": {
+      "path": "docs/release/stage20/model_asset_governance_matrix.json",
+      "sha256": "8fff11e014596627ed62fbb4ff3283a243c6d450e07e54dd8fe38889632b43b8"
+    },
+    "license_matrix": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+      "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+    },
+    "path_governance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_path_governance.json",
+      "sha256": "e5a70e47282c407a3dbf500f163285661f8fd283d77d76a34761beae1f3e8918"
+    }
+  },
+  "checks": {
+    "all_profiles_blocked": true,
+    "external_symlink_assets_accounted": true,
+    "fallback_path_assets_accounted": true,
+    "inputs_unchanged": true,
+    "license_status_not_overstated": true,
+    "manifest_digest_matches_wp6_inventory": true,
+    "missing_assets_accounted": true,
+    "model_file_state_unchanged": true,
+    "not_bundled_assets_accounted": true,
+    "release_ready_remains_false": true,
+    "runtime_cache_assets_accounted": true,
+    "wp6_inputs_complete": true
+  },
+  "downloads_performed": false,
+  "failed_checks": [],
+  "generated_at": "2026-12-28T10:44:52+00:00",
+  "manifest_modified": false,
+  "model_files_modified": false,
+  "ok": true,
+  "production_state_modified": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.3-acceptance/v1",
+  "status": "wp6_3_governance_plan_complete_release_blocked",
+  "summary": {
+    "blocked_profile_count": 5,
+    "external_symlink_asset_count": 7,
+    "fallback_path_asset_count": 2,
+    "license_review_subject_count": 18,
+    "license_verified_count": 0,
+    "manifest_asset_count": 13,
+    "missing_asset_count": 2,
+    "not_bundled_asset_count": 2,
+    "profile_count": 5,
+    "release_eligible_subject_count": 0,
+    "runtime_cache_asset_count": 3
+  },
+  "training_started": false,
+  "user_review_required": true,
+  "wp6_3_plan_complete": true
+}

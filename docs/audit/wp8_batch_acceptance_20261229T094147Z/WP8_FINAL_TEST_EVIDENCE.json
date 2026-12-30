@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-29T09:43:04Z",
+  "pytest": {
+    "ok": true,
+    "returncode": 0,
+    "passed": 107,
+    "warnings": 1,
+    "seconds": 11.961,
+    "stdout_tail": "........................................................................ [ 67%]\n...................................                                      [100%]\n=============================== warnings summary ===============================\n../../../local-llama/venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n107 passed, 1 warning in 10.11s\n",
+    "stderr_tail": ""
+  },
+  "release_security_check": {
+    "ok": true,
+    "returncode": 0,
+    "failure_count": 0,
+    "tracked_files_checked": 905,
+    "seconds": 0.46
+  },
+  "secret_scan": {
+    "ok": false,
+    "returncode": 2,
+    "finding_count": 32,
+    "seconds": 4.24
+  },
+  "node_syntax": {
+    "ok": true,
+    "returncode": 0,
+    "seconds": 0.089,
+    "stderr": ""
+  },
+  "git_diff_check": {
+    "ok": true,
+    "returncode": 0,
+    "output": ""
+  },
+  "python_compile": {
+    "ok": true,
+    "files_checked": 529,
+    "failures": []
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "artifacts": {
+    "json": "docs/release/stage20/wp6_model_dependencies/wp6_4_environment_reproducibility.json",
+    "markdown": "docs/release/stage20/ENVIRONMENT_REPRODUCIBILITY.md"
+  },
+  "boundaries": {
+    "dependencies_installed": false,
+    "downloads_performed": false,
+    "git_mutated": false,
+    "holdout_executed": false,
+    "model_manifest_modified": false,
+    "models_modified": false,
+    "production_state_modified": false,
+    "training_started": false
+  },
+  "checks": {
+    "controlled_environment_rules_present": true,
+    "direct_requirements_exact": true,
+    "lock_files_hash_pinned": true,
+    "no_personal_absolute_paths": true,
+    "observed_environment_closure_matches": true,
+    "runtime_imports_declared": true,
+    "target_combination_fixed": true
+  },
+  "closure_checks": {
+    "agent": {
+      "missing_from_lock": [],
+      "missing_from_observed": [],
+      "observed_package_count": 137,
+      "ok": true,
+      "profile": "agent_cu124",
+      "python_version": "3.12.4",
+      "version_mismatches": []
+    },
+    "paddleocr": {
+      "missing_from_lock": [],
+      "missing_from_observed": [],
+      "observed_package_count": 71,
+      "ok": true,
+      "python_version": "3.12.4",
+      "version_mismatches": []
+    },
+    "plottracer": {
+      "missing_from_lock": [],
+      "missing_from_observed": [],
+      "observed_package_count": 21,
+      "ok": true,
+      "python_version": "3.14.10",
+      "version_mismatches": []
+    }
+  },
+  "environment_presence": {
+    "agent": false,
+    "paddleocr": false,
+    "plottracer": false
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-28T13:32:00+00:00",
+  "issues": {
+    "config_example": [],
+    "controlled_environment": [],
+    "locks": [],
+    "requirements": [],
+    "target": [],
+    "unregistered_absolute_paths": []
+  },
+  "locks": {
+    "agent_cpu": {
+      "all_exact": true,
+      "all_hashed": true,
+      "exists": true,
+      "extra_index_urls": [
+        "https://download.pytorch.org/whl/cpu"
+      ],
+      "hash_count": 139,
+      "issues": [],
+      "package_count": 125,
+      "path": "deploy/requirements-agent-cpu.lock.txt",
+      "sha256": "bd33da099f2baeabd8f5401f21efeea6614f394ddaf3a9212c8b48063cd862b0"
+    },
+    "agent_cu124": {
+      "all_exact": true,
+      "all_hashed": true,
+      "exists": true,
+      "extra_index_urls": [
+        "https://download.pytorch.org/whl/cu124"
+      ],
+      "hash_count": 153,
+      "issues": [],
+      "package_count": 139,
+      "path": "deploy/requirements-agent-cu124.lock.txt",
+      "sha256": "26994500435ce2902793f4287ee0f83f6e8ad471b80014d9b15e56274c09b4db"
+    },
+    "paddleocr": {
+      "all_exact": true,
+      "all_hashed": true,
+      "exists": true,
+      "extra_index_urls": [],
+      "hash_count": 88,
+      "issues": [],
+      "package_count": 72,
+      "path": "deploy/requirements-paddle.lock.txt",
+      "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b"
+    },
+    "plottracer": {
+      "all_exact": true,
+      "all_hashed": true,
+      "exists": true,
+      "extra_index_urls": [],
+      "hash_count": 26,
+      "issues": [],
+      "package_count": 22,
+      "path": "deploy/requirements-plottracer.lock.txt",
+      "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+    }
+  },
+  "observations": {
+    "clean_rebuild_performed": false,
+    "closure_probe_scopes": {
+      "agent": "external",
+      "paddleocr": "external",
+      "plottracer": "external"
+    },
+    "current_python_scope": "external",
+    "current_python_version": "3.12.4",
+    "gpu_integrity_rechecked": false,
+    "project_venv_created_in_this_step": false
+  },
+  "ok": true,
+  "pending_steps": [
+    "6.4.4",
+    "6.4.5"
+  ],
+  "release_ready": false,
+  "runtime_imports": {
+    "all_base_runtime_imports_declared": true,
+    "parse_error_count": 0,
+    "python_file_count": 325,
+    "undeclared_base_runtime_imports": []
+  },
+  "schema_version": "mat-ai/stage20-wp6.4-environment-reproducibility/v1",
+  "scope": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3"
+  ],
+  "status": "wp6_4_1_to_3_complete_clean_rebuild_pending",
+  "steps": {
+    "6.4.1_target_combination": true,
+    "6.4.2_dependency_declarations_and_locks": true,
+    "6.4.3_controlled_environment_workflow": true
+  },
+  "summary": {
+    "agent_cpu_package_count": 125,
+    "agent_cu124_package_count": 139,
+    "direct_exact_pin_count": 41,
+    "direct_package_declaration_count": 41,
+    "lock_hash_count": 406,
+    "observed_closure_probe_count": 3,
+    "paddleocr_package_count": 72,
+    "plottracer_package_count": 22,
+    "project_environment_count": 0,
+    "undeclared_base_runtime_import_count": 0
+  },
+  "target_combination": {
+    "environments": {
+      "agent_cpu": {
+        "accelerator": "cpu_only",
+        "environment": ".venv",
+        "expected_packages": [
+          "anyio",
+          "accelerate",
+          "fastapi",
+          "jsonschema",
+          "polars",
+          "pyarrow",
+          "starlette",
+          "torch",
+          "torchvision",
+          "transformers",
+          "ultralytics"
+        ],
+        "lock_file": "deploy/requirements-agent-cpu.lock.txt",
+        "python": "3.12.4",
+        "torch": "2.5.1+cpu",
+        "torchvision": "0.20.1+cpu"
+      },
+      "agent_cu124": {
+        "accelerator": "cuda_12_4_optional",
+        "environment": ".venv",
+        "expected_packages": [
+          "anyio",
+          "accelerate",
+          "fastapi",
+          "jsonschema",
+          "polars",
+          "pyarrow",
+          "starlette",
+          "torch",
+          "torchvision",
+          "transformers",
+          "ultralytics"
+        ],
+        "lock_file": "deploy/requirements-agent-cu124.lock.txt",
+        "python": "3.12.4",
+        "requires_external_cuda_runtime": false,
+        "torch": "2.5.1+cu124",
+        "torchvision": "0.20.1+cu124"
+      },
+      "paddleocr": {
+        "device": "cpu_by_default",
+        "distribution": "3.8.0",
+        "environment": ".venv-paddle",
+        "lock_file": "deploy/requirements-paddle.lock.txt",
+        "numpy": "2.3.5",
+        "opencv_contrib_python": "4.10.0.84",
+        "optional_gpu": true,
+        "paddlepaddle": "3.2.1",
+        "paddlex": "3.8.0",
+        "python": "3.12.4"
+      },
+      "plottracer": {
+        "build_backend": "uv-build==0.13.13",
+        "environment": ".venv-plottracer",
+        "extras": [
+          "ocr"
+        ],
+        "lock_file": "deploy/requirements-plottracer.lock.txt",
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "opencv_python": "5.1.0.95",
+        "python": "3.14.10",
+        "rapidocr": "3.9.2",
+        "source_commit": "b46ba8fafae2d69252b7e82f535037cbd39675fc",
+        "source_repository": "https://github.com/SMTG-Bham/plottracer.git",
+        "source_tag": "v0.2.0",
+        "version": "0.2.0"
+      }
+    },
+    "fallback_policy": {
+      "chat_model_unavailable": "Deterministic analysis, API, MCP tools and local literature retrieval remain available; free-form model answers are unavailable.",
+      "cuda_unavailable": "Use the agent_cpu profile or mark GPU-backed capabilities unavailable; deterministic tools remain available.",
+      "paddleocr_unavailable": "Continue without coordinate-axis OCR and report OCR-dependent fields as needs_review or unavailable.",
+      "plottracer_unavailable": "Use the lightweight/OpenCV extraction path when available and report the richer tracker as unavailable."
+    },
+    "hardware_reference": {
+      "cuda": "12.4",
+      "driver": "595.71.05",
+      "gpu": "NVIDIA GeForce RTX 3090 24 GiB",
+      "note": "The CUDA profile is an optional accelerator profile. A failed GPU integrity check must fall back to CPU or disable the affected model capability; it must not be reported as GPU ready."
+    },
+    "path": "deploy/environments/runtime-targets.json",
+    "platform": {
+      "cpu_fallback_supported": true,
+      "glibc": "2.35",
+      "machine": "x86_64",
+      "os": "Ubuntu 22.04.4 LTS"
+    },
+    "runtime_components": {
+      "llama_server": {
+        "build": 13150,
+        "distribution_mode": "external executable",
+        "observed_binary_sha256": "b50cccd4579c15b9f1ebdd1ca646cfc038ff6912a8fc18bd85ace16ab8950e94",
+        "reproduction_note": "The clean source build and binary digest become release-bound in WP6.4.4; the observed digest is not a release approval.",
+        "source_commit": "0bc838c75ca2daedab8791077f954a0b8eff0c15",
+        "version": "1.1.1-dev"
+      },
+      "matcurvs_source": {
+        "distribution_mode": "external source checkout",
+        "reproduction_note": "The observed checkout contains uncommitted files. Clean-source ownership and archive pinning remain in WP6.4.4.",
+        "source_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0"
+      }
+    },
+    "scope": "linux-x86_64",
+    "sha256": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46"
+  },
+  "target_file": {
+    "path": "deploy/environments/runtime-targets.json",
+    "sha256": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46"
+  },
+  "wp6_4_complete": false
+}

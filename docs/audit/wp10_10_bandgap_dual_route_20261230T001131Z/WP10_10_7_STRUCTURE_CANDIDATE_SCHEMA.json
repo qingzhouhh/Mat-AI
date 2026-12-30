@@ -1,0 +1,64 @@
+{
+  "all_ambiguities_preserved": true,
+  "allowed_structure_match_statuses": [
+    "verified",
+    "candidate",
+    "ambiguous",
+    "unmatched",
+    "rejected"
+  ],
+  "ambiguous_count": 3777,
+  "candidate_count": 13190,
+  "catalog_record_schema": {
+    "required_fields": [
+      "structure_id",
+      "source",
+      "source_path",
+      "structure_record_sha256",
+      "structure_hash",
+      "formula_pretty",
+      "composition",
+      "atom_count",
+      "lattice",
+      "crystal_system",
+      "space_group_number",
+      "calculation_method",
+      "license_status",
+      "evidence_refs"
+    ],
+    "structure_file_policy": "The local summary embeds structures in JSONL. Separate CIF files are absent; structure_file and structure_file_sha256 remain null rather than fabricated."
+  },
+  "first_candidate_auto_selection_allowed": false,
+  "link_record_schema": {
+    "required_fields": [
+      "sample_id",
+      "formula",
+      "original_material_id",
+      "structure_match_status",
+      "candidate_structure_ids",
+      "verified",
+      "evidence_refs",
+      "review_status",
+      "training_import_allowed"
+    ],
+    "verified_requires": [
+      "exact reproducible source identity",
+      "audited structure record and hash",
+      "compatible calculation method and label contract",
+      "explicit training/license approval",
+      "human evidence review"
+    ]
+  },
+  "rejected_count": 0,
+  "schema_version": "mat-ai/wp10.10.7-structure-candidate/v1",
+  "stage": "WP10.10.7",
+  "status_policy": {
+    "ambiguous": "Multiple structure candidates exist for the formula and none is uniquely identified.",
+    "candidate": "One or more plausible structure records exist, but identity/method/license evidence is incomplete.",
+    "rejected": "A candidate is excluded by a known incompatibility (for example, a different calculation method).",
+    "unmatched": "No local structure record supports the label.",
+    "verified": "Only when every identity, source, method, license and human-review condition is satisfied."
+  },
+  "unmatched_count": 106,
+  "verified_count": 0
+}

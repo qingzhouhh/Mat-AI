@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "acceptance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+      "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539"
+    },
+    "asset_integrity": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_asset_integrity.json",
+      "sha256": "57e26128a5758e558cd9b3473f3c0f053f28a486698010542bb9b7df173d9791"
+    },
+    "bootstrap_audit": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_bootstrap_audit.json",
+      "sha256": "e4b7cb357a68c090a99d0476726a15c0e966fd2ea36ad5a25130e2c5a9b8cafc"
+    },
+    "environment_audit_markdown": {
+      "path": "docs/release/stage20/WP6_4_5_ENVIRONMENT_AUDIT.md",
+      "sha256": "b7d4959cd52f302208f5b5debfee043b6e535db37a23b17249d0b34727ee2a1e"
+    },
+    "environment_inventory_round1": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round1.json",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    "environment_inventory_round2": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_environment_inventory_round2.json",
+      "sha256": "05eb74f6af9519e8c49526eb21dfb37e6519cd6cc4cc02254ad1acbc2e2e70ed"
+    },
+    "inventory_diff": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_inventory_diff.json",
+      "sha256": "3e3052eeee721a0555b40476998bb7ec272789960febddb85edf2472469e9cce"
+    },
+    "lockfile_audit": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_lockfile_audit.json",
+      "sha256": "a1796309406a0f338b7d438346249497f4b1d4e5af63cd6bf1d031ba6c0cfe9c"
+    }
+  },
+  "audit_mode": "read_only_existing_environment",
+  "clean_rebuild_verified": false,
+  "generated_at": "2026-12-28T23:00:56+00:00",
+  "note": "This manifest covers all WP6.4.5 evidence files; the manifest cannot contain its own digest.",
+  "schema_version": "mat-ai/stage20-wp6.4.5-artifact-manifest/v1"
+}

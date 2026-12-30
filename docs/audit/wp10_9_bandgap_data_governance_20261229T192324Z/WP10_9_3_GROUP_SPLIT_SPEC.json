@@ -1,0 +1,45 @@
+{
+  "acceptance_rules": {
+    "all_training_samples_assigned_once": true,
+    "assignment_is_reproducible_from_seed": true,
+    "same_chemical_system_cannot_cross_slots": true,
+    "same_exact_formula_cannot_cross_slots": true,
+    "same_legacy_mpid_cannot_cross_slots": true
+  },
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "pre_registered_contract": {
+    "additional_leakage_guards": [
+      "exact_formula",
+      "legacy_mpid"
+    ],
+    "algorithm": "Sort chemical-system groups by descending sample count with a seeded SHA-256 tie-breaker; greedily assign each whole group to the slot with the lowest projected normalized sample fill, then closest projected target mean, with deterministic tie-breakers.",
+    "group_key": "chemical_system",
+    "grouped_cv_folds": 5,
+    "internal_test_is_holdout": false,
+    "old_test_can_be_used_as_holdout": false,
+    "primary_split_fractions": {
+      "internal_test": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "primary_split_names": [
+      "train",
+      "validation",
+      "internal_test"
+    ],
+    "random_seed": 20261230,
+    "rare_group_threshold": 5
+  },
+  "schema_version": "mat-ai/wp10.9.3-group-split-spec/v1",
+  "source_scope": {
+    "assignment_input": "existing training split only",
+    "historical_test_path": "data/datasets/bandgap_test.parquet",
+    "historical_test_sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+    "historical_test_used_for_assignment": false,
+    "historical_test_used_for_threshold_tuning": false,
+    "new_external_data_used": false,
+    "training_path": "data/datasets/bandgap_train.parquet",
+    "training_sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87"
+  },
+  "stage": "WP10.9.3"
+}

@@ -34,6 +34,11 @@ from matcurvs_patch.inference_runtime import (  # noqa: E402
     register_cuda_cache_evictor,
 )
 from matcurvs_patch.lite_engine import confidence, detect_plot_area  # noqa: E402
+from matcurvs_patch.runtime.gpu_manager import GPU_RUNTIME  # noqa: E402
+from matcurvs_patch.runtime.model_runtime import (  # noqa: E402
+    load_torch_checkpoint,
+    record_model_cache_hit,
+)
 from matdeplot.polyline import mask_to_polyline  # noqa: E402
 from scripts.train_l1_embedding import MEAN, STD, _rasterize  # noqa: E402
 
@@ -43,7 +48,6 @@ _MODEL_CACHE: dict[tuple[str, str], IndependentEmbeddingCenterlineModel] = {}
 _FRACTION_CACHE: dict[str, dict[int, float]] = {}
 _CUDA_CACHE_OWNER = "precision_embedding"
 _PRECISION_CUDA_MIN_FREE_GIB = 4.5
-_GIB = 1024.0 ** 3
 
 
 def _evict_cuda_model_cache() -> int:
@@ -56,14 +60,12 @@ def _evict_cuda_model_cache() -> int:
 
 def _ensure_cuda_capacity_for_precision() -> None:
     """Swap out sibling MatCurvs models when the shared GPU is too full."""
-    if not torch.cuda.is_available():
+    if not GPU_RUNTIME.available():
         return
-    free_bytes, _ = torch.cuda.mem_get_info()
-    if float(free_bytes) / _GIB >= _PRECISION_CUDA_MIN_FREE_GIB:
+    if GPU_RUNTIME.free_gib() >= _PRECISION_CUDA_MIN_FREE_GIB:
         return
     evict_cuda_caches(keep={_CUDA_CACHE_OWNER})
-    free_bytes, _ = torch.cuda.mem_get_info()
-    free_gib = float(free_bytes) / _GIB
+    free_gib = GPU_RUNTIME.free_gib()
     if free_gib < _PRECISION_CUDA_MIN_FREE_GIB:
         raise RuntimeError(
             "insufficient_cuda_memory_for_precision: "
@@ -87,8 +89,24 @@ def _load_model(
     # 否则 Streamable HTTP 并发请求会在同一 CUDA context 上触发
     # misaligned address。
     with MODEL_INFERENCE_LOCK:
+        if cache_key in _MODEL_CACHE:
+            record_model_cache_hit(
+                model_id="matcurvs-instance-embedding",
+                source=checkpoint,
+                device="cpu",
+                adapter="torch_checkpoint",
+                cache_key=key,
+                metadata={
+                    "format": "torch_weights_only",
+                    "inference_device": resolved_device,
+                },
+            )
         if cache_key not in _MODEL_CACHE:
-            payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
+            payload, _ = load_torch_checkpoint(
+                checkpoint,
+                model_id="matcurvs-instance-embedding",
+                map_location="cpu",
+            )
             model = IndependentEmbeddingCenterlineModel(
                 embedding_dim=int(payload.get("config", {}).get("embedding_dim", 16))
             )

@@ -1,0 +1,89 @@
+{
+  "boundaries": {
+    "dependencies_installed_or_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_operation_performed": false,
+    "holdout_accessed_or_modified": false,
+    "model_or_data_downloaded": false,
+    "production_database_mutated_by_probe": false,
+    "production_job_database_targeted": false,
+    "resident_worker_invoked": false,
+    "services_started_stopped_or_restarted": false
+  },
+  "event_trail_verified": true,
+  "evidence": {
+    "attempt_count": 1,
+    "event_types": [
+      "queued",
+      "claimed",
+      "completed"
+    ],
+    "job_id": "job_e00b80fdea5c43a39fe2",
+    "job_progress": 1.0,
+    "job_status": "succeeded",
+    "result_file_count": 1,
+    "result_file_created": true,
+    "result_payload_matches": true,
+    "worker_log_count": 1,
+    "worker_log_created": true
+  },
+  "failure_reasons": [],
+  "generated_at": "2026-12-30T03:30:03Z",
+  "handler_subprocess_executed": true,
+  "isolated_worker_execution_verified": true,
+  "job_state_transition_verified": true,
+  "operation": "debug.echo",
+  "process": {
+    "command": "<python> -m agent.worker --once --resource-class cpu",
+    "reported_job_id": "job_e00b80fdea5c43a39fe2",
+    "reported_status": "succeeded",
+    "returncode": 0,
+    "stderr_present": false,
+    "stdout_parsed": true
+  },
+  "production_job_database_snapshot": {
+    "after": {
+      "agent_jobs.db": {
+        "exists": true,
+        "sha256": "5cd54c1b660236a313dd008b8f4767bc18a602ceaef3d06e87e430cfcd661007",
+        "size": 152322048
+      },
+      "agent_jobs.db-shm": {
+        "exists": false
+      },
+      "agent_jobs.db-wal": {
+        "exists": false
+      }
+    },
+    "before": {
+      "agent_jobs.db": {
+        "exists": true,
+        "sha256": "5cd54c1b660236a313dd008b8f4767bc18a602ceaef3d06e87e430cfcd661007",
+        "size": 152322048
+      },
+      "agent_jobs.db-shm": {
+        "exists": false
+      },
+      "agent_jobs.db-wal": {
+        "exists": false
+      }
+    },
+    "changed_during_probe": false
+  },
+  "production_job_database_targeted": false,
+  "release_ready": false,
+  "resident_worker_invoked": false,
+  "resource_class": "cpu",
+  "result_payload_verified": true,
+  "schema_version": "mat-ai/roadmap-phase5-isolated-worker/v1",
+  "scope": "isolated_temporary_job_database_worker_execution",
+  "status": "isolated_worker_execution_verified",
+  "storage_isolation": {
+    "all_worker_storage_under_temporary_root": true,
+    "database_target": "temporary_job_database",
+    "log_root_target": "temporary_log_root",
+    "result_root_target": "temporary_result_root",
+    "temporary_root_outside_repository": true
+  },
+  "worker_execution_live_verified": false
+}

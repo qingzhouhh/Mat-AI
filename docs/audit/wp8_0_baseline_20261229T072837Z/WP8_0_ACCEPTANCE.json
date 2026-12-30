@@ -1,0 +1,203 @@
+{
+  "schema_version": "wp8.0.acceptance.v1",
+  "phase": "WP8.0",
+  "generated_at": "2026-12-29T07:32:20Z",
+  "audit_completed": true,
+  "read_only_verified": true,
+  "wp7_status_verified": true,
+  "capability_map_complete": true,
+  "demo_flow_map_complete": true,
+  "gap_analysis_complete": true,
+  "execution_plan_complete": true,
+  "release_ready": false,
+  "repository": {
+    "path": "/root/autodl-tmp/mat-ai/projects/material-agent",
+    "remote": "git@github.com:qingzhouhh/Mat-AI.git",
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2"
+  },
+  "working_tree": {
+    "clean": false,
+    "staged_changes": 0,
+    "tracked_modified_files": 55,
+    "untracked_files_before_audit": 589,
+    "new_audit_report_files": 6,
+    "expected_untracked_files_after_audit": 595,
+    "business_files_modified": false,
+    "git_index_modified": false,
+    "git_history_modified": false
+  },
+  "audit_report_dir": "docs/audit/wp8_0_baseline_20261229T072837Z",
+  "report_files": [
+    "docs/audit/wp8_0_baseline_20261229T072837Z/WP8_0_BASELINE_AUDIT.md",
+    "docs/audit/wp8_0_baseline_20261229T072837Z/WP8_CAPABILITY_MAP.md",
+    "docs/audit/wp8_0_baseline_20261229T072837Z/WP8_DEMO_FLOW_MAP.md",
+    "docs/audit/wp8_0_baseline_20261229T072837Z/WP8_GAP_ANALYSIS.md",
+    "docs/audit/wp8_0_baseline_20261229T072837Z/WP8_EXECUTION_PLAN.md",
+    "docs/audit/wp8_0_baseline_20261229T072837Z/WP8_0_ACCEPTANCE.json"
+  ],
+  "wp7_baseline": {
+    "status": "demo_ready_with_restrictions",
+    "demo_ready": true,
+    "wp7_completed": true,
+    "release_ready": false,
+    "demos_ready_with_restrictions": "4/4",
+    "core_capabilities": {
+      "total": 12,
+      "implemented_real": 11,
+      "partially_implemented": 1,
+      "partial_capability": "matcurvs"
+    },
+    "mcp_servers": 7,
+    "mcp_tools": 44,
+    "candidate_assets": 73,
+    "wp6_blockers": {
+      "total": 18,
+      "resolved": 3,
+      "open": 15,
+      "formal_release_blockers": 13,
+      "core_agent_blockers": 1
+    },
+    "stage8_gates_closable": "0/3",
+    "stage8_open_gates": [
+      "current_release_audit",
+      "evidence_fusion_live_holdout",
+      "rollback_validation"
+    ],
+    "formal_release_manifest_created": false,
+    "evidence_manifest_verified": true,
+    "verified_registered_artifacts": 16,
+    "historical_flags": {
+      "actual_rollback_verified": false,
+      "clean_rebuild_verified_in_wp7": false,
+      "gpu_integrity_reverified_in_wp7": false,
+      "scientific_accuracy_independently_verified": false
+    }
+  },
+  "current_runtime": {
+    "agent_http_api_listening": false,
+    "mcp_stdio_processes_observed": 7,
+    "gpu_model": "NVIDIA GeForce RTX 3090",
+    "gpu_vram_mib": 24576,
+    "gpu_available_now": true,
+    "cuda_version": "12.4",
+    "pytorch_version": "2.5.1+cu124",
+    "driver_version": "595.71.05",
+    "project_venv_present": {
+      ".venv": false,
+      ".venv-paddle": false,
+      ".venv-plottracer": false
+    },
+    "external_environments": {
+      "agent_cuda": {
+        "python": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "python_version": "3.12.4",
+        "system_site_packages": true,
+        "sse_starlette": "3.7.1",
+        "locked_sse_starlette": "3.0.2",
+        "status": "known_deviation"
+      },
+      "paddleocr": {
+        "python": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+        "python_version": "3.12.4",
+        "paddleocr": "3.8.0",
+        "paddlepaddle": "3.2.1",
+        "paddlex": "3.8.0"
+      },
+      "plottracer": {
+        "python": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python",
+        "python_version": "3.14.10",
+        "plottracer": "0.2.0",
+        "rapidocr": "3.9.2"
+      }
+    },
+    "disk_free_gib_under_autodl_tmp": 40
+  },
+  "audit_summary": {
+    "capabilities_total": 12,
+    "implemented_real": 11,
+    "partially_implemented": 1,
+    "partial_capability": "matcurvs",
+    "mcp_tools_without_direct_test_name_reference": 7,
+    "model_assets_manifest_entries": 13,
+    "model_assets_with_at_least_one_file": 11,
+    "model_assets_missing_optional_rag": 2,
+    "fixed_single_file_model_hashes_recomputed": 9,
+    "fixed_model_hashes_matching_manifest": 9,
+    "external_registry_records": 17,
+    "external_download_enabled": false,
+    "mp_summary_rows": 163211,
+    "matcurvs_governance_samples": 204,
+    "matcurvs_governance_curves": 455,
+    "matcurvs_split": {
+      "train": 91,
+      "validation": 23,
+      "holdout": 90
+    },
+    "matcurvs_holdout_locked_paper_groups": 72,
+    "matcurvs_governance_manifest_hashes_verified": "5/5"
+  },
+  "demo_flow_summary": {
+    "D01_paper_research": "historical_real_chain_verified_in_wp7",
+    "D02_curve_digitization": "historical_real_chain_verified_with_degradation",
+    "D03_multi_source_materials_research": "local_audit_data_available_production_fail_closed",
+    "D04_experiment_assistance": "historical_isolated_eln_review_chain_verified_real_input_required_for_wp8"
+  },
+  "gap_summary": {
+    "p0": [
+      "agent_http_api_not_running_and_project_standard_runtime_missing",
+      "unified_research_agent_workbench_missing",
+      "matcurvs_legend_binding_and_count_boundary_partial"
+    ],
+    "p1_count": 8,
+    "p2_count": 3,
+    "p3_count": 2,
+    "highest_priority_action": "complete_wp8_1_unified_workbench_after_gate_g0"
+  },
+  "execution_plan": {
+    "wp8_1": "unified Research Agent workbench, job/artifact/trace/review views, additive read-only aggregation",
+    "wp8_2": "four real end-to-end demos without mock success evidence",
+    "wp8_3": "close MatCurvs partial with legend binding evidence gate and immutable human review",
+    "wp8_4": "final demo acceptance, ten fault scenarios and independent artifact inventory",
+    "approval_gates": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+    ]
+  },
+  "safety": {
+    "business_logic_modified": false,
+    "configuration_modified": false,
+    "dependencies_modified": false,
+    "models_modified": false,
+    "data_modified": false,
+    "services_started_or_stopped": false,
+    "database_modified": false,
+    "matcurvs_holdout_accessed_or_modified": false,
+    "git_operations_performed": false,
+    "formal_release_manifest_created": false,
+    "wp8_1_started": false,
+    "only_audit_report_directory_written": true,
+    "audit_scope_note": "read_only_verified means no business code, configuration, dependency, model, data, service, database or Git state was changed. Six new report files were written only under the WP8.0 audit directory."
+  },
+  "not_reverified": {
+    "full_pytest_suite": true,
+    "model_loading_or_inference": true,
+    "gpu_integrity_reverification": true,
+    "clean_environment_rebuild": true,
+    "matcurvs_holdout_evaluation": true,
+    "production_service_smoke_test": true,
+    "full_hash_of_all_external_raw_data": true
+  },
+  "unexpected_project_writes": [],
+  "gate_g0": {
+    "status": "pending_human_approval",
+    "approved": false,
+    "next_stage_after_approval": "WP8.1",
+    "auto_advance_allowed": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-29T18:42:05+00:00",
+  "latency_seconds": {
+    "bm25_seconds": {
+      "max": 0.32798,
+      "mean": 0.201538,
+      "p50": 0.187293,
+      "p95": 0.282855
+    },
+    "dense_seconds": {
+      "max": 0.010533,
+      "mean": 0.002313,
+      "p50": 0.00127,
+      "p95": 0.007195
+    },
+    "embedding_seconds": {
+      "max": 0.029107,
+      "mean": 0.026752,
+      "p50": 0.026446,
+      "p95": 0.028115
+    },
+    "rerank_seconds": {
+      "max": 0.142929,
+      "mean": 0.126551,
+      "p50": 0.127365,
+      "p95": 0.141923
+    },
+    "total_seconds": {
+      "max": 0.61535,
+      "mean": 0.482078,
+      "p50": 0.492688,
+      "p95": 0.58732
+    }
+  },
+  "production_latency_measured": false,
+  "query_count": 12,
+  "retrieval_config_id": "hybrid_rrf_equal_c50_rerank512_n20_dedup_after",
+  "schema_version": "mat-ai/wp10.7.5-performance/v1",
+  "scope": "isolated_local_controlled_reference_only"
+}

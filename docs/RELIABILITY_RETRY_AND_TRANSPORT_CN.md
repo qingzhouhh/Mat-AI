@@ -170,6 +170,8 @@ read_only
 idempotent
 ```
 
+`agent/tool_contracts.py::contract_for_tool` 还会补全 `tool_name`、`version`、`category`、`server`、`source`、`risk_level`、`requires_confirmation`、`permissions` 和输入/输出 Schema，并通过 `/v1/mcp/registry` 的 `contract` 字段返回。
+
 默认规则：
 
 - 只读且属于模型/识别/文档/视觉类别的工具：一般 `max_attempts=2`，仅对 `model_failure` 重试。
@@ -177,8 +179,9 @@ idempotent
 - 非只读工具：默认 `max_attempts=1`；只有明确 `idempotent=true` 且调用方提供幂等键时才能重试。
 - 在线或高成本检索（如在线文献、Materials Project 发现/对比）：注册表设为 `max_attempts=1`，避免请求重复放大。
 - `matcurvs.extract_curves` / `extract_curves_precision` 这类非只读入口：工具层默认 1 次；内部官方子进程和后续降级链另算。
+- 同步工具超过 `timeout_seconds` 后返回 `tool_timeout`。Python 线程无法安全强杀，超时只表示调用方不再等待；非幂等写工具不会因为后台线程尚未结束而自动重放。
 
-每次尝试都会写入 `tool_invocations`，包含 `attempt`、`max_attempts`、`duration_ms`、`status`、`error_code`、`retryable`、`retry_reason` 和 `fallback_tool`，可通过 `GET /v1/traces/{trace_id}` 查询。`GET /v1/mcp/registry` 也会返回每个工具的实时 `input_schema`、`output_schema` 和 `policy`。
+每次尝试都会写入 `tool_invocations`，包含 `attempt`、`max_attempts`、`duration_ms`、`status`、`error_code`、`retryable`、`retry_reason` 和 `fallback_tool`，可通过 `GET /v1/traces/{trace_id}` 查询。该接口同时返回按步骤聚合的 `chain`。`GET /v1/mcp/registry` 会返回每个工具的实时 `input_schema`、`output_schema`、`policy` 和完整 `contract`。
 
 工具层重试发生在拿到 ToolEnvelope 之后：只有 `outcome_class` 在 `retryable_outcomes` 中（默认 `model_failure`）且还有次数时，才按 `retry_backoff_seconds` 做指数退避再调一次；非只读工具如果调用参数里没有幂等键，实际次数会被限制为 1，即使注册表配了更大的值。重试耗尽后仍返回最后一次失败结果，不会被改成“成功”。
 
@@ -272,7 +275,7 @@ Codex / 其他 MCP Harness
 | Studio/Chat → FastAPI | HTTP REST/JSON、multipart 文件提交 | 提交附件、创建 Job、读取结果、下载 Artifact | 返回明确 HTTP 错误；任务不会因前端断开而丢失 |
 | FastAPI → 浏览器任务进度 | SSE（`text/event-stream`） | 单向推送 `answer_delta/status/result/done` 事件 | SSE 断开、浏览器不支持或公共隧道不稳定时改用 `GET /v1/jobs/{id}` 轮询 |
 | API/Worker → Job Store | 本机 SQLite WAL + `BEGIN IMMEDIATE` | 持久化状态、事件、心跳、重试计划和取消标志 | 事务重试或返回持久化错误；不依赖内存队列 |
-| Agent → MCP 工具 | MCP Streamable HTTP JSON-RPC | 调用 7 个常驻 MCP Server、41 个工具 | `MATERIAL_AGENT_TOOL_TRANSPORT=auto` 可对只读、非共享工具回退 inprocess；共享服务和写操作失败会直接上报 |
+| Agent → MCP 工具 | MCP Streamable HTTP JSON-RPC | 调用 7 个常驻 MCP Server、44 个工具 | `MATERIAL_AGENT_TOOL_TRANSPORT=auto` 可对只读、非共享工具回退 inprocess；共享服务和写操作失败会直接上报 |
 | Codex/Harness → MCP | Streamable HTTP 或 stdio | 直接使用材料工具 | 外部 Harness 自己控制重试；stdio 不占端口 |
 | Worker → 对话模型 | HTTP | 规划、语义判断、答案组织 | 模型连接类错误有限重试；不可用则返回 `model_unavailable`，确定性工具仍可运行 |
 | MatCurvs → OCR/Plottracer | Linux `AF_UNIX` Unix domain socket，换行分隔 JSON | 复用常驻 OCR 和轨迹服务，减少冷启动 | 服务不可用时按工具降级链接管；跨进程用文件槽位避免并发压垮 |
@@ -347,7 +350,7 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 
 - 提交任务后查看 `GET /v1/jobs/{job_id}` 的 `attempt_count` 和 `max_attempts`。
 - 用 `curl -N http://127.0.0.1:8090/v1/jobs/<job_id>/events` 观察 `answer_delta/status/result/done` 事件。
-- 用 `GET /v1/traces/{trace_id}` 查看每次工具 attempt 的重试原因。
+- 用 `GET /v1/traces/{trace_id}` 查看每次工具 attempt 的重试原因，并从 `chain.steps` 核对每一步的最终状态、累计耗时和回退。
 - 通过 `debug.transient` 作业或 `scripts/verify_single_host_runtime.py` 验证瞬时失败后的重新入队。
 
 ### 4.4 失败定位顺序
@@ -378,8 +381,12 @@ MATERIAL_AGENT_TOOL_TRANSPORT=inprocess "$MATERIAL_AGENT_PYTHON" scripts/check_a
 | 对话模型重试 | `config.json` 的 `agent.max_tries` / `retry_backoff_sec`；`agent/core.py` |
 | 对话模型监督 | `config.json` 的 `llama_server`；`scripts/llama_server_manager.py`；`scripts/local_stack.sh` |
 | 静态回答缓存 | `config.json` 的 `agent.response_cache`；`agent/response_cache.py`；`agent/core.py` |
+| 结构化计划与校验 | `agent/planning/`；`agent/routing/planner_router.py` |
+| 工具执行与策略 | `agent/execution/`；`agent/tool_contracts.py` |
+| 证据类别与数值溯源 | `agent/verification/`；`agent/core.py` 的 `_verify` 兼容入口 |
+| Agent 编排组装 | `agent/orchestration/runtime.py`；`agent/core.py` |
 | 运行诊断 | `scripts/runtime_diagnostic_report.py`；`scripts/local_stack.sh diagnose` |
-| 单工具策略 | `deploy/mcp_registry.json`；`agent/tool_contracts.py`；`agent/tool_registry.py` |
+| 单工具注册与契约 | `deploy/mcp_registry.json`；`agent/tool_contracts.py`；`agent/tool_registry.py` |
 | Job 状态与重试 | `agent/job_store.py`；`agent/worker.py` |
 | API、SSE、鉴权 | `agent/api.py`；`web/assets/mat-ai-job-stream.js` 的 `DEFAULTS`、`preferPolling` 与 HTTP 重试集合 |
 | MCP 服务端点 | `deploy/mcp_registry.json`；`scripts/run_mcp_http.py`；`mcp_servers/` |

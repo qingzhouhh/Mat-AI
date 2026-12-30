@@ -1,0 +1,177 @@
+{
+  "ambiguity_report_file": "WP10_9_4_AMBIGUITY_REPORT.md",
+  "boundary": {
+    "data_downloaded": false,
+    "jarvis_mixed_into_existing_labels": false,
+    "training_executed": false,
+    "weak_formula_match_marked_verified": false
+  },
+  "formula_matching": {
+    "ambiguous_formula_count": 3774,
+    "ambiguous_formula_examples": [
+      {
+        "candidate_structure_count": 325,
+        "formula": "SiO2"
+      },
+      {
+        "candidate_structure_count": 146,
+        "formula": "ZnS"
+      },
+      {
+        "candidate_structure_count": 123,
+        "formula": "CdI2"
+      },
+      {
+        "candidate_structure_count": 89,
+        "formula": "Al2O3"
+      },
+      {
+        "candidate_structure_count": 79,
+        "formula": "LiMnPO4"
+      },
+      {
+        "candidate_structure_count": 70,
+        "formula": "LiFePO4"
+      },
+      {
+        "candidate_structure_count": 68,
+        "formula": "VO2"
+      },
+      {
+        "candidate_structure_count": 65,
+        "formula": "C"
+      },
+      {
+        "candidate_structure_count": 65,
+        "formula": "LiCoPO4"
+      },
+      {
+        "candidate_structure_count": 65,
+        "formula": "LiNiPO4"
+      },
+      {
+        "candidate_structure_count": 58,
+        "formula": "V2O5"
+      },
+      {
+        "candidate_structure_count": 54,
+        "formula": "Hf2N2O"
+      },
+      {
+        "candidate_structure_count": 50,
+        "formula": "Zr2N2O"
+      },
+      {
+        "candidate_structure_count": 47,
+        "formula": "TiO2"
+      },
+      {
+        "candidate_structure_count": 46,
+        "formula": "WO3"
+      },
+      {
+        "candidate_structure_count": 45,
+        "formula": "AlPO4"
+      },
+      {
+        "candidate_structure_count": 45,
+        "formula": "Si"
+      },
+      {
+        "candidate_structure_count": 44,
+        "formula": "GaN"
+      },
+      {
+        "candidate_structure_count": 44,
+        "formula": "LiFeP2O7"
+      },
+      {
+        "candidate_structure_count": 43,
+        "formula": "LiVF4"
+      },
+      {
+        "candidate_structure_count": 42,
+        "formula": "LiMnP2O7"
+      },
+      {
+        "candidate_structure_count": 38,
+        "formula": "CoO2"
+      },
+      {
+        "candidate_structure_count": 38,
+        "formula": "Mg2Si"
+      },
+      {
+        "candidate_structure_count": 37,
+        "formula": "V2OF5"
+      },
+      {
+        "candidate_structure_count": 34,
+        "formula": "S"
+      }
+    ],
+    "bandgap_unique_formula_count": 17070,
+    "formula_absent_in_local_mp_count": 106,
+    "formula_match_is_structure_identity_proof": false,
+    "formula_present_in_local_mp_count": 16964,
+    "max_candidates_for_one_formula": 325
+  },
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "legacy_id_audit": {
+    "exact_id_match_status": "no_exact_identifier_match",
+    "exact_mp_prefixed_id_intersection_count": 0,
+    "exact_mp_prefixed_id_intersection_examples": [],
+    "numeric_legacy_mpid_count": 17073,
+    "unique_legacy_mpid_count": 17073
+  },
+  "materials_project_summary": {
+    "candidate_structure_metadata_read_count": 28013,
+    "candidate_structure_read_error_count": 0,
+    "material_id_count": 163211,
+    "mp_prefixed_material_id_count": 163211,
+    "non_mp_prefixed_material_id_count": 0,
+    "provider_license_marker_counts": {
+      "BY-C": 28013
+    },
+    "provider_license_marker_is_training_approval": false,
+    "sqlite_index_path": "data/external/derived/stage9_3/materials_project_summary_index.sqlite",
+    "sqlite_index_sha256": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+    "summary_path": "data/external/raw/materials_project/expanded_20261225/summary/summary.jsonl"
+  },
+  "pairing_summary": {
+    "allowed_pairing_statuses": [
+      "exact_id_match",
+      "verified_structure_match",
+      "formula_only_unverified",
+      "ambiguous_formula_match",
+      "unmatched",
+      "incompatible_calculation_method"
+    ],
+    "ambiguous_formula_match_count": 3777,
+    "candidate_file": "WP10_9_4_PAIRING_CANDIDATES.jsonl",
+    "exact_id_match_count": 0,
+    "expanded_label_count": 17073,
+    "formula_only_unverified_count": 13190,
+    "incompatible_calculation_method_count_in_separate_jarvis_source": 75993,
+    "reliable_verified_structure_join_available": false,
+    "status_counts": {
+      "ambiguous_formula_match": 3777,
+      "formula_only_unverified": 13190,
+      "unmatched": 106
+    },
+    "status_counts_by_source_split": {
+      "historical_test:ambiguous_formula_match": 768,
+      "historical_test:formula_only_unverified": 2617,
+      "historical_test:unmatched": 30,
+      "train:ambiguous_formula_match": 3009,
+      "train:formula_only_unverified": 10573,
+      "train:unmatched": 76
+    },
+    "unmatched_count": 106,
+    "verified_structure_match_count": 0
+  },
+  "schema_version": "mat-ai/wp10.9.4-structure-label-audit/v1",
+  "source_compatibility_file": "WP10_9_4_SOURCE_COMPATIBILITY.json",
+  "stage": "WP10.9.4",
+  "structure_model_input_ready": false
+}

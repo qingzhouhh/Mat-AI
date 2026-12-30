@@ -1,0 +1,59 @@
+{
+  "schema_version": "mat-ai/tracking-training-config/v1",
+  "model_id": "curve-connection-scorer-governed-v1",
+  "description": "Governed linear continuation scorer trained only on locked Train fragments.",
+  "dataset": {
+    "dataset_id": "matcurvs_l1",
+    "dataset_version": "stage4-v1",
+    "fit_split": "train",
+    "selection_split": "val",
+    "holdout_role": "final_evaluation_only",
+    "allow_synthetic": false,
+    "allow_pseudo_in_train": false
+  },
+  "sampling": {
+    "positive_definition": "adjacent_fragments_of_same_annotated_curve",
+    "negative_definition": "different_curve_or_non_adjacent_same_curve_fragment",
+    "fragment_strategy": "two_or_three_contiguous_segments_with_one_sample_gap",
+    "max_gap_norm": 2.0,
+    "negatives_per_positive": 3,
+    "hard_negative_ranking": "l1_feature_distance_to_positive"
+  },
+  "features": [
+    "bias",
+    "dy_norm",
+    "direction_mismatch",
+    "gap_norm",
+    "curvature_mismatch",
+    "color_delta_norm",
+    "width_delta_norm",
+    "overlap_fraction"
+  ],
+  "training": {
+    "estimator": "LogisticRegression",
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "standardization": "zscore_non_bias_features_then_export_raw_weights",
+    "weight_clip": 8.0,
+    "c_grid": [0.02, 0.05, 0.2, 0.5],
+    "seed": 42
+  },
+  "selection": {
+    "split": "val",
+    "primary_metric": "curve_lr05",
+    "tie_breakers": [
+      "track_continuity",
+      "pair_average_precision",
+      "-false_merge_rate",
+      "-false_split_rate",
+      "mean_matched_iou",
+      "pair_roc_auc"
+    ]
+  },
+  "evaluation": {
+    "split": "val",
+    "threshold": 0.5,
+    "warm_repeat": true
+  }
+}

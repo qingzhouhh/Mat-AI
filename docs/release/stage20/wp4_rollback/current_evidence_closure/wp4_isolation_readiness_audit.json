@@ -1,0 +1,160 @@
+{
+  "actual_rollback_verified": false,
+  "audited_at": "2026-12-28T09:45:11+00:00",
+  "blocking_findings": [
+    "candidate_workspace_dirty",
+    "formal_release_manifest_missing",
+    "previous_stable_release_missing",
+    "execution_report_missing"
+  ],
+  "current_candidate": {
+    "actual_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+    "candidate_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+    "candidate_digest_matches": true,
+    "candidate_id": "rc-20261228T083429Z-f2dc0b77d924",
+    "candidate_kind": "release_candidate",
+    "exists": true,
+    "git_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "load_error": null,
+    "loaded": true,
+    "official": false,
+    "path": "docs/release/stage20/release_candidate_inventory.json",
+    "release_manifest": false,
+    "source_snapshot_sha256": "2d636f19c220ab1afbdde959d4f7c5bbca0703be855a898a5ceafbc5454cdad1",
+    "working_tree_clean": false
+  },
+  "current_git_state": {
+    "available": true,
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "status_entry_count": 365,
+    "working_tree_clean": false
+  },
+  "current_release_manifest": {
+    "errors": [],
+    "exists": false,
+    "fingerprints": null,
+    "label": "formal_release_manifest",
+    "path": "data/release_manifest.json",
+    "valid": false
+  },
+  "execution_report": {
+    "errors": [],
+    "exists": false,
+    "loaded": false,
+    "path": "docs/release/stage20/wp4_rollback/wp4_execution_evidence.json",
+    "verified": false
+  },
+  "failure_reasons": [
+    "当前工作树不干净，不能作为可回滚版本的稳定指纹。",
+    "当前版本的正式 Release Manifest 不存在。",
+    "没有可核验的上一稳定版本 Manifest。",
+    "没有提供 V2 到 V1 的真实回滚执行报告。"
+  ],
+  "fixture_only": false,
+  "generated_at": "2026-12-28T09:45:11+00:00",
+  "isolation": {
+    "blocking_findings": [],
+    "errors": [],
+    "exists": true,
+    "isolation_id": "wp4-20261228T094500Z-163612",
+    "isolation_root_disjoint": true,
+    "isolation_root_exists": true,
+    "isolation_root_sha256": "203cba76043f36ab581e66aa8f9b979e6cf0a47fb4ac84daa5607857d86f9d37",
+    "loaded": true,
+    "missing_services": [],
+    "path": "data/runtime/wp4/isolation_manifest.json",
+    "paths_isolated": true,
+    "ports": {
+      "agent_api": 18090,
+      "llama_server": 18080,
+      "matcurvs": 18108,
+      "materials-calc": 18106,
+      "materials-document": 18107,
+      "materials-eln": 18109,
+      "materials-literature": 18103,
+      "materials-property": 18104,
+      "materials-structure": 18105,
+      "public_api": 18091
+    },
+    "ports_disjoint_from_production": true,
+    "production_port_overlap": [],
+    "production_write_disabled": true,
+    "ready": true,
+    "required_paths": {
+      "config": true,
+      "data": true,
+      "logs": true,
+      "pids": true,
+      "runtime": true,
+      "sockets": true
+    },
+    "schema_valid": true,
+    "service_count": 10,
+    "services_bound": true
+  },
+  "local_stack_isolation": {
+    "agent_port_override": true,
+    "fixed_ports": [],
+    "fixed_runtime_paths": [],
+    "mcp_port_override": true,
+    "path": "scripts/local_stack.sh",
+    "present": true,
+    "root_override": true,
+    "runtime_override": true,
+    "supports_builtin_isolation": true
+  },
+  "mode": "blocked",
+  "next_actions": [
+    "提交并冻结当前版本，形成正式 Release Manifest。",
+    "确定上一稳定版本，验证其 Git Commit、模型、配置和数据 Manifest。",
+    "准备与生产目录、端口、数据目录完全隔离的测试环境清单。",
+    "在隔离环境执行 V2→V1 回滚，保存部署、切换、回滚、健康检查和产物校验日志。",
+    "使用本脚本校验回滚证据；证据不完整时继续保持 release_ready=false。"
+  ],
+  "ok": true,
+  "outputs": {
+    "audit": "docs/release/stage20/wp4_rollback/current_evidence_closure/wp4_isolation_readiness_audit.json",
+    "execution_contract": "docs/release/stage20/wp4_rollback/current_evidence_closure/EXECUTION_EVIDENCE_CONTRACT.json",
+    "readiness": "docs/release/stage20/wp4_rollback/current_evidence_closure/ISOLATED_ROLLBACK_READINESS.md"
+  },
+  "previous_stable_release": {
+    "errors": [],
+    "exists": false,
+    "fingerprints": null,
+    "label": "previous_stable_release",
+    "path": null,
+    "valid": false
+  },
+  "production_state_modified": false,
+  "readiness": {
+    "both_configs_recoverable": false,
+    "both_model_assets_accessible": false,
+    "current_asset_fingerprint_ready": false,
+    "current_candidate_fingerprint_available": true,
+    "isolated_environment_ready": true,
+    "prerequisites_met": false,
+    "previous_stable_release_ready": false,
+    "recovery_failure_plan_defined": true,
+    "test_data_isolated": true
+  },
+  "recovery_failure_policy": [
+    "停止隔离环境中的回滚动作，保持生产服务与生产数据不变。",
+    "保存失败阶段日志、当前进程状态、版本摘要和 Trace，不删除原始证据。",
+    "从隔离快照重新创建干净实例，确认端口、运行目录和数据目录仍与生产隔离。",
+    "重新校验 V2 与 V1 的代码、模型、配置和数据摘要后再执行回滚。",
+    "若隔离环境仍无法恢复，保持 WP4 阻断，禁止把失败演练改写为通过。"
+  ],
+  "release_ready": false,
+  "required_rollback_sequence": [
+    "Version V2",
+    "Health Check",
+    "Rollback Trigger",
+    "Version V1",
+    "Health Check",
+    "Artifact Verification"
+  ],
+  "schema_version": "mat-ai/stage20-wp4-isolation-readiness/v1",
+  "status": "wp4_real_rollback_blocked",
+  "wp4_completed": false
+}

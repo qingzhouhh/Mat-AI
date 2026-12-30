@@ -1,0 +1,169 @@
+{
+  "blocker_register_file": "WP10_9_5_BLOCKER_REGISTER.json",
+  "boundary": {
+    "data_downloaded": false,
+    "dependency_installed": false,
+    "git_write_operations": false,
+    "holdout_touched": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_configuration_modified": false,
+    "release_manifest_created": false,
+    "service_started_or_stopped": false
+  },
+  "chemical_system_group_split_is_holdout": false,
+  "chemical_system_group_split_reliable_for_internal_design": true,
+  "composition_model_only_ready": false,
+  "data_license_explicitly_approved": false,
+  "gates": [
+    {
+      "close_condition": "形成带证据 ID、适用范围和审核人的人工许可结论，明确允许训练、保存、再分发边界。",
+      "evidence_files": [
+        "WP10_9_0_SOURCE_AUDIT.json",
+        "WP10_9_0_SOURCE_AUDIT.md"
+      ],
+      "gate_id": "data_license_explicitly_approved",
+      "status": "requires_human_review",
+      "summary": "本地 BandGap train/test 许可均为 review_required，Materials Project 训练权限仍为 pending_review，模型资产许可为 UNVERIFIED。"
+    },
+    {
+      "close_condition": "逐条审核越界标签，冻结与模型输入一致的标签域，并为保留/排除样本形成可追溯决定。",
+      "evidence_files": [
+        "WP10_9_1_LABEL_AUDIT.json",
+        "WP10_9_1_LABEL_REVIEW_QUEUE.json"
+      ],
+      "gate_id": "label_domain_matches_prompt_contract",
+      "status": "failed",
+      "summary": "Prompt 声明 [0, 8] eV，但已有 15 个标签超过 8 eV；原文件不被裁剪或删除。"
+    },
+    {
+      "close_condition": "每条审核记录获得 accepted/rejected 等最终处置及审核人、时间和依据。",
+      "evidence_files": [
+        "WP10_9_1_LABEL_REVIEW_QUEUE.json",
+        "WP10_9_1_LABEL_SCHEMA.json"
+      ],
+      "gate_id": "label_anomalies_have_human_disposition",
+      "status": "requires_human_review",
+      "summary": "审核队列包含 19 条 needs_review 记录，包含越界标签和 4 条同化学式目标冲突记录。"
+    },
+    {
+      "close_condition": "已满足；后续若扩展元素表必须形成新版本并重新测试。",
+      "evidence_files": [
+        "WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+        "WP10_9_2_FEATURE_TEST_EVIDENCE.json"
+      ],
+      "gate_id": "element_support_contract_is_explicit",
+      "status": "passed",
+      "summary": "已建立 118 元素支持 Schema，并显式区分 supported、unsupported、missing、not_applicable；治理模式对缺失电负性 fail-closed。"
+    },
+    {
+      "close_condition": "完成逐行支持的训练掩码或弃权策略，或提供经审核的新元素属性表，且不得静默填补。",
+      "evidence_files": [
+        "WP10_9_2_ELEMENT_FEATURE_AUDIT.json",
+        "WP10_9_2_FEATURE_TEST_EVIDENCE.json"
+      ],
+      "gate_id": "historical_training_rows_all_fit_governed_feature_contract",
+      "status": "failed",
+      "summary": "现有数据有 142 条含不支持元素、3 条含缺失电负性的 He/Ne/Ar；旧特征会静默忽略不支持元素并对 He/Ne/Ar 电负性使用 2.0 代替。全部稀有气体行（含 Kr/Xe）共 69 条，均保留在审计范围内。"
+    },
+    {
+      "close_condition": "已满足为内部设计；如更改种子、比例或分组键，必须生成新版本。",
+      "evidence_files": [
+        "WP10_9_3_GROUP_SPLIT_MANIFEST.json",
+        "WP10_9_3_GROUP_METRICS.json"
+      ],
+      "gate_id": "chemical_system_group_split_is_reproducible",
+      "status": "passed",
+      "summary": "仅使用现有训练集生成 70/15/15 分组切分和 5 折分组 CV；化学体系、精确化学式和 legacy mpid 跨槽重叠均为 0。"
+    },
+    {
+      "close_condition": "获得授权后冻结与训练数据按论文/来源和化学体系隔离的新独立评测集及其 Manifest。",
+      "evidence_files": [
+        "WP10_9_0_SOURCE_AUDIT.json",
+        "WP10_9_3_GROUP_METRICS.json"
+      ],
+      "gate_id": "independent_evaluation_split_exists",
+      "status": "blocked",
+      "summary": "旧测试集与训练集共享 1025 个化学体系，且有 1185 条历史测试样本落在训练已出现体系中；它不能改名为 Holdout，本阶段也没有访问或创建新的外部独立测试集。"
+    },
+    {
+      "close_condition": "取得可追溯的身份映射或重建带结构 ID、来源、版本、计算方法的合法配对集，并逐条验证唯一性。",
+      "evidence_files": [
+        "WP10_9_4_STRUCTURE_LABEL_AUDIT.json",
+        "WP10_9_4_PAIRING_CANDIDATES.jsonl"
+      ],
+      "gate_id": "structure_label_pairing_is_verified",
+      "status": "blocked",
+      "summary": "legacy 数字 mpid 与本地 mp-* 精确交集为 0，公式弱匹配有 3774 个多结构歧义化学式，verified_structure_match 数量为 0。"
+    },
+    {
+      "close_condition": "为独立目标固定计算方法、单位、参考数据、许可和评测协议，且不把不同计算方法混为同一标签域。",
+      "evidence_files": [
+        "WP10_9_4_SOURCE_COMPATIBILITY.json",
+        "WP10_9_4_STRUCTURE_LABEL_AUDIT.json"
+      ],
+      "gate_id": "jarvis_labels_are_calculation_compatible",
+      "status": "blocked",
+      "summary": "JARVIS 有 75993 条 OptB88vdW 记录，现有标签计算方法未记录；只能独立记录，不能直接并入。"
+    },
+    {
+      "close_condition": "固定数据集版本、文件 SHA-256、生成代码/函数、泛函或实验口径以及源数据许可证据。",
+      "evidence_files": [
+        "WP10_9_0_SOURCE_AUDIT.json",
+        "WP10_9_1_LABEL_SCHEMA.json"
+      ],
+      "gate_id": "training_data_provenance_and_method_are_fixed",
+      "status": "failed",
+      "summary": "训练数据 revision 未固定，原切分生成过程未记录，标签生成函数和计算泛函未记录。"
+    },
+    {
+      "close_condition": "在许可、标签、特征、切分和评测门禁满足后，获得单独的训练授权与隔离输出目录。",
+      "evidence_files": [
+        "WP10_9_5_TRAINING_READINESS.json"
+      ],
+      "gate_id": "explicit_model_training_authorization_exists",
+      "status": "blocked",
+      "summary": "当前任务明确禁止训练和修改模型；尚无覆盖新训练实验的独立授权。"
+    }
+  ],
+  "generated_at": "2026-12-29T19:23:40+00:00",
+  "historical_rf_can_remain_reference": true,
+  "historical_rf_status": "reproducible_historical_baseline_only",
+  "independent_test_ready": false,
+  "permission_to_start_next_model_experiment": false,
+  "release_ready": false,
+  "required_next_actions": [
+    "完成人工许可与训练授权审核，不能把审计结论当作授权。",
+    "逐条处置越界标签和同化学式目标冲突，冻结新的标签域。",
+    "为 unsupported/missing/not_applicable 属性建立显式规则和行级资格掩码。",
+    "获得可追溯的结构身份映射后再建设 structure-aware 训练数据。",
+    "冻结独立评测集和训练 Manifest 后，另行申请模型实验授权。"
+  ],
+  "schema_version": "mat-ai/wp10.9.5-training-readiness/v1",
+  "stage": "WP10.9.5",
+  "structure_model_ready": false,
+  "structure_model_state": "structure_model_blocked",
+  "structure_pairing_verified": false,
+  "summary": {
+    "ambiguous_formula_count": 3774,
+    "historical_test_mae_ev": 0.730709,
+    "historical_test_r2": 0.61513,
+    "historical_test_rows_in_shared_systems": 1185,
+    "historical_test_samples": 3415,
+    "internal_group_split_overlap": 0,
+    "jarvis_rows_kept_separate": 75993,
+    "label_review_queue_rows": 19,
+    "labels_above_8_ev": 15,
+    "missing_noble_gas_electronegativity_rows": 3,
+    "noble_gas_rows": 69,
+    "shared_chemical_system_count": 1025,
+    "training_chemical_system_groups": 10798,
+    "training_data_samples": 13658,
+    "unsupported_element_rows": 142,
+    "verified_structure_pairings": 0
+  },
+  "test_evidence_file": "WP10_9_5_TEST_EVIDENCE.json",
+  "training_authorized": false,
+  "training_readiness_state": "training_blocked",
+  "wp10_9_audit_complete": true
+}

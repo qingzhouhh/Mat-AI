@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "acceptance": {
+      "bytes": 3931,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_acceptance.json",
+      "sha256": "23e5fc108718fa334046b0fc1cf5c9aa67ea759fd12de4ab7bdd34d532d421b1"
+    },
+    "final_closeout": {
+      "bytes": 71613,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_final_closeout.json",
+      "sha256": "010af0e59e389bcc092950067f6e9d7270010f495c598c5372383396bf51726d"
+    },
+    "markdown_report": {
+      "bytes": 5967,
+      "exists": true,
+      "path": "docs/release/stage20/WP6_6_FINAL_CLOSEOUT.md",
+      "sha256": "e3ef7dab67928c3c6fafb2e213e846d7ddb3d3bb135dc28bcaa7d621850a2e88"
+    }
+  },
+  "audit_mode": "read_only_final_closeout",
+  "formal_release_manifest_created": false,
+  "generated_at": "2026-12-29T00:48:46+00:00",
+  "note": "本清单不是正式 Release Manifest，且不包含自身的 SHA-256。",
+  "release_manifest": false,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6-artifact-manifest/v1",
+  "status": "wp6_6_closeout_complete_release_blocked",
+  "wp7_started": false
+}

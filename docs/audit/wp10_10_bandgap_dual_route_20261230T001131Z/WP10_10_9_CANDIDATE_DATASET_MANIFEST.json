@@ -1,0 +1,32 @@
+{
+  "blocking_reasons": [
+    "verified_structure_pairing_count_is_zero",
+    "label_calculation_method_not_recorded",
+    "training_license_not_approved",
+    "no_independent_structure_model_evaluation_set",
+    "no_training_authorization"
+  ],
+  "candidate_training_record_count": 0,
+  "excluded_record_count": 17073,
+  "exclusion_reason_counts": {
+    "calculation_method_not_approved": 17073,
+    "formal_training_authorization_absent": 17073,
+    "license_not_approved": 17073,
+    "structure_match_not_verified": 17073
+  },
+  "formal_dataset_created": false,
+  "formal_dataset_path": null,
+  "formal_dataset_sha256": null,
+  "generated_at": "2026-12-30T00:11:59+00:00",
+  "input_label_record_count": 17073,
+  "jarvis_record_count_retained_separately": 75993,
+  "pairing_status_counts": {
+    "ambiguous": 3777,
+    "candidate": 13190,
+    "unmatched": 106
+  },
+  "schema_version": "mat-ai/wp10.10.9-dataset-preparation/v1",
+  "stage": "WP10.10.9",
+  "structure_model_state": "structure_model_blocked",
+  "verified_structure_record_count": 0
+}

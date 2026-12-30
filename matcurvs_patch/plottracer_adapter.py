@@ -22,6 +22,7 @@ import cv2
 
 from matcurvs_patch.lite_engine import detect_plot_area
 from matcurvs_patch.inference_runtime import MODEL_INFERENCE_LOCK
+from matcurvs_patch.runtime.model_runtime import load_yolo_model
 from agent.service_queue import service_slot
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -77,12 +78,14 @@ def _predict_axis_boxes_on_cpu(
     """Return every Axis YOLO box using the CPU backend."""
 
     from matdeplot.schema import Box
-    from ultralytics import YOLO
-
     key = str(Path(checkpoint).resolve())
     model = _CPU_AXIS_YOLO_MODELS.get(key)
     if model is None:
-        model = YOLO(key)
+        model, _ = load_yolo_model(
+            key,
+            model_id="matcurvs-axis-yolo",
+            device="cpu",
+        )
         _CPU_AXIS_YOLO_MODELS[key] = model
     prediction = model.predict(
         source=str(image_path),
@@ -225,14 +228,17 @@ def warmup_axis_yolo_cpu(
     checkpoint: str = DEFAULT_AXIS_CHECKPOINT,
 ) -> dict:
     """Load the CPU Axis YOLO weights once during service startup."""
-    from ultralytics import YOLO
-
     path = Path(checkpoint)
     if not path.is_file():
         raise FileNotFoundError(path)
     key = str(path.resolve())
     if key not in _CPU_AXIS_YOLO_MODELS:
-        _CPU_AXIS_YOLO_MODELS[key] = YOLO(key)
+        model, _ = load_yolo_model(
+            key,
+            model_id="matcurvs-axis-yolo",
+            device="cpu",
+        )
+        _CPU_AXIS_YOLO_MODELS[key] = model
     return {
         "checkpoint": key,
         "device": "cpu",

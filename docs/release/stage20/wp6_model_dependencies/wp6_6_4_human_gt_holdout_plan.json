@@ -1,0 +1,193 @@
+{
+  "acceptance_criteria_for_future_materialization": [
+    "Every image and annotation has complete, verifiable provenance and permission evidence.",
+    "All Holdout groups are disjoint from existing MatCurvs Train, Validation and Holdout groups.",
+    "All labels are human_manual and include independent double annotation plus arbitration where required.",
+    "Axis units, calibration and uncertainty are recorded for every evaluable curve.",
+    "The frozen Holdout manifest, image tree and labels have SHA-256 digests and two-person approval.",
+    "Evaluation commands and results are recorded separately from the frozen dataset."
+  ],
+  "annotation_protocol": {
+    "annotator_blinding": "Each annotator labels independently without seeing the other annotation.",
+    "arbitration_required_when": [
+      "curve count differs",
+      "axis calibration differs materially",
+      "curve identity or crossing topology differs",
+      "panel is unreadable or partially clipped"
+    ],
+    "minimum_independent_annotators": 2,
+    "original_label_preservation": true,
+    "quality_metrics": [
+      "exact_curve_count_agreement",
+      "foreground_mask_iou",
+      "centerline_bidirectional_distance",
+      "axis_calibration_error",
+      "curve_identity_switch_rate",
+      "unreadable_panel_rate"
+    ],
+    "revision_history_required": true,
+    "third_party_arbitration": true
+  },
+  "annotation_schema": {
+    "axis_fields": [
+      "axis_id",
+      "name",
+      "unit",
+      "scale_linear_or_log",
+      "tick_pixel_positions",
+      "tick_values",
+      "calibration_polyline_or_matrix",
+      "calibration_residual",
+      "inverted_x_or_y",
+      "calibration_confidence"
+    ],
+    "curve_fields": [
+      "curve_id",
+      "sample_or_condition_label",
+      "line_style_and_color",
+      "pixel_mask",
+      "centerline_pixels",
+      "real_x_real_y_points",
+      "point_order",
+      "crossing_breaks",
+      "occluded_segments",
+      "physical_unit",
+      "annotation_confidence"
+    ],
+    "ground_truth_origin_value": "human_manual",
+    "required_objects": [
+      "panel_metadata",
+      "coordinate_axes",
+      "curves",
+      "curve_visibility_and_occlusion",
+      "uncertainty",
+      "review_events"
+    ]
+  },
+  "current_evidence": {
+    "existing_l1_holdout_groups": 72,
+    "existing_l1_holdout_locked": true,
+    "existing_l1_holdout_samples": 90,
+    "existing_l1_human_manual_count": 204,
+    "existing_l1_sample_count": 204,
+    "independence_sufficient_for_formal_release": false
+  },
+  "deduplication": {
+    "check_against": [
+      "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+      "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+      "round2 manifests when explicitly authorized"
+    ],
+    "exact_duplicate_policy": "exclude",
+    "near_duplicate_policy": "quarantine_and_human_review",
+    "required_keys": [
+      "doi",
+      "paper_pdf_sha256",
+      "page_index",
+      "panel_image_sha256",
+      "perceptual_dhash",
+      "curve_payload_sha256"
+    ]
+  },
+  "eligible_to_build_now": false,
+  "generated_at": "2026-12-29T05:31:32+00:00",
+  "independence_requirements": {
+    "existing_doi_groups_excluded": true,
+    "existing_paper_ids_excluded": true,
+    "existing_pdf_and_image_fingerprints_excluded": true,
+    "never_mix_with_round2_holdout": true,
+    "paper_group_isolation_required": true,
+    "separate_from_existing_l1_holdout": true
+  },
+  "lock_and_access_control": {
+    "access_roles": [
+      "dataset_owner",
+      "annotator",
+      "reviewer",
+      "holdout_custodian",
+      "evaluator"
+    ],
+    "audit_log_required": true,
+    "evaluator_cannot_modify_labels": true,
+    "existing_holdout_must_remain_untouched": true,
+    "holdout_locked": true,
+    "lock_manifest_sha256_required": true,
+    "plaintext_keys_or_credentials_required": false,
+    "two_person_release_required": true
+  },
+  "materialization_gate": {
+    "authorization_required": true,
+    "required_authorizations": [
+      "source-image-use authorization for every included paper",
+      "human annotation resourcing approval",
+      "third-party arbitration and reviewer approval",
+      "holdout custodian appointment",
+      "separate execution authorization"
+    ],
+    "stop_conditions": [
+      "source image rights are unrecorded",
+      "paper or paper group overlaps an existing dataset",
+      "a pseudo-label is proposed as human ground truth",
+      "existing Holdout or round2 split would be changed",
+      "a credential or inaccessible private source is required"
+    ]
+  },
+  "new_holdout_created": false,
+  "new_holdout_evaluated": false,
+  "plan_complete": true,
+  "provenance_mapping": {
+    "required_chain": [
+      "doi_or_paper_id",
+      "paper_pdf_sha256",
+      "page_index",
+      "figure_id",
+      "panel_id",
+      "panel_image_sha256"
+    ],
+    "required_records": [
+      "source_url_or_local_input",
+      "permission_evidence_id",
+      "pdf_page_and_panel_bbox",
+      "panel_crop_procedure",
+      "image_mime_and_dimensions",
+      "annotation_version"
+    ]
+  },
+  "purpose": "Define an independent, authorized human ground-truth image-curve evaluation set without touching MatCurvs Train, Validation or the existing locked Holdout.",
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.4-human-gt-holdout-plan/v1",
+  "source_and_rights": {
+    "allowed_only_with_explicit_source_image_rights": true,
+    "existing_l1_holdout_reuse_allowed": false,
+    "jarvis_or_materials_project_as_image_ground_truth": false,
+    "per_record_rights_fields": [
+      "license_or_permission_statement",
+      "permission_scope",
+      "evidence_id",
+      "approved_by",
+      "approved_at",
+      "allowed_use",
+      "redistribution_allowed"
+    ],
+    "pseudo_labels_as_human_ground_truth": false,
+    "starrydata2_numeric_curves_as_image_ground_truth": false,
+    "unauthorized_paper_images_allowed": false
+  },
+  "split_protocol": {
+    "additional_constraints": [
+      "Do not reuse any existing MatCurvs L1 paper group in the independent Holdout.",
+      "Do not tune on Holdout.",
+      "Do not change split membership after lock."
+    ],
+    "group_isolation_required": true,
+    "group_key": "paper_doi_or_paper_id",
+    "holdout_selected_once_and_frozen": true,
+    "paper_or_group_may_cross_splits": false,
+    "proposed_ratios": {
+      "holdout": 0.25,
+      "train": 0.6,
+      "val": 0.15
+    }
+  },
+  "status": "design_only_not_materialized"
+}

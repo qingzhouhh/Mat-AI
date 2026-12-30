@@ -1,0 +1,120 @@
+{
+  "schema_version": "mat-ai/stage20-wp6.4-runtime-targets/v1",
+  "status": "fixed_target_combination",
+  "release_ready": false,
+  "scope": "linux-x86_64",
+  "platform": {
+    "os": "Ubuntu 22.04.4 LTS",
+    "machine": "x86_64",
+    "glibc": "2.35",
+    "cpu_fallback_supported": true
+  },
+  "hardware_reference": {
+    "gpu": "NVIDIA GeForce RTX 3090 24 GiB",
+    "driver": "595.71.05",
+    "cuda": "12.4",
+    "note": "The CUDA profile is an optional accelerator profile. A failed GPU integrity check must fall back to CPU or disable the affected model capability; it must not be reported as GPU ready."
+  },
+  "environments": {
+    "agent_cpu": {
+      "python": "3.12.4",
+      "environment": ".venv",
+      "lock_file": "deploy/requirements-agent-cpu.lock.txt",
+      "torch": "2.5.1+cpu",
+      "torchvision": "0.20.1+cpu",
+      "accelerator": "cpu_only",
+      "expected_packages": [
+        "anyio",
+        "accelerate",
+        "fastapi",
+        "jsonschema",
+        "polars",
+        "pyarrow",
+        "starlette",
+        "torch",
+        "torchvision",
+        "transformers",
+        "ultralytics"
+      ]
+    },
+    "agent_cu124": {
+      "python": "3.12.4",
+      "environment": ".venv",
+      "lock_file": "deploy/requirements-agent-cu124.lock.txt",
+      "torch": "2.5.1+cu124",
+      "torchvision": "0.20.1+cu124",
+      "accelerator": "cuda_12_4_optional",
+      "requires_external_cuda_runtime": false,
+      "expected_packages": [
+        "anyio",
+        "accelerate",
+        "fastapi",
+        "jsonschema",
+        "polars",
+        "pyarrow",
+        "starlette",
+        "torch",
+        "torchvision",
+        "transformers",
+        "ultralytics"
+      ]
+    },
+    "paddleocr": {
+      "python": "3.12.4",
+      "environment": ".venv-paddle",
+      "lock_file": "deploy/requirements-paddle.lock.txt",
+      "distribution": "3.8.0",
+      "paddlex": "3.8.0",
+      "paddlepaddle": "3.2.1",
+      "numpy": "2.3.5",
+      "opencv_contrib_python": "4.10.0.84",
+      "device": "cpu_by_default",
+      "optional_gpu": true
+    },
+    "plottracer": {
+      "python": "3.14.10",
+      "environment": ".venv-plottracer",
+      "lock_file": "deploy/requirements-plottracer.lock.txt",
+      "version": "0.2.0",
+      "source_repository": "https://github.com/SMTG-Bham/plottracer.git",
+      "source_tag": "v0.2.0",
+      "source_commit": "b46ba8fafae2d69252b7e82f535037cbd39675fc",
+      "extras": [
+        "ocr"
+      ],
+      "rapidocr": "3.9.2",
+      "onnxruntime": "1.32.0",
+      "opencv_python": "5.1.0.95",
+      "numpy": "2.5.5",
+      "build_backend": "uv-build==0.13.13"
+    }
+  },
+  "runtime_components": {
+    "llama_server": {
+      "version": "1.1.1-dev",
+      "build": 13150,
+      "source_commit": "0bc838c75ca2daedab8791077f954a0b8eff0c15",
+      "observed_binary_sha256": "b50cccd4579c15b9f1ebdd1ca646cfc038ff6912a8fc18bd85ace16ab8950e94",
+      "distribution_mode": "external executable",
+      "reproduction_note": "The clean source build and binary digest become release-bound in WP6.4.4; the observed digest is not a release approval."
+    },
+    "matcurvs_source": {
+      "source_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+      "distribution_mode": "external source checkout",
+      "reproduction_note": "The observed checkout contains uncommitted files. Clean-source ownership and archive pinning remain in WP6.4.4."
+    }
+  },
+  "fallback_policy": {
+    "cuda_unavailable": "Use the agent_cpu profile or mark GPU-backed capabilities unavailable; deterministic tools remain available.",
+    "paddleocr_unavailable": "Continue without coordinate-axis OCR and report OCR-dependent fields as needs_review or unavailable.",
+    "plottracer_unavailable": "Use the lightweight/OpenCV extraction path when available and report the richer tracker as unavailable.",
+    "chat_model_unavailable": "Deterministic analysis, API, MCP tools and local literature retrieval remain available; free-form model answers are unavailable."
+  },
+  "boundaries": {
+    "models_downloaded": false,
+    "training_started": false,
+    "holdout_executed": false,
+    "model_weights_modified": false,
+    "release_manifest_created": false
+  }
+}

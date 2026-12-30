@@ -1,0 +1,149 @@
+{
+  "capabilities": [
+    {
+      "asset_id": "chat-qwen3-14b-q4-k-m",
+      "available": true,
+      "capability_id": "chat",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:chat-qwen3-14b-q4-k-m:500a8806e85e"
+    },
+    {
+      "asset_id": "vision-qwen3-vl-4b",
+      "available": true,
+      "capability_id": "vision_qwen3_4b",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:vision-qwen3-vl-4b:0af633891c04"
+    },
+    {
+      "asset_id": "vision-qwen2-5-vl-7b",
+      "available": true,
+      "capability_id": "vision_qwen2_5_7b",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:vision-qwen2-5-vl-7b:e4849f88043a"
+    },
+    {
+      "asset_id": "matcurvs-axis-yolo",
+      "available": true,
+      "capability_id": "axis_detection",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:matcurvs-axis-yolo:cfec499d888f"
+    },
+    {
+      "asset_id": "matcurvs-legend-yolo",
+      "available": true,
+      "capability_id": "legend_detection",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:matcurvs-legend-yolo:9e1bbdfcabef"
+    },
+    {
+      "asset_id": "project-foreground-hybrid",
+      "available": true,
+      "capability_id": "foreground_segmentation",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:project-foreground-hybrid:747ce0d45602"
+    },
+    {
+      "asset_id": "project-instance-router",
+      "available": true,
+      "capability_id": "instance_router",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:project-instance-router:0bef8266b1f4"
+    },
+    {
+      "asset_id": "evidence-fusion-ranker-v3",
+      "available": true,
+      "capability_id": "evidence_ranking",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:evidence-fusion-ranker-v3:d0e8a70483e4"
+    },
+    {
+      "asset_id": "curve-connection-scorer-v1",
+      "available": true,
+      "capability_id": "curve_connection",
+      "required_for_core_agent": true,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:curve-connection-scorer-v1:10b466793fab"
+    },
+    {
+      "asset_id": "band-gap-rf-model",
+      "available": true,
+      "capability_id": "band_gap_prediction",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:band-gap-rf-model:f00bc69ca7f2"
+    },
+    {
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "available": false,
+      "capability_id": "dense_embedding",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "optional_missing",
+      "trace_id": "wp663:rag-qwen3-embedding-0-6b:missing"
+    },
+    {
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "available": false,
+      "capability_id": "rag_reranking",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "optional_missing",
+      "trace_id": "wp663:rag-bge-reranker-v2-m3:missing"
+    },
+    {
+      "asset_id": "component:paddleocr",
+      "available": true,
+      "capability_id": "paddleocr_axis",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:component:paddleocr"
+    },
+    {
+      "asset_id": "component:plottracer",
+      "available": true,
+      "capability_id": "plottracer_curve_tracing",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "real_inference_verified",
+      "trace_id": "wp663:component:plottracer"
+    },
+    {
+      "asset_id": "component:mlip",
+      "available": false,
+      "capability_id": "mlip",
+      "required_for_core_agent": false,
+      "scientific_accuracy_verified": false,
+      "status": "requires_live_model",
+      "trace_id": "wp663:component:mlip"
+    }
+  ],
+  "generated_at": "2026-12-29T05:40:01+00:00",
+  "gpu_integrity_verified": true,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.3-capability-matrix/v1",
+  "summary": {
+    "capability_count": 15,
+    "optional_missing_count": 2,
+    "real_inference_verified_count": 12,
+    "requires_live_model_count": 1
+  }
+}

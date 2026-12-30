@@ -1,0 +1,27 @@
+{
+  "artifacts": [
+    {
+      "bytes": 145827,
+      "path": "wp10_3_panel_rows.jsonl",
+      "sha256": "e649a5a8bb69d0553b147ab87dc7b51bbfad341c4659fb904aa7321058a7a324"
+    },
+    {
+      "bytes": 41304,
+      "path": "WP10_3_INSTANCE_SEPARATION.json",
+      "sha256": "1e5d4845fabe199f524aa438327d46136404acf1da8f940a9239cc0d10b85c57"
+    },
+    {
+      "bytes": 997,
+      "path": "WP10_3_ACCEPTANCE.json",
+      "sha256": "cea9ae99f0fe24ab1df7bcddb9ffcbfa427f06b5e53d899792c15a3856c5eb35"
+    },
+    {
+      "bytes": 2708,
+      "path": "WP10_3_INSTANCE_SEPARATION_REPORT.md",
+      "sha256": "eb43642240fc6a043000c8709e680b0b5a68821d2df1fde3ba3fa2c934a79ee2"
+    }
+  ],
+  "generated_at": "2026-12-29T13:01:14+00:00",
+  "schema_version": "mat-ai/wp10.3-artifact-manifest/v1",
+  "stage": "WP10.3"
+}

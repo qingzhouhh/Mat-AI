@@ -158,6 +158,21 @@ def route_request(
         }
 
     if answer_mode != "knowledge":
+        from .materials_data_route import plan_materials_data_request
+
+        data_plan = plan_materials_data_request(text)
+        if data_plan:
+            return {
+                "route": "structured_materials_data",
+                "resource_class": "cpu",
+                "requires_model": False,
+                "requires_vision": False,
+                "reason": "deterministic_materials_data_tool_plan",
+                "confidence": 0.96,
+                "planned_tool": str(data_plan.get("tool") or ""),
+                "source": str(data_plan.get("source") or ""),
+            }
+
         from .xrd_phase_match import plan_local_xrd_match_request
 
         if plan_local_xrd_match_request(text):

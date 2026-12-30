@@ -1,0 +1,18 @@
+{
+  "artifact_count": 2,
+  "artifacts": [
+    {
+      "bytes": 26031,
+      "path": "WP10_10_0_BASELINE.json",
+      "sha256": "62a22757873a4b9d3fcca9927b4bb88c564987b2bb7d9cba1ccc9c3c67d59d31"
+    },
+    {
+      "bytes": 1438,
+      "path": "WP10_10_0_BASELINE_REPORT.md",
+      "sha256": "0153c481c5d3b98c93a176c0fc7eeb1f4bbd7ad974c7985a79556b6da45ee5ff"
+    }
+  ],
+  "generated_at": "2026-12-30T00:11:31+00:00",
+  "schema_version": "mat-ai/wp10.10-artifact-manifest/v1",
+  "stage": "WP10.10"
+}

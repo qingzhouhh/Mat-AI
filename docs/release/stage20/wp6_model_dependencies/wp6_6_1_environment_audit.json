@@ -1,0 +1,1573 @@
+{
+  "audit_checks": {
+    "all_source_refs_exist": true,
+    "blocker_mapping_present": true,
+    "blocker_owned_by_wp6_6_1": true,
+    "blocker_present_in_wp6_6_baseline": true,
+    "environment_probe_completed": true,
+    "focus_packages_captured": true,
+    "lock_contains_sse_starlette": true,
+    "lock_expects_sse_starlette_3_0_2": true,
+    "lock_file_exact_versions": true,
+    "lock_file_exists": true,
+    "lock_file_hash_pinned": true,
+    "pip_check_captured": true,
+    "pip_show_captured": true,
+    "project_sse_import_scan_completed": true,
+    "read_only_boundaries_preserved": true,
+    "runtime_services_scan_completed": true,
+    "runtime_target_lock_path_matches": true
+  },
+  "blocker": {
+    "acceptance_criteria": [
+      "pip show、发行版路径和 sys.path 证明 sse-starlette 来自预期环境，而非 system-site-packages 遮蔽。",
+      "隔离环境中 sse-starlette 精确为 3.0.2，依赖闭包与 Agent CUDA 锁文件一致。",
+      "FastAPI、Starlette、AnyIO 兼容性探针和 SSE 接口契约测试通过。",
+      "API 与 Agent 回归测试通过；修复方案可重复执行并包含回滚步骤。",
+      "未获授权时原 Agent CUDA 环境保持不变，且不得宣称偏差已修复。"
+    ],
+    "affected_asset": [
+      "runtime:python",
+      "dependency-lock:agent_cu124"
+    ],
+    "affected_profile": [
+      "chat",
+      "full_demo",
+      "project_models"
+    ],
+    "baseline_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_baseline.json",
+    "blocker_id": "WP6_5-BLK-011",
+    "current_status": "open",
+    "evidence_required": [
+      "environment_snapshot_before",
+      "sys_path_and_pip_show",
+      "lockfile_dependency_diff",
+      "framework_compatibility_tests",
+      "api_and_agent_regression_results",
+      "rollback_plan"
+    ],
+    "mandatory_id": "sse_starlette_version_mismatch",
+    "mapping_path": "docs/release/stage20/wp6_model_dependencies/wp6_6_blocker_mapping.json",
+    "normalized_status": "open",
+    "owner_work_package": "WP6.6.1",
+    "present_in_wp6_6_baseline": true,
+    "present_in_wp6_6_blocker_mapping": true,
+    "related_work_packages": [
+      "WP6.6.2",
+      "WP6.6.5"
+    ],
+    "required_authorization": {
+      "approver_role": "runtime_owner",
+      "conditional": false,
+      "evidence_required": [
+        "pre_change_environment_snapshot",
+        "dependency_diff",
+        "rollback_plan"
+      ],
+      "required": true,
+      "scope": "允许创建隔离验证环境；修改共享 Agent CUDA 环境需另行明确授权。",
+      "types": [
+        "environment_change_authorization",
+        "isolated_environment_creation_authorization"
+      ]
+    },
+    "risk_level": "critical",
+    "source_refs": [
+      "docs/release/stage20/WP6_4_5_ENVIRONMENT_AUDIT.md"
+    ],
+    "source_status": "blocked",
+    "title": "Agent CUDA 环境的 sse-starlette 版本与锁文件不一致"
+  },
+  "clean_rebuild_verified": false,
+  "compatibility": {
+    "all_focus_imports_succeeded": true,
+    "declared_constraints": [
+      {
+        "child": "starlette",
+        "child_active_version": "0.46.2",
+        "marker": null,
+        "parent": "fastapi",
+        "parent_version": "0.115.14",
+        "raw_requirement": "starlette<0.47.0,>=0.40.0",
+        "satisfied": true,
+        "specifier": "<0.47.0,>=0.40.0"
+      },
+      {
+        "child": "anyio",
+        "child_active_version": "4.16.0",
+        "marker": "python_version < \"3.14\"",
+        "parent": "mcp",
+        "parent_version": "2.3.0",
+        "raw_requirement": "anyio>=4.9; python_version < '3.14'",
+        "satisfied": true,
+        "specifier": ">=4.9"
+      },
+      {
+        "child": "sse-starlette",
+        "child_active_version": "3.7.1",
+        "marker": null,
+        "parent": "mcp",
+        "parent_version": "2.3.0",
+        "raw_requirement": "sse-starlette>=3.0.0",
+        "satisfied": true,
+        "specifier": ">=3.0.0"
+      },
+      {
+        "child": "starlette",
+        "child_active_version": "0.46.2",
+        "marker": "python_version < \"3.14\"",
+        "parent": "mcp",
+        "parent_version": "2.3.0",
+        "raw_requirement": "starlette>=0.27; python_version < '3.14'",
+        "satisfied": true,
+        "specifier": ">=0.27"
+      },
+      {
+        "child": "uvicorn",
+        "child_active_version": "0.56.0",
+        "marker": "sys_platform != \"emscripten\"",
+        "parent": "mcp",
+        "parent_version": "2.3.0",
+        "raw_requirement": "uvicorn>=0.31.1; sys_platform != 'emscripten'",
+        "satisfied": true,
+        "specifier": ">=0.31.1"
+      },
+      {
+        "child": "starlette",
+        "child_active_version": "0.46.2",
+        "marker": null,
+        "parent": "sse-starlette",
+        "parent_version": "3.7.1",
+        "raw_requirement": "starlette>=0.49.1",
+        "satisfied": false,
+        "specifier": ">=0.49.1"
+      },
+      {
+        "child": "anyio",
+        "child_active_version": "4.16.0",
+        "marker": null,
+        "parent": "sse-starlette",
+        "parent_version": "3.7.1",
+        "raw_requirement": "anyio>=4.7.0",
+        "satisfied": true,
+        "specifier": ">=4.7.0"
+      },
+      {
+        "child": "anyio",
+        "child_active_version": "4.16.0",
+        "marker": null,
+        "parent": "starlette",
+        "parent_version": "0.46.2",
+        "raw_requirement": "anyio<5,>=3.6.2",
+        "satisfied": true,
+        "specifier": "<5,>=3.6.2"
+      }
+    ],
+    "evaluation_unknown_constraints": [],
+    "focus_package_imports": {
+      "anyio": {
+        "error_type": null,
+        "imported": true,
+        "name": "anyio",
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anyio/__init__.py",
+        "version": null
+      },
+      "fastapi": {
+        "error_type": null,
+        "imported": true,
+        "name": "fastapi",
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/fastapi/__init__.py",
+        "version": "0.115.14"
+      },
+      "mcp": {
+        "error_type": null,
+        "imported": true,
+        "name": "mcp",
+        "path": "/root/miniconda3/lib/python3.12/site-packages/mcp/__init__.py",
+        "version": null
+      },
+      "sse-starlette": {
+        "error_type": null,
+        "imported": true,
+        "name": "sse_starlette",
+        "path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette/__init__.py",
+        "version": "3.7.1"
+      },
+      "starlette": {
+        "error_type": null,
+        "imported": true,
+        "name": "starlette",
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette/__init__.py",
+        "version": "0.46.2"
+      },
+      "uvicorn": {
+        "error_type": null,
+        "imported": true,
+        "name": "uvicorn",
+        "path": "/root/miniconda3/lib/python3.12/site-packages/uvicorn/__init__.py",
+        "version": "0.56.0"
+      }
+    },
+    "interpretation": "sse-starlette 与 FastAPI/Starlette 的导入成功不代表依赖闭包通过；当前冲突由生效发行版元数据和 pip check 共同确认。",
+    "pip_check": {
+      "error": null,
+      "passed": false,
+      "returncode": 1,
+      "stderr": "",
+      "stdout": "sse-starlette 3.7.1 has requirement starlette>=0.49.1, but you have starlette 0.46.2."
+    },
+    "pip_check_matches_detected_conflicts": true,
+    "pip_show": {
+      "error": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Name: sse-starlette\nVersion: 3.7.1\nSummary: SSE plugin for Starlette\nHome-page: https://github.com/sysid/sse-starlette\nAuthor: \nAuthor-email: sysid <sysid@gmx.de>\nLicense-Expression: BSD-3-Clause\nLocation: /root/miniconda3/lib/python3.12/site-packages\nRequires: anyio, starlette\nRequired-by: mcp\n---\nName: fastapi\nVersion: 0.115.14\nSummary: FastAPI framework, high performance, easy to learn, fast to code, ready for production\nHome-page: https://github.com/fastapi/fastapi\nAuthor: \nAuthor-email: =?utf-8?q?Sebasti=C3=A1n_Ram=C3=ADrez?= <tiangolo@gmail.com>\nLicense: \nLocation: /root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages\nRequires: pydantic, starlette, typing-extensions\nRequired-by: \n---\nName: starlette\nVersion: 0.46.2\nSummary: The little ASGI library that shines.\nHome-page: https://github.com/encode/starlette\nAuthor: \nAuthor-email: Tom Christie <tom@tomchristie.com>\nLicense-Expression: BSD-3-Clause\nLocation: /root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages\nRequires: anyio\nRequired-by: fastapi, mcp, sse-starlette\n---\nName: anyio\nVersion: 4.16.0\nSummary: High-level concurrency and networking framework on top of asyncio or Trio\nHome-page: \nAuthor: \nAuthor-email: Alex Grönholm <alex.gronholm@nextday.fi>\nLicense-Expression: MIT\nLocation: /root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages\nRequires: idna, typing_extensions\nRequired-by: anthropic, google-genai, httpx, httpx2, jupyter_server, mcp, openai, pydantic-ai-slim, pydantic-evals, pydantic-graph, sse-starlette, starlette\n---\nName: mcp\nVersion: 2.3.0\nSummary: Model Context Protocol SDK\nHome-page: https://modelcontextprotocol.io\nAuthor: Model Context Protocol a Series of LF Projects, LLC.\nAuthor-email: \nLicense: MIT\nLocation: /root/miniconda3/lib/python3.12/site-packages\nRequires: anyio, httpx2, jsonschema, mcp-types, opentelemetry-api, pydantic, pyjwt, python-multipart, sse-starlette, starlette, typing-extensions, typing-inspection, uvicorn\nRequired-by: \n---\nName: uvicorn\nVersion: 0.56.0\nSummary: The lightning-fast ASGI server.\nHome-page: https://uvicorn.dev/\nAuthor: \nAuthor-email: Tom Christie <tom@tomchristie.com>\nLicense-Expression: BSD-3-Clause\nLocation: /root/miniconda3/lib/python3.12/site-packages\nRequires: click, h11\nRequired-by: mcp"
+    },
+    "project_usage": {
+      "agent_api": {
+        "exists": true,
+        "imports_sse_starlette": false,
+        "path": "agent/api.py",
+        "uses_streaming_response": true,
+        "uses_text_event_stream": true
+      },
+      "direct_sse_starlette_import_count": 0,
+      "direct_sse_starlette_imports": [],
+      "interpretation": "项目当前没有直接导入 sse_starlette；Agent API 使用 FastAPI/Starlette StreamingResponse 输出 text/event-stream。sse-starlette 仍是 mcp 的传递依赖，因此直接导入结果不能替代包闭包检查。",
+      "parse_errors": [],
+      "python_file_count": 332,
+      "scan_roots": [
+        "agent",
+        "mcp_servers",
+        "matcurvs_patch",
+        "scripts",
+        "model_services",
+        "materials_data_service"
+      ],
+      "streaming_response_files": [
+        "agent/api.py"
+      ],
+      "text_event_stream_files": [
+        "agent/api.py"
+      ]
+    },
+    "unsatisfied_constraints": [
+      {
+        "child": "starlette",
+        "child_active_version": "0.46.2",
+        "marker": null,
+        "parent": "sse-starlette",
+        "parent_version": "3.7.1",
+        "raw_requirement": "starlette>=0.49.1",
+        "satisfied": false,
+        "specifier": ">=0.49.1"
+      }
+    ]
+  },
+  "dependency_diff_summary": {
+    "duplicate_distribution_count": 25,
+    "exact_runtime_snapshot_matches_lock": false,
+    "external_environment_extra_count": 111,
+    "extra_package_count": 187,
+    "extra_packages_by_origin": {
+      "environment": 76,
+      "system_or_external": 111
+    },
+    "lock_package_count": 139,
+    "lock_packages_provided_by_environment": 55,
+    "lock_packages_provided_by_system_or_external": 84,
+    "matched_lock_package_count": 138,
+    "missing_lock_package_count": 0,
+    "runtime_affecting_difference_count": 1,
+    "runtime_closure_matches_lock": false,
+    "system_environment_extras_counted_in_project_closure": false,
+    "unexpected_environment_extra_count": 67,
+    "version_mismatch_count": 1,
+    "visible_active_package_count": 326
+  },
+  "environment": {
+    "duplicate_distribution_count": 25,
+    "environment_outside_project": true,
+    "expected_python_version": "3.12.4",
+    "include_system_site_packages": true,
+    "interpreter_path": "/root/autodl-tmp/local-llama/venv/bin/python",
+    "interpreter_resolved_path": "/root/miniconda3/bin/python3.12",
+    "interpreter_scope": "external",
+    "is_virtual_environment": true,
+    "no_user_site_flag": false,
+    "pip_version": "26.3",
+    "platform": {
+      "glibc_version": "2.35",
+      "machine": "x86_64",
+      "os_pretty_name": "Ubuntu 22.04.4 LTS",
+      "release": "5.15.0-136-generic",
+      "system": "Linux"
+    },
+    "platform_matches_target": true,
+    "python_implementation": "CPython",
+    "python_matches_target": true,
+    "python_version": "3.12.4",
+    "pyvenv_cfg": {
+      "content": "home = /root/miniconda3/bin\ninclude-system-site-packages = true\nversion = 3.12.4\nexecutable = /root/miniconda3/bin/python3.12\ncommand = /root/miniconda3/bin/python3 -m venv --system-site-packages /root/autodl-tmp/local-llama/venv\n",
+      "exists": true,
+      "path": "/root/autodl-tmp/local-llama/venv/pyvenv.cfg",
+      "sha256": "edca45f961a9bfa7f8c76c8fcc5bc19e5ed3d139b2b81b6535a21085e4d0b220",
+      "values": {
+        "command": "/root/miniconda3/bin/python3 -m venv --system-site-packages /root/autodl-tmp/local-llama/venv",
+        "executable": "/root/miniconda3/bin/python3.12",
+        "home": "/root/miniconda3/bin",
+        "include-system-site-packages": "true",
+        "version": "3.12.4"
+      }
+    },
+    "site_packages": [
+      {
+        "order": 1,
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages",
+        "scope": "environment"
+      },
+      {
+        "order": 2,
+        "path": "/root/miniconda3/lib/python3.12/site-packages",
+        "scope": "base_python"
+      }
+    ],
+    "sys_base_prefix": "/root/miniconda3",
+    "sys_path": [
+      {
+        "order": 1,
+        "path": "",
+        "scope": "project_cwd"
+      },
+      {
+        "order": 2,
+        "path": "/root/miniconda3/lib/python312.zip",
+        "scope": "base_python"
+      },
+      {
+        "order": 3,
+        "path": "/root/miniconda3/lib/python3.12",
+        "scope": "base_python"
+      },
+      {
+        "order": 4,
+        "path": "/root/miniconda3/lib/python3.12/lib-dynload",
+        "scope": "base_python"
+      },
+      {
+        "order": 5,
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages",
+        "scope": "environment"
+      },
+      {
+        "order": 6,
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/_logfire_sdk",
+        "scope": "environment"
+      },
+      {
+        "order": 7,
+        "path": "/root/miniconda3/lib/python3.12/site-packages",
+        "scope": "base_python"
+      }
+    ],
+    "sys_prefix": "/root/autodl-tmp/local-llama/venv",
+    "user_site": "/root/.local/lib/python3.12/site-packages",
+    "user_site_enabled": true,
+    "visible_distribution_occurrence_count": 351,
+    "visible_package_count": 326
+  },
+  "environment_checks": {
+    "declared_constraints_all_satisfied": false,
+    "dependency_closure_matches_lock": false,
+    "environment_is_isolated_inside_project": false,
+    "pip_check_passed": false,
+    "sse_starlette_lock_matches_actual": false,
+    "system_site_packages_disabled": false
+  },
+  "environment_deviation_confirmed": true,
+  "failed_audit_checks": [],
+  "failed_environment_checks": [
+    "declared_constraints_all_satisfied",
+    "dependency_closure_matches_lock",
+    "environment_is_isolated_inside_project",
+    "pip_check_passed",
+    "sse_starlette_lock_matches_actual",
+    "system_site_packages_disabled"
+  ],
+  "focus_packages": {
+    "anyio": {
+      "actual_version": "4.16.0",
+      "dependency_role": "direct",
+      "direct_dependency": true,
+      "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info",
+      "environment_local_occurrence": true,
+      "lock_hashes": [
+        "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+      ],
+      "lock_matches_actual": true,
+      "lock_version": "4.16.0",
+      "module": {
+        "error_type": null,
+        "imported": true,
+        "name": "anyio",
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anyio/__init__.py",
+        "version": null
+      },
+      "occurrences": [
+        {
+          "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info",
+          "origin_scope": "environment",
+          "requires": [
+            "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+            "idna>=2.8",
+            "typing_extensions>=4.16.0; python_version < \"3.15\"",
+            "trio>=0.32.0; extra == \"trio\""
+          ],
+          "requires_python": ">=3.10",
+          "version": "4.16.0"
+        },
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/anyio-4.16.0.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+            "idna>=2.8",
+            "typing_extensions>=4.16.0; python_version < \"3.15\"",
+            "trio>=0.32.0; extra == \"trio\""
+          ],
+          "requires_python": ">=3.10",
+          "version": "4.16.0"
+        }
+      ],
+      "origin_scope": "environment",
+      "package": "anyio",
+      "parent_constraints": [
+        {
+          "child": "anyio",
+          "child_active_version": "4.16.0",
+          "marker": "python_version < \"3.14\"",
+          "parent": "mcp",
+          "parent_version": "2.3.0",
+          "raw_requirement": "anyio>=4.9; python_version < '3.14'",
+          "satisfied": true,
+          "specifier": ">=4.9"
+        },
+        {
+          "child": "anyio",
+          "child_active_version": "4.16.0",
+          "marker": null,
+          "parent": "sse-starlette",
+          "parent_version": "3.7.1",
+          "raw_requirement": "anyio>=4.7.0",
+          "satisfied": true,
+          "specifier": ">=4.7.0"
+        },
+        {
+          "child": "anyio",
+          "child_active_version": "4.16.0",
+          "marker": null,
+          "parent": "starlette",
+          "parent_version": "0.46.2",
+          "raw_requirement": "anyio<5,>=3.6.2",
+          "satisfied": true,
+          "specifier": "<5,>=3.6.2"
+        }
+      ],
+      "python_satisfies_requires_python": true,
+      "required_by": [
+        "mcp",
+        "sse-starlette",
+        "starlette"
+      ],
+      "requires": [
+        "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\"",
+        "trio>=0.32.0; extra == \"trio\""
+      ],
+      "requires_python": ">=3.10",
+      "system_occurrence": true
+    },
+    "fastapi": {
+      "actual_version": "0.115.14",
+      "dependency_role": "direct",
+      "direct_dependency": true,
+      "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/fastapi-0.115.14.dist-info",
+      "environment_local_occurrence": true,
+      "lock_hashes": [
+        "sha256:6c0c8bf9420bd58f565e585036d971872472b4f7d3f6c73b698e10cffdefb3ca"
+      ],
+      "lock_matches_actual": true,
+      "lock_version": "0.115.14",
+      "module": {
+        "error_type": null,
+        "imported": true,
+        "name": "fastapi",
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/fastapi/__init__.py",
+        "version": "0.115.14"
+      },
+      "occurrences": [
+        {
+          "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/fastapi-0.115.14.dist-info",
+          "origin_scope": "environment",
+          "requires": [
+            "starlette<0.47.0,>=0.40.0",
+            "pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+            "typing-extensions>=4.8.0",
+            "fastapi-cli[standard]>=0.0.5; extra == \"standard\"",
+            "httpx>=0.23.0; extra == \"standard\"",
+            "jinja2>=3.1.5; extra == \"standard\"",
+            "python-multipart>=0.0.18; extra == \"standard\"",
+            "email-validator>=2.0.0; extra == \"standard\"",
+            "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+            "fastapi-cli[standard]>=0.0.5; extra == \"all\"",
+            "httpx>=0.23.0; extra == \"all\"",
+            "jinja2>=3.1.5; extra == \"all\"",
+            "python-multipart>=0.0.18; extra == \"all\"",
+            "itsdangerous>=1.1.0; extra == \"all\"",
+            "pyyaml>=5.3.1; extra == \"all\"",
+            "ujson!=4.0.2,!=4.1.0,!=4.2.0,!=4.3.0,!=5.0.0,!=5.1.0,>=4.0.1; extra == \"all\"",
+            "orjson>=3.2.1; extra == \"all\"",
+            "email-validator>=2.0.0; extra == \"all\"",
+            "uvicorn[standard]>=0.12.0; extra == \"all\"",
+            "pydantic-settings>=2.0.0; extra == \"all\"",
+            "pydantic-extra-types>=2.0.0; extra == \"all\""
+          ],
+          "requires_python": ">=3.8",
+          "version": "0.115.14"
+        }
+      ],
+      "origin_scope": "environment",
+      "package": "fastapi",
+      "parent_constraints": [],
+      "python_satisfies_requires_python": true,
+      "required_by": [],
+      "requires": [
+        "starlette<0.47.0,>=0.40.0",
+        "pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4",
+        "typing-extensions>=4.8.0",
+        "fastapi-cli[standard]>=0.0.5; extra == \"standard\"",
+        "httpx>=0.23.0; extra == \"standard\"",
+        "jinja2>=3.1.5; extra == \"standard\"",
+        "python-multipart>=0.0.18; extra == \"standard\"",
+        "email-validator>=2.0.0; extra == \"standard\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+        "fastapi-cli[standard]>=0.0.5; extra == \"all\"",
+        "httpx>=0.23.0; extra == \"all\"",
+        "jinja2>=3.1.5; extra == \"all\"",
+        "python-multipart>=0.0.18; extra == \"all\"",
+        "itsdangerous>=1.1.0; extra == \"all\"",
+        "pyyaml>=5.3.1; extra == \"all\"",
+        "ujson!=4.0.2,!=4.1.0,!=4.2.0,!=4.3.0,!=5.0.0,!=5.1.0,>=4.0.1; extra == \"all\"",
+        "orjson>=3.2.1; extra == \"all\"",
+        "email-validator>=2.0.0; extra == \"all\"",
+        "uvicorn[standard]>=0.12.0; extra == \"all\"",
+        "pydantic-settings>=2.0.0; extra == \"all\"",
+        "pydantic-extra-types>=2.0.0; extra == \"all\""
+      ],
+      "requires_python": ">=3.8",
+      "system_occurrence": false
+    },
+    "mcp": {
+      "actual_version": "2.3.0",
+      "dependency_role": "direct",
+      "direct_dependency": true,
+      "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/mcp-2.3.0.dist-info",
+      "environment_local_occurrence": false,
+      "lock_hashes": [
+        "sha256:dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"
+      ],
+      "lock_matches_actual": true,
+      "lock_version": "2.3.0",
+      "module": {
+        "error_type": null,
+        "imported": true,
+        "name": "mcp",
+        "path": "/root/miniconda3/lib/python3.12/site-packages/mcp/__init__.py",
+        "version": null
+      },
+      "occurrences": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/mcp-2.3.0.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "anyio>=4.10; python_version >= '3.14'",
+            "anyio>=4.9; python_version < '3.14'",
+            "httpx2>=2.10.0",
+            "jsonschema>=4.20.0",
+            "mcp-types==2.3.0",
+            "opentelemetry-api>=1.28.0",
+            "pydantic>=2.12.0",
+            "pyjwt[crypto]>=2.10.1",
+            "python-multipart>=0.0.9",
+            "pywin32>=311; sys_platform == 'win32'",
+            "sse-starlette>=3.0.0",
+            "starlette>=0.27; python_version < '3.14'",
+            "starlette>=0.48.0; python_version >= '3.14'",
+            "typing-extensions>=4.13.0",
+            "typing-inspection>=0.4.1",
+            "uvicorn>=0.31.1; sys_platform != 'emscripten'",
+            "python-dotenv>=1.0.0; extra == 'cli'",
+            "typer>=0.16.0; extra == 'cli'",
+            "rich>=13.9.4; extra == 'rich'"
+          ],
+          "requires_python": ">=3.10",
+          "version": "2.3.0"
+        }
+      ],
+      "origin_scope": "system_or_external",
+      "package": "mcp",
+      "parent_constraints": [],
+      "python_satisfies_requires_python": true,
+      "required_by": [],
+      "requires": [
+        "anyio>=4.10; python_version >= '3.14'",
+        "anyio>=4.9; python_version < '3.14'",
+        "httpx2>=2.10.0",
+        "jsonschema>=4.20.0",
+        "mcp-types==2.3.0",
+        "opentelemetry-api>=1.28.0",
+        "pydantic>=2.12.0",
+        "pyjwt[crypto]>=2.10.1",
+        "python-multipart>=0.0.9",
+        "pywin32>=311; sys_platform == 'win32'",
+        "sse-starlette>=3.0.0",
+        "starlette>=0.27; python_version < '3.14'",
+        "starlette>=0.48.0; python_version >= '3.14'",
+        "typing-extensions>=4.13.0",
+        "typing-inspection>=0.4.1",
+        "uvicorn>=0.31.1; sys_platform != 'emscripten'",
+        "python-dotenv>=1.0.0; extra == 'cli'",
+        "typer>=0.16.0; extra == 'cli'",
+        "rich>=13.9.4; extra == 'rich'"
+      ],
+      "requires_python": ">=3.10",
+      "system_occurrence": true
+    },
+    "sse-starlette": {
+      "actual_version": "3.7.1",
+      "dependency_role": "transitive",
+      "direct_dependency": false,
+      "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+      "environment_local_occurrence": false,
+      "lock_hashes": [
+        "sha256:16b7cbfddbcd4eaca11f7b586f3b8a080f1afe952c15813455b162edea619e5a"
+      ],
+      "lock_matches_actual": false,
+      "lock_version": "3.0.2",
+      "module": {
+        "error_type": null,
+        "imported": true,
+        "name": "sse_starlette",
+        "path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette/__init__.py",
+        "version": "3.7.1"
+      },
+      "occurrences": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "starlette>=0.49.1",
+            "anyio>=4.7.0",
+            "uvicorn>=0.34.0; extra == \"examples\"",
+            "fastapi>=0.115.12; extra == \"examples\"",
+            "pydantic>=2; extra == \"examples\"",
+            "sqlalchemy[asyncio]>=2.0.41; extra == \"examples-db\"",
+            "aiosqlite>=0.21.0; extra == \"examples-db\"",
+            "uvicorn>=0.34.0; extra == \"uvicorn\"",
+            "granian>=2.3.1; extra == \"granian\"",
+            "daphne>=4.2.0; extra == \"daphne\""
+          ],
+          "requires_python": ">=3.11",
+          "version": "3.7.1"
+        }
+      ],
+      "origin_scope": "system_or_external",
+      "package": "sse-starlette",
+      "parent_constraints": [
+        {
+          "child": "sse-starlette",
+          "child_active_version": "3.7.1",
+          "marker": null,
+          "parent": "mcp",
+          "parent_version": "2.3.0",
+          "raw_requirement": "sse-starlette>=3.0.0",
+          "satisfied": true,
+          "specifier": ">=3.0.0"
+        }
+      ],
+      "python_satisfies_requires_python": true,
+      "required_by": [
+        "mcp"
+      ],
+      "requires": [
+        "starlette>=0.49.1",
+        "anyio>=4.7.0",
+        "uvicorn>=0.34.0; extra == \"examples\"",
+        "fastapi>=0.115.12; extra == \"examples\"",
+        "pydantic>=2; extra == \"examples\"",
+        "sqlalchemy[asyncio]>=2.0.41; extra == \"examples-db\"",
+        "aiosqlite>=0.21.0; extra == \"examples-db\"",
+        "uvicorn>=0.34.0; extra == \"uvicorn\"",
+        "granian>=2.3.1; extra == \"granian\"",
+        "daphne>=4.2.0; extra == \"daphne\""
+      ],
+      "requires_python": ">=3.11",
+      "system_occurrence": true
+    },
+    "starlette": {
+      "actual_version": "0.46.2",
+      "dependency_role": "direct",
+      "direct_dependency": true,
+      "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette-0.46.2.dist-info",
+      "environment_local_occurrence": true,
+      "lock_hashes": [
+        "sha256:595633ce89f8ffa71a015caed34a5b2dc1c0cdb3f0f1fbd1e69339cf2abeec35"
+      ],
+      "lock_matches_actual": true,
+      "lock_version": "0.46.2",
+      "module": {
+        "error_type": null,
+        "imported": true,
+        "name": "starlette",
+        "path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette/__init__.py",
+        "version": "0.46.2"
+      },
+      "occurrences": [
+        {
+          "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette-0.46.2.dist-info",
+          "origin_scope": "environment",
+          "requires": [
+            "anyio<5,>=3.6.2",
+            "typing-extensions>=3.10.0; python_version < '3.10'",
+            "httpx<0.29.0,>=0.27.0; extra == 'full'",
+            "itsdangerous; extra == 'full'",
+            "jinja2; extra == 'full'",
+            "python-multipart>=0.0.18; extra == 'full'",
+            "pyyaml; extra == 'full'"
+          ],
+          "requires_python": ">=3.9",
+          "version": "0.46.2"
+        },
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/starlette-1.10.0.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "anyio<5,>=4.0.0",
+            "typing-extensions>=4.10.0; python_version < '3.13'",
+            "httpx2>=2.0.0; extra == 'full'",
+            "httpx<0.29.0,>=0.27.0; extra == 'full'",
+            "itsdangerous; extra == 'full'",
+            "jinja2; extra == 'full'",
+            "opentelemetry-api; extra == 'full'",
+            "python-multipart>=0.0.18; extra == 'full'",
+            "pyyaml; extra == 'full'"
+          ],
+          "requires_python": ">=3.11",
+          "version": "1.10.0"
+        }
+      ],
+      "origin_scope": "environment",
+      "package": "starlette",
+      "parent_constraints": [
+        {
+          "child": "starlette",
+          "child_active_version": "0.46.2",
+          "marker": null,
+          "parent": "fastapi",
+          "parent_version": "0.115.14",
+          "raw_requirement": "starlette<0.47.0,>=0.40.0",
+          "satisfied": true,
+          "specifier": "<0.47.0,>=0.40.0"
+        },
+        {
+          "child": "starlette",
+          "child_active_version": "0.46.2",
+          "marker": "python_version < \"3.14\"",
+          "parent": "mcp",
+          "parent_version": "2.3.0",
+          "raw_requirement": "starlette>=0.27; python_version < '3.14'",
+          "satisfied": true,
+          "specifier": ">=0.27"
+        },
+        {
+          "child": "starlette",
+          "child_active_version": "0.46.2",
+          "marker": null,
+          "parent": "sse-starlette",
+          "parent_version": "3.7.1",
+          "raw_requirement": "starlette>=0.49.1",
+          "satisfied": false,
+          "specifier": ">=0.49.1"
+        }
+      ],
+      "python_satisfies_requires_python": true,
+      "required_by": [
+        "fastapi",
+        "mcp",
+        "sse-starlette"
+      ],
+      "requires": [
+        "anyio<5,>=3.6.2",
+        "typing-extensions>=3.10.0; python_version < '3.10'",
+        "httpx<0.29.0,>=0.27.0; extra == 'full'",
+        "itsdangerous; extra == 'full'",
+        "jinja2; extra == 'full'",
+        "python-multipart>=0.0.18; extra == 'full'",
+        "pyyaml; extra == 'full'"
+      ],
+      "requires_python": ">=3.9",
+      "system_occurrence": true
+    },
+    "uvicorn": {
+      "actual_version": "0.56.0",
+      "dependency_role": "direct",
+      "direct_dependency": true,
+      "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/uvicorn-0.56.0.dist-info",
+      "environment_local_occurrence": false,
+      "lock_hashes": [
+        "sha256:978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d"
+      ],
+      "lock_matches_actual": true,
+      "lock_version": "0.56.0",
+      "module": {
+        "error_type": null,
+        "imported": true,
+        "name": "uvicorn",
+        "path": "/root/miniconda3/lib/python3.12/site-packages/uvicorn/__init__.py",
+        "version": "0.56.0"
+      },
+      "occurrences": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/uvicorn-0.56.0.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "click>=7.0",
+            "h11>=0.8",
+            "httptools>=0.8.0; extra == 'standard'",
+            "python-dotenv>=0.13; extra == 'standard'",
+            "pyyaml>=5.1; extra == 'standard'",
+            "uvloop>=0.15.1; (sys_platform != 'win32' and (sys_platform != 'cygwin' and platform_python_implementation != 'PyPy')) and extra == 'standard'",
+            "watchfiles>=0.20; extra == 'standard'",
+            "websockets>=13.0; extra == 'standard'"
+          ],
+          "requires_python": ">=3.11",
+          "version": "0.56.0"
+        }
+      ],
+      "origin_scope": "system_or_external",
+      "package": "uvicorn",
+      "parent_constraints": [
+        {
+          "child": "uvicorn",
+          "child_active_version": "0.56.0",
+          "marker": "sys_platform != \"emscripten\"",
+          "parent": "mcp",
+          "parent_version": "2.3.0",
+          "raw_requirement": "uvicorn>=0.31.1; sys_platform != 'emscripten'",
+          "satisfied": true,
+          "specifier": ">=0.31.1"
+        }
+      ],
+      "python_satisfies_requires_python": true,
+      "required_by": [
+        "mcp"
+      ],
+      "requires": [
+        "click>=7.0",
+        "h11>=0.8",
+        "httptools>=0.8.0; extra == 'standard'",
+        "python-dotenv>=0.13; extra == 'standard'",
+        "pyyaml>=5.1; extra == 'standard'",
+        "uvloop>=0.15.1; (sys_platform != 'win32' and (sys_platform != 'cygwin' and platform_python_implementation != 'PyPy')) and extra == 'standard'",
+        "watchfiles>=0.20; extra == 'standard'",
+        "websockets>=13.0; extra == 'standard'"
+      ],
+      "requires_python": ">=3.11",
+      "system_occurrence": true
+    }
+  },
+  "generated_at": "2026-12-29T01:39:53+00:00",
+  "gpu_integrity_verified": false,
+  "metadata": {
+    "interpreter_path": "/root/autodl-tmp/local-llama/venv/bin/python",
+    "lock_file": "deploy/requirements-agent-cu124.lock.txt",
+    "project_root": "/root/autodl-tmp/mat-ai/projects/material-agent",
+    "wp6_6_0_baseline": "docs/release/stage20/wp6_model_dependencies/wp6_6_baseline.json",
+    "wp6_6_0_mapping": "docs/release/stage20/wp6_model_dependencies/wp6_6_blocker_mapping.json"
+  },
+  "observed_declared_constraints": {
+    "fastapi_requires_starlette": [
+      {
+        "child": "starlette",
+        "child_active_version": "0.46.2",
+        "marker": null,
+        "parent": "fastapi",
+        "parent_version": "0.115.14",
+        "raw_requirement": "starlette<0.47.0,>=0.40.0",
+        "satisfied": true,
+        "specifier": "<0.47.0,>=0.40.0"
+      }
+    ],
+    "mcp_requires_sse_starlette": [
+      {
+        "child": "sse-starlette",
+        "child_active_version": "3.7.1",
+        "marker": null,
+        "parent": "mcp",
+        "parent_version": "2.3.0",
+        "raw_requirement": "sse-starlette>=3.0.0",
+        "satisfied": true,
+        "specifier": ">=3.0.0"
+      }
+    ],
+    "sse_starlette_requires_anyio": [
+      {
+        "child": "anyio",
+        "child_active_version": "4.16.0",
+        "marker": null,
+        "parent": "sse-starlette",
+        "parent_version": "3.7.1",
+        "raw_requirement": "anyio>=4.7.0",
+        "satisfied": true,
+        "specifier": ">=4.7.0"
+      }
+    ],
+    "sse_starlette_requires_starlette": [
+      {
+        "child": "starlette",
+        "child_active_version": "0.46.2",
+        "marker": null,
+        "parent": "sse-starlette",
+        "parent_version": "3.7.1",
+        "raw_requirement": "starlette>=0.49.1",
+        "satisfied": false,
+        "specifier": ">=0.49.1"
+      }
+    ]
+  },
+  "observed_versions": {
+    "anyio": "4.16.0",
+    "fastapi": "0.115.14",
+    "mcp": "2.3.0",
+    "python": "3.12.4",
+    "sse_starlette": "3.7.1",
+    "starlette": "0.46.2",
+    "uvicorn": "0.56.0"
+  },
+  "ok": true,
+  "original_environment_modified": false,
+  "project_usage": {
+    "agent_api": {
+      "exists": true,
+      "imports_sse_starlette": false,
+      "path": "agent/api.py",
+      "uses_streaming_response": true,
+      "uses_text_event_stream": true
+    },
+    "direct_sse_starlette_import_count": 0,
+    "direct_sse_starlette_imports": [],
+    "interpretation": "项目当前没有直接导入 sse_starlette；Agent API 使用 FastAPI/Starlette StreamingResponse 输出 text/event-stream。sse-starlette 仍是 mcp 的传递依赖，因此直接导入结果不能替代包闭包检查。",
+    "parse_errors": [],
+    "python_file_count": 332,
+    "scan_roots": [
+      "agent",
+      "mcp_servers",
+      "matcurvs_patch",
+      "scripts",
+      "model_services",
+      "materials_data_service"
+    ],
+    "streaming_response_files": [
+      "agent/api.py"
+    ],
+    "text_event_stream_files": [
+      "agent/api.py"
+    ]
+  },
+  "read_only_boundaries": {
+    "agent_cuda_environment_modified": false,
+    "config_or_model_modified": false,
+    "dependencies_installed_or_removed": false,
+    "formal_release_manifest_created": false,
+    "git_mutation_performed": false,
+    "gpu_inference_or_stress_test_executed": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "production_service_stopped_or_restarted": false,
+    "virtual_environment_created_or_deleted": false,
+    "wp6_6_2_started": false
+  },
+  "release_ready": false,
+  "running_services": {
+    "error": null,
+    "proc_scan_available": true,
+    "services": [
+      {
+        "category": "agent_api",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316155,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "uvicorn",
+          "agent.api:app",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8090"
+        ],
+        "service_name": "agent_api:8090",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_api",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316169,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "uvicorn",
+          "agent.api:app",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8091"
+        ],
+        "service_name": "agent_api:8091",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_worker",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316216,
+        "ppid": 316190,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.agent_service",
+          "--socket",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/runtime/agent-service-316190.sock",
+          "--parent-pid",
+          "316190"
+        ],
+        "service_name": "agent_service:316190",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_worker",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316238,
+        "ppid": 316213,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.agent_service",
+          "--socket",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/runtime/agent-service-316213.sock",
+          "--parent-pid",
+          "316213"
+        ],
+        "service_name": "agent_service:316213",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_worker",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316190,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "cpu"
+        ],
+        "service_name": "agent_worker:cpu",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_worker",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316258,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "gpu"
+        ],
+        "service_name": "agent_worker:gpu",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_worker",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316213,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "model"
+        ],
+        "service_name": "agent_worker:model",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "agent_worker",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316235,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "-m",
+          "agent.worker",
+          "--poll-seconds",
+          "0.1",
+          "--resource-class",
+          "vision"
+        ],
+        "service_name": "agent_worker:vision",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "llama_server_manager",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 315941,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/scripts/llama_server_manager.py",
+          "run",
+          "--pid-file",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/runtime/pids/llama-server.pid",
+          "--child-log",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/logs/llama-server.log",
+          "--supervisor-log",
+          "/root/autodl-tmp/mat-ai/projects/material-agent/data/logs/llama-server-supervisor.log"
+        ],
+        "service_name": "llama_server_manager",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 318169,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "document",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8104",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "document",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 318197,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "eln",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8109",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "eln",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 316347,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "literature",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8106",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "literature",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 318080,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "matcurvs",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8105",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "matcurvs",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 318058,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "materials-calc",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8103",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "materials-calc",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 318007,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "property",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8107",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "property",
+        "uses_observed_environment": true
+      },
+      {
+        "category": "mcp_server",
+        "cwd": "/root/autodl-tmp/mat-ai/projects/material-agent",
+        "executable_path": "/root/miniconda3/bin/python3.12",
+        "launch_interpreter": "/root/autodl-tmp/local-llama/venv/bin/python",
+        "launch_interpreter_resolved": "/root/miniconda3/bin/python3.12",
+        "matches_project_root": true,
+        "pid": 318031,
+        "ppid": 1,
+        "sanitized_command": [
+          "/root/autodl-tmp/local-llama/venv/bin/python",
+          "scripts/run_mcp_http.py",
+          "--server",
+          "structure",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8108",
+          "--path",
+          "/mcp"
+        ],
+        "service_name": "structure",
+        "uses_observed_environment": true
+      }
+    ],
+    "summary": {
+      "affected_categories": [
+        "agent_api",
+        "agent_worker",
+        "llama_server_manager",
+        "mcp_server"
+      ],
+      "all_matched_services_use_observed_environment": true,
+      "by_category": {
+        "agent_api": 2,
+        "agent_worker": 6,
+        "llama_server_manager": 1,
+        "mcp_server": 7
+      },
+      "total": 16,
+      "uses_observed_environment": 16
+    }
+  },
+  "schema_version": "mat-ai/stage20-wp6.6.1-environment-audit/v1",
+  "scope": "Stage 20 WP6.6.1 read-only Agent CUDA environment deviation audit",
+  "service_summary": {
+    "affected_categories": [
+      "agent_api",
+      "agent_worker",
+      "llama_server_manager",
+      "mcp_server"
+    ],
+    "all_matched_services_use_observed_environment": true,
+    "by_category": {
+      "agent_api": 2,
+      "agent_worker": 6,
+      "llama_server_manager": 1,
+      "mcp_server": 7
+    },
+    "total": 16,
+    "uses_observed_environment": 16
+  },
+  "source_evidence": {
+    "agent/api.py": {
+      "exists": true,
+      "path": "agent/api.py",
+      "sha256": "656919d5b6904c65bea6c034004799d2e33013263302e5045f5616b590a352e5",
+      "size_bytes": 72422
+    },
+    "deploy/environments/runtime-targets.json": {
+      "exists": true,
+      "path": "deploy/environments/runtime-targets.json",
+      "sha256": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+      "size_bytes": 4182
+    },
+    "deploy/requirements-agent-cu124.lock.txt": {
+      "exists": true,
+      "path": "deploy/requirements-agent-cu124.lock.txt",
+      "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+      "size_bytes": 15820
+    },
+    "deploy/requirements-agent.txt": {
+      "exists": true,
+      "path": "deploy/requirements-agent.txt",
+      "sha256": "d8617c7a56463b742d16829cafa840e5ee37d29d8c4100ba67b53ea2688ca385",
+      "size_bytes": 76
+    },
+    "deploy/requirements-api.txt": {
+      "exists": true,
+      "path": "deploy/requirements-api.txt",
+      "sha256": "49ceb77f78b6288dd24178c4058095ddb54026a633bc462d2df473f96e569008",
+      "size_bytes": 148
+    },
+    "deploy/requirements-core.txt": {
+      "exists": true,
+      "path": "deploy/requirements-core.txt",
+      "sha256": "51b39c8e55217e743c698f2dc7e45d5d7e3c126d46882d2f08a1735282891639",
+      "size_bytes": 583
+    },
+    "deploy/requirements-dev.txt": {
+      "exists": true,
+      "path": "deploy/requirements-dev.txt",
+      "sha256": "ac6df530e0ce6d36ee698fa0989cbedf982fab655769436bb381e3cbab676e66",
+      "size_bytes": 40
+    },
+    "deploy/requirements-model-download.txt": {
+      "exists": true,
+      "path": "deploy/requirements-model-download.txt",
+      "sha256": "8514721bbc0afd67dc304c2c8fbd5aa7ec4a6adaa89fc8a6e94f847a608040af",
+      "size_bytes": 90
+    },
+    "deploy/requirements-vision.txt": {
+      "exists": true,
+      "path": "deploy/requirements-vision.txt",
+      "sha256": "8e649a725895fa53769e286c4d9f780a55970362b8d8f4086aee98fe3748773e",
+      "size_bytes": 367
+    },
+    "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json": {
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_4_5_acceptance.json",
+      "sha256": "7c176f550e2e607774fa1c8ec705a00ac7c4122574b8a7abf71e5f6a2ebd9539",
+      "size_bytes": 4505
+    },
+    "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json": {
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json",
+      "sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f",
+      "size_bytes": 20917
+    },
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_baseline.json": {
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_baseline.json",
+      "sha256": "213ae69d971f670cc96a296e33c9ab04c8e251fb990798e24ea38964b0302fb7",
+      "size_bytes": 70370
+    },
+    "docs/release/stage20/wp6_model_dependencies/wp6_6_blocker_mapping.json": {
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_blocker_mapping.json",
+      "sha256": "e1c01b73fb1fd999a26a5ebac002f891929f9a2459766be20015515c586b9b45",
+      "size_bytes": 123376
+    },
+    "scripts/bootstrap_runtime_env.py": {
+      "exists": true,
+      "path": "scripts/bootstrap_runtime_env.py",
+      "sha256": "43ef5a15e6760a42ccd227b52f50511a2896ca417ea63ef99660b2b0dfa16171",
+      "size_bytes": 21679
+    }
+  },
+  "sse_starlette": {
+    "actual_version": "3.7.1",
+    "dependency_role": "transitive",
+    "direct_dependency": false,
+    "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+    "environment_local_occurrence": false,
+    "expected_environment_local_copy": false,
+    "expected_hashes": [
+      "sha256:16b7cbfddbcd4eaca11f7b586f3b8a080f1afe952c15813455b162edea619e5a"
+    ],
+    "expected_version": "3.0.2",
+    "lock_hashes": [
+      "sha256:16b7cbfddbcd4eaca11f7b586f3b8a080f1afe952c15813455b162edea619e5a"
+    ],
+    "lock_matches_actual": false,
+    "lock_version": "3.0.2",
+    "mismatch_confirmed": true,
+    "module": {
+      "error_type": null,
+      "imported": true,
+      "name": "sse_starlette",
+      "path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette/__init__.py",
+      "version": "3.7.1"
+    },
+    "occurrences": [
+      {
+        "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+        "origin_scope": "system_or_external",
+        "requires": [
+          "starlette>=0.49.1",
+          "anyio>=4.7.0",
+          "uvicorn>=0.34.0; extra == \"examples\"",
+          "fastapi>=0.115.12; extra == \"examples\"",
+          "pydantic>=2; extra == \"examples\"",
+          "sqlalchemy[asyncio]>=2.0.41; extra == \"examples-db\"",
+          "aiosqlite>=0.21.0; extra == \"examples-db\"",
+          "uvicorn>=0.34.0; extra == \"uvicorn\"",
+          "granian>=2.3.1; extra == \"granian\"",
+          "daphne>=4.2.0; extra == \"daphne\""
+        ],
+        "requires_python": ">=3.11",
+        "version": "3.7.1"
+      }
+    ],
+    "origin_scope": "system_or_external",
+    "package": "sse-starlette",
+    "parent_constraints": [
+      {
+        "child": "sse-starlette",
+        "child_active_version": "3.7.1",
+        "marker": null,
+        "parent": "mcp",
+        "parent_version": "2.3.0",
+        "raw_requirement": "sse-starlette>=3.0.0",
+        "satisfied": true,
+        "specifier": ">=3.0.0"
+      }
+    ],
+    "python_satisfies_requires_python": true,
+    "required_by": [
+      "mcp"
+    ],
+    "requires": [
+      "starlette>=0.49.1",
+      "anyio>=4.7.0",
+      "uvicorn>=0.34.0; extra == \"examples\"",
+      "fastapi>=0.115.12; extra == \"examples\"",
+      "pydantic>=2; extra == \"examples\"",
+      "sqlalchemy[asyncio]>=2.0.41; extra == \"examples-db\"",
+      "aiosqlite>=0.21.0; extra == \"examples-db\"",
+      "uvicorn>=0.34.0; extra == \"uvicorn\"",
+      "granian>=2.3.1; extra == \"granian\"",
+      "daphne>=4.2.0; extra == \"daphne\""
+    ],
+    "requires_python": ">=3.11",
+    "root_cause": "Agent CUDA 共享虚拟环境启用了 system-site-packages，且环境内没有 sse-starlette 本地发行版，因此系统目录中的 sse-starlette 3.7.1 成为生效版本。",
+    "system_distribution_exposed": true,
+    "system_occurrence": true
+  },
+  "status": "audit_complete_environment_deviation_confirmed",
+  "verified_resolved": false,
+  "wp6_6_1_audit_complete": true,
+  "wp6_6_1_remediation_complete": false
+}

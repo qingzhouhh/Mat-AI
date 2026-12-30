@@ -1,0 +1,856 @@
+{
+  "boundary": {
+    "git_write_operations": false,
+    "historical_reports_overwritten": false,
+    "model_weights_modified": false,
+    "read_only_source_audit": true,
+    "training_executed": false
+  },
+  "data_sources": {
+    "dataset_manifest_declared_source": "vinven7/materials-bandgap-prediction",
+    "dataset_manifest_revision": null,
+    "local_historical_test": {
+      "bytes": 105275,
+      "columns": [
+        "prompt",
+        "completion",
+        "formula",
+        "mpid"
+      ],
+      "declared_ranges": {
+        "0:8": 342
+      },
+      "expanded_count": 3415,
+      "malformed_items": 0,
+      "malformed_rows": 0,
+      "path": "data/datasets/bandgap_test.parquet",
+      "raw_rows": 342,
+      "sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a"
+    },
+    "local_train": {
+      "bytes": 404162,
+      "columns": [
+        "prompt",
+        "completion",
+        "formula",
+        "mpid"
+      ],
+      "declared_ranges": {
+        "0:8": 1366
+      },
+      "expanded_count": 13658,
+      "malformed_items": 0,
+      "malformed_rows": 0,
+      "path": "data/datasets/bandgap_train.parquet",
+      "raw_rows": 1366,
+      "sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87"
+    },
+    "model_metadata_source": "data/datasets/bandgap_train.parquet (Materials Project via HF-Mirror)",
+    "raw_generation_provenance": "not_recorded",
+    "source_label": "Materials Project via HF-Mirror / vinven7/materials-bandgap-prediction",
+    "target_calculation_method": "not_recorded",
+    "target_generation_function": "not_recorded",
+    "target_unit": "eV"
+  },
+  "dataset_schema": {
+    "expanded_columns_present": [
+      "prompt",
+      "completion",
+      "formula",
+      "mpid"
+    ],
+    "historical_test_columns": [
+      "prompt",
+      "completion",
+      "formula",
+      "mpid"
+    ],
+    "split_generation_manifest": "not_recorded",
+    "structure_column_present": false,
+    "temperature_or_pressure_present": false,
+    "train_columns": [
+      "prompt",
+      "completion",
+      "formula",
+      "mpid"
+    ]
+  },
+  "feature_contract": {
+    "atomic_radius_feature_present": false,
+    "feature_names_in_order": [
+      "element_count",
+      "total_atoms",
+      "atomic_number_mean",
+      "atomic_number_std",
+      "atomic_number_min",
+      "atomic_number_max",
+      "electronegativity_mean",
+      "electronegativity_std",
+      "electronegativity_min",
+      "electronegativity_max",
+      "atomic_mass_mean"
+    ],
+    "feature_width": 11,
+    "implementation": "agent/featurize.py",
+    "implementation_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+    "legacy_missing_value_behavior": "Unsupported elements are omitted from numeric statistics but still counted in element_count and total_atoms; zero electronegativity values for He/Ne/Ar are replaced with 2.0.",
+    "reviewed_anomaly_examples": {
+      "noble_gas_Ne": {
+        "legacy_electronegativity_replacement": 2.0,
+        "legacy_vector": [
+          1.0,
+          1.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          2.0,
+          0.0,
+          2.0,
+          2.0,
+          20.18
+        ]
+      },
+      "unsupported_Ac_in_Ac2O3": {
+        "legacy_vector": [
+          2.0,
+          5.0,
+          8.0,
+          0.0,
+          8.0,
+          8.0,
+          3.44,
+          0.0,
+          3.44,
+          3.44,
+          15.999
+        ],
+        "unsupported_elements": [
+          "Ac"
+        ]
+      }
+    },
+    "structure_feature_present": false
+  },
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "license": {
+    "data_license_approved": false,
+    "historical_test_local": {
+      "dataset_id": "local:data__datasets__bandgap_test.parquet",
+      "license_status": "review_required",
+      "local_path": "data/datasets/bandgap_test.parquet",
+      "redistribution": "review_required",
+      "source_hint": "bandgap"
+    },
+    "materials_project": {
+      "access_conditions": {
+        "account_required": true,
+        "api_key_header": "X-API-KEY",
+        "documented_rate_limit": "starting at 25 requests per second",
+        "local_copy_documented": true,
+        "raw_api_response_retention": "Local retention is explicitly documented for large or repeated queries; redistribution is a separate unresolved question."
+      },
+      "access_controlled": true,
+      "access_method": "REST API documented by OpenAPI 3.1.0 and accessed with the official mp-api client and X-API-KEY header; AWS Open Data S3 mirrors are also documented.",
+      "attribution": "Required: cite the Materials Project database version, the canonical Materials Project paper, and the relevant property or tool papers wherever MP data, methods or outputs are used.",
+      "audit_status": "verified_with_boundaries",
+      "commercial_use": "pending_review",
+      "dataset_id": "materials_project",
+      "dataset_name": "Materials Project",
+      "domain": "materials",
+      "download_allowed": "allowed_with_conditions",
+      "download_executed": false,
+      "download_profile": {
+        "file_granularity": "Query-bounded JSON records or documented S3 collections.",
+        "interfaces": [
+          "mp-api Python client",
+          "REST API with API key",
+          "AWS Open Data S3 object listings"
+        ],
+        "observed_access_status": "OpenAPI and documentation returned HTTP 200 without authentication; terms and citation pages returned HTTP 403 from this review environment.",
+        "small_batch_feasible": true,
+        "small_batch_note": "A bounded API query can select fields and a small list of material_id values.",
+        "version_pinning": "Use get_database_version or builder_meta and record the OpenAPI contract version."
+      },
+      "evaluation_allowed": "pending_review",
+      "field_schema": [
+        {
+          "field": "material_id",
+          "semantics": "Materials Project material identifier",
+          "unit": "identifier"
+        },
+        {
+          "field": "formula_pretty",
+          "semantics": "cleaned formula string",
+          "unit": "none"
+        },
+        {
+          "field": "band_gap",
+          "semantics": "calculated electronic band gap",
+          "unit": "eV"
+        },
+        {
+          "field": "energy_above_hull",
+          "semantics": "energy above the convex hull",
+          "unit": "eV/atom"
+        },
+        {
+          "field": "formation_energy_per_atom",
+          "semantics": "formation energy per atom",
+          "unit": "eV/atom"
+        },
+        {
+          "field": "volume",
+          "semantics": "total structure volume",
+          "unit": "A^3"
+        },
+        {
+          "field": "density",
+          "semantics": "material density",
+          "unit": "g/cm^3"
+        },
+        {
+          "field": "total_magnetization",
+          "semantics": "total magnetization",
+          "unit": "mu_B"
+        },
+        {
+          "field": "structure",
+          "semantics": "lowest-energy structure for the material",
+          "unit": "typed structure object; lattice lengths in angstrom"
+        },
+        {
+          "field": "builder_meta",
+          "semantics": "database builder and version metadata",
+          "unit": "metadata"
+        },
+        {
+          "field": "origins",
+          "semantics": "property provenance records",
+          "unit": "metadata"
+        }
+      ],
+      "fields": [
+        "band_gap",
+        "builder_meta",
+        "density",
+        "energy_above_hull",
+        "formation_energy_per_atom",
+        "formula",
+        "formula_pretty",
+        "material_id",
+        "origins",
+        "structure",
+        "total_magnetization",
+        "volume"
+      ],
+      "image_rights": "not_applicable: this review covers Materials Project structure and property tables; source-paper images are not part of the API scope.",
+      "ingestion_status": "raw_audited_license_pending",
+      "isolated_from_existing_splits": true,
+      "license": "Product-specific terms; no single global data license was confirmed. The general Materials Project terms page returned HTTP 403 during review, while the GNoME subset is explicitly non-commercial.",
+      "license_status": "review_required",
+      "license_verified": false,
+      "local_matching_asset_ids": [],
+      "local_raw_audit_counts": {
+        "summary_records": 163211
+      },
+      "local_raw_audit_report_path": "data/reports/stage9_2_3/materials_project_audit_report.json",
+      "local_raw_files_present": true,
+      "notes": "API access and terms must be reviewed before persisting or redistributing records.",
+      "organization": "Materials Project",
+      "primary_documentation_url": "https://docs.materialsproject.org/",
+      "priority": 1,
+      "redistribution": "pending_review",
+      "registry_status": "raw_audited_license_pending",
+      "review_evidence": [
+        {
+          "evidence_id": "mp-openapi",
+          "http_status": 200,
+          "notes": "The security scheme is ApiKeyAuth using X-API-KEY in the request header.",
+          "quote": "OpenAPI 3.1.0; API info version 0.88.5; every request requires an API key generated after registration; the API description explicitly mentions downloading personal copies and machine learning analysis.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_openapi",
+          "supports": [
+            "source_url",
+            "version",
+            "access_method",
+            "download_allowed",
+            "field_schema"
+          ],
+          "url": "https://api.materialsproject.org/openapi.json"
+        },
+        {
+          "evidence_id": "mp-api-getting-started",
+          "http_status": 200,
+          "notes": "Documents mp-api, MPRester and the MP_API_KEY environment variable.",
+          "quote": "An API key is needed in order to use the client. This is a unique key provided to each Materials Project account.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "access_method"
+          ],
+          "url": "https://docs.materialsproject.org/downloading-data/using-the-api/getting-started.md"
+        },
+        {
+          "evidence_id": "mp-api-large-downloads",
+          "http_status": 200,
+          "notes": "The same page states that API rate limits start at 25 requests per second and shows saving query documents to a file.",
+          "quote": "For large, long-running, or frequently duplicated queries, we ask that you make a local copy and retrieve the data using the API only once.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "download_allowed",
+            "access_conditions"
+          ],
+          "url": "https://docs.materialsproject.org/downloading-data/using-the-api/tips-for-large-downloads.md"
+        },
+        {
+          "evidence_id": "mp-database-versions",
+          "http_status": 200,
+          "notes": "A live authenticated call is required to pin the exact database version powering a future download.",
+          "quote": "The latest documented release is v2026.09.28, which went live on October 19, 2026; database versions are exposed through builder_meta or get_database_version; v2026.04.13 moved core data products to S3 Delta tables.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "version",
+            "download_allowed"
+          ],
+          "url": "https://docs.materialsproject.org/changes/database-versions.md"
+        },
+        {
+          "evidence_id": "mp-access-controlled-data",
+          "http_status": 200,
+          "notes": "The affected GNoME batch identifiers are documented as gnome_r2scan_statics across tasks, tasks-build, summary and materials.",
+          "quote": "Not all data products provided by the Materials Project are subject to the same terms of use; the GNoME dataset is subject to separate terms; mp-api account acceptance includes opting into GNoME for non-commercial uses.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "license",
+            "commercial_use",
+            "training_allowed",
+            "redistribution",
+            "rights_components"
+          ],
+          "url": "https://docs.materialsproject.org/materials-project-data-lakehouse/access-controlled-data.md"
+        },
+        {
+          "evidence_id": "mp-citation-policy",
+          "http_status": 200,
+          "notes": "The canonical Materials Project citation was verified in Crossref as DOI 10.1063/1.4812323.",
+          "quote": "Citations are appropriate wherever Materials Project data, methods or output are used; make sure to cite the database version from which the data was retrieved.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "attribution"
+          ],
+          "url": "https://docs.materialsproject.org/frequently-asked-questions.md"
+        },
+        {
+          "evidence_id": "mp-openapi-summary-schema",
+          "http_status": 200,
+          "notes": "Descriptions are taken directly from the published SummaryDoc schema.",
+          "quote": "band_gap is in eV; energy_above_hull in eV/Atom; formation_energy_per_atom in eV/atom; volume in A^3; density in g/cm^3; total_magnetization in mu_B.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_openapi_schema",
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "url": "https://api.materialsproject.org/openapi.json#/components/schemas/SummaryDoc"
+        },
+        {
+          "evidence_id": "mp-aws-open-data",
+          "http_status": 200,
+          "notes": "The S3 buckets are documented as materialsproject-raw, materialsproject-parsed and materialsproject-build.",
+          "quote": "Usage of all data provided through our API or directly through Open Data is subject to our terms.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "access_method",
+            "download_allowed",
+            "rights_components"
+          ],
+          "url": "https://docs.materialsproject.org/downloading-data/aws-opendata.md"
+        },
+        {
+          "evidence_id": "mp-terms-blocked",
+          "http_status": 403,
+          "notes": "This access failure is not evidence of permission. The affected permissions remain pending_review.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_terms_page",
+          "summary": "The official terms page could not be read due to an HTTP 403 response from this review environment.",
+          "supports": [
+            "commercial_use",
+            "training_allowed",
+            "redistribution"
+          ],
+          "url": "https://next-gen.materialsproject.org/about/terms"
+        },
+        {
+          "evidence_id": "mp-citation-page-blocked",
+          "http_status": 403,
+          "notes": "Canonical publication metadata was verified through Crossref for DOI 10.1063/1.4812323.",
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_citation_page",
+          "summary": "The citation page redirected to next-gen.materialsproject.org and returned HTTP 403; citation policy was instead evidenced through the official FAQ and Crossref metadata.",
+          "supports": [
+            "attribution"
+          ],
+          "url": "https://materialsproject.org/about/cite"
+        }
+      ],
+      "review_scope": "Materials Project core API summaries and product-specific terms; GNoME is called out separately.",
+      "review_status": "pending_review",
+      "reviewed_at": "2026-12-25T05:32:45+00:00",
+      "rights_components": [
+        {
+          "asset_component": "core_summary_and_property_api_records",
+          "attribution": "required",
+          "commercial_use": "pending_review",
+          "download_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "pending_review",
+          "evidence_ids": [
+            "mp-openapi",
+            "mp-api-getting-started",
+            "mp-api-large-downloads",
+            "mp-terms-blocked",
+            "mp-citation-policy"
+          ],
+          "image_rights": "not_applicable",
+          "license": "product-specific; general terms pending review",
+          "notes": "The documentation explicitly permits saving local copies for repeated or large queries, but does not resolve training, commercial use or redistribution for every product.",
+          "redistribution": "pending_review",
+          "review_status": "pending_review",
+          "scope": "Materials Project core structure and property records excluding separately restricted products",
+          "training_allowed": "pending_review"
+        },
+        {
+          "asset_component": "gnome_subset",
+          "attribution": "required; cite GNoME terms and underlying publications",
+          "commercial_use": "restricted_non_commercial",
+          "download_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "pending_review",
+          "evidence_ids": [
+            "mp-access-controlled-data",
+            "mp-terms-blocked"
+          ],
+          "image_rights": "not_applicable",
+          "license": "separate GNoME terms; documented as non-commercial",
+          "notes": "Do not include GNoME rows in any pilot unless the product-specific terms are reviewed and non-commercial constraints are accepted.",
+          "redistribution": "pending_review",
+          "review_status": "pending_review",
+          "scope": "GNoME records in tasks, tasks-build, summary and materials",
+          "training_allowed": "pending_review"
+        },
+        {
+          "asset_component": "aws_raw_calculation_files",
+          "attribution": "required",
+          "commercial_use": "pending_review",
+          "download_allowed": "allowed_with_conditions",
+          "evaluation_allowed": "pending_review",
+          "evidence_ids": [
+            "mp-aws-open-data",
+            "mp-terms-blocked"
+          ],
+          "image_rights": "not_applicable",
+          "license": "subject to Materials Project terms; not separately resolved",
+          "notes": "These are outside the first small-batch pilot.",
+          "redistribution": "pending_review",
+          "review_status": "pending_review",
+          "scope": "Raw VASP and parsed raw objects exposed through AWS Open Data",
+          "training_allowed": "pending_review"
+        }
+      ],
+      "service_exposure_allowed": false,
+      "small_batch_candidates": [],
+      "source_url": "https://api.materialsproject.org/",
+      "staging_status": "not_staged_license_pending",
+      "task_type": [
+        "crystal_structure",
+        "material_property",
+        "screening"
+      ],
+      "training_allowed": "pending_review",
+      "training_started": false,
+      "unresolved_items": [
+        "General Materials Project terms page returned HTTP 403 and could not be read in full.",
+        "Commercial use, training and redistribution permissions for non-GNoME products remain unverified.",
+        "The live database version cannot be pinned without an authenticated request."
+      ],
+      "usage_restrictions": "A local copy of API responses may be saved under documented rate limits, but training, commercial use, evaluation and redistribution remain pending until the applicable product terms are reviewed; GNoME must not be treated as commercial-use data.",
+      "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available."
+    },
+    "model_asset_license": {
+      "spdx": "UNVERIFIED",
+      "verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before deployment."
+    },
+    "rights_scope": {
+      "annotations": "not_applicable_historical_split_generator_not_recorded",
+      "curve_data": "not_applicable_numeric_dataset",
+      "raw_numeric_tables": "review_required_not_approved_for_training",
+      "source_images": "not_applicable_numeric_dataset"
+    },
+    "train_local": {
+      "dataset_id": "local:data__datasets__bandgap_train.parquet",
+      "license_status": "review_required",
+      "local_path": "data/datasets/bandgap_train.parquet",
+      "redistribution": "review_required",
+      "source_hint": "bandgap"
+    },
+    "training_permission": "not_granted"
+  },
+  "model_metadata": {
+    "declared_test_mae_ev": 0.7307,
+    "declared_test_r2": 0.6151,
+    "declared_training_samples": 13658,
+    "manifest_assets": [
+      {
+        "bytes": 25112002,
+        "distribution": {
+          "in_git": false,
+          "recommended": "download-from-approved-model-repository-after-license-review"
+        },
+        "download": {
+          "artifacts": [
+            "band_gap_rf.pkl"
+          ],
+          "kind": "huggingface-model",
+          "repository": "qingzhouhh/Mat-AI-model",
+          "revision": "9160926db05cac46cee0528a3612a918d8e36b8e"
+        },
+        "fallback": "predict_property reports model_missing or not_trained; Materials Project lookup remains available",
+        "id": "band-gap-rf-model",
+        "license": {
+          "spdx": "UNVERIFIED",
+          "verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before deployment."
+        },
+        "paths": [
+          "models/band_gap_rf.pkl"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "role": "Composition-feature Random Forest band-gap regressor",
+        "runtime": "scikit-learn Random Forest loaded by mcp_servers/property.py",
+        "sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "source": {
+          "kind": "project-trained-model-artifact",
+          "training_dataset": "vinven7/materials-bandgap-prediction",
+          "training_samples": 13658,
+          "training_script": "scripts/train_bandgap.py"
+        }
+      },
+      {
+        "bytes": 388,
+        "distribution": {
+          "in_git": false,
+          "recommended": "download-with-band-gap-rf-model-from-approved-model-repository"
+        },
+        "download": {
+          "artifacts": [
+            "band_gap_meta.json"
+          ],
+          "kind": "huggingface-model",
+          "repository": "qingzhouhh/Mat-AI-model",
+          "revision": "9160926db05cac46cee0528a3612a918d8e36b8e"
+        },
+        "fallback": "predict_property reports the local model metadata as unavailable",
+        "id": "band-gap-rf-metadata",
+        "license": {
+          "spdx": "UNVERIFIED",
+          "verification": "Metadata inherits the provenance and redistribution review of the trained band-gap model."
+        },
+        "paths": [
+          "models/band_gap_meta.json"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "role": "Metadata and validation metrics for the band-gap random forest",
+        "runtime": "JSON metadata read before band_gap_rf.pkl prediction",
+        "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "source": {
+          "kind": "project-trained-model-artifact",
+          "training_dataset": "vinven7/materials-bandgap-prediction",
+          "training_script": "scripts/train_bandgap.py"
+        }
+      }
+    ],
+    "metadata_matches_reproduction": true,
+    "metadata_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+    "model": "RandomForestRegressor(MP-bandgap)",
+    "model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+    "target": "band_gap",
+    "training_script_configuration": {
+      "demo_predictions": [
+        {
+          "actual": 4.1,
+          "formula": "CsY(SeO3)2",
+          "predicted": 2.518
+        },
+        {
+          "actual": 1.22,
+          "formula": "MnP2HO7",
+          "predicted": 2.535
+        },
+        {
+          "actual": 5.3,
+          "formula": "CsPr(PO3)4",
+          "predicted": 3.424
+        },
+        {
+          "actual": 1.35,
+          "formula": "InS",
+          "predicted": 1.198
+        },
+        {
+          "actual": 2.48,
+          "formula": "Sm2(CN2)3",
+          "predicted": 2.724
+        },
+        {
+          "actual": 1.5,
+          "formula": "CaV2P2O9",
+          "predicted": 2.46
+        },
+        {
+          "actual": 4.86,
+          "formula": "ScH13Cl2O7",
+          "predicted": 4.111
+        },
+        {
+          "actual": 1.91,
+          "formula": "AuCl",
+          "predicted": 1.472
+        },
+        {
+          "actual": 1.41,
+          "formula": "Tl2Ge2Se5",
+          "predicted": 0.865
+        },
+        {
+          "actual": 1.49,
+          "formula": "HgH2SeO5",
+          "predicted": 2.534
+        },
+        {
+          "actual": 4.01,
+          "formula": "LiHO",
+          "predicted": 4.574
+        },
+        {
+          "actual": 5.06,
+          "formula": "BaTh(PO4)2",
+          "predicted": 3.368
+        },
+        {
+          "actual": 1.07,
+          "formula": "Ba2MnSe3",
+          "predicted": 1.392
+        },
+        {
+          "actual": 0.93,
+          "formula": "Ba4LiCu(CO5)2",
+          "predicted": 3.182
+        },
+        {
+          "actual": 0.2,
+          "formula": "Nd3Cu3Sb4",
+          "predicted": 0.304
+        },
+        {
+          "actual": 2.46,
+          "formula": "Na2Te4MoO12",
+          "predicted": 2.653
+        },
+        {
+          "actual": 4.67,
+          "formula": "Ba2Mg(PO4)2",
+          "predicted": 3.097
+        },
+        {
+          "actual": 4.88,
+          "formula": "PH9(NO2)2",
+          "predicted": 4.917
+        },
+        {
+          "actual": 0.52,
+          "formula": "Rb2PtI6",
+          "predicted": 1.298
+        },
+        {
+          "actual": 4.7,
+          "formula": "Ho2SiO5",
+          "predicted": 2.969
+        }
+      ],
+      "features": "元素数/原子序数/电负性/原子量的均值+标准差+极值+原子总数（11维）",
+      "max_depth": 12,
+      "model": "RandomForestRegressor",
+      "n_estimators": 200,
+      "source": "vinven7/materials-bandgap-prediction (Materials Project DFT band gaps)",
+      "test_mae_ev": 0.7307,
+      "test_r2": 0.6151,
+      "test_samples": 3415,
+      "train_samples": 13658
+    },
+    "unit": "eV"
+  },
+  "reproduction": {
+    "historical_reference_metrics": {
+      "mae_ev": 0.7307,
+      "r2": 0.6151,
+      "rmse_ev": 1.008
+    },
+    "historical_test_metrics": {
+      "actual_mean_ev": 2.468454,
+      "bias_ev": -0.008208,
+      "mae_ev": 0.730709,
+      "median_absolute_error_ev": 0.535221,
+      "n": 3415,
+      "p90_absolute_error_ev": 1.623408,
+      "predicted_mean_ev": 2.460246,
+      "r2": 0.61513,
+      "r2_status": "available",
+      "rmse_ev": 1.00804
+    },
+    "historical_test_samples": 3415,
+    "model_weights_modified": false,
+    "prediction_sha256": "3f6b8d9c667f6cef724b2688627c0ac3f46744f8899e80ae07ddd762e81cd07e",
+    "train_metrics": {
+      "actual_mean_ev": 2.470931,
+      "bias_ev": 0.001973,
+      "mae_ev": 0.59913,
+      "median_absolute_error_ev": 0.42588,
+      "n": 13658,
+      "p90_absolute_error_ev": 1.370795,
+      "predicted_mean_ev": 2.472905,
+      "r2": 0.74292,
+      "r2_status": "available",
+      "rmse_ev": 0.824602
+    },
+    "train_samples": 13658,
+    "within_tolerance": true
+  },
+  "schema_version": "mat-ai/wp10.9.0-source-audit/v1",
+  "source_integrity": {
+    "checked_count": 14,
+    "files": [
+      {
+        "actual_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+        "exists": true,
+        "expected_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+        "matched": true,
+        "path": "agent/featurize.py"
+      },
+      {
+        "actual_sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+        "exists": true,
+        "expected_sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+        "matched": true,
+        "path": "data/datasets/bandgap_test.parquet"
+      },
+      {
+        "actual_sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87",
+        "exists": true,
+        "expected_sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87",
+        "matched": true,
+        "path": "data/datasets/bandgap_train.parquet"
+      },
+      {
+        "actual_sha256": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+        "exists": true,
+        "expected_sha256": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+        "matched": true,
+        "path": "data/external/derived/stage9_3/materials_project_summary_index.sqlite"
+      },
+      {
+        "actual_sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+        "exists": true,
+        "expected_sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+        "matched": true,
+        "path": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip"
+      },
+      {
+        "actual_sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6",
+        "exists": true,
+        "expected_sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6",
+        "matched": true,
+        "path": "data/external/registry/stage9_2_3_external_dataset_registry.json"
+      },
+      {
+        "actual_sha256": "37fe10268125a707afc21f76dd6a80cafb9fc446c0bfbf3a6c017a69da568d50",
+        "exists": true,
+        "expected_sha256": "37fe10268125a707afc21f76dd6a80cafb9fc446c0bfbf3a6c017a69da568d50",
+        "matched": true,
+        "path": "data/reports/stage9_1/license_audit.json"
+      },
+      {
+        "actual_sha256": "9ad0ccab19072789e15bf5fecd5fd38c68b4c76f60b6b1701e5cefd5ce3f5e99",
+        "exists": true,
+        "expected_sha256": "9ad0ccab19072789e15bf5fecd5fd38c68b4c76f60b6b1701e5cefd5ce3f5e99",
+        "matched": true,
+        "path": "data/reports/stage9_2_3/jarvis_audit_report.json"
+      },
+      {
+        "actual_sha256": "6cc7c28818ba1a2e921b0aca1756442a983d06d5de52da8b6dac951a5b078092",
+        "exists": true,
+        "expected_sha256": "6cc7c28818ba1a2e921b0aca1756442a983d06d5de52da8b6dac951a5b078092",
+        "matched": true,
+        "path": "data/reports/stage9_2_3/materials_project_audit_report.json"
+      },
+      {
+        "actual_sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+        "exists": true,
+        "expected_sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+        "matched": true,
+        "path": "deploy/model_assets.manifest.json"
+      },
+      {
+        "actual_sha256": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430",
+        "exists": true,
+        "expected_sha256": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430",
+        "matched": true,
+        "path": "model_services/bandgap.py"
+      },
+      {
+        "actual_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "exists": true,
+        "expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "matched": true,
+        "path": "models/band_gap_meta.json"
+      },
+      {
+        "actual_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "exists": true,
+        "expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "matched": true,
+        "path": "models/band_gap_rf.pkl"
+      },
+      {
+        "actual_sha256": "e78fcbef7c1927fa26d568509f58c34b6ec1a277d1b8e702db7b25716a537a8e",
+        "exists": true,
+        "expected_sha256": "e78fcbef7c1927fa26d568509f58c34b6ec1a277d1b8e702db7b25716a537a8e",
+        "matched": true,
+        "path": "scripts/train_bandgap.py"
+      }
+    ],
+    "matched_count": 14,
+    "ok": true
+  },
+  "split_diagnosis": {
+    "historical_test_chemical_system_count": 3172,
+    "historical_test_is_independent_holdout": false,
+    "historical_test_rows_in_shared_systems": 1185,
+    "shared_chemical_system_count": 1025,
+    "shared_exact_formula_count": 1,
+    "shared_exact_formula_examples": [
+      "CsHg5Cl11"
+    ],
+    "train_rows_in_shared_systems": 1741,
+    "training_chemical_system_count": 10798
+  },
+  "stage": "WP10.9.0"
+}

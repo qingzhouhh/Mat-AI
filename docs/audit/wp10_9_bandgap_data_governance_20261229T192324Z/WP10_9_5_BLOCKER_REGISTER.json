@@ -1,0 +1,140 @@
+{
+  "blocker_count": 11,
+  "blockers": [
+    {
+      "blocker_id": "wp10_9_b01_data_license_review",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "数据所有者给出明确、带证据和适用范围的许可结论。",
+      "missing_evidence": "可追溯的许可原文、允许训练范围、允许保存/派生/再分发边界和批准记录。",
+      "responsibility": "data_governance_and_legal_review",
+      "severity": "critical",
+      "status": "requires_human_review",
+      "subject": "BandGap train/test, Materials Project labels, and model asset license"
+    },
+    {
+      "blocker_id": "wp10_9_b02_prompt_target_domain_conflict",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "审核全部越界标签并冻结一致的 Prompt/标签契约；不得静默裁剪。",
+      "missing_evidence": "逐条标签来源复核以及新的明确目标域契约。",
+      "responsibility": "scientific_label_review",
+      "severity": "high",
+      "status": "requires_human_review",
+      "subject": "15 labels above the prompt's declared 8 eV maximum"
+    },
+    {
+      "blocker_id": "wp10_9_b03_duplicate_formula_target_conflict",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": false,
+      "close_condition": "决定如何保留多晶型差异或记录为独立样本，禁止无证据去重。",
+      "missing_evidence": "结构/多晶型或源记录级消歧证据。",
+      "responsibility": "scientific_label_review",
+      "severity": "medium",
+      "status": "requires_human_review",
+      "subject": "4 rows in same-formula target conflicts"
+    },
+    {
+      "blocker_id": "wp10_9_b04_unsupported_element_rows",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "所有训练行均被支持或显式拒绝，并形成可复现的 eligibility mask。",
+      "missing_evidence": "批准的元素属性来源和完整支持策略，或明确的行级弃权/遮蔽方案。",
+      "responsibility": "feature_engineering",
+      "severity": "high",
+      "status": "open",
+      "subject": "142 rows containing Ac/Np/Pa/Pu or other unsupported elements"
+    },
+    {
+      "blocker_id": "wp10_9_b05_noble_gas_silent_en_default",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "移除静默默认值，采用显式缺失指示、弃权或经授权的替代规范并完成测试。",
+      "missing_evidence": "经审核的缺失属性建模策略；现有 2.0 默认值没有物理依据。",
+      "responsibility": "feature_engineering",
+      "severity": "high",
+      "status": "open",
+      "subject": "3 rows containing He/Ne/Ar with non-applicable electronegativity"
+    },
+    {
+      "blocker_id": "wp10_9_b06_legacy_structure_id_mismatch",
+      "blocks_composition_model_training": false,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "逐条完成唯一、可追溯、哈希绑定的结构-标签配对。",
+      "missing_evidence": "经来源证明的 legacy-to-mp-* 映射或重建的带结构 ID 标签集。",
+      "responsibility": "data_infrastructure",
+      "severity": "critical",
+      "status": "blocked",
+      "subject": "numeric legacy mpid versus local mp-* structure namespace"
+    },
+    {
+      "blocker_id": "wp10_9_b07_formula_only_ambiguity",
+      "blocks_composition_model_training": false,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "歧义化学式全部通过可信 ID 或结构级证据消歧，否则保持未配对。",
+      "missing_evidence": "结构身份消歧证据，不能仅凭化学式建立配对。",
+      "responsibility": "data_infrastructure",
+      "severity": "high",
+      "status": "blocked",
+      "subject": "3774 formulas with multiple local MP structure candidates"
+    },
+    {
+      "blocker_id": "wp10_9_b08_calculation_method_mismatch",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "固定兼容的目标计算方法或分别建立互不混合的 Benchmark。",
+      "missing_evidence": "各来源的泛函、收敛、修正方法和单位证据，以及独立目标契约。",
+      "responsibility": "scientific_methodology",
+      "severity": "critical",
+      "status": "blocked",
+      "subject": "existing unrecorded label method versus JARVIS OptB88vdW"
+    },
+    {
+      "blocker_id": "wp10_9_b09_no_independent_holdout",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "冻结新的独立评测 Manifest 和访问控制；旧测试集只能保留为历史诊断。",
+      "missing_evidence": "与训练按化学体系和来源隔离、冻结且授权的独立测试集。",
+      "responsibility": "evaluation_governance",
+      "severity": "critical",
+      "status": "blocked",
+      "subject": "no authorized independent evaluation split"
+    },
+    {
+      "blocker_id": "wp10_9_b10_unfixed_provenance_revision",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "从原始来源到当前 parquet 的完整可复核链条及版本号被固定。",
+      "missing_evidence": "固定版本、源文件指纹、生成代码提交和计算方法说明。",
+      "responsibility": "data_lineage",
+      "severity": "high",
+      "status": "open",
+      "subject": "dataset revision, split generator, and label computation method are not recorded"
+    },
+    {
+      "blocker_id": "wp10_9_b11_training_authorization_missing",
+      "blocks_composition_model_training": true,
+      "blocks_formal_release": true,
+      "blocks_structure_model_training": true,
+      "close_condition": "所有数据门禁关闭后，由授权人单独批准训练实验。",
+      "missing_evidence": "明确授权、允许依赖、隔离输出位置、验收标准和回滚边界。",
+      "responsibility": "human_release_authority",
+      "severity": "critical",
+      "status": "blocked",
+      "subject": "no authorization for a new BandGap training experiment"
+    }
+  ],
+  "generated_at": "2026-12-29T19:23:40+00:00",
+  "schema_version": "mat-ai/wp10.9.5-blocker-register/v1",
+  "stage": "WP10.9.5"
+}

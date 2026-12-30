@@ -1,0 +1,554 @@
+{
+  "digest_mismatches": [],
+  "evidence": [
+    {
+      "bytes": 20917,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-001",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_release_blocker_matrix.json",
+      "producer_stage": "wp6.5",
+      "recorded_expected_sha256": [],
+      "role": "release_blocker_baseline",
+      "sha256": "e25dc569c54fd095590be3df8957b11cee9966b3dc492497b6409dcfc7fe506f"
+    },
+    {
+      "bytes": 16835,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-002",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_5_profile_admission_delta.json",
+      "producer_stage": "wp6.5",
+      "recorded_expected_sha256": [],
+      "role": "profile_admission_baseline",
+      "sha256": "eaf82e9e9a7c5cf52ae19f13f9808ea3ae4175e9da175cf9af89075f85915635"
+    },
+    {
+      "bytes": 70370,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-003",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_baseline.json",
+      "producer_stage": "wp6.6.0",
+      "recorded_expected_sha256": [],
+      "role": "wp6_6_execution_baseline",
+      "sha256": "213ae69d971f670cc96a296e33c9ab04c8e251fb990798e24ea38964b0302fb7"
+    },
+    {
+      "bytes": 123376,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-004",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_blocker_mapping.json",
+      "producer_stage": "wp6.6.0",
+      "recorded_expected_sha256": [],
+      "role": "blocker_owner_and_closure_mapping",
+      "sha256": "e1c01b73fb1fd999a26a5ebac002f891929f9a2459766be20015515c586b9b45"
+    },
+    {
+      "bytes": 57920,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-005",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_1_environment_audit.json",
+      "producer_stage": "wp6.6.1",
+      "recorded_expected_sha256": [],
+      "role": "shared_environment_dependency_audit",
+      "sha256": "36ee367a1c5cff4a458344ff6444a648820385a99efae22394f13426dba7662f"
+    },
+    {
+      "bytes": 10450,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-006",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_1_fix_plan.json",
+      "producer_stage": "wp6.6.1",
+      "recorded_expected_sha256": [],
+      "role": "isolated_environment_fix_plan",
+      "sha256": "d60f7157023f5c9209b4bde610ea86652af3ba20b977654bbab9b0dd69d22a06"
+    },
+    {
+      "bytes": 11656,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-007",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_1_rollback_plan.json",
+      "producer_stage": "wp6.6.1",
+      "recorded_expected_sha256": [],
+      "role": "environment_rollback_plan",
+      "sha256": "1bad2205cc5197c92fd7559718211ad971475167dbd29f9cc21bb7786be7b5ed"
+    },
+    {
+      "bytes": 25545,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-008",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [],
+      "role": "four_profile_clean_rebuild_acceptance",
+      "sha256": "b6f1ff24d36d902caccac795029a8a570c15d7b53d73795b81d2c831ad0fab5f"
+    },
+    {
+      "bytes": 18206,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-009",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_environment_fingerprints.json",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "53a9c7ed89756a2e41984e545b38951474ff57c190a359af0f0e21056ca8d878"
+      ],
+      "role": "four_profile_environment_fingerprints",
+      "sha256": "53a9c7ed89756a2e41984e545b38951474ff57c190a359af0f0e21056ca8d878"
+    },
+    {
+      "bytes": 8885,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-010",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cpu.json",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "20629edd94c69440de031ba432c713639484d84e4a8312f077970e1cd66f0a19"
+      ],
+      "role": "profile_rebuild_wp6_6_2_profile_agent_cpu",
+      "sha256": "20629edd94c69440de031ba432c713639484d84e4a8312f077970e1cd66f0a19"
+    },
+    {
+      "bytes": 9444,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-011",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_agent_cu124.json",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "fb5994a258cf95a3c12ee076f1335feda0dc7c21db0e966f84e35d9a06d280fe"
+      ],
+      "role": "profile_rebuild_wp6_6_2_profile_agent_cu124",
+      "sha256": "fb5994a258cf95a3c12ee076f1335feda0dc7c21db0e966f84e35d9a06d280fe"
+    },
+    {
+      "bytes": 6740,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-012",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_paddleocr.json",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "684d1f6181ff42a4d35f85ef23f9fcbf12afec2e86d0e91e9515a8d568ffc092"
+      ],
+      "role": "profile_rebuild_wp6_6_2_profile_paddleocr",
+      "sha256": "684d1f6181ff42a4d35f85ef23f9fcbf12afec2e86d0e91e9515a8d568ffc092"
+    },
+    {
+      "bytes": 5834,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-013",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_profile_plottracer.json",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "231ebd7bd28386074d985722ea6b7393326c1ceb7d67415ed780e72cfb49e97d"
+      ],
+      "role": "profile_rebuild_wp6_6_2_profile_plottracer",
+      "sha256": "231ebd7bd28386074d985722ea6b7393326c1ceb7d67415ed780e72cfb49e97d"
+    },
+    {
+      "bytes": 34907,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-014",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/agent_cpu_install.log",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "d68fffb2ddcab63f0ca76c090113c2899c71acb40bbf5a5df4be4a5a7653c060"
+      ],
+      "role": "clean_rebuild_install_log_agent_cpu_install",
+      "sha256": "d68fffb2ddcab63f0ca76c090113c2899c71acb40bbf5a5df4be4a5a7653c060"
+    },
+    {
+      "bytes": 40975,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-015",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/agent_cu124_install.log",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "597b34c9a11462b7f91225d266bd6dd1f658bd16b43919db9de4b29f6616a842"
+      ],
+      "role": "clean_rebuild_install_log_agent_cu124_install",
+      "sha256": "597b34c9a11462b7f91225d266bd6dd1f658bd16b43919db9de4b29f6616a842"
+    },
+    {
+      "bytes": 19574,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-016",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/paddleocr_install.log",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "9e84bf8cd3e2ab44c07b48101d4b6bd768fa01f77f7cd8210c2dd7883ac2e6a4"
+      ],
+      "role": "clean_rebuild_install_log_paddleocr_install",
+      "sha256": "9e84bf8cd3e2ab44c07b48101d4b6bd768fa01f77f7cd8210c2dd7883ac2e6a4"
+    },
+    {
+      "bytes": 9277,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-017",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_logs/plottracer_install.log",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [
+        "cfb2b96bca643932a4a8e16a74c08fee1bbe598fab1056d46db1a55e94f45107"
+      ],
+      "role": "clean_rebuild_install_log_plottracer_install",
+      "sha256": "cfb2b96bca643932a4a8e16a74c08fee1bbe598fab1056d46db1a55e94f45107"
+    },
+    {
+      "bytes": 4209,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-018",
+      "exists": true,
+      "path": "docs/release/stage20/WP6_6_2_REBUILD_REPORT.md",
+      "producer_stage": "wp6.6.2",
+      "recorded_expected_sha256": [],
+      "role": "four_profile_clean_rebuild_report",
+      "sha256": "8ee385dc084adbd961e9eaf401c31035c7f75232a8b1362828684de9ab6864de"
+    },
+    {
+      "bytes": 2858,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-019",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [],
+      "role": "gpu_and_model_inference_acceptance",
+      "sha256": "7c73fa2a2008d233e2099fbcf0e1b8104071c75b0000434fa0a5723ff7bb79b5"
+    },
+    {
+      "bytes": 1252,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-020",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [
+        "423983cc3254f38a3b138f8d086d5832f0d184b4569bed40d5fba35f9ecfebf8"
+      ],
+      "role": "gpu_integrity_evidence",
+      "sha256": "423983cc3254f38a3b138f8d086d5832f0d184b4569bed40d5fba35f9ecfebf8"
+    },
+    {
+      "bytes": 15040,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-021",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_probe_log.json",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [
+        "b05c970f05a48bef6d8a2ade32cc4aad7f0f6e50f9dcf1aa8b0e8fb83500c67a"
+      ],
+      "role": "gpu_and_model_probe_log",
+      "sha256": "b05c970f05a48bef6d8a2ade32cc4aad7f0f6e50f9dcf1aa8b0e8fb83500c67a"
+    },
+    {
+      "bytes": 29229,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-022",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_model_asset_inference_fingerprints.json",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [
+        "dba2efbe34fde8426f3deed73cf10842e4d0675d6636194e148317cc9e1ce789"
+      ],
+      "role": "model_asset_fingerprints",
+      "sha256": "dba2efbe34fde8426f3deed73cf10842e4d0675d6636194e148317cc9e1ce789"
+    },
+    {
+      "bytes": 27867,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-023",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [
+        "422289c63d48a11a9f80910a65b2779589c62073b1a9542ef140921ffeec9525"
+      ],
+      "role": "model_inference_records",
+      "sha256": "422289c63d48a11a9f80910a65b2779589c62073b1a9542ef140921ffeec9525"
+    },
+    {
+      "bytes": 4961,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-024",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [
+        "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+      ],
+      "role": "model_capability_matrix",
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    },
+    {
+      "bytes": 3944,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-025",
+      "exists": true,
+      "path": "docs/release/stage20/WP6_6_3_GPU_AND_MODEL_INFERENCE_REPORT.md",
+      "producer_stage": "wp6.6.3",
+      "recorded_expected_sha256": [
+        "257dfd54958719ee974d9b62447fe9fc0097fbc3cc1e06bc41439cffb10b834b"
+      ],
+      "role": "gpu_and_model_inference_report",
+      "sha256": "257dfd54958719ee974d9b62447fe9fc0097fbc3cc1e06bc41439cffb10b834b"
+    },
+    {
+      "bytes": 3748,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-026",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [],
+      "role": "data_governance_acceptance",
+      "sha256": "de428bc51c8b5ecee207a36e3d1a26c06cb82cee98157f949382414c412745c9"
+    },
+    {
+      "bytes": 57220,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-027",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_source_inventory.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "3ddf2073492725661847ddd8d05236e6b083e4bcb6b041b746d715f725e71537"
+      ],
+      "role": "source_inventory",
+      "sha256": "3ddf2073492725661847ddd8d05236e6b083e4bcb6b041b746d715f725e71537"
+    },
+    {
+      "bytes": 21227,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-028",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "f4e7a1a777934f064dcfe813e24535759a0068da0a034915e3cc3dad25ca9def"
+      ],
+      "role": "data_rights_audit",
+      "sha256": "f4e7a1a777934f064dcfe813e24535759a0068da0a034915e3cc3dad25ca9def"
+    },
+    {
+      "bytes": 8607,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-029",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+      ],
+      "role": "permission_matrix",
+      "sha256": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+    },
+    {
+      "bytes": 6471,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-030",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_human_gt_holdout_plan.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "a6423621757f0b25881d5ab56ab405b1afe09c5446701e9b382b774658aefa08"
+      ],
+      "role": "human_ground_truth_holdout_plan",
+      "sha256": "a6423621757f0b25881d5ab56ab405b1afe09c5446701e9b382b774658aefa08"
+    },
+    {
+      "bytes": 2630,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-031",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_scientific_validation_gap.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "8b87f76c0f78074f07015a9be5b28928b3e5368c635ffbe71afddd11be5e69b2"
+      ],
+      "role": "scientific_validation_gap",
+      "sha256": "8b87f76c0f78074f07015a9be5b28928b3e5368c635ffbe71afddd11be5e69b2"
+    },
+    {
+      "bytes": 2599,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-032",
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "f2f0853a1c9faec36b00e439a54fc0b402243f7461985a57e5b67a48bddb3424"
+      ],
+      "role": "production_exposure_approvals",
+      "sha256": "f2f0853a1c9faec36b00e439a54fc0b402243f7461985a57e5b67a48bddb3424"
+    },
+    {
+      "bytes": 7076,
+      "digest_matches_recorded": true,
+      "digest_status": "verified_against_recorded_digest",
+      "evidence_id": "EVID-033",
+      "exists": true,
+      "path": "docs/release/stage20/WP6_6_4_DATA_GOVERNANCE_REPORT.md",
+      "producer_stage": "wp6.6.4",
+      "recorded_expected_sha256": [
+        "f5058c08e38a4c38414d1d640e4a5a396bab6bc7174661bca83b35aa025da153"
+      ],
+      "role": "data_governance_report",
+      "sha256": "f5058c08e38a4c38414d1d640e4a5a396bab6bc7174661bca83b35aa025da153"
+    },
+    {
+      "bytes": 41548,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-034",
+      "exists": true,
+      "path": "docs/release/stage20/wp5_data_access/wp5_1_source_rights_audit.json",
+      "producer_stage": "wp5.1",
+      "recorded_expected_sha256": [],
+      "role": "external_source_rights_audit",
+      "sha256": "0a19f068ec5dff31574f71b487fdbf17ce737f4125ad8457792394a6f81b21f8"
+    },
+    {
+      "bytes": 11221,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-035",
+      "exists": true,
+      "path": "docs/release/stage20/wp5_data_access/wp5_2_production_gate_audit.json",
+      "producer_stage": "wp5.2",
+      "recorded_expected_sha256": [],
+      "role": "production_gate_audit",
+      "sha256": "49bdd5c933470654004982fa59e80acd50bcda4e6ab144aeb9dc99c5acbaa42d"
+    },
+    {
+      "bytes": 5445,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-036",
+      "exists": true,
+      "path": "docs/release/stage20/wp5_data_access/wp5_3_acceptance.json",
+      "producer_stage": "wp5.3",
+      "recorded_expected_sha256": [],
+      "role": "wp5_acceptance",
+      "sha256": "8858c7882d8212fe18566893459f824090cacacac749500cc56866829c6694a2"
+    },
+    {
+      "bytes": 45265,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-037",
+      "exists": true,
+      "path": "docs/release/stage20/data_source_access_matrix.json",
+      "producer_stage": "wp5",
+      "recorded_expected_sha256": [],
+      "role": "external_source_access_matrix",
+      "sha256": "2055ce81256de2e266c92aa943ee3d8958a49962c1056a5028f4dbb6fad9b3b5"
+    },
+    {
+      "bytes": 236413,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-038",
+      "exists": true,
+      "path": "docs/release/stage20/release_candidate_inventory.json",
+      "producer_stage": "wp2",
+      "recorded_expected_sha256": [],
+      "role": "release_candidate_inventory",
+      "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0"
+    },
+    {
+      "bytes": 65491,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-039",
+      "exists": true,
+      "path": "data/reports/stage8/stage8_acceptance.json",
+      "producer_stage": "stage8",
+      "recorded_expected_sha256": [],
+      "role": "three_gate_acceptance",
+      "sha256": "60c19e868fb854bad682ec97dae6c2bee9ecb1a3188b3d547f5b906ec3ed2e3c"
+    },
+    {
+      "bytes": 8853,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-040",
+      "exists": true,
+      "path": "data/reports/stage19/stage19_release_gate_audit.json",
+      "producer_stage": "stage19",
+      "recorded_expected_sha256": [],
+      "role": "release_gate_audit",
+      "sha256": "d149a38c46d51c8210bbfe8a7ac6846d7d58deed060edbeac267cb57e144fcca"
+    },
+    {
+      "bytes": 413,
+      "digest_matches_recorded": null,
+      "digest_status": "computed_not_previously_bound",
+      "evidence_id": "EVID-041",
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+      "producer_stage": "wp4",
+      "recorded_expected_sha256": [],
+      "role": "rollback_execution_result",
+      "sha256": "0a19285405c33df6771e1aea01d05857cf027ea8a6abc4a74b4d8225d14409ab"
+    }
+  ],
+  "generated_at": "2026-12-29T05:40:12+00:00",
+  "missing_paths": [],
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.5-evidence-index/v1",
+  "scope": "read_only_evidence_containing_all_wp6_6_acceptance_and_gate_inputs",
+  "summary": {
+    "evidence_count": 41,
+    "existing_count": 41,
+    "missing_count": 0,
+    "recorded_digest_mismatch_count": 0,
+    "recorded_digest_verified_count": 22,
+    "unbound_digest_count": 19
+  }
+}

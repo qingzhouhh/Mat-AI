@@ -1,0 +1,15 @@
+{
+  "actual_rollback_verified": false,
+  "blockers": [
+    "candidate_workspace_dirty",
+    "formal_release_manifest_missing",
+    "previous_stable_release_missing"
+  ],
+  "executed": false,
+  "execution_report_written": false,
+  "generated_at": "2026-12-28T09:45:05+00:00",
+  "ok": true,
+  "production_state_modified": false,
+  "schema_version": "mat-ai/stage20-wp4-execution-result/v1",
+  "status": "blocked"
+}

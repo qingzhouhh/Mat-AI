@@ -1,0 +1,147 @@
+{
+  "baseline_summary": {
+    "blocker_status_counts": {
+      "deferred": 2,
+      "external_dependency": 6,
+      "open": 7,
+      "verified_resolved": 3
+    },
+    "core_agent_blocking_count_current": 1,
+    "formal_release_blocking_count_current": 13,
+    "formal_release_manifest_created": false,
+    "release_ready": false,
+    "resolved_blocker_count": 3,
+    "source_blocker_count": 18,
+    "stage8_open_gate_ids": [
+      "current_release_audit",
+      "evidence_fusion_live_holdout",
+      "rollback_validation"
+    ],
+    "unresolved_blocker_count": 15,
+    "wp7_candidate_asset_count": 73,
+    "wp7_status": "demo_ready_with_restrictions"
+  },
+  "basis_note": "现有 mat-ai-change-codex-s20.md 规划止于 WP7。WP8.0 只建立发布收口基线，不把进入 WP8 解释为授权正式发布。",
+  "blocker_inventory": {
+    "all_blocker_ids": [
+      "WP6_5-BLK-001",
+      "WP6_5-BLK-002",
+      "WP6_5-BLK-003",
+      "WP6_5-BLK-004",
+      "WP6_5-BLK-005",
+      "WP6_5-BLK-006",
+      "WP6_5-BLK-007",
+      "WP6_5-BLK-008",
+      "WP6_5-BLK-009",
+      "WP6_5-BLK-010",
+      "WP6_5-BLK-011",
+      "WP6_5-BLK-012",
+      "WP6_5-BLK-013",
+      "WP6_5-BLK-014",
+      "WP6_5-BLK-015",
+      "WP6_5-BLK-016",
+      "WP6_5-BLK-017",
+      "WP6_5-BLK-018"
+    ],
+    "resolved_blocker_ids": [
+      "WP6_5-BLK-010",
+      "WP6_5-BLK-012",
+      "WP6_5-BLK-013"
+    ],
+    "unresolved_blocker_ids": [
+      "WP6_5-BLK-001",
+      "WP6_5-BLK-002",
+      "WP6_5-BLK-003",
+      "WP6_5-BLK-004",
+      "WP6_5-BLK-005",
+      "WP6_5-BLK-006",
+      "WP6_5-BLK-007",
+      "WP6_5-BLK-008",
+      "WP6_5-BLK-009",
+      "WP6_5-BLK-011",
+      "WP6_5-BLK-014",
+      "WP6_5-BLK-015",
+      "WP6_5-BLK-016",
+      "WP6_5-BLK-017",
+      "WP6_5-BLK-018"
+    ]
+  },
+  "boundaries": {
+    "data_access_level_changed": false,
+    "existing_model_or_environment_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_performed": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "model_or_data_downloaded": false,
+    "model_training_executed": false,
+    "production_service_or_database_modified": false
+  },
+  "formal_release_manifest_created": false,
+  "generated_at": "2026-12-29T07:06:06+00:00",
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp8-baseline/v1",
+  "scope": "只读核对 WP7 证据、候选绑定和剩余阻断，并形成 WP8 关闭行动清单；不改变业务实现、环境、模型、数据权限或正式发布状态。",
+  "source_refs": {
+    "wp6_acceptance": {
+      "bytes": 3772,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+      "sha256": "2b14b5b3e3eef878176d71fe632fbb65afcb4a1ad6a629d2a68e7b7f61b3fdf9"
+    },
+    "wp6_blocker_matrix": {
+      "bytes": 47704,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_blocker_matrix.json",
+      "sha256": "889f5de570074b6ed96713775678d64ed0b638cf00b0d55568dc7b496faec04d"
+    },
+    "wp7_acceptance": {
+      "bytes": 8708,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_acceptance.json",
+      "sha256": "7d150c7700397a9fa607ef8db09292a5d6e408ea499186796c538715ea28f5dd"
+    },
+    "wp7_artifact_manifest": {
+      "bytes": 4223,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_artifact_manifest.json",
+      "sha256": "349510c8e904dd086e5cfa7402a644f499038c91a78edf1b1f90f9249fd84b5c"
+    },
+    "wp7_candidate": {
+      "bytes": 270967,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+      "sha256": "fac7a3761ea46f45c0324541ab0a17db76c82012df447e3d2497b67c2ee04073"
+    }
+  },
+  "source_validation": {
+    "blocker_consistency": {
+      "errors": [],
+      "mandatory_preserved_count": 7,
+      "ok": true
+    },
+    "candidate_binding": {
+      "candidate_digest": "c5b86dc58f18a01192347a187b6ba29e5f7257e1a4dfc792c81adef8c5ef8952",
+      "candidate_id": "rc-20261229T065704Z-f2dc0b77d924",
+      "errors": [],
+      "official": false,
+      "ok": true,
+      "release_manifest": false,
+      "release_ready": false
+    },
+    "errors": [],
+    "formal_release_manifest": {
+      "created_by_wp8": false,
+      "exists": false,
+      "path": "data/release_manifest.json"
+    },
+    "ok": true,
+    "wp7_artifact_manifest": {
+      "artifact_count": 16,
+      "ok": true,
+      "verified_count": 16
+    }
+  },
+  "stage": "WP8.0",
+  "status": "baseline_verified_release_blocked",
+  "wp8_0_completed": true
+}

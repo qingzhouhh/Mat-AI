@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from agent.paper_brief import build_paper_brief
+from agent.paper_experiment_graph import build_paper_experiment_graph
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +47,18 @@ _NON_TITLE_LINE_RE = re.compile(
 _AFFILIATION_RE = re.compile(
     r"\b(?:university|institute|laboratory|department|academy|"
     r"school|college|center|centre)\b",
+    re.IGNORECASE,
+)
+
+_JOURNAL_INLINE_RE = re.compile(
+    r"(?i)^\s*(?:the\s+)?("
+    r"journal of [a-z][a-z0-9&:,'()\- ]{3,70}?"
+    r"|nature [a-z][a-z0-9&:,'()\- ]{1,40}"
+    r"|science advances|materials today|matter|small|chemsuschem|chemistryselect"
+    r"|acs [a-z][a-z0-9&:,'()\- ]{2,60}"
+    r"|advanced [a-z][a-z0-9&:,'()\- ]{2,50}"
+    r"|[a-z][a-z0-9&:,'()\- ]{2,55}\s+(?:communications|letters|reviews)"
+    r")(?=\s*(?:$|\d|vol\.?|volume|www\.|https?://|\(|,))",
     re.IGNORECASE,
 )
 
@@ -318,6 +331,34 @@ def _left_truncate(text: str, limit: int) -> str:
     if len(value) <= limit:
         return value
     return value[: max(0, limit - 1)].rstrip() + "…"
+
+
+_FIGURE_GEOMETRY_KEYS = (
+    "bbox",
+    "render_bbox_pdf",
+    "image_bbox_pdf",
+    "caption_bbox_pdf",
+    "page_width",
+    "page_height",
+    "page_coordinate_system",
+    "figure_image_size",
+    "caption_association",
+)
+
+_PANEL_GEOMETRY_KEYS = (
+    "bbox_pixel",
+    "bbox_normalized",
+    "bbox_pdf",
+    "bbox_source",
+    "bbox_confidence",
+    "bbox_confidence_kind",
+)
+
+
+def _copy_geometry(source: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+    """Copy optional geometry without inventing values for legacy artifacts."""
+
+    return {key: source.get(key) for key in keys if key in source}
 
 
 def _load_json(path: str | Path | None) -> dict[str, Any]:
@@ -637,6 +678,41 @@ def _extract_doi(text: str) -> str | None:
     return match.group(0).rstrip(".,;)") if match else None
 
 
+def _extract_journal(
+    metadata: dict[str, Any],
+    page_text: list[dict[str, Any]],
+) -> tuple[str | None, str | None]:
+    """Extract an explicit journal name without guessing from unrelated text."""
+
+    for key in ("subject", "keywords"):
+        raw = " ".join(str(metadata.get(key) or "").split())
+        if not raw or len(raw) > 120:
+            continue
+        match = _JOURNAL_INLINE_RE.match(raw)
+        if match:
+            value = " ".join(match.group(1).split()).strip(" ,;:")
+            if 3 <= len(value) <= 100:
+                return value, f"pdf_metadata_{key}"
+
+    first_page = next(
+        (str(item.get("text") or "") for item in page_text if item.get("text")),
+        "",
+    )
+    for raw_line in first_page.splitlines()[:45]:
+        line = " ".join(raw_line.split()).strip(" •·|")
+        if not line or len(line) > 140 or len(line.split()) > 15:
+            continue
+        if re.match(r"(?i)^(?:doi\s*:|https?://|www\.|volume\b|vol\.)", line):
+            continue
+        match = _JOURNAL_INLINE_RE.match(line)
+        if not match:
+            continue
+        value = " ".join(match.group(1).split()).strip(" ,;:")
+        if 3 <= len(value) <= 100:
+            return value, "first_page_header_rule"
+    return None, None
+
+
 def _extract_year(metadata: dict[str, Any], text: str) -> int | None:
     creation = str(metadata.get("creationDate") or "")
     match = re.search(r"(?:D:)?((?:19|20)\d{2})", creation)
@@ -691,6 +767,7 @@ def _document_context(
     sections = _extract_sections(page_text)
     abstract = _extract_abstract(page_text, full_text)
     author, authors = _extract_authors(metadata)
+    journal, journal_source = _extract_journal(metadata, page_text)
     page_count = int(parsed.get("pages") or len(page_text) or 0)
     total_chars = sum(len(str(item.get("text") or "")) for item in page_text)
     avg_chars = round(total_chars / max(1, page_count), 2)
@@ -705,6 +782,8 @@ def _document_context(
             "title": title,
             "author": author,
             "authors": authors,
+            "journal": journal,
+            "journal_source": journal_source,
             "year": _extract_year(metadata, full_text),
             "doi": _extract_doi(full_text),
             "keywords": _extract_keywords(metadata, page_text),
@@ -783,6 +862,7 @@ def _manifest_figures(
             "is_chart": bool(line_panels) or bool(families),
             "analyzed": False,
             "analysis_status": "cataloged",
+            **_copy_geometry(figure, _FIGURE_GEOMETRY_KEYS),
         })
     return catalog
 
@@ -806,6 +886,13 @@ def _compact_panel(panel: dict[str, Any], destination: Path) -> dict[str, Any]:
         warnings = []
     return {
         "panel_id": panel_data.get("panel_id") or panel.get("panel_id"),
+        "figure_id": panel_data.get("figure_id") or panel.get("figure_id"),
+        "image": _relative(
+            panel_data.get("path")
+            or panel.get("panel_image_file")
+            or panel.get("image_file"),
+            destination,
+        ),
         "chart_family": panel.get("chart_family"),
         "n_curves": panel.get("n_curves"),
         "coordinate_spaces": spaces,
@@ -818,6 +905,7 @@ def _compact_panel(panel: dict[str, Any], destination: Path) -> dict[str, Any]:
         "xlsx": _relative(panel.get("excel_file"), destination),
         "warnings": warnings[:8],
         "review_required": bool(panel.get("review_required")),
+        **_copy_geometry(panel_data or panel, _PANEL_GEOMETRY_KEYS),
     }
 
 
@@ -841,6 +929,11 @@ def _normalize_analyzed_figure(
             spaces = [panel.get("coordinate_space")] if panel.get("coordinate_space") else []
         panels.append({
             "panel_id": panel.get("panel_id"),
+            "figure_id": panel.get("figure_id"),
+            "image": _relative(
+                panel.get("panel_image_file") or panel.get("image_file"),
+                destination,
+            ),
             "chart_family": panel.get("chart_family"),
             "n_curves": panel.get("n_curves"),
             "coordinate_spaces": spaces,
@@ -853,6 +946,7 @@ def _normalize_analyzed_figure(
             "xlsx": _relative(panel.get("excel_file"), destination),
             "warnings": panel.get("warnings") or [],
             "review_required": bool(panel.get("review_required")),
+            **_copy_geometry(panel, _PANEL_GEOMETRY_KEYS),
         })
     curves = sum(int(item.get("n_curves") or 0) for item in panels)
     spaces = sorted({
@@ -896,6 +990,7 @@ def _normalize_analyzed_figure(
             or any(item.get("review_required") for item in panels)
             or status not in {"ok"}
         ),
+        **_copy_geometry(figure, _FIGURE_GEOMETRY_KEYS),
     }
 
 
@@ -1184,6 +1279,43 @@ def _write_markdown(path: Path, paper: dict[str, Any]) -> None:
             f"- 审核要求：{'需要人工审核' if recipe.get('review_required') else '无需'}",
             "",
         ])
+    structured = (
+        paper.get("experimental_records")
+        if isinstance(paper.get("experimental_records"), dict)
+        else {}
+    )
+    if structured and structured.get("status") != "error":
+        counts = (structured.get("coverage") or {}).get("record_counts") or {}
+        traceability = structured.get("coverage") or {}
+        lines.extend([
+            "## 结构化实验数据",
+            "",
+            (
+                f"- 记录数量：材料 {counts.get('materials', 0)}，"
+                f"样品 {counts.get('samples', 0)}，"
+                f"实验条件 {counts.get('conditions', 0)}，"
+                f"Figure {counts.get('figures', 0)}，"
+                f"Panel {counts.get('panels', 0)}，"
+                f"曲线 {counts.get('curves', 0)}"
+            ),
+            (
+                "- 来源可追溯记录："
+                f"{traceability.get('traceable_record_count', 0)} / "
+                f"{traceability.get('total_record_count', 0)}"
+            ),
+            "- 结构化结果不含推测补齐字段；缺失条件保留在 missing_fields 中。",
+            "",
+        ])
+        for sample in (structured.get("samples") or [])[:4]:
+            if not isinstance(sample, dict):
+                continue
+            missing = sample.get("missing_fields") or []
+            lines.append(
+                f"- 样品 {sample.get('sample_id')}（{sample.get('formula') or '未解析化学式'}）"
+                f"缺失字段：{', '.join(missing) if missing else '无'}"
+            )
+        if structured.get("samples"):
+            lines.append("")
     reliability = paper.get("reliability") or {}
     lines.extend([
         "## 可靠性",
@@ -1230,6 +1362,7 @@ def _bundle_outputs(destination: Path, bundle_file: Path) -> None:
         "paper.json",
         "paper.md",
         "figure_catalog.json",
+        "experimental_records.json",
         "review_queue.json",
         "document.json",
         "document.md",
@@ -1614,6 +1747,40 @@ def process_paper(
         page_text=context.get("page_text") or [],
         figures=analyzed_figures or catalog,
     )
+    recipe_full = _load_json(destination / "recipe_draft.json") or (recipe or {})
+    try:
+        experimental_records = build_paper_experiment_graph(
+            paper_id=paper_id,
+            source={
+                "filename": source.name,
+                "sha256": source_digest,
+                "size_bytes": source.stat().st_size,
+                "backend": parser_backend,
+            },
+            metadata=metadata,
+            summary=summary,
+            sections=document.get("sections") or [],
+            page_text=context.get("page_text") or [],
+            figures=analyzed_figures,
+            figure_catalog=catalog,
+            paper_brief=paper_brief,
+            recipe=recipe_full,
+            output_dir=destination,
+        )
+    except Exception as exc:
+        experimental_records = {
+            "schema_version": "mat-ai/paper-experimental-data/v1",
+            "generated_by": "deterministic_paper_experiment_graph_v1",
+            "status": "error",
+            "error": f"{type(exc).__name__}: {exc}",
+            "paper": {"paper_id": paper_id},
+            "review_required": True,
+        }
+        review_items.append({
+            "stage": "experimental_structuring",
+            "reason": "experimental_graph_build_failed",
+            "detail": experimental_records["error"],
+        })
 
     _write_progress(
         str(progress),
@@ -1691,12 +1858,25 @@ def process_paper(
             ),
         },
         "recipe_extraction": recipe_stage,
+        "experimental_structuring": {
+            "status": experimental_records.get("status"),
+            "traceable_records": (
+                experimental_records.get("coverage") or {}
+            ).get("traceable_record_count"),
+            "total_records": (
+                experimental_records.get("coverage") or {}
+            ).get("total_record_count"),
+            "source_traceability_ratio": (
+                experimental_records.get("coverage") or {}
+            ).get("source_traceability_ratio"),
+        },
     }
 
     paper_json_file = destination / "paper.json"
     paper_markdown_file = destination / "paper.md"
     figure_catalog_file = destination / "figure_catalog.json"
     review_file = destination / "review_queue.json"
+    experimental_records_file = destination / "experimental_records.json"
     bundle_file = destination / "paper_bundle.zip"
 
     paper = {
@@ -1718,6 +1898,7 @@ def process_paper(
         "figures": analyzed_figures,
         "figure_catalog": catalog,
         "recipe": recipe,
+        "experimental_records": experimental_records,
         "reliability": {
             "status": overall_status,
             "stages": stages,
@@ -1731,6 +1912,7 @@ def process_paper(
             "paper_markdown": paper_markdown_file.name,
             "figure_catalog": figure_catalog_file.name,
             "review_queue": review_file.name,
+            "experimental_records": experimental_records_file.name,
             "paper_bundle": bundle_file.name,
             # Kept inside the tool result so the Agent/worker can register the
             # package even after the common ToolResultEnvelope is normalized.
@@ -1746,6 +1928,7 @@ def process_paper(
         "paper_id": paper_id,
         "figures": catalog,
     })
+    _write_json(experimental_records_file, experimental_records)
     _write_json(review_file, {
         "schema_version": REVIEW_SCHEMA_VERSION,
         "paper_id": paper_id,
@@ -1773,5 +1956,6 @@ def process_paper(
         "review_required": bool(review_items) or overall_status != "ok",
         "paper_json_file": str(paper_json_file),
         "paper_markdown_file": str(paper_markdown_file),
+        "experimental_records_file": str(experimental_records_file),
         "bundle_file": str(bundle_file),
     }

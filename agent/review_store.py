@@ -18,6 +18,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from agent.sqlite_readonly import readonly_sqlite_connection
+
 
 ROOT = Path(__file__).resolve().parents[1]
 try:
@@ -238,6 +240,21 @@ def get_review(
         connection.close()
 
 
+def get_review_readonly(
+    review_id: str,
+    *,
+    db_path: str | Path | None = None,
+) -> dict[str, Any] | None:
+    """Read one review without creating or mutating the review database."""
+    with readonly_sqlite_connection(_db_path(db_path)) as connection:
+        return _row_to_dict(
+            connection.execute(
+                "SELECT * FROM reviews WHERE review_id=?",
+                (review_id,),
+            ).fetchone()
+        )
+
+
 def list_reviews(
     *,
     user_id: str | None = None,
@@ -287,6 +304,55 @@ def list_reviews(
         }
     finally:
         connection.close()
+
+
+def list_reviews_readonly(
+    *,
+    user_id: str | None = None,
+    job_id: str | None = None,
+    status: str | None = None,
+    limit: int = 50,
+    offset: int = 0,
+    db_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """List reviews through a strict readonly connection without schema writes."""
+    clauses = []
+    params: list[Any] = []
+    if user_id:
+        clauses.append("user_id=?")
+        params.append(user_id)
+    if job_id:
+        clauses.append("job_id=?")
+        params.append(job_id)
+    if status:
+        clauses.append("status=?")
+        params.append(status)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    safe_limit = max(1, min(500, int(limit)))
+    safe_offset = max(0, int(offset))
+    with readonly_sqlite_connection(_db_path(db_path)) as connection:
+        total = int(
+            connection.execute(
+                f"SELECT COUNT(*) FROM reviews {where}",
+                params,
+            ).fetchone()[0]
+        )
+        rows = connection.execute(
+            f"""
+            SELECT * FROM reviews {where}
+            ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,
+                     updated_at DESC
+            LIMIT ? OFFSET ?
+            """,
+            [*params, safe_limit, safe_offset],
+        ).fetchall()
+    return {
+        "schema_version": "materials-agent/reviews/v1",
+        "count": total,
+        "limit": safe_limit,
+        "offset": safe_offset,
+        "items": [_row_to_dict(row) for row in rows],
+    }
 
 
 def decide_review(

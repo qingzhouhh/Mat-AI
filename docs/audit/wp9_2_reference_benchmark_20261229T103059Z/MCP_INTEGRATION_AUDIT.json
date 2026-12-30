@@ -1,0 +1,179 @@
+{
+  "baseline_matches_registry": true,
+  "error_propagation_evidence": {
+    "abnormal_exit_probe": {
+      "error": "ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)",
+      "status": "verified_failure_detected"
+    },
+    "document_missing_file_structured_error": {
+      "arguments": {
+        "document_json": "/root/autodl-tmp/mat-ai/projects/material-agent/data/__wp9_missing_document__.json",
+        "query": "synthetic_probe",
+        "top_k": 1
+      },
+      "call_error": null,
+      "is_error_response": false,
+      "purpose": "expected_structured_not_found_error",
+      "response_fields": {
+        "caveat": null,
+        "source": null,
+        "status": "error",
+        "tool": "search_pdf_document"
+      },
+      "response_is_null": false,
+      "response_sha256": "a45cd26c7cee443274309c2e16951d1a523242cffe2acf6efce00ebd2c2a96d3",
+      "tool": "search_pdf_document"
+    },
+    "timeout_probe": {
+      "elapsed_seconds": 3.5178,
+      "error": null,
+      "status": "verified_timeout_detected"
+    }
+  },
+  "generated_at": "2026-12-29T10:31:33+00:00",
+  "historical_baseline": {
+    "servers": 7,
+    "tools": 44
+  },
+  "per_server": [
+    {
+      "expected_tool_count": 2,
+      "expected_tools": [
+        "search_literature_tool",
+        "search_online_literature"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.literature",
+      "observed_tool_count": 2,
+      "server": "materials-literature",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    },
+    {
+      "expected_tool_count": 6,
+      "expected_tools": [
+        "predict_property_tool",
+        "discover_materials",
+        "compare_materials",
+        "query_materials_data",
+        "query_jarvis_material",
+        "query_starrydata2_curves"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.property",
+      "observed_tool_count": 6,
+      "server": "materials-property",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    },
+    {
+      "expected_tool_count": 3,
+      "expected_tools": [
+        "parse_composition_tool",
+        "resolve_material_tool",
+        "check_composition_feasibility"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.structure",
+      "observed_tool_count": 3,
+      "server": "materials-structure",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    },
+    {
+      "expected_tool_count": 13,
+      "expected_tools": [
+        "analyze_structure",
+        "validate_units",
+        "validate_charge",
+        "validate_recipe_record",
+        "build_crystal",
+        "predict_xrd_peaks",
+        "match_xrd_phases",
+        "analyze_image",
+        "detect_image_type",
+        "analyze_xrd_image",
+        "dft_interface",
+        "md_interface",
+        "analyze_curve_file"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.materials_calc",
+      "observed_tool_count": 13,
+      "server": "materials-calc",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    },
+    {
+      "expected_tool_count": 10,
+      "expected_tools": [
+        "extract_pdf_document",
+        "extract_pdf_recipe",
+        "extract_pdf_document_mineru",
+        "extract_pdf_document_docling",
+        "search_pdf_document",
+        "find_pdf_figures",
+        "extract_pdf_figure_curves",
+        "process_pdf_chart_workflow",
+        "process_pdf_document_figures",
+        "process_paper"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.document_tool",
+      "observed_tool_count": 10,
+      "server": "materials-document",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    },
+    {
+      "expected_tool_count": 6,
+      "expected_tools": [
+        "extract_curves",
+        "extract_curves_precision",
+        "count_chart_curves",
+        "count_chart_curves_consensus",
+        "count_chart_curves_cv",
+        "classify_chart_panel"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.matcurvs_tool",
+      "observed_tool_count": 6,
+      "server": "matcurvs",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    },
+    {
+      "expected_tool_count": 4,
+      "expected_tools": [
+        "record_experiment",
+        "get_experiment",
+        "search_experiments",
+        "record_approval"
+      ],
+      "http_live_status": "requires_live_service",
+      "module": "mcp_servers.eln",
+      "observed_tool_count": 4,
+      "server": "materials-eln",
+      "stdio_status": "verified",
+      "stdio_verified": true
+    }
+  ],
+  "reconnect_and_fallback_note": "STDIO child processes are isolated one-shot probes. HTTP reconnect/fallback is not live-verified while shared HTTP MCP ports are closed.",
+  "registered_server_count": 7,
+  "registered_tool_count": 44,
+  "schema_version": "mat-ai/wp9-mcp-integration-audit/v1",
+  "shared_services_started_stopped_or_restarted": false,
+  "status": "verified_isolated_stdio_partial_http",
+  "stdio_verified_tool_count": 44,
+  "style_registered_stdio_verified_servers": 7,
+  "trace_id_note": "A missing trace_id is reported as absent and is not replaced with a synthetic ID.",
+  "trace_id_presence": {
+    "matcurvs": false,
+    "materials-calc": false,
+    "materials-document": false,
+    "materials-eln": false,
+    "materials-literature": false,
+    "materials-property": false,
+    "materials-structure": false
+  }
+}

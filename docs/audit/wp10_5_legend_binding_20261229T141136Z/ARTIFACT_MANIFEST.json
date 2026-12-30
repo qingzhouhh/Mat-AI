@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "bytes": 345338,
+      "path": "wp10_5_binding_rows.jsonl",
+      "sha256": "7696d8e21927965fdcd9b25acc2200b0d729f3596580edd6d1b6f6eeeb2739b9"
+    },
+    {
+      "bytes": 10205,
+      "path": "wp10_5_control_rows.jsonl",
+      "sha256": "eb9c70eb58ce2dd24aef951c16b1efe9813d6c79c221705dc28634e3417ca6f4"
+    },
+    {
+      "bytes": 15204,
+      "path": "WP10_5_LEGEND_BINDING.json",
+      "sha256": "eb21546f3a2edd677340e049ade20cff10da67023f2ac532e513273c573fe9e1"
+    },
+    {
+      "bytes": 1215,
+      "path": "WP10_5_ACCEPTANCE.json",
+      "sha256": "cd3f02539482d6f2f47a0fe8db57e4d9a34fcb38afa0f0a5911b4be1b0894661"
+    },
+    {
+      "bytes": 3356,
+      "path": "WP10_5_LEGEND_BINDING_REPORT.md",
+      "sha256": "bdf4f6f3752973b6c4c9fea848da12d238423495e3ff9694fc2f3c52e78eaac6"
+    },
+    {
+      "bytes": 2023,
+      "path": "LEGEND_BINDING_ANNOTATION_PLAN.md",
+      "sha256": "22cf11a1c283dc2d05720c626b24b1a14bd65c06df7f51c834d08fbf424ce047"
+    },
+    {
+      "bytes": 765,
+      "path": "LEGEND_BINDING_REVIEW_POLICY.md",
+      "sha256": "ecd2557510e47e416d3c7107488d388290294581780f59374687fe7c54e441b0"
+    }
+  ],
+  "generated_at": "2026-12-29T14:11:37+00:00",
+  "schema_version": "mat-ai/wp10.5-artifact-manifest/v1",
+  "stage": "WP10.5"
+}

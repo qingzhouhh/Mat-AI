@@ -1,0 +1,33 @@
+{
+  "actual_repeated_inference_verified": false,
+  "baseline_freeze_content_digest": "916d5f3f9a94e3377bc7101e087675d763442415539e472ce51d3753f146bb87",
+  "candidate_baseline_frozen": true,
+  "g7_ready": false,
+  "generated_at": "2026-12-29T11:43:55+00:00",
+  "historical_reports_overwritten": false,
+  "human_gold_evaluation_complete": false,
+  "model_promotion_allowed": false,
+  "release_ready": false,
+  "repeatability_readiness_verified": true,
+  "schema_version": "mat-ai/wp10.1-acceptance/v1",
+  "scientific_validation_complete": false,
+  "stage": "WP10.1",
+  "verification_errors": [],
+  "verification_warnings": [
+    "actual_repeated_inference_not_executed_in_wp10_1",
+    "embedding_centerline_primary_path_missing_using_manifest_fallback:project-instance-router",
+    "evidence_fusion_inactive_deterministic_fallback",
+    "foreground_primary_path_missing_using_manifest_fallback:project-foreground-hybrid",
+    "human_gold_not_materialized_candidate_freeze_only",
+    "legend_binding_baseline_not_evaluated",
+    "model_asset_license_not_verified:curve-connection-scorer-v1",
+    "model_asset_license_not_verified:evidence-fusion-ranker-v3",
+    "model_asset_license_not_verified:matcurvs-axis-yolo",
+    "model_asset_license_not_verified:matcurvs-legend-yolo",
+    "model_asset_license_not_verified:project-foreground-hybrid",
+    "model_asset_license_not_verified:project-instance-router",
+    "real_world_consistency_not_materialized"
+  ],
+  "wp10_1_baseline_freeze_complete": true,
+  "wp10_2_started": false
+}

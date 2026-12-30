@@ -1,0 +1,801 @@
+{
+  "audit_digest": "4beca5dc31d9a321381314d002a27b9e1914edccc075b7a9e1a183621414eda8",
+  "boundaries": {
+    "formal_release_manifest_created": false,
+    "git_write_performed": false,
+    "historical_reports_modified": false,
+    "holdout_executed": false,
+    "matcurvs_train_validation_holdout_modified": false,
+    "production_models_modified": false,
+    "production_services_modified": false,
+    "training_started": false
+  },
+  "candidate": {
+    "candidate_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+    "candidate_id": "rc-20261228T083429Z-f2dc0b77d924",
+    "candidate_kind": "release_candidate",
+    "git": {
+      "available": true,
+      "branch": "main",
+      "conflict_count": 0,
+      "diff_check_clean": true,
+      "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+      "staged_count": 0,
+      "status_entry_count": 339,
+      "unstaged_count": 46,
+      "untracked_count": 293,
+      "working_tree_clean": false
+    },
+    "official": false,
+    "release_manifest": false
+  },
+  "gates": {
+    "current_release_audit": {
+      "asset_version": {
+        "branch": "main",
+        "candidate_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+        "candidate_id": "rc-20261228T083429Z-f2dc0b77d924",
+        "candidate_inventory_sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+        "current_git_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+        "data_manifests": [
+          {
+            "asset_id": "data:materials_project",
+            "path": "data/external/raw/materials_project/expanded_20261225/summary/summary.jsonl",
+            "sha256": null,
+            "verification_status": "declared_digest_unverified"
+          },
+          {
+            "asset_id": "data:starrydata2",
+            "path": "data/external/staging/stage9_2_2/starrydata2/data-20261224/BatteryMaterials/BatteryMaterials_curves.csv.gz",
+            "sha256": "a3914e0926723a2f7220cd7d4f5af2073e0e4a6a9ac902ce8b098b4843e46de5",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "data:jarvis",
+            "path": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip",
+            "sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "data:matcurvs-l1-stage4-v1",
+            "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+            "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29",
+            "verification_status": "manifest_verified_content_digest_unverified"
+          }
+        ],
+        "dependency_manifests": [
+          {
+            "asset_id": "dependency:requirements-agent.txt",
+            "path": "deploy/requirements-agent.txt",
+            "sha256": "d8617c7a56463b742d16829cafa840e5ee37d29d8c4100ba67b53ea2688ca385",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "dependency:requirements-api.txt",
+            "path": "deploy/requirements-api.txt",
+            "sha256": "8d982ccdbb2252ac440ba381a03bc28ad312eab00a6841d8a6c760870e05b821",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "dependency:requirements-core.txt",
+            "path": "deploy/requirements-core.txt",
+            "sha256": "9ae8cc0cc0cae61e45ab7d1429a1647e6cb506e4047844d4390507a6b332c5c8",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "dependency:requirements-dev.txt",
+            "path": "deploy/requirements-dev.txt",
+            "sha256": "5834c6557cdcef322c6e1163dc888c9d5801d901f37a7f18d8f7e4c8f02bcfd8",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "dependency:requirements-model-download.txt",
+            "path": "deploy/requirements-model-download.txt",
+            "sha256": "16456bd529d19576868f031e609b0860c46f95288f15859399a7ae8bcf404515",
+            "verification_status": "verified_file_digest"
+          },
+          {
+            "asset_id": "dependency:requirements-vision.txt",
+            "path": "deploy/requirements-vision.txt",
+            "sha256": "f7b7ba8b7f6b952222ca6f1ab5a004dd81e56483ab550676486b9d1621f963f3",
+            "verification_status": "verified_file_digest"
+          }
+        ],
+        "git_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+        "model_manifest": {
+          "path": "deploy/model_assets.manifest.json",
+          "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+        },
+        "runtime_configuration": [
+          {
+            "asset_id": "runtime:config-example",
+            "local_config_excluded": true,
+            "path": "config.example.json",
+            "sha256": "d4bcea7d23e3f573e83b36cca55a420edb467c67c75a4733b28e6eb359850758",
+            "verification_status": "verified_file_digest"
+          }
+        ],
+        "source_manifest_digest": "2d636f19c220ab1afbdde959d4f7c5bbca0703be855a898a5ceafbc5454cdad1"
+      },
+      "audited_at": "2026-12-28T08:59:37+00:00",
+      "blocking_findings": [
+        "candidate_snapshot_dirty",
+        "current_working_tree_dirty",
+        "source_snapshot_drift",
+        "required_model_fingerprints_incomplete",
+        "required_data_manifests_incomplete",
+        "data_access_not_authorized_for_release",
+        "runtime_configuration_not_release_bound",
+        "installed_environment_not_bound",
+        "service_runtime_not_probed",
+        "historical_verification_not_candidate_bound",
+        "no_release_eligible_candidate_assets",
+        "formal_release_manifest_missing"
+      ],
+      "can_close_gate": false,
+      "checks": {
+        "candidate_inventory": {
+          "exists": true,
+          "path": "docs/release/stage20/release_candidate_inventory.json",
+          "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+          "size": 236413,
+          "valid": true,
+          "validation": {
+            "candidate_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+            "checked_asset_count": 60,
+            "errors": [],
+            "ok": true,
+            "schema_version": "mat-ai/stage20-release-candidate-check/v1",
+            "verified_file_count": 531,
+            "warnings": []
+          }
+        },
+        "data_manifests": {
+          "authorization_status_counts": {
+            "local_audit_only": 4
+          },
+          "count": 4,
+          "manifest_count": 7,
+          "manifest_missing_or_incomplete": [],
+          "manifest_verified_count": 7,
+          "missing_or_incomplete": [
+            {
+              "asset_id": "data:materials_project",
+              "authorization_status": "local_audit_only",
+              "path": "data/external/raw/materials_project/expanded_20261225/summary/summary.jsonl",
+              "verification_status": "declared_digest_unverified"
+            },
+            {
+              "asset_id": "data:matcurvs-l1-stage4-v1",
+              "authorization_status": "local_audit_only",
+              "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+              "verification_status": "manifest_verified_content_digest_unverified"
+            }
+          ],
+          "production_access_authorized": false,
+          "release_eligible_count": 0,
+          "verification_status_counts": {
+            "declared_digest_unverified": 1,
+            "manifest_verified_content_digest_unverified": 1,
+            "verified_file_digest": 2
+          },
+          "verified_fingerprint_count": 2
+        },
+        "formal_release_manifest": {
+          "exists": false,
+          "path": "data/release_manifest.json",
+          "sha256": null,
+          "size": null,
+          "validation": null
+        },
+        "git": {
+          "candidate": {
+            "available": true,
+            "branch": "main",
+            "conflict_count": 0,
+            "diff_check_clean": true,
+            "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+            "staged_count": 0,
+            "status_entry_count": 339,
+            "unstaged_count": 46,
+            "untracked_count": 293,
+            "working_tree_clean": false
+          },
+          "current": {
+            "available": true,
+            "branch": "main",
+            "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+            "staged_count": 0,
+            "status_entry_count": 346,
+            "unstaged_count": 46,
+            "untracked_count": 300,
+            "working_tree_clean": false
+          },
+          "head_matches_candidate": true
+        },
+        "model_fingerprints": {
+          "authorization_status_counts": {
+            "pending_review": 11
+          },
+          "count": 11,
+          "missing_or_incomplete": [
+            {
+              "asset_id": "model:chat-qwen3-14b-q4-k-m",
+              "authorization_status": "pending_review",
+              "path": "models/Qwen3-14B-Q4_K_M.gguf",
+              "verification_status": "declared_digest_unverified"
+            },
+            {
+              "asset_id": "model:vision-qwen3-vl-4b",
+              "authorization_status": "pending_review",
+              "path": "models/Qwen3-VL-4B-Instruct",
+              "verification_status": "present_directory_metadata_only"
+            },
+            {
+              "asset_id": "model:vision-qwen2-5-vl-7b",
+              "authorization_status": "pending_review",
+              "path": "models/Qwen2.5-VL-7B-Instruct",
+              "verification_status": "present_directory_metadata_only"
+            }
+          ],
+          "release_eligible_count": 0,
+          "verification_status_counts": {
+            "declared_digest_unverified": 1,
+            "present_directory_metadata_only": 2,
+            "verified": 8
+          },
+          "verified_fingerprint_count": 8
+        },
+        "release_eligibility": {
+          "asset_count": 60,
+          "release_eligible_asset_count": 0
+        },
+        "runtime_and_dependencies": {
+          "dependency_manifests": {
+            "authorization_status_counts": {
+              "not_assessed": 6
+            },
+            "count": 6,
+            "missing_or_incomplete": [],
+            "release_eligible_count": 0,
+            "verification_status_counts": {
+              "verified_file_digest": 6
+            },
+            "verified_fingerprint_count": 6
+          },
+          "installed_environment_bound": false,
+          "local_runtime_config_excluded": true,
+          "runtime_assets": [
+            {
+              "asset_id": "runtime:python",
+              "verification_status": "runtime_observed",
+              "version": "3.12.4"
+            },
+            {
+              "asset_id": "runtime:gpu",
+              "verification_status": "runtime_observed",
+              "version": "595.71.05"
+            }
+          ],
+          "runtime_configuration": [
+            {
+              "asset_id": "runtime:config-example",
+              "local_config_excluded": true,
+              "path": "config.example.json",
+              "sha256": "d4bcea7d23e3f573e83b36cca55a420edb467c67c75a4733b28e6eb359850758",
+              "verification_status": "verified_file_digest"
+            }
+          ]
+        },
+        "services": {
+          "mcp_server_count": 7,
+          "runtime_probe_performed": false,
+          "service_count": 9
+        },
+        "source_fingerprint": {
+          "added_file_count": 3,
+          "added_paths": [
+            "agent/tests/test_stage20_wp3_stage8_gate_closure.py",
+            "matcurvs_patch/runtime/stage20_stage8_gate_closure.py",
+            "scripts/run_stage20_wp3_audit.py"
+          ],
+          "candidate_file_count": 481,
+          "changed_file_count": 0,
+          "changed_paths": [],
+          "current_file_count": 484,
+          "matches_candidate": false,
+          "removed_file_count": 0,
+          "removed_paths": [],
+          "source_file_count": 481,
+          "source_manifest_digest": "2d636f19c220ab1afbdde959d4f7c5bbca0703be855a898a5ceafbc5454cdad1",
+          "truncated": false,
+          "unchanged_file_count": 481,
+          "unverified_candidate_file_count": 0,
+          "unverified_paths": []
+        },
+        "verification_evidence": {
+          "candidate_bound_report_count": 0,
+          "component_candidate_bound_unit_test_aggregate_present": false,
+          "existing_report_count": 11,
+          "linked_report_count": 11,
+          "reports": [
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage14/stage14_acceptance.json",
+              "report_ok": true,
+              "report_status": "verified_with_access_boundary",
+              "sha256": "1582079bbf1bad6fa78fe54581923ebf11c26531b5e5a4d7af4753ffb458711c",
+              "size": 19828
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage15/stage15_acceptance.json",
+              "report_ok": true,
+              "report_status": "structural_verified_science_pending",
+              "sha256": "c3086a10c817e651c3d87416ab0cbf22018532bf09cfaae3b2a838ec4cdbecc3",
+              "size": 4484
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage16/stage16_acceptance.json",
+              "report_ok": true,
+              "report_status": "contract_and_local_audit_verified_science_pending",
+              "sha256": "9de07565c2b6149e4d3a4a04a8f6bf1eb61a615f6b82e34359cc46f7aa4ef947",
+              "size": 6899
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage17/stage17_acceptance.json",
+              "report_ok": true,
+              "report_status": "read_only_governance_audit_verified_science_pending",
+              "sha256": "7a8f4ea624eaabdb7b84134770d448af7f289a726f59d64d8fcf91c5ab4bb898",
+              "size": 6259
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage18/stage18_acceptance.json",
+              "report_ok": true,
+              "report_status": "verified_with_explicit_boundaries",
+              "sha256": "eb664ecb9b609c6f19b6ab40bc8c3a374ffc004e61c98ad142c333d3747b7368",
+              "size": 4081
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage19/stage19_acceptance.json",
+              "report_ok": true,
+              "report_status": "audit_complete_release_blocked",
+              "sha256": "5a085d7aa02c9b9c124be1301458afab5be5b19cf3b6b9921cadf4c8fdc1e7a3",
+              "size": 37353
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage19/stage19_release_gate_audit.json",
+              "report_ok": true,
+              "report_status": "audit_complete_release_blocked",
+              "sha256": "d149a38c46d51c8210bbfe8a7ac6846d7d58deed060edbeac267cb57e144fcca",
+              "size": 8853
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "data/reports/stage19/stage19_rollback_readiness.json",
+              "report_ok": true,
+              "report_status": "audit_complete_actual_rollback_not_verified",
+              "sha256": "981cb9fe0443bec5bf8550e81568cc9f74f5657a05a512dee56996b3665ec400",
+              "size": 1960
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "docs/release/stage20/stage20_baseline_audit.json",
+              "report_ok": true,
+              "report_status": "wp0_audit_complete",
+              "sha256": "666a391b81f06fcfcb23309b2750886faa6361a2ff77116ef6a5111a46cb9d05",
+              "size": 17698
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "docs/release/stage20/stage20_git_change_inventory.json",
+              "report_ok": true,
+              "report_status": "wp1_audit_complete",
+              "sha256": "1ac4f880a3fb3182b50c06a0edbfb27a75068bc0537360351a820bc4236c4a18",
+              "size": 681084
+            },
+            {
+              "bound_to_clean_candidate_commit": false,
+              "exists": true,
+              "path": "docs/release/stage20/release_candidate_inventory.json",
+              "report_ok": null,
+              "report_status": null,
+              "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+              "size": 236413
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "exists": true,
+          "path": "docs/release/stage20/release_candidate_inventory.json",
+          "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+          "size": 236413
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage14/stage14_acceptance.json",
+          "sha256": "1582079bbf1bad6fa78fe54581923ebf11c26531b5e5a4d7af4753ffb458711c",
+          "size": 19828
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage15/stage15_acceptance.json",
+          "sha256": "c3086a10c817e651c3d87416ab0cbf22018532bf09cfaae3b2a838ec4cdbecc3",
+          "size": 4484
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage16/stage16_acceptance.json",
+          "sha256": "9de07565c2b6149e4d3a4a04a8f6bf1eb61a615f6b82e34359cc46f7aa4ef947",
+          "size": 6899
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage17/stage17_acceptance.json",
+          "sha256": "7a8f4ea624eaabdb7b84134770d448af7f289a726f59d64d8fcf91c5ab4bb898",
+          "size": 6259
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage18/stage18_acceptance.json",
+          "sha256": "eb664ecb9b609c6f19b6ab40bc8c3a374ffc004e61c98ad142c333d3747b7368",
+          "size": 4081
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage19/stage19_acceptance.json",
+          "sha256": "5a085d7aa02c9b9c124be1301458afab5be5b19cf3b6b9921cadf4c8fdc1e7a3",
+          "size": 37353
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage19/stage19_release_gate_audit.json",
+          "sha256": "d149a38c46d51c8210bbfe8a7ac6846d7d58deed060edbeac267cb57e144fcca",
+          "size": 8853
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage19/stage19_rollback_readiness.json",
+          "sha256": "981cb9fe0443bec5bf8550e81568cc9f74f5657a05a512dee56996b3665ec400",
+          "size": 1960
+        },
+        {
+          "exists": true,
+          "path": "docs/release/stage20/stage20_baseline_audit.json",
+          "sha256": "666a391b81f06fcfcb23309b2750886faa6361a2ff77116ef6a5111a46cb9d05",
+          "size": 17698
+        },
+        {
+          "exists": true,
+          "path": "docs/release/stage20/stage20_git_change_inventory.json",
+          "sha256": "1ac4f880a3fb3182b50c06a0edbfb27a75068bc0537360351a820bc4236c4a18",
+          "size": 681084
+        },
+        {
+          "exists": true,
+          "path": "docs/release/stage20/release_candidate_inventory.json",
+          "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+          "size": 236413
+        },
+        {
+          "exists": false,
+          "path": "data/release_manifest.json",
+          "sha256": null,
+          "size": null
+        }
+      ],
+      "failure_reasons": [
+        "候选快照生成时工作树已包含未提交变更。",
+        "当前工作树仍有未提交或未跟踪变更。",
+        "当前源码与候选快照记录的源码指纹不一致，或包含候选清单未登记的源码文件。",
+        "部分必需模型缺少完整文件指纹。",
+        "部分必需数据或数据 Manifest 尚未完成内容指纹绑定。",
+        "材料数据仍为本地审计用途，尚未取得发布访问授权。",
+        "候选仅绑定示例配置，实际运行配置未纳入候选。",
+        "依赖清单文件已绑定，但实际安装环境快照尚未纳入候选。",
+        "服务配置已登记，但候选运行实例尚未完成探测绑定。",
+        "Stage 14–20 证据存在，但未绑定到干净候选版本。",
+        "候选清单中没有任何资产达到正式发布准入状态。",
+        "正式 Release Manifest 不存在。"
+      ],
+      "gate_id": "current_release_audit",
+      "next_actions": [
+        "整理并提交候选源码后，重新生成非正式候选清单。",
+        "为全部必需模型生成并核对文件 SHA-256；目录型模型需要逐文件清单。",
+        "完成数据内容摘要、数据 Manifest 与生产访问授权绑定。",
+        "记录实际运行配置、安装环境与候选服务实例指纹。",
+        "在候选版本上重新执行并保存测试、E2E、Trace、故障注入和安全扫描结果。",
+        "全部强制门禁关闭并取得人工批准后，再创建正式 Release Manifest。"
+      ],
+      "status": "needs_review",
+      "title": "当前发布候选审计",
+      "verified_at": null
+    },
+    "evidence_fusion_live_holdout": {
+      "asset_version": {
+        "independent_holdout_manifest": null,
+        "independent_holdout_report": null,
+        "matcurvs_dataset_id": "matcurvs_l1",
+        "matcurvs_dataset_version": "stage4-v1",
+        "matcurvs_holdout_count": 90,
+        "matcurvs_manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+        "starrydata2_dataset_id": "starrydata2"
+      },
+      "audited_at": "2026-12-28T08:59:37+00:00",
+      "blocking_findings": [
+        "independent_holdout_manifest_missing",
+        "independent_holdout_evaluation_report_missing",
+        "stage8_evidence_fusion_report_not_verified",
+        "matcurvs_candidate_not_holdout_eligible",
+        "independent_holdout_candidates_missing",
+        "starrydata2_numeric_curves_not_image_ground_truth",
+        "human_ground_truth_not_bound",
+        "matcurvs_locked_holdout_cannot_substitute"
+      ],
+      "can_close_gate": false,
+      "checks": {
+        "independent_holdout_evaluation": null,
+        "independent_holdout_manifest": null,
+        "matcurvs_availability": {
+          "audit": {
+            "decision": "retain_baseline",
+            "eligible_for_holdout_evaluation": false,
+            "eligible_for_training": false,
+            "holdout_coverage": {
+              "candidate_count": 0,
+              "expected_panels": 90,
+              "explicitly_omitted_panels": 0,
+              "matched_panels": 0,
+              "multi_candidate_panels": 0,
+              "unaccounted_panels": 90
+            }
+          },
+          "availability": {
+            "eligible_for_holdout_evaluation": false,
+            "eligible_for_training": false,
+            "production_fallback": "deterministic_evidence_rules",
+            "promotion_decision": "retain_baseline"
+          },
+          "dataset": {
+            "holdout_count": 90,
+            "id": "matcurvs_l1",
+            "manifest_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+            "version": "stage4-v1"
+          },
+          "load_error": null
+        },
+        "matcurvs_locked_holdout_modified_or_used": false,
+        "stage8_report": {
+          "blocking_findings": [
+            "candidate_governance_binding_missing_or_mismatch",
+            "candidate_panel_hash_binding_missing_or_mismatch",
+            "candidate_sample_id_missing_or_mismatch",
+            "governed_panels_unaccounted",
+            "holdout_candidates_missing"
+          ],
+          "decision": "retain_baseline",
+          "eligible_for_holdout_evaluation": false,
+          "load_error": null,
+          "ok": false,
+          "status": "requires_live_dataset"
+        },
+        "starrydata2_candidate_set": {
+          "evaluation_role": "numeric_consistency_candidate",
+          "image_level_evaluation_ready": false,
+          "label_review_status": "pending",
+          "load_error": null,
+          "selected_candidates": 100,
+          "selected_paper_groups": 100,
+          "source_dataset_id": "starrydata2",
+          "usage_boundary": "该候选集只用于曲线数值、来源和分组治理准备，不能作为图像级曲线追踪准确率评测集；任何人工标签都必须另行完成来源与权利审核。"
+        }
+      },
+      "evidence": [
+        {
+          "exists": true,
+          "path": "data/reports/stage8/evidence_fusion_live_holdout.json",
+          "sha256": "9719495a1cf4d91341e8f8f7cd9fcbf5840138aede29f6abd339b44325fc8011",
+          "size": 26268
+        },
+        {
+          "exists": true,
+          "path": "data/model_optimization_pilot/evidence_fusion_availability_holdout_v1.json",
+          "sha256": "23f7aff3fa188cedc5eac068cd6c2af2967be547d6057ee8d5215649ca42ca02",
+          "size": 5310
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage17/stage17_starrydata2_candidate_evaluation_set.json",
+          "sha256": "dad3c018bec7a8e7fabacf61b126b9328209b2176b56161d0133d3bcd62ca9ea",
+          "size": 108408
+        },
+        {
+          "exists": true,
+          "path": "configs/evaluation/protocol.v1.json",
+          "sha256": "883394526b646bd0077b440f7eb22951e97306724055dfec7f55c0a674f06ca9",
+          "size": 9577
+        }
+      ],
+      "failure_reasons": [
+        "缺少独立 Evidence Fusion Holdout 的治理 Manifest。",
+        "缺少独立 Holdout 的评测报告。",
+        "现有 Stage 8 Evidence Fusion 报告未通过。",
+        "现有 MatCurvs L1 候选审计不满足 Holdout 评测准入条件。",
+        "独立 Holdout 候选覆盖不足，当前 MatCurvs L1 覆盖为 0/90。",
+        "Starrydata2 当前候选集是数值曲线，缺少图像级人工真值，不能替代图像级 Ground Truth。",
+        "独立 Holdout 尚未绑定可追溯人工真值。",
+        "MatCurvs 锁定 Holdout 不得作为 Evidence Fusion 的独立 Holdout。"
+      ],
+      "gate_id": "evidence_fusion_live_holdout",
+      "next_actions": [
+        "建立与 MatCurvs Train、Validation 和锁定 Holdout 按论文组隔离的独立 Evidence Fusion 数据集。",
+        "为独立数据集绑定人工真值、样本来源、数据授权和不可变 Manifest SHA-256。",
+        "补齐 Train、Validation 和 Holdout 的候选覆盖，并将候选集绑定到治理摘要。",
+        "在独立环境执行 Evidence Fusion 评测，保存逐样本预测、指标和评测命令。",
+        "门禁关闭前继续保持生产链路使用确定性基线规则，不使用 MatCurvs 锁定 Holdout 或 Starrydata2 数值曲线替代图像级真值。"
+      ],
+      "status": "requires_live_dataset",
+      "title": "Evidence Fusion 独立 Holdout",
+      "verified_at": null
+    },
+    "rollback_validation": {
+      "asset_version": {
+        "candidate_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+        "candidate_id": "rc-20261228T083429Z-f2dc0b77d924",
+        "current_git_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+        "formal_release_manifest": null,
+        "previous_stable_release": null,
+        "wp4_real_rollback_report": null
+      },
+      "audited_at": "2026-12-28T08:59:37+00:00",
+      "blocking_findings": [
+        "wp4_real_rollback_report_missing",
+        "formal_release_manifest_missing",
+        "previous_stable_release_missing",
+        "real_rollback_not_verified",
+        "stage19_fixture_is_not_real_rollback"
+      ],
+      "can_close_gate": false,
+      "checks": {
+        "actual_rollback_verified": false,
+        "candidate_inventory_load_error": null,
+        "candidate_rollback_component": {
+          "actual_rollback_verified": false,
+          "asset_ids": [
+            "rollback:previous-release"
+          ],
+          "formal_release_manifest_present": false,
+          "previous_release_candidate": null,
+          "real_rollback_performed": false,
+          "recovery_steps": [
+            "暂停新任务接收并等待运行中任务退出",
+            "确认上一稳定版本的 Git Commit、配置摘要和模型 SHA-256",
+            "切回上一版本代码、配置和模型权重",
+            "启动服务并检查 ready、核心工具、Trace 与数据访问边界"
+          ]
+        },
+        "production_rollback_authorized": false,
+        "required_real_rollback_sections": [
+          "environment",
+          "before_state",
+          "switch",
+          "rollback",
+          "after_state",
+          "health_checks",
+          "artifacts",
+          "logs"
+        ],
+        "stage19_rollback_readiness": {
+          "actual_rollback_verified": false,
+          "blockers": [
+            "formal_release_manifest_missing",
+            "current_rollback_plan_unavailable",
+            "previous_stable_release_missing",
+            "actual_rollback_not_performed"
+          ],
+          "fixture_only": true,
+          "load_error": null,
+          "previous_stable_release": null,
+          "status": "audit_complete_actual_rollback_not_verified"
+        },
+        "stage8_rollback_report": {
+          "load_error": null,
+          "mode": "plan_only",
+          "ok": false,
+          "reason": "official_release_manifest_missing",
+          "status": "needs_review"
+        },
+        "wp4_real_rollback_report": null
+      },
+      "evidence": [
+        {
+          "exists": true,
+          "path": "data/reports/stage8/rollback_validation.json",
+          "sha256": "3080e410656382b6edd5098bae6396215c807bfc6861e363e3e666f5e65b599d",
+          "size": 243
+        },
+        {
+          "exists": true,
+          "path": "data/reports/stage19/stage19_rollback_readiness.json",
+          "sha256": "981cb9fe0443bec5bf8550e81568cc9f74f5657a05a512dee56996b3665ec400",
+          "size": 1960
+        },
+        {
+          "exists": true,
+          "path": "docs/release/stage20/release_candidate_inventory.json",
+          "sha256": "24107b47a1fabfe6fdc275cb82f11daeb1d4f593e922e170dd207106cfbb30d0",
+          "size": 236413
+        },
+        {
+          "exists": false,
+          "path": "data/release_manifest.json",
+          "sha256": null,
+          "size": null
+        }
+      ],
+      "failure_reasons": [
+        "缺少 WP4 在隔离环境执行真实版本回滚的报告。",
+        "正式 Release Manifest 不存在。",
+        "缺少可用于回滚的上一稳定版本。",
+        "尚未存在真实版本切换、恢复和健康检查证据。",
+        "Stage 19 的临时 Git 夹具只验证计划逻辑，不构成真实回滚。"
+      ],
+      "gate_id": "rollback_validation",
+      "next_actions": [
+        "识别可追溯的上一稳定版本及其 Git Commit、模型 SHA-256、配置和数据 Manifest。",
+        "在独立目录、独立端口和隔离数据环境部署当前候选版本。",
+        "执行版本切换、回滚、恢复和 API/MCP 健康检查，保存部署日志、切换日志、Trace ID 和最终版本指纹。",
+        "生产回滚必须单独授权；未授权时只允许隔离环境验证。"
+      ],
+      "status": "needs_review",
+      "title": "真实版本回滚验证",
+      "verified_at": null
+    }
+  },
+  "generated_at": "2026-12-28T08:59:37+00:00",
+  "ok": true,
+  "outputs": {
+    "current_release_audit": "docs/release/stage20/stage8_gate_closure/current_release_audit.md",
+    "evidence_fusion_live_holdout": "docs/release/stage20/stage8_gate_closure/evidence_fusion_live_holdout.md",
+    "rollback_validation": "docs/release/stage20/stage8_gate_closure/rollback_validation.md",
+    "stage8_gate_closure": "docs/release/stage20/stage8_gate_closure/stage8_gate_closure.json"
+  },
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-stage8-gate-closure/v1",
+  "stage8_release_ready": false,
+  "status": "wp3_gate_audit_complete_release_blocked",
+  "summary": {
+    "gate_count": 3,
+    "gate_status_counts": {
+      "needs_review": 2,
+      "requires_live_dataset": 1
+    },
+    "open_gate_count": 3,
+    "open_gate_ids": [
+      "current_release_audit",
+      "evidence_fusion_live_holdout",
+      "rollback_validation"
+    ],
+    "release_ready": false,
+    "verified_gate_count": 0
+  },
+  "verification_time": "2026-12-28T08:59:37+00:00",
+  "wp3_completed": true
+}

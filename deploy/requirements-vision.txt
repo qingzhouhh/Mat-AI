@@ -1,5 +1,10 @@
-# Optional visual models and GPU inference stack. Install core/API via requirements-agent.txt.
-torch>=2.5,<3
-transformers>=4.51,<5
-segmentation-models-pytorch>=0.4,<1
-qwen-vl-utils>=0.0.14,<1
+# Optional visual inference and model-serving stack. Install core/API via
+# requirements-agent.txt. The CUDA and CPU release profiles select exact
+# torch/torchvision wheel variants from the corresponding hash lock.
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.57.6
+segmentation-models-pytorch==0.6.0
+qwen-vl-utils==0.0.14
+accelerate==1.10.1
+ultralytics==8.4.231

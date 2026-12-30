@@ -1,0 +1,55 @@
+{
+  "schema_version": "materials-agent/artifact-sha256/v1",
+  "generated_at": "2026-12-30T08:50:00Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "web/studio.html",
+      "sha256": "2b62546ccfb4f95e085b89e669724429d8d5a6790f9293f4767f1f0a2b6d101a"
+    },
+    {
+      "path": "web/assets/mat-ai-theme.css",
+      "sha256": "fa71257aff364eb569dfc723348125181adc2b3bd9ca767fa90885e536263ded"
+    },
+    {
+      "path": "web/assets/mat-ai-workbench.css",
+      "sha256": "79e3eb3f673b24ecbd8c39c50aac9753209e2353f918949392cacac640080317"
+    },
+    {
+      "path": "agent/worker.py",
+      "sha256": "a2d7c4891d231f3cf695ff4e7738c5c044a56d8abce22f5bedd5d0acfdc0da63"
+    },
+    {
+      "path": "agent/tests/test_worker_contracts.py",
+      "sha256": "9cbef72393d1e01dfe2bc3a894d14ce620076b3b70ff19416774ba7add08678e"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/DIRECT_TOOL_SAMPLES.json",
+      "sha256": "c88382d55ef85ad2f979bfc62e130dda2b1cbb5d0cda0741e021ccd0117a0820"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/INTERACTIVE_AND_FILE_SAMPLES.json",
+      "sha256": "b9b116d197f364f7d0043230b9883858984014169b676af814ec09fea54d494a"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/WORKBENCH_AND_LIVE_RECHECK.json",
+      "sha256": "88468ef505cd59d065120c260506698c7fc2f1b71e985f052a01330849f3b5e3"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/UI_ADJUSTMENT_REPORT.md",
+      "sha256": "7748125901d8758c6a618fb6b73215f5a48ba41dedf3691111166e1662060c2f"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/FEATURE_SAMPLE_REPORT.md",
+      "sha256": "88b644b146d7d8e0e475031bebc126672fd60100f67d5ee5b9aa9f57523af0c3"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/FEATURE_SAMPLE_RESULTS.json",
+      "sha256": "a4828ca211d779471c48399d82cb62b0482253819f0ed139e186f7499417f28a"
+    },
+    {
+      "path": "docs/audit/studio_ui_and_feature_samples_20261230/TEST_EVIDENCE.json",
+      "sha256": "e3f0d728e6bbfdf550180d24bfb1425ce000ff24498742f3f63f07d10302f32f"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "acceptance_self_sha256_note": "not_embedded_to_avoid_self_reference",
+  "artifact_paths": {
+    "acceptance": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+    "markdown": "docs/release/stage20/WP6_6_4_DATA_GOVERNANCE_REPORT.md",
+    "wp6_6_4_data_rights_audit": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+    "wp6_6_4_human_gt_holdout_plan": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_human_gt_holdout_plan.json",
+    "wp6_6_4_permission_matrix": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+    "wp6_6_4_production_exposure_approvals": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+    "wp6_6_4_scientific_validation_gap": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_scientific_validation_gap.json",
+    "wp6_6_4_source_inventory": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_source_inventory.json"
+  },
+  "artifact_sha256": {
+    "WP6_6_4_DATA_GOVERNANCE_REPORT.md": "f5058c08e38a4c38414d1d640e4a5a396bab6bc7174661bca83b35aa025da153",
+    "wp6_6_4_data_rights_audit.json": "f4e7a1a777934f064dcfe813e24535759a0068da0a034915e3cc3dad25ca9def",
+    "wp6_6_4_human_gt_holdout_plan.json": "a6423621757f0b25881d5ab56ab405b1afe09c5446701e9b382b774658aefa08",
+    "wp6_6_4_permission_matrix.json": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0",
+    "wp6_6_4_production_exposure_approvals.json": "f2f0853a1c9faec36b00e439a54fc0b402243f7461985a57e5b67a48bddb3424",
+    "wp6_6_4_scientific_validation_gap.json": "8b87f76c0f78074f07015a9be5b28928b3e5368c635ffbe71afddd11be5e69b2",
+    "wp6_6_4_source_inventory.json": "3ddf2073492725661847ddd8d05236e6b083e4bcb6b041b746d715f725e71537"
+  },
+  "blocker_ids": [
+    "WP6_5-BLK-005",
+    "WP6_5-BLK-014",
+    "WP6_5-BLK-017",
+    "WP6_5-BLK-018"
+  ],
+  "blocker_statuses": {
+    "WP6_5-BLK-005": "requires_authorization",
+    "WP6_5-BLK-014": "external_dependency",
+    "WP6_5-BLK-017": "requires_authorization",
+    "WP6_5-BLK-018": "blocked"
+  },
+  "boundaries": {
+    "data_access_level_changed": false,
+    "data_downloaded": false,
+    "existing_environments_or_models_modified": false,
+    "formal_release_manifest_created": false,
+    "git_mutated": false,
+    "matcurvs_holdout_modified_or_executed": false,
+    "matcurvs_train_val_modified": false,
+    "model_training_executed": false,
+    "new_holdout_created_or_run": false,
+    "next_stage_started": false,
+    "production_config_or_database_modified": false
+  },
+  "checks": {
+    "external_exposure_blocked": true,
+    "holdout_plan_design_only": true,
+    "human_manual_labels_present": true,
+    "licenses_not_promoted": true,
+    "matcurvs_l1_checks_passed": true,
+    "matcurvs_l2_not_fabricated": true,
+    "production_sources_not_approved": true,
+    "raw_catalog_matches_disk": true,
+    "raw_hash_mismatches_zero": true,
+    "raw_missing_zero": true,
+    "release_ready_remains_false": true,
+    "scientific_gap_not_overclaimed": true,
+    "three_official_sources_present": true
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-29T05:31:32+00:00",
+  "next_stage_started": false,
+  "ok": true,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.4-data-governance-acceptance/v1",
+  "status": "audit_complete_with_external_blockers",
+  "summary": {
+    "approved_production_source_count": 0,
+    "external_exposure_allowed_count": 0,
+    "external_source_count": 3,
+    "independent_human_holdout_created": false,
+    "internal_production_allowed_count": 0,
+    "matcurvs_l1_human_manual_count": 204,
+    "matcurvs_l2_present": false,
+    "raw_file_count": 46,
+    "raw_hash_checked_count": 46
+  },
+  "wp6_6_4_complete": true
+}

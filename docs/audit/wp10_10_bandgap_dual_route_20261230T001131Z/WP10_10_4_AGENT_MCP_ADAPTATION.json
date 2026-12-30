@@ -1,0 +1,259 @@
+{
+  "all_checks_passed": true,
+  "boundary": {
+    "natural_language_guard_bypass_allowed": false,
+    "production_configuration_modified": false,
+    "service_started": false
+  },
+  "checks": {
+    "agent_boundary_not_scientific_validation": true,
+    "check_only_never_invokes_model": true,
+    "needs_review_status_explicit": true,
+    "predict_entry_preserved": true,
+    "registry_callable_is_guarded_wrapper": true,
+    "registry_server_count_unchanged": true,
+    "registry_tool_count_unchanged": true,
+    "supported_legacy_status_compatible": true,
+    "supported_prediction_status_explicit": true,
+    "tool_envelope_missing_feature_needs_review": true,
+    "tool_envelope_supported_ok": true,
+    "tool_envelope_unsupported_validation_error": true,
+    "unsupported_status_explicit": true
+  },
+  "generated_at": "2026-12-30T00:11:36+00:00",
+  "registry": {
+    "path": "deploy/mcp_registry.json",
+    "predict_tool": {
+      "callable": "predict_property",
+      "category": "property",
+      "description": "Predict a supported material property; BandGap calls are input-guarded, retain trace/model fingerprints, and fail closed for unsupported inputs.",
+      "description_zh": "按化学式调用已训练的性质模型。带隙模型先经过元素支持、缺失特征、公式和适用范围 Guard；不支持输入返回明确拒绝状态，预测成功不等于科学验证通过。",
+      "display_name": "材料性质模型预测",
+      "example_args": {
+        "formula": "SiO2",
+        "target": "band_gap"
+      },
+      "mcp_name": "predict_property_tool",
+      "name": "predict_property",
+      "read_only": true
+    },
+    "server_count": 7,
+    "sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d",
+    "tool_count": 44
+  },
+  "response_examples": {
+    "missing_feature": {
+      "applicability_status": "missing_feature",
+      "reason_codes": [
+        "noble_gas_electronegativity_not_applicable"
+      ],
+      "status": "missing_feature",
+      "trace_id": "wp10-10-agent-compat-review"
+    },
+    "supported": {
+      "applicability_status": "accepted",
+      "prediction_status": "prediction_available",
+      "scientific_validity_verified": false,
+      "status": "ok",
+      "trace_id": "wp10-10-agent-compat-ok",
+      "value": 5.362
+    },
+    "tool_envelopes": {
+      "missing_feature": {
+        "attempts": 0,
+        "caveat": null,
+        "confidence": null,
+        "duration_ms": 0.0,
+        "error": null,
+        "fallback": null,
+        "outcome_class": "low_confidence",
+        "result": {
+          "applicability_status": "missing_feature",
+          "evidence_refs": [
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+            "configs/model_optimization/bandgap_optimization_v1.json",
+            "models/band_gap_meta.json",
+            "model_services/bandgap_input_guard.py"
+          ],
+          "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+          "generated_at": "2026-12-30T00:11:36+00:00",
+          "independent_validation": false,
+          "inference_call_count": 0,
+          "input_fingerprint": "6b3ee0525149521c694313300eb6896e75f051d5893a5b84f49caf33cedf513c",
+          "limitations": [
+            "历史 RandomForest 仅使用成分特征，不感知晶体结构、实验条件或缺陷。",
+            "模型执行成功不等于科学正确或独立验证通过。",
+            "当前模型没有经过校准的样本级不确定性估计。"
+          ],
+          "message": "missing_feature",
+          "model_call_permitted": false,
+          "model_id": "band_gap_rf",
+          "model_inference_attempted": false,
+          "model_invoked": false,
+          "model_version": null,
+          "model_weight_hash": null,
+          "ok": false,
+          "prediction": null,
+          "reason_codes": [
+            "noble_gas_electronegativity_not_applicable"
+          ],
+          "scientific_validity_verified": false,
+          "trace_id": "wp10-10-agent-compat-review",
+          "uncertainty": null,
+          "uncertainty_status": "unavailable",
+          "unit": "eV",
+          "value": null,
+          "warning_codes": []
+        },
+        "review_required": true,
+        "schema_version": "1.0",
+        "source": null,
+        "status": "needs_review",
+        "tool": "predict_property_tool"
+      },
+      "supported": {
+        "attempts": 0,
+        "caveat": "基于成分特征的随机森林预测，测试集 R²=0.6151、MAE=0.7307 eV。未使用晶体结构特征，误差需如实说明。",
+        "confidence": null,
+        "duration_ms": 0.0,
+        "error": null,
+        "fallback": null,
+        "outcome_class": "success",
+        "result": {
+          "applicability_status": "accepted",
+          "evidence_refs": [
+            "configs/model_optimization/bandgap_optimization_v1.json",
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+            "model_services/bandgap_input_guard.py",
+            "models/band_gap_meta.json",
+            "models/band_gap_rf.pkl"
+          ],
+          "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+          "formula": "SiO2",
+          "generated_at": "2026-12-30T00:11:36+00:00",
+          "independent_validation": false,
+          "inference_call_count": 1,
+          "input_fingerprint": "b5372cec7c62b8ac6fff1f2e4140b5f6e73f03540dd458636775e796b30e7914",
+          "legacy_model_payload": {
+            "caveat": "基于成分特征的随机森林预测，测试集 R²=0.6151、MAE=0.7307 eV。未使用晶体结构特征，误差需如实说明。",
+            "formula": "SiO2",
+            "source": "local_model:band_gap_rf.pkl",
+            "source_data": "data/datasets/bandgap_train.parquet (Materials Project via HF-Mirror)",
+            "target": "band_gap",
+            "test_mae": 0.7307,
+            "test_r2": 0.6151
+          },
+          "limitations": [
+            "仅使用 11 维成分特征，不使用晶体结构、缺陷、温度、压力或实验条件。",
+            "历史 R²/MAE/RMSE 来自存在化学体系重叠的旧切分，不是独立泛化证据。",
+            "预测值不是 DFT 替代结果或实验测量值，必须保留人工复核边界。"
+          ],
+          "model": "RandomForestRegressor(MP-bandgap)",
+          "model_call_permitted": true,
+          "model_id": "band_gap_rf",
+          "model_inference_attempted": true,
+          "model_invoked": true,
+          "model_name": "RandomForestRegressor(MP-bandgap)",
+          "model_version": "sha256:f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+          "model_weight_hash": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+          "ok": true,
+          "prediction": 5.362,
+          "prediction_status": "prediction_available",
+          "reason_codes": [],
+          "scientific_validity_verified": false,
+          "source_data": "data/datasets/bandgap_train.parquet (Materials Project via HF-Mirror)",
+          "target": "band_gap",
+          "test_mae": 0.7307,
+          "test_r2": 0.6151,
+          "trace_id": "wp10-10-agent-compat-ok",
+          "uncertainty": null,
+          "uncertainty_reason": "当前 RandomForest 包装未提供校准置信区间；不得将训练 R² 或预测离散度改写为样本级置信度。",
+          "uncertainty_status": "unavailable",
+          "unit": "eV",
+          "value": 5.362,
+          "warning_codes": [
+            "composition_only_no_structure_features",
+            "historical_rf_baseline_only",
+            "independent_validation_absent",
+            "scientific_validity_not_established"
+          ]
+        },
+        "review_required": false,
+        "schema_version": "1.0",
+        "source": "local_model:band_gap_rf.pkl",
+        "status": "ok",
+        "tool": "predict_property_tool"
+      },
+      "unsupported": {
+        "attempts": 0,
+        "caveat": null,
+        "confidence": null,
+        "duration_ms": 0.0,
+        "error": {
+          "code": "unsupported_input",
+          "detail": "unsupported_input",
+          "error_class": "input_invalid",
+          "retryable": false
+        },
+        "fallback": null,
+        "outcome_class": "validation_failure",
+        "result": {
+          "applicability_status": "unsupported_input",
+          "evidence_refs": [
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_2_ELEMENT_SUPPORT_SCHEMA.json",
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_4_SOURCE_COMPATIBILITY.json",
+            "configs/model_optimization/bandgap_optimization_v1.json",
+            "models/band_gap_meta.json",
+            "model_services/bandgap_input_guard.py"
+          ],
+          "feature_schema_version": "mat-ai/bandgap-feature/v1-legacy-11d-governed-guard",
+          "generated_at": "2026-12-30T00:11:36+00:00",
+          "independent_validation": false,
+          "inference_call_count": 0,
+          "input_fingerprint": "342e0755c1260a5331625e56bfe563a95b51eac6c306d1a86f6ceabd56413392",
+          "limitations": [
+            "历史 RandomForest 仅使用成分特征，不感知晶体结构、实验条件或缺陷。",
+            "模型执行成功不等于科学正确或独立验证通过。",
+            "当前模型没有经过校准的样本级不确定性估计。"
+          ],
+          "message": "unsupported_input",
+          "model_call_permitted": false,
+          "model_id": "band_gap_rf",
+          "model_inference_attempted": false,
+          "model_invoked": false,
+          "model_version": null,
+          "model_weight_hash": null,
+          "ok": false,
+          "prediction": null,
+          "reason_codes": [
+            "unsupported_elements_present"
+          ],
+          "scientific_validity_verified": false,
+          "trace_id": "wp10-10-agent-compat-unsupported",
+          "uncertainty": null,
+          "uncertainty_status": "unavailable",
+          "unit": "eV",
+          "value": null,
+          "warning_codes": []
+        },
+        "review_required": false,
+        "schema_version": "1.0",
+        "source": null,
+        "status": "error",
+        "tool": "predict_property_tool"
+      }
+    },
+    "unsupported": {
+      "applicability_status": "unsupported_input",
+      "reason_codes": [
+        "unsupported_elements_present"
+      ],
+      "status": "unsupported_input",
+      "trace_id": "wp10-10-agent-compat-unsupported"
+    }
+  },
+  "schema_version": "mat-ai/wp10.10.4-agent-mcp-adaptation/v1",
+  "stage": "WP10.10.4"
+}

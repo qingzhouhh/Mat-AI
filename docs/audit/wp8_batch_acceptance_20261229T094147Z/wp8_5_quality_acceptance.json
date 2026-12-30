@@ -1,0 +1,22 @@
+{
+  "schema_version": "mat-ai/wp8-agent-quality-contract/v1",
+  "generated_at": "2026-12-29T09:41:47Z",
+  "contract_file": "agent/quality_contract.py",
+  "documentation": "docs/AGENT_QUALITY_CONTRACT.md",
+  "statuses": [
+    "verified",
+    "degraded",
+    "needs_review",
+    "failed"
+  ],
+  "actions": [
+    "continue",
+    "degrade",
+    "needs_review",
+    "retry",
+    "fail"
+  ],
+  "conservative_precedence_verified": true,
+  "science_accuracy_claimed": false,
+  "boundary": "执行质量不等同于科学结论正确，也不替代专家复核。"
+}

@@ -1,0 +1,219 @@
+{
+  "assignment_digest": "c84b52a1159b281a3526dd33e5a5c5beb882903e0cad8b00e4072d9998e760fc",
+  "boundary": {
+    "data_downloaded": false,
+    "holdout_touched": false,
+    "old_test_modified": false,
+    "training_executed": false
+  },
+  "chemical_system_group_count": 10798,
+  "cv_overlap_checks": {
+    "chemical_system_cv": {
+      "group_key": "chemical_system",
+      "no_overlap": true,
+      "overlap_counts": {
+        "fold_1__fold_2": 0,
+        "fold_1__fold_3": 0,
+        "fold_1__fold_4": 0,
+        "fold_1__fold_5": 0,
+        "fold_2__fold_3": 0,
+        "fold_2__fold_4": 0,
+        "fold_2__fold_5": 0,
+        "fold_3__fold_4": 0,
+        "fold_3__fold_5": 0,
+        "fold_4__fold_5": 0
+      },
+      "overlap_total": 0
+    },
+    "exact_formula_cv": {
+      "group_key": "formula",
+      "no_overlap": true,
+      "overlap_counts": {
+        "fold_1__fold_2": 0,
+        "fold_1__fold_3": 0,
+        "fold_1__fold_4": 0,
+        "fold_1__fold_5": 0,
+        "fold_2__fold_3": 0,
+        "fold_2__fold_4": 0,
+        "fold_2__fold_5": 0,
+        "fold_3__fold_4": 0,
+        "fold_3__fold_5": 0,
+        "fold_4__fold_5": 0
+      },
+      "overlap_total": 0
+    }
+  },
+  "evaluation_eligibility": {
+    "independent_holdout_ready": false,
+    "internal_grouped_cv_design_ready": true,
+    "internal_train_validation_test_design_ready": true,
+    "reason": "The grouped assignment has many singleton/small systems and is not a new independent external holdout; it only supports internal leakage-resistant design plus group-level diagnostics after an approved training protocol exists.",
+    "reliable_cross_system_evaluation_claim_allowed": false
+  },
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "group_size_distribution": {
+    "size_1": 8843,
+    "size_2": 1380,
+    "size_3_to_4": 498,
+    "size_5_or_more": 77
+  },
+  "grouped_cv": {
+    "fold_1": {
+      "chemical_system_count": 2160,
+      "chemical_system_digest": "7d034984a401731bcda9799ee81cdf813614127a64f2e49e4284e99b1597e5f9",
+      "sample_count": 2732,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 9.34,
+      "target_mean_ev": 2.479553,
+      "target_median_ev": 2.26,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.23,
+      "target_q75_ev": 3.54,
+      "target_quota": 2732,
+      "target_std_ev": 1.621174
+    },
+    "fold_2": {
+      "chemical_system_count": 2160,
+      "chemical_system_digest": "475b7ecf08bb95f0667b97e93b28c545e886f0b08aaee8ceb5d487d37b04ebcf",
+      "sample_count": 2732,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 8.31,
+      "target_mean_ev": 2.497573,
+      "target_median_ev": 2.34,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.23,
+      "target_q75_ev": 3.52,
+      "target_quota": 2732,
+      "target_std_ev": 1.592529
+    },
+    "fold_3": {
+      "chemical_system_count": 2160,
+      "chemical_system_digest": "3a4ec5a1a99652dcc9b6e1e2e56ec0bb9ff838138d7f1b4ae8a7bf1ee4a85e33",
+      "sample_count": 2732,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 11.73,
+      "target_mean_ev": 2.439165,
+      "target_median_ev": 2.22,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.12,
+      "target_q75_ev": 3.5425,
+      "target_quota": 2732,
+      "target_std_ev": 1.64578
+    },
+    "fold_4": {
+      "chemical_system_count": 2159,
+      "chemical_system_digest": "e73433856a864c6dca6c7bb21e04809a4ead806417ff78eedf236076bcf08973",
+      "sample_count": 2731,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 8.72,
+      "target_mean_ev": 2.423563,
+      "target_median_ev": 2.21,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.11,
+      "target_q75_ev": 3.53,
+      "target_quota": 2731,
+      "target_std_ev": 1.622612
+    },
+    "fold_5": {
+      "chemical_system_count": 2159,
+      "chemical_system_digest": "9b8e7e3a474fc20cd62a350bd0cacfd86de7634cf610a9da57182e81585604fb",
+      "sample_count": 2731,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 8.15,
+      "target_mean_ev": 2.5148,
+      "target_median_ev": 2.34,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.17,
+      "target_q75_ev": 3.655,
+      "target_quota": 2731,
+      "target_std_ev": 1.647145
+    }
+  },
+  "historical_test_usage": "read_only_audit_not_assigned_not_tuned",
+  "overlap_checks": {
+    "chemical_system_primary": {
+      "group_key": "chemical_system",
+      "no_overlap": true,
+      "overlap_counts": {
+        "internal_test__train": 0,
+        "internal_test__validation": 0,
+        "train__validation": 0
+      },
+      "overlap_total": 0
+    },
+    "exact_formula_primary": {
+      "group_key": "formula",
+      "no_overlap": true,
+      "overlap_counts": {
+        "internal_test__train": 0,
+        "internal_test__validation": 0,
+        "train__validation": 0
+      },
+      "overlap_total": 0
+    },
+    "legacy_mpid_primary": {
+      "group_key": "mpid",
+      "no_overlap": true,
+      "overlap_counts": {
+        "internal_test__train": 0,
+        "internal_test__validation": 0,
+        "train__validation": 0
+      },
+      "overlap_total": 0
+    }
+  },
+  "primary_split": {
+    "internal_test": {
+      "chemical_system_count": 1621,
+      "chemical_system_digest": "443cf66d339b849461d9fe380e7cbe357fd24bd6b6dbf6b9e034bd7553d49bc7",
+      "is_holdout": false,
+      "sample_count": 2049,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 11.73,
+      "target_mean_ev": 2.512943,
+      "target_median_ev": 2.34,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.18,
+      "target_q75_ev": 3.67,
+      "target_quota": 2049,
+      "target_std_ev": 1.640436
+    },
+    "train": {
+      "chemical_system_count": 7556,
+      "chemical_system_digest": "54a5d6472d3b04c6afb55d259038ba65c3dd6532b2ded621624172426d4b20ff",
+      "is_holdout": false,
+      "sample_count": 9560,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 9.72,
+      "target_mean_ev": 2.453236,
+      "target_median_ev": 2.25,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.16,
+      "target_q75_ev": 3.53,
+      "target_quota": 9560,
+      "target_std_ev": 1.621761
+    },
+    "validation": {
+      "chemical_system_count": 1621,
+      "chemical_system_digest": "ced66e2cb2a8d70df7cd8dc6f2d5cd919c55eee3c533389a7618225715661f47",
+      "is_holdout": false,
+      "sample_count": 2049,
+      "sample_quota_delta": 0,
+      "target_maximum_ev": 8.13,
+      "target_mean_ev": 2.511479,
+      "target_median_ev": 2.32,
+      "target_minimum_ev": 0.0,
+      "target_q25_ev": 1.23,
+      "target_q75_ev": 3.62,
+      "target_quota": 2049,
+      "target_std_ev": 1.631986
+    }
+  },
+  "rare_group_count": 10721,
+  "rare_group_counts_match": true,
+  "rare_group_sample_count": 13240,
+  "rare_group_threshold": 5,
+  "schema_version": "mat-ai/wp10.9.3-group-metrics/v1",
+  "stage": "WP10.9.3",
+  "training_sample_count": 13658
+}

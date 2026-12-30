@@ -23,6 +23,12 @@ from typing import Any, Callable
 from agent.agent_service import PersistentAgentService
 from agent.artifacts import LocalArtifactStore
 from agent.contracts import TaskContext, resolve_within_root, sha256_file
+from agent.context_governance import (
+    context_checkpoint,
+    govern_conversation,
+    render_context_prompt,
+    verify_context_checkpoint,
+)
 from agent.errors import classify_exception
 from agent.job_store import (
     append_job_answer_delta,
@@ -36,6 +42,10 @@ from agent.job_store import (
     set_job_progress,
     update_job,
 )
+from agent.memory.runtime import (
+    load_memory_context,
+    merge_memory_context_prompt,
+)
 from agent.secret_safety import sanitize_value
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,8 +56,18 @@ DB_PATH = Path(
         str(ROOT / CONFIG["paths"]["jobs_db"]),
     )
 )
-RESULT_ROOT = ROOT / "data/runtime/job-results"
-JOB_LOG_ROOT = ROOT / "data/logs/jobs"
+RESULT_ROOT = Path(
+    os.environ.get(
+        "MATERIAL_AGENT_JOB_RESULT_ROOT",
+        str(ROOT / "data/runtime/job-results"),
+    )
+)
+JOB_LOG_ROOT = Path(
+    os.environ.get(
+        "MATERIAL_AGENT_JOB_LOG_ROOT",
+        str(ROOT / "data/logs/jobs"),
+    )
+)
 ACTIVE_CHILD: subprocess.Popen | None = None
 PERSISTENT_AGENT = PersistentAgentService()
 PERSISTENT_AGENT_OPERATIONS = frozenset(
@@ -302,6 +322,21 @@ def _evidence_outcome(result: dict[str, Any]) -> dict[str, Any]:
                 "error": error,
             })
 
+    verification = result.get("verification")
+    verification = verification if isinstance(verification, dict) else {}
+    quality = verification.get("quality_contract")
+    quality = quality if isinstance(quality, dict) else {}
+    verification_review = bool(
+        verification.get("review_required")
+        or quality.get("review_required")
+        or verification.get("answer_allowed") is False
+        or quality.get("answer_allowed") is False
+    )
+    if verification_review:
+        review_required = True
+        if "verification_review_required" not in degradation_reasons:
+            degradation_reasons.append("verification_review_required")
+
     usable = [status for status in statuses if status != "error"]
     if statuses and not usable:
         status = "error"
@@ -347,6 +382,8 @@ def _task_context(job: dict[str, Any]) -> TaskContext:
 
 def _job_progress_callback(
     job: dict[str, Any],
+    *,
+    base_checkpoint: dict[str, Any] | None = None,
 ) -> Callable[[dict[str, Any]], None]:
     """Persist user-facing Agent stages without changing tool contracts."""
     job_id = str(job["job_id"])
@@ -358,10 +395,11 @@ def _job_progress_callback(
             or event.get("detail")
             or "正在分析"
         )
-        checkpoint = {
+        checkpoint = dict(base_checkpoint or {})
+        checkpoint.update({
             "stage": stage,
             "detail": label,
-        }
+        })
         for key in (
             "tool",
             "detected_type",
@@ -748,6 +786,12 @@ def _artifact_register(
 ) -> dict[str, Any]:
     context = _task_context(job)
     user_root = _user_root(job)
+    raw_metadata = input_payload.get("metadata")
+    metadata = dict(raw_metadata) if isinstance(raw_metadata, dict) else {}
+    # A registered artifact must be discoverable through the immutable Job
+    # relationship.  Callers may attach descriptive metadata, but cannot
+    # relabel the artifact as belonging to a different Job.
+    metadata["job_id"] = str(job["job_id"])
     return LocalArtifactStore().register(
         resolve_within_root(
             user_root,
@@ -762,7 +806,7 @@ def _artifact_register(
         units=input_payload.get("units", {}),
         confidence=input_payload.get("confidence"),
         caveats=input_payload.get("caveats", []),
-        metadata=input_payload.get("metadata", {}),
+        metadata=metadata,
     )
 
 
@@ -2256,26 +2300,65 @@ def _agent_prompt(
     if not question and not attachment_path:
         raise ValueError("message or attachment_path is required")
 
-    history_lines = []
     history = input_payload.get("conversation") or []
     if not isinstance(history, list):
         raise ValueError("conversation must be a list")
-    for turn in history[-8:]:
-        if not isinstance(turn, dict):
-            continue
-        role = str(turn.get("role") or "").strip()
-        content = str(turn.get("content") or "").strip()
-        if role in {"user", "assistant"} and content:
-            history_lines.append(f"{role}: {content[:1200]}")
-
-    prompt = question or "请分析上传的附件，并说明结果、坐标空间和可靠性。"
-    if history_lines:
-        prompt = (
-            "会话历史（仅用于理解指代，不要重复回答历史问题）：\n"
-            + "\n".join(history_lines)
-            + "\n\n当前问题："
-            + prompt
-        )
+    base_question = question or "请分析上传的附件，并说明结果、坐标空间和可靠性。"
+    governed_context = govern_conversation(
+        base_question,
+        history,
+        max_history_turns=8,
+        max_chars=6400,
+        max_turn_chars=1200,
+    )
+    checkpoint_state = verify_context_checkpoint(
+        governed_context,
+        job.get("checkpoint_json")
+        if isinstance(job.get("checkpoint_json"), dict)
+        else None,
+    )
+    if governed_context.get("requires_review"):
+        conflicts = governed_context.get("conflicts") or []
+        rendered_conflicts = []
+        for conflict in conflicts:
+            attribute = str(conflict.get("attribute") or "unknown")
+            values = [
+                str(candidate.get("value") or "")
+                for candidate in (conflict.get("candidates") or [])
+                if isinstance(candidate, dict) and candidate.get("value")
+            ]
+            rendered_conflicts.append(
+                f"{attribute}: {' vs '.join(values)}"
+            )
+        return _json_safe({
+            "status": "needs_review",
+            "answer": (
+                "检测到多轮上下文约束冲突，本次不执行工具或模型。"
+                "请明确要采用的约束后再提交："
+                + "；".join(rendered_conflicts)
+            ),
+            "review_required": True,
+            "warnings": ["context_constraint_conflict"],
+            "evidence": [],
+            "conflicts": conflicts,
+            "context_governance": {
+                **governed_context["summary"],
+                "checkpoint_status": checkpoint_state["status"],
+                "resumed_from_checkpoint": checkpoint_state["resumed"],
+            },
+        })
+    prompt = render_context_prompt(base_question, governed_context)
+    memory_project_id = input_payload.get("project_id")
+    if memory_project_id is None:
+        memory_project_id = job.get("project_id")
+    memory_context = load_memory_context(
+        base_question,
+        user_id=str(job.get("user_id") or ""),
+        session_id=str(job.get("session_id") or ""),
+        project_id=memory_project_id,
+    )
+    if memory_context.prompt:
+        prompt = merge_memory_context_prompt(prompt, memory_context.prompt)
     if attachment_path:
         source = _input_path(
             {"attachment_path": attachment_path},
@@ -2284,8 +2367,12 @@ def _agent_prompt(
         )
         prompt += f"\n附件路径：{source}"
 
+    context_checkpoint_value = context_checkpoint(governed_context)
     if progress_callback is None and job.get("operation") == "agent.chat":
-        progress_callback = _job_progress_callback(job)
+        progress_callback = _job_progress_callback(
+            job,
+            base_checkpoint={"context_governance": context_checkpoint_value},
+        )
     run_kwargs = {
         "context": _task_context(job),
         "answer_mode": answer_mode,
@@ -2312,6 +2399,22 @@ def _agent_prompt(
         if finish_answer_delta is not None:
             finish_answer_delta()
     result.update(_evidence_outcome(result))
+    if memory_context.status != "disabled":
+        result["memory_integration"] = memory_context.audit
+        memory_warnings = list(result.get("warnings") or [])
+        if memory_context.status == "degraded":
+            if "memory_context_degraded" not in memory_warnings:
+                memory_warnings.append("memory_context_degraded")
+        elif memory_context.audit.get("contains_contested"):
+            if "memory_context_contains_contested" not in memory_warnings:
+                memory_warnings.append("memory_context_contains_contested")
+        if memory_warnings:
+            result["warnings"] = memory_warnings
+    result["context_governance"] = {
+        **governed_context["summary"],
+        "checkpoint_status": checkpoint_state["status"],
+        "resumed_from_checkpoint": checkpoint_state["resumed"],
+    }
     if result["status"] == "error":
         details = "; ".join(
             f"{item.get('tool') or 'unknown'}: {item.get('error') or 'tool error'}"
@@ -2553,7 +2656,7 @@ def _agent_batch(
                 result = reused_result
                 reused = True
             else:
-                result = _agent_prompt(agent, {
+                item_input = {
                     "message": input_payload.get("message", ""),
                     "attachment_path": attachment_path,
                     "conversation": [],
@@ -2561,7 +2664,10 @@ def _agent_batch(
                         "answer_mode",
                         "deterministic",
                     ),
-                }, job)
+                }
+                if input_payload.get("project_id") is not None:
+                    item_input["project_id"] = input_payload.get("project_id")
+                result = _agent_prompt(agent, item_input, job)
                 reused = False
             if result.get("trace_id"):
                 trace_ids.append(result["trace_id"])
@@ -2962,7 +3068,9 @@ def _tool_run(
         if not (
             key.endswith("_file")
             or key.endswith("_path")
-            or key in {"file", "manifest"}
+            # Tool Lab treats document_json as an uploaded-file field; resolve
+            # it through the per-user upload root just like *_file/*_path.
+            or key in {"file", "manifest", "document_json"}
         ):
             continue
         if value in (None, ""):
@@ -3431,7 +3539,15 @@ def execute_job(job: dict[str, Any]) -> dict[str, Any]:
         raw_result = outcome.get("result", {})
         if not isinstance(raw_result, dict):
             raw_result = {"result": raw_result}
-        if isinstance(raw_result, dict) and raw_result.get("status") == "error":
+        # A tool.run Job has completed when the tool returns a validated
+        # envelope. A tool-level status=error is a business outcome (for
+        # example unsupported_input) and must remain visible in result_json;
+        # only handler crashes/timeouts should mark the Job itself failed.
+        if (
+            job.get("operation") != "tool.run"
+            and isinstance(raw_result, dict)
+            and raw_result.get("status") == "error"
+        ):
             detail = json.dumps(raw_result, ensure_ascii=False)
             lowered = detail.lower()
             retryable = any(token in lowered for token in (

@@ -1,0 +1,54 @@
+{
+  "category_counts": {
+    "computed_vs_experimental": 10,
+    "exact_material": 15,
+    "experimental_condition": 12,
+    "hard_negative": 12,
+    "multi_condition": 12,
+    "out_of_corpus": 11,
+    "performance_property": 15,
+    "semantic_synonym": 12
+  },
+  "category_targets": {
+    "computed_vs_experimental": 10,
+    "exact_material": 15,
+    "experimental_condition": 12,
+    "hard_negative": 12,
+    "multi_condition": 12,
+    "out_of_corpus": 12,
+    "performance_property": 15,
+    "semantic_synonym": 12
+  },
+  "generated_at": "2026-12-29T18:41:40+00:00",
+  "historical_controlled_reference_preserved": true,
+  "human_gold_available": false,
+  "human_reviewed_count": 0,
+  "record_schema": {
+    "automatic_suggestion_rule": "auto_suggestion is never a Gold label",
+    "pending_rule": "relevant_chunk_ids=[], relevance_grade=null until human review",
+    "required_fields": [
+      "query_id",
+      "query_text",
+      "relevant_chunk_ids",
+      "relevance_grade",
+      "reason",
+      "source_id",
+      "evidence_reference",
+      "reviewer_id",
+      "review_status",
+      "paper_group_id"
+    ]
+  },
+  "relevance_scale": {
+    "0": "irrelevant or condition conflict",
+    "1": "background relevance only",
+    "2": "highly relevant and supports part of the answer",
+    "3": "directly supports the query"
+  },
+  "schema_version": "mat-ai/wp10.7.2-benchmark-spec/v1",
+  "shortages": {
+    "out_of_corpus": 1
+  },
+  "split_unit": "paper_group_id",
+  "status": "partial_pending_human_review"
+}

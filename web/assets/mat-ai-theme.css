@@ -205,17 +205,17 @@ main {
 .chat-scope-note {
   width: fit-content;
   max-width: 100%;
-  margin: 11px auto 0 !important;
-  padding: 5px 10px;
+  margin: 7px auto 0 !important;
+  padding: 4px 8px;
   border: 1px solid #dfe5df;
   border-radius: 4px;
   color: #52655f !important;
   background: rgba(247, 249, 245, .86);
-  font-size: 11.5px;
-  line-height: 1.55;
+  font-size: 10.5px;
+  line-height: 1.45;
 }
 
-.example-card {
+.prompt-card {
   position: relative;
   border-color: #dce2dd !important;
   border-radius: 7px !important;
@@ -223,7 +223,7 @@ main {
   box-shadow: 0 4px 14px rgba(31, 54, 48, .04);
 }
 
-.example-card::before {
+.prompt-card::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -232,21 +232,21 @@ main {
   background: var(--ma-teal);
 }
 
-.example-card:nth-child(2n)::before { background: var(--ma-copper); }
-.example-card:nth-child(3n)::before { background: #486f8c; }
+.prompt-card:nth-child(2n)::before { background: var(--ma-copper); }
+.prompt-card:nth-child(3n)::before { background: #486f8c; }
 
-.example-card:hover {
+.prompt-card:hover {
   border-color: #afc7be !important;
   box-shadow: 0 9px 24px rgba(26, 55, 48, .09) !important;
 }
 
-.example-card strong {
+.prompt-card strong {
   padding-left: 7px;
   color: var(--ma-ink);
   font-weight: 750;
 }
 
-.example-card span {
+.prompt-card span {
   padding-left: 7px;
   color: var(--ma-muted) !important;
 }
@@ -563,25 +563,14 @@ main {
   line-height: 1.72 !important;
 }
 
-.quick-grid button,
-.quick button {
-  border-color: #d5ded8 !important;
-  color: var(--ma-teal-deep) !important;
-  background: #f4f8f4 !important;
-  font-weight: 650;
+.prompt-tab {
+  font-weight: 680 !important;
 }
 
-.quick-grid button:nth-child(2n),
-.quick button:nth-child(2n) {
-  color: #7a482a !important;
-  border-color: #ead8c7 !important;
-  background: #fbf2e8 !important;
-}
-
-.quick-grid button:hover,
-.quick button:hover {
-  border-color: #abc5bc !important;
-  background: #fffefb !important;
+.prompt-tab.active {
+  color: #fff !important;
+  border-color: var(--ma-teal) !important;
+  background: var(--ma-teal) !important;
 }
 
 .attach-button,
@@ -846,8 +835,8 @@ aside h2 {
 @media (prefers-reduced-motion: reduce) {
   .message,
   .msg,
-  .example-card,
-  .example-card:hover {
+  .prompt-card,
+  .prompt-card:hover {
     animation: none !important;
     transform: none !important;
   }

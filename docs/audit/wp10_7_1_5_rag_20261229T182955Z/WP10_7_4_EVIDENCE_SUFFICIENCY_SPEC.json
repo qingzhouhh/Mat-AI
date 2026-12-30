@@ -1,0 +1,40 @@
+{
+  "agent_rules": [
+    "no deterministic material property from no evidence",
+    "partial evidence permits partial answer only",
+    "source conflict enters needs_review",
+    "computed and experimental values are kept separate",
+    "incompatible units are never directly compared",
+    "every claim requires an evidence mapping"
+  ],
+  "calibration_status": "pending_human_labels",
+  "generated_at": "2026-12-29T18:35:17+00:00",
+  "quality_contract_reuse": "agent.quality_contract.AgentQualityAssessment",
+  "required_inputs": [
+    "top1_reranker_score",
+    "top1_top2_gap",
+    "evidence_count",
+    "material_formula_structure_matches",
+    "condition_matches",
+    "unit_match",
+    "source_type",
+    "cross_source_consistency"
+  ],
+  "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+  "statuses": [
+    "sufficient",
+    "partial",
+    "insufficient",
+    "conflicting",
+    "out_of_corpus",
+    "metadata_mismatch",
+    "low_confidence"
+  ],
+  "threshold_status": "uncalibrated_rule_prototype",
+  "thresholds": {
+    "minimum_supporting_evidence": 2,
+    "minimum_top1_score": 0.72,
+    "minimum_top1_top2_gap": 0.03
+  },
+  "unknown_vs_mismatch": "missing metadata is unknown; only contradictory structured values are mismatch"
+}

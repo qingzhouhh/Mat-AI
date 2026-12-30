@@ -1,0 +1,56 @@
+{
+  "boundary": {
+    "data_downloaded": false,
+    "database_modified": false,
+    "dependency_installed": false,
+    "git_write_operations": false,
+    "holdout_touched": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_configuration_modified": false,
+    "production_service_modified": false,
+    "release_manifest_created": false,
+    "release_ready": false,
+    "service_started_or_stopped": false
+  },
+  "element_feature_governance_checks_passed": true,
+  "generated_at": "2026-12-29T19:23:24+00:00",
+  "group_split_overlap_total": 0,
+  "historical_rf_reproduced": true,
+  "historical_wp10_8_reports_overwritten": false,
+  "label_review_status": "pending_human_review",
+  "protected_assets_after_digest": "d3a127ba0024c1059db914df5b6fe8be1f710d7c797fadbac4233b3519bc1183",
+  "protected_assets_before_digest": "d3a127ba0024c1059db914df5b6fe8be1f710d7c797fadbac4233b3519bc1183",
+  "protected_assets_unchanged": true,
+  "protected_snapshot_files": [
+    "data/datasets/bandgap_train.parquet",
+    "data/datasets/bandgap_test.parquet",
+    "models/band_gap_rf.pkl",
+    "models/band_gap_meta.json",
+    "models/band_gap_model.json",
+    "agent/featurize.py",
+    "model_services/bandgap.py",
+    "configs/model_optimization/bandgap_optimization_v1.json",
+    "data/external/derived/stage9_3/materials_project_summary_index.sqlite",
+    "data/external/derived/stage9_3/jarvis_jdft3d_record_cache.sqlite",
+    "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip"
+  ],
+  "protected_snapshot_trees": [
+    "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z"
+  ],
+  "schema_version": "mat-ai/wp10.9-acceptance/v1",
+  "stage": "WP10.9",
+  "stage_statuses": {
+    "WP10.9.0": "audit_complete",
+    "WP10.9.1": "audit_complete_with_review_queue",
+    "WP10.9.2": "audit_complete_with_governance_schema",
+    "WP10.9.3": "internal_grouped_design_complete_not_holdout",
+    "WP10.9.4": "audit_complete_no_verified_pairing",
+    "WP10.9.5": "readiness_assessed_training_blocked"
+  },
+  "training_readiness_checks_passed": true,
+  "training_readiness_state": "training_blocked",
+  "verification_errors": [],
+  "verified_structure_pairing_count": 0,
+  "wp10_9_audit_complete": true
+}

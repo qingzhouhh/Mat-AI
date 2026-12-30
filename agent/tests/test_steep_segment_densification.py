@@ -7,6 +7,7 @@ import pytest
 from mcp_servers import matcurvs_tool
 from mcp_servers.curve_tracking_utils import (
     ABLATION_RULES_ENV,
+    EXPERIMENTAL_RULES,
     EXPERIMENTAL_RULES_ENV,
     STEEP_SEGMENT_DENSIFICATION_SCHEMA,
     densify_steep_track_segments,
@@ -74,7 +75,7 @@ def test_steep_densification_is_default_off_and_requires_explicit_opt_in(
     assert output == points
     assert audit["applied"] is False
     assert audit["reason"] == "experimental_disabled"
-    assert parse_enabled_experimental_rules("all") == {"steep_segment_densification"}
+    assert parse_enabled_experimental_rules("all") == set(EXPERIMENTAL_RULES)
 
     monkeypatch.setenv(EXPERIMENTAL_RULES_ENV, "steep_segment_densification")
     assert matcurvs_rule_enabled("steep_segment_densification") is True

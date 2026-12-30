@@ -1,0 +1,186 @@
+{
+  "description": "Contract for the external isolated rollback harness. The harness must produce real files outside the production project; this audit verifies their hashes and never starts or stops production services.",
+  "example_shape": {
+    "actual_rollback_verified": true,
+    "after_state": {
+      "artifact_verification_passed": true,
+      "git_commit": "<previous-commit>",
+      "manifest_digest": "<previous-manifest-digest>",
+      "release_id": "<previous-release-id>"
+    },
+    "artifacts": {
+      "code": {
+        "after": {
+          "git_commit": "<previous-commit>",
+          "sha256": "<sha256>"
+        },
+        "before": {
+          "git_commit": "<current-commit>",
+          "sha256": "<sha256>"
+        }
+      },
+      "config": {
+        "after": {
+          "sha256": "<previous-config-sha256>"
+        },
+        "before": {
+          "sha256": "<current-config-sha256>"
+        }
+      },
+      "data": {
+        "after": {
+          "sha256": "<previous-data-manifest-sha256>"
+        },
+        "before": {
+          "sha256": "<current-data-manifest-sha256>"
+        }
+      },
+      "model": {
+        "after": [
+          {
+            "sha256": "<previous-model-sha256>"
+          }
+        ],
+        "before": [
+          {
+            "sha256": "<current-model-sha256>"
+          }
+        ]
+      }
+    },
+    "before_state": {
+      "git_commit": "<current-commit>",
+      "manifest_digest": "<current-manifest-digest>",
+      "release_id": "<current-release-id>"
+    },
+    "environment": {
+      "isolated": true,
+      "isolation_id": "isolated-run-001",
+      "isolation_manifest_sha256": "<isolation-manifest-sha256>",
+      "production_modified": false
+    },
+    "failure_handling": {
+      "defined": true,
+      "steps": [
+        "停止隔离实例",
+        "保留失败日志和版本指纹",
+        "恢复隔离快照并重新执行健康检查"
+      ]
+    },
+    "fixture_only": false,
+    "health_checks": {
+      "after_rollback": {
+        "api": true,
+        "check_count": 6,
+        "failed_count": 0,
+        "mcp": true,
+        "passed": true
+      },
+      "before_rollback": {
+        "api": true,
+        "check_count": 6,
+        "failed_count": 0,
+        "mcp": true,
+        "passed": true
+      },
+      "check_count": 12,
+      "failed_count": 0,
+      "passed": true
+    },
+    "logs": {
+      "artifact_verification": {
+        "path": "logs/artifact_verification.log",
+        "sha256": "<sha256>"
+      },
+      "deployment": {
+        "path": "logs/deployment.log",
+        "sha256": "<sha256>"
+      },
+      "health_checks": {
+        "path": "logs/health_checks.log",
+        "sha256": "<sha256>"
+      },
+      "rollback": {
+        "path": "logs/rollback.log",
+        "sha256": "<sha256>"
+      },
+      "switch": {
+        "path": "logs/switch.log",
+        "sha256": "<sha256>"
+      }
+    },
+    "mode": "isolated_real",
+    "production_state_modified": false,
+    "rollback": {
+      "completed": true,
+      "executed": true,
+      "exit_code": 0,
+      "from_version": "<current-release-id>",
+      "to_version": "<previous-release-id>",
+      "triggered": true
+    },
+    "schema_version": "mat-ai/stage20-wp4-real-rollback/v1",
+    "status": "verified",
+    "switch": {
+      "executed": true,
+      "exit_code": 0,
+      "to_version": "<current-release-id>"
+    },
+    "trace_ids": [
+      "<trace-id>"
+    ]
+  },
+  "forbidden": [
+    "fixture_only=true",
+    "injected_adapter_as_real_rollback",
+    "mode=plan_only",
+    "production_state_modified=true",
+    "isolation_ports_overlap_production",
+    "execution_logs_outside_isolation_root",
+    "temporary_git_fixture_as_real_rollback"
+  ],
+  "required_artifact_roles": [
+    "code",
+    "model",
+    "config",
+    "data"
+  ],
+  "required_health_phases": [
+    "before_rollback",
+    "after_rollback"
+  ],
+  "required_log_kinds": [
+    "deployment",
+    "switch",
+    "rollback",
+    "health_checks",
+    "artifact_verification"
+  ],
+  "required_top_level_fields": [
+    "environment",
+    "before_state",
+    "switch",
+    "rollback",
+    "after_state",
+    "health_checks",
+    "artifacts",
+    "logs",
+    "schema_version",
+    "status",
+    "mode",
+    "fixture_only",
+    "actual_rollback_verified",
+    "production_state_modified",
+    "trace_ids",
+    "failure_handling"
+  ],
+  "rollback_sequence": [
+    "Version V2",
+    "Health Check",
+    "Rollback Trigger",
+    "Version V1",
+    "Health Check",
+    "Artifact Verification"
+  ],
+  "schema_version": "mat-ai/stage20-wp4-execution-contract/v1"
+}

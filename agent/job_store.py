@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from agent.contracts import TaskContext
+from agent.sqlite_readonly import readonly_sqlite_connection
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data" / "jobs" / "agent_jobs.db"
@@ -527,6 +528,22 @@ def get_job(
         return _row_to_job(row) if row is not None else None
     finally:
         connection.close()
+
+
+def get_job_readonly(
+    job_id: str,
+    *,
+    db_path: str | Path | None = None,
+    include_result: bool = True,
+) -> dict[str, Any] | None:
+    """Read one Job without creating or mutating the configured database."""
+    with readonly_sqlite_connection(_db_path(db_path)) as connection:
+        row = _read_job_row(
+            connection,
+            job_id,
+            include_result=include_result,
+        )
+        return _row_to_job(row) if row is not None else None
 
 
 def update_job(
@@ -1167,16 +1184,50 @@ def job_events(
         ).fetchall()
         output = []
         for row in rows:
-            item = dict(row)
-            try:
-                item["payload_json"] = json.loads(item["payload_json"])
-            except (TypeError, ValueError):
-                item["payload_json"] = {
-                    "data_corrupt": True,
-                    "field": "payload_json",
-                }
-                item["payload_error"] = "invalid_json"
-            output.append(item)
+            output.append(_event_row_to_dict(row))
         return output
     finally:
         connection.close()
+
+
+def _event_row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
+    item = dict(row)
+    try:
+        item["payload_json"] = json.loads(item["payload_json"])
+    except (TypeError, ValueError):
+        item["payload_json"] = {
+            "data_corrupt": True,
+            "field": "payload_json",
+        }
+        item["payload_error"] = "invalid_json"
+    return item
+
+
+def job_events_page_readonly(
+    job_id: str,
+    *,
+    limit: int = 50,
+    db_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Return the total and the newest bounded Event tail without writes."""
+    safe_limit = max(1, min(int(limit), 200))
+    with readonly_sqlite_connection(_db_path(db_path)) as connection:
+        total = int(
+            connection.execute(
+                "SELECT COUNT(*) FROM job_events WHERE job_id=?",
+                (job_id,),
+            ).fetchone()[0]
+        )
+        rows = connection.execute(
+            """
+            SELECT * FROM job_events
+            WHERE job_id=?
+            ORDER BY event_id DESC
+            LIMIT ?
+            """,
+            (job_id, safe_limit),
+        ).fetchall()
+    return {
+        "items": [_event_row_to_dict(row) for row in reversed(rows)],
+        "total": total,
+    }

@@ -35,6 +35,65 @@ def test_studio_and_chat_load_shared_theme_assets() -> None:
     assert "white-space: nowrap;" in studio.text
     assert "flex: 0 0 22px;" in studio.text
     assert "font-size: 13px;" in studio.text
+    # The welcome conversation keeps its content scroll-free while reserving
+    # enough vertical space to anchor the composer in the lower half of the
+    # viewport instead of directly below the example cards.
+    assert "min-height: min(860px, max(600px, calc(100dvh - 190px)));" in studio.text
+    assert "margin-top: clamp(8px, 1.1vh, 14px);" in studio.text
+    assert 'id="chatExampleLibrary"' in studio.text
+    assert "composer-example-library" in studio.text
+    assert 'id="chatPromptCatalog"' in studio.text
+    assert "快捷任务" in studio.text
+    assert "任务示例库" not in studio.text
+    prompt_tabs = (
+        "materials",
+        "crystal",
+        "diffraction",
+        "spectra",
+        "curves",
+        "literature",
+        "documents",
+        "models",
+        "compute",
+    )
+    assert studio.text.count('data-prompt-tab="') == len(prompt_tabs)
+    for tab in prompt_tabs:
+        assert f'data-prompt-tab="{tab}"' in studio.text
+    for label in (
+        "材料查询",
+        "晶体结构",
+        "XRD 分析",
+        "图谱识别",
+        "曲线与电化学",
+        "文献检索",
+        "论文与 PDF",
+        "模型预测",
+        "实验与计算",
+    ):
+        assert label in studio.text
+    assert studio.text.count("data-chat-prompt=") >= 20
+    assert studio.text.count('data-open-studio-tab="experiment"') == 4
+    for experiment_task in (
+        "peaks",
+        "fwhm_main_peak",
+        "raman_id_ig_ratio",
+        "eis_high_freq_intercept",
+    ):
+        assert f'data-experiment-task="{experiment_task}"' in studio.text
+    assert "overflow-x: auto;" in studio.text
+    assert "taskSelect.dispatchEvent(new Event(\"change\"));" in studio.text
+    assert "quick-grid" not in studio.text
+    assert 'id="chatInput" placeholder="输入材料、图谱、文献或实验问题…" rows="2"' in studio.text
+    assert "min-height: 64px;" in studio.text
+    assert "max-height: 176px;" in studio.text
+    assert "CHAT_INPUT_MIN_HEIGHT = 64" in studio.text
+    assert "CHAT_INPUT_MAX_HEIGHT = 176" in studio.text
+    assert "function resizeChatInput()" in studio.text
+    assert 'addEventListener("input", resizeChatInput)' in studio.text
+    assert 'document.addEventListener("click", (event) => {' in studio.text
+    assert "const clone = welcomeCatalog.cloneNode(true);" in studio.text
+    assert "mount.appendChild(clone);" in studio.text
+    assert "if (firstReveal) exampleLibrary.open = false;" in studio.text
     for option in (
         'value="ftir"',
         'value="uvvis"',
@@ -57,11 +116,14 @@ def test_studio_and_chat_load_shared_theme_assets() -> None:
     assert ".ma-review-correction" in css.text
     assert ".ma-review-correction-grid" in css.text
     assert ".ma-review-revision" in css.text
+    assert ".prompt-card" in css.text
+    assert ".example-card" not in css.text
     assert rich_js.status_code == 200
     assert "replaceChildren" in rich_js.text
     assert "rich-level-${heading[1].length}" in rich_js.text
     assert 'return "data"' in rich_js.text
     assert '"图谱结论"' in rich_js.text
+    assert "⁻¹" in rich_js.text
     # The renderer must construct text nodes rather than interpolate HTML.
     assert "innerHTML" not in rich_js.text
     assert readiness_js.status_code == 200
@@ -109,6 +171,8 @@ def test_studio_and_chat_load_shared_theme_assets() -> None:
     assert 'stage: "submitting"' in studio.text
     assert 'checkpoint: {stage: "pdf_routing"' not in studio.text
     assert "规则质量分" in chat.text
+    assert "cm⁻¹" in chat.text
+    assert "cm^-1" not in chat.text
     assert "MatAIJobStream?.errorMessage" in chat.text
     assert "MatAIJobStream?.errorMessage" in studio.text
     for marker in (

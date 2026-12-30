@@ -1,0 +1,3709 @@
+{
+  "duplicate_distributions": [
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/annotated_types-0.8.0.dist-info",
+        "origin_scope": "environment",
+        "version": "0.8.0"
+      },
+      "occurrence_count": 2,
+      "package": "annotated-types",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/annotated_types-0.8.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "0.8.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info",
+        "origin_scope": "environment",
+        "requires": [
+          "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+          "idna>=2.8",
+          "typing_extensions>=4.16.0; python_version < \"3.15\"",
+          "trio>=0.32.0; extra == \"trio\""
+        ],
+        "requires_python": ">=3.10",
+        "version": "4.16.0"
+      },
+      "occurrence_count": 2,
+      "package": "anyio",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/anyio-4.16.0.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+            "idna>=2.8",
+            "typing_extensions>=4.16.0; python_version < \"3.15\"",
+            "trio>=0.32.0; extra == \"trio\""
+          ],
+          "requires_python": ">=3.10",
+          "version": "4.16.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cffi-2.1.1.dist-info",
+        "origin_scope": "environment",
+        "version": "2.1.1"
+      },
+      "occurrence_count": 2,
+      "package": "cffi",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/cffi-1.16.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "1.16.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cryptography-51.0.1.dist-info",
+        "origin_scope": "environment",
+        "version": "51.0.1"
+      },
+      "occurrence_count": 2,
+      "package": "cryptography",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/cryptography-42.0.5.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "42.0.5"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/httpx-0.29.0.dist-info",
+        "origin_scope": "environment",
+        "version": "0.29.0"
+      },
+      "occurrence_count": 2,
+      "package": "httpx",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/httpx-0.27.2.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "0.27.2"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/huggingface_hub-0.36.2.dist-info",
+        "origin_scope": "environment",
+        "version": "0.36.2"
+      },
+      "occurrence_count": 2,
+      "package": "huggingface-hub",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/huggingface_hub-2.6.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "2.6.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/idna-3.21.dist-info",
+        "origin_scope": "environment",
+        "version": "3.21"
+      },
+      "occurrence_count": 2,
+      "package": "idna",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/idna-3.21.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "3.21"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/markdown_it_py-4.3.0.dist-info",
+        "origin_scope": "environment",
+        "version": "4.3.0"
+      },
+      "occurrence_count": 2,
+      "package": "markdown-it-py",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/markdown_it_py-4.4.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "4.4.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/mdurl-0.1.2.dist-info",
+        "origin_scope": "environment",
+        "version": "0.1.2"
+      },
+      "occurrence_count": 2,
+      "package": "mdurl",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/mdurl-0.1.2.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "0.1.2"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/mp_api-0.47.2.dist-info",
+        "origin_scope": "environment",
+        "version": "0.47.2"
+      },
+      "occurrence_count": 2,
+      "package": "mp-api",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/mp_api-0.47.4.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "0.47.4"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_api-1.45.3.dist-info",
+        "origin_scope": "environment",
+        "version": "1.45.3"
+      },
+      "occurrence_count": 2,
+      "package": "opentelemetry-api",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/opentelemetry_api-1.46.1.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "1.46.1"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/packaging-26.4.dist-info",
+        "origin_scope": "environment",
+        "version": "26.4"
+      },
+      "occurrence_count": 2,
+      "package": "packaging",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/packaging-23.2.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "23.2"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pip-26.3.dist-info",
+        "origin_scope": "environment",
+        "version": "26.3"
+      },
+      "occurrence_count": 2,
+      "package": "pip",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/pip-24.0-py3.12.egg-info",
+          "origin_scope": "system_or_external",
+          "version": "24.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/platformdirs-4.14.10.dist-info",
+        "origin_scope": "environment",
+        "version": "4.14.10"
+      },
+      "occurrence_count": 2,
+      "package": "platformdirs",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/platformdirs-3.10.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "3.10.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pluggy-1.7.0.dist-info",
+        "origin_scope": "environment",
+        "version": "1.7.0"
+      },
+      "occurrence_count": 2,
+      "package": "pluggy",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/pluggy-1.0.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/protobuf-7.37.0.dist-info",
+        "origin_scope": "environment",
+        "version": "7.37.0"
+      },
+      "occurrence_count": 2,
+      "package": "protobuf",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/protobuf-5.28.3.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "5.28.3"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic-2.14.4.dist-info",
+        "origin_scope": "environment",
+        "version": "2.14.4"
+      },
+      "occurrence_count": 2,
+      "package": "pydantic",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/pydantic-2.14.4.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "2.14.4"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_core-2.50.5.dist-info",
+        "origin_scope": "environment",
+        "version": "2.50.5"
+      },
+      "occurrence_count": 2,
+      "package": "pydantic-core",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/pydantic_core-2.50.5.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "2.50.5"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_settings-2.16.4.dist-info",
+        "origin_scope": "environment",
+        "version": "2.16.4"
+      },
+      "occurrence_count": 2,
+      "package": "pydantic-settings",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/pydantic_settings-2.16.4.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "2.16.4"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/python_dotenv-1.2.4.dist-info",
+        "origin_scope": "environment",
+        "version": "1.2.4"
+      },
+      "occurrence_count": 2,
+      "package": "python-dotenv",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/python_dotenv-1.2.4.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "1.2.4"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/rich-15.0.0.dist-info",
+        "origin_scope": "environment",
+        "version": "15.0.0"
+      },
+      "occurrence_count": 2,
+      "package": "rich",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/rich-15.0.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "15.0.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette-0.46.2.dist-info",
+        "origin_scope": "environment",
+        "requires": [
+          "anyio<5,>=3.6.2",
+          "typing-extensions>=3.10.0; python_version < '3.10'",
+          "httpx<0.29.0,>=0.27.0; extra == 'full'",
+          "itsdangerous; extra == 'full'",
+          "jinja2; extra == 'full'",
+          "python-multipart>=0.0.18; extra == 'full'",
+          "pyyaml; extra == 'full'"
+        ],
+        "requires_python": ">=3.9",
+        "version": "0.46.2"
+      },
+      "occurrence_count": 2,
+      "package": "starlette",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/starlette-1.10.0.dist-info",
+          "origin_scope": "system_or_external",
+          "requires": [
+            "anyio<5,>=4.0.0",
+            "typing-extensions>=4.10.0; python_version < '3.13'",
+            "httpx2>=2.0.0; extra == 'full'",
+            "httpx<0.29.0,>=0.27.0; extra == 'full'",
+            "itsdangerous; extra == 'full'",
+            "jinja2; extra == 'full'",
+            "opentelemetry-api; extra == 'full'",
+            "python-multipart>=0.0.18; extra == 'full'",
+            "pyyaml; extra == 'full'"
+          ],
+          "requires_python": ">=3.11",
+          "version": "1.10.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info",
+        "origin_scope": "environment",
+        "version": "4.16.0"
+      },
+      "occurrence_count": 2,
+      "package": "typing-extensions",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "4.16.0"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/typing_inspection-0.4.5.dist-info",
+        "origin_scope": "environment",
+        "version": "0.4.5"
+      },
+      "occurrence_count": 2,
+      "package": "typing-inspection",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/typing_inspection-0.4.5.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "0.4.5"
+        }
+      ]
+    },
+    {
+      "active": {
+        "distribution_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/wrapt-2.5.2.dist-info",
+        "origin_scope": "environment",
+        "version": "2.5.2"
+      },
+      "occurrence_count": 2,
+      "package": "wrapt",
+      "shadowed": [
+        {
+          "distribution_path": "/root/miniconda3/lib/python3.12/site-packages/wrapt-2.5.2.dist-info",
+          "origin_scope": "system_or_external",
+          "version": "2.5.2"
+        }
+      ]
+    }
+  ],
+  "extra_packages": [
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/absl_py-2.1.0.dist-info",
+      "actual_version": "2.1.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "absl-py",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/aiofile-3.12.3.dist-info",
+      "actual_version": "3.12.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "aiofile",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/anaconda_anon_usage-0.4.4.dist-info",
+      "actual_version": "0.4.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "anaconda-anon-usage",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/annotated_doc-0.0.7.dist-info",
+      "actual_version": "0.0.7",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "annotated-doc",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anthropic-2.19.0.dist-info",
+      "actual_version": "2.19.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "anthropic",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/antlr4_python3_runtime-4.9.3.dist-info",
+      "actual_version": "4.9.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "antlr4-python3-runtime",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/archspec-0.2.3.dist-info",
+      "actual_version": "0.2.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "archspec",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/argcomplete-3.8.0.dist-info",
+      "actual_version": "3.8.0",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "argcomplete",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/argon2_cffi-23.1.0.dist-info",
+      "actual_version": "23.1.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "argon2-cffi",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/argon2_cffi_bindings-21.2.0.dist-info",
+      "actual_version": "21.2.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "argon2-cffi-bindings",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/arro3_core-0.9.1.dist-info",
+      "actual_version": "0.9.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "arro3-core",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/arrow-1.3.0.dist-info",
+      "actual_version": "1.3.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "arrow",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/asttokens-2.4.1.dist-info",
+      "actual_version": "2.4.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "asttokens",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/async_lru-2.0.4.dist-info",
+      "actual_version": "2.0.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "async-lru",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/authlib-1.9.11.dist-info",
+      "actual_version": "1.9.11",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "authlib",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/babel-2.16.0.dist-info",
+      "actual_version": "2.16.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "babel",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/beartype-0.23.1.dist-info",
+      "actual_version": "0.23.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "beartype",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/beautifulsoup4-4.12.3.dist-info",
+      "actual_version": "4.12.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "beautifulsoup4",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/blake3-1.0.12.dist-info",
+      "actual_version": "1.0.12",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "blake3",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/bleach-6.2.0.dist-info",
+      "actual_version": "6.2.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "bleach",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/boltons-23.0.0.dist-info",
+      "actual_version": "23.0.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "boltons",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/boto3-1.45.8.dist-info",
+      "actual_version": "1.45.8",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "boto3",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/botocore-1.45.8.dist-info",
+      "actual_version": "1.45.8",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "botocore",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/Brotli-1.0.9.dist-info",
+      "actual_version": "1.0.9",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "brotli",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/build-1.6.1.dist-info",
+      "actual_version": "1.6.1",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "build",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cachetools-8.0.5.dist-info",
+      "actual_version": "8.0.5",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "cachetools",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/caio-0.12.10.dist-info",
+      "actual_version": "0.12.10",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "caio",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cairocffi-1.7.1.dist-info",
+      "actual_version": "1.7.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "cairocffi",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cairosvg-2.9.1.dist-info",
+      "actual_version": "2.9.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "cairosvg",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/comm-0.2.2.dist-info",
+      "actual_version": "0.2.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "comm",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/conda-24.11.3.dist-info",
+      "actual_version": "24.11.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "conda",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/conda_content_trust-0.2.0.dist-info",
+      "actual_version": "0.2.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "conda-content-trust",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/conda_libmamba_solver-24.1.0.dist-info",
+      "actual_version": "24.1.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "conda-libmamba-solver",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/conda_package_handling-2.2.0.dist-info",
+      "actual_version": "2.2.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "conda-package-handling",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/conda_package_streaming-0.9.0.dist-info",
+      "actual_version": "0.9.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "conda-package-streaming",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cssselect2-0.10.1.dist-info",
+      "actual_version": "0.10.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "cssselect2",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/debugpy-1.8.9.dist-info",
+      "actual_version": "1.8.9",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "debugpy",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/decorator-5.1.1.dist-info",
+      "actual_version": "5.1.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "decorator",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/defusedxml-0.7.1.dist-info",
+      "actual_version": "0.7.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "defusedxml",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/deltalake-1.5.1.dist-info",
+      "actual_version": "1.5.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "deltalake",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/deprecated-3.0.1.dist-info",
+      "actual_version": "3.0.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "deprecated",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/distro-1.9.0.dist-info",
+      "actual_version": "1.9.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "distro",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/dnspython-2.9.2.dist-info",
+      "actual_version": "2.9.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "dnspython",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/docstring_parser-0.18.0.dist-info",
+      "actual_version": "0.18.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "docstring-parser",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/email_validator-2.4.0.dist-info",
+      "actual_version": "2.4.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "email-validator",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/emmet_core-0.88.5.dist-info",
+      "actual_version": "0.88.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "emmet-core",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/exceptiongroup-1.3.2.dist-info",
+      "actual_version": "1.3.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "exceptiongroup",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/executing-2.1.0.dist-info",
+      "actual_version": "2.1.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "executing",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/fastjsonschema-2.20.0.dist-info",
+      "actual_version": "2.20.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "fastjsonschema",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/fastmcp_slim-4.2.5.dist-info",
+      "actual_version": "4.2.5",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "fastmcp-slim",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/figpanel-0.1.1.dist-info",
+      "actual_version": "0.1.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "figpanel",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/fqdn-1.5.1.dist-info",
+      "actual_version": "1.5.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "fqdn",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/frozendict-2.5.0.dist-info",
+      "actual_version": "2.5.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "frozendict",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/gdown-6.5.2.dist-info",
+      "actual_version": "6.5.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "gdown",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/genai_prices-0.3.0.dist-info",
+      "actual_version": "0.3.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "genai-prices",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/google_auth-2.63.4.dist-info",
+      "actual_version": "2.63.4",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "google-auth",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/google_genai-2.34.0.dist-info",
+      "actual_version": "2.34.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "google-genai",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/googleapis_common_protos-1.76.0.dist-info",
+      "actual_version": "1.76.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "googleapis-common-protos",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/griffelib-2.4.1.dist-info",
+      "actual_version": "2.4.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "griffelib",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/grpcio-1.68.0.dist-info",
+      "actual_version": "1.68.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "grpcio",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/hydra_core-1.3.8.dist-info",
+      "actual_version": "1.3.8",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "hydra-core",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/inflect-7.6.0.dist-info",
+      "actual_version": "7.6.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "inflect",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/iniconfig-2.3.1.dist-info",
+      "actual_version": "2.3.1",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "iniconfig",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/iopath-0.1.10.dist-info",
+      "actual_version": "0.1.10",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "iopath",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/ipykernel-6.29.5.dist-info",
+      "actual_version": "6.29.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "ipykernel",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/ipython-8.29.0.dist-info",
+      "actual_version": "8.29.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "ipython",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/ipywidgets-8.1.5.dist-info",
+      "actual_version": "8.1.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "ipywidgets",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/isoduration-20.11.0.dist-info",
+      "actual_version": "20.11.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "isoduration",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jaraco_functools-4.6.0.dist-info",
+      "actual_version": "4.6.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jaraco-functools",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jedi-0.19.2.dist-info",
+      "actual_version": "0.19.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jedi",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/jiter-0.19.0.dist-info",
+      "actual_version": "0.19.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "jiter",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jmespath-1.1.0.dist-info",
+      "actual_version": "1.1.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jmespath",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/joserfc-1.8.0.dist-info",
+      "actual_version": "1.8.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "joserfc",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/json5-0.9.28.dist-info",
+      "actual_version": "0.9.28",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "json5",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jsonpatch-1.33.dist-info",
+      "actual_version": "1.33",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jsonpatch",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jsonpointer-2.1-py3.6.egg-info",
+      "actual_version": "2.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jsonpointer",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyter_client-8.6.3.dist-info",
+      "actual_version": "8.6.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyter-client",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyter_core-5.7.2.dist-info",
+      "actual_version": "5.7.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyter-core",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyter_events-0.10.0.dist-info",
+      "actual_version": "0.10.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyter-events",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyter_lsp-2.2.5.dist-info",
+      "actual_version": "2.2.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyter-lsp",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyter_server-2.14.2.dist-info",
+      "actual_version": "2.14.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyter-server",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyter_server_terminals-0.5.3.dist-info",
+      "actual_version": "0.5.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyter-server-terminals",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyterlab-4.3.1.dist-info",
+      "actual_version": "4.3.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyterlab",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyterlab_language_pack_zh_cn-4.2.post3.dist-info",
+      "actual_version": "4.2.post3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyterlab-language-pack-zh-cn",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyterlab_pygments-0.3.0.dist-info",
+      "actual_version": "0.3.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyterlab-pygments",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyterlab_server-2.27.3.dist-info",
+      "actual_version": "2.27.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyterlab-server",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jupyterlab_widgets-3.0.13.dist-info",
+      "actual_version": "3.0.13",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "jupyterlab-widgets",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/latexcodec-3.0.1.dist-info",
+      "actual_version": "3.0.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "latexcodec",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/libmambapy-2.3.3.dist-info",
+      "actual_version": "2.3.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "libmambapy",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/logfire-6.2.0.dist-info",
+      "actual_version": "6.2.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "logfire",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/logfire_api-6.2.0.dist-info",
+      "actual_version": "6.2.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "logfire-api",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/logfire_cli-0.1.21.dist-info",
+      "actual_version": "0.1.21",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "logfire-cli",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/logfire_sdk-6.2.0.dist-info",
+      "actual_version": "6.2.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "logfire-sdk",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/Markdown-3.7.dist-info",
+      "actual_version": "3.7",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "markdown",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/markdown_it_py-4.3.0.dist-info",
+      "actual_version": "4.3.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "markdown-it-py",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/matplotlib_inline-0.1.7.dist-info",
+      "actual_version": "0.1.7",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "matplotlib-inline",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/mdurl-0.1.2.dist-info",
+      "actual_version": "0.1.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "mdurl",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/menuinst-2.0.2.dist-info",
+      "actual_version": "2.0.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "menuinst",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/mistune-3.0.2.dist-info",
+      "actual_version": "3.0.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "mistune",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/modelscope-1.40.3.dist-info",
+      "actual_version": "1.40.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "modelscope",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/modelscope_hub-0.7.3.dist-info",
+      "actual_version": "0.7.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "modelscope-hub",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/more_itertools-11.2.1.dist-info",
+      "actual_version": "11.2.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "more-itertools",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/mp_api-0.47.2.dist-info",
+      "actual_version": "0.47.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "mp-api",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/mp_pyrho-0.5.2.dist-info",
+      "actual_version": "0.5.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "mp-pyrho",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nbclient-0.10.0.dist-info",
+      "actual_version": "0.10.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "nbclient",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nbconvert-7.16.4.dist-info",
+      "actual_version": "7.16.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "nbconvert",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nbformat-5.10.4.dist-info",
+      "actual_version": "5.10.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "nbformat",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nest_asyncio-1.6.0.dist-info",
+      "actual_version": "1.6.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "nest-asyncio",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/ninja-1.13.2.dist-info",
+      "actual_version": "1.13.2",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "ninja",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/notebook_shim-0.2.4.dist-info",
+      "actual_version": "0.2.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "notebook-shim",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/omegaconf-2.3.1.dist-info",
+      "actual_version": "2.3.1",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "omegaconf",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/openai-3.66.0.dist-info",
+      "actual_version": "3.66.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "openai",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_exporter_http_transport-0.66b3.dist-info",
+      "actual_version": "0.66b3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-exporter-http-transport",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_exporter_otlp_common-0.66b3.dist-info",
+      "actual_version": "0.66b3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-exporter-otlp-common",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_exporter_otlp_proto_common-1.45.3.dist-info",
+      "actual_version": "1.45.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-exporter-otlp-proto-common",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_exporter_otlp_proto_http-1.45.3.dist-info",
+      "actual_version": "1.45.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-exporter-otlp-proto-http",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_instrumentation-0.66b3.dist-info",
+      "actual_version": "0.66b3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-instrumentation",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_instrumentation_httpx-0.66b3.dist-info",
+      "actual_version": "0.66b3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-instrumentation-httpx",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_proto-1.45.3.dist-info",
+      "actual_version": "1.45.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-proto",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_sdk-1.45.3.dist-info",
+      "actual_version": "1.45.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-sdk",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_semantic_conventions-0.66b3.dist-info",
+      "actual_version": "0.66b3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-semantic-conventions",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_util_http-0.66b3.dist-info",
+      "actual_version": "0.66b3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "opentelemetry-util-http",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/overrides-7.7.0.dist-info",
+      "actual_version": "7.7.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "overrides",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pandocfilters-1.5.1.dist-info",
+      "actual_version": "1.5.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pandocfilters",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/parso-0.8.4.dist-info",
+      "actual_version": "0.8.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "parso",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/peft-0.22.0.dist-info",
+      "actual_version": "0.22.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "peft",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pexpect-4.9.0.dist-info",
+      "actual_version": "4.9.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pexpect",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pluggy-1.7.0.dist-info",
+      "actual_version": "1.7.0",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pluggy",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/portalocker-4.4.2.dist-info",
+      "actual_version": "4.4.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "portalocker",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/prometheus_client-0.21.0.dist-info",
+      "actual_version": "0.21.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "prometheus-client",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/prompt_toolkit-3.0.48.dist-info",
+      "actual_version": "3.0.48",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "prompt-toolkit",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/ptyprocess-0.7.0.dist-info",
+      "actual_version": "0.7.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "ptyprocess",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pubchempy-1.0.5.dist-info",
+      "actual_version": "1.0.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pubchempy",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pure_eval-0.2.3.dist-info",
+      "actual_version": "0.2.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pure-eval",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/py_key_value_aio-0.5.0.dist-info",
+      "actual_version": "0.5.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "py-key-value-aio",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/py_spy-0.4.4.dist-info",
+      "actual_version": "0.4.4",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "py-spy",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pyasn1-0.6.5.dist-info",
+      "actual_version": "0.6.5",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pyasn1",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pyasn1_modules-0.4.2.dist-info",
+      "actual_version": "0.4.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pyasn1-modules",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pybtex-0.26.1.dist-info",
+      "actual_version": "0.26.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pybtex",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pycosat-0.6.6.dist-info",
+      "actual_version": "0.6.6",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pycosat",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_ai-2.80.0.dist-info",
+      "actual_version": "2.80.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pydantic-ai",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_ai_slim-2.80.0.dist-info",
+      "actual_version": "2.80.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pydantic-ai-slim",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_evals-2.80.0.dist-info",
+      "actual_version": "2.80.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pydantic-evals",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_graph-2.80.0.dist-info",
+      "actual_version": "2.80.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pydantic-graph",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_settings-2.16.4.dist-info",
+      "actual_version": "2.16.4",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pydantic-settings",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pygments-2.18.0.dist-info",
+      "actual_version": "2.18.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pygments",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pymatgen_analysis_defects-2026.10.24.dist-info",
+      "actual_version": "2026.10.24",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pymatgen-analysis-defects",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pymatgen_io_validation-0.1.4.dist-info",
+      "actual_version": "0.1.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pymatgen-io-validation",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pyperclip-1.11.0.dist-info",
+      "actual_version": "1.11.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pyperclip",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pyproject_hooks-1.3.3.dist-info",
+      "actual_version": "1.3.3",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pyproject-hooks",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/PySocks-1.7.1.dist-info",
+      "actual_version": "1.7.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pysocks",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pytest-9.2.0.dist-info",
+      "actual_version": "9.2.0",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "pytest",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/python_dotenv-1.2.4.dist-info",
+      "actual_version": "1.2.4",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "python-dotenv",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/python_json_logger-2.0.7.dist-info",
+      "actual_version": "2.0.7",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "python-json-logger",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pyzmq-26.2.0.dist-info",
+      "actual_version": "26.2.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "pyzmq",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/rfc3339_validator-0.1.4.dist-info",
+      "actual_version": "0.1.4",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "rfc3339-validator",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/rfc3986_validator-0.1.1.dist-info",
+      "actual_version": "0.1.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "rfc3986-validator",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/rich-15.0.0.dist-info",
+      "actual_version": "15.0.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "rich",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/s3transfer-0.19.5.dist-info",
+      "actual_version": "0.19.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "s3transfer",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/SAM_2-1.0.dist-info",
+      "actual_version": "1.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "sam-2",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/Send2Trash-1.8.3.dist-info",
+      "actual_version": "1.8.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "send2trash",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/sentencepiece-0.2.3.dist-info",
+      "actual_version": "0.2.3",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "sentencepiece",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/sniffio-1.3.1.dist-info",
+      "actual_version": "1.3.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "sniffio",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/soupsieve-2.6.dist-info",
+      "actual_version": "2.6",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "soupsieve",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/stack_data-0.6.3.dist-info",
+      "actual_version": "0.6.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "stack-data",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/supervisor-4.2.5.dist-info",
+      "actual_version": "4.2.5",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "supervisor",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/tenacity-9.1.4.dist-info",
+      "actual_version": "9.1.4",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "tenacity",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/tensorboard-2.18.0.dist-info",
+      "actual_version": "2.18.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "tensorboard",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/tensorboard_data_server-0.7.2.dist-info",
+      "actual_version": "0.7.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "tensorboard-data-server",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/terminado-0.18.1.dist-info",
+      "actual_version": "0.18.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "terminado",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/tiktoken-0.14.0.dist-info",
+      "actual_version": "0.14.0",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "tiktoken",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/tinycss2-1.4.0.dist-info",
+      "actual_version": "1.4.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "tinycss2",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/tornado-6.4.2.dist-info",
+      "actual_version": "6.4.2",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "tornado",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/traitlets-5.14.3.dist-info",
+      "actual_version": "5.14.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "traitlets",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/typeguard-4.7.0.dist-info",
+      "actual_version": "4.7.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "typeguard",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/types_python_dateutil-2.9.0.20241003.dist-info",
+      "actual_version": "2.9.0.20241003",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "types-python-dateutil",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/uri_template-1.3.0.dist-info",
+      "actual_version": "1.3.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "uri-template",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/uv-0.13.13.dist-info",
+      "actual_version": "0.13.13",
+      "category": "expected_tooling",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "uv",
+      "recommendation": "属于安装工具链，单独记录，不纳入运行时锁文件差异结论。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/wcwidth-0.2.13.dist-info",
+      "actual_version": "0.2.13",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "wcwidth",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/webcolors-24.11.1.dist-info",
+      "actual_version": "24.11.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "webcolors",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/webencodings-0.5.1.dist-info",
+      "actual_version": "0.5.1",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "webencodings",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/websocket_client-1.8.0.dist-info",
+      "actual_version": "1.8.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "websocket-client",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/websockets-17.4.dist-info",
+      "actual_version": "17.4",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "websockets",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/werkzeug-3.1.3.dist-info",
+      "actual_version": "3.1.3",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "werkzeug",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/widgetsnbextension-4.0.13.dist-info",
+      "actual_version": "4.0.13",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "widgetsnbextension",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/wrapt-2.5.2.dist-info",
+      "actual_version": "2.5.2",
+      "category": "unexpected_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "environment",
+      "package": "wrapt",
+      "recommendation": "位于当前虚拟环境但不在锁文件中；受控重建时应移除或明确分类。"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/zstandard-0.25.0-py3.12.egg-info",
+      "actual_version": "0.25.0",
+      "category": "external_environment_extra",
+      "counts_toward_project_lock_closure": false,
+      "origin_scope": "system_or_external",
+      "package": "zstandard",
+      "recommendation": "位于共享系统环境且不在锁文件中，只作环境背景记录，不计入项目锁文件闭包。"
+    }
+  ],
+  "lock_file": {
+    "hash_count": 153,
+    "package_count": 139,
+    "path": "deploy/requirements-agent-cu124.lock.txt",
+    "sha256": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9"
+  },
+  "lock_package_comparison": [
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/accelerate-1.10.1.dist-info",
+      "actual_version": "1.10.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.10.1",
+      "origin_scope": "environment",
+      "package": "accelerate",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/annotated_types-0.8.0.dist-info",
+      "actual_version": "0.8.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.8.0",
+      "origin_scope": "environment",
+      "package": "annotated-types",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info",
+      "actual_version": "4.16.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.16.0",
+      "origin_scope": "environment",
+      "package": "anyio",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/ase-3.30.0.dist-info",
+      "actual_version": "3.30.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.30.0",
+      "origin_scope": "system_or_external",
+      "package": "ase",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/attrs-24.2.0.dist-info",
+      "actual_version": "24.2.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "24.2.0",
+      "origin_scope": "system_or_external",
+      "package": "attrs",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/av-19.0.2.dist-info",
+      "actual_version": "19.0.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "19.0.2",
+      "origin_scope": "environment",
+      "package": "av",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/bibtexparser-2.1.0.dist-info",
+      "actual_version": "2.1.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.1.0",
+      "origin_scope": "system_or_external",
+      "package": "bibtexparser",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/certifi-2026.11.20.dist-info",
+      "actual_version": "2026.11.20",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2026.11.20",
+      "origin_scope": "system_or_external",
+      "package": "certifi",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cffi-2.1.1.dist-info",
+      "actual_version": "2.1.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.1.1",
+      "origin_scope": "environment",
+      "package": "cffi",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/charset_normalizer-2.0.4.dist-info",
+      "actual_version": "2.0.4",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.0.4",
+      "origin_scope": "system_or_external",
+      "package": "charset-normalizer",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/click-8.5.1.dist-info",
+      "actual_version": "8.5.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "8.5.1",
+      "origin_scope": "system_or_external",
+      "package": "click",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/cloudpickle-3.1.3.dist-info",
+      "actual_version": "3.1.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.1.3",
+      "origin_scope": "system_or_external",
+      "package": "cloudpickle",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/contourpy-1.3.1.dist-info",
+      "actual_version": "1.3.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.3.1",
+      "origin_scope": "system_or_external",
+      "package": "contourpy",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/cryptography-51.0.1.dist-info",
+      "actual_version": "51.0.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "51.0.1",
+      "origin_scope": "environment",
+      "package": "cryptography",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/cycler-0.12.1.dist-info",
+      "actual_version": "0.12.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.12.1",
+      "origin_scope": "system_or_external",
+      "package": "cycler",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/dill-0.4.1.dist-info",
+      "actual_version": "0.4.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.4.1",
+      "origin_scope": "environment",
+      "package": "dill",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/et_xmlfile-2.0.0.dist-info",
+      "actual_version": "2.0.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.0.0",
+      "origin_scope": "environment",
+      "package": "et-xmlfile",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/fastapi-0.115.14.dist-info",
+      "actual_version": "0.115.14",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.115.14",
+      "origin_scope": "environment",
+      "package": "fastapi",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/filelock-3.16.1.dist-info",
+      "actual_version": "3.16.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.16.1",
+      "origin_scope": "system_or_external",
+      "package": "filelock",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/flatbuffers-25.12.19.dist-info",
+      "actual_version": "25.12.19",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "25.12.19",
+      "origin_scope": "environment",
+      "package": "flatbuffers",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/flexcache-0.3.dist-info",
+      "actual_version": "0.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.3",
+      "origin_scope": "environment",
+      "package": "flexcache",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/flexparser-0.4.dist-info",
+      "actual_version": "0.4",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.4",
+      "origin_scope": "environment",
+      "package": "flexparser",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/fonttools-4.55.0.dist-info",
+      "actual_version": "4.55.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.55.0",
+      "origin_scope": "system_or_external",
+      "package": "fonttools",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/fsspec-2024.10.0.dist-info",
+      "actual_version": "2024.10.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2024.10.0",
+      "origin_scope": "system_or_external",
+      "package": "fsspec",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/h11-0.16.0.dist-info",
+      "actual_version": "0.16.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.16.0",
+      "origin_scope": "system_or_external",
+      "package": "h11",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/hf_xet-1.8.2.dist-info",
+      "actual_version": "1.8.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.8.2",
+      "origin_scope": "system_or_external",
+      "package": "hf-xet",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/httpcore-1.0.9.dist-info",
+      "actual_version": "1.0.9",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.0.9",
+      "origin_scope": "system_or_external",
+      "package": "httpcore",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/httpcore2-2.18.1.dist-info",
+      "actual_version": "2.18.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.18.1",
+      "origin_scope": "system_or_external",
+      "package": "httpcore2",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/httpx-0.29.0.dist-info",
+      "actual_version": "0.29.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.29.0",
+      "origin_scope": "environment",
+      "package": "httpx",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/httpx2-2.18.1.dist-info",
+      "actual_version": "2.18.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.18.1",
+      "origin_scope": "system_or_external",
+      "package": "httpx2",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/huggingface_hub-0.36.2.dist-info",
+      "actual_version": "0.36.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.36.2",
+      "origin_scope": "environment",
+      "package": "huggingface-hub",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/idna-3.21.dist-info",
+      "actual_version": "3.21",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.21",
+      "origin_scope": "environment",
+      "package": "idna",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/imageio-2.38.2.dist-info",
+      "actual_version": "2.38.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.38.2",
+      "origin_scope": "environment",
+      "package": "imageio",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jinja2-3.1.4.dist-info",
+      "actual_version": "3.1.4",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.1.4",
+      "origin_scope": "system_or_external",
+      "package": "jinja2",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/joblib-1.6.0.dist-info",
+      "actual_version": "1.6.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.6.0",
+      "origin_scope": "system_or_external",
+      "package": "joblib",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jsonschema-4.23.0.dist-info",
+      "actual_version": "4.23.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.23.0",
+      "origin_scope": "system_or_external",
+      "package": "jsonschema",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/jsonschema_specifications-2024.10.1.dist-info",
+      "actual_version": "2024.10.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2024.10.1",
+      "origin_scope": "system_or_external",
+      "package": "jsonschema-specifications",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/kiwisolver-1.4.7.dist-info",
+      "actual_version": "1.4.7",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.4.7",
+      "origin_scope": "system_or_external",
+      "package": "kiwisolver",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/lazy_loader-0.6.dist-info",
+      "actual_version": "0.6",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.6",
+      "origin_scope": "environment",
+      "package": "lazy-loader",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/lxml-6.2.1.dist-info",
+      "actual_version": "6.2.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "6.2.1",
+      "origin_scope": "system_or_external",
+      "package": "lxml",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/MarkupSafe-3.0.2.dist-info",
+      "actual_version": "3.0.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.0.2",
+      "origin_scope": "system_or_external",
+      "package": "markupsafe",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/matplotlib-3.9.2.dist-info",
+      "actual_version": "3.9.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.9.2",
+      "origin_scope": "system_or_external",
+      "package": "matplotlib",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/mcp-2.3.0.dist-info",
+      "actual_version": "2.3.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.3.0",
+      "origin_scope": "system_or_external",
+      "package": "mcp",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/mcp_types-2.3.0.dist-info",
+      "actual_version": "2.3.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.3.0",
+      "origin_scope": "system_or_external",
+      "package": "mcp-types",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/monty-2026.10.21.dist-info",
+      "actual_version": "2026.10.21",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2026.10.21",
+      "origin_scope": "system_or_external",
+      "package": "monty",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/mpmath-1.3.0.dist-info",
+      "actual_version": "1.3.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.3.0",
+      "origin_scope": "system_or_external",
+      "package": "mpmath",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/multiprocess-0.70.19.dist-info",
+      "actual_version": "0.70.19",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.70.19",
+      "origin_scope": "environment",
+      "package": "multiprocess",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/narwhals-2.31.0.dist-info",
+      "actual_version": "2.31.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.31.0",
+      "origin_scope": "system_or_external",
+      "package": "narwhals",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/networkx-3.4.2.dist-info",
+      "actual_version": "3.4.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.4.2",
+      "origin_scope": "system_or_external",
+      "package": "networkx",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/numpy-2.1.3.dist-info",
+      "actual_version": "2.1.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.1.3",
+      "origin_scope": "system_or_external",
+      "package": "numpy",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cublas_cu12-12.4.5.8.dist-info",
+      "actual_version": "12.4.5.8",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.4.5.8",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cublas-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cuda_cupti_cu12-12.4.127.dist-info",
+      "actual_version": "12.4.127",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.4.127",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cuda-cupti-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cuda_nvrtc_cu12-12.4.127.dist-info",
+      "actual_version": "12.4.127",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.4.127",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cuda-nvrtc-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cuda_runtime_cu12-12.4.127.dist-info",
+      "actual_version": "12.4.127",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.4.127",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cuda-runtime-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cudnn_cu12-9.1.0.70.dist-info",
+      "actual_version": "9.1.0.70",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "9.1.0.70",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cudnn-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cufft_cu12-11.2.1.3.dist-info",
+      "actual_version": "11.2.1.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "11.2.1.3",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cufft-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_curand_cu12-10.3.5.147.dist-info",
+      "actual_version": "10.3.5.147",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "10.3.5.147",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-curand-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cusolver_cu12-11.6.1.9.dist-info",
+      "actual_version": "11.6.1.9",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "11.6.1.9",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cusolver-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_cusparse_cu12-12.3.1.170.dist-info",
+      "actual_version": "12.3.1.170",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.3.1.170",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-cusparse-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/nvidia_ml_py-13.615.71.dist-info",
+      "actual_version": "13.615.71",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "13.615.71",
+      "origin_scope": "environment",
+      "package": "nvidia-ml-py",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_nccl_cu12-2.21.5.dist-info",
+      "actual_version": "2.21.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.21.5",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-nccl-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_nvjitlink_cu12-12.4.127.dist-info",
+      "actual_version": "12.4.127",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.4.127",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-nvjitlink-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/nvidia_nvtx_cu12-12.4.127.dist-info",
+      "actual_version": "12.4.127",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "12.4.127",
+      "origin_scope": "system_or_external",
+      "package": "nvidia-nvtx-cu12",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/onnxruntime-1.32.0.dist-info",
+      "actual_version": "1.32.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.32.0",
+      "origin_scope": "environment",
+      "package": "onnxruntime",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opencv_python-5.1.0.95.dist-info",
+      "actual_version": "5.1.0.95",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "5.1.0.95",
+      "origin_scope": "environment",
+      "package": "opencv-python",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/opencv_python_headless-5.1.0.95.dist-info",
+      "actual_version": "5.1.0.95",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "5.1.0.95",
+      "origin_scope": "system_or_external",
+      "package": "opencv-python-headless",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/openpyxl-3.1.5.dist-info",
+      "actual_version": "3.1.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.1.5",
+      "origin_scope": "environment",
+      "package": "openpyxl",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/opentelemetry_api-1.45.3.dist-info",
+      "actual_version": "1.45.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.45.3",
+      "origin_scope": "environment",
+      "package": "opentelemetry-api",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/orjson-3.13.0.dist-info",
+      "actual_version": "3.13.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.13.0",
+      "origin_scope": "system_or_external",
+      "package": "orjson",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/packaging-26.4.dist-info",
+      "actual_version": "26.4",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "26.4",
+      "origin_scope": "environment",
+      "package": "packaging",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/palettable-3.3.3.dist-info",
+      "actual_version": "3.3.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.3.3",
+      "origin_scope": "system_or_external",
+      "package": "palettable",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pandarallel-1.6.5.dist-info",
+      "actual_version": "1.6.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.6.5",
+      "origin_scope": "environment",
+      "package": "pandarallel",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pandas-3.1.2.dist-info",
+      "actual_version": "3.1.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.1.2",
+      "origin_scope": "system_or_external",
+      "package": "pandas",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pathos-0.3.5.dist-info",
+      "actual_version": "0.3.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.3.5",
+      "origin_scope": "environment",
+      "package": "pathos",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pillow-11.0.0.dist-info",
+      "actual_version": "11.0.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "11.0.0",
+      "origin_scope": "system_or_external",
+      "package": "pillow",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pint-0.26.2.dist-info",
+      "actual_version": "0.26.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.26.2",
+      "origin_scope": "environment",
+      "package": "pint",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pip-26.3.dist-info",
+      "actual_version": "26.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "26.3",
+      "origin_scope": "environment",
+      "package": "pip",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/platformdirs-4.14.10.dist-info",
+      "actual_version": "4.14.10",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.14.10",
+      "origin_scope": "environment",
+      "package": "platformdirs",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/plotly-7.2.0.dist-info",
+      "actual_version": "7.2.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "7.2.0",
+      "origin_scope": "system_or_external",
+      "package": "plotly",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/polars-2.2.0.dist-info",
+      "actual_version": "2.2.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.2.0",
+      "origin_scope": "environment",
+      "package": "polars",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/polars_runtime_32-2.2.0.dist-info",
+      "actual_version": "2.2.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.2.0",
+      "origin_scope": "environment",
+      "package": "polars-runtime-32",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pox-0.3.7.dist-info",
+      "actual_version": "0.3.7",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.3.7",
+      "origin_scope": "environment",
+      "package": "pox",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/ppft-1.7.8.dist-info",
+      "actual_version": "1.7.8",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.7.8",
+      "origin_scope": "environment",
+      "package": "ppft",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/protobuf-7.37.0.dist-info",
+      "actual_version": "7.37.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "7.37.0",
+      "origin_scope": "environment",
+      "package": "protobuf",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/psutil-6.1.0.dist-info",
+      "actual_version": "6.1.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "6.1.0",
+      "origin_scope": "system_or_external",
+      "package": "psutil",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pyarrow-27.0.0.dist-info",
+      "actual_version": "27.0.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "27.0.0",
+      "origin_scope": "system_or_external",
+      "package": "pyarrow",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pycparser-2.21.dist-info",
+      "actual_version": "2.21",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.21",
+      "origin_scope": "system_or_external",
+      "package": "pycparser",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic-2.14.4.dist-info",
+      "actual_version": "2.14.4",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.14.4",
+      "origin_scope": "environment",
+      "package": "pydantic",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pydantic_core-2.50.5.dist-info",
+      "actual_version": "2.50.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.50.5",
+      "origin_scope": "environment",
+      "package": "pydantic-core",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pyjwt-2.15.1.dist-info",
+      "actual_version": "2.15.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.15.1",
+      "origin_scope": "system_or_external",
+      "package": "pyjwt",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pylatexenc-2.11.dist-info",
+      "actual_version": "2.11",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.11",
+      "origin_scope": "system_or_external",
+      "package": "pylatexenc",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pymatgen-2026.10.24.dist-info",
+      "actual_version": "2026.10.24",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2026.10.24",
+      "origin_scope": "system_or_external",
+      "package": "pymatgen",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pymatgen_core-2026.12.3.dist-info",
+      "actual_version": "2026.12.3",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2026.12.3",
+      "origin_scope": "system_or_external",
+      "package": "pymatgen-core",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pymupdf-2.2.dist-info",
+      "actual_version": "2.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.2",
+      "origin_scope": "environment",
+      "package": "pymupdf",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pymupdf_layout-2.2.dist-info",
+      "actual_version": "2.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.2",
+      "origin_scope": "environment",
+      "package": "pymupdf-layout",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/pymupdf4llm-2.2.dist-info",
+      "actual_version": "2.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.2",
+      "origin_scope": "environment",
+      "package": "pymupdf4llm",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pyparsing-3.2.0.dist-info",
+      "actual_version": "3.2.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.2.0",
+      "origin_scope": "system_or_external",
+      "package": "pyparsing",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/pypdf-7.3.1.dist-info",
+      "actual_version": "7.3.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "7.3.1",
+      "origin_scope": "system_or_external",
+      "package": "pypdf",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/python_dateutil-2.9.0.post0.dist-info",
+      "actual_version": "2.9.0.post0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.9.0.post0",
+      "origin_scope": "system_or_external",
+      "package": "python-dateutil",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/python_multipart-0.0.34.dist-info",
+      "actual_version": "0.0.34",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.0.34",
+      "origin_scope": "system_or_external",
+      "package": "python-multipart",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/PyYAML-6.0.2.dist-info",
+      "actual_version": "6.0.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "6.0.2",
+      "origin_scope": "system_or_external",
+      "package": "pyyaml",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/qwen_vl_utils-0.0.14.dist-info",
+      "actual_version": "0.0.14",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.0.14",
+      "origin_scope": "environment",
+      "package": "qwen-vl-utils",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/referencing-0.35.1.dist-info",
+      "actual_version": "0.35.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.35.1",
+      "origin_scope": "system_or_external",
+      "package": "referencing",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/regex-2026.12.8.dist-info",
+      "actual_version": "2026.12.8",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2026.12.8",
+      "origin_scope": "environment",
+      "package": "regex",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/requests-2.34.2.dist-info",
+      "actual_version": "2.34.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.34.2",
+      "origin_scope": "system_or_external",
+      "package": "requests",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/rpds_py-0.21.0.dist-info",
+      "actual_version": "0.21.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.21.0",
+      "origin_scope": "system_or_external",
+      "package": "rpds-py",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/ruamel.yaml-0.17.21.dist-info",
+      "actual_version": "0.17.21",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.17.21",
+      "origin_scope": "system_or_external",
+      "package": "ruamel-yaml",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/safetensors-0.8.0.dist-info",
+      "actual_version": "0.8.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.8.0",
+      "origin_scope": "environment",
+      "package": "safetensors",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/scikit_image-0.26.0.dist-info",
+      "actual_version": "0.26.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.26.0",
+      "origin_scope": "environment",
+      "package": "scikit-image",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/scikit_learn-1.9.1.dist-info",
+      "actual_version": "1.9.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.9.1",
+      "origin_scope": "system_or_external",
+      "package": "scikit-learn",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/scipy-1.18.1.dist-info",
+      "actual_version": "1.18.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.18.1",
+      "origin_scope": "system_or_external",
+      "package": "scipy",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/segmentation_models_pytorch-0.6.0.dist-info",
+      "actual_version": "0.6.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.6.0",
+      "origin_scope": "environment",
+      "package": "segmentation-models-pytorch",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/setuptools-69.5.1-py3.12.egg-info",
+      "actual_version": "69.5.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "69.5.1",
+      "origin_scope": "system_or_external",
+      "package": "setuptools",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/six-1.16.0.dist-info",
+      "actual_version": "1.16.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.16.0",
+      "origin_scope": "system_or_external",
+      "package": "six",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/smact-4.0.2.dist-info",
+      "actual_version": "4.0.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.0.2",
+      "origin_scope": "environment",
+      "package": "smact",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/spglib-2.8.0.dist-info",
+      "actual_version": "2.8.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.8.0",
+      "origin_scope": "system_or_external",
+      "package": "spglib",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+      "actual_version": "3.7.1",
+      "affects_runtime_closure": true,
+      "category": "version_mismatch",
+      "expected_version": "3.0.2",
+      "origin_scope": "system_or_external",
+      "package": "sse-starlette",
+      "status": "version_mismatch"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette-0.46.2.dist-info",
+      "actual_version": "0.46.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.46.2",
+      "origin_scope": "environment",
+      "package": "starlette",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/sympy-1.13.1.dist-info",
+      "actual_version": "1.13.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.13.1",
+      "origin_scope": "system_or_external",
+      "package": "sympy",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/tabulate-0.10.0.dist-info",
+      "actual_version": "0.10.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.10.0",
+      "origin_scope": "system_or_external",
+      "package": "tabulate",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/threadpoolctl-3.8.0.dist-info",
+      "actual_version": "3.8.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.8.0",
+      "origin_scope": "system_or_external",
+      "package": "threadpoolctl",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/tifffile-2026.11.26.dist-info",
+      "actual_version": "2026.11.26",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2026.11.26",
+      "origin_scope": "environment",
+      "package": "tifffile",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/timm-1.0.32.dist-info",
+      "actual_version": "1.0.32",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "1.0.32",
+      "origin_scope": "environment",
+      "package": "timm",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/tokenizers-0.22.2.dist-info",
+      "actual_version": "0.22.2",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.22.2",
+      "origin_scope": "environment",
+      "package": "tokenizers",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/torch-2.5.1+cu124.dist-info",
+      "actual_version": "2.5.1+cu124",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.5.1+cu124",
+      "origin_scope": "system_or_external",
+      "package": "torch",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/torchvision-0.20.1+cu124.dist-info",
+      "actual_version": "0.20.1+cu124",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.20.1+cu124",
+      "origin_scope": "system_or_external",
+      "package": "torchvision",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/tqdm-4.70.1.dist-info",
+      "actual_version": "4.70.1",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.70.1",
+      "origin_scope": "system_or_external",
+      "package": "tqdm",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/transformers-4.57.6.dist-info",
+      "actual_version": "4.57.6",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.57.6",
+      "origin_scope": "environment",
+      "package": "transformers",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/triton-3.1.0.dist-info",
+      "actual_version": "3.1.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.1.0",
+      "origin_scope": "system_or_external",
+      "package": "triton",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/truststore-0.10.5.dist-info",
+      "actual_version": "0.10.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.10.5",
+      "origin_scope": "system_or_external",
+      "package": "truststore",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info",
+      "actual_version": "4.16.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "4.16.0",
+      "origin_scope": "environment",
+      "package": "typing-extensions",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/typing_inspection-0.4.5.dist-info",
+      "actual_version": "0.4.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.4.5",
+      "origin_scope": "environment",
+      "package": "typing-inspection",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/ultralytics-8.4.231.dist-info",
+      "actual_version": "8.4.231",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "8.4.231",
+      "origin_scope": "environment",
+      "package": "ultralytics",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/ultralytics_platform-0.1.145.dist-info",
+      "actual_version": "0.1.145",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.1.145",
+      "origin_scope": "environment",
+      "package": "ultralytics-platform",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/ultralytics_thop-2.2.5.dist-info",
+      "actual_version": "2.2.5",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.2.5",
+      "origin_scope": "environment",
+      "package": "ultralytics-thop",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/uncertainties-3.2.4.dist-info",
+      "actual_version": "3.2.4",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "3.2.4",
+      "origin_scope": "system_or_external",
+      "package": "uncertainties",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/urllib3-2.1.0.dist-info",
+      "actual_version": "2.1.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "2.1.0",
+      "origin_scope": "system_or_external",
+      "package": "urllib3",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/uvicorn-0.56.0.dist-info",
+      "actual_version": "0.56.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.56.0",
+      "origin_scope": "system_or_external",
+      "package": "uvicorn",
+      "status": "matched"
+    },
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/wheel-0.43.0.dist-info",
+      "actual_version": "0.43.0",
+      "affects_runtime_closure": false,
+      "category": "matched",
+      "expected_version": "0.43.0",
+      "origin_scope": "system_or_external",
+      "package": "wheel",
+      "status": "matched"
+    }
+  ],
+  "lock_packages_provided_by_environment": [
+    "accelerate",
+    "annotated-types",
+    "anyio",
+    "av",
+    "cffi",
+    "cryptography",
+    "dill",
+    "et-xmlfile",
+    "fastapi",
+    "flatbuffers",
+    "flexcache",
+    "flexparser",
+    "httpx",
+    "huggingface-hub",
+    "idna",
+    "imageio",
+    "lazy-loader",
+    "multiprocess",
+    "nvidia-ml-py",
+    "onnxruntime",
+    "opencv-python",
+    "openpyxl",
+    "opentelemetry-api",
+    "packaging",
+    "pandarallel",
+    "pathos",
+    "pint",
+    "pip",
+    "platformdirs",
+    "polars",
+    "polars-runtime-32",
+    "pox",
+    "ppft",
+    "protobuf",
+    "pydantic",
+    "pydantic-core",
+    "pymupdf",
+    "pymupdf-layout",
+    "pymupdf4llm",
+    "qwen-vl-utils",
+    "regex",
+    "safetensors",
+    "scikit-image",
+    "segmentation-models-pytorch",
+    "smact",
+    "starlette",
+    "tifffile",
+    "timm",
+    "tokenizers",
+    "transformers",
+    "typing-extensions",
+    "typing-inspection",
+    "ultralytics",
+    "ultralytics-platform",
+    "ultralytics-thop"
+  ],
+  "lock_packages_provided_by_system_or_external": [
+    "ase",
+    "attrs",
+    "bibtexparser",
+    "certifi",
+    "charset-normalizer",
+    "click",
+    "cloudpickle",
+    "contourpy",
+    "cycler",
+    "filelock",
+    "fonttools",
+    "fsspec",
+    "h11",
+    "hf-xet",
+    "httpcore",
+    "httpcore2",
+    "httpx2",
+    "jinja2",
+    "joblib",
+    "jsonschema",
+    "jsonschema-specifications",
+    "kiwisolver",
+    "lxml",
+    "markupsafe",
+    "matplotlib",
+    "mcp",
+    "mcp-types",
+    "monty",
+    "mpmath",
+    "narwhals",
+    "networkx",
+    "numpy",
+    "nvidia-cublas-cu12",
+    "nvidia-cuda-cupti-cu12",
+    "nvidia-cuda-nvrtc-cu12",
+    "nvidia-cuda-runtime-cu12",
+    "nvidia-cudnn-cu12",
+    "nvidia-cufft-cu12",
+    "nvidia-curand-cu12",
+    "nvidia-cusolver-cu12",
+    "nvidia-cusparse-cu12",
+    "nvidia-nccl-cu12",
+    "nvidia-nvjitlink-cu12",
+    "nvidia-nvtx-cu12",
+    "opencv-python-headless",
+    "orjson",
+    "palettable",
+    "pandas",
+    "pillow",
+    "plotly",
+    "psutil",
+    "pyarrow",
+    "pycparser",
+    "pyjwt",
+    "pylatexenc",
+    "pymatgen",
+    "pymatgen-core",
+    "pyparsing",
+    "pypdf",
+    "python-dateutil",
+    "python-multipart",
+    "pyyaml",
+    "referencing",
+    "requests",
+    "rpds-py",
+    "ruamel-yaml",
+    "scikit-learn",
+    "scipy",
+    "setuptools",
+    "six",
+    "spglib",
+    "sse-starlette",
+    "sympy",
+    "tabulate",
+    "threadpoolctl",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "triton",
+    "truststore",
+    "uncertainties",
+    "urllib3",
+    "uvicorn",
+    "wheel"
+  ],
+  "missing_lock_packages": [],
+  "runtime_differences": [
+    {
+      "actual_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette-3.7.1.dist-info",
+      "actual_version": "3.7.1",
+      "affects_runtime_closure": true,
+      "category": "version_mismatch",
+      "dependency_role": "transitive",
+      "expected_version": "3.0.2",
+      "impact": "sse-starlette 3.7.1 要求 starlette>=0.49.1，但当前生效版本为 0.46.2；这会使依赖声明不满足并触发 pip check 失败。",
+      "module_imported": true,
+      "module_path": "/root/miniconda3/lib/python3.12/site-packages/sse_starlette/__init__.py",
+      "origin_scope": "system_or_external",
+      "package": "sse-starlette",
+      "recommendation": "在受授权的隔离环境中按锁文件安装精确版本；验证通过前不得宣称运行时闭包已对齐。",
+      "required_by": [
+        "mcp"
+      ],
+      "status": "version_mismatch"
+    }
+  ],
+  "schema_version": "mat-ai/stage20-wp6.6.1-dependency-diff/v1",
+  "summary": {
+    "duplicate_distribution_count": 25,
+    "exact_runtime_snapshot_matches_lock": false,
+    "external_environment_extra_count": 111,
+    "extra_package_count": 187,
+    "extra_packages_by_origin": {
+      "environment": 76,
+      "system_or_external": 111
+    },
+    "lock_package_count": 139,
+    "lock_packages_provided_by_environment": 55,
+    "lock_packages_provided_by_system_or_external": 84,
+    "matched_lock_package_count": 138,
+    "missing_lock_package_count": 0,
+    "runtime_affecting_difference_count": 1,
+    "runtime_closure_matches_lock": false,
+    "system_environment_extras_counted_in_project_closure": false,
+    "unexpected_environment_extra_count": 67,
+    "version_mismatch_count": 1,
+    "visible_active_package_count": 326
+  }
+}

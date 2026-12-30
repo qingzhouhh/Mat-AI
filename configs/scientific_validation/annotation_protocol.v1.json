@@ -1,0 +1,155 @@
+{
+  "schema_version": "mat-ai/wp9-annotation-protocol/v1",
+  "protocol_version": "1.0.0",
+  "ground_truth_origin": "human_manual",
+  "annotation_statuses": [
+    "accepted",
+    "rejected",
+    "request_changes",
+    "abstain",
+    "needs_review"
+  ],
+  "required_record_fields": [
+    "annotation_id",
+    "sample_id",
+    "paper_group_id",
+    "source_image_sha256",
+    "annotation_version",
+    "label_origin",
+    "status",
+    "annotator_id",
+    "annotated_at",
+    "objects",
+    "provenance"
+  ],
+  "objects": {
+    "figure": [
+      "figure_id",
+      "bbox_pixels",
+      "caption_text",
+      "page_index",
+      "abstain_reason"
+    ],
+    "panel": [
+      "panel_id",
+      "bbox_pixels",
+      "plot_box_pixels",
+      "chart_type",
+      "readable",
+      "abstain_reason"
+    ],
+    "curve_count": [
+      "count",
+      "count_status",
+      "visible_but_unreadable_count",
+      "abstain_reason"
+    ],
+    "curve_instance": [
+      "curve_id",
+      "source_label",
+      "mask_polygon_or_rle",
+      "pixel_bbox",
+      "occluded_segments",
+      "annotation_confidence"
+    ],
+    "curve_trajectory": [
+      "curve_id",
+      "ordered_centerline_points",
+      "break_flags",
+      "crossing_relationships"
+    ],
+    "legend_binding": [
+      "curve_id",
+      "legend_entry_id",
+      "binding_basis",
+      "binding_status"
+    ],
+    "axis_type": [
+      "axis_id",
+      "name",
+      "scale",
+      "orientation",
+      "unit"
+    ],
+    "tick": [
+      "axis_id",
+      "pixel_position",
+      "ocr_text",
+      "numeric_value",
+      "tick_status"
+    ],
+    "coordinate_calibration": [
+      "axis_id",
+      "mapping_coefficients_or_points",
+      "residual_pixels",
+      "calibration_status"
+    ],
+    "numeric_recovery": [
+      "curve_id",
+      "ordered_x_values",
+      "ordered_y_values",
+      "x_unit",
+      "y_unit",
+      "coordinate_space",
+      "missing_point_flags"
+    ]
+  },
+  "independence": {
+    "minimum_annotators_for_accepted_record": 2,
+    "annotators_must_label_without_seeing_each_other": true,
+    "third_party_arbitration_required_for_disagreement": true,
+    "labeler_and_reviewer_may_not_be_the_same_person_for_holdout": true,
+    "abstention_is_allowed_and_must_be_preserved": true
+  },
+  "arbitration": {
+    "required_when": [
+      "curve_count_differs",
+      "curve_identity_or_crossing_topology_differs",
+      "axis_type_scale_or_calibration_differs",
+      "panel_readability_differs",
+      "numeric_recovery_differs_beyond_approved_tolerance",
+      "either_annotator_requests_changes"
+    ],
+    "final_statuses": [
+      "accepted",
+      "rejected",
+      "abstain",
+      "needs_review"
+    ],
+    "original_annotations_must_be_retained": true
+  },
+  "provenance": {
+    "required_chain": [
+      "doi_or_paper_id",
+      "paper_pdf_sha256",
+      "page_index",
+      "figure_id",
+      "panel_id",
+      "panel_image_sha256"
+    ],
+    "required_rights_fields": [
+      "license_or_permission_statement",
+      "permission_scope",
+      "evidence_id",
+      "approved_by",
+      "approved_at",
+      "allowed_use"
+    ],
+    "require_per_record_image_rights": true
+  },
+  "quality_controls": {
+    "double_entry_required": true,
+    "immutable_revision_history_required": true,
+    "holdout_labels_sealed_after_lock": true,
+    "cannot_promote_pseudo_label_to_human_truth": true,
+    "cannot_use_starrydata2_numeric_curve_as_image_truth": true,
+    "cannot_overwrite_locked_annotation": true
+  },
+  "forbidden": [
+    "model_prediction_as_human_ground_truth",
+    "pseudo_label_as_human_ground_truth",
+    "single_annotator_accepted_as_holdout_truth",
+    "silent_correction_of_original_annotation",
+    "cross_split_paper_leakage"
+  ]
+}

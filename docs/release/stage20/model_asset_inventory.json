@@ -1,0 +1,2445 @@
+{
+  "assets": [
+    {
+      "asset_class": "public_upstream_model",
+      "bytes": 9001752960,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/Qwen3-14B-Q4_K_M.gguf",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/Qwen3-14B-Q4_K_M.gguf"
+          ]
+        }
+      ],
+      "computed_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "declared_bytes": 9001752960,
+      "declared_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "dependency_versions": {
+        "llama-server": "version: 1.1.1-dev (build 13150, commit 0bc838c75)"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {},
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "expected_digest_matches_current_asset_not_rehashed_in_report",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "historical_expected_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "inference_ok": true,
+        "operation": "llama_server_chat_completion",
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "max_tokens": "integer",
+        "messages": "OpenAI-style message array",
+        "temperature": "number",
+        "tools": "optional OpenAI-style tool definitions"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Pin the upstream revision and review the model card and license before public redistribution.",
+        "verified": false
+      },
+      "model_id": "chat-qwen3-14b-q4-k-m",
+      "model_registry": {
+        "download_kind": null,
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "chat",
+          "full_demo"
+        ],
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "model_type": "chat_language_model",
+      "model_version": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+      "output_schema": {
+        "content": "string",
+        "reasoning_content": "optional string",
+        "tool_calls": "optional array"
+      },
+      "release_blockers": [
+        "chat-qwen3-14b-q4-k-m:resolved_outside_project_root",
+        "chat-qwen3-14b-q4-k-m:license_review_required"
+      ],
+      "resolved_path": "models/Qwen3-14B-Q4_K_M.gguf",
+      "resolved_path_scope": "external",
+      "role": "Chat and planning LLM",
+      "runtime_configuration": {
+        "device_policy": "CUDA GPU when configured; CPU is possible with reduced throughput",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "live_values": {
+          "backend": "llama-server",
+          "context_size": 8192,
+          "gpu_layers": 26
+        },
+        "manifest_runtime": "llama-server OpenAI-compatible endpoint",
+        "runtime_adapter": "llama-server OpenAI-compatible chat endpoint"
+      },
+      "schema_sources": [
+        "agent/ollama.py",
+        "config.example.json",
+        "scripts/llama_server_manager.py"
+      ],
+      "source_revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+      "task_category": "language_and_planning",
+      "verification_status": "verified_content_digest",
+      "version_source": "upstream_revision",
+      "weight_paths": [
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ]
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "bytes": 9088459196,
+      "bytes_match": null,
+      "checked_paths": [
+        {
+          "declared_path": "models/Qwen3-VL-4B-Instruct",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "directory",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/Qwen3-VL-4B-Instruct"
+          ]
+        }
+      ],
+      "computed_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa",
+      "declared_bytes": null,
+      "declared_sha256": null,
+      "dependency_versions": {
+        "accelerate": "1.10.1",
+        "qwen-vl-utils": "0.0.14",
+        "safetensors": "0.8.0",
+        "torch": "2.5.1+cu124",
+        "transformers": "4.57.6"
+      },
+      "exists": true,
+      "fingerprint_file_count": 34,
+      "fingerprint_files": [
+        {
+          "bytes": 1,
+          "path": ".cache/huggingface/.gitignore",
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "bytes": 191,
+          "path": ".cache/huggingface/CACHEDIR.TAG",
+          "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/.gitattributes.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/.gitattributes.metadata",
+          "sha256": "c0e4b861252fb3df4dc245da082c42da14388fb5b1284ecf5f0a8076910f1d25"
+        },
+        {
+          "bytes": 9608,
+          "path": ".cache/huggingface/download/Dr_lZJDwE1cnGAQMwA77jJEQIk8=.046296a2a387efb43b0c997d5833c789604d168834f6e0d3064bf7bb13d002a6.2757c6c9.incomplete",
+          "sha256": "952f9c2bda8e9b47916ce710d0db7dd95fc640ef8e77073e25919402249395c9"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/README.md.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/README.md.metadata",
+          "sha256": "6eb172cf83906897d219d0acd989768d11cbec9729a07055d99d4cee0646280f"
+        },
+        {
+          "bytes": 201154119,
+          "path": ".cache/huggingface/download/aoe4E07IMh7reFyUkVoVk040mQk=.30a01a0556622645a3cce87b655bbbbbc1f170c196099f1b666c93202c3339a9.f0caf1f3.incomplete",
+          "sha256": "49226a825515661a117ba12bf586a9d7711cc95443136bbd0d9e8a77ed2dede0"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/chat_template.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 99,
+          "path": ".cache/huggingface/download/chat_template.json.metadata",
+          "sha256": "3ea623658f2364bb932d0ef14f134f7de3737178b5826e547e50fc1d94412401"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/config.json.metadata",
+          "sha256": "0c2c850582cc9df49fe139b40e0a94d0dda8c975823819e507dfa2886144d927"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/generation_config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/merges.txt.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/merges.txt.metadata",
+          "sha256": "47ee6b5aa2c22c373ade3e09dca038395d123cea7b45d5916a40b9a7aaf38a6e"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00001-of-00002.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00002-of-00002.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model.safetensors.index.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/model.safetensors.index.json.metadata",
+          "sha256": "62800ea4a8a9999ca1ae3105aa16cd5c555222bac9af8791f733bdf37260f6f0"
+        },
+        {
+          "bytes": 1942,
+          "path": ".cache/huggingface/trees/ebb281ec70b05090aa6165b016eac8ec08e71b17.json",
+          "sha256": "717c90b5defefa6bbff92278433b5395bcb0806713dbabcc5e78cefaebf9639c"
+        },
+        {
+          "bytes": 1519,
+          "path": ".gitattributes",
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+        },
+        {
+          "bytes": 7133,
+          "path": "README.md",
+          "sha256": "a884e5e78f7d6f7bfe237f909dbc41a126542e259dc79d8ab33cc8980580ff79"
+        },
+        {
+          "bytes": 5502,
+          "path": "chat_template.json",
+          "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4"
+        },
+        {
+          "bytes": 1505,
+          "path": "config.json",
+          "sha256": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d"
+        },
+        {
+          "bytes": 269,
+          "path": "generation_config.json",
+          "sha256": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44"
+        },
+        {
+          "bytes": 1671839,
+          "path": "merges.txt",
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "bytes": 4967229296,
+          "path": "model-00001-of-00002.safetensors",
+          "sha256": "30a01a0556622645a3cce87b655bbbbbc1f170c196099f1b666c93202c3339a9"
+        },
+        {
+          "bytes": 3908490048,
+          "path": "model-00002-of-00002.safetensors",
+          "sha256": "046296a2a387efb43b0c997d5833c789604d168834f6e0d3064bf7bb13d002a6"
+        },
+        {
+          "bytes": 64742,
+          "path": "model.safetensors.index.json",
+          "sha256": "58a7841d7bff2548dd91577d216274a83cf1b500bc6a534b809d6c1b1707cf2b"
+        },
+        {
+          "bytes": 390,
+          "path": "preprocessor_config.json",
+          "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+        },
+        {
+          "bytes": 7032403,
+          "path": "tokenizer.json",
+          "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
+        },
+        {
+          "bytes": 10868,
+          "path": "tokenizer_config.json",
+          "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+        },
+        {
+          "bytes": 385,
+          "path": "video_preprocessor_config.json",
+          "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+        },
+        {
+          "bytes": 2776833,
+          "path": "vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ],
+      "fingerprint_scope": "directory_tree_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {
+        "declared_vram_gib": 10.5,
+        "hardware_note": "Declared by mcp_servers/matcurvs_tool.py vision_vram_requirement_gib."
+      },
+      "hash_matches_declared": null,
+      "inference_evidence": {
+        "available": true,
+        "binding": "historical_path_evidence_only",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": "cpu",
+        "historical_expected_sha256": null,
+        "inference_ok": true,
+        "operation": null,
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "image": "RGB image or chart panel",
+        "prompt": "string"
+      },
+      "inventory_digest": null,
+      "is_directory": true,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "review_status": "declared_requires_upstream_revision_recheck",
+        "verification_note": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "verified": false
+      },
+      "model_id": "vision-qwen3-vl-4b",
+      "model_registry": {
+        "download_kind": null,
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo"
+        ],
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "model_type": "vision_language_model",
+      "model_version": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "output_schema": {
+        "candidate": "curve count, panel class or visual verification text when parsed",
+        "text": "string"
+      },
+      "release_blockers": [
+        "vision-qwen3-vl-4b:resolved_outside_project_root",
+        "vision-qwen3-vl-4b:manifest_directory_sha256_missing",
+        "vision-qwen3-vl-4b:license_review_required"
+      ],
+      "resolved_path": "models/Qwen3-VL-4B-Instruct",
+      "resolved_path_scope": "external",
+      "role": "Curve counting, panel classification, and visual verification",
+      "runtime_configuration": {
+        "device_policy": "CUDA when memory is available, explicit CPU fallback",
+        "hardware_requirements": {
+          "declared_vram_gib": 10.5,
+          "hardware_note": "Declared by mcp_servers/matcurvs_tool.py vision_vram_requirement_gib."
+        },
+        "live_config_available": true,
+        "live_values": {
+          "count_primary_model": "qwen2.5-vl-7b",
+          "count_verifier_model": "qwen3-vl-4b"
+        },
+        "manifest_runtime": "Transformers on a healthy accelerator with explicit CPU fallback",
+        "runtime_adapter": "Transformers auto-model with local files only"
+      },
+      "schema_sources": [
+        "mcp_servers/matcurvs_tool.py",
+        "matcurvs_patch/runtime/vision_runtime.py"
+      ],
+      "source_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "task_category": "panel_classification_curve_count_verification",
+      "verification_status": "verified_directory_content_fingerprint",
+      "version_source": "upstream_revision",
+      "weight_paths": [
+        "models/Qwen3-VL-4B-Instruct"
+      ]
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "bytes": 16595985489,
+      "bytes_match": null,
+      "checked_paths": [
+        {
+          "declared_path": "models/Qwen2.5-VL-7B-Instruct",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "directory",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/Qwen2.5-VL-7B-Instruct"
+          ]
+        }
+      ],
+      "computed_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b",
+      "declared_bytes": null,
+      "declared_sha256": null,
+      "dependency_versions": {
+        "accelerate": "1.10.1",
+        "qwen-vl-utils": "0.0.14",
+        "safetensors": "0.8.0",
+        "torch": "2.5.1+cu124",
+        "transformers": "4.57.6"
+      },
+      "exists": true,
+      "fingerprint_file_count": 42,
+      "fingerprint_files": [
+        {
+          "bytes": 1,
+          "path": ".cache/huggingface/.gitignore",
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "bytes": 191,
+          "path": ".cache/huggingface/CACHEDIR.TAG",
+          "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/.gitattributes.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/.gitattributes.metadata",
+          "sha256": "557355ca493746720ee5bf30795abc162fbf6d6db8977858a86a0e14ef1b8f7c"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/README.md.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/README.md.metadata",
+          "sha256": "91eecd36f0334b1437b5dce17a8f208ec560c3a0c637005d7d7f53858b3d2711"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/chat_template.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/chat_template.json.metadata",
+          "sha256": "ad6bad196a68ebe71a794411f4b610687b4370a1d4e7a8fbd0afdfd060ff48a6"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/config.json.metadata",
+          "sha256": "711512143e99a4f1bab8637110c555ddb52ce5c03ed9688c41a2d038bbb7dd7c"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/generation_config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/merges.txt.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/merges.txt.metadata",
+          "sha256": "4aa3c830cf6205320378ab9fd14ebc743d1c9e66b60ccc0e2d449a4e78a81154"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00001-of-00005.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model-00001-of-00005.safetensors.metadata",
+          "sha256": "56276f30cf6df6151e9380a39360b4cfb05d2f252a2de31c66a725ee5cdd9510"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00002-of-00005.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model-00002-of-00005.safetensors.metadata",
+          "sha256": "461ea05d384b973a05cce50a6d1af9f67da5cc507acfedebdc622aeb0b9b87e5"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00003-of-00005.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model-00003-of-00005.safetensors.metadata",
+          "sha256": "55687d2ca1d84b01c9338f74f52140f17726264aebdebd4eb5f6252e0d25acb6"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00004-of-00005.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model-00004-of-00005.safetensors.metadata",
+          "sha256": "78891716fb197649f595fabdbd614ed1bb2f8deee810c077ca15b5413613656c"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model-00005-of-00005.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model-00005-of-00005.safetensors.metadata",
+          "sha256": "7e4ad168288c1e330ce440cbf8487a5e3f76764c564b9d94188ae83211ef6ab6"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model.safetensors.index.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/model.safetensors.index.json.metadata",
+          "sha256": "4b808010c90256aa0861781ba8319a7bf64fa43e63df8e4e6479eec95e738b2f"
+        },
+        {
+          "bytes": 2786,
+          "path": ".cache/huggingface/trees/cc594898137f460bfe9f0759e9844b3ce807cfb5.json",
+          "sha256": "32a6f45902f1b2d59b04fc3cb47816c0f429ce84dba4c4e95b94b98332469ce4"
+        },
+        {
+          "bytes": 1519,
+          "path": ".gitattributes",
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+        },
+        {
+          "bytes": 18574,
+          "path": "README.md",
+          "sha256": "1fa65dbb08bc9ffe0b020409c8686f08b23008c5a68554353305fd2de6f2b81e"
+        },
+        {
+          "bytes": 1050,
+          "path": "chat_template.json",
+          "sha256": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96"
+        },
+        {
+          "bytes": 1374,
+          "path": "config.json",
+          "sha256": "77d9ec7321cc572e3579e2c84799c9cadaded63c49ce93b101733349fc330c43"
+        },
+        {
+          "bytes": 216,
+          "path": "generation_config.json",
+          "sha256": "0a3aea82869fe29f20dc95ccf3e2bcff380eca1f5ad6447a4a4b37110b08e43e"
+        },
+        {
+          "bytes": 1671839,
+          "path": "merges.txt",
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "bytes": 3900233256,
+          "path": "model-00001-of-00005.safetensors",
+          "sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e"
+        },
+        {
+          "bytes": 3864726320,
+          "path": "model-00002-of-00005.safetensors",
+          "sha256": "a9a300a43b4724eee2abe7c18ceb26768d0ab011eb0cad19d9bfd2476a24d024"
+        },
+        {
+          "bytes": 3864726424,
+          "path": "model-00003-of-00005.safetensors",
+          "sha256": "111223d173e00bbee81cba1216fad28668df3476706b7fd26f4d5b50f8b3a507"
+        },
+        {
+          "bytes": 3864733680,
+          "path": "model-00004-of-00005.safetensors",
+          "sha256": "ef47f634fa57d46ee134edcc09f34085a47da1e16c12a2abe0d67118be6d72ed"
+        },
+        {
+          "bytes": 1089994880,
+          "path": "model-00005-of-00005.safetensors",
+          "sha256": "0c859795ad3a627a9b95bcb762e059d5b768a4a36fdd4affeff269d93fdecc67"
+        },
+        {
+          "bytes": 57619,
+          "path": "model.safetensors.index.json",
+          "sha256": "73b333b0b16e5286ddba615d2caebcd495cf7e616f52eb217a81781393d79de9"
+        },
+        {
+          "bytes": 350,
+          "path": "preprocessor_config.json",
+          "sha256": "f2058c716eef96ccaed1cc1e2d0c08306b62586d535b28d9d08e691b2fab7ca0"
+        },
+        {
+          "bytes": 7031645,
+          "path": "tokenizer.json",
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        {
+          "bytes": 5702,
+          "path": "tokenizer_config.json",
+          "sha256": "4abd3520120e266da84c0864fee064d1fb10806f02225911a47253dd38dc5f56"
+        },
+        {
+          "bytes": 2776833,
+          "path": "vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ],
+      "fingerprint_scope": "directory_tree_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {
+        "declared_vram_gib": 18.0,
+        "hardware_note": "Declared by mcp_servers/matcurvs_tool.py vision_vram_requirement_gib."
+      },
+      "hash_matches_declared": null,
+      "inference_evidence": {
+        "available": true,
+        "binding": "historical_path_evidence_only",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": "cpu",
+        "historical_expected_sha256": null,
+        "inference_ok": true,
+        "operation": null,
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "image": "RGB image or chart panel",
+        "prompt": "string"
+      },
+      "inventory_digest": null,
+      "is_directory": true,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "review_status": "declared_requires_upstream_revision_recheck",
+        "verification_note": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "verified": false
+      },
+      "model_id": "vision-qwen2-5-vl-7b",
+      "model_registry": {
+        "download_kind": null,
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo"
+        ],
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "model_type": "vision_language_model",
+      "model_version": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "output_schema": {
+        "candidate": "curve count candidate or review text when parsed",
+        "text": "string"
+      },
+      "release_blockers": [
+        "vision-qwen2-5-vl-7b:resolved_outside_project_root",
+        "vision-qwen2-5-vl-7b:manifest_directory_sha256_missing",
+        "vision-qwen2-5-vl-7b:license_review_required"
+      ],
+      "resolved_path": "models/Qwen2.5-VL-7B-Instruct",
+      "resolved_path_scope": "external",
+      "role": "Higher-quality curve counting and visual verification",
+      "runtime_configuration": {
+        "device_policy": "CUDA when memory is available, explicit CPU fallback",
+        "hardware_requirements": {
+          "declared_vram_gib": 18.0,
+          "hardware_note": "Declared by mcp_servers/matcurvs_tool.py vision_vram_requirement_gib."
+        },
+        "live_config_available": true,
+        "live_values": {
+          "count_primary_model": "qwen2.5-vl-7b",
+          "count_verifier_model": "qwen3-vl-4b"
+        },
+        "manifest_runtime": "Transformers on a healthy accelerator; higher memory footprint than the 4B model",
+        "runtime_adapter": "Transformers auto-model with local files only"
+      },
+      "schema_sources": [
+        "mcp_servers/matcurvs_tool.py",
+        "matcurvs_patch/runtime/vision_runtime.py"
+      ],
+      "source_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "task_category": "primary_curve_count",
+      "verification_status": "verified_directory_content_fingerprint",
+      "version_source": "upstream_revision",
+      "weight_paths": [
+        "models/Qwen2.5-VL-7B-Instruct"
+      ]
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "bytes": null,
+      "bytes_match": null,
+      "checked_paths": [
+        {
+          "declared_path": "models/Qwen3-Embedding-0.6B",
+          "exists": false,
+          "is_symlink": true,
+          "kind": null,
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models"
+          ]
+        }
+      ],
+      "computed_sha256": null,
+      "declared_bytes": null,
+      "declared_sha256": null,
+      "dependency_versions": {
+        "accelerate": "1.10.1",
+        "torch": "2.5.1+cu124",
+        "transformers": "4.57.6"
+      },
+      "exists": false,
+      "fingerprint_file_count": null,
+      "fingerprint_files": [],
+      "fingerprint_scope": null,
+      "first_declared_path_exists": false,
+      "hardware_requirements": {},
+      "hash_matches_declared": null,
+      "inference_evidence": {
+        "available": false,
+        "binding": "none",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "inference_ok": false,
+        "operation": null,
+        "release_bound": false,
+        "runtime_verified": false,
+        "source": null,
+        "source_sha256": null,
+        "status": null
+      },
+      "input_schema": {
+        "is_query": "boolean",
+        "texts": "array of strings"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "review_status": "declared_requires_upstream_revision_recheck",
+        "verification_note": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "verified": false
+      },
+      "missing_reason": "all_declared_paths_missing",
+      "model_id": "rag-qwen3-embedding-0-6b",
+      "model_registry": {
+        "download_kind": null,
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "rag"
+        ],
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "model_type": "text_embedding_model",
+      "model_version": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "output_schema": {
+        "embeddings": "float32 matrix"
+      },
+      "release_blockers": [
+        "rag-qwen3-embedding-0-6b:missing",
+        "rag-qwen3-embedding-0-6b:license_review_required"
+      ],
+      "resolved_path": null,
+      "resolved_path_scope": "missing",
+      "role": "Dense semantic embedding for local literature retrieval",
+      "runtime_configuration": {
+        "device_policy": "CUDA when available, explicit CPU fallback",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "live_values": {
+          "use_dense_retrieval": true,
+          "use_reranker": true
+        },
+        "manifest_runtime": "Transformers sentence-embedding inference",
+        "runtime_adapter": "Transformers auto-model sentence embedding"
+      },
+      "schema_sources": [
+        "agent/semantic_retrieval.py"
+      ],
+      "source_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "task_category": "local_literature_semantic_retrieval",
+      "verification_status": "missing",
+      "version_source": "upstream_revision",
+      "weight_paths": [
+        "models/Qwen3-Embedding-0.6B"
+      ]
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "bytes": null,
+      "bytes_match": null,
+      "checked_paths": [
+        {
+          "declared_path": "models/BAAI-bge-reranker-v2-m3",
+          "exists": false,
+          "is_symlink": true,
+          "kind": null,
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models"
+          ]
+        }
+      ],
+      "computed_sha256": null,
+      "declared_bytes": null,
+      "declared_sha256": null,
+      "dependency_versions": {
+        "accelerate": "1.10.1",
+        "torch": "2.5.1+cu124",
+        "transformers": "4.57.6"
+      },
+      "exists": false,
+      "fingerprint_file_count": null,
+      "fingerprint_files": [],
+      "fingerprint_scope": null,
+      "first_declared_path_exists": false,
+      "hardware_requirements": {},
+      "hash_matches_declared": null,
+      "inference_evidence": {
+        "available": false,
+        "binding": "none",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "inference_ok": false,
+        "operation": null,
+        "release_bound": false,
+        "runtime_verified": false,
+        "source": null,
+        "source_sha256": null,
+        "status": null
+      },
+      "input_schema": {
+        "passages": "array of strings",
+        "query": "string"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "Apache-2.0",
+        "review_status": "declared_requires_upstream_revision_recheck",
+        "verification_note": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+        "verified": false
+      },
+      "missing_reason": "all_declared_paths_missing",
+      "model_id": "rag-bge-reranker-v2-m3",
+      "model_registry": {
+        "download_kind": null,
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "rag"
+        ],
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "model_type": "text_reranker",
+      "model_version": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "output_schema": {
+        "scores": "array of floats"
+      },
+      "release_blockers": [
+        "rag-bge-reranker-v2-m3:missing",
+        "rag-bge-reranker-v2-m3:license_review_required"
+      ],
+      "resolved_path": null,
+      "resolved_path_scope": "missing",
+      "role": "Cross-encoder reranking for local literature retrieval",
+      "runtime_configuration": {
+        "device_policy": "CUDA when available, explicit CPU fallback",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "live_values": {
+          "use_dense_retrieval": true,
+          "use_reranker": true
+        },
+        "manifest_runtime": "Transformers sequence-classification reranker",
+        "runtime_adapter": "Transformers sequence-classification reranker"
+      },
+      "schema_sources": [
+        "agent/semantic_retrieval.py"
+      ],
+      "source_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "task_category": "local_literature_reranking",
+      "verification_status": "missing",
+      "version_source": "upstream_revision",
+      "weight_paths": [
+        "models/BAAI-bge-reranker-v2-m3"
+      ]
+    },
+    {
+      "asset_class": "project_adapted_upstream_checkpoint",
+      "bytes": 114394713,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/axisLine.pt",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/axisLine.pt"
+          ]
+        },
+        {
+          "declared_path": "models/axis_yolo11_best.pt",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/axis_yolo11_best.pt"
+          ]
+        }
+      ],
+      "computed_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "declared_bytes": 114394713,
+      "declared_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "dependency_versions": {
+        "torch": "2.5.1+cu124",
+        "ultralytics": "8.4.231"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {
+        "accelerator_optional": true,
+        "cpu_supported": true
+      },
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "expected_digest_matches_current_asset_not_rehashed_in_report",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": "cpu",
+        "historical_expected_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "inference_ok": true,
+        "operation": "ultralytics_cpu_inference",
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "image": "chart image"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+        "verified": false
+      },
+      "model_id": "matcurvs-axis-yolo",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-adapted-upstream-checkpoint"
+      },
+      "model_type": "object_detector",
+      "model_version": "sha256:cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "output_schema": {
+        "detections": "axis/plot-box candidates with bounding boxes, class and confidence"
+      },
+      "release_blockers": [
+        "matcurvs-axis-yolo:resolved_outside_project_root",
+        "matcurvs-axis-yolo:license_review_required"
+      ],
+      "resolved_path": "models/axisLine.pt",
+      "resolved_path_scope": "external",
+      "role": "Axis and plot-box detector",
+      "runtime_configuration": {
+        "device_policy": "CPU is verified; CUDA may be selected by the caller",
+        "hardware_requirements": {
+          "accelerator_optional": true,
+          "cpu_supported": true
+        },
+        "live_config_available": true,
+        "manifest_runtime": "CPU-pinned small-object detector",
+        "runtime_adapter": "Ultralytics YOLO"
+      },
+      "schema_sources": [
+        "matcurvs_patch/runtime/model_runtime.py",
+        "matcurvs_patch/plottracer_adapter.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "axis_and_plot_box_detection",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ]
+    },
+    {
+      "asset_class": "project_adapted_upstream_checkpoint",
+      "bytes": 114417241,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/legend.pt",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/legend.pt"
+          ]
+        },
+        {
+          "declared_path": "models/legend_yolo11_best.pt",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/legend_yolo11_best.pt"
+          ]
+        }
+      ],
+      "computed_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "declared_bytes": 114417241,
+      "declared_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "dependency_versions": {
+        "torch": "2.5.1+cu124",
+        "ultralytics": "8.4.231"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {
+        "accelerator_optional": true,
+        "cpu_supported": true
+      },
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "expected_digest_matches_current_asset_not_rehashed_in_report",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": "cpu",
+        "historical_expected_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "inference_ok": true,
+        "operation": "ultralytics_cpu_inference",
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "image": "chart image"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+        "verified": false
+      },
+      "model_id": "matcurvs-legend-yolo",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-adapted-upstream-checkpoint"
+      },
+      "model_type": "object_detector",
+      "model_version": "sha256:9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "output_schema": {
+        "detections": "legend candidates with bounding boxes, class and confidence"
+      },
+      "release_blockers": [
+        "matcurvs-legend-yolo:resolved_outside_project_root",
+        "matcurvs-legend-yolo:license_review_required"
+      ],
+      "resolved_path": "models/legend.pt",
+      "resolved_path_scope": "external",
+      "role": "Legend detector",
+      "runtime_configuration": {
+        "device_policy": "CPU is verified; CUDA may be selected by the caller",
+        "hardware_requirements": {
+          "accelerator_optional": true,
+          "cpu_supported": true
+        },
+        "live_config_available": true,
+        "manifest_runtime": "CPU-pinned small-object detector",
+        "runtime_adapter": "Ultralytics YOLO"
+      },
+      "schema_sources": [
+        "matcurvs_patch/runtime/model_runtime.py",
+        "mcp_servers/matcurvs_tool.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "legend_region_detection",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ]
+    },
+    {
+      "asset_class": "project_trained_checkpoint",
+      "bytes": 301236691,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/mask2foremer_l1_q12_d3_h256_best.pt",
+          "exists": false,
+          "is_symlink": true,
+          "kind": null,
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models"
+          ]
+        },
+        {
+          "declared_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+          "exists": true,
+          "is_symlink": false,
+          "kind": "file",
+          "resolved_inside_project": true,
+          "safe_project_relative_path": true,
+          "symlink_components": []
+        }
+      ],
+      "computed_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "declared_bytes": 301236691,
+      "declared_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "dependency_versions": {
+        "matdeplot_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+        "segmentation-models-pytorch": "0.6.0",
+        "torch": "2.5.1+cu124"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": false,
+      "hardware_requirements": {
+        "cpu_supported": true,
+        "image_size": 640,
+        "minimum_free_vram_gib_for_cuda": 5.0
+      },
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "reported_content_digest_matches_current_asset",
+        "content_digest_bound_in_evidence": true,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "historical_expected_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "inference_ok": true,
+        "operation": "foreground_probability_map",
+        "release_bound": false,
+        "reported_model_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "plot_crop_rgb": "RGB image resized to 640 x 640"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before deployment.",
+        "verified": false
+      },
+      "model_id": "project-foreground-hybrid",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-trained-checkpoint"
+      },
+      "model_type": "segmentation_checkpoint",
+      "model_version": "sha256:747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "output_schema": {
+        "foreground_probability": "2-D probability map or binary mask after thresholding"
+      },
+      "release_blockers": [
+        "project-foreground-hybrid:fallback_path_used",
+        "project-foreground-hybrid:license_review_required"
+      ],
+      "resolved_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "resolved_path_scope": "project",
+      "role": "Foreground segmentation candidate for the guarded hybrid path",
+      "runtime_configuration": {
+        "device_policy": "CUDA when at least 5.0 GiB is free; CPU fallback",
+        "hardware_requirements": {
+          "cpu_supported": true,
+          "image_size": 640,
+          "minimum_free_vram_gib_for_cuda": 5.0
+        },
+        "live_config_available": true,
+        "live_values": {
+          "foreground_threshold": 0.3
+        },
+        "manifest_runtime": "PyTorch checkpoint used only when the guarded hybrid branch is available",
+        "runtime_adapter": "Mask2Former-style PyTorch checkpoint through MatDeplot model code"
+      },
+      "schema_sources": [
+        "matcurvs_patch/foreground_engine.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "curve_ink_foreground_segmentation",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ]
+    },
+    {
+      "asset_class": "project_trained_checkpoint",
+      "bytes": 238237843,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/instance_router_best.pt",
+          "exists": false,
+          "is_symlink": true,
+          "kind": null,
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models"
+          ]
+        },
+        {
+          "declared_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+          "exists": true,
+          "is_symlink": false,
+          "kind": "file",
+          "resolved_inside_project": true,
+          "safe_project_relative_path": true,
+          "symlink_components": []
+        }
+      ],
+      "computed_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "declared_bytes": 238237843,
+      "declared_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "dependency_versions": {
+        "matdeplot_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+        "torch": "2.5.1+cu124"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": false,
+      "hardware_requirements": {},
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "reported_content_digest_matches_current_asset",
+        "content_digest_bound_in_evidence": true,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "historical_expected_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "inference_ok": true,
+        "operation": "independent_embedding_centerline_forward",
+        "release_bound": false,
+        "reported_model_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "candidate_count": "integer when available",
+        "plot_crop_rgb": "RGB chart crop"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before deployment.",
+        "verified": false
+      },
+      "model_id": "project-instance-router",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-trained-checkpoint"
+      },
+      "model_type": "instance_embedding_checkpoint",
+      "model_version": "sha256:0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "output_schema": {
+        "centerline_logits": "optional centerline logits",
+        "embeddings": "normalized pixel embeddings",
+        "mask_logits": "foreground/query mask logits",
+        "router": "candidate selection and score-margin metadata when enabled"
+      },
+      "release_blockers": [
+        "project-instance-router:fallback_path_used",
+        "project-instance-router:license_review_required"
+      ],
+      "resolved_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "resolved_path_scope": "project",
+      "role": "Instance candidate checkpoint for the ink-support router",
+      "runtime_configuration": {
+        "device_policy": "PyTorch CPU/GPU; router enablement is configuration-controlled",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "live_values": {
+          "instance_router_enabled": true
+        },
+        "manifest_runtime": "Optional candidate generator guarded by deterministic ink-support scoring",
+        "runtime_adapter": "PyTorch embedding and centerline checkpoint through MatDeplot model code"
+      },
+      "schema_sources": [
+        "matcurvs_patch/embedding_model.py",
+        "mcp_servers/matcurvs_tool.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "curve_instance_candidate_routing",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ]
+    },
+    {
+      "asset_class": "project_trained_json_model",
+      "bytes": 6232,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "data/models/evidence_fusion_ranker_v3.json",
+          "exists": true,
+          "is_symlink": false,
+          "kind": "file",
+          "resolved_inside_project": true,
+          "safe_project_relative_path": true,
+          "symlink_components": []
+        }
+      ],
+      "computed_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "declared_bytes": 6232,
+      "declared_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "dependency_versions": {
+        "python": "3.12.4"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {},
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "expected_digest_matches_current_asset_not_rehashed_in_report",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "historical_expected_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "inference_ok": true,
+        "operation": "linear_feature_score",
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "features": "coverage, span, gap, legend-conflict and extraction evidence features"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+        "verified": false
+      },
+      "model_id": "evidence-fusion-ranker-v3",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-trained-json-model"
+      },
+      "model_type": "linear_json_model",
+      "model_version": "sha256:d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "output_schema": {
+        "score": "normalized candidate quality score"
+      },
+      "release_blockers": [
+        "evidence-fusion-ranker-v3:license_review_required"
+      ],
+      "resolved_path": "data/models/evidence_fusion_ranker_v3.json",
+      "resolved_path_scope": "project",
+      "role": "Small linear evidence-ranking model",
+      "runtime_configuration": {
+        "device_policy": "CPU deterministic arithmetic",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "manifest_runtime": "JSON-loaded deterministic linear scorer",
+        "runtime_adapter": "Declarative JSON linear scorer"
+      },
+      "schema_sources": [
+        "matcurvs_patch/evidence_ranker.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "candidate_evidence_ranking",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ]
+    },
+    {
+      "asset_class": "project_trained_json_model",
+      "bytes": 1832,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "data/models/curve_connection_scorer_v1.json",
+          "exists": true,
+          "is_symlink": false,
+          "kind": "file",
+          "resolved_inside_project": true,
+          "safe_project_relative_path": true,
+          "symlink_components": []
+        }
+      ],
+      "computed_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "declared_bytes": 1832,
+      "declared_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "dependency_versions": {
+        "python": "3.12.4"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {},
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "reported_content_digest_matches_current_asset",
+        "content_digest_bound_in_evidence": true,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "historical_expected_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "inference_ok": true,
+        "operation": "connection_transition_score",
+        "release_bound": false,
+        "reported_model_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "features": "gap, direction, curvature, color, width and overlap features for a pair"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+        "verified": false
+      },
+      "model_id": "curve-connection-scorer-v1",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-trained-json-model"
+      },
+      "model_type": "linear_json_model",
+      "model_version": "sha256:10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "output_schema": {
+        "score": "0-1 continuation score"
+      },
+      "release_blockers": [
+        "curve-connection-scorer-v1:license_review_required"
+      ],
+      "resolved_path": "data/models/curve_connection_scorer_v1.json",
+      "resolved_path_scope": "project",
+      "role": "Small linear trajectory-connection scorer",
+      "runtime_configuration": {
+        "device_policy": "CPU deterministic arithmetic",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "manifest_runtime": "JSON-loaded deterministic trajectory scorer",
+        "runtime_adapter": "Declarative JSON linear scorer"
+      },
+      "schema_sources": [
+        "mcp_servers/curve_tracking_utils.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "trajectory_connection_scoring",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ]
+    },
+    {
+      "asset_class": "project_trained_artifact",
+      "bytes": 25112002,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/band_gap_rf.pkl",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/band_gap_rf.pkl"
+          ]
+        }
+      ],
+      "computed_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "declared_bytes": 25112002,
+      "declared_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "dependency_versions": {
+        "numpy": "2.1.3",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {},
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "reported_content_digest_matches_current_asset",
+        "content_digest_bound_in_evidence": true,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "evaluation": {
+          "content_digest_matches_current_asset": true,
+          "license_status": "review_required",
+          "metrics": {
+            "bias": -0.008207502974972497,
+            "mae": 0.7307091133620377,
+            "median_absolute_error": 0.535220681251237,
+            "n_samples": 3415,
+            "p90_absolute_error": 1.6234077422854811,
+            "r2": 0.61513030545548,
+            "rmse": 1.008040293531342
+          },
+          "n_samples": 3415,
+          "source": "data/reports/stage10/stage10_material_model_acceptance.json",
+          "source_sha256": "63d30695f7c6ca00c769ceeb7ea722cb5ac81dda662e5366d75602cebb1bcbdd",
+          "status": "verified",
+          "uncertainty_status": "unavailable"
+        },
+        "historical_expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "inference_ok": true,
+        "operation": "composition_random_forest_prediction",
+        "prediction": 5.362,
+        "release_bound": false,
+        "reported_model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "formula": "chemical formula string parsed into composition features"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before deployment.",
+        "verified": false
+      },
+      "model_id": "band-gap-rf-model",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-trained-model-artifact"
+      },
+      "model_type": "tabular_regressor",
+      "model_version": "sha256:f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "output_schema": {
+        "band_gap": "float in eV",
+        "uncertainty": "unavailable; no calibrated interval"
+      },
+      "release_blockers": [
+        "band-gap-rf-model:resolved_outside_project_root",
+        "band-gap-rf-model:license_review_required"
+      ],
+      "resolved_path": "models/band_gap_rf.pkl",
+      "resolved_path_scope": "external",
+      "role": "Composition-feature Random Forest band-gap regressor",
+      "runtime_configuration": {
+        "device_policy": "CPU",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "manifest_runtime": "scikit-learn Random Forest loaded by mcp_servers/property.py",
+        "runtime_adapter": "scikit-learn RandomForestRegressor"
+      },
+      "schema_sources": [
+        "mcp_servers/property.py",
+        "model_services/bandgap.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "composition_band_gap_prediction",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "models/band_gap_rf.pkl"
+      ]
+    },
+    {
+      "asset_class": "model_metadata_artifact",
+      "bytes": 388,
+      "bytes_match": true,
+      "checked_paths": [
+        {
+          "declared_path": "models/band_gap_meta.json",
+          "exists": true,
+          "is_symlink": true,
+          "kind": "file",
+          "resolved_inside_project": false,
+          "safe_project_relative_path": true,
+          "symlink_components": [
+            "models",
+            "models/band_gap_meta.json"
+          ]
+        }
+      ],
+      "computed_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "declared_bytes": 388,
+      "declared_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "dependency_versions": {
+        "numpy": "2.1.3",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1"
+      },
+      "exists": true,
+      "fingerprint_file_count": 1,
+      "fingerprint_files": [],
+      "fingerprint_scope": "file_sha256",
+      "first_declared_path_exists": true,
+      "hardware_requirements": {},
+      "hash_matches_declared": true,
+      "inference_evidence": {
+        "available": true,
+        "binding": "expected_digest_matches_current_asset_not_rehashed_in_report",
+        "content_digest_bound_in_evidence": false,
+        "current_runtime_reprobed_in_wp6": false,
+        "device": null,
+        "historical_expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "inference_ok": true,
+        "operation": "json_load",
+        "release_bound": false,
+        "reported_model_sha256": null,
+        "runtime_verified": true,
+        "source": "data/reports/stage8/live_model_acceptance.json",
+        "source_sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+        "status": "verified"
+      },
+      "input_schema": {
+        "path": "local metadata JSON"
+      },
+      "inventory_digest": null,
+      "is_directory": false,
+      "license": {
+        "declared_spdx": "UNVERIFIED",
+        "review_status": "unverified",
+        "verification_note": "Metadata inherits the provenance and redistribution review of the trained band-gap model.",
+        "verified": false
+      },
+      "model_id": "band-gap-rf-metadata",
+      "model_registry": {
+        "download_kind": "huggingface-model",
+        "manifest": "deploy/model_assets.manifest.json",
+        "manifest_schema_version": "materials-agent/model-assets/v1",
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "registered": true,
+        "source_kind": "project-trained-model-artifact"
+      },
+      "model_type": "model_metadata",
+      "model_version": "sha256:fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "output_schema": {
+        "model": "string",
+        "n_samples": "integer",
+        "source": "provenance string",
+        "test_mae": "float",
+        "test_r2": "float",
+        "unit": "eV"
+      },
+      "release_blockers": [
+        "band-gap-rf-metadata:resolved_outside_project_root",
+        "band-gap-rf-metadata:license_review_required"
+      ],
+      "resolved_path": "models/band_gap_meta.json",
+      "resolved_path_scope": "external",
+      "role": "Metadata and validation metrics for the band-gap random forest",
+      "runtime_configuration": {
+        "device_policy": "CPU",
+        "hardware_requirements": {},
+        "live_config_available": true,
+        "manifest_runtime": "JSON metadata read before band_gap_rf.pkl prediction",
+        "runtime_adapter": "JSON metadata"
+      },
+      "schema_sources": [
+        "model_services/bandgap.py"
+      ],
+      "source_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+      "task_category": "bandgap_model_metadata",
+      "verification_status": "verified_content_digest",
+      "version_source": "computed_content_sha256",
+      "weight_paths": [
+        "models/band_gap_meta.json"
+      ]
+    }
+  ],
+  "boundaries": {
+    "downloads_performed": false,
+    "model_files_modified": false,
+    "production_state_modified": false,
+    "read_only": true,
+    "release_ready": false,
+    "training_started": false
+  },
+  "capability_matrix": [
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "chat-qwen3-14b-q4-k-m",
+      "display_name": "Chat and planning LLM",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "max_tokens": "integer",
+        "messages": "OpenAI-style message array",
+        "temperature": "number",
+        "tools": "optional OpenAI-style tool definitions"
+      },
+      "model_id": "chat-qwen3-14b-q4-k-m",
+      "output_schema": {
+        "content": "string",
+        "reasoning_content": "optional string",
+        "tool_calls": "optional array"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "vision-qwen3-vl-4b",
+      "display_name": "Curve counting, panel classification, and visual verification",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "image": "RGB image or chart panel",
+        "prompt": "string"
+      },
+      "model_id": "vision-qwen3-vl-4b",
+      "output_schema": {
+        "candidate": "curve count, panel class or visual verification text when parsed",
+        "text": "string"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "vision-qwen2-5-vl-7b",
+      "display_name": "Higher-quality curve counting and visual verification",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "image": "RGB image or chart panel",
+        "prompt": "string"
+      },
+      "model_id": "vision-qwen2-5-vl-7b",
+      "output_schema": {
+        "candidate": "curve count candidate or review text when parsed",
+        "text": "string"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Optional RAG asset; BM25/base retrieval remains available.",
+      "capability_id": "rag-qwen3-embedding-0-6b",
+      "display_name": "Dense semantic embedding for local literature retrieval",
+      "implementation_class": "optional_missing_model",
+      "input_schema": {
+        "is_query": "boolean",
+        "texts": "array of strings"
+      },
+      "model_id": "rag-qwen3-embedding-0-6b",
+      "output_schema": {
+        "embeddings": "float32 matrix"
+      },
+      "status": "optional_missing_with_fallback",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Optional RAG asset; BM25/base retrieval remains available.",
+      "capability_id": "rag-bge-reranker-v2-m3",
+      "display_name": "Cross-encoder reranking for local literature retrieval",
+      "implementation_class": "optional_missing_model",
+      "input_schema": {
+        "passages": "array of strings",
+        "query": "string"
+      },
+      "model_id": "rag-bge-reranker-v2-m3",
+      "output_schema": {
+        "scores": "array of floats"
+      },
+      "status": "optional_missing_with_fallback",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "matcurvs-axis-yolo",
+      "display_name": "Axis and plot-box detector",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "image": "chart image"
+      },
+      "model_id": "matcurvs-axis-yolo",
+      "output_schema": {
+        "detections": "axis/plot-box candidates with bounding boxes, class and confidence"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "matcurvs-legend-yolo",
+      "display_name": "Legend detector",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "image": "chart image"
+      },
+      "model_id": "matcurvs-legend-yolo",
+      "output_schema": {
+        "detections": "legend candidates with bounding boxes, class and confidence"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "project-foreground-hybrid",
+      "display_name": "Foreground segmentation candidate for the guarded hybrid path",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "plot_crop_rgb": "RGB image resized to 640 x 640"
+      },
+      "model_id": "project-foreground-hybrid",
+      "output_schema": {
+        "foreground_probability": "2-D probability map or binary mask after thresholding"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "project-instance-router",
+      "display_name": "Instance candidate checkpoint for the ink-support router",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "candidate_count": "integer when available",
+        "plot_crop_rgb": "RGB chart crop"
+      },
+      "model_id": "project-instance-router",
+      "output_schema": {
+        "centerline_logits": "optional centerline logits",
+        "embeddings": "normalized pixel embeddings",
+        "mask_logits": "foreground/query mask logits",
+        "router": "candidate selection and score-margin metadata when enabled"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "evidence-fusion-ranker-v3",
+      "display_name": "Small linear evidence-ranking model",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "features": "coverage, span, gap, legend-conflict and extraction evidence features"
+      },
+      "model_id": "evidence-fusion-ranker-v3",
+      "output_schema": {
+        "score": "normalized candidate quality score"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "curve-connection-scorer-v1",
+      "display_name": "Small linear trajectory-connection scorer",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "features": "gap, direction, curvature, color, width and overlap features for a pair"
+      },
+      "model_id": "curve-connection-scorer-v1",
+      "output_schema": {
+        "score": "0-1 continuation score"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Real weight file; historical inference is separate from release authorization.",
+      "capability_id": "band-gap-rf-model",
+      "display_name": "Composition-feature Random Forest band-gap regressor",
+      "implementation_class": "real_model",
+      "input_schema": {
+        "formula": "chemical formula string parsed into composition features"
+      },
+      "model_id": "band-gap-rf-model",
+      "output_schema": {
+        "band_gap": "float in eV",
+        "uncertainty": "unavailable; no calibrated interval"
+      },
+      "status": "implemented_real_with_historical_inference",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Metadata only; not an inference model.",
+      "capability_id": "band-gap-rf-metadata",
+      "display_name": "Metadata and validation metrics for the band-gap random forest",
+      "implementation_class": "metadata_artifact",
+      "input_schema": {
+        "path": "local metadata JSON"
+      },
+      "model_id": "band-gap-rf-metadata",
+      "output_schema": {
+        "model": "string",
+        "n_samples": "integer",
+        "source": "provenance string",
+        "test_mae": "float",
+        "test_r2": "float",
+        "unit": "eV"
+      },
+      "status": "verified_metadata_json",
+      "verification_evidence": "data/reports/stage8/live_model_acceptance.json"
+    },
+    {
+      "boundary": "Cannot be claimed as reproduced from the public source tree.",
+      "capability_id": "official-matcurvs-foreground",
+      "display_name": "Original official foreground checkpoint referenced by the paper",
+      "implementation_class": "not_bundled_asset",
+      "input_schema": null,
+      "model_id": null,
+      "output_schema": null,
+      "status": "not_bundled",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Cannot be claimed as reproduced from the public source tree.",
+      "capability_id": "official-matcurvs-subfigure",
+      "display_name": "Original official subfigure detector referenced by the paper",
+      "implementation_class": "not_bundled_asset",
+      "input_schema": null,
+      "model_id": null,
+      "output_schema": null,
+      "status": "not_bundled",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Runtime cache asset outside deploy/model_assets.manifest.json; inference not re-run in WP6.",
+      "capability_id": "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "display_name": "PaddleOCR coordinate-axis OCR service model cache",
+      "implementation_class": "external_component_cached_model",
+      "input_schema": {
+        "image": "axis-region chart image"
+      },
+      "model_id": "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "output_schema": {
+        "items": "text, bounding box and OCR confidence"
+      },
+      "status": "fingerprinted_unregistered_runtime_cache",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Runtime cache asset outside deploy/model_assets.manifest.json; inference not re-run in WP6.",
+      "capability_id": "paddleocr-pp-ocrv5-server-det",
+      "display_name": "PaddleOCR coordinate-axis OCR service model cache",
+      "implementation_class": "external_component_cached_model",
+      "input_schema": {
+        "image": "axis-region chart image"
+      },
+      "model_id": "paddleocr-pp-ocrv5-server-det",
+      "output_schema": {
+        "items": "text, bounding box and OCR confidence"
+      },
+      "status": "fingerprinted_unregistered_runtime_cache",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Runtime cache asset outside deploy/model_assets.manifest.json; inference not re-run in WP6.",
+      "capability_id": "paddleocr-pp-ocrv5-server-rec",
+      "display_name": "PaddleOCR coordinate-axis OCR service model cache",
+      "implementation_class": "external_component_cached_model",
+      "input_schema": {
+        "image": "axis-region chart image"
+      },
+      "model_id": "paddleocr-pp-ocrv5-server-rec",
+      "output_schema": {
+        "items": "text, bounding box and OCR confidence"
+      },
+      "status": "fingerprinted_unregistered_runtime_cache",
+      "verification_evidence": null
+    },
+    {
+      "boundary": "Uses deterministic pymatgen parsing; not a learned structure generator.",
+      "capability_id": "crystal-structure",
+      "display_name": "Crystal structure parsing and geometry checks",
+      "implementation_class": "deterministic_algorithm",
+      "input_schema": {
+        "structure_file": "CIF or POSCAR"
+      },
+      "model_id": null,
+      "output_schema": {
+        "structure": "formula, lattice, sites, symmetry, neighbor graph"
+      },
+      "status": "implemented_deterministic",
+      "verification_evidence": "data/reports/stage12/structure_runtime_probe.json"
+    },
+    {
+      "boundary": "No live MLIP weight; must not fabricate energy, force or stress values.",
+      "capability_id": "mlip",
+      "display_name": "Machine-learned interatomic potential service",
+      "implementation_class": "interface_only",
+      "input_schema": {
+        "outputs": "energy, forces, stress",
+        "structure": "atomic structure"
+      },
+      "model_id": null,
+      "output_schema": {
+        "prediction": null,
+        "review_required": true
+      },
+      "status": "requires_live_model",
+      "verification_evidence": "data/reports/stage12/mlip_availability.json"
+    },
+    {
+      "boundary": "Empty production queue returns requires_live_dataset and never writes into training data.",
+      "capability_id": "active-learning",
+      "display_name": "Uncertainty/OOD review queue",
+      "implementation_class": "interface_only",
+      "input_schema": {
+        "candidates": "uncertainty and OOD candidate rows"
+      },
+      "model_id": null,
+      "output_schema": {
+        "review_queue": "human-review ranking"
+      },
+      "status": "requires_live_dataset",
+      "verification_evidence": "data/reports/stage12/active_learning_contract.json"
+    },
+    {
+      "boundary": "Deterministic paths remain available when chat/vision models are unavailable; external component versions are separately audited in WP6.2.",
+      "capability_id": "pdf-and-chart-deterministic-tools",
+      "display_name": "PDF parsing, OCR orchestration and deterministic chart tools",
+      "implementation_class": "deterministic_algorithm_and_external_component",
+      "input_schema": {
+        "file": "PDF or chart image",
+        "query": "user task"
+      },
+      "model_id": null,
+      "output_schema": {
+        "artifacts": "text, figures, curves, coordinates and review boundaries"
+      },
+      "status": "implemented_with_external_components",
+      "verification_evidence": "scripts/local_stack.sh"
+    }
+  ],
+  "evidence_sources": [
+    {
+      "bytes": 15079,
+      "exists": true,
+      "path": "data/reports/stage8/live_model_acceptance.json",
+      "sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd"
+    },
+    {
+      "bytes": 6874,
+      "exists": true,
+      "path": "data/reports/stage10/stage10_material_model_acceptance.json",
+      "sha256": "63d30695f7c6ca00c769ceeb7ea722cb5ac81dda662e5366d75602cebb1bcbdd"
+    },
+    {
+      "bytes": 1471,
+      "exists": true,
+      "path": "data/reports/stage12/bandgap_runtime_probe.json",
+      "sha256": "86d88e50546195957ca7c2b522841a66c5f54b951dc4293bc5af6e663e2b51d3"
+    },
+    {
+      "bytes": 1178,
+      "exists": true,
+      "path": "data/reports/stage12/mlip_availability.json",
+      "sha256": "42f7e3435fce8217eb388a3ec905c33068b45dbea9c61ec40e7b485e6ad2cd02"
+    },
+    {
+      "bytes": 1579,
+      "exists": true,
+      "path": "data/reports/stage12/active_learning_contract.json",
+      "sha256": "703728b2b845f655a5373084ee1a4552d93d9842d2ff8f437331542d14b4a543"
+    },
+    {
+      "bytes": 3853,
+      "exists": true,
+      "path": "data/reports/stage12/structure_runtime_probe.json",
+      "sha256": "f539ffa7f18b5d4a58b5e3f185cb61ccc8f18b7654fa8db3279a3b1b969672a0"
+    },
+    {
+      "bytes": 15154,
+      "exists": true,
+      "path": "data/reports/stage19/stage19_model_extension_audit.json",
+      "sha256": "a8e82a0d72210397a9ff5b9db3155dcbc14e3df7512848a1e9f56d2445adf086"
+    }
+  ],
+  "generated_at": "2026-12-28T10:31:28+00:00",
+  "manifest": {
+    "path": "deploy/model_assets.manifest.json",
+    "profiles": [
+      "chat",
+      "full_demo",
+      "project_models",
+      "rag"
+    ],
+    "schema_version": "materials-agent/model-assets/v1",
+    "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+  },
+  "not_bundled_assets": [
+    {
+      "artifact": "mask2foremer_q12_d3_h256_best.pt",
+      "availability": "Not included in the public MatCurvs code repository; do not claim official reproduction without a licensed copy.",
+      "declared_sha256": "847aba64be1507c9061c98756d396721a8ff1e47f0d1a9bac41e3af02eee17a9",
+      "exists_in_project": false,
+      "found_in_configured_paths": [],
+      "model_id": "official-matcurvs-foreground",
+      "release_blockers": [
+        "official-matcurvs-foreground:not_bundled_in_public_repository"
+      ],
+      "role": "Original official foreground checkpoint referenced by the paper",
+      "verification_status": "not_bundled"
+    },
+    {
+      "artifact": "subfigure_yolo11x_best.pt",
+      "availability": "Not included in the public MatCurvs code repository; the current route uses caption and axis-box heuristics instead.",
+      "declared_sha256": "ae40f5e7fab0a10d8b56537e301f90ff81b3204ebd2535359f00b5d98cb37742",
+      "exists_in_project": false,
+      "found_in_configured_paths": [],
+      "model_id": "official-matcurvs-subfigure",
+      "release_blockers": [
+        "official-matcurvs-subfigure:not_bundled_in_public_repository"
+      ],
+      "role": "Original official subfigure detector referenced by the paper",
+      "verification_status": "not_bundled"
+    }
+  ],
+  "runtime_cached_assets": [
+    {
+      "asset_class": "external_component_cached_model",
+      "bytes": 6743918,
+      "directory_file_count": 7,
+      "directory_tree_sha256": "6f3d816e6dbbd67061d1d2b2ed64c0f9820ea1bb355f8fdd7503f784ad446db4",
+      "fingerprint_scope": "directory_tree_sha256",
+      "inference_evidence": {
+        "available": false,
+        "binding": "none",
+        "current_runtime_reprobed_in_wp6": false
+      },
+      "input_schema": {
+        "image": "axis-region chart image"
+      },
+      "license": {
+        "declared_spdx": null,
+        "review_status": "not_recorded_in_project_manifest",
+        "verified": false
+      },
+      "model_id": "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "model_registry": {
+        "manifest": null,
+        "registered": false,
+        "registration_status": "unmanaged_runtime_cache"
+      },
+      "model_type": "ocr_model_cache",
+      "model_version": "sha256:0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+      "output_schema": {
+        "items": "text, bounding box and OCR confidence"
+      },
+      "release_blockers": [
+        "paddleocr-pp-lcnet-x1-0-textline-ori:runtime_cache_asset_not_registered_in_manifest",
+        "paddleocr-pp-lcnet-x1-0-textline-ori:license_not_recorded_for_runtime_cache_asset"
+      ],
+      "role": "PaddleOCR coordinate-axis OCR service model cache",
+      "runtime_configuration": {
+        "independent_environment": true,
+        "runtime_adapter": "PaddleOCR PP-OCRv5/PaddleX cached models"
+      },
+      "verification_status": "fingerprinted_unregistered_runtime_cache",
+      "version_source": "weight_sha256",
+      "weight_path": "data/cache/paddlex/official_models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+      "weight_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743"
+    },
+    {
+      "asset_class": "external_component_cached_model",
+      "bytes": 87932887,
+      "directory_file_count": 6,
+      "directory_tree_sha256": "8e04d51ca70b819c5739827eb7060a72e1168539c4e272f02e36fc11c9c9a2df",
+      "fingerprint_scope": "directory_tree_sha256",
+      "inference_evidence": {
+        "available": false,
+        "binding": "none",
+        "current_runtime_reprobed_in_wp6": false
+      },
+      "input_schema": {
+        "image": "axis-region chart image"
+      },
+      "license": {
+        "declared_spdx": null,
+        "review_status": "not_recorded_in_project_manifest",
+        "verified": false
+      },
+      "model_id": "paddleocr-pp-ocrv5-server-det",
+      "model_registry": {
+        "manifest": null,
+        "registered": false,
+        "registration_status": "unmanaged_runtime_cache"
+      },
+      "model_type": "ocr_model_cache",
+      "model_version": "sha256:183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+      "output_schema": {
+        "items": "text, bounding box and OCR confidence"
+      },
+      "release_blockers": [
+        "paddleocr-pp-ocrv5-server-det:runtime_cache_asset_not_registered_in_manifest",
+        "paddleocr-pp-ocrv5-server-det:license_not_recorded_for_runtime_cache_asset"
+      ],
+      "role": "PaddleOCR coordinate-axis OCR service model cache",
+      "runtime_configuration": {
+        "independent_environment": true,
+        "runtime_adapter": "PaddleOCR PP-OCRv5/PaddleX cached models"
+      },
+      "verification_status": "fingerprinted_unregistered_runtime_cache",
+      "version_source": "weight_sha256",
+      "weight_path": "data/cache/paddlex/official_models/PP-OCRv5_server_det/inference.pdiparams",
+      "weight_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d"
+    },
+    {
+      "asset_class": "external_component_cached_model",
+      "bytes": 84390117,
+      "directory_file_count": 6,
+      "directory_tree_sha256": "6eb6ef69586f1d3f7ef0607744bc8e25e1295e39ac7e3190ef9159c4d43799d8",
+      "fingerprint_scope": "directory_tree_sha256",
+      "inference_evidence": {
+        "available": false,
+        "binding": "none",
+        "current_runtime_reprobed_in_wp6": false
+      },
+      "input_schema": {
+        "image": "axis-region chart image"
+      },
+      "license": {
+        "declared_spdx": null,
+        "review_status": "not_recorded_in_project_manifest",
+        "verified": false
+      },
+      "model_id": "paddleocr-pp-ocrv5-server-rec",
+      "model_registry": {
+        "manifest": null,
+        "registered": false,
+        "registration_status": "unmanaged_runtime_cache"
+      },
+      "model_type": "ocr_model_cache",
+      "model_version": "sha256:63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+      "output_schema": {
+        "items": "text, bounding box and OCR confidence"
+      },
+      "release_blockers": [
+        "paddleocr-pp-ocrv5-server-rec:runtime_cache_asset_not_registered_in_manifest",
+        "paddleocr-pp-ocrv5-server-rec:license_not_recorded_for_runtime_cache_asset"
+      ],
+      "role": "PaddleOCR coordinate-axis OCR service model cache",
+      "runtime_configuration": {
+        "independent_environment": true,
+        "runtime_adapter": "PaddleOCR PP-OCRv5/PaddleX cached models"
+      },
+      "verification_status": "fingerprinted_unregistered_runtime_cache",
+      "version_source": "weight_sha256",
+      "weight_path": "data/cache/paddlex/official_models/PP-OCRv5_server_rec/inference.pdiparams",
+      "weight_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77"
+    }
+  ],
+  "schema_version": "mat-ai/model-asset-inventory/v1",
+  "summary": {
+    "capability_count": 22,
+    "content_fingerprint_count": 11,
+    "content_hash_performed": true,
+    "declared_sha256_count": 9,
+    "declared_sha256_match_count": 9,
+    "declared_sha256_mismatch_count": 0,
+    "directory_asset_count": 2,
+    "existing_manifest_asset_count": 11,
+    "first_declared_path_missing_count": 4,
+    "license_verified_count": 0,
+    "manifest_asset_count": 13,
+    "missing_manifest_asset_count": 2,
+    "missing_manifest_asset_ids": [
+      "rag-qwen3-embedding-0-6b",
+      "rag-bge-reranker-v2-m3"
+    ],
+    "model_files_modified": false,
+    "not_bundled_asset_count": 2,
+    "release_eligible_asset_count": 0,
+    "resolved_outside_project_count": 7,
+    "runtime_cached_weight_asset_count": 3,
+    "runtime_cached_weight_fingerprint_count": 3,
+    "single_file_asset_count": 9,
+    "symlink_asset_count": 7
+  }
+}

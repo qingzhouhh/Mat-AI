@@ -1,0 +1,25 @@
+{
+  "reviews": [
+    {
+      "decision": "accept",
+      "notes": "Accept the single-source example after human inspection.",
+      "reviewer": "pilot-reviewer-1",
+      "sample_id": "train_review",
+      "task": "curve_count"
+    },
+    {
+      "decision": "reject",
+      "notes": "Reject the auto-accepted example during workflow verification.",
+      "reviewer": "pilot-reviewer-1",
+      "sample_id": "train_auto",
+      "task": "curve_count"
+    },
+    {
+      "decision": "request_changes",
+      "notes": "The two model counts differ and need a corrected candidate.",
+      "reviewer": "pilot-reviewer-2",
+      "sample_id": "train_conflict",
+      "task": "curve_count"
+    }
+  ]
+}

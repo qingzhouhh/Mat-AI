@@ -1,0 +1,96 @@
+{
+  "allowed_use": {
+    "cross_method_numeric_merge": false,
+    "experimental_and_computational_labels_mixed": false,
+    "model_prediction_backfill": false,
+    "same_method_source_domain_after_approval": true,
+    "unit_or_method_conversion_without_review": false
+  },
+  "boundary": {
+    "jarvis_direct_merge_allowed": false,
+    "prediction_as_label_allowed": false,
+    "unreviewed_unit_conversion_allowed": false
+  },
+  "decisions": [
+    {
+      "action": "manual_source_and_method_review",
+      "direct_label_join_allowed": false,
+      "left": "bandgap_legacy_labels",
+      "right": "materials_project_summary",
+      "status": "no_verified_identity_and_missing_method_contract"
+    },
+    {
+      "action": "never_merge_into_same_training_target",
+      "direct_label_join_allowed": false,
+      "left": "bandgap_legacy_labels",
+      "right": "jarvis_jdft_3d_optb88vdw",
+      "status": "incompatible_calculation_method"
+    },
+    {
+      "action": "independent_method_domains",
+      "direct_label_join_allowed": false,
+      "left": "materials_project_summary",
+      "right": "jarvis_jdft_3d_optb88vdw",
+      "status": "structure_reference_only_not_label_equivalence"
+    }
+  ],
+  "domains": [
+    {
+      "bandgap_definition": "not_recorded",
+      "calculation_or_experiment": "unknown",
+      "compatible_label_domain": "requires_human_review",
+      "dft_method": "not_recorded",
+      "domain_id": "bandgap_legacy_labels",
+      "functional": "not_recorded",
+      "license_status": "review_required",
+      "pseudopotential_or_basis": "not_recorded",
+      "relaxation": "not_recorded",
+      "soc": "not_recorded",
+      "source": "HF-Mirror BandGap completion values",
+      "temperature_pressure": null,
+      "unit": "eV"
+    },
+    {
+      "bandgap_definition": "Materials Project band_gap field",
+      "calculation_or_experiment": "computational",
+      "compatible_label_domain": "separate_reference_domain",
+      "dft_method": "not_recorded_in_local_summary",
+      "domain_id": "materials_project_summary",
+      "functional": "not_recorded_in_local_summary",
+      "license_status": "review_required_product_specific_terms",
+      "pseudopotential_or_basis": "not_recorded_in_local_summary",
+      "relaxation": "not_recorded_in_local_summary",
+      "soc": "not_recorded_in_local_summary",
+      "source": "Materials Project Summary snapshot 2026.09.28",
+      "temperature_pressure": null,
+      "unit": "eV"
+    },
+    {
+      "bandgap_definition": "optb88vdw_bandgap",
+      "calculation_or_experiment": "computational",
+      "compatible_label_domain": "isolated_jarvis_domain",
+      "dft_method": "DFT",
+      "domain_id": "jarvis_jdft_3d_optb88vdw",
+      "functional": "OptB88vdW",
+      "license_status": "allowed_with_conditions_not_training_authorization",
+      "pseudopotential_or_basis": "not_recorded_in_audited_record_contract",
+      "relaxation": "not_recorded_in_selected_fields",
+      "soc": "not_recorded",
+      "source": "JARVIS-DFT 3D jdft_3d-12-12-2022",
+      "temperature_pressure": null,
+      "unit": "eV"
+    }
+  ],
+  "generated_at": "2026-12-30T00:11:59+00:00",
+  "observed_counts": {
+    "bandgap_expanded_labels": 17073,
+    "jarvis_functional_counts": {
+      "OptB88vdW": 75993
+    },
+    "jarvis_rows": 75993,
+    "label_review_rows": 19,
+    "labels_above_8ev": 15
+  },
+  "schema_version": "mat-ai/wp10.10.8-method-compatibility/v1",
+  "stage": "WP10.10.8"
+}

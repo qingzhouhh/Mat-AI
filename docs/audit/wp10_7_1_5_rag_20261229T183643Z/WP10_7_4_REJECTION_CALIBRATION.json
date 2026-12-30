@@ -1,0 +1,1026 @@
+{
+  "calibration_labels_available": 0,
+  "calibration_status": "pending_human_labels",
+  "controlled_reference_assessments": [
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_0f85f066575ee9aa8c08ea9d",
+            "chunk_a7f9c36e6bba914e5e6c2658",
+            "chunk_76bf9d5f492376261e6ef78f",
+            "chunk_46203256cc3a741307dd16a0",
+            "chunk_8c561baf6cd35660de543ee1"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.988755,
+        "top1_top2_gap": 0.01432,
+        "top2_rerank_score": 0.974435,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "multiconstraint_property",
+      "query_id": "q01"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_0ec7a8d4cc3b5349b9af9e81",
+            "chunk_b9ed81d2e6dd77cb243fa24e",
+            "chunk_c663d6273436be2925260d16",
+            "chunk_2028b0284f10706b33dce3d5",
+            "chunk_9e3513142201cabb073b07f0"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.990478,
+        "top1_top2_gap": 0.029089,
+        "top2_rerank_score": 0.961389,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "material_property",
+      "query_id": "q02"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_13461e524e1798830809cd41",
+            "chunk_e244c47a439cc6cdc3f3c08a",
+            "chunk_4c5da2f129bbfb13666c2ea0",
+            "chunk_779402f813e16e4b05cbeaeb",
+            "chunk_44b04787026f7393ecdbecc2"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.992184,
+        "top1_top2_gap": 0.001855,
+        "top2_rerank_score": 0.990329,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "material_property",
+      "query_id": "q03"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_8bac83f5d117a166d44e1640",
+            "chunk_a938fec5fb25a8b5096a5ebb",
+            "chunk_af28c67ce7d56f0ccb0d9aab",
+            "chunk_b9d0b935b26d998ce4143fef",
+            "chunk_745077b72791023ea8be08f4"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.991652,
+        "top1_top2_gap": 0.003384,
+        "top2_rerank_score": 0.988268,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "multiconstraint_property",
+      "query_id": "q04"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_ae67b2689fd55dd249df799b",
+            "chunk_6e1f05be69ed71ee60bf92df",
+            "chunk_109e0a28c2bf01b3edb50cab",
+            "chunk_b42d35dbda74f705fccb7dbd",
+            "chunk_d082676d77da0e8f766a85ba"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.975809,
+        "top1_top2_gap": 0.004735,
+        "top2_rerank_score": 0.971074,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "semantic_synonym",
+      "query_id": "q05"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_b080f1be5276499c6136f1d1",
+            "chunk_606742ac00654b5b0ac81f8c",
+            "chunk_948dbe0641eb7268df7e69c8",
+            "chunk_b79a6dee51273ba346983b37",
+            "chunk_356fe3cd51edfdfebf9afbcc"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.996146,
+        "top1_top2_gap": 0.000649,
+        "top2_rerank_score": 0.995497,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "material_property",
+      "query_id": "q06"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_a8f4b910a96caafa2b960166",
+            "chunk_745077b72791023ea8be08f4",
+            "chunk_ef72fd07688a7b4988eb5bc2",
+            "chunk_e0922cab51cbd61f1f1f3f4d",
+            "chunk_af28c67ce7d56f0ccb0d9aab"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.993807,
+        "top1_top2_gap": 0.008649,
+        "top2_rerank_score": 0.985158,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "multiconstraint_property",
+      "query_id": "q07"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_16a7c3f31476ffed931261e1",
+            "chunk_13db892e170cf6cc15bfd400",
+            "chunk_b6c23328aa096008156e8a4e",
+            "chunk_5ade41c5e43c4011c72a6bbe",
+            "chunk_38ca0ce4a462c2df3a63a5c7"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.976038,
+        "top1_top2_gap": 0.006081,
+        "top2_rerank_score": 0.969957,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "semantic_synonym",
+      "query_id": "q08"
+    },
+    {
+      "assessment": {
+        "answer_allowed": true,
+        "answer_scope": "partial_answer",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "degrade",
+        "quality_contract": {
+          "answer_allowed": true,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_0d79ba71466d66a606966a02",
+            "chunk_761cd195d295da8c2925a294",
+            "chunk_277df2166713a77d4bf9b5fa",
+            "chunk_7a5a2b73f47167bbef259701",
+            "chunk_9a32460579b5db76a998554a"
+          ],
+          "evidence_sufficiency": "partial",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "degrade",
+          "presentation_mode": "caveated",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "degraded",
+          "trace_id": null,
+          "warnings": [
+            "supporting_evidence_present_but_required_metadata_unknown"
+          ]
+        },
+        "reason": "supporting_evidence_present_but_required_metadata_unknown",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "partial",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.971184,
+        "top1_top2_gap": 0.050966,
+        "top2_rerank_score": 0.920218,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "experimental_condition",
+      "query_id": "q09"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_44bcce13d26fca2f769ddd53",
+            "chunk_b01ebfc9422ee72fc32ff565",
+            "chunk_04ffcc590f97e498a34e66b9",
+            "chunk_195cf7503c688bb891d5b41f",
+            "chunk_eaca78c4138530ae354c31d0"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.966726,
+        "top1_top2_gap": 0.017337,
+        "top2_rerank_score": 0.949389,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "material_property",
+      "query_id": "q10"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_53eedb8bf498ec92c1bc8d8c",
+            "chunk_f8f0d298653c8f258660a804",
+            "chunk_b17b531f0ac0965225b23e17",
+            "chunk_72c2eb3887ed7b0525de4a3f",
+            "chunk_7d618f551c934cb1eb979912"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.990945,
+        "top1_top2_gap": 0.007666,
+        "top2_rerank_score": 0.983279,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "multiconstraint_property",
+      "query_id": "q11"
+    },
+    {
+      "assessment": {
+        "answer_allowed": false,
+        "answer_scope": "review_only",
+        "boundary": "规则原型只决定继续、部分回答或进入复核；未经过人工标签校准，不得作为科学准确率或生产拒答阈值。",
+        "calibration_status": "pending_human_labels",
+        "comparisons": {
+          "condition": "unknown",
+          "formula": "unknown",
+          "material": "unknown",
+          "source_type": "unknown",
+          "unit": "unknown"
+        },
+        "evidence_count": 20,
+        "mismatch_axes": [],
+        "next_action": "needs_review",
+        "quality_contract": {
+          "answer_allowed": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。",
+          "confidence": null,
+          "data_version": null,
+          "evidence_refs": [
+            "chunk_d6eb90d04e9f286aada344b6",
+            "chunk_9c69ad3a5208ba87d5229009",
+            "chunk_70d898d03579c8d0ffbf246a",
+            "chunk_7e6c7a69cbc449003872e987",
+            "chunk_7d48cdb717d72cbaf3f7779c"
+          ],
+          "evidence_sufficiency": "low_confidence",
+          "model_id": null,
+          "model_version": null,
+          "next_action": "needs_review",
+          "presentation_mode": "review_only",
+          "retryable": false,
+          "review_required": true,
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "trace_id": null,
+          "warnings": [
+            "top1_top2_separation_too_small"
+          ]
+        },
+        "reason": "top1_top2_separation_too_small",
+        "required_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "required_unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type"
+        ],
+        "retrieval_degraded": false,
+        "review_required": true,
+        "schema_version": "mat-ai/wp10.7.4-evidence-sufficiency/v1",
+        "source_consistency": "unknown",
+        "status": "low_confidence",
+        "threshold_status": "uncalibrated_rule_prototype",
+        "top1_rerank_score": 0.999015,
+        "top1_top2_gap": 0.004657,
+        "top2_rerank_score": 0.994358,
+        "unknown_axes": [
+          "condition",
+          "formula",
+          "material",
+          "source_type",
+          "unit"
+        ]
+      },
+      "query_category": "multiconstraint_property",
+      "query_id": "q12"
+    }
+  ],
+  "explicit_unknown_entity_controls": {
+    "checks": [
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Mg2IrH6",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0089",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Na8SnSb4",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0090",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Nb2Zr7O17",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0091",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Li5Y2F11",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0092",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Rb7Cu3Cl12",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0093",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Bi5FeTi3O15",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0094",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "K3V2(PO4)2F3",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0095",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Zr7Ni3Sn8",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0096",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Sr5Ga8O17",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0097",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Cr3Te4",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0098",
+        "review_required": true
+      },
+      {
+        "assessment_status": "out_of_corpus",
+        "distinctive_formula": "Ti7Nb3Al2",
+        "formula_absent": true,
+        "passed": true,
+        "query_id": "wp1072_0099",
+        "review_required": true
+      }
+    ],
+    "detection_rate": 1.0,
+    "method": "distinctive_formula_absent_from_local_corpus_text",
+    "passed": 11,
+    "scope": "explicit_absent_material_formula_only_not_general_ooc_calibration",
+    "total": 11
+  },
+  "false_accept_rate": null,
+  "false_reject_rate": null,
+  "generated_at": "2026-12-29T18:42:05+00:00",
+  "metric_status": "not_evaluable_without_human_labels_and_generated_claims",
+  "needs_review_rate": null,
+  "proposed_uncalibrated_thresholds": {
+    "minimum_supporting_evidence": 2,
+    "minimum_top1_score": 0.72,
+    "minimum_top1_top2_gap": 0.03
+  },
+  "required_label_classes": [
+    "supported_positive",
+    "unsupported_negative",
+    "condition_conflict",
+    "out_of_corpus",
+    "unit_mismatch",
+    "source_type_mismatch"
+  ],
+  "schema_version": "mat-ai/wp10.7.4-rejection-calibration/v1",
+  "threshold_values_selected": null,
+  "thresholds_selected": false,
+  "unsupported_claim_rate": null,
+  "unsupported_claim_rate_status": "not_evaluable_without_generated_claims"
+}

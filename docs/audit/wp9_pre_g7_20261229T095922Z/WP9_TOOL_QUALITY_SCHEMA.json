@@ -1,0 +1,225 @@
+{
+  "$id": "https://mat-ai.local/schemas/wp9-tool-quality-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": true
+          },
+          "next_action": {
+            "const": "continue"
+          },
+          "presentation_mode": {
+            "const": "conclusive"
+          },
+          "review_required": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "degraded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": true
+          },
+          "next_action": {
+            "const": "degrade"
+          },
+          "presentation_mode": {
+            "const": "caveated"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "needs_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": false
+          },
+          "next_action": {
+            "const": "needs_review"
+          },
+          "presentation_mode": {
+            "const": "review_only"
+          },
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_allowed": {
+            "const": false
+          },
+          "presentation_mode": {
+            "const": "error_only"
+          },
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "answer_allowed": {
+      "type": "boolean"
+    },
+    "boundary": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "confidence": {
+      "description": "Rule or model self-check score; never a statistical correctness probability.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "data_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "evidence_sufficiency": {
+      "enum": [
+        "sufficient_for_current_tool_scope",
+        "partial_with_limitations",
+        "insufficient_without_review",
+        "unavailable"
+      ],
+      "type": "string"
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_action": {
+      "enum": [
+        "continue",
+        "degrade",
+        "needs_review",
+        "retry",
+        "fail"
+      ],
+      "type": "string"
+    },
+    "presentation_mode": {
+      "enum": [
+        "conclusive",
+        "caveated",
+        "review_only",
+        "error_only"
+      ],
+      "type": "string"
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "review_required": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "materials-agent/agent-quality/v1"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "degraded",
+        "needs_review",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "trace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warnings": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "answer_allowed",
+    "presentation_mode",
+    "confidence",
+    "warnings",
+    "evidence_refs",
+    "model_id",
+    "model_version",
+    "data_version",
+    "trace_id",
+    "review_required",
+    "evidence_sufficiency",
+    "next_action",
+    "retryable",
+    "boundary"
+  ],
+  "title": "Mat-AI WP9 Tool Quality Contract",
+  "type": "object"
+}

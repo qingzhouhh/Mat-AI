@@ -1,0 +1,581 @@
+{
+  "historical_holdout_reused": false,
+  "real_world_blocking_reasons": [
+    "no per-image explicit usage rights registry entry",
+    "source PDFs and extracted images do not carry verified benchmark-use permission",
+    "no independent numeric reference paired to the same image"
+  ],
+  "selection": {
+    "jarvis": {
+      "archive_member": "jdft_3d-12-12-2022.json",
+      "archive_sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+      "scanned_rows": 25,
+      "selected_records": 24,
+      "selection_policy": "deterministic streamed selection with numeric formation energy, OptB88vdW band gap and density; ehull excluded",
+      "status": "selected"
+    },
+    "starrydata2": {
+      "scanned_rows": 219,
+      "selected_records": 24,
+      "selection_policy": "deterministic first unique DOI rows with 8-256 finite paired points; bounded derived numeric subset; no source images or annotations",
+      "source_sha256": "a3914e0926723a2f7220cd7d4f5af2073e0e4a6a9ac902ce8b098b4843e46de5",
+      "staging_manifest_sha256": "28326824bd6ac3ca29230853ed1277a3cebcd68d6241f2ad60d6574e562518b6",
+      "status": "selected"
+    }
+  },
+  "sources": [
+    {
+      "access_method": "Public GitHub Release CSV.gz files for whole-dataset and per-project splits, monthly Figshare snapshots with DOIs, Google Drive full ZIP and an official API.",
+      "admission_status": "admitted_numeric_reference",
+      "allowed_claims": [
+        "numeric_point_agreement",
+        "unit_metadata_consistency"
+      ],
+      "attribution": "Required: cite the Starrydata paper (DOI 10.1080/27660400.2025.2506976), the original publications referenced by SID/DOI, and the dated Figshare DOI when a Figshare snapshot is used.",
+      "available_fields": [
+        "DOI",
+        "SID",
+        "axis",
+        "curve_data",
+        "figure_id",
+        "figure_image",
+        "material",
+        "property",
+        "sample_id",
+        "source_paper",
+        "xy_values_json"
+      ],
+      "commercial_use": "allowed_with_conditions",
+      "dataset_id": "starrydata2",
+      "download_allowed": "allowed_with_conditions",
+      "evaluation_allowed": "allowed_with_conditions",
+      "forbidden_claims": [
+        "human_gold_accuracy",
+        "image_mask_accuracy",
+        "legend_binding_accuracy_from_csv",
+        "pixel_instance_accuracy",
+        "production_ready_accuracy",
+        "real_paper_generalization"
+      ],
+      "has_independent_human_labels": false,
+      "has_original_images": false,
+      "historical_holdout_reused": false,
+      "image_rights": "pending_review: raw paper images and standalone annotations not included",
+      "internal_use_allowed": "allowed_with_conditions",
+      "license": "CC-BY-4.0 for official metadata and curve CSV datasets",
+      "license_status": "verified_cc_by_4_0",
+      "local_files": [
+        {
+          "bytes": 6733153,
+          "exists": true,
+          "path": "data/external/staging/stage9_2_2/starrydata2/data-20261224/BatteryMaterials/BatteryMaterials_curves.csv.gz",
+          "sha256": "a3914e0926723a2f7220cd7d4f5af2073e0e4a6a9ac902ce8b098b4843e46de5"
+        },
+        {
+          "bytes": 4741,
+          "exists": true,
+          "path": "data/external/staging/stage9_2_2/starrydata2/data-20261224/BatteryMaterials/staging_manifest.json",
+          "sha256": "28326824bd6ac3ca29230853ed1277a3cebcd68d6241f2ad60d6574e562518b6"
+        }
+      ],
+      "notes": "CSV numerical curves support agreement only. They are not image mask, pixel trajectory, legend binding or human Gold truth.",
+      "redistribution": "allowed_with_conditions_attribution_and_modification_notice",
+      "reference_records": [
+        "starrydata2_curve_0001",
+        "starrydata2_curve_0002",
+        "starrydata2_curve_0003",
+        "starrydata2_curve_0004",
+        "starrydata2_curve_0005",
+        "starrydata2_curve_0006",
+        "starrydata2_curve_0007",
+        "starrydata2_curve_0008",
+        "starrydata2_curve_0009",
+        "starrydata2_curve_0010",
+        "starrydata2_curve_0011",
+        "starrydata2_curve_0012",
+        "starrydata2_curve_0013",
+        "starrydata2_curve_0014",
+        "starrydata2_curve_0015",
+        "starrydata2_curve_0016",
+        "starrydata2_curve_0017",
+        "starrydata2_curve_0018",
+        "starrydata2_curve_0019",
+        "starrydata2_curve_0020",
+        "starrydata2_curve_0021",
+        "starrydata2_curve_0022",
+        "starrydata2_curve_0023",
+        "starrydata2_curve_0024"
+      ],
+      "review_evidence": [
+        {
+          "evidence_id": "starry-license-readme",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_repository_documentation",
+          "supports": [
+            "license",
+            "commercial_use",
+            "redistribution",
+            "training_allowed",
+            "evaluation_allowed",
+            "attribution"
+          ],
+          "url": "https://github.com/starrydata/starrydata_datasets/blob/master/README.md"
+        },
+        {
+          "evidence_id": "starry-license-file",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_license_text",
+          "supports": [
+            "license",
+            "redistribution",
+            "commercial_use"
+          ],
+          "url": "https://github.com/starrydata/starrydata_datasets/blob/master/LICENSE"
+        },
+        {
+          "evidence_id": "starry-release-data-20261224",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_release_metadata",
+          "supports": [
+            "version",
+            "access_method",
+            "download_allowed"
+          ],
+          "url": "https://api.github.com/repos/starrydata/starrydata_datasets/releases/tags/data-20261224"
+        },
+        {
+          "evidence_id": "starry-manifest",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_release_manifest",
+          "supports": [
+            "version",
+            "field_schema",
+            "download_allowed"
+          ],
+          "url": "https://starrydata.github.io/starrydata_datasets/manifest.json"
+        },
+        {
+          "evidence_id": "starry-figshare-20261201",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "dataset_registrar_metadata",
+          "supports": [
+            "version",
+            "license",
+            "redistribution",
+            "attribution"
+          ],
+          "url": "https://api.datacite.org/dois/10.6084/m9.figshare.35162644.v1"
+        },
+        {
+          "evidence_id": "starry-citation-paper",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "scholarly_metadata",
+          "supports": [
+            "attribution"
+          ],
+          "url": "https://api.crossref.org/works/10.1080/27660400.2025.2506976"
+        },
+        {
+          "evidence_id": "starry-release-asset-census",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_release_asset_census",
+          "supports": [
+            "image_rights",
+            "rights_components"
+          ],
+          "url": "https://api.github.com/repos/starrydata/starrydata_datasets/releases/tags/data-20261224"
+        },
+        {
+          "evidence_id": "starry-repository-tree",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_repository_census",
+          "supports": [
+            "image_rights",
+            "rights_components"
+          ],
+          "url": "https://api.github.com/repos/starrydata/starrydata_datasets/git/trees/master?recursive=1"
+        }
+      ],
+      "review_status": "partially_reviewed",
+      "schema_version": "mat-ai/wp9-external-reference-source/v1",
+      "source_url": "https://github.com/starrydata/starrydata_datasets",
+      "training_allowed": "allowed_with_conditions",
+      "version": "data-20261224"
+    },
+    {
+      "access_method": "Official jarvis-tools client jarvis.db.figshare.data('dft_3d') resolves Figshare file 38521619 and extracts jdft_3d-12-12-2022.json; direct access is from the linked Figshare dataset.",
+      "admission_status": "admitted_numeric_reference",
+      "allowed_claims": [
+        "numeric_property_agreement"
+      ],
+      "attribution": "Required: cite the JARVIS paper (DOI 10.1038/s41524-020-00440-1) and the Figshare dataset DOI 10.6084/m9.figshare.6815699.",
+      "available_fields": [
+        "atoms",
+        "bulk_modulus_kv",
+        "density",
+        "ehull",
+        "encut",
+        "epsx",
+        "formation_energy_peratom",
+        "formula",
+        "jid",
+        "magmom_oszicar",
+        "material_id",
+        "material_property",
+        "mbj_bandgap",
+        "optb88vdw_bandgap",
+        "reference",
+        "slme",
+        "spillage",
+        "structure"
+      ],
+      "commercial_use": "allowed_with_conditions",
+      "dataset_id": "jarvis",
+      "download_allowed": "allowed_with_conditions",
+      "evaluation_allowed": "allowed_with_conditions",
+      "forbidden_claims": [
+        "human_gold_accuracy",
+        "image_mask_accuracy",
+        "legend_binding_accuracy_from_csv",
+        "pixel_instance_accuracy",
+        "production_ready_accuracy",
+        "real_paper_generalization"
+      ],
+      "has_independent_human_labels": false,
+      "has_original_images": false,
+      "historical_holdout_reused": false,
+      "image_rights": "not_applicable to JDFT-3D property table",
+      "internal_use_allowed": "allowed_with_conditions",
+      "license": "CC-BY-4.0 for JARVIS-DFT 3D Figshare data",
+      "license_status": "verified_cc_by_4_0",
+      "local_files": [
+        {
+          "bytes": 40811489,
+          "exists": true,
+          "path": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip",
+          "sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6"
+        },
+        {
+          "bytes": 10529,
+          "exists": true,
+          "path": "data/reports/stage9_2_3/jarvis_audit_report.json",
+          "sha256": "9ad0ccab19072789e15bf5fecd5fd38c68b4c76f60b6b1701e5cefd5ce3f5e99"
+        }
+      ],
+      "notes": "Only formation_energy_peratom, optb88vdw_bandgap and density are admitted. ehull remains excluded because its unit is pending_review.",
+      "redistribution": "allowed_with_conditions_attribution",
+      "reference_records": [
+        "jarvis_property_0001",
+        "jarvis_property_0002",
+        "jarvis_property_0003",
+        "jarvis_property_0004",
+        "jarvis_property_0005",
+        "jarvis_property_0006",
+        "jarvis_property_0007",
+        "jarvis_property_0008",
+        "jarvis_property_0009",
+        "jarvis_property_0010",
+        "jarvis_property_0011",
+        "jarvis_property_0012",
+        "jarvis_property_0013",
+        "jarvis_property_0014",
+        "jarvis_property_0015",
+        "jarvis_property_0016",
+        "jarvis_property_0017",
+        "jarvis_property_0018",
+        "jarvis_property_0019",
+        "jarvis_property_0020",
+        "jarvis_property_0021",
+        "jarvis_property_0022",
+        "jarvis_property_0023",
+        "jarvis_property_0024"
+      ],
+      "review_evidence": [
+        {
+          "evidence_id": "jarvis-release",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_release_metadata",
+          "supports": [
+            "version",
+            "source_url"
+          ],
+          "url": "https://api.github.com/repos/usnistgov/jarvis/releases/latest"
+        },
+        {
+          "evidence_id": "jarvis-figshare-doi",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "dataset_registrar_metadata",
+          "supports": [
+            "version",
+            "license",
+            "commercial_use",
+            "redistribution",
+            "training_allowed",
+            "evaluation_allowed",
+            "attribution"
+          ],
+          "url": "https://api.datacite.org/dois/10.6084/m9.figshare.6815699"
+        },
+        {
+          "evidence_id": "jarvis-database-docs",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "version",
+            "access_method",
+            "field_schema",
+            "rights_components"
+          ],
+          "url": "https://github.com/usnistgov/jarvis/blob/v2024.10.30/docs/databases.md"
+        },
+        {
+          "evidence_id": "jarvis-figshare-code",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_source_code",
+          "supports": [
+            "access_method",
+            "version"
+          ],
+          "url": "https://github.com/usnistgov/jarvis/blob/v2024.10.30/jarvis/db/figshare.py"
+        },
+        {
+          "evidence_id": "jarvis-notebook-units",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_example_notebook",
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "url": "https://github.com/JARVIS-Materials-Design/jarvis-tools-notebooks/blob/master/jarvis-tools-notebooks/Analyzing_data_in_the_JARVIS_DFT_dataset.ipynb"
+        },
+        {
+          "evidence_id": "jarvis-atoms-schema",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_source_code",
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "url": "https://github.com/usnistgov/jarvis/blob/v2024.10.30/jarvis/core/atoms.py"
+        },
+        {
+          "evidence_id": "jarvis-citation-paper",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "scholarly_metadata",
+          "supports": [
+            "attribution"
+          ],
+          "url": "https://api.crossref.org/works/10.1038/s41524-020-00440-1"
+        },
+        {
+          "evidence_id": "jarvis-website-probe",
+          "http_status": 502,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_site_access_probe",
+          "supports": [
+            "access_method"
+          ],
+          "url": "https://jarvis.nist.gov/jarvisdft"
+        },
+        {
+          "evidence_id": "jarvis-ndownloader-probe",
+          "http_status": 403,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_download_endpoint_probe",
+          "supports": [
+            "download_allowed",
+            "access_method"
+          ],
+          "url": "https://ndownloader.figshare.com/files/38521619"
+        }
+      ],
+      "review_status": "reviewed",
+      "schema_version": "mat-ai/wp9-external-reference-source/v1",
+      "source_url": "https://github.com/usnistgov/jarvis",
+      "training_allowed": "allowed_with_conditions",
+      "version": "JARVIS-DFT 3D jdft_3d-12-12-2022.json (Figshare 6815699)"
+    },
+    {
+      "access_method": "REST API documented by OpenAPI 3.1.0 and accessed with the official mp-api client and X-API-KEY header; AWS Open Data S3 mirrors are also documented.",
+      "admission_status": "blocked_license",
+      "allowed_claims": [],
+      "attribution": "Required: cite the Materials Project database version, the canonical Materials Project paper, and the relevant property or tool papers wherever MP data, methods or outputs are used.",
+      "available_fields": [
+        "band_gap",
+        "builder_meta",
+        "density",
+        "energy_above_hull",
+        "formation_energy_per_atom",
+        "formula",
+        "formula_pretty",
+        "material_id",
+        "origins",
+        "structure",
+        "total_magnetization",
+        "volume"
+      ],
+      "commercial_use": "pending_review",
+      "dataset_id": "materials_project",
+      "download_allowed": "allowed_with_conditions",
+      "evaluation_allowed": "pending_review",
+      "forbidden_claims": [],
+      "has_independent_human_labels": false,
+      "has_original_images": false,
+      "historical_holdout_reused": false,
+      "image_rights": "not_applicable",
+      "internal_use_allowed": "pending_review",
+      "license": "Product-specific terms; general license not verified",
+      "license_status": "pending_review",
+      "local_files": [
+        {
+          "bytes": 39436,
+          "exists": true,
+          "path": "data/reports/stage9_2_3/materials_project_audit_report.json",
+          "sha256": "6cc7c28818ba1a2e921b0aca1756442a983d06d5de52da8b6dac951a5b078092"
+        }
+      ],
+      "notes": "Metadata audit only. No Materials Project numeric record is admitted to the External Reference Benchmark while license and evaluation rights are pending.",
+      "redistribution": "pending_review",
+      "reference_records": [],
+      "review_evidence": [
+        {
+          "evidence_id": "mp-openapi",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_openapi",
+          "supports": [
+            "source_url",
+            "version",
+            "access_method",
+            "download_allowed",
+            "field_schema"
+          ],
+          "url": "https://api.materialsproject.org/openapi.json"
+        },
+        {
+          "evidence_id": "mp-api-getting-started",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "access_method"
+          ],
+          "url": "https://docs.materialsproject.org/downloading-data/using-the-api/getting-started.md"
+        },
+        {
+          "evidence_id": "mp-api-large-downloads",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "download_allowed",
+            "access_conditions"
+          ],
+          "url": "https://docs.materialsproject.org/downloading-data/using-the-api/tips-for-large-downloads.md"
+        },
+        {
+          "evidence_id": "mp-database-versions",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "version",
+            "download_allowed"
+          ],
+          "url": "https://docs.materialsproject.org/changes/database-versions.md"
+        },
+        {
+          "evidence_id": "mp-access-controlled-data",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "license",
+            "commercial_use",
+            "training_allowed",
+            "redistribution",
+            "rights_components"
+          ],
+          "url": "https://docs.materialsproject.org/materials-project-data-lakehouse/access-controlled-data.md"
+        },
+        {
+          "evidence_id": "mp-citation-policy",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "attribution"
+          ],
+          "url": "https://docs.materialsproject.org/frequently-asked-questions.md"
+        },
+        {
+          "evidence_id": "mp-openapi-summary-schema",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_openapi_schema",
+          "supports": [
+            "field_schema",
+            "unit_semantics"
+          ],
+          "url": "https://api.materialsproject.org/openapi.json#/components/schemas/SummaryDoc"
+        },
+        {
+          "evidence_id": "mp-aws-open-data",
+          "http_status": 200,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_documentation",
+          "supports": [
+            "access_method",
+            "download_allowed",
+            "rights_components"
+          ],
+          "url": "https://docs.materialsproject.org/downloading-data/aws-opendata.md"
+        },
+        {
+          "evidence_id": "mp-terms-blocked",
+          "http_status": 403,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_terms_page",
+          "supports": [
+            "commercial_use",
+            "training_allowed",
+            "redistribution"
+          ],
+          "url": "https://next-gen.materialsproject.org/about/terms"
+        },
+        {
+          "evidence_id": "mp-citation-page-blocked",
+          "http_status": 403,
+          "retrieved_at": "2026-12-25T05:32:45Z",
+          "source_type": "official_citation_page",
+          "supports": [
+            "attribution"
+          ],
+          "url": "https://materialsproject.org/about/cite"
+        }
+      ],
+      "review_status": "pending_review",
+      "schema_version": "mat-ai/wp9-external-reference-source/v1",
+      "source_url": "https://api.materialsproject.org/",
+      "training_allowed": "pending_review",
+      "version": "API contract 0.88.5; product terms unresolved"
+    }
+  ],
+  "starrydata2_csv_is_image_truth": false,
+  "unknown_or_pending_license_behavior": "fail_closed_metadata_only"
+}

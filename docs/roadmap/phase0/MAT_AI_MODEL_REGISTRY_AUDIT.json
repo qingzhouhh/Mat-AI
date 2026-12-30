@@ -1,0 +1,475 @@
+{
+  "schema_version": "mat-ai/roadmap-phase0-model-registry-audit/v1",
+  "generated_at": "2026-12-30T01:21:25Z",
+  "roadmap_version": "1.0",
+  "scope": "Read-only model inventory; no model execution, training or promotion",
+  "policy": {
+    "source_code_license_does_not_cover_weights": true,
+    "unknown_license_is_fail_closed": true,
+    "runtime_success_is_not_scientific_validation": true,
+    "registration_is_not_production_approval": true
+  },
+  "registered_asset_count": 13,
+  "manifest_relative_path_present_count": 11,
+  "rag_binding_verified_count": 2,
+  "registered_assets": [
+    {
+      "asset_id": "chat-qwen3-14b-q4-k-m",
+      "role": "Chat and planning LLM",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-14B-GGUF",
+        "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+        "artifacts": [
+          "Qwen3-14B-Q4_K_M.gguf"
+        ]
+      },
+      "manifest_paths": [
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ],
+      "resolved_manifest_path": "models/Qwen3-14B-Q4_K_M.gguf",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Pin the upstream revision and review the model card and license before public redistribution.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "vision-qwen3-vl-4b",
+      "role": "Curve counting, panel classification, and visual verification",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-VL-4B-Instruct",
+        "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+      },
+      "manifest_paths": [
+        "models/Qwen3-VL-4B-Instruct"
+      ],
+      "resolved_manifest_path": "models/Qwen3-VL-4B-Instruct",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": null,
+      "license_spdx": "Apache-2.0",
+      "license_verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "vision-qwen2-5-vl-7b",
+      "role": "Higher-quality curve counting and visual verification",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+      },
+      "manifest_paths": [
+        "models/Qwen2.5-VL-7B-Instruct"
+      ],
+      "resolved_manifest_path": "models/Qwen2.5-VL-7B-Instruct",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": null,
+      "license_spdx": "Apache-2.0",
+      "license_verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "role": "Dense semantic embedding for local literature retrieval",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      },
+      "manifest_paths": [
+        "models/Qwen3-Embedding-0.6B"
+      ],
+      "resolved_manifest_path": null,
+      "manifest_relative_path_present": false,
+      "manifest_sha256": null,
+      "license_spdx": "Apache-2.0",
+      "license_verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+      "release_license_approved": false,
+      "historical_runtime_status": "optional_missing",
+      "latest_runtime_status": "runtime_binding_and_offline_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json"
+      ],
+      "rag_binding_verified": true,
+      "rag_weight_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "role": "Cross-encoder reranking for local literature retrieval",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+      },
+      "manifest_paths": [
+        "models/BAAI-bge-reranker-v2-m3"
+      ],
+      "resolved_manifest_path": null,
+      "manifest_relative_path_present": false,
+      "manifest_sha256": null,
+      "license_spdx": "Apache-2.0",
+      "license_verification": "Observed in the local model-card snapshot; pin and re-check the selected upstream revision.",
+      "release_license_approved": false,
+      "historical_runtime_status": "optional_missing",
+      "latest_runtime_status": "runtime_binding_and_offline_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json"
+      ],
+      "rag_binding_verified": true,
+      "rag_weight_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "matcurvs-axis-yolo",
+      "role": "Axis and plot-box detector",
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "repository": "https://github.com/yinliang420/matcurvs",
+        "manifest_artifact": "axis_yolo11_best.pt",
+        "matching_sha256_in_upstream_manifest": true
+      },
+      "manifest_paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ],
+      "resolved_manifest_path": "models/axisLine.pt",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "matcurvs-legend-yolo",
+      "role": "Legend detector",
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "repository": "https://github.com/yinliang420/matcurvs",
+        "manifest_artifact": "legend_yolo11_best.pt",
+        "matching_sha256_in_upstream_manifest": true
+      },
+      "manifest_paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ],
+      "resolved_manifest_path": "models/legend.pt",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "The MatCurvs source code is MIT, but the model weights are separate artifacts. Confirm acquisition and redistribution terms before deployment.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "project-foreground-hybrid",
+      "role": "Foreground segmentation candidate for the guarded hybrid path",
+      "source": {
+        "kind": "project-trained-checkpoint",
+        "training_run": "l1_foreground_20261210",
+        "checkpoint": "mask2foremer_l1_q12_d3_h256_best.pt"
+      },
+      "manifest_paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ],
+      "resolved_manifest_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Review pretrained-backbone terms, synthetic data lineage, and dataset redistribution rights before deployment.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "project-instance-router",
+      "role": "Instance candidate checkpoint for the ink-support router",
+      "source": {
+        "kind": "project-trained-checkpoint",
+        "training_run": "embedding_mix725_v2_1e",
+        "checkpoint": "embedding_best.pt"
+      },
+      "manifest_paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ],
+      "resolved_manifest_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Review pretrained-backbone terms, training data lineage, and checkpoint redistribution rights before deployment.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "evidence-fusion-ranker-v3",
+      "role": "Small linear evidence-ranking model",
+      "source": {
+        "kind": "project-trained-json-model",
+        "training_provenance": "project-training-run-not-in-public-source-tree"
+      },
+      "manifest_paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ],
+      "resolved_manifest_path": "data/models/evidence_fusion_ranker_v3.json",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "curve-connection-scorer-v1",
+      "role": "Small linear trajectory-connection scorer",
+      "source": {
+        "kind": "project-trained-json-model",
+        "training_provenance": "project-training-run-not-in-public-source-tree"
+      },
+      "manifest_paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ],
+      "resolved_manifest_path": "data/models/curve_connection_scorer_v1.json",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Confirm training-data provenance before deciding whether this small model may be redistributed with the source.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "band-gap-rf-model",
+      "role": "Composition-feature Random Forest band-gap regressor",
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "training_script": "scripts/train_bandgap.py",
+        "training_dataset": "vinven7/materials-bandgap-prediction",
+        "training_samples": 13658
+      },
+      "manifest_paths": [
+        "models/band_gap_rf.pkl"
+      ],
+      "resolved_manifest_path": "models/band_gap_rf.pkl",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Review the upstream Materials Project dataset terms and trained-model redistribution rights before deployment.",
+      "release_license_approved": false,
+      "historical_runtime_status": "real_inference_verified",
+      "latest_runtime_status": "real_inference_verified",
+      "runtime_evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    },
+    {
+      "asset_id": "band-gap-rf-metadata",
+      "role": "Metadata and validation metrics for the band-gap random forest",
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "training_script": "scripts/train_bandgap.py",
+        "training_dataset": "vinven7/materials-bandgap-prediction"
+      },
+      "manifest_paths": [
+        "models/band_gap_meta.json"
+      ],
+      "resolved_manifest_path": "models/band_gap_meta.json",
+      "manifest_relative_path_present": true,
+      "manifest_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "license_spdx": "UNVERIFIED",
+      "license_verification": "Metadata inherits the provenance and redistribution review of the trained band-gap model.",
+      "release_license_approved": false,
+      "historical_runtime_status": "not_recorded",
+      "latest_runtime_status": "metadata_asset",
+      "runtime_evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "rag_binding_verified": false,
+      "rag_weight_sha256": null,
+      "scientifically_verified": false,
+      "candidate_accepted": false,
+      "production_approved": false
+    }
+  ],
+  "unregistered_observed_asset_count": 1,
+  "unregistered_observed_assets": [
+    {
+      "asset_id": "mlip-mace-mp-0b3-medium",
+      "manifest_registered": false,
+      "path": "models/mlip/mace-mp-0b3-medium.model",
+      "exists": true,
+      "bytes": 79472952,
+      "sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+      "sha256_matches_wp8_4": true,
+      "status": "blocked",
+      "blocked_reasons": [
+        "not_registered_in_model_assets_manifest",
+        "mace_torch_dependency_missing",
+        "upstream_source_and_revision_pending",
+        "license_evidence_pending",
+        "isolated_runtime_authorization_pending"
+      ],
+      "scientifically_verified": false,
+      "production_approved": false
+    }
+  ],
+  "global_admission_state": {
+    "scientifically_verified_model_count": 0,
+    "candidate_accepted_model_count": 0,
+    "production_approved_model_count": 0,
+    "bandgap_decision": "retain_baseline",
+    "bandgap_training_authorized": false,
+    "g7_ready": false,
+    "g9_candidate_acceptance_passed": false,
+    "wp11_release_candidate_allowed": false,
+    "release_ready": false
+  },
+  "known_discrepancies": [
+    {
+      "topic": "RAG asset availability",
+      "earlier": "WP6.6.3 and WP8.0 recorded two RAG assets as optional_missing.",
+      "later": "WP10.7 bound and hash-verified both external model weights and performed local inference.",
+      "resolution": "Keep both facts: manifest-relative paths do not resolve, while later external-root binding was verified. Neither grants production promotion."
+    },
+    {
+      "topic": "BandGap historical metrics",
+      "earlier": "Historical RF metrics remain reproducible.",
+      "later": "WP10.9-WP10.12 found chemical-system overlap in the old split and no independent evaluation set.",
+      "resolution": "Treat metrics as historical diagnostics only; retain baseline and block training/promotion."
+    }
+  ],
+  "source_refs": [
+    {
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_manifest",
+      "exists": true,
+      "bytes": 17313,
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "role": "wp6_6_3_capabilities",
+      "exists": true,
+      "bytes": 4961,
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    },
+    {
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_FINAL_ACCEPTANCE.json",
+      "role": "wp8",
+      "exists": true,
+      "bytes": 7219,
+      "sha256": "cdad4073456605175906b7b185bdb4166e0ebfb726f0f5fb2d4202d499454e23"
+    },
+    {
+      "path": "docs/audit/wp10_7_rag_retrieval_20261229T151408Z/WP10_7_MODEL_BINDING_AUDIT.json",
+      "role": "wp10_7_binding",
+      "exists": true,
+      "bytes": 1383,
+      "sha256": "e50de6d8c7296fc200b87da3a2964354fe4451837f1960695dea71a21a073526"
+    },
+    {
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_12",
+      "exists": true,
+      "bytes": 62491,
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    }
+  ]
+}

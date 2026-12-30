@@ -1,0 +1,4174 @@
+{
+  "allowed_statuses": [
+    "supported",
+    "unsupported",
+    "missing",
+    "not_applicable"
+  ],
+  "atomic_radius_contract": {
+    "in_current_11d_feature_vector": false,
+    "legacy_default_used": false,
+    "status": "missing"
+  },
+  "element_count": 118,
+  "elements": [
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 1.008,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 1.008
+        },
+        "atomic_number": {
+          "legacy_value": 1.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 1.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "H"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 4.003,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 4.003
+        },
+        "atomic_number": {
+          "legacy_value": 2.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 2.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.0,
+          "note": "Noble-gas Pauling electronegativity is not used as a governed numeric feature; the legacy value is retained only for historical reproduction. Legacy featurize() silently replaced its 0.0 placeholder with 2.0.",
+          "property": "electronegativity",
+          "status": "not_applicable",
+          "value": null
+        }
+      },
+      "support_status": "supported",
+      "symbol": "He"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 6.941,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 6.941
+        },
+        "atomic_number": {
+          "legacy_value": 3.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 3.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.98,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.98
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Li"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 9.012,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 9.012
+        },
+        "atomic_number": {
+          "legacy_value": 4.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 4.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.57,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.57
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Be"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 10.811,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 10.811
+        },
+        "atomic_number": {
+          "legacy_value": 5.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 5.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.04,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.04
+        }
+      },
+      "support_status": "supported",
+      "symbol": "B"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 12.011,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 12.011
+        },
+        "atomic_number": {
+          "legacy_value": 6.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 6.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.55,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.55
+        }
+      },
+      "support_status": "supported",
+      "symbol": "C"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 14.007,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 14.007
+        },
+        "atomic_number": {
+          "legacy_value": 7.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 7.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 3.04,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 3.04
+        }
+      },
+      "support_status": "supported",
+      "symbol": "N"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 15.999,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 15.999
+        },
+        "atomic_number": {
+          "legacy_value": 8.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 8.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 3.44,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 3.44
+        }
+      },
+      "support_status": "supported",
+      "symbol": "O"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 18.998,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 18.998
+        },
+        "atomic_number": {
+          "legacy_value": 9.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 9.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 3.98,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 3.98
+        }
+      },
+      "support_status": "supported",
+      "symbol": "F"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 20.18,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 20.18
+        },
+        "atomic_number": {
+          "legacy_value": 10.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 10.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.0,
+          "note": "Noble-gas Pauling electronegativity is not used as a governed numeric feature; the legacy value is retained only for historical reproduction. Legacy featurize() silently replaced its 0.0 placeholder with 2.0.",
+          "property": "electronegativity",
+          "status": "not_applicable",
+          "value": null
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ne"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 22.99,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 22.99
+        },
+        "atomic_number": {
+          "legacy_value": 11.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 11.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.93,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.93
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Na"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 24.305,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 24.305
+        },
+        "atomic_number": {
+          "legacy_value": 12.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 12.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.31,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.31
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Mg"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 26.982,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 26.982
+        },
+        "atomic_number": {
+          "legacy_value": 13.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 13.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.61,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.61
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Al"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 28.085,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 28.085
+        },
+        "atomic_number": {
+          "legacy_value": 14.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 14.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.9,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.9
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Si"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 30.974,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 30.974
+        },
+        "atomic_number": {
+          "legacy_value": 15.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 15.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.19,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.19
+        }
+      },
+      "support_status": "supported",
+      "symbol": "P"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 32.065,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 32.065
+        },
+        "atomic_number": {
+          "legacy_value": 16.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 16.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.58,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.58
+        }
+      },
+      "support_status": "supported",
+      "symbol": "S"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 35.453,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 35.453
+        },
+        "atomic_number": {
+          "legacy_value": 17.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 17.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 3.16,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 3.16
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Cl"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 39.948,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 39.948
+        },
+        "atomic_number": {
+          "legacy_value": 18.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 18.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.0,
+          "note": "Noble-gas Pauling electronegativity is not used as a governed numeric feature; the legacy value is retained only for historical reproduction. Legacy featurize() silently replaced its 0.0 placeholder with 2.0.",
+          "property": "electronegativity",
+          "status": "not_applicable",
+          "value": null
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ar"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 39.098,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 39.098
+        },
+        "atomic_number": {
+          "legacy_value": 19.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 19.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.82,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.82
+        }
+      },
+      "support_status": "supported",
+      "symbol": "K"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 40.078,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 40.078
+        },
+        "atomic_number": {
+          "legacy_value": 20.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 20.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.0,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.0
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ca"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 44.956,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 44.956
+        },
+        "atomic_number": {
+          "legacy_value": 21.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 21.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.36,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.36
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Sc"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 47.867,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 47.867
+        },
+        "atomic_number": {
+          "legacy_value": 22.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 22.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.54,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.54
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ti"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 50.942,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 50.942
+        },
+        "atomic_number": {
+          "legacy_value": 23.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 23.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.63,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.63
+        }
+      },
+      "support_status": "supported",
+      "symbol": "V"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 51.996,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 51.996
+        },
+        "atomic_number": {
+          "legacy_value": 24.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 24.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.66,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.66
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Cr"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 54.938,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 54.938
+        },
+        "atomic_number": {
+          "legacy_value": 25.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 25.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.55,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.55
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Mn"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 55.845,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 55.845
+        },
+        "atomic_number": {
+          "legacy_value": 26.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 26.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.83,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.83
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Fe"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 58.933,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 58.933
+        },
+        "atomic_number": {
+          "legacy_value": 27.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 27.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.88,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.88
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Co"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 58.693,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 58.693
+        },
+        "atomic_number": {
+          "legacy_value": 28.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 28.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.91,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.91
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ni"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 63.546,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 63.546
+        },
+        "atomic_number": {
+          "legacy_value": 29.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 29.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.9,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.9
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Cu"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 65.409,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 65.409
+        },
+        "atomic_number": {
+          "legacy_value": 30.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 30.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.65,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.65
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Zn"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 69.723,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 69.723
+        },
+        "atomic_number": {
+          "legacy_value": 31.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 31.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.81,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.81
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ga"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 72.641,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 72.641
+        },
+        "atomic_number": {
+          "legacy_value": 32.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 32.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.01,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.01
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ge"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 74.922,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 74.922
+        },
+        "atomic_number": {
+          "legacy_value": 33.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 33.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.18,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.18
+        }
+      },
+      "support_status": "supported",
+      "symbol": "As"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 78.96,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 78.96
+        },
+        "atomic_number": {
+          "legacy_value": 34.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 34.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.55,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.55
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Se"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 79.904,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 79.904
+        },
+        "atomic_number": {
+          "legacy_value": 35.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 35.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.96,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.96
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Br"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 83.798,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 83.798
+        },
+        "atomic_number": {
+          "legacy_value": 36.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 36.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 3.0,
+          "note": "Finite value from the legacy ELEM table. The legacy table supplies a finite value for this noble gas and does not use the 2.0 replacement.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 3.0
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Kr"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 85.468,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 85.468
+        },
+        "atomic_number": {
+          "legacy_value": 37.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 37.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.82,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.82
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Rb"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 87.62,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 87.62
+        },
+        "atomic_number": {
+          "legacy_value": 38.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 38.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.95,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.95
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Sr"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 88.906,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 88.906
+        },
+        "atomic_number": {
+          "legacy_value": 39.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 39.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.22,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.22
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Y"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 91.224,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 91.224
+        },
+        "atomic_number": {
+          "legacy_value": 40.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 40.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.33,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.33
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Zr"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 92.906,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 92.906
+        },
+        "atomic_number": {
+          "legacy_value": 41.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 41.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.6,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.6
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Nb"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 95.94,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 95.94
+        },
+        "atomic_number": {
+          "legacy_value": 42.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 42.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.16,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.16
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Mo"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 98.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 98.0
+        },
+        "atomic_number": {
+          "legacy_value": 43.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 43.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.9,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.9
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Tc"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 101.07,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 101.07
+        },
+        "atomic_number": {
+          "legacy_value": 44.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 44.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ru"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 102.906,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 102.906
+        },
+        "atomic_number": {
+          "legacy_value": 45.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 45.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.28,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.28
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Rh"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 106.42,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 106.42
+        },
+        "atomic_number": {
+          "legacy_value": 46.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 46.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Pd"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 107.868,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 107.868
+        },
+        "atomic_number": {
+          "legacy_value": 47.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 47.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.93,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.93
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ag"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 112.411,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 112.411
+        },
+        "atomic_number": {
+          "legacy_value": 48.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 48.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.69,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.69
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Cd"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 114.818,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 114.818
+        },
+        "atomic_number": {
+          "legacy_value": 49.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 49.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.78,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.78
+        }
+      },
+      "support_status": "supported",
+      "symbol": "In"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 118.71,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 118.71
+        },
+        "atomic_number": {
+          "legacy_value": 50.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 50.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.96,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.96
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Sn"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 121.76,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 121.76
+        },
+        "atomic_number": {
+          "legacy_value": 51.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 51.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.05,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.05
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Sb"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 127.6,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 127.6
+        },
+        "atomic_number": {
+          "legacy_value": 52.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 52.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.1,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.1
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Te"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 126.904,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 126.904
+        },
+        "atomic_number": {
+          "legacy_value": 53.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 53.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.66,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.66
+        }
+      },
+      "support_status": "supported",
+      "symbol": "I"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 131.293,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 131.293
+        },
+        "atomic_number": {
+          "legacy_value": 54.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 54.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.6,
+          "note": "Finite value from the legacy ELEM table. The legacy table supplies a finite value for this noble gas and does not use the 2.0 replacement.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.6
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Xe"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 132.905,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 132.905
+        },
+        "atomic_number": {
+          "legacy_value": 55.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 55.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.79,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.79
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Cs"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 137.327,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 137.327
+        },
+        "atomic_number": {
+          "legacy_value": 56.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 56.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 0.89,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 0.89
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ba"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 138.905,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 138.905
+        },
+        "atomic_number": {
+          "legacy_value": 57.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 57.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.1,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.1
+        }
+      },
+      "support_status": "supported",
+      "symbol": "La"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 140.116,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 140.116
+        },
+        "atomic_number": {
+          "legacy_value": 58.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 58.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.12,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.12
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ce"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 140.908,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 140.908
+        },
+        "atomic_number": {
+          "legacy_value": 59.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 59.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.13,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.13
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Pr"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 144.242,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 144.242
+        },
+        "atomic_number": {
+          "legacy_value": 60.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 60.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.14,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.14
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Nd"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 145.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 145.0
+        },
+        "atomic_number": {
+          "legacy_value": 61.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 61.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.13,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.13
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Pm"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 150.36,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 150.36
+        },
+        "atomic_number": {
+          "legacy_value": 62.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 62.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.17,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.17
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Sm"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 151.964,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 151.964
+        },
+        "atomic_number": {
+          "legacy_value": 63.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 63.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Eu"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 157.25,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 157.25
+        },
+        "atomic_number": {
+          "legacy_value": 64.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 64.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Gd"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 158.925,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 158.925
+        },
+        "atomic_number": {
+          "legacy_value": 65.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 65.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.1,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.1
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Tb"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 162.5,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 162.5
+        },
+        "atomic_number": {
+          "legacy_value": 66.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 66.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.22,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.22
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Dy"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 164.93,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 164.93
+        },
+        "atomic_number": {
+          "legacy_value": 67.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 67.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.23,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.23
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ho"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 167.259,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 167.259
+        },
+        "atomic_number": {
+          "legacy_value": 68.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 68.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.24,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.24
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Er"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 168.934,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 168.934
+        },
+        "atomic_number": {
+          "legacy_value": 69.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 69.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.25,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.25
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Tm"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 173.054,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 173.054
+        },
+        "atomic_number": {
+          "legacy_value": 70.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 70.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.1,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.1
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Yb"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 174.967,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 174.967
+        },
+        "atomic_number": {
+          "legacy_value": 71.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 71.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.27,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.27
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Lu"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 178.49,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 178.49
+        },
+        "atomic_number": {
+          "legacy_value": 72.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 72.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.3,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.3
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Hf"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 180.948,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 180.948
+        },
+        "atomic_number": {
+          "legacy_value": 73.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 73.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.5,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.5
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ta"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 183.84,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 183.84
+        },
+        "atomic_number": {
+          "legacy_value": 74.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 74.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.36,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.36
+        }
+      },
+      "support_status": "supported",
+      "symbol": "W"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 186.207,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 186.207
+        },
+        "atomic_number": {
+          "legacy_value": 75.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 75.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.9,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.9
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Re"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 190.23,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 190.23
+        },
+        "atomic_number": {
+          "legacy_value": 76.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 76.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Os"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 192.217,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 192.217
+        },
+        "atomic_number": {
+          "legacy_value": 77.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 77.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.2,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.2
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Ir"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 195.084,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 195.084
+        },
+        "atomic_number": {
+          "legacy_value": 78.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 78.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.28,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.28
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Pt"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 196.967,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 196.967
+        },
+        "atomic_number": {
+          "legacy_value": 79.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 79.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.54,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.54
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Au"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 200.59,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 200.59
+        },
+        "atomic_number": {
+          "legacy_value": 80.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 80.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.0,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.0
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Hg"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 204.383,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 204.383
+        },
+        "atomic_number": {
+          "legacy_value": 81.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 81.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.62,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.62
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Tl"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 207.2,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 207.2
+        },
+        "atomic_number": {
+          "legacy_value": 82.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 82.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.33,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.33
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Pb"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 208.98,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 208.98
+        },
+        "atomic_number": {
+          "legacy_value": 83.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 83.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 2.02,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 2.02
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Bi"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Po"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "At"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Rn"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Fr"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Ra"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Ac"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 232.038,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 232.038
+        },
+        "atomic_number": {
+          "legacy_value": 90.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 90.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.3,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.3
+        }
+      },
+      "support_status": "supported",
+      "symbol": "Th"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Pa"
+    },
+    {
+      "legacy_behavior": "included_in_legacy_11d_features_with_zero_en_replaced_by_2.0_for_He_Ne_Ar",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": 238.029,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_mass",
+          "status": "supported",
+          "value": 238.029
+        },
+        "atomic_number": {
+          "legacy_value": 92.0,
+          "note": "Present in legacy ELEM table.",
+          "property": "atomic_number",
+          "status": "supported",
+          "value": 92.0
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is unavailable in the current data table and is not included in the 11-dimensional feature contract.",
+          "property": "atomic_radius",
+          "status": "missing",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": 1.38,
+          "note": "Finite value from the legacy ELEM table.",
+          "property": "electronegativity",
+          "status": "supported",
+          "value": 1.38
+        }
+      },
+      "support_status": "supported",
+      "symbol": "U"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Np"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Pu"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Am"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Cm"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Bk"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Cf"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Es"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Fm"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Md"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "No"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Lr"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Rf"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Db"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Sg"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Bh"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Hs"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Mt"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Ds"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Rg"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Cn"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Nh"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Fl"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Mc"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Lv"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Ts"
+    },
+    {
+      "legacy_behavior": "omitted_from_numeric_statistics_but_still_counted_in_element_count_and_total_atoms",
+      "properties": {
+        "atomic_mass": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_mass",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_number": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "atomic_number",
+          "status": "unsupported",
+          "value": null
+        },
+        "atomic_radius": {
+          "legacy_value": null,
+          "note": "Atomic radius is not part of the 11-dimensional legacy feature vector.",
+          "property": "atomic_radius",
+          "status": "unsupported",
+          "value": null
+        },
+        "electronegativity": {
+          "legacy_value": null,
+          "note": "Not present in legacy ELEM registry.",
+          "property": "electronegativity",
+          "status": "unsupported",
+          "value": null
+        }
+      },
+      "support_status": "unsupported",
+      "symbol": "Og"
+    }
+  ],
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "legacy_feature_implementation_sha256": "d1e1b871b237e84736d1531bad3edfe0978468d7a500a92f594a429b6c29a946",
+  "legacy_feature_names": [
+    "element_count",
+    "total_atoms",
+    "atomic_number_mean",
+    "atomic_number_std",
+    "atomic_number_min",
+    "atomic_number_max",
+    "electronegativity_mean",
+    "electronegativity_std",
+    "electronegativity_min",
+    "electronegativity_max",
+    "atomic_mass_mean"
+  ],
+  "missing_value_policy": {
+    "legacy_compatibility": "preserve_existing_featurize_output_only_for_historical_reproduction",
+    "missing": "surface_explicitly_do_not_substitute_physically_meaningful_default",
+    "not_applicable": "surface_explicitly_do_not_substitute_physically_meaningful_default",
+    "unsupported": "fail_closed_no_governed_feature_vector"
+  },
+  "registry_scope": "periodic_table_elements_1_to_118",
+  "schema_version": "mat-ai/wp10.9.2-element-support-schema/v1",
+  "stage": "WP10.9.2",
+  "status_counts": {
+    "supported": 85,
+    "unsupported": 33
+  }
+}

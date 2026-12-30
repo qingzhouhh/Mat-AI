@@ -1,0 +1,212 @@
+{
+  "baseline_model_id": "existing_bandgap_random_forest",
+  "baseline_model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+  "candidate_count": 6,
+  "candidate_promoted": false,
+  "candidates": [
+    {
+      "blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "training_license_not_approved"
+      ],
+      "candidate_id": "existing_bandgap_random_forest",
+      "candidate_registry_eligible": false,
+      "evaluation_executed": false,
+      "evaluation_status": "blocked",
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "metrics": null,
+      "missing_modules": [],
+      "module_availability": {
+        "numpy": true,
+        "sklearn": true
+      },
+      "promotion_eligible": false,
+      "required_modules": [
+        "sklearn",
+        "numpy"
+      ],
+      "role": "frozen_baseline_only",
+      "structure_required": false,
+      "training_executed": false,
+      "training_required": false,
+      "training_status": "not_applicable_frozen_baseline"
+    },
+    {
+      "blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "training_license_not_approved"
+      ],
+      "candidate_id": "composition_random_forest_retrain",
+      "candidate_registry_eligible": false,
+      "evaluation_executed": false,
+      "evaluation_status": "blocked",
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "metrics": null,
+      "missing_modules": [],
+      "module_availability": {
+        "numpy": true,
+        "sklearn": true
+      },
+      "promotion_eligible": false,
+      "required_modules": [
+        "sklearn",
+        "numpy"
+      ],
+      "role": "controlled_candidate",
+      "structure_required": false,
+      "training_executed": false,
+      "training_required": true,
+      "training_status": "blocked"
+    },
+    {
+      "blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved"
+      ],
+      "candidate_id": "composition_xgboost",
+      "candidate_registry_eligible": false,
+      "evaluation_executed": false,
+      "evaluation_status": "blocked",
+      "family": "XGBoostRegressor",
+      "feature_mode": "composition_only",
+      "metrics": null,
+      "missing_modules": [
+        "xgboost"
+      ],
+      "module_availability": {
+        "numpy": true,
+        "xgboost": false
+      },
+      "promotion_eligible": false,
+      "required_modules": [
+        "xgboost",
+        "numpy"
+      ],
+      "role": "controlled_candidate",
+      "structure_required": false,
+      "training_executed": false,
+      "training_required": true,
+      "training_status": "blocked"
+    },
+    {
+      "blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved"
+      ],
+      "candidate_id": "composition_lightgbm",
+      "candidate_registry_eligible": false,
+      "evaluation_executed": false,
+      "evaluation_status": "blocked",
+      "family": "LightGBMRegressor",
+      "feature_mode": "composition_only",
+      "metrics": null,
+      "missing_modules": [
+        "lightgbm"
+      ],
+      "module_availability": {
+        "lightgbm": false,
+        "numpy": true
+      },
+      "promotion_eligible": false,
+      "required_modules": [
+        "lightgbm",
+        "numpy"
+      ],
+      "role": "optional_controlled_candidate",
+      "structure_required": false,
+      "training_executed": false,
+      "training_required": true,
+      "training_status": "blocked"
+    },
+    {
+      "blockers": [
+        "calculation_method_not_verified",
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved",
+        "verified_structure_pairing_count_is_zero"
+      ],
+      "candidate_id": "crystal_graph_cnn",
+      "candidate_registry_eligible": false,
+      "evaluation_executed": false,
+      "evaluation_status": "blocked",
+      "family": "CGCNN",
+      "feature_mode": "structure_aware",
+      "metrics": null,
+      "missing_modules": [
+        "torch_geometric"
+      ],
+      "module_availability": {
+        "torch": true,
+        "torch_geometric": false
+      },
+      "promotion_eligible": false,
+      "required_modules": [
+        "torch",
+        "torch_geometric"
+      ],
+      "role": "controlled_candidate",
+      "structure_required": true,
+      "training_executed": false,
+      "training_required": true,
+      "training_status": "blocked"
+    },
+    {
+      "blockers": [
+        "calculation_method_not_verified",
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved",
+        "verified_structure_pairing_count_is_zero"
+      ],
+      "candidate_id": "crystal_graph_megnet",
+      "candidate_registry_eligible": false,
+      "evaluation_executed": false,
+      "evaluation_status": "blocked",
+      "family": "MEGNet",
+      "feature_mode": "structure_aware",
+      "metrics": null,
+      "missing_modules": [
+        "torch_geometric"
+      ],
+      "module_availability": {
+        "torch": true,
+        "torch_geometric": false
+      },
+      "promotion_eligible": false,
+      "required_modules": [
+        "torch",
+        "torch_geometric"
+      ],
+      "role": "controlled_candidate",
+      "structure_required": true,
+      "training_executed": false,
+      "training_required": true,
+      "training_status": "blocked"
+    }
+  ],
+  "decision": "retain_baseline",
+  "evaluated_candidate_count": 0,
+  "generated_at": "2026-12-30T00:36:49+00:00",
+  "promotion_eligible_count": 0,
+  "schema_version": "mat-ai/wp10.11-candidate-registry/v1",
+  "selection_policy": "retain_frozen_baseline_until_all_data_authorization_independent_evaluation_and_explicit_training_gates_close",
+  "stage": "WP10.11",
+  "trained_candidate_count": 0
+}

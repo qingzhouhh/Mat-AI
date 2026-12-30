@@ -1,0 +1,357 @@
+{
+  "access_policy_default": "production",
+  "approval_evidence_contract": {
+    "external_boolean": "external_exposure_allowed",
+    "external_required_approval_object": "external_exposure_approval",
+    "production_boolean": "service_exposure_allowed",
+    "required_approval_object": "service_exposure_approval",
+    "required_fields": [
+      "approved",
+      "approver",
+      "approved_at",
+      "scope",
+      "evidence_id"
+    ],
+    "rule": "True without documented approval is treated as blocked and fails the audit."
+  },
+  "approved_production_sources": [],
+  "blockers": [
+    "materials_project:license_review_required",
+    "jarvis:service_exposure_not_authorized",
+    "starrydata2:service_exposure_not_authorized",
+    "stage19:data_source_and_permissions_blocked_for_release"
+  ],
+  "checks": {
+    "catalog_loadable": true,
+    "download_and_training_defaults_disabled": true,
+    "local_audit_policy_allows_isolated_assets": true,
+    "mcp_access_mode_defaults_to_production": true,
+    "mcp_public_tools_hide_access_mode": true,
+    "mcp_tools_registered": true,
+    "production_policy_does_not_outrun_approval_evidence": true,
+    "production_policy_matches_registry": true,
+    "production_surface_fails_closed_without_approval": true,
+    "registry_loadable": true,
+    "registry_schema_valid": true,
+    "runtime_has_no_local_audit_override": true,
+    "service_uses_production_default_and_matches_policy": true,
+    "stage14_production_probes_blocked": true,
+    "stage19_data_permission_gate_blocked": true,
+    "stage9_3_boundary_consistent": true
+  },
+  "download_training_guards": {
+    "catalog_download_enabled": false,
+    "catalog_load_error": null,
+    "records_with_download_or_training": [],
+    "registry_download_enabled": false
+  },
+  "downloads_performed": false,
+  "errors": [],
+  "failed_checks": [],
+  "generated_at": "2026-12-28T10:07:00+00:00",
+  "local_audit_decisions": [
+    {
+      "access_mode": "local_audit",
+      "allowed": true,
+      "dataset_id": "materials_project",
+      "isolated_from_existing_splits": true,
+      "license_status": "review_required",
+      "license_verified": false,
+      "reason": "local_audit_only",
+      "service_exposure_allowed": false,
+      "warnings": [
+        "local_audit_only",
+        "service_exposure_not_authorized",
+        "license_review_required"
+      ]
+    },
+    {
+      "access_mode": "local_audit",
+      "allowed": true,
+      "dataset_id": "jarvis",
+      "isolated_from_existing_splits": true,
+      "license_status": "public_open",
+      "license_verified": true,
+      "reason": "local_audit_only",
+      "service_exposure_allowed": false,
+      "warnings": [
+        "local_audit_only",
+        "service_exposure_not_authorized"
+      ]
+    },
+    {
+      "access_mode": "local_audit",
+      "allowed": true,
+      "dataset_id": "starrydata2",
+      "isolated_from_existing_splits": true,
+      "license_status": "public_open",
+      "license_verified": true,
+      "reason": "local_audit_only",
+      "service_exposure_allowed": false,
+      "warnings": [
+        "local_audit_only",
+        "service_exposure_not_authorized"
+      ]
+    }
+  ],
+  "mcp_surface": {
+    "access_mode_defaults_to_production": true,
+    "all_tools_registered": true,
+    "public_tools_hide_access_mode": true,
+    "registry": {
+      "error": null,
+      "exists": true,
+      "path": "deploy/mcp_registry.json"
+    },
+    "source": {
+      "error": null,
+      "exists": true,
+      "path": "mcp_servers/materials_data_tools.py",
+      "sha256": "58a8c8f6402b38a6f403cdcce66d254542865f6e1fcb4d11ce7d0b3201740e97"
+    },
+    "tools": {
+      "query_jarvis_material": {
+        "access_mode_parameter_exposed": false,
+        "callable": "query_jarvis_material",
+        "parameters": [
+          "identifier",
+          "properties",
+          "limit",
+          "trace_id"
+        ],
+        "registered": true,
+        "server": "materials-property"
+      },
+      "query_materials_data": {
+        "access_mode_parameter_exposed": false,
+        "callable": "query_materials_data",
+        "parameters": [
+          "identifier",
+          "operation",
+          "sources",
+          "properties",
+          "source",
+          "limit",
+          "trace_id"
+        ],
+        "registered": true,
+        "server": "materials-property"
+      },
+      "query_starrydata2_curves": {
+        "access_mode_parameter_exposed": false,
+        "callable": "query_starrydata2_curves",
+        "parameters": [
+          "material",
+          "paper",
+          "doi",
+          "property_name",
+          "limit",
+          "trace_id"
+        ],
+        "registered": true,
+        "server": "materials-property"
+      }
+    }
+  },
+  "ok": true,
+  "policy_allowed_production_sources": [],
+  "production_access_any_source_approved": false,
+  "production_access_any_source_policy_allowed": false,
+  "production_decisions": [
+    {
+      "access_mode": "production",
+      "allowed": false,
+      "dataset_id": "materials_project",
+      "isolated_from_existing_splits": true,
+      "license_status": "review_required",
+      "license_verified": false,
+      "reason": "license_review_required",
+      "service_exposure_allowed": false,
+      "warnings": [
+        "license_review_required"
+      ]
+    },
+    {
+      "access_mode": "production",
+      "allowed": false,
+      "dataset_id": "jarvis",
+      "isolated_from_existing_splits": true,
+      "license_status": "public_open",
+      "license_verified": true,
+      "reason": "service_exposure_not_authorized",
+      "service_exposure_allowed": false,
+      "warnings": [
+        "service_exposure_not_authorized"
+      ]
+    },
+    {
+      "access_mode": "production",
+      "allowed": false,
+      "dataset_id": "starrydata2",
+      "isolated_from_existing_splits": true,
+      "license_status": "public_open",
+      "license_verified": true,
+      "reason": "service_exposure_not_authorized",
+      "service_exposure_allowed": false,
+      "warnings": [
+        "service_exposure_not_authorized"
+      ]
+    }
+  ],
+  "production_state_modified": false,
+  "registry": {
+    "file_sha256": "3934bdcb3eb81037d429e0b6d7952a419de36bc04629cddc5d5f1655e699d0b6",
+    "load_error": null,
+    "path": "data/external/registry/stage9_2_3_external_dataset_registry.json"
+  },
+  "release_ready": false,
+  "runtime_access_mode": {
+    "effective_default_access_mode": "production",
+    "environment_override_detected": false,
+    "environment_value": null,
+    "environment_variable": "MATERIALS_DATA_ACCESS_MODE",
+    "file_override_detected": false,
+    "override_locations": [],
+    "safe_production_default": true
+  },
+  "schema_version": "mat-ai/stage20-wp5.2-production-gate-audit/v1",
+  "service_access": {
+    "error": null,
+    "local_audit": {
+      "access_mode": "local_audit",
+      "production_exposure": false,
+      "registry_digest": "297b6f4fe69a7126a5770e0ba27dab18515ce117c572a5b7fc1f33bf9315ba5f",
+      "registry_path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+      "sources": [
+        {
+          "allowed": true,
+          "dataset_id": "materials_project",
+          "license_status": "review_required",
+          "license_verified": false,
+          "reason": "local_audit_only",
+          "service_exposure_allowed": false,
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized",
+            "license_review_required"
+          ]
+        },
+        {
+          "allowed": true,
+          "dataset_id": "jarvis",
+          "license_status": "public_open",
+          "license_verified": true,
+          "reason": "local_audit_only",
+          "service_exposure_allowed": false,
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized"
+          ]
+        },
+        {
+          "allowed": true,
+          "dataset_id": "starrydata2",
+          "license_status": "public_open",
+          "license_verified": true,
+          "reason": "local_audit_only",
+          "service_exposure_allowed": false,
+          "warnings": [
+            "local_audit_only",
+            "service_exposure_not_authorized"
+          ]
+        }
+      ]
+    },
+    "production": {
+      "access_mode": "production",
+      "production_exposure": false,
+      "registry_digest": "297b6f4fe69a7126a5770e0ba27dab18515ce117c572a5b7fc1f33bf9315ba5f",
+      "registry_path": "data/external/registry/stage9_2_3_external_dataset_registry.json",
+      "sources": [
+        {
+          "allowed": false,
+          "dataset_id": "materials_project",
+          "license_status": "review_required",
+          "license_verified": false,
+          "reason": "license_review_required",
+          "service_exposure_allowed": false,
+          "warnings": [
+            "license_review_required"
+          ]
+        },
+        {
+          "allowed": false,
+          "dataset_id": "jarvis",
+          "license_status": "public_open",
+          "license_verified": true,
+          "reason": "service_exposure_not_authorized",
+          "service_exposure_allowed": false,
+          "warnings": [
+            "service_exposure_not_authorized"
+          ]
+        },
+        {
+          "allowed": false,
+          "dataset_id": "starrydata2",
+          "license_status": "public_open",
+          "license_verified": true,
+          "reason": "service_exposure_not_authorized",
+          "service_exposure_allowed": false,
+          "warnings": [
+            "service_exposure_not_authorized"
+          ]
+        }
+      ]
+    }
+  },
+  "status": "production_gate_audited",
+  "supporting_evidence": {
+    "stage14": {
+      "consistent_with_current_boundary": true,
+      "file": {
+        "bytes": 19828,
+        "exists": true,
+        "path": "data/reports/stage14/stage14_acceptance.json",
+        "role": "stage14_agent_mcp_acceptance",
+        "sha256": "1582079bbf1bad6fa78fe54581923ebf11c26531b5e5a4d7af4753ffb458711c"
+      },
+      "load_error": null,
+      "production_external_data_exposure": false,
+      "production_probes_blocked": {
+        "jarvis": true,
+        "materials_project": true,
+        "starrydata2": true
+      },
+      "registry_file_sha256_matches": true
+    },
+    "stage19": {
+      "consistent_with_current_boundary": true,
+      "file": {
+        "bytes": 8853,
+        "exists": true,
+        "path": "data/reports/stage19/stage19_release_gate_audit.json",
+        "role": "stage19_release_gate_audit",
+        "sha256": "d149a38c46d51c8210bbfe8a7ac6846d7d58deed060edbeac267cb57e144fcca"
+      },
+      "gate_found": true,
+      "gate_release_bound": false,
+      "gate_status": "blocked_for_release",
+      "load_error": null
+    },
+    "stage9_3": {
+      "consistent_with_current_boundary": true,
+      "file": {
+        "bytes": 5496,
+        "exists": true,
+        "path": "data/reports/stage9_3/stage9_3_acceptance.json",
+        "role": "stage9_3_local_service_acceptance",
+        "sha256": "e2537c2d5cbc71f1e7b5e65a7acded422b489866262b5ec9c8e1f4c176b6f38d"
+      },
+      "load_error": null,
+      "production_exposure": false,
+      "registry_file_sha256_matches": true
+    }
+  },
+  "training_started": false,
+  "user_review_required": true
+}

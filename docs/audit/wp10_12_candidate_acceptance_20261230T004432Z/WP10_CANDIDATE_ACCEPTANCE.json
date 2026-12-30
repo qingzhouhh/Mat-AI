@@ -1,0 +1,1543 @@
+{
+  "acceptance_candidate_count": 5,
+  "accepted_candidate_count": 0,
+  "assessments": [
+    {
+      "acceptance_candidate": false,
+      "assessment": "frozen_baseline_retained",
+      "candidate_accepted": false,
+      "candidate_id": "existing_bandgap_random_forest",
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_0_HISTORICAL_BASELINE.json"
+      ],
+      "gates": [],
+      "promotion_eligible": false,
+      "reason": "baseline_model_is_not_a_new_candidate",
+      "role": "frozen_baseline_only",
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "training_license_not_approved"
+      ]
+    },
+    {
+      "acceptance_candidate": true,
+      "assessment": "blocked_retain_baseline",
+      "candidate_accepted": false,
+      "candidate_id": "composition_random_forest_retrain",
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+      ],
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "gates": [
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_candidate_metrics",
+            "scientific_thresholds_not_frozen",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC01_scientific_metric_threshold",
+          "label": "科学指标达到预定义门槛",
+          "observed": {
+            "metrics": null,
+            "threshold_status": "proposal_only"
+          },
+          "reason": "没有已执行的候选实验，也没有冻结的候选验收结论。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_ablation_execution",
+            "no_regression_evidence",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+          ],
+          "gate_id": "AC02_no_unacceptable_side_effect",
+          "label": "没有不可接受的副作用",
+          "observed": {
+            "ablation_executed": false,
+            "regression_evidence": null
+          },
+          "reason": "消融和回归未执行，无法证明没有副作用。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC03_independent_dataset_validation",
+          "label": "独立数据集验证通过",
+          "observed": {
+            "independent_evaluation_status": "blocked"
+          },
+          "reason": "没有经授权的独立评测集，历史测试集不能替代 Holdout。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "paper_group_metadata_missing",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC04_cross_paper_generalization",
+          "label": "跨论文泛化通过",
+          "observed": {
+            "paper_group_status": "not_available"
+          },
+          "reason": "当前数据没有受治理的 paper_group_id，不能虚构跨论文验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "model_license_not_approved",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC05_data_and_model_license",
+          "label": "数据和模型许可明确",
+          "observed": {
+            "training_license_status": "review_required"
+          },
+          "reason": "训练数据许可仍为 review_required，模型使用许可也未关闭。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_config_not_frozen",
+            "candidate_weights_not_created",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC06_weights_and_config_traceability",
+          "label": "权重和配置可追溯",
+          "observed": {
+            "candidate_weight_sha256": null,
+            "config_digest": null
+          },
+          "reason": "候选尚未训练，不存在可复核的候选权重与冻结配置。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_interface_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC07_inference_interface_compatibility",
+          "label": "推理接口兼容",
+          "observed": {
+            "interface_contract_verified": false
+          },
+          "reason": "候选推理入口未实现或未在隔离测试中验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_resource_profile_not_measured",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC08_resource_consumption",
+          "label": "资源消耗满足要求",
+          "observed": {
+            "missing_modules": [],
+            "p95_latency": null,
+            "peak_memory": null
+          },
+          "reason": "候选未运行，无法测量延迟、内存或显存。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_rollback_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC09_rollback_plan",
+          "label": "回滚方案已验证",
+          "observed": {
+            "rollback_plan": null,
+            "rollback_verified": false
+          },
+          "reason": "没有针对候选的回滚演练或验证证据。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "human_candidate_acceptance_not_recorded",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/BANDGAP_CANDIDATE_ACCEPTANCE_POLICY.md"
+          ],
+          "gate_id": "AC10_human_approval",
+          "label": "人工审核通过",
+          "observed": {
+            "approval_id": null,
+            "approved": false,
+            "approver": null
+          },
+          "reason": "G9 候选验收需要独立人工审核和明确批准记录。",
+          "required": true,
+          "status": "requires_authorization"
+        }
+      ],
+      "promotion_eligible": false,
+      "reason": "one_or_more_acceptance_gates_not_verified",
+      "role": "controlled_candidate",
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "training_license_not_approved"
+      ]
+    },
+    {
+      "acceptance_candidate": true,
+      "assessment": "blocked_retain_baseline",
+      "candidate_accepted": false,
+      "candidate_id": "composition_xgboost",
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+      ],
+      "family": "XGBoostRegressor",
+      "feature_mode": "composition_only",
+      "gates": [
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_candidate_metrics",
+            "required_modules_not_available",
+            "scientific_thresholds_not_frozen",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC01_scientific_metric_threshold",
+          "label": "科学指标达到预定义门槛",
+          "observed": {
+            "metrics": null,
+            "threshold_status": "proposal_only"
+          },
+          "reason": "没有已执行的候选实验，也没有冻结的候选验收结论。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_ablation_execution",
+            "no_regression_evidence",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+          ],
+          "gate_id": "AC02_no_unacceptable_side_effect",
+          "label": "没有不可接受的副作用",
+          "observed": {
+            "ablation_executed": false,
+            "regression_evidence": null
+          },
+          "reason": "消融和回归未执行，无法证明没有副作用。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC03_independent_dataset_validation",
+          "label": "独立数据集验证通过",
+          "observed": {
+            "independent_evaluation_status": "blocked"
+          },
+          "reason": "没有经授权的独立评测集，历史测试集不能替代 Holdout。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "paper_group_metadata_missing",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC04_cross_paper_generalization",
+          "label": "跨论文泛化通过",
+          "observed": {
+            "paper_group_status": "not_available"
+          },
+          "reason": "当前数据没有受治理的 paper_group_id，不能虚构跨论文验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "model_license_not_approved",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC05_data_and_model_license",
+          "label": "数据和模型许可明确",
+          "observed": {
+            "training_license_status": "review_required"
+          },
+          "reason": "训练数据许可仍为 review_required，模型使用许可也未关闭。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_config_not_frozen",
+            "candidate_weights_not_created",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC06_weights_and_config_traceability",
+          "label": "权重和配置可追溯",
+          "observed": {
+            "candidate_weight_sha256": null,
+            "config_digest": null
+          },
+          "reason": "候选尚未训练，不存在可复核的候选权重与冻结配置。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_interface_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC07_inference_interface_compatibility",
+          "label": "推理接口兼容",
+          "observed": {
+            "interface_contract_verified": false
+          },
+          "reason": "候选推理入口未实现或未在隔离测试中验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_resource_profile_not_measured",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "missing_module:xgboost",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC08_resource_consumption",
+          "label": "资源消耗满足要求",
+          "observed": {
+            "missing_modules": [
+              "xgboost"
+            ],
+            "p95_latency": null,
+            "peak_memory": null
+          },
+          "reason": "候选未运行，无法测量延迟、内存或显存。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_rollback_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC09_rollback_plan",
+          "label": "回滚方案已验证",
+          "observed": {
+            "rollback_plan": null,
+            "rollback_verified": false
+          },
+          "reason": "没有针对候选的回滚演练或验证证据。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "human_candidate_acceptance_not_recorded",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "training_license_not_approved",
+            "xgboost"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/BANDGAP_CANDIDATE_ACCEPTANCE_POLICY.md"
+          ],
+          "gate_id": "AC10_human_approval",
+          "label": "人工审核通过",
+          "observed": {
+            "approval_id": null,
+            "approved": false,
+            "approver": null
+          },
+          "reason": "G9 候选验收需要独立人工审核和明确批准记录。",
+          "required": true,
+          "status": "requires_authorization"
+        }
+      ],
+      "promotion_eligible": false,
+      "reason": "one_or_more_acceptance_gates_not_verified",
+      "role": "controlled_candidate",
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved",
+        "xgboost"
+      ]
+    },
+    {
+      "acceptance_candidate": true,
+      "assessment": "blocked_retain_baseline",
+      "candidate_accepted": false,
+      "candidate_id": "composition_lightgbm",
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+      ],
+      "family": "LightGBMRegressor",
+      "feature_mode": "composition_only",
+      "gates": [
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "no_candidate_metrics",
+            "required_modules_not_available",
+            "scientific_thresholds_not_frozen",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC01_scientific_metric_threshold",
+          "label": "科学指标达到预定义门槛",
+          "observed": {
+            "metrics": null,
+            "threshold_status": "proposal_only"
+          },
+          "reason": "没有已执行的候选实验，也没有冻结的候选验收结论。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "no_ablation_execution",
+            "no_regression_evidence",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+          ],
+          "gate_id": "AC02_no_unacceptable_side_effect",
+          "label": "没有不可接受的副作用",
+          "observed": {
+            "ablation_executed": false,
+            "regression_evidence": null
+          },
+          "reason": "消融和回归未执行，无法证明没有副作用。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC03_independent_dataset_validation",
+          "label": "独立数据集验证通过",
+          "observed": {
+            "independent_evaluation_status": "blocked"
+          },
+          "reason": "没有经授权的独立评测集，历史测试集不能替代 Holdout。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "paper_group_metadata_missing",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC04_cross_paper_generalization",
+          "label": "跨论文泛化通过",
+          "observed": {
+            "paper_group_status": "not_available"
+          },
+          "reason": "当前数据没有受治理的 paper_group_id，不能虚构跨论文验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "model_license_not_approved",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC05_data_and_model_license",
+          "label": "数据和模型许可明确",
+          "observed": {
+            "training_license_status": "review_required"
+          },
+          "reason": "训练数据许可仍为 review_required，模型使用许可也未关闭。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_config_not_frozen",
+            "candidate_weights_not_created",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC06_weights_and_config_traceability",
+          "label": "权重和配置可追溯",
+          "observed": {
+            "candidate_weight_sha256": null,
+            "config_digest": null
+          },
+          "reason": "候选尚未训练，不存在可复核的候选权重与冻结配置。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_interface_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC07_inference_interface_compatibility",
+          "label": "推理接口兼容",
+          "observed": {
+            "interface_contract_verified": false
+          },
+          "reason": "候选推理入口未实现或未在隔离测试中验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_resource_profile_not_measured",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "missing_module:lightgbm",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC08_resource_consumption",
+          "label": "资源消耗满足要求",
+          "observed": {
+            "missing_modules": [
+              "lightgbm"
+            ],
+            "p95_latency": null,
+            "peak_memory": null
+          },
+          "reason": "候选未运行，无法测量延迟、内存或显存。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "candidate_rollback_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC09_rollback_plan",
+          "label": "回滚方案已验证",
+          "observed": {
+            "rollback_plan": null,
+            "rollback_verified": false
+          },
+          "reason": "没有针对候选的回滚演练或验证证据。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing",
+            "human_candidate_acceptance_not_recorded",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "lightgbm",
+            "required_modules_not_available",
+            "training_license_not_approved"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/BANDGAP_CANDIDATE_ACCEPTANCE_POLICY.md"
+          ],
+          "gate_id": "AC10_human_approval",
+          "label": "人工审核通过",
+          "observed": {
+            "approval_id": null,
+            "approved": false,
+            "approver": null
+          },
+          "reason": "G9 候选验收需要独立人工审核和明确批准记录。",
+          "required": true,
+          "status": "requires_authorization"
+        }
+      ],
+      "promotion_eligible": false,
+      "reason": "one_or_more_acceptance_gates_not_verified",
+      "role": "optional_controlled_candidate",
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "lightgbm",
+        "required_modules_not_available",
+        "training_license_not_approved"
+      ]
+    },
+    {
+      "acceptance_candidate": true,
+      "assessment": "blocked_retain_baseline",
+      "candidate_accepted": false,
+      "candidate_id": "crystal_graph_cnn",
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+      ],
+      "family": "CGCNN",
+      "feature_mode": "structure_aware",
+      "gates": [
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_candidate_metrics",
+            "required_modules_not_available",
+            "scientific_thresholds_not_frozen",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC01_scientific_metric_threshold",
+          "label": "科学指标达到预定义门槛",
+          "observed": {
+            "metrics": null,
+            "threshold_status": "proposal_only"
+          },
+          "reason": "没有已执行的候选实验，也没有冻结的候选验收结论。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_ablation_execution",
+            "no_regression_evidence",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+          ],
+          "gate_id": "AC02_no_unacceptable_side_effect",
+          "label": "没有不可接受的副作用",
+          "observed": {
+            "ablation_executed": false,
+            "regression_evidence": null
+          },
+          "reason": "消融和回归未执行，无法证明没有副作用。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC03_independent_dataset_validation",
+          "label": "独立数据集验证通过",
+          "observed": {
+            "independent_evaluation_status": "blocked"
+          },
+          "reason": "没有经授权的独立评测集，历史测试集不能替代 Holdout。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "paper_group_metadata_missing",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC04_cross_paper_generalization",
+          "label": "跨论文泛化通过",
+          "observed": {
+            "paper_group_status": "not_available"
+          },
+          "reason": "当前数据没有受治理的 paper_group_id，不能虚构跨论文验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "model_license_not_approved",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC05_data_and_model_license",
+          "label": "数据和模型许可明确",
+          "observed": {
+            "training_license_status": "review_required"
+          },
+          "reason": "训练数据许可仍为 review_required，模型使用许可也未关闭。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_config_not_frozen",
+            "candidate_weights_not_created",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC06_weights_and_config_traceability",
+          "label": "权重和配置可追溯",
+          "observed": {
+            "candidate_weight_sha256": null,
+            "config_digest": null
+          },
+          "reason": "候选尚未训练，不存在可复核的候选权重与冻结配置。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_interface_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC07_inference_interface_compatibility",
+          "label": "推理接口兼容",
+          "observed": {
+            "interface_contract_verified": false
+          },
+          "reason": "候选推理入口未实现或未在隔离测试中验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_resource_profile_not_measured",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "missing_module:torch_geometric",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC08_resource_consumption",
+          "label": "资源消耗满足要求",
+          "observed": {
+            "missing_modules": [
+              "torch_geometric"
+            ],
+            "p95_latency": null,
+            "peak_memory": null
+          },
+          "reason": "候选未运行，无法测量延迟、内存或显存。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_rollback_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC09_rollback_plan",
+          "label": "回滚方案已验证",
+          "observed": {
+            "rollback_plan": null,
+            "rollback_verified": false
+          },
+          "reason": "没有针对候选的回滚演练或验证证据。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "human_candidate_acceptance_not_recorded",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/BANDGAP_CANDIDATE_ACCEPTANCE_POLICY.md"
+          ],
+          "gate_id": "AC10_human_approval",
+          "label": "人工审核通过",
+          "observed": {
+            "approval_id": null,
+            "approved": false,
+            "approver": null
+          },
+          "reason": "G9 候选验收需要独立人工审核和明确批准记录。",
+          "required": true,
+          "status": "requires_authorization"
+        }
+      ],
+      "promotion_eligible": false,
+      "reason": "one_or_more_acceptance_gates_not_verified",
+      "role": "controlled_candidate",
+      "upstream_blockers": [
+        "calculation_method_not_verified",
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "torch_geometric",
+        "training_license_not_approved",
+        "verified_structure_pairing_count_is_zero",
+        "verified_structure_pairing_count_zero"
+      ]
+    },
+    {
+      "acceptance_candidate": true,
+      "assessment": "blocked_retain_baseline",
+      "candidate_accepted": false,
+      "candidate_id": "crystal_graph_megnet",
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+      ],
+      "family": "MEGNet",
+      "feature_mode": "structure_aware",
+      "gates": [
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_candidate_metrics",
+            "required_modules_not_available",
+            "scientific_thresholds_not_frozen",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC01_scientific_metric_threshold",
+          "label": "科学指标达到预定义门槛",
+          "observed": {
+            "metrics": null,
+            "threshold_status": "proposal_only"
+          },
+          "reason": "没有已执行的候选实验，也没有冻结的候选验收结论。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "no_ablation_execution",
+            "no_regression_evidence",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+          ],
+          "gate_id": "AC02_no_unacceptable_side_effect",
+          "label": "没有不可接受的副作用",
+          "observed": {
+            "ablation_executed": false,
+            "regression_evidence": null
+          },
+          "reason": "消融和回归未执行，无法证明没有副作用。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC03_independent_dataset_validation",
+          "label": "独立数据集验证通过",
+          "observed": {
+            "independent_evaluation_status": "blocked"
+          },
+          "reason": "没有经授权的独立评测集，历史测试集不能替代 Holdout。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "paper_group_metadata_missing",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC04_cross_paper_generalization",
+          "label": "跨论文泛化通过",
+          "observed": {
+            "paper_group_status": "not_available"
+          },
+          "reason": "当前数据没有受治理的 paper_group_id，不能虚构跨论文验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "model_license_not_approved",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC05_data_and_model_license",
+          "label": "数据和模型许可明确",
+          "observed": {
+            "training_license_status": "review_required"
+          },
+          "reason": "训练数据许可仍为 review_required，模型使用许可也未关闭。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_config_not_frozen",
+            "candidate_weights_not_created",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC06_weights_and_config_traceability",
+          "label": "权重和配置可追溯",
+          "observed": {
+            "candidate_weight_sha256": null,
+            "config_digest": null
+          },
+          "reason": "候选尚未训练，不存在可复核的候选权重与冻结配置。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_interface_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC07_inference_interface_compatibility",
+          "label": "推理接口兼容",
+          "observed": {
+            "interface_contract_verified": false
+          },
+          "reason": "候选推理入口未实现或未在隔离测试中验证。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_resource_profile_not_measured",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "missing_module:torch_geometric",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+          ],
+          "gate_id": "AC08_resource_consumption",
+          "label": "资源消耗满足要求",
+          "observed": {
+            "missing_modules": [
+              "torch_geometric"
+            ],
+            "p95_latency": null,
+            "peak_memory": null
+          },
+          "reason": "候选未运行，无法测量延迟、内存或显存。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "candidate_rollback_not_verified",
+            "explicit_training_authorization_missing",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+          ],
+          "gate_id": "AC09_rollback_plan",
+          "label": "回滚方案已验证",
+          "observed": {
+            "rollback_plan": null,
+            "rollback_verified": false
+          },
+          "reason": "没有针对候选的回滚演练或验证证据。",
+          "required": true,
+          "status": "blocked"
+        },
+        {
+          "blocking_reasons": [
+            "calculation_method_not_verified",
+            "explicit_training_authorization_missing",
+            "human_candidate_acceptance_not_recorded",
+            "independent_evaluation_split_missing",
+            "label_review_pending",
+            "required_modules_not_available",
+            "torch_geometric",
+            "training_license_not_approved",
+            "verified_structure_pairing_count_is_zero",
+            "verified_structure_pairing_count_zero"
+          ],
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+            "docs/BANDGAP_CANDIDATE_ACCEPTANCE_POLICY.md"
+          ],
+          "gate_id": "AC10_human_approval",
+          "label": "人工审核通过",
+          "observed": {
+            "approval_id": null,
+            "approved": false,
+            "approver": null
+          },
+          "reason": "G9 候选验收需要独立人工审核和明确批准记录。",
+          "required": true,
+          "status": "requires_authorization"
+        }
+      ],
+      "promotion_eligible": false,
+      "reason": "one_or_more_acceptance_gates_not_verified",
+      "role": "controlled_candidate",
+      "upstream_blockers": [
+        "calculation_method_not_verified",
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "torch_geometric",
+        "training_license_not_approved",
+        "verified_structure_pairing_count_is_zero",
+        "verified_structure_pairing_count_zero"
+      ]
+    }
+  ],
+  "baseline_historical_metrics": {
+    "actual_mean_ev": 2.468454,
+    "bias_ev": -0.008208,
+    "mae_ev": 0.730709,
+    "median_absolute_error_ev": 0.535221,
+    "n": 3415,
+    "p90_absolute_error_ev": 1.623408,
+    "predicted_mean_ev": 2.460246,
+    "r2": 0.61513,
+    "r2_status": "available",
+    "rmse_ev": 1.00804
+  },
+  "baseline_metric_role": "non_independent_historical_diagnostic_only",
+  "baseline_model_id": "existing_bandgap_random_forest",
+  "baseline_model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+  "baseline_retained": true,
+  "blocked_candidate_count": 5,
+  "blocked_reasons": [
+    "training_license_review_required",
+    "pending_label_review",
+    "element_feature_training_disposition_missing",
+    "independent_evaluation_split_missing",
+    "verified_structure_pairing_count_zero",
+    "candidate_runtime_dependencies_missing",
+    "explicit_training_and_ablation_authorization_missing"
+  ],
+  "boundary": {
+    "data_downloaded": false,
+    "database_modified": false,
+    "dependency_installed": false,
+    "git_write_operations": false,
+    "holdout_touched": false,
+    "hyperparameter_search_executed": false,
+    "model_inference_executed": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_configuration_modified": false,
+    "release_manifest_created": false,
+    "service_started_or_stopped": false
+  },
+  "candidate_count": 6,
+  "candidate_promoted": false,
+  "decision": "retain_baseline",
+  "eligible_candidate_count": 0,
+  "evidence_binding": {
+    "historical_evidence_verified": true,
+    "implementation_asset_digests": [
+      {
+        "bytes": 51633,
+        "exists": true,
+        "path": "matcurvs_patch/model_optimization/bandgap_candidate_acceptance.py",
+        "sha256": "b27042719adc59da678fd8f63f03ae6d6fe731b5e35ab53bb128eeb8e56940ae"
+      },
+      {
+        "bytes": 3159,
+        "exists": true,
+        "path": "scripts/run_wp10_12_bandgap_candidate_acceptance.py",
+        "sha256": "cb6b9758647bcadd7a5dafec84ab922f2e98e07d87f55dd4c45876dc60a7de4e"
+      },
+      {
+        "bytes": 6569,
+        "exists": true,
+        "path": "agent/tests/test_wp10_12_bandgap_candidate_acceptance.py",
+        "sha256": "0418268a7b8b08df3efe13cae18a3edee00ac7e0745ec6ce04f1fcc70c0140b3"
+      },
+      {
+        "bytes": 2806,
+        "exists": true,
+        "path": "docs/BANDGAP_CANDIDATE_ACCEPTANCE_POLICY.md",
+        "sha256": "105476f77385f15d09836b2ddd051729d0e8aeb1a9955dd64a87b9d26af6de69"
+      },
+      {
+        "bytes": 49595,
+        "exists": true,
+        "path": "matcurvs_patch/model_optimization/bandgap_ablation_generalization.py",
+        "sha256": "51e303ec4663da4ddb1d4ad243251f476dd68f656275d8a46eb8c30cd2c0233e"
+      },
+      {
+        "bytes": 4858,
+        "exists": true,
+        "path": "docs/BANDGAP_ABLATION_AND_GENERALIZATION_PROTOCOL.md",
+        "sha256": "06f9eda4b9f0eccab7eb48bebfa55044bb07fe4be64d9dfb0449b0d21991a51b"
+      }
+    ],
+    "protected_assets_digest": "d2c60b6367c676099df4e8091ad2c36b65979f0c45121366725115ee6f2b5d1c",
+    "protected_assets_unchanged": true,
+    "source_digests": [
+      {
+        "bytes": 1268,
+        "exists": true,
+        "path": "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/ARTIFACT_MANIFEST.json",
+        "sha256": "4db848c2739f4e2d8d94737b7c2a5bcefa6db2785d903e3b1a6be55dde1e3a14"
+      },
+      {
+        "bytes": 2050,
+        "exists": true,
+        "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_0_HISTORICAL_BASELINE.json",
+        "sha256": "f651531652688ef13af5febdb1c6c7b2ded7d4efbd2f20f39da5c290a3abfe3d"
+      },
+      {
+        "bytes": 1484,
+        "exists": true,
+        "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+        "sha256": "dabdae1828d8495ee4137729ba207648687a59974404b4ad1aeb21b491a0cca2"
+      },
+      {
+        "bytes": 2301,
+        "exists": true,
+        "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+        "sha256": "c1fbf2e0dc89af9c6d94c523ede074a6d59dd0126ca25e3ff58ef6ffe4ea1f2f"
+      },
+      {
+        "bytes": 6434,
+        "exists": true,
+        "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "sha256": "5cb56a83e77803df0cda5dcd8704f99423a07a825fb6fbeaef8e91d513d4552f"
+      },
+      {
+        "bytes": 11221,
+        "exists": true,
+        "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+        "sha256": "e692c3c780cf74d4c87ecaed27f185230c915ecdeb74eda8387f6612e1a4d13d"
+      },
+      {
+        "bytes": 11276,
+        "exists": true,
+        "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+        "sha256": "35268fa5b646628c2693c77b5a6c2af289c387d7d43708a70c6ed03c27289559"
+      }
+    ],
+    "source_refs": [
+      "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/ARTIFACT_MANIFEST.json",
+      "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_0_HISTORICAL_BASELINE.json",
+      "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+      "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+      "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+      "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json",
+      "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json"
+    ]
+  },
+  "g9_candidate_acceptance_passed": false,
+  "gate_assessed_candidate_count": 5,
+  "generated_at": "2026-12-30T00:44:32+00:00",
+  "production_baseline_replaced": false,
+  "promotion_thresholds_source": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_2_GENERALIZATION_PLAN.json",
+  "release_ready": false,
+  "schema_version": "mat-ai/wp10.12-candidate-acceptance/v1",
+  "selected_candidate": null,
+  "stage": "WP10.12",
+  "status_semantics": {
+    "candidate_acceptance_evidence_complete": false,
+    "implemented": true,
+    "integration_verified": false,
+    "live_verified": false,
+    "scientifically_verified": false,
+    "tested": true
+  },
+  "threshold_status": "proposal_only_not_frozen",
+  "training_authorized": false,
+  "wp10_12_audit_complete": true,
+  "wp11_release_candidate_allowed": false
+}

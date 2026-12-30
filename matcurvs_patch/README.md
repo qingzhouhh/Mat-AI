@@ -24,6 +24,9 @@ Agent Core / CLI / REST / Codex
 | `foreground_engine.py`、`ink_router.py`、`evidence_ranker.py` | 找曲线墨迹、选择候选路径、处理遮挡和交叉 |
 | `characterization_priors.py`、`postprocess.py` | XRD、XPS、Raman、EIS 等领域先验和后处理 |
 | `inference_runtime.py`、`vision_compat.py`、`runtime_paths.py` | 加载模型、兼容不同运行环境和查找文件路径 |
+| `data_governance/` | 统一样本与标注 Manifest、图像质量与去重、分组切分、Holdout 锁定、许可查询和可复现合成数据 |
+| `pseudolabels/` | 候选统一、A/B/C 仲裁、Validation 阈值校准、人工审核、不可变版本、完整性校验和回滚 |
+| `model_optimization/` | Foreground、Embedding、Tracking、Curve Count、Axis 与 Evidence Fusion 的治理数据读取、评估、晋级门禁和实验登记 |
 | `upstream/` | 两个上游训练脚本补丁，保留原始 diff 以便复现 |
 
 ## 怎么验证
@@ -32,6 +35,7 @@ Agent Core / CLI / REST / Codex
 
 - [部署与 Codex 接入指南](../docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)
 - [模型与运行组件](../docs/MODEL_ASSETS_CN.md)
+- [阶段四模型优化结果](../docs/MODEL_OPTIMIZATION_STAGE4_CN.md)
 - [完整适配、训练、指标与遗留问题](docs/PATCH_AND_OPTIMIZATION_CN.md)
 
 常用核对：

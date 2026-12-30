@@ -1,0 +1,255 @@
+{
+  "schema_version": "mat-ai/stage20-wp6-final-acceptance/v1",
+  "status": "wp6_closeout_complete_release_blocked",
+  "generated_at": "2026-12-28T11:13:10Z",
+  "ok": true,
+  "wp6_closeout_complete": true,
+  "release_ready": false,
+  "core_agent_platform_status": "conditionally_available",
+  "formal_release_status": "blocked",
+  "wp6_1_status": "wp6_1_model_asset_audit_complete",
+  "wp6_2_status": "wp6_2_runtime_dependency_audit_complete_reproducibility_blocked",
+  "wp6_3_status": "wp6_3_governance_plan_complete_release_blocked",
+  "summary": {
+    "manifest_asset_count": 13,
+    "existing_manifest_asset_count": 11,
+    "missing_manifest_asset_count": 2,
+    "content_fingerprint_count": 11,
+    "external_symlink_count": 7,
+    "fallback_path_count": 2,
+    "project_relative_asset_count": 2,
+    "not_bundled_asset_count": 2,
+    "runtime_cache_asset_count": 3,
+    "license_review_subject_count": 18,
+    "license_verified_count": 0,
+    "release_profile_count": 5,
+    "admitted_profile_count": 0,
+    "blocked_profile_count": 5,
+    "release_eligible_asset_count": 0,
+    "requirement_declaration_count": 33,
+    "exact_pin_count": 1,
+    "range_or_unpinned_count": 32,
+    "dependency_lock_present": false,
+    "undeclared_runtime_import_count": 5,
+    "implicit_runtime_requirement_count": 1,
+    "runtime_component_count": 4,
+    "source_blocker_count": 51,
+    "logical_blocker_count": 16,
+    "core_agent_blocking_blocker_count": 7,
+    "formal_release_blocking_blocker_count": 16
+  },
+  "capability_classification": {
+    "capability_entry_count": 22,
+    "counts": {
+      "ready": 0,
+      "conditionally_available": 2,
+      "blocked": 16,
+      "optional_missing": 4,
+      "not_assessed": 0
+    },
+    "core_agent_platform": {
+      "status": "conditionally_available",
+      "capability_ids": [
+        "crystal-structure",
+        "pdf-and-chart-deterministic-tools"
+      ],
+      "condition": "完成 WP6.4 依赖锁定与独立组件固定后，核心确定性能力才可从当前环境可用转为可复现交付。"
+    },
+    "conditional_model_capabilities": {
+      "status": "blocked_or_optional_missing",
+      "blocked_capability_count": 16,
+      "optional_missing_capability_count": 4,
+      "profile_admitted_count": 0,
+      "profile_blocked_count": 5
+    },
+    "not_assessed_reason": "WP6.1 为全部 22 项能力提供了分类证据；没有条目仅因证据不足而无法分类。当前推理未重新执行属于验证范围边界，不改变资产级发布分类。"
+  },
+  "checks": {
+    "wp6_1_complete": true,
+    "wp6_2_complete": true,
+    "wp6_3_complete": true,
+    "phase_counts_consistent": true,
+    "manifest_asset_count_consistent": true,
+    "asset_presence_counts_consistent": true,
+    "path_classification_counts_consistent": true,
+    "license_status_consistent": true,
+    "missing_asset_counts_consistent": true,
+    "profile_decisions_consistent": true,
+    "historical_reports_unchanged": true,
+    "artifact_paths_exist": true,
+    "artifact_sha256_verified": true,
+    "license_unknown_not_marked_ready": true,
+    "core_and_conditional_capabilities_distinguished": true,
+    "raw_blockers_fully_accounted": true,
+    "blocker_matrix_schema_complete": true,
+    "wp6_4_plan_defined": true,
+    "wp6_5_plan_defined": true,
+    "indexes_updated": true,
+    "release_ready_remains_false": true,
+    "wp7_not_started": true,
+    "model_files_not_modified": true,
+    "manifest_not_modified": true,
+    "configuration_not_modified": true,
+    "data_not_modified": true,
+    "production_state_not_modified": true,
+    "downloads_not_performed": true,
+    "dependencies_not_installed": true,
+    "training_not_started": true,
+    "holdout_not_executed": true,
+    "git_mutation_not_performed": true
+  },
+  "failed_checks": [],
+  "tests": {
+    "wp6_dedicated": {
+      "command": "\"$MATERIAL_AGENT_PYTHON\" -m pytest -q agent/tests/test_stage20_wp6_model_dependencies.py agent/tests/test_stage20_wp6_asset_governance.py",
+      "status": "passed",
+      "passed": 18,
+      "failed": 0,
+      "summary": "18 passed in 3.30s"
+    },
+    "related_regression": {
+      "command": "\"$MATERIAL_AGENT_PYTHON\" -m pytest -q agent/tests/test_stage20_wp6_model_dependencies.py agent/tests/test_stage20_wp6_asset_governance.py agent/tests/test_stage20_wp5_data_access.py agent/tests/test_stage10_material_model_acceptance.py agent/tests/test_stage19_release_and_rollback.py",
+      "status": "passed",
+      "passed": 37,
+      "failed": 0,
+      "summary": "37 passed in 11.40s"
+    }
+  },
+  "security_checks": {
+    "release_security_check": {
+      "command": "\"$MATERIAL_AGENT_PYTHON\" scripts/release_security_check.py",
+      "ok": true,
+      "failure_count": 0,
+      "warning_count": 0,
+      "tracked_files_checked": 626
+    },
+    "secret_scan": {
+      "command": "\"$MATERIAL_AGENT_PYTHON\" scripts/scan_secrets.py README.md AGENTS.md SKILLS.md CONTRIBUTING.md CHANGELOG.md agent mcp_servers matcurvs_patch scripts deploy docs web --exclude 'agent/tests/*' --fail-on-findings",
+      "ok": true,
+      "finding_count": 0
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "ok": true
+    }
+  },
+  "inputs": {
+    "deploy/model_assets.manifest.json": {
+      "path": "deploy/model_assets.manifest.json",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    "wp6_1_markdown": {
+      "path": "docs/release/stage20/MODEL_ASSET_AUDIT.md",
+      "sha256": "71e212ae08d0116111d2d0289aba0f4a6dc70ef3bf3a889cf79ef0ae887217ee"
+    },
+    "model_inventory": {
+      "path": "docs/release/stage20/model_asset_inventory.json",
+      "sha256": "37db7875e24ce85bf50f488adc7000ceaff1ffa1ef8c09189eeeb37f2ebebca8"
+    },
+    "wp6_2_markdown": {
+      "path": "docs/release/stage20/RUNTIME_DEPENDENCY_AUDIT.md",
+      "sha256": "cd55e5797e3ddeb340784cf32bb5f28b430bf3b7f665c1d61256347a1fa850ce"
+    },
+    "runtime_inventory": {
+      "path": "docs/release/stage20/runtime_dependency_inventory.json",
+      "sha256": "cc8acb16e2074f744552e41c0fcd62db5a38fea1a976eff10ea73768b5213a80"
+    },
+    "wp6_1_json": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_1_model_asset_audit.json",
+      "sha256": "d15cfd120a50551d14e8c70be7c24d531d60725d36342a76e978936e16ee76ca"
+    },
+    "wp6_2_json": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_2_runtime_dependency_audit.json",
+      "sha256": "57c58f403d67a7dac963c1883181515038703c8d4fd206ad7765c2650dc4a38d"
+    },
+    "wp6_combined_acceptance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_acceptance.json",
+      "sha256": "b8dd33730335144d340b8caa9706603ece4460849789e83d358d23a415611f50"
+    },
+    "wp6_3_markdown": {
+      "path": "docs/release/stage20/MODEL_ASSET_GOVERNANCE.md",
+      "sha256": "eb6fb976758746ba2072237f2f31d18b3acafe79f7b00036066c7176f78f901a"
+    },
+    "governance_matrix": {
+      "path": "docs/release/stage20/model_asset_governance_matrix.json",
+      "sha256": "8fff11e014596627ed62fbb4ff3283a243c6d450e07e54dd8fe38889632b43b8"
+    },
+    "path_governance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_path_governance.json",
+      "sha256": "e5a70e47282c407a3dbf500f163285661f8fd283d77d76a34761beae1f3e8918"
+    },
+    "license_review_matrix": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_license_review_matrix.json",
+      "sha256": "0cc68d284161a1e7cbd5a9576a36182b04381353ed6453d7bf78dc6bdd8f7b8c"
+    },
+    "release_admission_policy": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_release_admission_policy.json",
+      "sha256": "ac2a9883a4dcd6ed7b616d4c6382e4d75d0b2a0c5afa538d6ef7bdc296ca93d4"
+    },
+    "wp6_3_acceptance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_3_acceptance.json",
+      "sha256": "e5aa7ebe6a098db0dbe3eb25dafa0b305a335bf50be5a808aa8c0dd7a9c3b443"
+    }
+  },
+  "test_artifacts": {
+    "wp6_1_2_tests": {
+      "path": "agent/tests/test_stage20_wp6_model_dependencies.py",
+      "sha256": "a1b07775cc8ff1cedaeae5f7492af0097ce7713db4851d48c104ad27810a8d98"
+    },
+    "wp6_3_tests": {
+      "path": "agent/tests/test_stage20_wp6_asset_governance.py",
+      "sha256": "921d003e8ee8354382320a18b358d3fcbd9270796be94740e17b08c9ea0cf15b"
+    }
+  },
+  "artifacts": {
+    "acceptance": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_final_acceptance.json",
+      "sha256": null
+    },
+    "final_audit": {
+      "path": "docs/release/stage20/WP6_FINAL_AUDIT.md",
+      "sha256": "3920c72a6acb8dfc734c6366c371d8d5dc6037c6be69c479c979656d36aa641b"
+    },
+    "release_blocker_matrix": {
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_release_blocker_matrix.json",
+      "sha256": "5cb5d1467fd3da9e0c90c1aaef38ff8247644e321d8a3a56f2f62bbd2ec01cca"
+    },
+    "wp6_4_execution_plan": {
+      "path": "docs/release/stage20/WP6.4_EXECUTION_PLAN.md",
+      "sha256": "9a683217b3697306f5d4e8985fa3120591f97bcf08a10865e36db04f35c573df"
+    },
+    "wp6_5_execution_plan": {
+      "path": "docs/release/stage20/WP6.5_EXECUTION_PLAN.md",
+      "sha256": "abd08f8ba28abdc454c13f9eea94b5604a377b363e42e34483485a6321d722df"
+    },
+    "docs_index": {
+      "path": "docs/README.md",
+      "sha256": "301c7de70c0bbb6302ad7e8fcdaa2e1df12a1be5b621fc4628bdd94f080ccef9"
+    },
+    "scripts_index": {
+      "path": "scripts/README.md",
+      "sha256": "d5b6866e3f2771b37ae698ce448f5214b78b2c5dd6ca38b6ec529fc3cff60d5e"
+    }
+  },
+  "plan_status": {
+    "wp6_4": "planned_not_started",
+    "wp6_5": "planned_not_started",
+    "wp7": "not_started"
+  },
+  "boundaries": {
+    "read_only_audit": true,
+    "model_files_modified": false,
+    "manifest_modified": false,
+    "configuration_modified": false,
+    "data_modified": false,
+    "production_state_modified": false,
+    "downloads_performed": false,
+    "dependencies_installed": false,
+    "training_started": false,
+    "holdout_executed": false,
+    "release_manifest_created": false,
+    "git_mutation_performed": false,
+    "wp7_started": false
+  },
+  "next_action": "等待人工审核 WP6 收口结果；确认后再决定是否执行 WP6.4。"
+}

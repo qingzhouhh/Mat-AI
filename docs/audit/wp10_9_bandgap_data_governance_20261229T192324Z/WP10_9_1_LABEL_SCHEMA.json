@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "identity": {
+    "sample_id_format": "<source_split>:<legacy_mpid>",
+    "train_and_historical_test_are_kept_separate": true
+  },
+  "label_contract": {
+    "automatic_clipping_allowed": false,
+    "automatic_deletion_allowed": false,
+    "generation_method": "not_recorded",
+    "observed_values_are_preserved": true,
+    "prompt_declared_range_ev": [
+      0.0,
+      8.0
+    ],
+    "source": "Materials Project via HF-Mirror / vinven7/materials-bandgap-prediction",
+    "target_name": "band_gap",
+    "unit": "eV"
+  },
+  "review_record_fields": {
+    "allowed_anomaly_reason": [
+      "non_finite_label",
+      "below_prompt_declared_minimum_0_ev",
+      "above_prompt_declared_maximum_8_ev",
+      "duplicate_formula_target_conflict"
+    ],
+    "allowed_review_status": [
+      "pending",
+      "needs_review",
+      "accepted",
+      "rejected"
+    ],
+    "default_review_status": "needs_review",
+    "required": [
+      "sample_id",
+      "band_gap",
+      "source",
+      "unit",
+      "method",
+      "anomaly_reason",
+      "disposition",
+      "review_status"
+    ]
+  },
+  "schema_version": "mat-ai/wp10.9.1-label-schema/v1",
+  "stage": "WP10.9.1"
+}

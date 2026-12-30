@@ -1,0 +1,10 @@
+{"correct_source_models":[],"group_id":"val_group_00","paper_id":"val_group_00","sample_id":"val_00","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_01","paper_id":"val_group_01","sample_id":"val_01","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_02","paper_id":"val_group_02","sample_id":"val_02","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_03","paper_id":"val_group_03","sample_id":"val_03","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_04","paper_id":"val_group_04","sample_id":"val_04","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_05","paper_id":"val_group_05","sample_id":"val_05","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_06","paper_id":"val_group_06","sample_id":"val_06","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_07","paper_id":"val_group_07","sample_id":"val_07","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_08","paper_id":"val_group_08","sample_id":"val_08","split":"validation","task":"curve_count"}
+{"correct_source_models":["pilot_tracker_a","pilot_tracker_b"],"group_id":"val_group_09","paper_id":"val_group_09","sample_id":"val_09","split":"validation","task":"curve_count"}

@@ -1,0 +1,759 @@
+{
+  "environment_locks": {
+    "agent_cpu": "201d6ed636ad30de4d9e6ab7749e563b74a1779cdced2f766c538a35eaecd337",
+    "agent_cu124": "2d4f0d14fba8f327ef51eb1d05cae213cf7ed3519a6bd4c05fe32f81abd6c9d9",
+    "paddleocr": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b",
+    "plottracer": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+  },
+  "excluded_not_bundled": [
+    {
+      "artifact": "mask2foremer_q12_d3_h256_best.pt",
+      "availability": "Not included in the public MatCurvs code repository; do not claim official reproduction without a licensed copy.",
+      "id": "official-matcurvs-foreground",
+      "role": "Original official foreground checkpoint referenced by the paper",
+      "sha256": "847aba64be1507c9061c98756d396721a8ff1e47f0d1a9bac41e3af02eee17a9"
+    },
+    {
+      "artifact": "subfigure_yolo11x_best.pt",
+      "availability": "Not included in the public MatCurvs code repository; the current route uses caption and axis-box heuristics instead.",
+      "id": "official-matcurvs-subfigure",
+      "role": "Original official subfigure detector referenced by the paper",
+      "sha256": "ae40f5e7fab0a10d8b56537e301f90ff81b3204ebd2535359f00b5d98cb37742"
+    }
+  ],
+  "external_components": [
+    {
+      "asset_id": "runtime:paddleocr:PP-OCRv5_server_det",
+      "asset_type": "external_model_weight",
+      "component": "paddleocr",
+      "configured_path": "data/cache/paddlex/official_models/PP-OCRv5_server_det/inference.pdiparams",
+      "configured_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+        "size_bytes": 87932887,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "text_detection"
+    },
+    {
+      "asset_id": "runtime:paddleocr:PP-OCRv5_server_rec",
+      "asset_type": "external_model_weight",
+      "component": "paddleocr",
+      "configured_path": "data/cache/paddlex/official_models/PP-OCRv5_server_rec/inference.pdiparams",
+      "configured_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+        "size_bytes": 84390117,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "text_recognition"
+    },
+    {
+      "asset_id": "runtime:paddleocr:PP-LCNet_x1_0_textline_ori",
+      "asset_type": "external_model_weight",
+      "component": "paddleocr",
+      "configured_path": "data/cache/paddlex/official_models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+      "configured_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+        "size_bytes": 6743918,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "textline_orientation"
+    },
+    {
+      "asset_id": "runtime:plottracer:config.yaml",
+      "asset_type": "external_component_artifact",
+      "component": "plottracer",
+      "configured_path": "plottracer-runtime:config.yaml",
+      "configured_sha256": "06623941e188461a0bc263fe16175cb5e5f6f6b01f4387e546d3a741569fc021",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "kind": "registered_external_artifact",
+        "sha256": "06623941e188461a0bc263fe16175cb5e5f6f6b01f4387e546d3a741569fc021",
+        "size_bytes": 4225,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "config"
+    },
+    {
+      "asset_id": "runtime:plottracer:default_models.yaml",
+      "asset_type": "external_component_artifact",
+      "component": "plottracer",
+      "configured_path": "plottracer-runtime:default_models.yaml",
+      "configured_sha256": "db47df9d6b071721f1633667b41cfef1e40b5d7f09be030aaea8be801ca2f2f5",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "kind": "registered_external_artifact",
+        "sha256": "db47df9d6b071721f1633667b41cfef1e40b5d7f09be030aaea8be801ca2f2f5",
+        "size_bytes": 71521,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "config"
+    },
+    {
+      "asset_id": "runtime:plottracer:models/PP-OCRv6_det_small.onnx",
+      "asset_type": "external_component_artifact",
+      "component": "plottracer",
+      "configured_path": "plottracer-runtime:models/PP-OCRv6_det_small.onnx",
+      "configured_sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "kind": "registered_external_artifact",
+        "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "size_bytes": 9929594,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "model_weight"
+    },
+    {
+      "asset_id": "runtime:plottracer:models/PP-OCRv6_rec_small.onnx",
+      "asset_type": "external_component_artifact",
+      "component": "plottracer",
+      "configured_path": "plottracer-runtime:models/PP-OCRv6_rec_small.onnx",
+      "configured_sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "kind": "registered_external_artifact",
+        "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "size_bytes": 21234383,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "model_weight"
+    },
+    {
+      "asset_id": "runtime:plottracer:models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "asset_type": "external_component_artifact",
+      "component": "plottracer",
+      "configured_path": "plottracer-runtime:models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "configured_sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "kind": "registered_external_artifact",
+        "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "size_bytes": 585532,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "model_weight"
+    },
+    {
+      "asset_id": "runtime:llama-server",
+      "asset_type": "external_runtime_binary",
+      "component": "llama_server",
+      "configured_path": "llama-server-runtime:binary",
+      "configured_sha256": "b50cccd4579c15b9f1ebdd1ca646cfc038ff6912a8fc18bd85ace16ab8950e94",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "kind": "registered_external_artifact",
+        "sha256": "b50cccd4579c15b9f1ebdd1ca646cfc038ff6912a8fc18bd85ace16ab8950e94",
+        "size_bytes": null,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "release_eligible": false,
+      "role": "OpenAI-compatible local LLM server"
+    },
+    {
+      "asset_id": "model-family:mlip",
+      "asset_type": "requires_live_model",
+      "component": "mlip",
+      "configured_path": "models/mlip",
+      "configured_sha256": null,
+      "fingerprint": {
+        "digest_scope": null,
+        "exists": false,
+        "file_count": 0,
+        "kind": "missing",
+        "sha256": null,
+        "size_bytes": null,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": null,
+      "release_eligible": false,
+      "role": "Optional interatomic-potential capability"
+    }
+  ],
+  "generated_at": "2026-12-29T05:40:01+00:00",
+  "models": {
+    "band-gap-rf-metadata": {
+      "asset_id": "band-gap-rf-metadata",
+      "asset_type": "model",
+      "category": "optional",
+      "configured_path": "models/band_gap_meta.json",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "size_bytes": 388,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 388,
+      "manifest_expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "name": "Metadata and validation metrics for the band-gap random forest",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "JSON metadata read before band_gap_rf.pkl prediction",
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "training_dataset": "vinven7/materials-bandgap-prediction",
+        "training_script": "scripts/train_bandgap.py"
+      },
+      "version": null
+    },
+    "band-gap-rf-model": {
+      "asset_id": "band-gap-rf-model",
+      "asset_type": "model",
+      "category": "optional",
+      "configured_path": "models/band_gap_rf.pkl",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "size_bytes": 25112002,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 25112002,
+      "manifest_expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "name": "Composition-feature Random Forest band-gap regressor",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "scikit-learn Random Forest loaded by mcp_servers/property.py",
+      "source": {
+        "kind": "project-trained-model-artifact",
+        "training_dataset": "vinven7/materials-bandgap-prediction",
+        "training_samples": 13658,
+        "training_script": "scripts/train_bandgap.py"
+      },
+      "version": null
+    },
+    "chat-qwen3-14b-q4-k-m": {
+      "asset_id": "chat-qwen3-14b-q4-k-m",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "models/Qwen3-14B-Q4_K_M.gguf",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "size_bytes": 9001752960,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 9001752960,
+      "manifest_expected_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "name": "Chat and planning LLM",
+      "profiles": [
+        "chat",
+        "full_demo"
+      ],
+      "release_eligible": false,
+      "runtime": "llama-server OpenAI-compatible endpoint",
+      "source": {
+        "artifacts": [
+          "Qwen3-14B-Q4_K_M.gguf"
+        ],
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-14B-GGUF",
+        "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd"
+      },
+      "version": "530227a7d994db8eca5ab5ced2fb692b614357fd"
+    },
+    "curve-connection-scorer-v1": {
+      "asset_id": "curve-connection-scorer-v1",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "data/models/curve_connection_scorer_v1.json",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "size_bytes": 1832,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 1832,
+      "manifest_expected_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "name": "Small linear trajectory-connection scorer",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "JSON-loaded deterministic trajectory scorer",
+      "source": {
+        "kind": "project-trained-json-model",
+        "training_provenance": "project-training-run-not-in-public-source-tree"
+      },
+      "version": null
+    },
+    "evidence-fusion-ranker-v3": {
+      "asset_id": "evidence-fusion-ranker-v3",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "data/models/evidence_fusion_ranker_v3.json",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "size_bytes": 6232,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 6232,
+      "manifest_expected_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "name": "Small linear evidence-ranking model",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "JSON-loaded deterministic linear scorer",
+      "source": {
+        "kind": "project-trained-json-model",
+        "training_provenance": "project-training-run-not-in-public-source-tree"
+      },
+      "version": null
+    },
+    "matcurvs-axis-yolo": {
+      "asset_id": "matcurvs-axis-yolo",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "models/axisLine.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "size_bytes": 114394713,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 114394713,
+      "manifest_expected_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "name": "Axis and plot-box detector",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "CPU-pinned small-object detector",
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "manifest_artifact": "axis_yolo11_best.pt",
+        "matching_sha256_in_upstream_manifest": true,
+        "repository": "https://github.com/yinliang420/matcurvs"
+      },
+      "version": null
+    },
+    "matcurvs-legend-yolo": {
+      "asset_id": "matcurvs-legend-yolo",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "models/legend.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "size_bytes": 114417241,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 114417241,
+      "manifest_expected_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "name": "Legend detector",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "CPU-pinned small-object detector",
+      "source": {
+        "kind": "project-adapted-upstream-checkpoint",
+        "manifest_artifact": "legend_yolo11_best.pt",
+        "matching_sha256_in_upstream_manifest": true,
+        "repository": "https://github.com/yinliang420/matcurvs"
+      },
+      "version": null
+    },
+    "project-foreground-hybrid": {
+      "asset_id": "project-foreground-hybrid",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "size_bytes": 301236691,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 301236691,
+      "manifest_expected_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "name": "Foreground segmentation candidate for the guarded hybrid path",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "PyTorch checkpoint used only when the guarded hybrid branch is available",
+      "source": {
+        "checkpoint": "mask2foremer_l1_q12_d3_h256_best.pt",
+        "kind": "project-trained-checkpoint",
+        "training_run": "l1_foreground_20261210"
+      },
+      "version": null
+    },
+    "project-instance-router": {
+      "asset_id": "project-instance-router",
+      "asset_type": "model",
+      "category": "core",
+      "configured_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "fingerprint": {
+        "digest_scope": "file_sha256",
+        "exists": true,
+        "file_count": 1,
+        "kind": "file",
+        "sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "size_bytes": 238237843,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "UNVERIFIED",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "pending_review",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": 238237843,
+      "manifest_expected_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "name": "Instance candidate checkpoint for the ink-support router",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "release_eligible": false,
+      "runtime": "Optional candidate generator guarded by deterministic ink-support scoring",
+      "source": {
+        "checkpoint": "embedding_best.pt",
+        "kind": "project-trained-checkpoint",
+        "training_run": "embedding_mix725_v2_1e"
+      },
+      "version": null
+    },
+    "rag-bge-reranker-v2-m3": {
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "asset_type": "model",
+      "category": "optional_missing",
+      "configured_path": "models/BAAI-bge-reranker-v2-m3",
+      "fingerprint": {
+        "digest_scope": null,
+        "exists": false,
+        "file_count": 0,
+        "kind": "missing",
+        "sha256": null,
+        "size_bytes": null,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": false,
+      "inventory_registered_sha256": null,
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "Apache-2.0",
+        "governance_decision": "missing",
+        "governance_license_status": "missing_asset_license_pending",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": null,
+      "manifest_expected_sha256": null,
+      "name": "Cross-encoder reranking for local literature retrieval",
+      "profiles": [
+        "rag"
+      ],
+      "release_eligible": false,
+      "runtime": "Transformers sequence-classification reranker",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+      },
+      "version": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    },
+    "rag-qwen3-embedding-0-6b": {
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "asset_type": "model",
+      "category": "optional_missing",
+      "configured_path": "models/Qwen3-Embedding-0.6B",
+      "fingerprint": {
+        "digest_scope": null,
+        "exists": false,
+        "file_count": 0,
+        "kind": "missing",
+        "sha256": null,
+        "size_bytes": null,
+        "symlink_count": 0,
+        "tree_sha256": null
+      },
+      "fingerprint_matches_registered_evidence": false,
+      "inventory_registered_sha256": null,
+      "inventory_registered_tree_sha256": null,
+      "license": {
+        "declared_upstream_spdx": "Apache-2.0",
+        "governance_decision": "missing",
+        "governance_license_status": "missing_asset_license_pending",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": null,
+      "manifest_expected_sha256": null,
+      "name": "Dense semantic embedding for local literature retrieval",
+      "profiles": [
+        "rag"
+      ],
+      "release_eligible": false,
+      "runtime": "Transformers sentence-embedding inference",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      },
+      "version": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    },
+    "vision-qwen2-5-vl-7b": {
+      "asset_id": "vision-qwen2-5-vl-7b",
+      "asset_type": "model",
+      "category": "optional",
+      "configured_path": "models/Qwen2.5-VL-7B-Instruct",
+      "fingerprint": {
+        "digest_scope": "directory_tree_sha256",
+        "exists": true,
+        "file_count": 42,
+        "kind": "directory",
+        "sha256": null,
+        "size_bytes": 16595985489,
+        "symlink_count": 0,
+        "tree_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b"
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": null,
+      "inventory_registered_tree_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b",
+      "license": {
+        "declared_upstream_spdx": "Apache-2.0",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "recognized_pending_project_approval",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": null,
+      "manifest_expected_sha256": null,
+      "name": "Higher-quality curve counting and visual verification",
+      "profiles": [
+        "full_demo"
+      ],
+      "release_eligible": false,
+      "runtime": "Transformers on a healthy accelerator; higher memory footprint than the 4B model",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+      },
+      "version": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    "vision-qwen3-vl-4b": {
+      "asset_id": "vision-qwen3-vl-4b",
+      "asset_type": "model",
+      "category": "optional",
+      "configured_path": "models/Qwen3-VL-4B-Instruct",
+      "fingerprint": {
+        "digest_scope": "directory_tree_sha256",
+        "exists": true,
+        "file_count": 34,
+        "kind": "directory",
+        "sha256": null,
+        "size_bytes": 9088459196,
+        "symlink_count": 0,
+        "tree_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa"
+      },
+      "fingerprint_matches_registered_evidence": true,
+      "inventory_registered_sha256": null,
+      "inventory_registered_tree_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa",
+      "license": {
+        "declared_upstream_spdx": "Apache-2.0",
+        "governance_decision": "requires_authorization",
+        "governance_license_status": "recognized_pending_project_approval",
+        "license_verified": false,
+        "release_eligible": false
+      },
+      "manifest_expected_bytes": null,
+      "manifest_expected_sha256": null,
+      "name": "Curve counting, panel classification, and visual verification",
+      "profiles": [
+        "full_demo"
+      ],
+      "release_eligible": false,
+      "runtime": "Transformers on a healthy accelerator with explicit CPU fallback",
+      "source": {
+        "kind": "huggingface-model",
+        "repository": "Qwen/Qwen3-VL-4B-Instruct",
+        "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+      },
+      "version": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+    }
+  },
+  "release_ready": false,
+  "root": ".",
+  "schema_version": "mat-ai/stage20-wp6.6.3-model-fingerprints/v1",
+  "summary": {
+    "external_component_count": 10,
+    "fingerprint_mismatch_count": 0,
+    "missing_model_count": 2,
+    "model_count": 13
+  }
+}

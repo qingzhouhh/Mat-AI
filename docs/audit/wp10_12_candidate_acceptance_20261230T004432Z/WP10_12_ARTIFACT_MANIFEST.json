@@ -1,0 +1,33 @@
+{
+  "artifact_count": 5,
+  "artifacts": [
+    {
+      "bytes": 1719,
+      "path": "WP10_ABLATION_REPORT.md",
+      "sha256": "025a998f90ada9056bacfc68edb7c5d28bc0948246c8a1cef257d16d1d7ee299"
+    },
+    {
+      "bytes": 62491,
+      "path": "WP10_CANDIDATE_ACCEPTANCE.json",
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    },
+    {
+      "bytes": 7919,
+      "path": "WP10_EXPERIMENT_REGISTRY.json",
+      "sha256": "20b932c9a8edf9d8c370597e3c7de4e4d3d4401a0b66f25d78cce09fa98c03dc"
+    },
+    {
+      "bytes": 1394,
+      "path": "WP10_GENERALIZATION_REPORT.md",
+      "sha256": "96740be1f4277d3bd7677bbd8140157208fda62f3e9f9a9d5c6bcecb08c2b987"
+    },
+    {
+      "bytes": 1962,
+      "path": "WP10_MODEL_OPTIMIZATION_REPORT.md",
+      "sha256": "285516ad97be2eba48a0907d64f6b6f418b35f48c442413293a966d1827304ef"
+    }
+  ],
+  "generated_at": "2026-12-30T00:44:32+00:00",
+  "schema_version": "mat-ai/wp10.12-artifact-manifest/v1",
+  "stage": "WP10.12"
+}

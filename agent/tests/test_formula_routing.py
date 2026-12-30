@@ -374,6 +374,28 @@ def test_simple_identity_question_does_not_run_smact() -> None:
     ]
 
 
+def test_composition_answer_reports_mass_fractions_without_review() -> None:
+    from mcp_servers.structure import resolve_material
+
+    agent = MaterialsAgent(_FeasibilityNoChat())
+    agent.trace_store = _FeasibilityTraceStore()
+    agent.register("resolve_material", resolve_material)
+
+    result = agent.run(
+        "计算 LiFePO4 的摩尔质量、元素组成和质量分数。",
+        answer_mode="auto",
+    )
+
+    assert "157.755 g/mol" in result["answer"]
+    assert "原子分数 Li 0.1429" in result["answer"]
+    assert "质量分数 Li 0.044、Fe 0.354" in result["answer"]
+    envelope = result["evidence"][0]["result"]
+    assert envelope["status"] == "ok"
+    assert envelope["review_required"] is False
+    assert result["verification"]["review_required"] is False
+    assert result["verification"]["passed"] is True
+
+
 def test_explicit_feasibility_question_uses_smact_rule_screen() -> None:
     calls = []
 

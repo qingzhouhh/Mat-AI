@@ -1,0 +1,118 @@
+{
+  "artifact_count": 22,
+  "artifacts": [
+    {
+      "bytes": 4613,
+      "path": "BANDGAP_RF_APPLICABILITY.md",
+      "sha256": "73bededc7f2aedee016fa8d455916533ef88337e3eafbec1caeb017b5ae32d95"
+    },
+    {
+      "bytes": 497,
+      "path": "WP10_10_0_ARTIFACT_MANIFEST.json",
+      "sha256": "c5bfd4d25e59cc3b14a1cdf894534bf04a0ca12f2dcea4db81e622fe99786405"
+    },
+    {
+      "bytes": 26031,
+      "path": "WP10_10_0_BASELINE.json",
+      "sha256": "62a22757873a4b9d3fcca9927b4bb88c564987b2bb7d9cba1ccc9c3c67d59d31"
+    },
+    {
+      "bytes": 1438,
+      "path": "WP10_10_0_BASELINE_REPORT.md",
+      "sha256": "0153c481c5d3b98c93a176c0fc7eeb1f4bbd7ad974c7985a79556b6da45ee5ff"
+    },
+    {
+      "bytes": 2330,
+      "path": "WP10_10_10_INDEPENDENT_EVALUATION_DESIGN.json",
+      "sha256": "384c52149658e74d2fcd4aa34dbb58430ceb1825153acc58ce691eb8bc504db1"
+    },
+    {
+      "bytes": 939,
+      "path": "WP10_10_10_INDEPENDENT_EVALUATION_DESIGN.md",
+      "sha256": "8a268882e658689687b8c4a3de063dac73918eed5e68f7e5cf47d8781c858de4"
+    },
+    {
+      "bytes": 35422,
+      "path": "WP10_10_1_INPUT_GUARD_AUDIT.json",
+      "sha256": "e62877fbdc2a473d2c32111dded0c71b227d9775188442056b8326db995ee1f5"
+    },
+    {
+      "bytes": 3547,
+      "path": "WP10_10_2_RF_ADMISSION_AUDIT.json",
+      "sha256": "e733b378c7d87d5106e0b838827e9e42e4398132d8ca66cfbc0105bfd595e3f9"
+    },
+    {
+      "bytes": 10944,
+      "path": "WP10_10_4_AGENT_MCP_ADAPTATION.json",
+      "sha256": "21984fc31bb6f180f2ed05234f8967a684b51cefc6ba98d0c406e529d0361e04"
+    },
+    {
+      "bytes": 1297,
+      "path": "WP10_10_5_TEST_EVIDENCE.json",
+      "sha256": "997a946796432ee4798431b85ffc40bffff6caf22c9456d9aaec29565e381b9d"
+    },
+    {
+      "bytes": 2997,
+      "path": "WP10_10_6_STRUCTURE_SOURCE_AUDIT.json",
+      "sha256": "029ef9ddde79e4ba0684d16fb6035a6761651fc6a41bdd4b0feb682e1823cdf8"
+    },
+    {
+      "bytes": 51026262,
+      "path": "WP10_10_7_STRUCTURE_CANDIDATE_CATALOG.jsonl",
+      "sha256": "b3c84cc9beebdd00624f99a88fc878a5326e14ef5068a7d1957613073d62f422"
+    },
+    {
+      "bytes": 990,
+      "path": "WP10_10_7_STRUCTURE_CANDIDATE_REPORT.md",
+      "sha256": "43803aa14f9b355625297c8f49e0570ea76205f5243fbeb46a8048a7ac1bdc0b"
+    },
+    {
+      "bytes": 2091,
+      "path": "WP10_10_7_STRUCTURE_CANDIDATE_SCHEMA.json",
+      "sha256": "03e5369f2f7c61f495cc956d489dd4e348c51c27b274ffd3e963f5193940d361"
+    },
+    {
+      "bytes": 17515945,
+      "path": "WP10_10_7_STRUCTURE_LINK_MANIFEST.jsonl",
+      "sha256": "9464aa3b21654711cc627accd02efcece7f1a23ffae253f936600e087a97246c"
+    },
+    {
+      "bytes": 3436,
+      "path": "WP10_10_8_METHOD_COMPATIBILITY_MATRIX.json",
+      "sha256": "8305382e7303f1a2cdb609ab01c6a39d6f48064c83d70d304e050b1398351707"
+    },
+    {
+      "bytes": 901,
+      "path": "WP10_10_8_METHOD_COMPATIBILITY_MATRIX.md",
+      "sha256": "b7ad1563c90b43c768c538a71de6c48cdd7974dd59a993589ef8c18a37ddf09e"
+    },
+    {
+      "bytes": 1049,
+      "path": "WP10_10_9_CANDIDATE_DATASET_MANIFEST.json",
+      "sha256": "9c643db0056b2d25810e71345d87585d5e676e0e45ebe8b4dcbb929eca783030"
+    },
+    {
+      "bytes": 1774,
+      "path": "WP10_10_9_DATASET_PREPARATION_RULES.json",
+      "sha256": "bf78c49e8a0614bbcd0a72f13f9fbf4732791c914b9c6c5603f254764331e87b"
+    },
+    {
+      "bytes": 1987,
+      "path": "WP10_10_9_STRUCTURE_MODEL_SCHEMA.json",
+      "sha256": "2d519943530a9a899c76200dccc329f77fef8f301a3b07ec7c51698b43891f34"
+    },
+    {
+      "bytes": 1484,
+      "path": "WP10_10_ACCEPTANCE.json",
+      "sha256": "dabdae1828d8495ee4137729ba207648687a59974404b4ad1aeb21b491a0cca2"
+    },
+    {
+      "bytes": 2823,
+      "path": "WP10_10_FINAL_REPORT.md",
+      "sha256": "b2d718195b58f2ef91408a69a36c7133a972787a0bb2dc7f713a1c73ce7baee7"
+    }
+  ],
+  "generated_at": "2026-12-30T00:11:31+00:00",
+  "schema_version": "mat-ai/wp10.10-artifact-manifest/v1",
+  "stage": "WP10.10"
+}

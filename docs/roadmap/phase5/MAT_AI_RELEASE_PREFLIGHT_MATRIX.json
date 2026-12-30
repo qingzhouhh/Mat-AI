@@ -1,0 +1,1771 @@
+{
+  "authorization_requirements": [
+    {
+      "authorization_id": "AUTH-PHASE5-LIVE",
+      "executed_scope": "read_only_service_presence_probe_only",
+      "operations_not_executed": [
+        "API健康与只读业务接口探测",
+        "Worker队列与执行状态核验",
+        "7个MCP Server初始化、工具清单和最小只读调用",
+        "Workbench浏览器/接口链路核验"
+      ],
+      "preconditions": [
+        "当前服务与端口快照",
+        "操作前后不修改业务数据",
+        "保留请求、响应、Trace和脱敏证据"
+      ],
+      "recorded": false,
+      "required_for": [
+        "live_service_acceptance"
+      ],
+      "scope": "对当前已运行服务执行只读live验收；如服务未运行或需要重启，则另行申请启停授权"
+    },
+    {
+      "authorization_id": "AUTH-PHASE5-ISOLATED-DEPLOY",
+      "operations_not_executed": [
+        "隔离环境启动",
+        "依赖可用性与运行环境复算",
+        "部署冒烟与服务回退前检查"
+      ],
+      "preconditions": [
+        "与生产路径、端口和数据完全隔离",
+        "不覆盖既有虚拟环境和模型资产",
+        "如需安装或下载依赖，另行列明后单独申请"
+      ],
+      "recorded": false,
+      "required_for": [
+        "isolated_deployment_rehearsal"
+      ],
+      "scope": "在独立路径、端口和数据目录进行隔离部署与环境重审"
+    },
+    {
+      "authorization_id": "AUTH-PHASE5-ROLLBACK",
+      "operations_not_executed": [
+        "真实制品回滚",
+        "恢复后服务冒烟",
+        "回滚前后资产与数据指纹核验"
+      ],
+      "preconditions": [
+        "正式且有效的发布清单",
+        "真实上一稳定版本制品",
+        "隔离环境与完整恢复失败预案"
+      ],
+      "recorded": false,
+      "required_for": [
+        "real_rollback_verification"
+      ],
+      "scope": "使用真实上一稳定版本与当前候选在隔离环境执行部署和真实回滚"
+    },
+    {
+      "authorization_id": "AUTH-PHASE5-MANIFEST",
+      "operations_not_executed": [
+        "创建正式Release Manifest"
+      ],
+      "preconditions": [
+        "G7与G9通过",
+        "18项阻断全部关闭或具备正式例外批准",
+        "真实回滚与live验收通过"
+      ],
+      "recorded": false,
+      "required_for": [
+        "formal_release_manifest"
+      ],
+      "scope": "仅在G7、G9与全部强制发布门禁关闭后创建正式Release Manifest"
+    }
+  ],
+  "decision": {
+    "isolated_deployment_verified": false,
+    "live_network_requests_executed": false,
+    "live_presence_probe_executed": true,
+    "live_verified": false,
+    "next_recommended_action": "No running Mat-AI service was detected during the read-only presence probe. Separately authorize local-stack startup or an isolated deployment before live acceptance; do not create a release manifest or change production state.",
+    "next_step_authorized": false,
+    "phase5_full_complete": false,
+    "phase5_preflight_complete": true,
+    "production_promotion_allowed": false,
+    "release_manifest_created": false,
+    "release_manifest_creation_allowed": false,
+    "release_ready": false,
+    "roadmap_complete": false,
+    "rollback_verified": false,
+    "running_service_detected": false,
+    "wp11_allowed": false
+  },
+  "epistemic_boundaries": [
+    "Phase 5离线预检不等于实时服务验收。",
+    "Phase 5只读存在性探针已执行：presence_probe_executed=true，running_service_detected=false，live_verified=false；无运行服务时不对API、Worker、MCP或Workbench协议作通过结论。",
+    "WP6.6.2历史干净重建不等于当前隔离部署通过。",
+    "WP6.6.3历史GPU探针不等于Phase 5实时GPU或科学正确性复验。",
+    "MCP注册表7/44和Workbench路由契约通过不等于服务已运行或调用成功。",
+    "回滚方案、预检和就绪审计不等于真实回滚执行。",
+    "G7/G9、数据授权和强制发布门禁未关闭时不得创建Release Manifest。"
+  ],
+  "external_dependencies": [
+    {
+      "dependency_id": "G7-INDEPENDENT-SCIENTIFIC-VALIDATION",
+      "evidence_refs": [
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json"
+      ],
+      "reason": "独立参考数据、人类Gold与科学验证批准未完成",
+      "status": "open"
+    },
+    {
+      "dependency_id": "G9-CANDIDATE-AND-HUMAN-APPROVAL",
+      "evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "reason": "候选训练、独立评测、许可审查与人工G9批准未完成",
+      "status": "open"
+    },
+    {
+      "dependency_id": "DATA-LICENSE-AND-SERVICE-EXPOSURE",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json"
+      ],
+      "reason": "外部数据研究/生产/再分发/对外暴露权限及正式service_exposure_approval未关闭",
+      "status": "open"
+    },
+    {
+      "dependency_id": "PREVIOUS-STABLE-RELEASE",
+      "evidence_refs": [
+        "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+      ],
+      "reason": "真实上一稳定版本制品不存在，真实回滚前置条件不满足",
+      "status": "open"
+    },
+    {
+      "dependency_id": "PRODUCTION-RELEASE-APPROVAL",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp8/wp8_blocker_action_plan.json"
+      ],
+      "reason": "未获得G10/G11或正式生产Release批准",
+      "status": "open"
+    }
+  ],
+  "gate_by_id": {
+    "data_production_authorization": {
+      "blocking_reasons": [
+        "production_data_authorization_missing",
+        "service_exposure_approval_missing",
+        "data_access_remains_local_only",
+        "approved_production_source_count:0"
+      ],
+      "details": {
+        "approved_production_source_count": 0,
+        "external_exposure_allowed_count": 0,
+        "internal_production_allowed_count": 0,
+        "release_ready": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+        "docs/roadmap/phase3/MAT_AI_PHASE3_ACCEPTANCE.json"
+      ],
+      "gate_id": "data_production_authorization",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "formal_data_license_and_service_exposure_approval"
+      ],
+      "status": "external_dependency",
+      "title": "外部数据生产使用与服务暴露授权"
+    },
+    "formal_release_manifest": {
+      "blocking_reasons": [
+        "open_release_gate:live_service_acceptance",
+        "open_release_gate:isolated_deployment_rehearsal",
+        "open_release_gate:real_rollback_verification",
+        "open_release_gate:g7_scientific_validation",
+        "open_release_gate:g9_candidate_acceptance",
+        "open_release_gate:data_production_authorization",
+        "open_release_gate:model_family_release_admission",
+        "open_release_gate:release_candidate_binding",
+        "wp6_unresolved_blocker_count:15",
+        "wp8_unresolved_action_count:15"
+      ],
+      "details": {
+        "creation_allowed": false,
+        "formal_release_manifest_created": false,
+        "manifest_path": "data/release_manifest.json"
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+      ],
+      "gate_id": "formal_release_manifest",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "formal_release_manifest_authorization_after_gate_closure"
+      ],
+      "status": "blocked",
+      "title": "正式Release Manifest创建许可"
+    },
+    "g7_scientific_validation": {
+      "blocking_reasons": [
+        "g7_ready_false",
+        "g7:real-world per-image rights are not verified",
+        "g7:human Gold dataset remains unmaterialized",
+        "g7:independent external validation approval has not been granted",
+        "g7:synthetic/agreement/consistency benchmarks do not replace human Gold accuracy",
+        "scientific_family_count:0"
+      ],
+      "details": {
+        "g7_ready": false,
+        "scientifically_evaluated_family_count": 0,
+        "scientifically_verified": false
+      },
+      "evidence_refs": [
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json",
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json"
+      ],
+      "gate_id": "g7_scientific_validation",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "independent_scientific_validation_and_human_approval"
+      ],
+      "status": "external_dependency",
+      "title": "G7科学验证门禁"
+    },
+    "g9_candidate_acceptance": {
+      "blocking_reasons": [
+        "g9_candidate_acceptance_failed",
+        "g9_accepted_candidate_count:0",
+        "g9:training_license_review_required",
+        "g9:pending_label_review",
+        "g9:element_feature_training_disposition_missing",
+        "g9:independent_evaluation_split_missing",
+        "g9:verified_structure_pairing_count_zero",
+        "g9:candidate_runtime_dependencies_missing",
+        "g9:explicit_training_and_ablation_authorization_missing"
+      ],
+      "details": {
+        "candidate_promoted": false,
+        "decision": "retain_baseline",
+        "g9_candidate_acceptance_passed": false,
+        "wp11_release_candidate_allowed": false
+      },
+      "evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json"
+      ],
+      "gate_id": "g9_candidate_acceptance",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "candidate_training_validation_and_human_g9_approval"
+      ],
+      "status": "blocked",
+      "title": "G9模型候选验收门禁"
+    },
+    "historical_clean_rebuild": {
+      "blocking_reasons": [],
+      "details": {
+        "historical_clean_rebuild_verified": true,
+        "live_or_deployment_verified_in_phase5": false,
+        "profile_count": 4
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json"
+      ],
+      "gate_id": "historical_clean_rebuild",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "offline_tested",
+      "title": "四Profile历史干净重建证据"
+    },
+    "historical_gpu_bounded_inference": {
+      "blocking_reasons": [],
+      "details": {
+        "historical_gpu_integrity_verified": true,
+        "live_or_deployment_verified_in_phase5": false,
+        "scientifically_verified": false,
+        "verified_inference_count": 10
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json"
+      ],
+      "gate_id": "historical_gpu_bounded_inference",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "offline_tested",
+      "title": "历史GPU完整性与有界模型推理证据"
+    },
+    "isolated_deployment_rehearsal": {
+      "blocking_reasons": [
+        "isolated_deployment_not_authorized_or_executed",
+        "historical_clean_rebuild_is_not_current_deployment",
+        "formal_release_manifest_missing"
+      ],
+      "details": {
+        "isolated_deployment_verified": false,
+        "production_state_modified": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "deploy/docker-compose.yml"
+      ],
+      "gate_id": "isolated_deployment_rehearsal",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "isolated_deployment_and_environment_reaudit_authorization"
+      ],
+      "status": "requires_isolated_deployment_authorization",
+      "title": "隔离部署与环境重审演练"
+    },
+    "live_service_acceptance": {
+      "blocking_reasons": [
+        "no_running_service_detected",
+        "local_stack_not_started",
+        "api_health_and_ready_not_verified",
+        "mcp_live_initialize_and_tool_call_not_verified",
+        "worker_execution_not_verified",
+        "workbench_authenticated_browser_e2e_not_verified",
+        "live_service_acceptance_not_verified"
+      ],
+      "details": {
+        "compose_services": [
+          "agent-api",
+          "agent-worker-cpu",
+          "agent-worker-gpu",
+          "mcp-materials-calc",
+          "mcp-document",
+          "mcp-matcurvs",
+          "mcp-literature",
+          "mcp-property",
+          "mcp-structure",
+          "mcp-eln",
+          "postgres",
+          "redis",
+          "minio"
+        ],
+        "live_verified": false,
+        "mcp_server_count": 7,
+        "mcp_tool_count": 44,
+        "network_requests_executed": false,
+        "presence_probe_executed": true,
+        "protocol_level_live_acceptance_executed": false,
+        "running_service_detected": false
+      },
+      "evidence_refs": [
+        "docs/roadmap/phase5/MAT_AI_LIVE_SERVICE_PROBE.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "deploy/mcp_registry.json",
+        "deploy/docker-compose.yml",
+        "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+        "scripts/local_stack.sh"
+      ],
+      "gate_id": "live_service_acceptance",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "live_service_read_only_or_start_restart_authorization"
+      ],
+      "status": "requires_live_service",
+      "title": "当前API、Worker、MCP与Workbench实时验收"
+    },
+    "mcp_and_workbench_contract": {
+      "blocking_reasons": [],
+      "details": {
+        "live_service_probe_performed": false,
+        "live_service_verified": false,
+        "mcp_contract_matches_existing_7_44_baseline": true,
+        "mcp_server_count": 7,
+        "mcp_tool_count": 44,
+        "workbench_routes": {
+          "/v1/artifacts": true,
+          "/v1/jobs/{job_id}/workbench": true,
+          "/v1/reviews/{review_id}": true,
+          "/v1/reviews/{review_id}/revisions": true,
+          "/v1/traces/{trace_id}": true
+        }
+      },
+      "evidence_refs": [
+        "deploy/mcp_registry.json",
+        "agent/api.py",
+        "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+      ],
+      "gate_id": "mcp_and_workbench_contract",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "contract_verified",
+      "title": "MCP注册表与Workbench只读接口契约"
+    },
+    "model_family_release_admission": {
+      "blocking_reasons": [
+        "no_model_family_production_approved",
+        "production_approved_family_count:0",
+        "production_promotion_allowed_false",
+        "phase4_full_complete:False"
+      ],
+      "details": {
+        "candidate_accepted_family_count": 0,
+        "family_count": 4,
+        "production_approved_family_count": 0,
+        "production_promotion_allowed": false
+      },
+      "evidence_refs": [
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json"
+      ],
+      "gate_id": "model_family_release_admission",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "blocked",
+      "title": "四类模型发布准入"
+    },
+    "real_rollback_verification": {
+      "blocking_reasons": [
+        "real_rollback_not_executed",
+        "rollback_preflight:candidate_workspace_dirty",
+        "rollback_preflight:formal_release_manifest_missing",
+        "rollback_preflight:previous_stable_release_missing",
+        "rollback_preflight:formal_release_manifest_invalid",
+        "rollback_preflight:previous_stable_release_invalid",
+        "rollback_preflight:v2_workspace_missing",
+        "rollback_preflight:v1_workspace_missing",
+        "rollback_prerequisites_not_met"
+      ],
+      "details": {
+        "actual_rollback_verified": false,
+        "executed": false,
+        "production_state_modified": false,
+        "readiness_status": "wp4_real_rollback_blocked",
+        "rollback_prerequisites_met": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_readiness_audit.json"
+      ],
+      "gate_id": "real_rollback_verification",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "real_rollback_with_previous_stable_release_authorization"
+      ],
+      "status": "requires_real_rollback_authorization",
+      "title": "真实制品回滚验证"
+    },
+    "release_candidate_binding": {
+      "blocking_reasons": [
+        "candidate_blocker:candidate_working_tree_dirty",
+        "candidate_blocker:required_asset_missing",
+        "candidate_blocker:required_asset_digest_not_verified",
+        "candidate_blocker:model_authorization_pending_review",
+        "candidate_blocker:dependency_authorization_not_assessed",
+        "candidate_blocker:material_data_not_authorized_for_release",
+        "candidate_blocker:service_runtime_binding_not_probed",
+        "candidate_blocker:release_gates_not_candidate_bound",
+        "candidate_blocker:formal_release_manifest_missing",
+        "candidate_blocker:actual_rollback_not_verified",
+        "required_asset_missing:rollback:previous-release"
+      ],
+      "details": {
+        "candidate_id": "rc-20261229T065704Z-f2dc0b77d924",
+        "candidate_release_eligible_gate_count": 0,
+        "candidate_status": "wp2_candidate_binding_complete_release_blocked",
+        "release_eligible_asset_count": 0,
+        "stage8_open_gate_ids": [
+          "current_release_audit",
+          "evidence_fusion_live_holdout",
+          "rollback_validation"
+        ],
+        "working_tree_clean": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json"
+      ],
+      "gate_id": "release_candidate_binding",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "blocked",
+      "title": "发布候选资产、证据与工作区绑定"
+    },
+    "source_baseline_integrity": {
+      "blocking_reasons": [],
+      "details": {
+        "formal_release_manifest_path_exists": false,
+        "source_file_count": 33,
+        "source_load_error_count": 0
+      },
+      "evidence_refs": [
+        "docs/roadmap/phase0/MAT_AI_ROADMAP_ACCEPTANCE.json",
+        "docs/roadmap/phase3/MAT_AI_PHASE3_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_blocker_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_profile_admission.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+        "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_readiness_audit.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json",
+        "docs/release/stage20/wp8/wp8_baseline.json",
+        "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "deploy/mcp_registry.json",
+        "deploy/docker-compose.yml",
+        "deploy/model_assets.manifest.json",
+        "scripts/local_stack.sh",
+        "agent/api.py",
+        "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+        "docs/roadmap/phase5/MAT_AI_LIVE_SERVICE_PROBE.json"
+      ],
+      "gate_id": "source_baseline_integrity",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "offline_tested",
+      "title": "Phase 5来源基线可读取且摘要可绑定"
+    }
+  },
+  "gates": [
+    {
+      "blocking_reasons": [],
+      "details": {
+        "formal_release_manifest_path_exists": false,
+        "source_file_count": 33,
+        "source_load_error_count": 0
+      },
+      "evidence_refs": [
+        "docs/roadmap/phase0/MAT_AI_ROADMAP_ACCEPTANCE.json",
+        "docs/roadmap/phase3/MAT_AI_PHASE3_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_blocker_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_profile_admission.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+        "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_readiness_audit.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json",
+        "docs/release/stage20/wp8/wp8_baseline.json",
+        "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "deploy/mcp_registry.json",
+        "deploy/docker-compose.yml",
+        "deploy/model_assets.manifest.json",
+        "scripts/local_stack.sh",
+        "agent/api.py",
+        "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+        "docs/roadmap/phase5/MAT_AI_LIVE_SERVICE_PROBE.json"
+      ],
+      "gate_id": "source_baseline_integrity",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "offline_tested",
+      "title": "Phase 5来源基线可读取且摘要可绑定"
+    },
+    {
+      "blocking_reasons": [],
+      "details": {
+        "live_service_probe_performed": false,
+        "live_service_verified": false,
+        "mcp_contract_matches_existing_7_44_baseline": true,
+        "mcp_server_count": 7,
+        "mcp_tool_count": 44,
+        "workbench_routes": {
+          "/v1/artifacts": true,
+          "/v1/jobs/{job_id}/workbench": true,
+          "/v1/reviews/{review_id}": true,
+          "/v1/reviews/{review_id}/revisions": true,
+          "/v1/traces/{trace_id}": true
+        }
+      },
+      "evidence_refs": [
+        "deploy/mcp_registry.json",
+        "agent/api.py",
+        "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+      ],
+      "gate_id": "mcp_and_workbench_contract",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "contract_verified",
+      "title": "MCP注册表与Workbench只读接口契约"
+    },
+    {
+      "blocking_reasons": [],
+      "details": {
+        "historical_clean_rebuild_verified": true,
+        "live_or_deployment_verified_in_phase5": false,
+        "profile_count": 4
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json"
+      ],
+      "gate_id": "historical_clean_rebuild",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "offline_tested",
+      "title": "四Profile历史干净重建证据"
+    },
+    {
+      "blocking_reasons": [],
+      "details": {
+        "historical_gpu_integrity_verified": true,
+        "live_or_deployment_verified_in_phase5": false,
+        "scientifically_verified": false,
+        "verified_inference_count": 10
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json"
+      ],
+      "gate_id": "historical_gpu_bounded_inference",
+      "passed": true,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "offline_tested",
+      "title": "历史GPU完整性与有界模型推理证据"
+    },
+    {
+      "blocking_reasons": [
+        "no_running_service_detected",
+        "local_stack_not_started",
+        "api_health_and_ready_not_verified",
+        "mcp_live_initialize_and_tool_call_not_verified",
+        "worker_execution_not_verified",
+        "workbench_authenticated_browser_e2e_not_verified",
+        "live_service_acceptance_not_verified"
+      ],
+      "details": {
+        "compose_services": [
+          "agent-api",
+          "agent-worker-cpu",
+          "agent-worker-gpu",
+          "mcp-materials-calc",
+          "mcp-document",
+          "mcp-matcurvs",
+          "mcp-literature",
+          "mcp-property",
+          "mcp-structure",
+          "mcp-eln",
+          "postgres",
+          "redis",
+          "minio"
+        ],
+        "live_verified": false,
+        "mcp_server_count": 7,
+        "mcp_tool_count": 44,
+        "network_requests_executed": false,
+        "presence_probe_executed": true,
+        "protocol_level_live_acceptance_executed": false,
+        "running_service_detected": false
+      },
+      "evidence_refs": [
+        "docs/roadmap/phase5/MAT_AI_LIVE_SERVICE_PROBE.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "deploy/mcp_registry.json",
+        "deploy/docker-compose.yml",
+        "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+        "scripts/local_stack.sh"
+      ],
+      "gate_id": "live_service_acceptance",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "live_service_read_only_or_start_restart_authorization"
+      ],
+      "status": "requires_live_service",
+      "title": "当前API、Worker、MCP与Workbench实时验收"
+    },
+    {
+      "blocking_reasons": [
+        "isolated_deployment_not_authorized_or_executed",
+        "historical_clean_rebuild_is_not_current_deployment",
+        "formal_release_manifest_missing"
+      ],
+      "details": {
+        "isolated_deployment_verified": false,
+        "production_state_modified": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "deploy/docker-compose.yml"
+      ],
+      "gate_id": "isolated_deployment_rehearsal",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "isolated_deployment_and_environment_reaudit_authorization"
+      ],
+      "status": "requires_isolated_deployment_authorization",
+      "title": "隔离部署与环境重审演练"
+    },
+    {
+      "blocking_reasons": [
+        "real_rollback_not_executed",
+        "rollback_preflight:candidate_workspace_dirty",
+        "rollback_preflight:formal_release_manifest_missing",
+        "rollback_preflight:previous_stable_release_missing",
+        "rollback_preflight:formal_release_manifest_invalid",
+        "rollback_preflight:previous_stable_release_invalid",
+        "rollback_preflight:v2_workspace_missing",
+        "rollback_preflight:v1_workspace_missing",
+        "rollback_prerequisites_not_met"
+      ],
+      "details": {
+        "actual_rollback_verified": false,
+        "executed": false,
+        "production_state_modified": false,
+        "readiness_status": "wp4_real_rollback_blocked",
+        "rollback_prerequisites_met": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+        "docs/release/stage20/wp4_rollback/wp4_isolation_readiness_audit.json"
+      ],
+      "gate_id": "real_rollback_verification",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "real_rollback_with_previous_stable_release_authorization"
+      ],
+      "status": "requires_real_rollback_authorization",
+      "title": "真实制品回滚验证"
+    },
+    {
+      "blocking_reasons": [
+        "g7_ready_false",
+        "g7:real-world per-image rights are not verified",
+        "g7:human Gold dataset remains unmaterialized",
+        "g7:independent external validation approval has not been granted",
+        "g7:synthetic/agreement/consistency benchmarks do not replace human Gold accuracy",
+        "scientific_family_count:0"
+      ],
+      "details": {
+        "g7_ready": false,
+        "scientifically_evaluated_family_count": 0,
+        "scientifically_verified": false
+      },
+      "evidence_refs": [
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json",
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json"
+      ],
+      "gate_id": "g7_scientific_validation",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "independent_scientific_validation_and_human_approval"
+      ],
+      "status": "external_dependency",
+      "title": "G7科学验证门禁"
+    },
+    {
+      "blocking_reasons": [
+        "g9_candidate_acceptance_failed",
+        "g9_accepted_candidate_count:0",
+        "g9:training_license_review_required",
+        "g9:pending_label_review",
+        "g9:element_feature_training_disposition_missing",
+        "g9:independent_evaluation_split_missing",
+        "g9:verified_structure_pairing_count_zero",
+        "g9:candidate_runtime_dependencies_missing",
+        "g9:explicit_training_and_ablation_authorization_missing"
+      ],
+      "details": {
+        "candidate_promoted": false,
+        "decision": "retain_baseline",
+        "g9_candidate_acceptance_passed": false,
+        "wp11_release_candidate_allowed": false
+      },
+      "evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json"
+      ],
+      "gate_id": "g9_candidate_acceptance",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "candidate_training_validation_and_human_g9_approval"
+      ],
+      "status": "blocked",
+      "title": "G9模型候选验收门禁"
+    },
+    {
+      "blocking_reasons": [
+        "production_data_authorization_missing",
+        "service_exposure_approval_missing",
+        "data_access_remains_local_only",
+        "approved_production_source_count:0"
+      ],
+      "details": {
+        "approved_production_source_count": 0,
+        "external_exposure_allowed_count": 0,
+        "internal_production_allowed_count": 0,
+        "release_ready": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+        "docs/roadmap/phase3/MAT_AI_PHASE3_ACCEPTANCE.json"
+      ],
+      "gate_id": "data_production_authorization",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "formal_data_license_and_service_exposure_approval"
+      ],
+      "status": "external_dependency",
+      "title": "外部数据生产使用与服务暴露授权"
+    },
+    {
+      "blocking_reasons": [
+        "no_model_family_production_approved",
+        "production_approved_family_count:0",
+        "production_promotion_allowed_false",
+        "phase4_full_complete:False"
+      ],
+      "details": {
+        "candidate_accepted_family_count": 0,
+        "family_count": 4,
+        "production_approved_family_count": 0,
+        "production_promotion_allowed": false
+      },
+      "evidence_refs": [
+        "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json",
+        "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json"
+      ],
+      "gate_id": "model_family_release_admission",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "blocked",
+      "title": "四类模型发布准入"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_blocker:candidate_working_tree_dirty",
+        "candidate_blocker:required_asset_missing",
+        "candidate_blocker:required_asset_digest_not_verified",
+        "candidate_blocker:model_authorization_pending_review",
+        "candidate_blocker:dependency_authorization_not_assessed",
+        "candidate_blocker:material_data_not_authorized_for_release",
+        "candidate_blocker:service_runtime_binding_not_probed",
+        "candidate_blocker:release_gates_not_candidate_bound",
+        "candidate_blocker:formal_release_manifest_missing",
+        "candidate_blocker:actual_rollback_not_verified",
+        "required_asset_missing:rollback:previous-release"
+      ],
+      "details": {
+        "candidate_id": "rc-20261229T065704Z-f2dc0b77d924",
+        "candidate_release_eligible_gate_count": 0,
+        "candidate_status": "wp2_candidate_binding_complete_release_blocked",
+        "release_eligible_asset_count": 0,
+        "stage8_open_gate_ids": [
+          "current_release_audit",
+          "evidence_fusion_live_holdout",
+          "rollback_validation"
+        ],
+        "working_tree_clean": false
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json"
+      ],
+      "gate_id": "release_candidate_binding",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [],
+      "status": "blocked",
+      "title": "发布候选资产、证据与工作区绑定"
+    },
+    {
+      "blocking_reasons": [
+        "open_release_gate:live_service_acceptance",
+        "open_release_gate:isolated_deployment_rehearsal",
+        "open_release_gate:real_rollback_verification",
+        "open_release_gate:g7_scientific_validation",
+        "open_release_gate:g9_candidate_acceptance",
+        "open_release_gate:data_production_authorization",
+        "open_release_gate:model_family_release_admission",
+        "open_release_gate:release_candidate_binding",
+        "wp6_unresolved_blocker_count:15",
+        "wp8_unresolved_action_count:15"
+      ],
+      "details": {
+        "creation_allowed": false,
+        "formal_release_manifest_created": false,
+        "manifest_path": "data/release_manifest.json"
+      },
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+      ],
+      "gate_id": "formal_release_manifest",
+      "passed": false,
+      "release_blocking": true,
+      "required_authorization": [
+        "formal_release_manifest_authorization_after_gate_closure"
+      ],
+      "status": "blocked",
+      "title": "正式Release Manifest创建许可"
+    }
+  ],
+  "generated_at": "2026-12-30T09:08:03Z",
+  "input_fingerprints": [
+    {
+      "bytes": 10661,
+      "exists": true,
+      "path": "docs/roadmap/phase0/MAT_AI_ROADMAP_ACCEPTANCE.json",
+      "role": "phase0_baseline",
+      "sha256": "f3d0605a801c86fa53f7299072cbcc47b75d808b5bc28a63a2265d4aa7c9f649"
+    },
+    {
+      "bytes": 10624,
+      "exists": true,
+      "path": "docs/roadmap/phase3/MAT_AI_PHASE3_ACCEPTANCE.json",
+      "role": "phase3_data_governance",
+      "sha256": "441a3d43189258d9c54ba195d61f16011293882bb3904c1b4bf20ce7c0471c01"
+    },
+    {
+      "bytes": 29370,
+      "exists": true,
+      "path": "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json",
+      "role": "phase4_model_admission_acceptance",
+      "sha256": "dd22bf136635badce74eda133d1ce8cd3e7322e6e5e0cc5d328f707465dce14e"
+    },
+    {
+      "bytes": 74767,
+      "exists": true,
+      "path": "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json",
+      "role": "phase4_model_admission_matrix",
+      "sha256": "8a58c7122f2325ceaf37ab9abc485d95f0c1dfbf5cb12a910784b3593783e861"
+    },
+    {
+      "bytes": 3772,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+      "role": "wp6_6_5_final_acceptance",
+      "sha256": "2b14b5b3e3eef878176d71fe632fbb65afcb4a1ad6a629d2a68e7b7f61b3fdf9"
+    },
+    {
+      "bytes": 47704,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_blocker_matrix.json",
+      "role": "wp6_6_5_blocker_matrix",
+      "sha256": "889f5de570074b6ed96713775678d64ed0b638cf00b0d55568dc7b496faec04d"
+    },
+    {
+      "bytes": 18744,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_profile_admission.json",
+      "role": "wp6_6_5_profile_admission",
+      "sha256": "2770a4159e9ee4c2dc4a283b4cf3f39bd80f1975ccc5d4a69297ec0d2b7f18e5"
+    },
+    {
+      "bytes": 25545,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+      "role": "wp6_6_2_clean_rebuild",
+      "sha256": "b6f1ff24d36d902caccac795029a8a570c15d7b53d73795b81d2c831ad0fab5f"
+    },
+    {
+      "bytes": 2858,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+      "role": "wp6_6_3_runtime_acceptance",
+      "sha256": "7c73fa2a2008d233e2099fbcf0e1b8104071c75b0000434fa0a5723ff7bb79b5"
+    },
+    {
+      "bytes": 1252,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+      "role": "wp6_6_3_gpu_probe",
+      "sha256": "423983cc3254f38a3b138f8d086d5832f0d184b4569bed40d5fba35f9ecfebf8"
+    },
+    {
+      "bytes": 27867,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+      "role": "wp6_6_3_model_inference",
+      "sha256": "422289c63d48a11a9f80910a65b2779589c62073b1a9542ef140921ffeec9525"
+    },
+    {
+      "bytes": 3748,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+      "role": "wp6_6_4_data_governance_acceptance",
+      "sha256": "de428bc51c8b5ecee207a36e3d1a26c06cb82cee98157f949382414c412745c9"
+    },
+    {
+      "bytes": 21227,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+      "role": "wp6_6_4_data_rights",
+      "sha256": "f4e7a1a777934f064dcfe813e24535759a0068da0a034915e3cc3dad25ca9def"
+    },
+    {
+      "bytes": 8607,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+      "role": "wp6_6_4_permission_matrix",
+      "sha256": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+    },
+    {
+      "bytes": 2599,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+      "role": "wp6_6_4_production_approvals",
+      "sha256": "f2f0853a1c9faec36b00e439a54fc0b402243f7461985a57e5b67a48bddb3424"
+    },
+    {
+      "bytes": 413,
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+      "role": "wp4_rollback_execution",
+      "sha256": "0a19285405c33df6771e1aea01d05857cf027ea8a6abc4a74b4d8225d14409ab"
+    },
+    {
+      "bytes": 2997,
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+      "role": "wp4_isolated_rollback_preflight",
+      "sha256": "33cae49867d8586c27ca538110ef5e5d0f8db15a7923e06b9c17a6d6b55bcd23"
+    },
+    {
+      "bytes": 5597,
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_isolation_readiness_audit.json",
+      "role": "wp4_isolated_rollback_readiness",
+      "sha256": "2bbe558889345bb23b3d98adc0039155454a1d18992c5974c4bdcc746dc35491"
+    },
+    {
+      "bytes": 8708,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_acceptance.json",
+      "role": "wp7_acceptance",
+      "sha256": "7d150c7700397a9fa607ef8db09292a5d6e408ea499186796c538715ea28f5dd"
+    },
+    {
+      "bytes": 270967,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+      "role": "wp7_release_candidate",
+      "sha256": "fac7a3761ea46f45c0324541ab0a17db76c82012df447e3d2497b67c2ee04073"
+    },
+    {
+      "bytes": 33734,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json",
+      "role": "wp7_stage8_gate_reacceptance",
+      "sha256": "6943b7e54429263418082291e2b230f31efbe58963c30bf2c7c8f15261a8de02"
+    },
+    {
+      "bytes": 4541,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/wp8_baseline.json",
+      "role": "wp8_release_baseline",
+      "sha256": "c488c2604fc29d25462325f1fa0957ddf65657eda758d041de71b734cb11a27f"
+    },
+    {
+      "bytes": 33025,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+      "role": "wp8_blocker_action_plan",
+      "sha256": "b5991fab7aac836824e6130fae74b0000252264d5d8bc61a1b17d90a4f422b94"
+    },
+    {
+      "bytes": 2609,
+      "exists": true,
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+      "role": "wp9_2_g7_acceptance",
+      "sha256": "ab05dfafb0d94cdf730e892bb852a0a183710a353a40042a98f607c40ffd68d3"
+    },
+    {
+      "bytes": 2190,
+      "exists": true,
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json",
+      "role": "wp9_2_g7_recommendation",
+      "sha256": "ee3042d8fb118724bc87d184a13e88b45d097eefe81c3e0539b8dcec22f0d9d7"
+    },
+    {
+      "bytes": 62491,
+      "exists": true,
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_12_g9_acceptance",
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    },
+    {
+      "bytes": 32880,
+      "exists": true,
+      "path": "deploy/mcp_registry.json",
+      "role": "mcp_registry",
+      "sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d"
+    },
+    {
+      "bytes": 7817,
+      "exists": true,
+      "path": "deploy/docker-compose.yml",
+      "role": "compose_topology",
+      "sha256": "1dbcd0c204f503e97f4450b699d14eb6f7dffd31e4bc67730a03f65ceb19915f"
+    },
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_asset_manifest",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "bytes": 26054,
+      "exists": true,
+      "path": "scripts/local_stack.sh",
+      "role": "local_stack_script",
+      "sha256": "07db20da9402ca1474df5441e008d36186f0f346707cf7e527bc4b9fc5fb7973"
+    },
+    {
+      "bytes": 80499,
+      "exists": true,
+      "path": "agent/api.py",
+      "role": "api_route_source",
+      "sha256": "8241bad0e0efae7fb657d38c01722ea77eaba831c96ade3f98cae36e810e5c12"
+    },
+    {
+      "bytes": 2674,
+      "exists": true,
+      "path": "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+      "role": "workbench_contract_guide",
+      "sha256": "25b48baf4af8cb10521969b63b74b24681890863b294dbb923b29f8217d5c3cf"
+    },
+    {
+      "bytes": 3390,
+      "exists": true,
+      "path": "docs/roadmap/phase5/MAT_AI_LIVE_SERVICE_PROBE.json",
+      "role": "phase5_live_service_presence_probe",
+      "sha256": "b9cc5dd3f033844d33354797c476d9f579070c69daff7f8e588e83a6fafa9a3b"
+    }
+  ],
+  "input_load_errors": [],
+  "mandatory_gates": [
+    {
+      "current_status": "open",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_1_environment_audit.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_1_fix_plan.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json"
+      ],
+      "mandatory_id": "sse_starlette_version_mismatch",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-011",
+      "resolved_in_wp6_6": false,
+      "title": "Agent CUDA 环境的 sse-starlette 版本与锁文件不一致"
+    },
+    {
+      "current_status": "verified_resolved",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json"
+      ],
+      "mandatory_id": "clean_rebuild_not_verified",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-012",
+      "resolved_in_wp6_6": true,
+      "title": "干净环境重建尚未验证"
+    },
+    {
+      "current_status": "verified_resolved",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json"
+      ],
+      "mandatory_id": "gpu_integrity_not_verified",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-013",
+      "resolved_in_wp6_6": true,
+      "title": "GPU 完整性尚未复验"
+    },
+    {
+      "current_status": "external_dependency",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_human_gt_holdout_plan.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_scientific_validation_gap.json"
+      ],
+      "mandatory_id": "independent_human_holdout_missing",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-014",
+      "resolved_in_wp6_6": false,
+      "title": "没有独立且已授权的人工真值 Holdout"
+    },
+    {
+      "current_status": "open",
+      "evidence_refs": [
+        "docs/release/stage20/release_candidate_inventory.json",
+        "data/reports/stage19/stage19_release_gate_audit.json"
+      ],
+      "mandatory_id": "formal_release_manifest_missing",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-015",
+      "resolved_in_wp6_6": false,
+      "title": "缺少正式发布 Manifest"
+    },
+    {
+      "current_status": "open",
+      "evidence_refs": [
+        "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+        "data/reports/stage8/stage8_acceptance.json"
+      ],
+      "mandatory_id": "verified_rollback_missing",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-016",
+      "resolved_in_wp6_6": false,
+      "title": "缺少经过验证的真实回滚"
+    },
+    {
+      "current_status": "external_dependency",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+        "docs/release/stage20/data_source_access_matrix.json"
+      ],
+      "mandatory_id": "data_production_authorization_incomplete",
+      "mandatory_preserved": true,
+      "mapped_blocker_id": "WP6_5-BLK-017",
+      "resolved_in_wp6_6": false,
+      "title": "Materials Project、JARVIS 与 Starrydata2 的生产使用授权尚未完成"
+    }
+  ],
+  "open_blocker_actions": [
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-001",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "先形成受控变更、路径迁移或隔离验证方案；获授权后再实施并重新取证。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P0",
+      "required_evidence_count": 7,
+      "title": "模型资产仍通过仓库级符号链接指向未管理外部目录",
+      "wp8_workstream": "controlled_engineering"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-002",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "先形成受控变更、路径迁移或隔离验证方案；获授权后再实施并重新取证。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P1",
+      "required_evidence_count": 6,
+      "title": "两个项目 checkpoint 仍依赖回退路径",
+      "wp8_workstream": "controlled_engineering"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-003",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "external_dependency",
+      "local_read_only_next_step": "准备审批材料并等待有权限主体出具正式证据；本报告不等于授权。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P1",
+      "required_evidence_count": 6,
+      "title": "目录型视觉模型的批准摘要尚未写入 Manifest",
+      "wp8_workstream": "external_authorization"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-004",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "external_dependency",
+      "local_read_only_next_step": "准备审批材料并等待有权限主体出具正式证据；本报告不等于授权。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P0",
+      "required_evidence_count": 5,
+      "title": "公开上游模型许可与商业/再分发条件未形成批准记录",
+      "wp8_workstream": "external_authorization"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-005",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "external_dependency",
+      "local_read_only_next_step": "准备审批材料并等待有权限主体出具正式证据；本报告不等于授权。",
+      "owner_work_package": "WP6.6.4",
+      "priority": "P1",
+      "required_evidence_count": 5,
+      "title": "项目模型、checkpoint 与训练数据谱系尚未取得再分发授权",
+      "wp8_workstream": "external_authorization"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-006",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": false,
+      "closure_requires_authorized_change": false,
+      "current_status": "deferred",
+      "local_read_only_next_step": "维持延期或排除状态，不为补齐清单而下载或启用资产。",
+      "owner_work_package": "WP6.6.5",
+      "priority": "P2",
+      "required_evidence_count": 3,
+      "title": "可选 RAG 模型缺失，rag profile 不能声明可用",
+      "wp8_workstream": "keep_deferred"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-007",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": false,
+      "closure_requires_authorized_change": false,
+      "current_status": "deferred",
+      "local_read_only_next_step": "维持延期或排除状态，不为补齐清单而下载或启用资产。",
+      "owner_work_package": "WP6.6.5",
+      "priority": "P2",
+      "required_evidence_count": 3,
+      "title": "官方 MatCurvs 权重未提供，官方复现口径已排除",
+      "wp8_workstream": "keep_deferred"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-008",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "先形成受控变更、路径迁移或隔离验证方案；获授权后再实施并重新取证。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P1",
+      "required_evidence_count": 4,
+      "title": "三个 PaddleOCR 运行缓存权重尚未登记到统一模型 Manifest",
+      "wp8_workstream": "controlled_engineering"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-009",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "external_dependency",
+      "local_read_only_next_step": "准备审批材料并等待有权限主体出具正式证据；本报告不等于授权。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P1",
+      "required_evidence_count": 5,
+      "title": "PaddleOCR 运行缓存权重缺少独立许可与署名证据",
+      "wp8_workstream": "external_authorization"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-011",
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "先形成受控变更、路径迁移或隔离验证方案；获授权后再实施并重新取证。",
+      "owner_work_package": "WP6.6.1",
+      "priority": "P0",
+      "required_evidence_count": 6,
+      "title": "Agent CUDA 环境的 sse-starlette 版本与锁文件不一致",
+      "wp8_workstream": "controlled_engineering"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-014",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "external_dependency",
+      "local_read_only_next_step": "确定独立数据来源、标注、隔离和锁定方案；未获授权不得生成或运行。",
+      "owner_work_package": "WP6.6.4",
+      "priority": "P1",
+      "required_evidence_count": 5,
+      "title": "没有独立、已授权的人工真值 Holdout",
+      "wp8_workstream": "external_scientific_validation"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-015",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "保持正式 Release Manifest 不存在，等待全部强制门禁关闭后再创建。",
+      "owner_work_package": "subsequent_release_stage",
+      "priority": "P0",
+      "required_evidence_count": 4,
+      "title": "正式 Release Manifest 尚未创建",
+      "wp8_workstream": "formal_release_gate"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-016",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "准备上一版本制品、目标环境和恢复检查；另行授权后执行真实回滚验收。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P0",
+      "required_evidence_count": 4,
+      "title": "缺少经过验证的真实回滚",
+      "wp8_workstream": "rollback_validation"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-017",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "external_dependency",
+      "local_read_only_next_step": "准备审批材料并等待有权限主体出具正式证据；本报告不等于授权。",
+      "owner_work_package": "WP6.6.4",
+      "priority": "P0",
+      "required_evidence_count": 5,
+      "title": "Materials Project、JARVIS 与 Starrydata2 的生产使用授权尚未完成",
+      "wp8_workstream": "external_authorization"
+    },
+    {
+      "approval_recorded": false,
+      "blocker_id": "WP6_5-BLK-018",
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "closure_requires_authorized_change": true,
+      "current_status": "open",
+      "local_read_only_next_step": "准备审批材料并等待有权限主体出具正式证据；本报告不等于授权。",
+      "owner_work_package": "release_governance_special",
+      "priority": "P1",
+      "required_evidence_count": 4,
+      "title": "第三方许可证与 NOTICE/署名材料尚未形成完整发布包",
+      "wp8_workstream": "external_authorization"
+    }
+  ],
+  "policy": {
+    "historical_gpu_probe_is_not_phase5_live_verification": true,
+    "historical_rebuild_is_not_current_deployment": true,
+    "live_service_start_stop_or_restart_authorized": false,
+    "offline_contract_is_not_live_verification": true,
+    "presence_probe_is_not_protocol_live_acceptance": true,
+    "production_state_change_authorized": false,
+    "release_manifest_requires_closed_gates": true,
+    "rollback_plan_is_not_real_rollback": true,
+    "second_release_gate_system_created": false
+  },
+  "profile_admission": [
+    {
+      "admitted": false,
+      "blocked": true,
+      "excluded": false,
+      "profile": "chat",
+      "residual_blockers": [
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "blocked"
+    },
+    {
+      "admitted": false,
+      "blocked": true,
+      "excluded": false,
+      "profile": "full_demo",
+      "residual_blockers": [
+        "approved_digest_verified",
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "blocked"
+    },
+    {
+      "admitted": false,
+      "blocked": true,
+      "excluded": false,
+      "profile": "project_models",
+      "residual_blockers": [
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "blocked"
+    },
+    {
+      "admitted": false,
+      "blocked": false,
+      "excluded": true,
+      "profile": "rag",
+      "residual_blockers": [
+        "approved_digest_verified",
+        "asset_present",
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "excluded_unavailable"
+    },
+    {
+      "admitted": false,
+      "blocked": false,
+      "excluded": true,
+      "profile": "official_matcurvs_reproduction",
+      "residual_blockers": [
+        "approved_digest_verified",
+        "asset_present",
+        "attribution_notice_ready",
+        "license_evidence_approved",
+        "manifest_registered",
+        "path_contract_satisfied"
+      ],
+      "scope_decision": "excluded_out_of_scope"
+    }
+  ],
+  "rollback": {
+    "actual_rollback_verified": false,
+    "executed": false,
+    "preflight_blockers": [
+      "candidate_workspace_dirty",
+      "formal_release_manifest_missing",
+      "previous_stable_release_missing",
+      "formal_release_manifest_invalid",
+      "previous_stable_release_invalid",
+      "v2_workspace_missing",
+      "v1_workspace_missing"
+    ],
+    "prerequisites_met": false,
+    "production_state_modified": false,
+    "readiness_status": "wp4_real_rollback_blocked",
+    "status": "blocked"
+  },
+  "schema_version": "mat-ai/roadmap-phase5-release-preflight-view/v1",
+  "scope": "read_only_offline_phase5_release_preflight",
+  "service_inventory": {
+    "compose_services": [
+      "agent-api",
+      "agent-worker-cpu",
+      "agent-worker-gpu",
+      "mcp-materials-calc",
+      "mcp-document",
+      "mcp-matcurvs",
+      "mcp-literature",
+      "mcp-property",
+      "mcp-structure",
+      "mcp-eln",
+      "postgres",
+      "redis",
+      "minio"
+    ],
+    "live_presence_probe_status": "blocked_no_running_service",
+    "live_verified": false,
+    "mcp_registry_contract_verified": true,
+    "mcp_servers": [
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.literature",
+        "name": "materials-literature",
+        "port": 8106,
+        "tool_count": 2
+      },
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.property",
+        "name": "materials-property",
+        "port": 8107,
+        "tool_count": 6
+      },
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.structure",
+        "name": "materials-structure",
+        "port": 8108,
+        "tool_count": 3
+      },
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.materials_calc",
+        "name": "materials-calc",
+        "port": 8103,
+        "tool_count": 13
+      },
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.document_tool",
+        "name": "materials-document",
+        "port": 8104,
+        "tool_count": 10
+      },
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.matcurvs_tool",
+        "name": "matcurvs",
+        "port": 8105,
+        "tool_count": 6
+      },
+      {
+        "http_path": "/mcp",
+        "live_verified": false,
+        "module": "mcp_servers.eln",
+        "name": "materials-eln",
+        "port": 8109,
+        "tool_count": 4
+      }
+    ],
+    "network_requests_executed": false,
+    "presence_probe_executed": true,
+    "protocol_level_live_acceptance_executed": false,
+    "running_service_detected": false,
+    "workbench_contract_verified": true,
+    "workbench_routes": {
+      "/v1/artifacts": true,
+      "/v1/jobs/{job_id}/workbench": true,
+      "/v1/reviews/{review_id}": true,
+      "/v1/reviews/{review_id}/revisions": true,
+      "/v1/traces/{trace_id}": true
+    }
+  },
+  "stage8_gate_summary": {
+    "gate_count": 3,
+    "gate_status_counts": {
+      "needs_review": 2,
+      "requires_live_dataset": 1
+    },
+    "open_gate_count": 3,
+    "open_gate_ids": [
+      "current_release_audit",
+      "evidence_fusion_live_holdout",
+      "rollback_validation"
+    ],
+    "release_ready": false,
+    "verified_gate_count": 0
+  },
+  "summary": {
+    "compose_service_count": 13,
+    "formal_release_manifest_created": false,
+    "formal_release_manifest_creation_allowed": false,
+    "gate_count": 13,
+    "gate_status_counts": {
+      "blocked": 4,
+      "contract_verified": 1,
+      "external_dependency": 2,
+      "offline_tested": 3,
+      "requires_isolated_deployment_authorization": 1,
+      "requires_live_service": 1,
+      "requires_real_rollback_authorization": 1
+    },
+    "isolated_deployment_verified": false,
+    "live_network_requests_executed": false,
+    "live_presence_probe_executed": true,
+    "live_verified": false,
+    "mandatory_gate_count": 7,
+    "mandatory_gate_unresolved_count": 5,
+    "mcp_server_count": 7,
+    "mcp_tool_count": 44,
+    "model_family_count": 4,
+    "model_production_approved_family_count": 0,
+    "passed_offline_gate_count": 4,
+    "profile_admitted_count": 0,
+    "profile_blocked_count": 3,
+    "profile_count": 5,
+    "profile_excluded_count": 2,
+    "real_rollback_verified": false,
+    "release_ready": false,
+    "running_service_detected": false,
+    "source_load_error_count": 0,
+    "source_ref_count": 33,
+    "unresolved_gate_count": 9,
+    "wp6_blocker_count": 18,
+    "wp6_core_agent_blocking_count": 1,
+    "wp6_formal_release_blocking_count": 13,
+    "wp6_unresolved_blocker_count": 15,
+    "wp8_unresolved_action_count": 15
+  },
+  "wp6_summary": {
+    "blocker_count": 18,
+    "blocker_ids_unique": true,
+    "core_agent_blocking_count_current": 1,
+    "core_agent_blocking_count_original": 2,
+    "expected_blocker_count": 18,
+    "formal_release_blocking_count_current": 13,
+    "formal_release_blocking_count_original": 16,
+    "mandatory_gate_count": 7,
+    "mandatory_gate_resolved_count": 2,
+    "mandatory_gate_unresolved_count": 5,
+    "mandatory_gates_all_preserved": true,
+    "missing_blocker_ids": [],
+    "resolved_blocker_count": 3,
+    "resolved_blocker_ids": [
+      "WP6_5-BLK-010",
+      "WP6_5-BLK-012",
+      "WP6_5-BLK-013"
+    ],
+    "status_counts": {
+      "deferred": 2,
+      "external_dependency": 6,
+      "open": 7,
+      "verified_resolved": 3
+    },
+    "unresolved_blocker_count": 15
+  }
+}

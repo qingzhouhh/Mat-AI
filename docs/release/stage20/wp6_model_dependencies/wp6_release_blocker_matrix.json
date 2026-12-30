@@ -1,0 +1,696 @@
+{
+  "schema_version": "mat-ai/stage20-wp6-release-blocker-matrix/v1",
+  "generated_at": "2026-12-28T11:09:55Z",
+  "status": "wp6_blocker_matrix_complete_release_blocked",
+  "release_ready": false,
+  "definitions": {
+    "core_agent_platform": "不依赖对话、视觉、RAG 或官方 MatCurvs 复现权重的 Agent 基础交付，包括 API/CLI/MCP、确定性材料解析、唯一性数据查询、PDF/曲线图分析链路、证据与降级边界。",
+    "conditional_model_capability": "按 profile 或单独开关启用的模型能力，包括文本 Agent、视觉模型、项目模型、OCR 运行时缓存、RAG、MLIP 和官方 MatCurvs 复现。",
+    "risk_levels": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "responsibility_categories": [
+      "技术",
+      "许可",
+      "基础设施",
+      "发布治理"
+    ]
+  },
+  "summary": {
+    "logical_blocker_count": 16,
+    "source_blocker_count": 51,
+    "all_source_blockers_accounted": true,
+    "by_risk": {
+      "critical": 2,
+      "high": 11,
+      "medium": 2,
+      "low": 1
+    },
+    "by_responsibility_category": {
+      "技术": 3,
+      "许可": 4,
+      "基础设施": 6,
+      "发布治理": 3
+    },
+    "core_agent_blocking_count": 7,
+    "formal_release_blocking_count": 16,
+    "blocked_release_profiles": 5,
+    "runtime_cache_blocked_assets": 3
+  },
+  "blockers": [
+    {
+      "blocker_id": "WP6-BLK-001",
+      "title": "外部模型资产通过仓库级符号链接解析到未管理目录",
+      "asset_or_capability": [
+        "chat-qwen3-14b-q4-k-m",
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b",
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "source_blockers": [
+        "chat-qwen3-14b-q4-k-m:resolved_outside_project_root",
+        "vision-qwen3-vl-4b:resolved_outside_project_root",
+        "vision-qwen2-5-vl-7b:resolved_outside_project_root",
+        "matcurvs-axis-yolo:resolved_outside_project_root",
+        "matcurvs-legend-yolo:resolved_outside_project_root",
+        "band-gap-rf-model:resolved_outside_project_root",
+        "band-gap-rf-metadata:resolved_outside_project_root"
+      ],
+      "current_status": "7 个资产存在且内容可读取，但仓库内 models 符号链接指向项目外未管理根，路径契约不成立。",
+      "risk_level": "high",
+      "priority": "P0",
+      "missing_evidence": [
+        "批准的部署模型根定位规则",
+        "7 个资产的唯一规范路径",
+        "运行时配置、Manifest 与批准路径的一致性记录"
+      ],
+      "responsibility_category": "基础设施",
+      "closure_condition": [
+        "把资产安装或挂载到批准的部署模型根内，不依赖仓库级外部符号链接",
+        "Manifest、运行时配置与发布定位器指向同一规范路径",
+        "重新计算并绑定批准内容摘要"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "release-owner",
+        "model-owner",
+        "runtime-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-002",
+      "title": "项目模型使用回退路径且首个声明路径不存在",
+      "asset_or_capability": [
+        "project-foreground-hybrid",
+        "project-instance-router"
+      ],
+      "source_blockers": [
+        "project-foreground-hybrid:fallback_path_used",
+        "project-instance-router:fallback_path_used"
+      ],
+      "current_status": "2 个 checkpoint 均可读且摘要与 Manifest 一致，但实际解析到 training_runs 回退路径。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "唯一权威 canonical path",
+        "首个声明路径与运行时实际路径一致的证据"
+      ],
+      "responsibility_category": "基础设施",
+      "closure_condition": [
+        "为每个 checkpoint 选择唯一规范路径并更新 Manifest",
+        "运行时只解析该规范路径，不再依赖过期回退别名",
+        "重新校验批准摘要"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "model-owner",
+        "runtime-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-003",
+      "title": "两个目录型视觉模型缺少 Manifest 批准的参考摘要",
+      "asset_or_capability": [
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b"
+      ],
+      "source_blockers": [
+        "vision-qwen3-vl-4b:manifest_directory_sha256_missing",
+        "vision-qwen2-5-vl-7b:manifest_directory_sha256_missing"
+      ],
+      "current_status": "WP6.1 已计算目录树摘要，但 Manifest 的 sha256 为空，无法通过批准摘要门禁。",
+      "risk_level": "medium",
+      "priority": "P1",
+      "missing_evidence": [
+        "已审核的目录树指纹规则",
+        "写入 Manifest 的批准参考摘要及对应 revision"
+      ],
+      "responsibility_category": "发布治理",
+      "closure_condition": [
+        "固定目录遍历、排序和文件集合规则",
+        "把批准摘要与上游固定 revision 写入审核后的 Manifest",
+        "重算后确认摘要一致"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "release-owner",
+        "model-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-004",
+      "title": "公开上游模型许可证据尚未批准",
+      "asset_or_capability": [
+        "chat-qwen3-14b-q4-k-m",
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b",
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "source_blockers": [
+        "chat-qwen3-14b-q4-k-m:license_review_required",
+        "vision-qwen3-vl-4b:license_review_required",
+        "vision-qwen2-5-vl-7b:license_review_required",
+        "rag-qwen3-embedding-0-6b:license_review_required",
+        "rag-bge-reranker-v2-m3:license_review_required"
+      ],
+      "current_status": "5 个公开模型的本地许可证声明未被批准；其中 Apache-2.0 声明仍需按固定上游 revision 复核。",
+      "risk_level": "critical",
+      "priority": "P0",
+      "missing_evidence": [
+        "固定 revision 的上游模型卡与许可证快照",
+        "商业使用、再分发和衍生模型条款结论",
+        "署名与 NOTICE 要求",
+        "许可证据快照 SHA-256 与审核记录"
+      ],
+      "responsibility_category": "许可",
+      "closure_condition": [
+        "针对固定上游 revision 保存许可证和模型卡证据",
+        "记录允许或禁止的使用、商业化和再分发结论",
+        "把批准记录与资产摘要、profile 声明绑定"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "license-reviewer",
+        "model-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-005",
+      "title": "项目模型、checkpoint 和训练数据谱系的许可与再分发证据尚未批准",
+      "asset_or_capability": [
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "evidence-fusion-ranker-v3",
+        "curve-connection-scorer-v1",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "source_blockers": [
+        "matcurvs-axis-yolo:license_review_required",
+        "matcurvs-legend-yolo:license_review_required",
+        "project-foreground-hybrid:license_review_required",
+        "project-instance-router:license_review_required",
+        "evidence-fusion-ranker-v3:license_review_required",
+        "curve-connection-scorer-v1:license_review_required",
+        "band-gap-rf-model:license_review_required",
+        "band-gap-rf-metadata:license_review_required"
+      ],
+      "current_status": "8 个项目侧制品有内容和摘要证据，但预训练 backbone、训练数据、数据集条款和再分发权利未完成审查。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "预训练 backbone 与适配 checkpoint 的独立权重许可",
+        "训练代码、训练数据、合成数据及数据集许可谱系",
+        "项目侧再分发条款",
+        "署名和 NOTICE 证据"
+      ],
+      "responsibility_category": "许可",
+      "closure_condition": [
+        "逐资产建立数据到模型的来源链",
+        "完成权重再分发和商业使用判断",
+        "把批准许可记录、NOTICE 与批准摘要绑定"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "license-reviewer",
+        "data-governance-owner",
+        "model-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-006",
+      "title": "可选 RAG 模型缺失，rag profile 尚不能声明为可用",
+      "asset_or_capability": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "source_blockers": [
+        "rag-qwen3-embedding-0-6b:missing",
+        "rag-bge-reranker-v2-m3:missing"
+      ],
+      "current_status": "2 个可选 RAG 权重均不存在；BM25 与基础检索仍可工作，但 rag profile 被阻断。",
+      "risk_level": "low",
+      "priority": "P2",
+      "missing_evidence": [
+        "固定 revision 的模型文件",
+        "安装后的内容摘要",
+        "许可审查记录"
+      ],
+      "responsibility_category": "基础设施",
+      "closure_condition": [
+        "要么安装并审核两个模型后重跑准入检查",
+        "要么在发布声明中明确标记 rag profile 不可用",
+        "不得创建占位权重或虚构摘要"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "release-owner",
+        "model-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-007",
+      "title": "官方 MatCurvs 两个权重未随仓库提供且官方复现口径未获授权",
+      "asset_or_capability": [
+        "official-matcurvs-foreground",
+        "official-matcurvs-subfigure"
+      ],
+      "source_blockers": [
+        "official-matcurvs-foreground:not_bundled_in_public_repository",
+        "official-matcurvs-subfigure:not_bundled_in_public_repository"
+      ],
+      "current_status": "2 个官方权重不存在；项目训练 checkpoint 和启发式链路不能替代 official_matcurvs_reproduction 声明。",
+      "risk_level": "medium",
+      "priority": "P2",
+      "missing_evidence": [
+        "官方权重的授权获取来源",
+        "与声明摘要匹配的官方制品",
+        "官方复现范围的权利与署名结论"
+      ],
+      "responsibility_category": "许可",
+      "closure_condition": [
+        "取得授权制品并验证声明摘要，或",
+        "把 official_matcurvs_reproduction 明确移出当前发布范围",
+        "在所有文档和输出中保持项目模型与官方复现的口径分离"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "release-owner",
+        "license-reviewer"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-008",
+      "title": "三个 PaddleOCR 运行时缓存权重未登记到统一模型清单",
+      "asset_or_capability": [
+        "paddleocr-pp-lcnet-x1-0-textline-ori",
+        "paddleocr-pp-ocrv5-server-det",
+        "paddleocr-pp-ocrv5-server-rec"
+      ],
+      "source_blockers": [
+        "paddleocr-pp-lcnet-x1-0-textline-ori:runtime_cache_asset_not_registered_in_manifest",
+        "paddleocr-pp-ocrv5-server-det:runtime_cache_asset_not_registered_in_manifest",
+        "paddleocr-pp-ocrv5-server-rec:runtime_cache_asset_not_registered_in_manifest"
+      ],
+      "current_status": "3 个缓存权重已计算文件与目录树摘要，但不在统一 Manifest 中，也没有批准的版本定位器。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "固定 PaddleOCR/PaddleX 组件版本",
+        "3 个缓存权重的来源与批准摘要",
+        "运行时缓存登记记录"
+      ],
+      "responsibility_category": "发布治理",
+      "closure_condition": [
+        "把 3 个缓存权重、组件版本、来源和目录树摘要登记到统一清单",
+        "启动或就绪检查能够验证缓存完整性",
+        "在发布前重新计算并确认摘要"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner",
+        "release-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-009",
+      "title": "三个 PaddleOCR 运行时缓存权重缺少许可和署名证据",
+      "asset_or_capability": [
+        "paddleocr-pp-lcnet-x1-0-textline-ori",
+        "paddleocr-pp-ocrv5-server-det",
+        "paddleocr-pp-ocrv5-server-rec"
+      ],
+      "source_blockers": [
+        "paddleocr-pp-lcnet-x1-0-textline-ori:license_not_recorded_for_runtime_cache_asset",
+        "paddleocr-pp-ocrv5-server-det:license_not_recorded_for_runtime_cache_asset",
+        "paddleocr-pp-ocrv5-server-rec:license_not_recorded_for_runtime_cache_asset"
+      ],
+      "current_status": "3 个运行时缓存权重的许可字段为空，不能由源码许可证自动推导权重许可。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "固定组件版本下的权重许可依据",
+        "商业使用和再分发结论",
+        "署名与 NOTICE 文本"
+      ],
+      "responsibility_category": "许可",
+      "closure_condition": [
+        "针对固定 PaddleOCR/PaddleX 版本保存权重许可证据",
+        "完成商业使用、再分发、署名和 NOTICE 判断",
+        "把批准结果绑定到缓存摘要和组件版本"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "license-reviewer",
+        "runtime-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-010",
+      "title": "模型 Manifest 与历史推理证据尚未形成可审核的发布绑定",
+      "asset_or_capability": [
+        "model-release-admission",
+        "chat",
+        "full_demo",
+        "project_models",
+        "rag",
+        "official_matcurvs_reproduction"
+      ],
+      "source_blockers": [
+        "stage20:model_asset_manifest_release_incompatible",
+        "stage20:model_inference_evidence_not_release_bound"
+      ],
+      "current_status": "历史推理证据存在，但未绑定到批准资产摘要、固定运行环境和正式发布候选。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "审核后的资产路径与摘要绑定",
+        "资产摘要到推理输出和运行环境锁的绑定",
+        "发布候选 Manifest 输入契约"
+      ],
+      "responsibility_category": "发布治理",
+      "closure_condition": [
+        "生成资产 summary、profile、运行环境和推理证据的联合绑定表",
+        "确认全部声明 profile 的门禁结论可复核",
+        "由 WP7 决定是否创建正式 Release Manifest；WP6 不创建"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "release-owner",
+        "model-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-011",
+      "title": "依赖锁文件缺失且 requirements 大多未精确固定",
+      "asset_or_capability": [
+        "python-runtime",
+        "core-agent-platform",
+        "model-services"
+      ],
+      "source_blockers": [
+        "dependency_lockfile_missing",
+        "requirements_not_exact_pinned"
+      ],
+      "current_status": "33 条 requirements 声明中仅 1 条精确锁定，32 条为范围或未固定，未发现依赖锁文件。",
+      "risk_level": "critical",
+      "priority": "P0",
+      "missing_evidence": [
+        "覆盖核心运行链路的依赖锁文件",
+        "精确版本和可验证哈希",
+        "平台与 Python 版本约束"
+      ],
+      "responsibility_category": "技术",
+      "closure_condition": [
+        "生成可验证的锁文件并固定直接、传递依赖",
+        "在干净环境按锁文件重建并比较结果",
+        "零未锁定基础依赖后才通过 WP6.4"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner",
+        "release-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-012",
+      "title": "主 Python 解释器位于项目外且项目本地虚拟环境缺失",
+      "asset_or_capability": [
+        "python-runtime",
+        "core-agent-platform"
+      ],
+      "source_blockers": [
+        "python_interpreter_outside_project_environment",
+        "project_local_venv_missing"
+      ],
+      "current_status": "当前 Python 3.12 环境可用，但位于项目外，仓库内没有可复现的项目虚拟环境。",
+      "risk_level": "high",
+      "priority": "P0",
+      "missing_evidence": [
+        "批准的运行时根或容器镜像",
+        "从零创建环境的脚本和验收命令",
+        "解释器与系统库版本记录"
+      ],
+      "responsibility_category": "基础设施",
+      "closure_condition": [
+        "为核心平台建立项目内虚拟环境或固定容器镜像",
+        "把解释器、系统库、CUDA 与 GPU 驱动要求写入环境说明",
+        "在干净环境按同一方案重复创建并通过验收"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-013",
+      "title": "运行时直接导入或隐式依赖未在 requirements 中声明",
+      "asset_or_capability": [
+        "anyio",
+        "jsonschema",
+        "polars",
+        "starlette",
+        "ultralytics",
+        "accelerate"
+      ],
+      "source_blockers": [
+        "runtime_imports_transitive_undeclared:anyio",
+        "runtime_imports_undeclared:jsonschema",
+        "runtime_imports_undeclared:polars",
+        "runtime_imports_transitive_undeclared:starlette",
+        "runtime_imports_undeclared:ultralytics",
+        "implicit_runtime_requirement_undeclared:accelerate"
+      ],
+      "current_status": "5 个直接导入包未在 requirements 中声明，另有 1 个运行时隐式依赖 accelerate 未声明。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "每个包的归属 requirements 文件与精确版本",
+        "anyio/starlette 的直接约束策略",
+        "accelerate 的显式运行依赖声明"
+      ],
+      "responsibility_category": "技术",
+      "closure_condition": [
+        "把所有基础运行时直接导入和隐式依赖纳入正确 requirements 分组",
+        "在锁文件中固定版本和哈希",
+        "重跑导入扫描，未声明项归零"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner",
+        "release-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-014",
+      "title": "MatDeplot/MatCurvs 源码依赖未固定且外部 checkout 存在未提交改动",
+      "asset_or_capability": [
+        "matdeplot",
+        "matcurvs_patch.curve_extraction"
+      ],
+      "source_blockers": [
+        "local_source_dependency_not_pinned:matdeplot"
+      ],
+      "current_status": "matdeplot 由项目外 checkout 提供，记录到提交 ee46694a，但工作区有 4 个未提交文件，不能作为精确复现输入。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "干净的固定提交或受控源码归档",
+        "MatDeplot 版本与构建方式",
+        "4 个脏文件的审查与剥离结论"
+      ],
+      "responsibility_category": "技术",
+      "closure_condition": [
+        "固定干净的 MatCurvs/MatDeplot 提交并记录归档摘要",
+        "确认生产链路不依赖外部未提交改动",
+        "在干净环境重建并复跑曲线链路回归"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner",
+        "model-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-015",
+      "title": "OCR、曲线追踪和外部 MatCurvs 运行组件未固定到可复现版本",
+      "asset_or_capability": [
+        "paddleocr",
+        "plottracer",
+        "matcurvs-source"
+      ],
+      "source_blockers": [
+        "runtime_component_not_reproducibly_pinned:paddleocr",
+        "runtime_component_not_reproducibly_pinned:plottracer",
+        "runtime_component_not_reproducibly_pinned:matcurvs-source"
+      ],
+      "current_status": "PaddleOCR 与 Plottracer 位于项目外独立 Python 环境，MatCurvs 源码 checkout 不干净；当前可用但不能完整重建。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "组件锁定版本、源码提交或镜像摘要",
+        "包与权重指纹",
+        "隔离环境创建与验证记录"
+      ],
+      "responsibility_category": "基础设施",
+      "closure_condition": [
+        "固定 PaddleOCR、Plottracer 和 MatCurvs 源码的可重建版本",
+        "保存组件包版本、权重摘要和组件启动检查",
+        "在独立环境重复构建并确认输出一致"
+      ],
+      "blocks_core_agent_platform_delivery": true,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner"
+      ]
+    },
+    {
+      "blocker_id": "WP6-BLK-016",
+      "title": "llama-server 外部二进制未固定到可复现构建",
+      "asset_or_capability": [
+        "llama-server",
+        "chat"
+      ],
+      "source_blockers": [
+        "runtime_component_not_reproducibly_pinned:llama-server"
+      ],
+      "current_status": "llama-server 可用并记录到构建 13150/提交 0bc838c75，但二进制与运行环境未由仓库锁定。",
+      "risk_level": "high",
+      "priority": "P1",
+      "missing_evidence": [
+        "llama-server 固定提交与构建参数",
+        "二进制或容器镜像摘要",
+        "CPU/GPU 支持边界"
+      ],
+      "responsibility_category": "基础设施",
+      "closure_condition": [
+        "固定 llama-server 源码提交、构建命令和二进制摘要",
+        "在目标 OS/CUDA 环境重建并验证健康检查",
+        "把版本和摘要写入环境清单"
+      ],
+      "blocks_core_agent_platform_delivery": false,
+      "blocks_formal_release": true,
+      "owner_roles": [
+        "runtime-owner"
+      ]
+    }
+  ],
+  "profile_admission_decisions": [
+    {
+      "profile": "chat",
+      "admitted": false,
+      "current_decision": "blocked_path_and_license",
+      "required_asset_count": 1,
+      "present_asset_count": 1,
+      "missing_asset_count": 0,
+      "path_failure_count": 1,
+      "digest_failure_count": 0,
+      "license_failure_count": 1
+    },
+    {
+      "profile": "full_demo",
+      "admitted": false,
+      "current_decision": "blocked_path_and_license",
+      "required_asset_count": 11,
+      "present_asset_count": 11,
+      "missing_asset_count": 0,
+      "path_failure_count": 9,
+      "digest_failure_count": 2,
+      "license_failure_count": 11
+    },
+    {
+      "profile": "project_models",
+      "admitted": false,
+      "current_decision": "blocked_path_and_license",
+      "required_asset_count": 8,
+      "present_asset_count": 8,
+      "missing_asset_count": 0,
+      "path_failure_count": 6,
+      "digest_failure_count": 0,
+      "license_failure_count": 8
+    },
+    {
+      "profile": "rag",
+      "admitted": false,
+      "current_decision": "blocked_missing_asset_and_license",
+      "required_asset_count": 2,
+      "present_asset_count": 0,
+      "missing_asset_count": 2,
+      "path_failure_count": 2,
+      "digest_failure_count": 2,
+      "license_failure_count": 2
+    },
+    {
+      "profile": "official_matcurvs_reproduction",
+      "admitted": false,
+      "current_decision": "blocked_not_bundled_and_license",
+      "required_asset_count": 2,
+      "present_asset_count": 0,
+      "missing_asset_count": 2,
+      "path_failure_count": 2,
+      "digest_failure_count": 2,
+      "license_failure_count": 2
+    }
+  ],
+  "non_release_runtime_scopes": [
+    {
+      "scope": "axis_ocr_runtime",
+      "is_manifest_release_profile": false,
+      "asset_count": 3,
+      "blocked_asset_count": 3,
+      "reason": "3 个 PaddleOCR 缓存权重被纳入许可与发布准入审查，但不属于 Manifest 的 5 个发布声明 profile。"
+    }
+  ],
+  "warnings": [
+    {
+      "warning_id": "WP6-WARN-001",
+      "text": "WP6 为只读审计，没有重新执行 GPU 显存完整性探针；当前状态只能沿用此前证据，不能当作本轮复验通过。"
+    },
+    {
+      "warning_id": "WP6-WARN-002",
+      "text": "nvcc 不在 PATH 中；PyTorch 自带 CUDA 运行库仍可记录为可用，但不能据此声称完整 CUDA 工具链已配置。"
+    },
+    {
+      "warning_id": "WP6-WARN-003",
+      "text": "WP6 未重新运行模型推理或 Holdout；现有模型证据为历史推理证据，发布前需要与固定环境及资产摘要重新绑定。"
+    }
+  ],
+  "boundaries": {
+    "read_only_audit": true,
+    "model_files_modified": false,
+    "manifest_modified": false,
+    "configuration_modified": false,
+    "data_modified": false,
+    "production_state_modified": false,
+    "downloads_performed": false,
+    "dependencies_installed": false,
+    "training_started": false,
+    "holdout_executed": false,
+    "release_manifest_created": false,
+    "git_mutation_performed": false,
+    "wp7_started": false
+  }
+}

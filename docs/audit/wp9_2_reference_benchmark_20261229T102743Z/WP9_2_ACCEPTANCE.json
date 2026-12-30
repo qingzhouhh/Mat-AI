@@ -1,0 +1,84 @@
+{
+  "benchmark": {
+    "external_reference": {
+      "claim_ceiling": "agreement_only",
+      "materials_project": "blocked_license",
+      "records": {
+        "admitted_total": 48,
+        "jarvis_numeric_properties": 24,
+        "materials_project": 0,
+        "starrydata2_numeric_curves": 24
+      },
+      "status": "partially_materialized_numeric_agreement_only"
+    },
+    "freeze_sha256": "a98df21e9066f16e3ac43fcde50c78e9bfea87bc15ef39dbbe797bb9d5580fe4",
+    "freeze_valid": true,
+    "id": "wp9-independent-reference-v1",
+    "real_world_consistency": {
+      "claim_ceiling": "consistency_or_heuristic_only",
+      "materialized": false,
+      "samples": 0,
+      "status": "blocked_not_materialized"
+    },
+    "synthetic": {
+      "curves": 154,
+      "materialized": true,
+      "samples": 45,
+      "scenarios": 15,
+      "split_counts": {
+        "test": 6,
+        "train": 27,
+        "validation": 12
+      },
+      "truth_origin": "generator_truth"
+    },
+    "version": "1.0.0"
+  },
+  "connection": {
+    "mcp_integration_status": "verified_isolated_stdio_partial_http",
+    "registered_baseline": {
+      "matches_historical_7_44": true,
+      "servers": 7,
+      "tools": 44
+    },
+    "stdio_servers_verified": 7,
+    "stdio_status": "verified",
+    "stdio_tool_count": 44,
+    "tunnel_configuration_status": "contract_verified",
+    "tunnel_live_status": "requires_live_service"
+  },
+  "g7": {
+    "automatic_g7_pass": false,
+    "g7_ready": false,
+    "note": [
+      "real-world per-image rights are not verified",
+      "human Gold dataset remains unmaterialized",
+      "independent external validation approval has not been granted",
+      "course/agreement/synthetic benchmarks do not replace human Gold accuracy"
+    ],
+    "requires_human_approval": true
+  },
+  "g8_0": {
+    "branch": "main",
+    "git_write_operations_performed": false,
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "read_only_audit_complete": true
+  },
+  "generated_at": "2026-12-29T10:28:16+00:00",
+  "release_and_science": {
+    "release_ready": false,
+    "scientific_verification_note": "Benchmark construction is not scientific verification.",
+    "scientifically_verified": false
+  },
+  "safety_boundaries": {
+    "dependencies_installed": false,
+    "downloads_performed": false,
+    "git_write_operations_performed": false,
+    "historical_round2_holdout_reused": false,
+    "models_trained_or_modified": false,
+    "shared_services_started_stopped_or_restarted": false
+  },
+  "schema_version": "mat-ai/wp9.2-acceptance/v1",
+  "wp9_2_complete": true,
+  "wp9_complete": false
+}

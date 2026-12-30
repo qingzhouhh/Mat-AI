@@ -1,0 +1,187 @@
+{
+  "build_inputs": {
+    "deploy/environments/runtime-targets.json": "6b43974e5d7b96970f208e7611fe0b88eb18a40acdd83fe179b8785a034bec46",
+    "deploy/requirements-plottracer.lock.txt": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+  },
+  "clean_install": {
+    "bootstrap_command_count": 4,
+    "bootstrap_status": "created_and_verified",
+    "bootstrap_temp_cleaned": true,
+    "bootstrap_temp_storage": "external_temporary",
+    "duration_seconds": 125.356,
+    "empty_environment_before_install": true,
+    "environment_relative_path": ".venv-plottracer",
+    "ok": true,
+    "temporary_staging_cleaned": true,
+    "temporary_staging_created": true
+  },
+  "dependency_resolution": {
+    "missing_packages": [],
+    "ok": true,
+    "package_count": 23,
+    "pip_check": {
+      "ok": true,
+      "output": "No broken requirements found.",
+      "returncode": 0
+    },
+    "unexpected_packages": [],
+    "version_mismatches": []
+  },
+  "environment_isolation": {
+    "duplicate_distribution_count": 0,
+    "external_site_packages_count": 0,
+    "include_system_site_packages": false,
+    "is_virtual_environment": true,
+    "issues": [],
+    "ok": true,
+    "pyvenv_cfg_present": true,
+    "site_packages_inside_environment": true,
+    "sys_prefix_matches_expected": true,
+    "user_site_enabled": false
+  },
+  "fingerprint": {
+    "direct_sources": {
+      "plottracer": {
+        "commit_id": "b46ba8fafae2d69252b7e82f535037cbd39675fc",
+        "host": "github.com",
+        "kind": "vcs",
+        "path": "/SMTG-Bham/plottracer.git",
+        "requested_revision": "b46ba8fafae2d69252b7e82f535037cbd39675fc",
+        "scheme": "https"
+      }
+    },
+    "fingerprint_sha256": "8b86d3ea95fd4424a79812001356a970352ced99d5eb74d33d26f2bbc3cad4f5",
+    "isolation": {
+      "duplicate_distribution_count": 0,
+      "external_site_packages_count": 0,
+      "include_system_site_packages": false,
+      "is_virtual_environment": true,
+      "site_packages_inside_environment": true,
+      "user_site_enabled": false
+    },
+    "lock": {
+      "hash_count": 26,
+      "package_count": 22,
+      "path": "deploy/requirements-plottracer.lock.txt",
+      "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+    },
+    "machine": "x86_64",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorlog": "6.12.0",
+      "flatbuffers": "25.12.19",
+      "idna": "3.21",
+      "numpy": "2.5.5",
+      "omegaconf": "2.4.0",
+      "onnxruntime": "1.32.0",
+      "opencv-python": "5.1.0.95",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pip": "26.3",
+      "plottracer": "0.2.0",
+      "protobuf": "7.37.0",
+      "pyclipper": "1.4.0",
+      "pyyaml": "6.0.4",
+      "rapidocr": "3.9.2",
+      "requests": "2.34.2",
+      "shapely": "2.2.0",
+      "six": "1.17.0",
+      "tqdm": "4.70.1",
+      "urllib3": "2.8.0",
+      "uv-build": "0.13.13"
+    },
+    "platform": "Linux-5.15.0-136-generic-x86_64-with-glibc2.35",
+    "profile": "plottracer",
+    "python_implementation": "CPython",
+    "python_version": "3.14.10",
+    "runtime_checks": {
+      "cv2_runtime_version": "5.1.0",
+      "import_ok": true,
+      "numpy_version": "2.5.5",
+      "onnxruntime_providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnxruntime_version": "1.32.0",
+      "opencv_version": "5.1.0.95",
+      "plottracer_version": "0.2.0",
+      "rapidocr_version": "3.9.2"
+    },
+    "schema_version": "mat-ai/stage20-wp6.6.2-environment-fingerprint/v1",
+    "target": {
+      "environment": ".venv-plottracer",
+      "lock_file": "deploy/requirements-plottracer.lock.txt",
+      "python": "3.14.10",
+      "source_commit": "b46ba8fafae2d69252b7e82f535037cbd39675fc",
+      "torch": null,
+      "version": "0.2.0"
+    }
+  },
+  "hash_verification": {
+    "command_audit": {
+      "lock_command_found": true,
+      "no_build_isolation_for_lock": true,
+      "ok": true,
+      "plottracer_commit_found": true,
+      "require_hashes_for_lock": true,
+      "staging_root": "plottracer-0ia9gz6j",
+      "unexpected_unhashed_install": false
+    },
+    "lock_hash_count": 26,
+    "lock_package_count": 22,
+    "lock_sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+    "no_build_isolation_for_lock": true,
+    "ok": true,
+    "plottracer_source_commit_pinned": true,
+    "require_hashes_for_lock": true
+  },
+  "import_test": {
+    "ok": true,
+    "python_implementation": "CPython",
+    "python_version": "3.14.10",
+    "runtime_checks": {
+      "cv2_runtime_version": "5.1.0",
+      "import_ok": true,
+      "numpy_version": "2.5.5",
+      "onnxruntime_providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnxruntime_version": "1.32.0",
+      "opencv_version": "5.1.0.95",
+      "plottracer_version": "0.2.0",
+      "rapidocr_version": "3.9.2"
+    }
+  },
+  "issues": [],
+  "lock_integrity": {
+    "all_exact": true,
+    "all_hashed": true,
+    "cpu_lock_cuda_runtime_packages": [],
+    "exists": true,
+    "extra_index_urls": [],
+    "hash_count": 26,
+    "issues": [],
+    "nvidia_ml_py_is_pure_client": false,
+    "ok": true,
+    "package_count": 22,
+    "path": "deploy/requirements-plottracer.lock.txt",
+    "profile": "plottracer",
+    "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab",
+    "target_python": "3.14.10"
+  },
+  "profile": "plottracer",
+  "reproducibility_status": "verified_clean_rebuild",
+  "runtime_smoke_test": {
+    "cli_help_code": 0,
+    "ok": true,
+    "plottracer_version": "0.2.0",
+    "rapidocr_inference_completed": true,
+    "rapidocr_loaded": true,
+    "recognized_text_count": 1,
+    "service_ping_ready": true
+  },
+  "schema_version": "mat-ai/stage20-wp6.6.2-profile-rebuild/v1",
+  "status": "verified"
+}

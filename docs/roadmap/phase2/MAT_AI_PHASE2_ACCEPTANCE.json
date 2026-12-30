@@ -1,0 +1,239 @@
+{
+  "schema_version": "mat-ai/roadmap-phase2-acceptance/v1",
+  "generated_at": "2026-12-30T01:51:33Z",
+  "roadmap_version": "1.0",
+  "phase": "Phase 2",
+  "phase_status": "phase2_workflow_productization_core_complete",
+  "phase2_core_complete": true,
+  "phase2_full_complete": false,
+  "roadmap_complete": false,
+  "repository_snapshot": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "worktree_dirty": true,
+    "status_entry_count": 329,
+    "git_write_operations_performed_by_phase2": false
+  },
+  "decision": {
+    "unified_input_output_contract": true,
+    "registry_preflight_connected": true,
+    "verifier_connected": true,
+    "quality_contract_connected": true,
+    "trace_connected": true,
+    "artifact_reference_manifest_connected": true,
+    "review_handoff_connected": true,
+    "d01_d04_envelope_alignment": true,
+    "second_state_store_created": false,
+    "real_experiment_data_added": false,
+    "legal_paper_images_added": false,
+    "live_service_verified": false,
+    "scientifically_verified": false,
+    "production_approved": false,
+    "release_ready": false,
+    "next_recommended_phase": "Phase 3: data and knowledge governance"
+  },
+  "summary": {
+    "productized_workflow_count": 4,
+    "plan_validation_pass_count": 4,
+    "demo_route_count": 4,
+    "registry_entity_kind_count": 6,
+    "workflow_product_output_fields": 18,
+    "review_handoff_persisted": false,
+    "artifact_reference_only": true,
+    "second_execution_state_store": false
+  },
+  "plan_validation": [
+    {
+      "workflow_id": "paper_to_knowledge",
+      "valid": true,
+      "executable": true,
+      "step_count": 4,
+      "tool_sequence": [
+        "extract_pdf_document",
+        "find_pdf_figures",
+        "extract_pdf_recipe",
+        "search_pdf_document"
+      ],
+      "issues": []
+    },
+    {
+      "workflow_id": "paper_figures_to_curves",
+      "valid": true,
+      "executable": true,
+      "step_count": 1,
+      "tool_sequence": [
+        "extract_curves"
+      ],
+      "issues": []
+    },
+    {
+      "workflow_id": "material_structure_xrd",
+      "valid": true,
+      "executable": true,
+      "step_count": 3,
+      "tool_sequence": [
+        "parse_composition",
+        "predict_xrd_peaks",
+        "match_xrd_phases"
+      ],
+      "issues": []
+    },
+    {
+      "workflow_id": "multi_source_evidence_qa",
+      "valid": true,
+      "executable": true,
+      "step_count": 2,
+      "tool_sequence": [
+        "search_literature",
+        "parse_composition"
+      ],
+      "issues": []
+    }
+  ],
+  "source_refs": [
+    {
+      "path": "docs/roadmap/phase1/MAT_AI_PHASE1_ACCEPTANCE.json",
+      "role": "phase1_acceptance",
+      "exists": true,
+      "bytes": 7488,
+      "sha256": "1dd53a10c0f5c3678d1dda7e9b0d2a54570496b57aa7815540961bb9f1c9f454"
+    },
+    {
+      "path": "docs/roadmap/phase0/MAT_AI_CAPABILITY_MATRIX.json",
+      "role": "phase0_capabilities",
+      "exists": true,
+      "bytes": 22629,
+      "sha256": "7e9adb6aaf0b0972cb67830ebbb4d63db4fb63238ff63c1908709723028f75f9"
+    },
+    {
+      "path": "data/reports/stage11/workflow_catalog.json",
+      "role": "stage11_workflow_catalog",
+      "exists": true,
+      "bytes": 28856,
+      "sha256": "d9588195158377e6093869486e9539f53a14391255b52cf4e74ab5e4fb9cf2ed"
+    },
+    {
+      "path": "data/reports/stage11/stage11_research_task_execution.json",
+      "role": "stage11_research_task_execution",
+      "exists": true,
+      "bytes": 95286,
+      "sha256": "36344a19acc82faa386463b4e02206a12f9120d54ac94463f4008bde5e495624"
+    },
+    {
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_3_demo_workflows_acceptance.json",
+      "role": "wp8_d01_d04_acceptance",
+      "exists": true,
+      "bytes": 10748,
+      "sha256": "484615584c4eaae20e400cd5edcbee3a75ca62b0db46e7c5849c0d0d3170b614"
+    },
+    {
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_3_DEMO_WORKFLOWS_REPORT.md",
+      "role": "wp8_d01_d04_report",
+      "exists": true,
+      "bytes": 976,
+      "sha256": "b8a88ecf21a78cf471eefefce6f98512d8154cee4dffcdee6d7c9c02a6d34ed3"
+    },
+    {
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_manifest_unchanged_boundary",
+      "exists": true,
+      "bytes": 17313,
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    }
+  ],
+  "implementation_refs": [
+    {
+      "path": "agent/workflows/productization.py",
+      "bytes": 35003,
+      "sha256": "782d6310576b9eb6a112332b77b397355cb402585f8ac7a16a96d2d6605ee71c"
+    },
+    {
+      "path": "agent/workflows/executor.py",
+      "bytes": 8286,
+      "sha256": "f8ad6490514438db5b53c7e4aa9171f3d1cf9980cb100c02435f2dd3a28660e8"
+    },
+    {
+      "path": "agent/workflows/verifier.py",
+      "bytes": 12430,
+      "sha256": "caa2a90bff08119c7682f1577d4de6a2e80194a1ffd94f2b9ea1ee3b83874d99"
+    },
+    {
+      "path": "agent/workflows/trace_bundle.py",
+      "bytes": 10190,
+      "sha256": "351dd7c62ed5bb365888087de308a5f834eed0aec99a6c047f26d08bbc3102cb"
+    },
+    {
+      "path": "agent/workflows/catalog.py",
+      "bytes": 11076,
+      "sha256": "7c82679871b61c81157ad5cfb65084d56adf0d0e0ece540b74c398e2d6ec8d54"
+    },
+    {
+      "path": "agent/quality_contract.py",
+      "bytes": 11082,
+      "sha256": "7eb841909bd57d29267ac7e2c00fa4e7bebd7743958d61f8a1cbf385954be6d9"
+    },
+    {
+      "path": "agent/artifacts.py",
+      "bytes": 6892,
+      "sha256": "f04c5ad2e496ad4dabb7ed89c81f494496c010c970c6f7eff8b2bcd5f3a2d2ab"
+    },
+    {
+      "path": "agent/review_store.py",
+      "bytes": 19802,
+      "sha256": "cfca058f907f88b6400099ab5e4bc7c2f934c401c1f7e888db6fe8e050c2198c"
+    },
+    {
+      "path": "matcurvs_patch/data_governance/unified_registry.py",
+      "bytes": 14643,
+      "sha256": "a3e4fa004868e98b7dbc138525e5fb66e05cc2cdac43d73bd43ba13782a2f4ba"
+    },
+    {
+      "path": "scripts/build_roadmap_phase2.py",
+      "bytes": 20545,
+      "sha256": "fa06ddbb7cbae37f2f302cb15f1ee9088166222a2aa0318d7a242111ab7b8ea2"
+    },
+    {
+      "path": "agent/tests/test_roadmap_phase2.py",
+      "bytes": 12957,
+      "sha256": "4880b6dee63740e9797e734dfac7f26bea032c3f0b7a2afb412fbf431555fb65"
+    }
+  ],
+  "deliverables": [
+    {
+      "name": "contracts",
+      "path": "docs/roadmap/phase2/MAT_AI_WORKFLOW_CONTRACTS.json",
+      "sha256": "9fb43a8e9fe26e29828629f12bea6ab5f1630390cb25f9d71829bb4d8d2ab80e"
+    },
+    {
+      "name": "report",
+      "path": "docs/roadmap/phase2/MAT_AI_PHASE2_REPORT.md",
+      "sha256": "1ce6f35c255391b1a060475730407e4526beeb1fe1a3f5089986458693086514"
+    }
+  ],
+  "unresolved_items": [
+    "No new real experiment data or licensed paper images were added in this phase.",
+    "D04 remains an adapter over ResearchTaskRunner rather than a fifth WorkflowExecutor template.",
+    "MatCurvs remains partial without independent image-level truth.",
+    "No live API/Worker/MCP/Workbench end-to-end verification.",
+    "Artifact SHA-256 values were not recomputed by the productization layer.",
+    "No scientific accuracy, model promotion or release approval is granted."
+  ],
+  "safety_boundaries": {
+    "services_started_stopped_or_restarted": false,
+    "dependencies_installed_or_upgraded": false,
+    "models_or_data_downloaded": false,
+    "model_training_executed": false,
+    "model_weights_modified": false,
+    "production_config_database_or_data_modified": false,
+    "data_access_level_changed": false,
+    "matcurvs_holdout_accessed_or_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_operations_performed": false,
+    "wp9_or_wp11_started": false
+  },
+  "automated_test_evidence": {
+    "status": "passed",
+    "command": "python -m pytest -q agent/tests/test_roadmap_phase1.py agent/tests/test_roadmap_phase2.py agent/tests/test_stage5_orchestration.py agent/tests/test_stage11_workflows.py agent/tests/test_stage11_research_task_execution.py agent/tests/test_stage15_paper_experimental_graph.py agent/tests/test_stage16_materials_alignment.py agent/tests/test_stage18_agent_e2e.py agent/tests/test_artifact_job_filter.py agent/tests/test_review_revision.py agent/tests/test_wp8_quality_contract.py agent/tests/test_wp8_review_api.py agent/tests/test_wp8_trace_api.py agent/tests/test_wp9_scientific_validation.py",
+    "summary": "100 passed, 1 warning in 6.16s; full suite: 1412 passed, 2 pre-existing Stage 12 MLIP semantic failures preserved"
+  }
+}

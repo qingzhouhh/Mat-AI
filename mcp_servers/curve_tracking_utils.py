@@ -7,15 +7,17 @@ tests and offline audits can call them directly.
 from __future__ import annotations
 
 import heapq
-import json
 import math
 import os
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 import cv2
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+
+from matcurvs_patch.runtime.model_runtime import load_json_model
 
 
 ENDPOINT_RECOVERY_SCHEMA = "matcurvs/endpoint-recovery/v1"
@@ -28,10 +30,21 @@ LABEL_ASSIGNMENT_SCHEMA = "matcurvs/label-assignment/v1"
 STEEP_SEGMENT_DENSIFICATION_SCHEMA = (
     "matcurvs/steep-segment-densification/v1"
 )
+SHORT_SPAN_CURVE_FILTER_SCHEMA = "matcurvs/short-span-curve-filter/v1"
 ABLATION_RULES_ENV = "MATCURVS_DISABLE_RULES"
 EXPERIMENTAL_RULES_ENV = "MATCURVS_ENABLE_EXPERIMENTAL_RULES"
+SHORT_SPAN_CURVE_FILTER_RULE = "short_span_curve_filter"
+SHORT_SPAN_CURVE_FILTER_THRESHOLD = 0.45
+SHORT_SPAN_CURVE_FILTER_PROTECTED_FIGURE_KINDS = frozenset({
+    # EIS can contain a genuine small arc beside a large arc; XPS deconvolution
+    # components are physical fitting components and may be intentionally narrow.
+    "energy_curve",
+    "eis_spectrum",
+    "xps_deconvolution",
+})
 EXPERIMENTAL_RULES = frozenset({
     "steep_segment_densification",
+    SHORT_SPAN_CURVE_FILTER_RULE,
 })
 KNOWN_ABLATION_RULES = frozenset({
     "endpoint_recovery",
@@ -147,6 +160,137 @@ def matcurvs_rule_disable_reason(name: str) -> str | None:
 def matcurvs_rule_enabled(name: str) -> bool:
     """Return whether a production or explicitly opted-in rule is active."""
     return matcurvs_rule_disable_reason(name) is None
+
+
+def curve_pixel_points(curve: Mapping[str, Any]) -> list[list[float]]:
+    """Return finite pixel points using the same fields as MatCurvs payloads."""
+    raw_candidates = (
+        curve.get("pixel_points"),
+        curve.get("pixel_coordinates"),
+        curve.get("points"),
+    )
+    for raw_points in raw_candidates:
+        if raw_points is None or isinstance(raw_points, (str, bytes)):
+            continue
+        points: list[list[float]] = []
+        try:
+            iterator = iter(raw_points)
+        except TypeError:
+            continue
+        for point in iterator:
+            if not isinstance(point, (list, tuple)) or len(point) < 2:
+                continue
+            try:
+                x = float(point[0])
+                y = float(point[1])
+            except (TypeError, ValueError):
+                continue
+            if np.isfinite(x) and np.isfinite(y):
+                points.append([x, y])
+        if len(points) >= 2:
+            return points
+    return []
+
+
+def curve_horizontal_span_fraction(
+    curve: Mapping[str, Any],
+    *,
+    plot_width: float,
+) -> float | None:
+    """Measure a curve's horizontal coverage relative to a plot frame."""
+    try:
+        width = float(plot_width)
+    except (TypeError, ValueError):
+        return None
+    if not np.isfinite(width) or width <= 0:
+        return None
+    points = curve_pixel_points(curve)
+    if len(points) < 2:
+        return None
+    xs = np.asarray([point[0] for point in points], dtype=float)
+    fraction = float(np.ptp(xs)) / width
+    return fraction if np.isfinite(fraction) else None
+
+
+def short_span_curve_filter_applicable(figure_kind: str) -> bool:
+    """Return whether the opt-in span rule is valid for this scientific figure."""
+    normalized = str(figure_kind or "").strip().lower()
+    return normalized not in SHORT_SPAN_CURVE_FILTER_PROTECTED_FIGURE_KINDS
+
+
+def filter_short_span_curves(
+    curves: Sequence[Mapping[str, Any]],
+    *,
+    plot_width: float,
+    min_span_fraction: float,
+) -> dict[str, Any]:
+    """Reject candidate curves whose horizontal coverage is too small.
+
+    This is an experimental post-filter.  It never removes a single curve,
+    preserves unknown geometry, and keeps the widest candidate if every curve
+    is below the threshold.  Callers choose when the rule is safe to enable.
+    """
+    threshold = float(min_span_fraction)
+    if not np.isfinite(threshold) or not 0.0 <= threshold <= 1.0:
+        raise ValueError("min_span_fraction must be between 0 and 1")
+    original = list(curves)
+    evaluated = [
+        {
+            "index": index,
+            "curve": curve,
+            "span_fraction": curve_horizontal_span_fraction(
+                curve,
+                plot_width=plot_width,
+            ),
+        }
+        for index, curve in enumerate(original)
+    ]
+    kept: list[Mapping[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    if len(original) <= 1:
+        kept = original
+    else:
+        for item in evaluated:
+            span_fraction = item["span_fraction"]
+            if span_fraction is None or span_fraction >= threshold:
+                kept.append(item["curve"])
+            else:
+                rejected.append({
+                    "reason": "short_horizontal_span",
+                    "curve_index": int(item["index"]),
+                    "span_fraction": round(float(span_fraction), 6),
+                    "min_span_fraction": round(threshold, 6),
+                })
+        if not kept and evaluated:
+            winner = max(
+                evaluated,
+                key=lambda item: (
+                    -1.0
+                    if item["span_fraction"] is None
+                    else float(item["span_fraction"]),
+                    -int(item["index"]),
+                ),
+            )
+            kept = [winner["curve"]]
+            rejected = [
+                item for item in rejected
+                if int(item["curve_index"]) != int(winner["index"])
+            ]
+    return {
+        "schema_version": SHORT_SPAN_CURVE_FILTER_SCHEMA,
+        "curves": kept,
+        "rejected": rejected,
+        "policy": {
+            "name": "short_horizontal_span",
+            "min_span_fraction": round(threshold, 6),
+            "original_count": len(original),
+            "kept_count": len(kept),
+            "rejected_count": len(rejected),
+            "preserved_unknown_geometry": sum(
+                item["span_fraction"] is None for item in evaluated
+            ),
+        },
+    }
 
 
 def steep_segment_densification_audit(
@@ -1424,7 +1568,10 @@ def load_connection_model(path: str | Path | None) -> dict[str, Any] | None:
     if not candidate.is_file():
         return None
     try:
-        payload = json.loads(candidate.read_text(encoding="utf-8"))
+        payload, _ = load_json_model(
+            candidate,
+            model_id="curve-connection-scorer-v1",
+        )
     except (OSError, ValueError, TypeError):
         return None
     if not isinstance(payload, dict):

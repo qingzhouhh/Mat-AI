@@ -1,0 +1,78 @@
+{
+  "anomalies": {
+    "above_8_ev_count": 15,
+    "all_retained_in_source": true,
+    "distinct_reason_counts": {
+      "above_prompt_declared_maximum_8_ev": 15,
+      "duplicate_formula_target_conflict": 4
+    },
+    "duplicate_conflict_rows": 4,
+    "review_queue_file": "WP10_9_1_LABEL_REVIEW_QUEUE.json",
+    "total_review_rows": 19
+  },
+  "boundary": {
+    "labels_clipped": false,
+    "labels_deleted": false,
+    "source_files_modified": false,
+    "training_executed": false
+  },
+  "declared_prompt_range_ev": [
+    0.0,
+    8.0
+  ],
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "label_schema_file": "WP10_9_1_LABEL_SCHEMA.json",
+  "method": "not_recorded",
+  "review_status": "pending_human_review",
+  "schema_version": "mat-ai/wp10.9.1-label-audit/v1",
+  "source": "Materials Project via HF-Mirror / vinven7/materials-bandgap-prediction",
+  "split_range_counts": {
+    "historical_test": {
+      "above_prompt_maximum": 5,
+      "below_prompt_minimum": 0,
+      "declared_range_mismatch": 0,
+      "review_queue_count": 5,
+      "within_prompt_0_to_8": 3410
+    },
+    "train": {
+      "above_prompt_maximum": 10,
+      "below_prompt_minimum": 0,
+      "declared_range_mismatch": 0,
+      "review_queue_count": 14,
+      "within_prompt_0_to_8": 13648
+    }
+  },
+  "split_summaries": {
+    "historical_test": {
+      "count": 3415,
+      "maximum_ev": 17.64,
+      "mean_ev": 2.468454,
+      "median_ev": 2.25,
+      "minimum_ev": 0.0,
+      "q01_ev": 0.02,
+      "q05_ev": 0.19,
+      "q25_ev": 1.22,
+      "q75_ev": 3.52,
+      "q95_ev": 5.31,
+      "q99_ev": 6.8972,
+      "std_ev": 1.624879
+    },
+    "train": {
+      "count": 13658,
+      "maximum_ev": 11.73,
+      "mean_ev": 2.470931,
+      "median_ev": 2.27,
+      "minimum_ev": 0.0,
+      "q01_ev": 0.02,
+      "q05_ev": 0.18,
+      "q25_ev": 1.17,
+      "q75_ev": 3.57,
+      "q95_ev": 5.34,
+      "q99_ev": 6.86,
+      "std_ev": 1.626336
+    }
+  },
+  "stage": "WP10.9.1",
+  "target_unit": "eV",
+  "training_label_domain_ready": false
+}

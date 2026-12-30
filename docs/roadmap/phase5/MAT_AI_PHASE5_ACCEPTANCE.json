@@ -1,0 +1,662 @@
+{
+  "authorization_requirements": [
+    {
+      "authorization_id": "AUTH-PHASE5-LIVE",
+      "executed_scope": "read_only_service_presence_probe_only",
+      "operations_not_executed": [
+        "API健康与只读业务接口探测",
+        "Worker队列与执行状态核验",
+        "7个MCP Server初始化、工具清单和最小只读调用",
+        "Workbench浏览器/接口链路核验"
+      ],
+      "preconditions": [
+        "当前服务与端口快照",
+        "操作前后不修改业务数据",
+        "保留请求、响应、Trace和脱敏证据"
+      ],
+      "recorded": false,
+      "required_for": [
+        "live_service_acceptance"
+      ],
+      "scope": "对当前已运行服务执行只读live验收；如服务未运行或需要重启，则另行申请启停授权"
+    },
+    {
+      "authorization_id": "AUTH-PHASE5-ISOLATED-DEPLOY",
+      "operations_not_executed": [
+        "隔离环境启动",
+        "依赖可用性与运行环境复算",
+        "部署冒烟与服务回退前检查"
+      ],
+      "preconditions": [
+        "与生产路径、端口和数据完全隔离",
+        "不覆盖既有虚拟环境和模型资产",
+        "如需安装或下载依赖，另行列明后单独申请"
+      ],
+      "recorded": false,
+      "required_for": [
+        "isolated_deployment_rehearsal"
+      ],
+      "scope": "在独立路径、端口和数据目录进行隔离部署与环境重审"
+    },
+    {
+      "authorization_id": "AUTH-PHASE5-ROLLBACK",
+      "operations_not_executed": [
+        "真实制品回滚",
+        "恢复后服务冒烟",
+        "回滚前后资产与数据指纹核验"
+      ],
+      "preconditions": [
+        "正式且有效的发布清单",
+        "真实上一稳定版本制品",
+        "隔离环境与完整恢复失败预案"
+      ],
+      "recorded": false,
+      "required_for": [
+        "real_rollback_verification"
+      ],
+      "scope": "使用真实上一稳定版本与当前候选在隔离环境执行部署和真实回滚"
+    },
+    {
+      "authorization_id": "AUTH-PHASE5-MANIFEST",
+      "operations_not_executed": [
+        "创建正式Release Manifest"
+      ],
+      "preconditions": [
+        "G7与G9通过",
+        "18项阻断全部关闭或具备正式例外批准",
+        "真实回滚与live验收通过"
+      ],
+      "recorded": false,
+      "required_for": [
+        "formal_release_manifest"
+      ],
+      "scope": "仅在G7、G9与全部强制发布门禁关闭后创建正式Release Manifest"
+    }
+  ],
+  "automated_test_evidence": {
+    "command": "",
+    "status": "not_run_at_build",
+    "summary": ""
+  },
+  "core_conditions": {
+    "all_gate_statuses_in_contract": true,
+    "historical_offline_gates_complete": true,
+    "input_evidence_loaded_without_errors": true,
+    "input_files_unchanged_during_build": true,
+    "live_deployment_and_rollback_remain_unverified": true,
+    "live_presence_probe_is_recorded_without_overclaim": true,
+    "mcp_contract_baseline_preserved": true,
+    "model_families_remain_unpromoted": true,
+    "profile_admission_remains_fail_closed": true,
+    "release_and_promotion_remain_blocked": true,
+    "release_manifest_not_created_or_allowed": true,
+    "required_gate_set_exact": true,
+    "seven_mandatory_gates_preserved": true,
+    "wp6_blocker_baseline_preserved": true
+  },
+  "decision": {
+    "isolated_deployment_verified": false,
+    "live_network_requests_executed": false,
+    "live_presence_probe_executed": true,
+    "live_verified": false,
+    "next_recommended_action": "No running Mat-AI service was detected during the read-only presence probe. Separately authorize local-stack startup or an isolated deployment before live acceptance; do not create a release manifest or change production state.",
+    "next_step_authorized": false,
+    "phase5_full_complete": false,
+    "phase5_preflight_complete": true,
+    "production_promotion_allowed": false,
+    "release_manifest_created": false,
+    "release_manifest_creation_allowed": false,
+    "release_ready": false,
+    "roadmap_complete": false,
+    "rollback_verified": false,
+    "running_service_detected": false,
+    "wp11_allowed": false
+  },
+  "deliverables": [
+    {
+      "name": "matrix",
+      "path": "docs/roadmap/phase5/MAT_AI_RELEASE_PREFLIGHT_MATRIX.json",
+      "sha256": "fb7fc22035cce261cd65d4c9a4a219d480fb033da9d08eb569598bfe9068f307"
+    },
+    {
+      "name": "report",
+      "path": "docs/roadmap/phase5/MAT_AI_PHASE5_REPORT.md",
+      "sha256": "a36149ae25f8d8946f0dffc9aaf1783626b7f6b578c6f17f02b4c88aa9c44184"
+    }
+  ],
+  "epistemic_boundaries": [
+    "Phase 5离线预检不等于实时服务验收。",
+    "Phase 5只读存在性探针已执行：presence_probe_executed=true，running_service_detected=false，live_verified=false；无运行服务时不对API、Worker、MCP或Workbench协议作通过结论。",
+    "WP6.6.2历史干净重建不等于当前隔离部署通过。",
+    "WP6.6.3历史GPU探针不等于Phase 5实时GPU或科学正确性复验。",
+    "MCP注册表7/44和Workbench路由契约通过不等于服务已运行或调用成功。",
+    "回滚方案、预检和就绪审计不等于真实回滚执行。",
+    "G7/G9、数据授权和强制发布门禁未关闭时不得创建Release Manifest。"
+  ],
+  "external_dependencies": [
+    {
+      "dependency_id": "G7-INDEPENDENT-SCIENTIFIC-VALIDATION",
+      "evidence_refs": [
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+        "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json"
+      ],
+      "reason": "独立参考数据、人类Gold与科学验证批准未完成",
+      "status": "open"
+    },
+    {
+      "dependency_id": "G9-CANDIDATE-AND-HUMAN-APPROVAL",
+      "evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "reason": "候选训练、独立评测、许可审查与人工G9批准未完成",
+      "status": "open"
+    },
+    {
+      "dependency_id": "DATA-LICENSE-AND-SERVICE-EXPOSURE",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json"
+      ],
+      "reason": "外部数据研究/生产/再分发/对外暴露权限及正式service_exposure_approval未关闭",
+      "status": "open"
+    },
+    {
+      "dependency_id": "PREVIOUS-STABLE-RELEASE",
+      "evidence_refs": [
+        "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+        "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+      ],
+      "reason": "真实上一稳定版本制品不存在，真实回滚前置条件不满足",
+      "status": "open"
+    },
+    {
+      "dependency_id": "PRODUCTION-RELEASE-APPROVAL",
+      "evidence_refs": [
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+        "docs/release/stage20/wp7/wp7_acceptance.json",
+        "docs/release/stage20/wp8/wp8_blocker_action_plan.json"
+      ],
+      "reason": "未获得G10/G11或正式生产Release批准",
+      "status": "open"
+    }
+  ],
+  "gate_states": {
+    "data_production_authorization": {
+      "blocking_reasons": [
+        "production_data_authorization_missing",
+        "service_exposure_approval_missing",
+        "data_access_remains_local_only",
+        "approved_production_source_count:0"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "external_dependency"
+    },
+    "formal_release_manifest": {
+      "blocking_reasons": [
+        "open_release_gate:live_service_acceptance",
+        "open_release_gate:isolated_deployment_rehearsal",
+        "open_release_gate:real_rollback_verification",
+        "open_release_gate:g7_scientific_validation",
+        "open_release_gate:g9_candidate_acceptance",
+        "open_release_gate:data_production_authorization",
+        "open_release_gate:model_family_release_admission",
+        "open_release_gate:release_candidate_binding",
+        "wp6_unresolved_blocker_count:15",
+        "wp8_unresolved_action_count:15"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "blocked"
+    },
+    "g7_scientific_validation": {
+      "blocking_reasons": [
+        "g7_ready_false",
+        "g7:real-world per-image rights are not verified",
+        "g7:human Gold dataset remains unmaterialized",
+        "g7:independent external validation approval has not been granted",
+        "g7:synthetic/agreement/consistency benchmarks do not replace human Gold accuracy",
+        "scientific_family_count:0"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "external_dependency"
+    },
+    "g9_candidate_acceptance": {
+      "blocking_reasons": [
+        "g9_candidate_acceptance_failed",
+        "g9_accepted_candidate_count:0",
+        "g9:training_license_review_required",
+        "g9:pending_label_review",
+        "g9:element_feature_training_disposition_missing",
+        "g9:independent_evaluation_split_missing",
+        "g9:verified_structure_pairing_count_zero",
+        "g9:candidate_runtime_dependencies_missing",
+        "g9:explicit_training_and_ablation_authorization_missing"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "blocked"
+    },
+    "historical_clean_rebuild": {
+      "blocking_reasons": [],
+      "passed": true,
+      "release_blocking": true,
+      "status": "offline_tested"
+    },
+    "historical_gpu_bounded_inference": {
+      "blocking_reasons": [],
+      "passed": true,
+      "release_blocking": true,
+      "status": "offline_tested"
+    },
+    "isolated_deployment_rehearsal": {
+      "blocking_reasons": [
+        "isolated_deployment_not_authorized_or_executed",
+        "historical_clean_rebuild_is_not_current_deployment",
+        "formal_release_manifest_missing"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "requires_isolated_deployment_authorization"
+    },
+    "live_service_acceptance": {
+      "blocking_reasons": [
+        "no_running_service_detected",
+        "local_stack_not_started",
+        "api_health_and_ready_not_verified",
+        "mcp_live_initialize_and_tool_call_not_verified",
+        "worker_execution_not_verified",
+        "workbench_authenticated_browser_e2e_not_verified",
+        "live_service_acceptance_not_verified"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "requires_live_service"
+    },
+    "mcp_and_workbench_contract": {
+      "blocking_reasons": [],
+      "passed": true,
+      "release_blocking": true,
+      "status": "contract_verified"
+    },
+    "model_family_release_admission": {
+      "blocking_reasons": [
+        "no_model_family_production_approved",
+        "production_approved_family_count:0",
+        "production_promotion_allowed_false",
+        "phase4_full_complete:False"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "blocked"
+    },
+    "real_rollback_verification": {
+      "blocking_reasons": [
+        "real_rollback_not_executed",
+        "rollback_preflight:candidate_workspace_dirty",
+        "rollback_preflight:formal_release_manifest_missing",
+        "rollback_preflight:previous_stable_release_missing",
+        "rollback_preflight:formal_release_manifest_invalid",
+        "rollback_preflight:previous_stable_release_invalid",
+        "rollback_preflight:v2_workspace_missing",
+        "rollback_preflight:v1_workspace_missing",
+        "rollback_prerequisites_not_met"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "requires_real_rollback_authorization"
+    },
+    "release_candidate_binding": {
+      "blocking_reasons": [
+        "candidate_blocker:candidate_working_tree_dirty",
+        "candidate_blocker:required_asset_missing",
+        "candidate_blocker:required_asset_digest_not_verified",
+        "candidate_blocker:model_authorization_pending_review",
+        "candidate_blocker:dependency_authorization_not_assessed",
+        "candidate_blocker:material_data_not_authorized_for_release",
+        "candidate_blocker:service_runtime_binding_not_probed",
+        "candidate_blocker:release_gates_not_candidate_bound",
+        "candidate_blocker:formal_release_manifest_missing",
+        "candidate_blocker:actual_rollback_not_verified",
+        "required_asset_missing:rollback:previous-release"
+      ],
+      "passed": false,
+      "release_blocking": true,
+      "status": "blocked"
+    },
+    "source_baseline_integrity": {
+      "blocking_reasons": [],
+      "passed": true,
+      "release_blocking": true,
+      "status": "offline_tested"
+    }
+  },
+  "generated_at": "2026-12-30T09:08:03Z",
+  "implementation_refs": [
+    {
+      "bytes": 46850,
+      "path": "matcurvs_patch/runtime/phase5_release_preflight.py",
+      "sha256": "149177f2a293eece435207453625fd9172438b2e0bc052ce62ab15986393a150"
+    },
+    {
+      "bytes": 26104,
+      "path": "scripts/build_roadmap_phase5.py",
+      "sha256": "7a300021dbc6ee01d5eb0015240170fd8c423539c740a1403ef514c8eb90005f"
+    },
+    {
+      "bytes": 12525,
+      "path": "scripts/run_roadmap_phase5_live_probe.py",
+      "sha256": "2888c738379cc5e07aa7214ee580e80fa768636c9d31645564eac253b57fd9ff"
+    },
+    {
+      "bytes": 11409,
+      "path": "agent/tests/test_roadmap_phase5.py",
+      "sha256": "1b0e7eac90f180f89270ab2e36b4f085648c649fca2b9263509cb1417d27b2a1"
+    }
+  ],
+  "phase": "Phase 5",
+  "phase5_full_complete": false,
+  "phase5_full_complete_reason": "live service acceptance, isolated deployment and real rollback were not authorized or executed",
+  "phase5_preflight_complete": true,
+  "phase_status": "phase5_offline_preflight_complete_runtime_authorization_required",
+  "repository_snapshot": {
+    "branch": "main",
+    "git_write_operations_performed_by_phase5": false,
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "status_entry_count": 362,
+    "worktree_dirty": true
+  },
+  "roadmap_complete": false,
+  "roadmap_version": "1.0",
+  "safety_boundaries": {
+    "dependencies_installed_or_upgraded": false,
+    "formal_release_manifest_created": false,
+    "git_write_operations_performed": false,
+    "isolated_deployment_or_environment_change_executed": false,
+    "live_service_presence_probe_executed": true,
+    "live_service_protocol_probe_executed": false,
+    "matcurvs_holdout_modified_or_rerun": false,
+    "model_training_or_weight_change_executed": false,
+    "models_or_data_downloaded": false,
+    "next_roadmap_stage_or_deployment_started": false,
+    "production_config_database_or_data_modified": false,
+    "real_rollback_executed": false,
+    "services_started_stopped_or_restarted": false
+  },
+  "schema_version": "mat-ai/roadmap-phase5-acceptance/v1",
+  "source_refs": [
+    {
+      "bytes": 10661,
+      "exists": true,
+      "path": "docs/roadmap/phase0/MAT_AI_ROADMAP_ACCEPTANCE.json",
+      "role": "phase0_baseline",
+      "sha256": "f3d0605a801c86fa53f7299072cbcc47b75d808b5bc28a63a2265d4aa7c9f649"
+    },
+    {
+      "bytes": 10624,
+      "exists": true,
+      "path": "docs/roadmap/phase3/MAT_AI_PHASE3_ACCEPTANCE.json",
+      "role": "phase3_data_governance",
+      "sha256": "441a3d43189258d9c54ba195d61f16011293882bb3904c1b4bf20ce7c0471c01"
+    },
+    {
+      "bytes": 29370,
+      "exists": true,
+      "path": "docs/roadmap/phase4/MAT_AI_PHASE4_ACCEPTANCE.json",
+      "role": "phase4_model_admission_acceptance",
+      "sha256": "dd22bf136635badce74eda133d1ce8cd3e7322e6e5e0cc5d328f707465dce14e"
+    },
+    {
+      "bytes": 74767,
+      "exists": true,
+      "path": "docs/roadmap/phase4/MAT_AI_MODEL_ADMISSION_MATRIX.json",
+      "role": "phase4_model_admission_matrix",
+      "sha256": "8a58c7122f2325ceaf37ab9abc485d95f0c1dfbf5cb12a910784b3593783e861"
+    },
+    {
+      "bytes": 3772,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_acceptance.json",
+      "role": "wp6_6_5_final_acceptance",
+      "sha256": "2b14b5b3e3eef878176d71fe632fbb65afcb4a1ad6a629d2a68e7b7f61b3fdf9"
+    },
+    {
+      "bytes": 47704,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_blocker_matrix.json",
+      "role": "wp6_6_5_blocker_matrix",
+      "sha256": "889f5de570074b6ed96713775678d64ed0b638cf00b0d55568dc7b496faec04d"
+    },
+    {
+      "bytes": 18744,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_5_profile_admission.json",
+      "role": "wp6_6_5_profile_admission",
+      "sha256": "2770a4159e9ee4c2dc4a283b4cf3f39bd80f1975ccc5d4a69297ec0d2b7f18e5"
+    },
+    {
+      "bytes": 25545,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_2_rebuild_acceptance.json",
+      "role": "wp6_6_2_clean_rebuild",
+      "sha256": "b6f1ff24d36d902caccac795029a8a570c15d7b53d73795b81d2c831ad0fab5f"
+    },
+    {
+      "bytes": 2858,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_acceptance.json",
+      "role": "wp6_6_3_runtime_acceptance",
+      "sha256": "7c73fa2a2008d233e2099fbcf0e1b8104071c75b0000434fa0a5723ff7bb79b5"
+    },
+    {
+      "bytes": 1252,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_gpu_acceptance.json",
+      "role": "wp6_6_3_gpu_probe",
+      "sha256": "423983cc3254f38a3b138f8d086d5832f0d184b4569bed40d5fba35f9ecfebf8"
+    },
+    {
+      "bytes": 27867,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_inference_acceptance.json",
+      "role": "wp6_6_3_model_inference",
+      "sha256": "422289c63d48a11a9f80910a65b2779589c62073b1a9542ef140921ffeec9525"
+    },
+    {
+      "bytes": 3748,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_acceptance.json",
+      "role": "wp6_6_4_data_governance_acceptance",
+      "sha256": "de428bc51c8b5ecee207a36e3d1a26c06cb82cee98157f949382414c412745c9"
+    },
+    {
+      "bytes": 21227,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_data_rights_audit.json",
+      "role": "wp6_6_4_data_rights",
+      "sha256": "f4e7a1a777934f064dcfe813e24535759a0068da0a034915e3cc3dad25ca9def"
+    },
+    {
+      "bytes": 8607,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_permission_matrix.json",
+      "role": "wp6_6_4_permission_matrix",
+      "sha256": "e33b1d5afb9e879d59f367868e745a931c1640711dc351f25c726687cf6d8ef0"
+    },
+    {
+      "bytes": 2599,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_4_production_exposure_approvals.json",
+      "role": "wp6_6_4_production_approvals",
+      "sha256": "f2f0853a1c9faec36b00e439a54fc0b402243f7461985a57e5b67a48bddb3424"
+    },
+    {
+      "bytes": 413,
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_execution_result.json",
+      "role": "wp4_rollback_execution",
+      "sha256": "0a19285405c33df6771e1aea01d05857cf027ea8a6abc4a74b4d8225d14409ab"
+    },
+    {
+      "bytes": 2997,
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_isolation_preflight.json",
+      "role": "wp4_isolated_rollback_preflight",
+      "sha256": "33cae49867d8586c27ca538110ef5e5d0f8db15a7923e06b9c17a6d6b55bcd23"
+    },
+    {
+      "bytes": 5597,
+      "exists": true,
+      "path": "docs/release/stage20/wp4_rollback/wp4_isolation_readiness_audit.json",
+      "role": "wp4_isolated_rollback_readiness",
+      "sha256": "2bbe558889345bb23b3d98adc0039155454a1d18992c5974c4bdcc746dc35491"
+    },
+    {
+      "bytes": 8708,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_acceptance.json",
+      "role": "wp7_acceptance",
+      "sha256": "7d150c7700397a9fa607ef8db09292a5d6e408ea499186796c538715ea28f5dd"
+    },
+    {
+      "bytes": 270967,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_release_candidate_manifest.json",
+      "role": "wp7_release_candidate",
+      "sha256": "fac7a3761ea46f45c0324541ab0a17db76c82012df447e3d2497b67c2ee04073"
+    },
+    {
+      "bytes": 33734,
+      "exists": true,
+      "path": "docs/release/stage20/wp7/wp7_stage8_gate_reacceptance.json",
+      "role": "wp7_stage8_gate_reacceptance",
+      "sha256": "6943b7e54429263418082291e2b230f31efbe58963c30bf2c7c8f15261a8de02"
+    },
+    {
+      "bytes": 4541,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/wp8_baseline.json",
+      "role": "wp8_release_baseline",
+      "sha256": "c488c2604fc29d25462325f1fa0957ddf65657eda758d041de71b734cb11a27f"
+    },
+    {
+      "bytes": 33025,
+      "exists": true,
+      "path": "docs/release/stage20/wp8/wp8_blocker_action_plan.json",
+      "role": "wp8_blocker_action_plan",
+      "sha256": "b5991fab7aac836824e6130fae74b0000252264d5d8bc61a1b17d90a4f422b94"
+    },
+    {
+      "bytes": 2609,
+      "exists": true,
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_ACCEPTANCE.json",
+      "role": "wp9_2_g7_acceptance",
+      "sha256": "ab05dfafb0d94cdf730e892bb852a0a183710a353a40042a98f607c40ffd68d3"
+    },
+    {
+      "bytes": 2190,
+      "exists": true,
+      "path": "docs/audit/wp9_2_reference_benchmark_20261229T103059Z/WP9_2_G7_UPDATE_RECOMMENDATION.json",
+      "role": "wp9_2_g7_recommendation",
+      "sha256": "ee3042d8fb118724bc87d184a13e88b45d097eefe81c3e0539b8dcec22f0d9d7"
+    },
+    {
+      "bytes": 62491,
+      "exists": true,
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "wp10_12_g9_acceptance",
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    },
+    {
+      "bytes": 32880,
+      "exists": true,
+      "path": "deploy/mcp_registry.json",
+      "role": "mcp_registry",
+      "sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d"
+    },
+    {
+      "bytes": 7817,
+      "exists": true,
+      "path": "deploy/docker-compose.yml",
+      "role": "compose_topology",
+      "sha256": "1dbcd0c204f503e97f4450b699d14eb6f7dffd31e4bc67730a03f65ceb19915f"
+    },
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_asset_manifest",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "bytes": 26054,
+      "exists": true,
+      "path": "scripts/local_stack.sh",
+      "role": "local_stack_script",
+      "sha256": "07db20da9402ca1474df5441e008d36186f0f346707cf7e527bc4b9fc5fb7973"
+    },
+    {
+      "bytes": 80499,
+      "exists": true,
+      "path": "agent/api.py",
+      "role": "api_route_source",
+      "sha256": "8241bad0e0efae7fb657d38c01722ea77eaba831c96ade3f98cae36e810e5c12"
+    },
+    {
+      "bytes": 2674,
+      "exists": true,
+      "path": "docs/WP8_RESEARCH_WORKBENCH_GUIDE.md",
+      "role": "workbench_contract_guide",
+      "sha256": "25b48baf4af8cb10521969b63b74b24681890863b294dbb923b29f8217d5c3cf"
+    },
+    {
+      "bytes": 3390,
+      "exists": true,
+      "path": "docs/roadmap/phase5/MAT_AI_LIVE_SERVICE_PROBE.json",
+      "role": "phase5_live_service_presence_probe",
+      "sha256": "b9cc5dd3f033844d33354797c476d9f579070c69daff7f8e588e83a6fafa9a3b"
+    }
+  ],
+  "summary": {
+    "compose_service_count": 13,
+    "formal_release_manifest_created": false,
+    "formal_release_manifest_creation_allowed": false,
+    "gate_count": 13,
+    "gate_status_counts": {
+      "blocked": 4,
+      "contract_verified": 1,
+      "external_dependency": 2,
+      "offline_tested": 3,
+      "requires_isolated_deployment_authorization": 1,
+      "requires_live_service": 1,
+      "requires_real_rollback_authorization": 1
+    },
+    "isolated_deployment_verified": false,
+    "live_network_requests_executed": false,
+    "live_presence_probe_executed": true,
+    "live_verified": false,
+    "mandatory_gate_count": 7,
+    "mandatory_gate_unresolved_count": 5,
+    "mcp_server_count": 7,
+    "mcp_tool_count": 44,
+    "model_family_count": 4,
+    "model_production_approved_family_count": 0,
+    "passed_offline_gate_count": 4,
+    "profile_admitted_count": 0,
+    "profile_blocked_count": 3,
+    "profile_count": 5,
+    "profile_excluded_count": 2,
+    "real_rollback_verified": false,
+    "release_ready": false,
+    "running_service_detected": false,
+    "source_load_error_count": 0,
+    "source_ref_count": 33,
+    "unresolved_gate_count": 9,
+    "wp6_blocker_count": 18,
+    "wp6_core_agent_blocking_count": 1,
+    "wp6_formal_release_blocking_count": 13,
+    "wp6_unresolved_blocker_count": 15,
+    "wp8_unresolved_action_count": 15
+  }
+}

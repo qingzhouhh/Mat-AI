@@ -1,0 +1,85 @@
+{
+  "schema_version": "mat-ai/wp10.6-axis-calibration-config/v1",
+  "stage": "WP10.6",
+  "scope": {
+    "governance_dataset": "data/governance/matcurvs_l1_stage4_v1",
+    "governance_dataset_version": "stage4-v1",
+    "governance_dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+    "governance_baseline_report": "data/model_optimization_pilot/axis_calibration_baseline_val_v1.json",
+    "governance_baseline_rows": "data/model_optimization_pilot/axis_calibration_baseline_val_v1.samples.jsonl",
+    "allow_historical_stage4_holdout": false,
+    "independent_benchmark": "data/benchmarks/wp9-independent-reference-v1",
+    "independent_benchmark_freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "synthetic_validation_split": "validation",
+    "synthetic_confirmatory_split": "test",
+    "historical_round2_holdout_allowed": false,
+    "evaluation_unit": "axis",
+    "replayed_inputs": [
+      "ground_truth_tick_value_pixel_pairs",
+      "ground_truth_axis_line",
+      "ground_truth_scale"
+    ],
+    "not_evaluated_in_this_stage": [
+      "live_ocr_execution",
+      "tick_detection_from_full_image",
+      "axis_detection_from_full_image",
+      "real_paper_log_axis_generalization",
+      "real_paper_y_axis_numeric_calibration"
+    ]
+  },
+  "source_integrity": {
+    "data/model_optimization_pilot/axis_calibration_baseline_val_v1.json": "92fdf5b32f38f80e679bb83de09de325c94f81d6a71ddfe0870a6cd45da147c2",
+    "data/model_optimization_pilot/axis_calibration_baseline_val_v1.samples.jsonl": "79bec9a23b532e6177eb96d2ff3b3078d0464d5f9e47bee425e77105ec237d11",
+    "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29",
+    "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+    "data/governance/matcurvs_l1_stage4_v1/split_manifest.json": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+    "data/benchmarks/wp9-independent-reference-v1/freeze.json": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "data/benchmarks/wp9-independent-reference-v1/synthetic/manifest.json": "6e243ef8d9021b8177163d406056a39b78f9c74be6866c4a431f88d289197dd9",
+    "matcurvs_patch/model_optimization/axis_calibration.py": "fc91e7789844bc3edf44259339b1953a7f5208e80c1183b66371e6c3a7fcb477",
+    "scripts/calibrate_axis_ocr.py": "d73159b0919f9e924c58e1b5654d79ec392880a731e12ac2aa2cc93802a5aff6",
+    "matcurvs_patch/model_optimization/scientific_validation.py": "c2ecd4665490abf7330fbf0e2eb7b16e059435203f5648a57574ed3cb635aa0b",
+    "configs/scientific_validation/reference_synthetic_sample.schema.v1.json": "39478f49290a39e069d76051fa9601efb835f82a584258af2a7751d736edcfdd"
+  },
+  "historical_references": [
+    "mat-ai-change-codex-wp8-wp12.md",
+    "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+    "docs/audit/wp10_2_optimization_priority_20261229T122322Z/WP10_2_OPTIMIZATION_PRIORITY.json",
+    "docs/audit/wp10_4_curve_count_tracking_20261229T135846Z/WP10_4_CURVE_COUNT_TRACKING.json",
+    "docs/audit/wp10_5_legend_binding_20261229T141136Z/WP10_5_LEGEND_BINDING.json"
+  ],
+  "mapping_policy": {
+    "candidate_id": "guarded_axis_mapping_v1",
+    "permissive_baseline_id": "permissive_all_tick_fit_v1",
+    "minimum_ticks_for_verified": 3,
+    "minimum_inlier_fraction": 0.6,
+    "fit_tolerance_norm": 0.02,
+    "max_accepted_fit_residual_norm": 0.02,
+    "max_governance_axis_error_norm": 0.05,
+    "minimum_pixel_coverage_verified": 0.35,
+    "minimum_pixel_coverage_two_tick": 0.5,
+    "log_min_value_ratio": 10.0,
+    "two_tick_ambiguity_value_ratio": 10.0,
+    "max_scale_disagreement_norm": 0.03,
+    "bounds_margin_ratio": 0.02,
+    "bounds_margin_pixels": 2.0
+  },
+  "claim_boundaries": {
+    "governed_real_paper_axis_accuracy_claim_allowed": false,
+    "log_axis_benchmark_verified": false,
+    "nonuniform_tick_benchmark_verified": false,
+    "y_axis_numeric_calibration_verified": false,
+    "human_gold_claimed": false,
+    "scientific_validation_complete": false,
+    "model_promotion_allowed": false,
+    "release_ready": false,
+    "wp10_7_started": false
+  },
+  "reference_gate": {
+    "minimum_validation_ready_rate": 1.0,
+    "minimum_validation_scale_correct_rate": 1.0,
+    "maximum_validation_error_norm": 0.02,
+    "minimum_test_ready_rate": 1.0,
+    "minimum_test_scale_correct_rate": 1.0,
+    "maximum_test_error_norm": 0.02
+  }
+}

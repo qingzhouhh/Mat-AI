@@ -1,0 +1,195 @@
+{
+  "schema_version": "mat-ai/wp8-batch-acceptance/v1",
+  "generated_at": "2026-12-29T09:41:47Z",
+  "authorization": "WP8 batch authorization for WP8.1.3-WP8.6; stop before WP9",
+  "repository": {
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "staged_entries": 0,
+    "tracked_modified_entries": 61,
+    "untracked_entries": 223,
+    "dirty": true,
+    "git_mutations_by_batch": false
+  },
+  "stage_results": {
+    "WP8.1.3": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "route": "GET /v1/artifacts?job_id=...",
+      "implementation": "explicit metadata job_id filter, ownership and safe blobs",
+      "live_service_verified": false
+    },
+    "WP8.1.4": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "route": "GET /v1/traces/{trace_id}",
+      "implementation": "read-only owner-scoped trace chain with redaction and retry/fallback evidence",
+      "live_service_verified": false
+    },
+    "WP8.1.5": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "routes": [
+        "GET /v1/reviews",
+        "GET /v1/reviews/{id}",
+        "GET /v1/reviews/{id}/revisions"
+      ],
+      "implementation": "read-only review views and immutable revision materialization",
+      "live_service_verified": false
+    },
+    "WP8.1.6": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "ui": "Research Workbench as ninth Studio entry; original eight entries preserved",
+      "implementation": "read-only Job/Trace/Artifact/Review integration with explicit partial/unavailable states",
+      "live_browser_verified": false
+    },
+    "WP8.2": {
+      "status": "verified_with_index_exception",
+      "tests_ok": true,
+      "hybrid_full_executed": true,
+      "index_consistency_verified": false,
+      "dense_count": 14872,
+      "bm25_count": 14877
+    },
+    "WP8.3": {
+      "status": "completed_real_local_with_limits",
+      "d01": "completed_real_local",
+      "d02": "completed_real_persisted_artifact",
+      "d03": "completed_real_local_audit",
+      "d04": "completed_real_local_temporary_state",
+      "scientific_verified": false
+    },
+    "WP8.4": {
+      "status": "blocked",
+      "capability_state": "requires_external_authorization",
+      "weight": {
+        "path": "models/mlip/mace-mp-0b3-medium.model",
+        "exists": true,
+        "size_bytes": 79472952,
+        "sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+        "zip_archive_valid": true,
+        "archive_members_sample": [
+          "mace-medium-ema-99999_99/data.pkl",
+          "mace-medium-ema-99999_99/byteorder",
+          "mace-medium-ema-99999_99/data/0",
+          "mace-medium-ema-99999_99/data/1",
+          "mace-medium-ema-99999_99/data/10",
+          "mace-medium-ema-99999_99/data/11",
+          "mace-medium-ema-99999_99/data/12",
+          "mace-medium-ema-99999_99/data/13",
+          "mace-medium-ema-99999_99/data/14",
+          "mace-medium-ema-99999_99/data/15",
+          "mace-medium-ema-99999_99/data/16",
+          "mace-medium-ema-99999_99/data/17"
+        ]
+      },
+      "manifest": {
+        "registered": false,
+        "asset_count": 13
+      },
+      "runtime": {
+        "mace_module_available": false,
+        "ase_module_available": true,
+        "torch_module_available": true,
+        "model_loaded": false,
+        "inference_executed": false
+      },
+      "blocked_reasons": [
+        "not_registered_in_model_assets_manifest",
+        "mace_torch_dependency_missing",
+        "upstream_source_and_revision_pending",
+        "license_evidence_pending",
+        "isolated_runtime_authorization_pending"
+      ],
+      "scientific_verified": false,
+      "production_enabled": false
+    },
+    "WP8.5": {
+      "status": "accepted_local",
+      "tests_ok": true,
+      "scientific_verified": false
+    },
+    "WP8.6": {
+      "status": "accepted_local_with_external_blockers",
+      "fault_scenarios": 12,
+      "fault_passed": 12,
+      "live_service_verified": false,
+      "scientific_verified": false
+    }
+  },
+  "verification": {
+    "generated_at": "2026-12-29T09:43:04Z",
+    "pytest": {
+      "ok": true,
+      "returncode": 0,
+      "passed": 107,
+      "warnings": 1,
+      "seconds": 11.961,
+      "stdout_tail": "........................................................................ [ 67%]\n...................................                                      [100%]\n=============================== warnings summary ===============================\n../../../local-llama/venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /root/autodl-tmp/local-llama/venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n107 passed, 1 warning in 10.11s\n",
+      "stderr_tail": ""
+    },
+    "release_security_check": {
+      "ok": true,
+      "returncode": 0,
+      "failure_count": 0,
+      "tracked_files_checked": 905,
+      "seconds": 0.46
+    },
+    "secret_scan": {
+      "ok": false,
+      "returncode": 2,
+      "finding_count": 32,
+      "seconds": 4.24
+    },
+    "node_syntax": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.089,
+      "stderr": ""
+    },
+    "git_diff_check": {
+      "ok": true,
+      "returncode": 0,
+      "output": ""
+    },
+    "python_compile": {
+      "ok": true,
+      "files_checked": 529,
+      "failures": []
+    }
+  },
+  "final_status": {
+    "wp8_batch_completed": false,
+    "wp8_complete": false,
+    "demo_ready": true,
+    "demo_ready_with_restrictions": true,
+    "live_service_verified": false,
+    "scientifically_verified": false,
+    "release_ready": false,
+    "formal_release_manifest_created": false,
+    "blocked_items": [
+      "WP8.4 MLIP runtime and scientific validation blocked by missing MACE dependency, unregistered asset, and pending provenance/license authorization",
+      "BM25 index has 14877 entries while dense index has 14872; index consistency is not verified",
+      "No independent, authorized human-ground-truth Holdout",
+      "API/Worker/browser live integration was not started under this authorization",
+      "Materials Project/JARVIS/Starrydata2 production exposure remains blocked"
+    ],
+    "pending_authorizations": [
+      "service start/restart for live API and browser E2E",
+      "isolated MACE-Torch environment and MLIP execution",
+      "upstream MLIP source/license evidence and registration",
+      "independent human ground-truth Holdout construction and execution"
+    ]
+  },
+  "safety": {
+    "services_started_or_restarted": false,
+    "dependencies_installed_or_changed": false,
+    "models_downloaded_or_changed": false,
+    "production_database_modified": false,
+    "matcurvs_holdout_accessed": false,
+    "formal_release_manifest_created": false,
+    "git_mutations": false,
+    "wp9_started": false
+  }
+}

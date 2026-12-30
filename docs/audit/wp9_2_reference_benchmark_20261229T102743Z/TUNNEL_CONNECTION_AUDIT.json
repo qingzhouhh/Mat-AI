@@ -1,0 +1,78 @@
+{
+  "config_and_test_files": [
+    {
+      "bytes": 20683,
+      "exists": true,
+      "path": "scripts/tunnelmole_daemon.py",
+      "sha256": "27f6446028c5a61051c0f55616af7faf2ae1f997089d59a7bf585168ee008a16"
+    },
+    {
+      "bytes": 26054,
+      "exists": true,
+      "path": "scripts/local_stack.sh",
+      "sha256": "07db20da9402ca1474df5441e008d36186f0f346707cf7e527bc4b9fc5fb7973"
+    },
+    {
+      "bytes": 8928,
+      "exists": true,
+      "path": "agent/tests/test_tunnel_daemon.py",
+      "sha256": "ed2be69bb7db97cd66132edcb01253e8e869b906be14fc0fcbd758c782dfba27"
+    },
+    {
+      "bytes": 561,
+      "exists": true,
+      "path": "data/runtime/tunnel/state.json",
+      "sha256": "887af434f8e64e214cac01e7fb7a280e13a239b80e265d12b756d10f6073a9dc"
+    },
+    {
+      "bytes": 51,
+      "exists": true,
+      "path": "data/runtime/tunnel/public-url.txt",
+      "sha256": "1b1403c2008050bca02a35603449c960db27f914183459d58c854c2f08f21246"
+    }
+  ],
+  "configuration_status": "contract_verified",
+  "contract_evidence": {
+    "connection_test_present": true,
+    "live_probe_authorization_required": true,
+    "reconnect_logic_present": true
+  },
+  "generated_at": "2026-12-29T10:28:16+00:00",
+  "note": "No public URL was contacted. Existing state is reported as recorded; a running state file is not treated as live verification.",
+  "public_connection_status": "requires_live_service",
+  "public_network_probe_performed": false,
+  "public_url_recorded": "https://swxtnc-ip-1-27-207-191-free.tunnelmole.net",
+  "runtime_checks": {
+    "child_pid": 599118,
+    "child_pid_alive": false,
+    "daemon_pid": 568219,
+    "daemon_pid_alive": false,
+    "loopback_port": 8091,
+    "loopback_port_open": false,
+    "state_appears_stale": true
+  },
+  "schema_version": "mat-ai/wp9-tunnel-connection-audit/v1",
+  "shared_tunnel_started_stopped_or_restarted": false,
+  "state": {
+    "child_pid": 599118,
+    "client_ready": true,
+    "consecutive_health_failures": 0,
+    "daemon_pid": 568219,
+    "health_status": "healthy",
+    "last_exit_code": 0,
+    "last_health_error": null,
+    "last_health_ok_at": "2026-12-29T05:50:05Z",
+    "next_retry_seconds": 1.6,
+    "port": 8091,
+    "reason": "client_exited",
+    "restart_count": 31,
+    "schema_version": "mat-ai/tunnel-state/v1",
+    "started_at": 1798521713.341,
+    "status": "running",
+    "subdomain": null,
+    "updated_at": "2026-12-29T05:50:05Z",
+    "url": "https://swxtnc-ip-1-27-207-191-free.tunnelmole.net"
+  },
+  "state_error": null,
+  "status": "requires_live_service"
+}

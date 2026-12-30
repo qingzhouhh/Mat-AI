@@ -67,24 +67,136 @@ def _create_ocr(
 def _robust_axis_mapping(
     mapping: AxisMapping,
     config,
+    pixel_bounds: tuple[float, float] | None = None,
 ) -> tuple[AxisMapping, dict]:
     """Keep the largest monotonic tick consensus and reject chart annotations."""
 
-    ticks = list(mapping.ticks)
-    if len(ticks) < 3 or not mapping.calibrated:
+    original_ticks = list(mapping.ticks)
+    if not bool(getattr(mapping, "calibrated", False)):
+        unavailable = AxisMapping(
+            kind="unavailable",
+            coefficients=(1.0, 0.0),
+            ticks=[],
+            calibrated=False,
+        )
+        return unavailable, {
+            "applied": True,
+            "raw_tick_count": len(original_ticks),
+            "selected_tick_count": 0,
+            "rejected_ticks": [
+                {"pixel": float(tick.pixel), "value": float(tick.value)}
+                for tick in original_ticks
+            ],
+            "reason": "source_mapping_unavailable_or_placeholder",
+        }
+    rejected_out_of_bounds: list[dict[str, float]] = []
+    ticks = original_ticks
+    if pixel_bounds is not None and len(pixel_bounds) == 2:
+        low, high = sorted(float(value) for value in pixel_bounds)
+        margin = max(8.0, 0.05 * max(high - low, 1.0))
+        ticks = [
+            tick
+            for tick in original_ticks
+            if low - margin <= float(tick.pixel) <= high + margin
+        ]
+        rejected_out_of_bounds = [
+            {"pixel": float(tick.pixel), "value": float(tick.value)}
+            for tick in original_ticks
+            if tick not in ticks
+        ]
+    if len(ticks) < int(getattr(config, "minimum_ticks", 2)):
+        unavailable = AxisMapping(
+            kind="unavailable",
+            coefficients=(1.0, 0.0),
+            ticks=[],
+            calibrated=False,
+        )
+        return unavailable, {
+            "applied": True,
+            "raw_tick_count": len(original_ticks),
+            "selected_tick_count": 0,
+            "rejected_ticks": rejected_out_of_bounds,
+            "reason": "too_few_ticks_within_axis_bounds",
+        }
+
+    if len(ticks) < 3:
+        if _ambiguous_two_tick_span(ticks, pixel_bounds):
+            unavailable = AxisMapping(
+                kind="unavailable",
+                coefficients=(1.0, 0.0),
+                ticks=[],
+                calibrated=False,
+            )
+            return unavailable, {
+                "applied": True,
+                "raw_tick_count": len(original_ticks),
+                "selected_tick_count": 0,
+                "rejected_ticks": rejected_out_of_bounds
+                + [
+                    {"pixel": float(tick.pixel), "value": float(tick.value)}
+                    for tick in ticks
+                ],
+                "reason": "ambiguous_two_tick_span",
+            }
+        stable = _fit_stable_axis_mapping(ticks, config)
+        endpoint_certified = bool(
+            stable.calibrated
+            and stable.kind == "linear"
+            and _two_tick_endpoint_linear_certificate(ticks, pixel_bounds)
+        )
+        if endpoint_certified and pixel_bounds is not None:
+            # Endpoint labels are often centered outside the frame (for example,
+            # the shared bottom-left 0 belongs to the y axis).  Once the two
+            # labels pass the strict endpoint certificate, anchor their values
+            # to the detected axis bounds instead of propagating label-center
+            # offset into every physical coordinate.
+            low_bound, high_bound = sorted(
+                float(value) for value in pixel_bounds
+            )
+            ordered = sorted(ticks, key=lambda tick: float(tick.pixel))
+            endpoint_ticks = [
+                AxisTick(low_bound, float(ordered[0].value)),
+                AxisTick(high_bound, float(ordered[1].value)),
+            ]
+            stable = _fit_stable_axis_mapping(
+                endpoint_ticks,
+                config,
+                forced_mode="linear",
+            )
+        return stable, {
+            "applied": True,
+            "raw_tick_count": len(original_ticks),
+            "selected_tick_count": len(stable.ticks) if stable.calibrated else 0,
+            "selected_scale": stable.kind,
+            "rejected_ticks": rejected_out_of_bounds,
+            "two_tick_endpoint_certified": endpoint_certified,
+            "endpoint_positions_snapped_to_axis_bounds": endpoint_certified,
+            "reason": (
+                "two_tick_endpoint_linear_certified"
+                if endpoint_certified
+                else "fewer_than_three_ticks_after_bounds_filter"
+            ),
+        }
+
+    if len(ticks) < 3 or not all(np.isfinite(tick.pixel) for tick in ticks):
         return mapping, {
             "applied": False,
-            "raw_tick_count": len(ticks),
+            "raw_tick_count": len(original_ticks),
             "selected_tick_count": 0,
             "rejected_ticks": [],
-            "reason": "mapping_unavailable_or_synthetic_ticks_blocked",
+            "reason": "mapping_ticks_invalid",
         }
 
     pixels = np.asarray([tick.pixel for tick in ticks], dtype=float)
     values = np.asarray([tick.value for tick in ticks], dtype=float)
     best: tuple[tuple[float, ...], str, list[int], np.ndarray] | None = None
     modes = ["linear"]
-    if np.all(values > 0):
+    value_ratio = (
+        float(np.max(values) / np.min(values))
+        if np.all(values > 0) and np.min(values) > 1e-12
+        else 0.0
+    )
+    if bool(getattr(config, "allow_log_scale", True)) and value_ratio >= 10.0:
         modes.append("log10")
 
     for mode in modes:
@@ -137,16 +249,23 @@ def _robust_axis_mapping(
                     best = (score, mode, ordered, predicted)
 
     if best is None:
-        return mapping, {
-            "applied": False,
-            "raw_tick_count": len(ticks),
-            "selected_tick_count": len(ticks),
-            "rejected_ticks": [],
+        stable = _fit_stable_axis_mapping(ticks, config)
+        return stable, {
+            "applied": True,
+            "raw_tick_count": len(original_ticks),
+            "selected_tick_count": len(stable.ticks) if stable.calibrated else 0,
+            "selected_scale": stable.kind,
+            "rejected_ticks": rejected_out_of_bounds,
+            "reason": "no_robust_three_tick_consensus",
         }
 
     _, selected_mode, selected_indices, _ = best
     selected_ticks = [ticks[index] for index in selected_indices]
-    robust = fit_axis_mapping(selected_ticks, config)
+    robust = _fit_stable_axis_mapping(
+        selected_ticks,
+        config,
+        forced_mode=selected_mode,
+    )
     # Only accept the consensus when it preserves at least three ticks and
     # matches the scale family inferred from the complete OCR candidate set.
     if (
@@ -154,37 +273,160 @@ def _robust_axis_mapping(
         or not robust.calibrated
         or robust.kind != selected_mode
     ):
-        return mapping, {
-            "applied": False,
-            "raw_tick_count": len(ticks),
-            "selected_tick_count": len(ticks),
-            "rejected_ticks": [],
+        return robust, {
+            "applied": True,
+            "raw_tick_count": len(original_ticks),
+            "selected_tick_count": len(robust.ticks) if robust.calibrated else 0,
+            "selected_scale": robust.kind,
+            "rejected_ticks": rejected_out_of_bounds,
+            "reason": "selected_scale_family_mismatch",
         }
 
     selected_set = set(selected_indices)
-    rejected = [
+    rejected = rejected_out_of_bounds + [
         {"pixel": float(tick.pixel), "value": float(tick.value)}
         for index, tick in enumerate(ticks)
         if index not in selected_set
     ]
     return robust, {
         "applied": True,
-        "raw_tick_count": len(ticks),
+        "raw_tick_count": len(original_ticks),
         "selected_tick_count": len(selected_ticks),
         "selected_scale": selected_mode,
         "rejected_ticks": rejected,
     }
 
 
-def _apply_robust_mapping(calibration, config) -> CalibrationResult:
+def _ambiguous_two_tick_span(
+    ticks: list[AxisTick],
+    pixel_bounds: tuple[float, float] | None,
+) -> bool:
+    """Reject two-tick fits that have too little support and extreme scale."""
+    if len(ticks) != 2 or pixel_bounds is None or len(pixel_bounds) != 2:
+        return False
+    low, high = sorted(float(value) for value in pixel_bounds)
+    axis_span = high - low
+    if axis_span <= 0:
+        return True
+    pixel_coverage = abs(float(ticks[1].pixel) - float(ticks[0].pixel)) / axis_span
+    first = float(ticks[0].value)
+    second = float(ticks[1].value)
+    same_sign = (first > 0 and second > 0) or (first < 0 and second < 0)
+    if not same_sign:
+        return pixel_coverage < 0.5
+    magnitudes = sorted((abs(first), abs(second)))
+    value_ratio = magnitudes[1] / magnitudes[0]
+    return pixel_coverage < 0.5 and value_ratio >= 10.0
+
+
+def _two_tick_endpoint_linear_certificate(
+    ticks: list[AxisTick],
+    pixel_bounds: tuple[float, float] | None,
+) -> bool:
+    """Allow a narrow two-tick linear fit only for both axis endpoints.
+
+    Some legitimate charts label only the two linear-axis endpoints.  Two
+    interior OCR labels are still insufficient because arbitrary annotations
+    can mimic a two-point fit.  Require finite, distinct ticks that cover at
+    least 85% of the detected axis and sit near both physical bounds.
+    """
+    if len(ticks) != 2 or pixel_bounds is None or len(pixel_bounds) != 2:
+        return False
+    low, high = sorted(float(value) for value in pixel_bounds)
+    span = high - low
+    if not np.isfinite(span) or span <= 0:
+        return False
+    ordered = sorted(ticks, key=lambda tick: float(tick.pixel))
+    pixels = [float(tick.pixel) for tick in ordered]
+    values = [float(tick.value) for tick in ordered]
+    if not all(np.isfinite(item) for item in [*pixels, *values]):
+        return False
+    if abs(pixels[1] - pixels[0]) <= 0 or abs(values[1] - values[0]) <= 1e-12:
+        return False
+    coverage = abs(pixels[1] - pixels[0]) / span
+    margin = max(8.0, span * 0.08)
+    return bool(
+        coverage >= 0.85
+        and abs(pixels[0] - low) <= margin
+        and abs(pixels[1] - high) <= margin
+    )
+
+
+def _mapping_fit_error(mapping: AxisMapping, ticks: list[AxisTick]) -> float:
+    values = np.asarray([tick.value for tick in ticks], dtype=float)
+    pixels = np.asarray([tick.pixel for tick in ticks], dtype=float)
+    transformed = np.log10(values) if mapping.kind == "log10" else values
+    predicted = mapping.coefficients[0] * pixels + mapping.coefficients[1]
+    span = float(np.ptp(transformed))
+    if span <= 1e-12:
+        return float("inf")
+    return float(np.sqrt(np.mean((predicted - transformed) ** 2)) / span)
+
+
+def _fit_stable_axis_mapping(
+    ticks: list[AxisTick],
+    config,
+    *,
+    forced_mode: str | None = None,
+) -> AxisMapping:
+    """Fit with a scale prior that does not overfit near-constant values."""
+    tick_list = list(ticks)
+    minimum = int(getattr(config, "minimum_ticks", 2))
+    if len(tick_list) < minimum:
+        return AxisMapping("unavailable", (1.0, 0.0), tick_list, False)
+    pixels = np.asarray([tick.pixel for tick in tick_list], dtype=float)
+    values = np.asarray([tick.value for tick in tick_list], dtype=float)
+    if np.unique(pixels).size < 2:
+        return AxisMapping("unavailable", (1.0, 0.0), tick_list, False)
+
+    linear = np.polyfit(pixels, values, 1)
+    linear_mapping = AxisMapping(
+        kind="linear",
+        coefficients=(float(linear[0]), float(linear[1])),
+        ticks=tick_list,
+        calibrated=True,
+    )
+    positive = bool(np.all(values > 0))
+    value_ratio = float(np.max(values) / np.min(values)) if positive else 0.0
+    log_allowed = bool(getattr(config, "allow_log_scale", True)) and positive and value_ratio >= 10.0
+    if forced_mode == "linear" or not log_allowed:
+        return linear_mapping
+    log_values = np.log10(values)
+    log_fit = np.polyfit(pixels, log_values, 1)
+    log_mapping = AxisMapping(
+        kind="log10",
+        coefficients=(float(log_fit[0]), float(log_fit[1])),
+        ticks=tick_list,
+        calibrated=True,
+    )
+    if forced_mode == "log10":
+        return log_mapping
+    return (
+        log_mapping
+        if _mapping_fit_error(log_mapping, tick_list)
+        < 0.9 * _mapping_fit_error(linear_mapping, tick_list)
+        else linear_mapping
+    )
+
+
+def _apply_robust_mapping(
+    calibration,
+    config,
+    axis_bounds: dict[str, tuple[float, float]] | None = None,
+) -> CalibrationResult:
     mappings = {}
+    bounds = axis_bounds or {}
     diagnostics = {
         key: dict(value) if isinstance(value, dict) else value
         for key, value in calibration.diagnostics.items()
     }
     for axis in ("x", "y"):
         original = getattr(calibration, f"{axis}_mapping")
-        robust, filter_diagnostics = _robust_axis_mapping(original, config)
+        robust, filter_diagnostics = _robust_axis_mapping(
+            original,
+            config,
+            pixel_bounds=bounds.get(axis),
+        )
         mappings[axis] = robust
         axis_diagnostics = diagnostics.setdefault(axis, {})
         axis_diagnostics["robust_tick_filter"] = filter_diagnostics
@@ -204,6 +446,7 @@ def serialize_calibration(calibration: CalibrationResult) -> dict:
         "calibrated": calibration.calibrated,
         "diagnostics": calibration.diagnostics,
         "x": {
+            "calibrated": calibration.x_mapping.calibrated,
             "kind": calibration.x_mapping.kind,
             "coefficients": list(calibration.x_mapping.coefficients),
             "ticks": [
@@ -212,6 +455,7 @@ def serialize_calibration(calibration: CalibrationResult) -> dict:
             ] if calibration.x_mapping.kind in {"linear", "log10"} else [],
         },
         "y": {
+            "calibrated": calibration.y_mapping.calibrated,
             "kind": calibration.y_mapping.kind,
             "coefficients": list(calibration.y_mapping.coefficients),
             "ticks": [
@@ -253,7 +497,20 @@ def calibrate_axis_payload(
         ocr=ocr,
     )
     if not disable_robust_filter:
-        calibration = _apply_robust_mapping(calibration, config)
+        axis_bounds: dict[str, tuple[float, float]] = {}
+        x_axis = axes_payload.get("x_axis")
+        y_axis = axes_payload.get("y_axis")
+        if isinstance(x_axis, list) and len(x_axis) >= 4:
+            axis_bounds["x"] = (
+                min(float(x_axis[0]), float(x_axis[2])),
+                max(float(x_axis[0]), float(x_axis[2])),
+            )
+        if isinstance(y_axis, list) and len(y_axis) >= 4:
+            axis_bounds["y"] = (
+                min(float(y_axis[1]), float(y_axis[3])),
+                max(float(y_axis[1]), float(y_axis[3])),
+            )
+        calibration = _apply_robust_mapping(calibration, config, axis_bounds)
     return serialize_calibration(calibration)
 
 

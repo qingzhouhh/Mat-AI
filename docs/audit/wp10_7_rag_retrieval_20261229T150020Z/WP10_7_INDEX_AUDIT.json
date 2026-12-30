@@ -1,0 +1,137 @@
+{
+  "bm25": {
+    "chunk_count": 14877,
+    "chunk_length": {
+      "max": 2398,
+      "median": 1200.0,
+      "min": 22,
+      "p95": 1200.0
+    },
+    "duplicate_chunk_id_count": 0,
+    "metadata_coverage": {
+      "abstract": 3039,
+      "authors": 278,
+      "doi": 7523,
+      "journal": 663,
+      "keywords": 3418,
+      "page": 0,
+      "section": 0,
+      "source_document": 8689,
+      "title": 14877,
+      "year": 7760
+    },
+    "unique_chunk_id_count": 14877,
+    "unique_evidence_group_count": 14760,
+    "unique_source_count": 259,
+    "unique_title_count": 258
+  },
+  "comparison": {
+    "bm25_minus_dense_count": 5,
+    "chunk_id_sets_equal": false,
+    "extra_dense_chunk_ids": [],
+    "extra_dense_count": 0,
+    "id_set_complete": false,
+    "index_consistency_verified": false,
+    "missing_dense_chunk_ids": [
+      14872,
+      14873,
+      14874,
+      14875,
+      14876
+    ],
+    "missing_dense_count": 5
+  },
+  "dense": {
+    "chunk_count": 14872,
+    "dimension": 1024,
+    "duplicate_chunk_id_count": 0,
+    "metadata_keys": [
+      "chunk_ids",
+      "count",
+      "dimension",
+      "max_chars",
+      "metric",
+      "model",
+      "sources"
+    ],
+    "metadata_model_digest_present": false,
+    "metadata_model_matches_configured_model": true,
+    "metric": "cosine",
+    "unique_chunk_id_count": 14872
+  },
+  "duplicates": {
+    "cross_source_duplicate_group_count": 97,
+    "examples": [
+      {
+        "chunk_ids": [
+          14558,
+          14617
+        ],
+        "evidence_group_id": "ev_12de08d45e776f7e",
+        "row_count": 2,
+        "source_count": 1,
+        "source_labels": [
+          "science-materials-corpus.md",
+          "science-materials-corpus.md"
+        ]
+      },
+      {
+        "chunk_ids": [
+          14569,
+          14636
+        ],
+        "evidence_group_id": "ev_b8b2d64d2f054a38",
+        "row_count": 2,
+        "source_count": 1,
+        "source_labels": [
+          "science-materials-corpus.md",
+          "science-materials-corpus.md"
+        ]
+      },
+      {
+        "chunk_ids": [
+          14582,
+          14644
+        ],
+        "evidence_group_id": "ev_a45f96ee3eba258b",
+        "row_count": 2,
+        "source_count": 1,
+        "source_labels": [
+          "science-materials-corpus.md",
+          "science-materials-corpus.md"
+        ]
+      },
+      {
+        "chunk_ids": [
+          14583,
+          14647
+        ],
+        "evidence_group_id": "ev_1b9b7b5b517b4b7a",
+        "row_count": 2,
+        "source_count": 1,
+        "source_labels": [
+          "science-materials-corpus.md",
+          "science-materials-corpus.md"
+        ]
+      },
+      {
+        "chunk_ids": [
+          14601,
+          14667
+        ],
+        "evidence_group_id": "ev_c96c904b679ca73b",
+        "row_count": 2,
+        "source_count": 1,
+        "source_labels": [
+          "science-materials-corpus.md",
+          "science-materials-corpus.md"
+        ]
+      }
+    ],
+    "extra_duplicate_rows": 117,
+    "normalized_text_duplicate_group_count": 117,
+    "rows_in_duplicate_groups": 234,
+    "same_source_duplicate_group_count": 20
+  },
+  "schema_version": "mat-ai/wp10.7-index-audit/v1"
+}

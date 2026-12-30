@@ -626,6 +626,44 @@ def _append_training_manifest(
     return manifest
 
 
+def list_review_revisions_readonly(
+    review_id: str,
+    *,
+    root: str | Path | None = None,
+) -> dict[str, Any]:
+    """Read immutable revision manifests without creating or repairing files."""
+    normalized = str(review_id or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{3,80}", normalized):
+        raise ReviewRevisionError("invalid_review_id", "review_id is invalid")
+    project_root = Path(root or ROOT).resolve()
+    revision_root = (
+        project_root / "data" / "reviews" / "corrected" / normalized
+    )
+    if not revision_root.is_dir():
+        return {"items": [], "corrupt": 0}
+
+    items: list[dict[str, Any]] = []
+    corrupt = 0
+    for manifest_path in sorted(revision_root.glob("*/revision.json")):
+        try:
+            payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            corrupt += 1
+            continue
+        if not isinstance(payload, dict):
+            corrupt += 1
+            continue
+        items.append(payload)
+    items.sort(
+        key=lambda item: (
+            str(item.get("created_at") or ""),
+            str(item.get("revision_id") or ""),
+        ),
+        reverse=True,
+    )
+    return {"items": items, "corrupt": corrupt}
+
+
 def materialize_review_corrections(
     review: dict[str, Any],
     corrections: dict[str, Any],

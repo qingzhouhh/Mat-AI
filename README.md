@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6f42c1.svg)](deploy/mcp_registry.json)
 [![Servers](https://img.shields.io/badge/MCP%20servers-7-047857.svg)](deploy/mcp_registry.json)
-[![Tools](https://img.shields.io/badge/tools-41-c2410c.svg)](docs/AGENT_TOOL_REGISTRY.md)
+[![Tools](https://img.shields.io/badge/tools-44-c2410c.svg)](docs/AGENT_TOOL_REGISTRY.md)
 
 Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供 Studio 网页、命令行、REST/SSE API 和 Codex/MCP 接入。
 
@@ -24,7 +24,8 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供 Studio �
 | --- | --- | --- |
 | 图谱与曲线 | 图谱图片或已校准曲线 → 曲线轨迹、候选峰、坐标空间、质量分与限制 | `extract_curves`、`analyze_curve_file` |
 | 论文与文献 | PDF 或问题 → 论文概览、Figure/panel、曲线、可定位证据 | `process_paper`、`search_literature` |
-| Materials Project | 化学式、`mp-id` 或筛选条件 → 条目、筛选结果、性质矩阵与来源 | `discover_materials`、`compare_materials` |
+| 在线 Materials Project | 化学式、`mp-id` 或筛选条件 → 条目、筛选结果、性质矩阵与来源 | `discover_materials`、`compare_materials` |
+| 本地材料数据 | 隔离审计的 MP、JARVIS 或 Starrydata2 数据 → 性质、结构、实验曲线、单位与版本 | `query_materials_data`、`query_jarvis_material`、`query_starrydata2_curves` |
 | 结构与 XRD | 化学式、已验证 CIF 或实测峰位 → 组成、理想 XRD、候选物相匹配 | `parse_composition`、`predict_xrd_peaks`、`match_xrd_phases` |
 | 批处理与交付 | 多文件或 ZIP → 逐项状态、manifest、汇总包 | `agent.batch`、`paper.batch` |
 | 实验记录与复核 | 实验记录或分析产物 → Trace、ELN、审批与查询 | `record_experiment`、`record_approval` |
@@ -33,7 +34,11 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供 Studio �
 >
 > **不适合做**：没有原始数据的 Rietveld 精修、只凭一张渲染图唯一鉴定物相，或凭空生成合成配方。
 
-当前工具层提供 **7 个 MCP Server、41 个工具**。Skill 决定任务分类和工具顺序；MCP Server 是独立进程，负责对外提供工具。详见 [SKILLS.md](SKILLS.md) 和 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
+当前工具层提供 **7 个 MCP Server、44 个工具**。任务策略与领域规则决定任务分类、工具顺序和证据边界；[`SKILLS.md`](SKILLS.md) 是这些规则的人类可读说明，不是独立的运行时引擎。MCP Server 是独立进程，负责对外提供工具。本地材料数据默认按共享 Registry 做 `production` fail-closed；只有服务端显式开启 `local_audit` 时才允许隔离审计查询，输出会保留非生产告警。详见 [`SKILLS.md`](SKILLS.md) 和 [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md)。
+
+当前发布评估结论为 `demo_ready_with_restrictions`：核心平台和四类演示可在明确边界内本地使用，但正式发布仍为 `release_ready=false`。结论、阻断项和复现入口见 [WP7 最终报告](docs/release/stage20/wp7/WP7_FINAL_RELEASE_READINESS_REPORT.md)、[当前未关闭问题](docs/CURRENT_OPEN_ISSUES.md)、[已知限制](docs/KNOWN_LIMITATIONS.md) 和 [发布流程](docs/RELEASE_PROCESS.md)。
+
+Agent Memory 已提供隔离 SQLite/FTS5 初版、默认关闭的 Worker 集成，以及受现有鉴权保护、按当前用户隔离的 opt-in REST 管理入口（状态查询、候选提交、Memory 侧审核队列、审核决策和只读召回预览）：支持来源约束、候选准入、user/project/session 隔离、冲突保留、显式替代、修订、撤销和有界 Context Pack。显式启用隔离数据库后，Worker 可在 Agent 运行前装载标记为 `context_only` 的上下文；它不会把 Memory 放入工具 Evidence，也不会自动接受候选。目前仍缺 Studio Memory 页面、Memory MCP 管理端点、完整 CRUD/历史接口、自动候选提取和统一 Review Store 映射，不能当作已上线的生产长期记忆。边界、配置与演示见 [Agent Memory 架构与 Opt-in 集成初版](docs/AGENT_MEMORY_ARCHITECTURE.md)。
 
 ## 交互示例
 
@@ -171,7 +176,7 @@ Mat-AI 是面向材料科研的多模态分析 Agent 工作台，提供 Studio �
 ```text
 网页 / REST / SSE
   -> FastAPI -> SQLite Job -> Worker -> Agent Core -> Tool Registry
-  -> 7 个 MCP Server / 41 个工具 -> 模型、科学计算库、OCR/Plottracer 与数据源
+  -> 7 个 MCP Server / 44 个工具 -> 模型、科学计算库、OCR/Plottracer 与数据源
   -> Trace / Review / JSON、CSV、XLSX、PNG 等 Artifact
 
 CLI / Python
@@ -370,6 +375,8 @@ http://127.0.0.1:8090/docs        OpenAPI
 ./scripts/local_stack.sh diagnose --json
 "$MATERIAL_AGENT_PYTHON" scripts/check_mcp_stack.py --host 127.0.0.1
 "$MATERIAL_AGENT_PYTHON" scripts/self_test.py
+"$MATERIAL_AGENT_PYTHON" scripts/run_stage7_acceptance.py \
+  --no-hardware-probes --output data/reports/stage7_acceptance.json
 ```
 
 完整环境可继续执行：
@@ -379,7 +386,9 @@ http://127.0.0.1:8090/docs        OpenAPI
 "$MATERIAL_AGENT_PYTHON" scripts/self_test.py --require-models
 ```
 
-预期工具层为 7 个 MCP Server、41 个工具；缺少模型或隔离环境时，检查脚本会明确报告对应能力未就绪。
+预期工具层为 7 个 MCP Server、44 个工具；缺少模型或隔离环境时，检查脚本会明确报告对应能力未就绪。
+
+阶段七报告会把已实测、仅契约验证、仍需真实数据/模型和失败项分开列出。发布时使用 `scripts/build_release_manifest.py`、`scripts/verify_release_manifest.py` 和 `scripts/plan_rollback_release.py`，具体步骤见 [阶段七：端到端验收与发布](docs/STAGE7_END_TO_END_RELEASE_CN.md)。
 
 ## 接入 Codex / MCP Harness
 
@@ -449,7 +458,7 @@ SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端�
 
 ```bash
 "$MATERIAL_AGENT_PYTHON" -m pip install -r deploy/requirements-dev.txt
-"$MATERIAL_AGENT_PYTHON" -m compileall -q agent mcp_servers matcurvs_patch scripts
+"$MATERIAL_AGENT_PYTHON" -m compileall -q agent mcp_servers matcurvs_patch materials_data_service scripts
 "$MATERIAL_AGENT_PYTHON" -m pytest -q agent/tests
 "$MATERIAL_AGENT_PYTHON" scripts/self_test.py
 "$MATERIAL_AGENT_PYTHON" scripts/release_security_check.py
@@ -464,10 +473,12 @@ SSE 用于网页读取任务事件；MCP Streamable HTTP 用于模型客户端�
 | 使用目的 | 推荐文档 |
 | --- | --- |
 | 第一次部署、启动、验收和接入 Codex | [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md) |
+| 从 Studio 或命令行演示完整能力 | [Studio 与命令行演示手册](docs/STUDIO_AND_CLI_DEMO_GUIDE.md) |
 | 理解调用路径、模块职责和数据流 | [系统架构](docs/ARCHITECTURE.md) |
+| 了解 Agent Memory 初版、opt-in Worker 集成、边界与剩余缺口 | [Agent Memory 架构与 Opt-in 集成初版](docs/AGENT_MEMORY_ARCHITECTURE.md) |
 | 下载、放置和校验模型 | [模型说明](docs/MODEL_ASSETS_CN.md) |
 | 核对降级、重试与通讯方式 | [降级、重试与通讯策略](docs/RELIABILITY_RETRY_AND_TRANSPORT_CN.md) |
-| 查看 7 个 MCP Server 与 41 个工具 | [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md) |
+| 查看 7 个 MCP Server 与 44 个工具 | [Agent 工具注册表](docs/AGENT_TOOL_REGISTRY.md) |
 | 理解图谱计算字段与结果限制 | [图谱与曲线的计算规则](docs/MATERIALS_ANALYSIS_CONTRACT.md)、[不同图型的输出](docs/CHART_FAMILY_DATA_OUTPUTS.md) |
 | 了解 MatCurvs 适配、训练和收益 | [MatCurvs 模块说明](matcurvs_patch/README.md)、[生产适配、优化与评测](matcurvs_patch/docs/PATCH_AND_OPTIMIZATION_CN.md) |
 | 查看示例、脚本和任务映射 | [样例说明](examples/sample_data/README.md)、[脚本说明](scripts/README.md)、[SKILLS.md](SKILLS.md) |

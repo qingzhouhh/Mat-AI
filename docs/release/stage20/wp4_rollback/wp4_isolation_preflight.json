@@ -1,0 +1,113 @@
+{
+  "blockers": [
+    "candidate_workspace_dirty",
+    "formal_release_manifest_missing",
+    "previous_stable_release_missing",
+    "formal_release_manifest_invalid",
+    "previous_stable_release_invalid",
+    "v2_workspace_missing",
+    "v1_workspace_missing"
+  ],
+  "candidate": {
+    "candidate_digest": "3d75c9b14d55b8c248623648965b6094f6c8640cf93c7ebbe4cc76a92224aa14",
+    "candidate_id": "rc-20261228T083429Z-f2dc0b77d924",
+    "git_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "working_tree_clean": false
+  },
+  "current_release": {
+    "configuration_sha256": null,
+    "data_manifest_sha256_count": 0,
+    "exists": false,
+    "git_commit": null,
+    "loaded": false,
+    "manifest_digest": null,
+    "model_sha256_count": 0,
+    "path": "data/release_manifest.json",
+    "release_id": null,
+    "valid": false
+  },
+  "generated_at": "2026-12-28T09:44:44+00:00",
+  "git": {
+    "available": true,
+    "branch": "main",
+    "head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "status_entry_count": 362,
+    "working_tree_clean": false
+  },
+  "infrastructure_ready": true,
+  "isolation": {
+    "disjoint_from_project": true,
+    "exists": true,
+    "port_plan_ok": true,
+    "ports": {
+      "agent_api": 18090,
+      "llama_server": 18080,
+      "matcurvs": 18108,
+      "materials-calc": 18106,
+      "materials-document": 18107,
+      "materials-eln": 18109,
+      "materials-literature": 18103,
+      "materials-property": 18104,
+      "materials-structure": 18105,
+      "public_api": 18091
+    },
+    "provided": true,
+    "required_paths": [
+      "runtime",
+      "pids",
+      "logs",
+      "sockets",
+      "data",
+      "config"
+    ],
+    "root_sha256": "203cba76043f36ab581e66aa8f9b979e6cf0a47fb4ac84daa5607857d86f9d37"
+  },
+  "local_stack": {
+    "agent_port_override": true,
+    "fixed_ports": [],
+    "fixed_runtime_paths": [],
+    "mcp_port_override": true,
+    "path": "scripts/local_stack.sh",
+    "present": true,
+    "root_override": true,
+    "runtime_override": true,
+    "supports_builtin_isolation": true
+  },
+  "ok": true,
+  "previous_stable_release": {
+    "configuration_sha256": null,
+    "data_manifest_sha256_count": 0,
+    "exists": false,
+    "git_commit": null,
+    "loaded": false,
+    "manifest_digest": null,
+    "model_sha256_count": 0,
+    "path": null,
+    "release_id": null,
+    "valid": false
+  },
+  "production_state_modified": false,
+  "rollback_prerequisites_met": false,
+  "schema_version": "mat-ai/stage20-wp4-isolation-preflight/v1",
+  "status": "isolation_prepared_with_version_blockers",
+  "workspaces": {
+    "v1": {
+      "asset_check": null,
+      "commit_check": null,
+      "disjoint_from_project": false,
+      "exists": false,
+      "label": "v1",
+      "provided": false,
+      "verified": false
+    },
+    "v2": {
+      "asset_check": null,
+      "commit_check": null,
+      "disjoint_from_project": false,
+      "exists": false,
+      "label": "v2",
+      "provided": false,
+      "verified": false
+    }
+  }
+}

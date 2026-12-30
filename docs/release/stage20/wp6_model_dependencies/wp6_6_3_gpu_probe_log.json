@@ -1,0 +1,504 @@
+{
+  "generated_at": "2026-12-29T05:40:01+00:00",
+  "gpu_snapshot": {
+    "axis_yolo_repeated_probe": {
+      "device": "cuda",
+      "duration_seconds": 5.235,
+      "durations_seconds": [
+        2.241431,
+        0.012829,
+        0.012162,
+        0.01262
+      ],
+      "inference_executed": true,
+      "inference_runs": 4,
+      "loaded": true,
+      "memory_allocated_bytes": [
+        266304000,
+        266304000,
+        266304000,
+        266304000
+      ],
+      "ok": true,
+      "operation": "yolo",
+      "output_batches": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:matcurvs-axis-yolo:cfec499d888f",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "captured_at": "2026-12-29T05:40:01+00:00",
+    "memory": {
+      "axis_yolo_growth_tolerance_mib": 16.0,
+      "axis_yolo_post_warmup_growth_mib": 0.0,
+      "system_free_memory_delta_mib": 0.0,
+      "system_free_memory_tolerance_mib": 512.0
+    },
+    "nvidia_smi_after": {
+      "available": true,
+      "devices": [
+        {
+          "driver_version": "595.71.05",
+          "memory_free_mib": 14359.0,
+          "memory_total_mib": 24576.0,
+          "memory_used_mib": 9768.0,
+          "name": "NVIDIA GeForce RTX 3090",
+          "utilization_gpu_percent": 0.0
+        }
+      ],
+      "processes": [
+        {
+          "pid": 315946,
+          "process_name": "<external_path>",
+          "used_memory_mib": 6234.0
+        },
+        {
+          "pid": 316347,
+          "process_name": "<external_path>",
+          "used_memory_mib": 3034.0
+        },
+        {
+          "pid": 318080,
+          "process_name": "<external_path>",
+          "used_memory_mib": 480.0
+        }
+      ],
+      "query_error": null,
+      "query_returncode": 0
+    },
+    "nvidia_smi_before": {
+      "available": true,
+      "devices": [
+        {
+          "driver_version": "595.71.05",
+          "memory_free_mib": 14359.0,
+          "memory_total_mib": 24576.0,
+          "memory_used_mib": 9768.0,
+          "name": "NVIDIA GeForce RTX 3090",
+          "utilization_gpu_percent": 0.0
+        }
+      ],
+      "processes": [
+        {
+          "pid": 315946,
+          "process_name": "<external_path>",
+          "used_memory_mib": 6234.0
+        },
+        {
+          "pid": 316347,
+          "process_name": "<external_path>",
+          "used_memory_mib": 3034.0
+        },
+        {
+          "pid": 318080,
+          "process_name": "<external_path>",
+          "used_memory_mib": 480.0
+        }
+      ],
+      "query_error": null,
+      "query_returncode": 0
+    },
+    "python_interpreter": "<external_runtime_path>",
+    "torch_probe": {
+      "cuda_available": true,
+      "device_count": 1,
+      "devices": [
+        {
+          "compute_major": 8,
+          "compute_minor": 6,
+          "free_bytes": 14781841408,
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3090",
+          "total_bytes": 25298141184
+        }
+      ],
+      "errors": [],
+      "ok": true,
+      "python_version": "3.12.4",
+      "tensor": {
+        "cpu_gpu_max_abs_error": 0.0,
+        "cpu_shape": [
+          64,
+          64
+        ],
+        "finite": true,
+        "gpu_shape": [
+          64,
+          64
+        ],
+        "repeat_iterations": 5,
+        "repeat_max_abs_error": 0.0,
+        "repeat_seconds": 0.000839,
+        "repeat_unique_output_digests": 1,
+        "roundtrip_max_abs_error": 0.0,
+        "small_allocation_ok": true,
+        "synchronized": true
+      },
+      "torch_cuda_version": "12.4",
+      "torch_version": "2.5.1+cu124"
+    }
+  },
+  "model_probes": {
+    "band-gap-rf-metadata": {
+      "inference_executed": false,
+      "loaded": true,
+      "metadata_parse_ok": true,
+      "ok": true,
+      "operation": "metadata_inspection",
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:band-gap-rf-metadata:fe6f824454d8",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "band-gap-rf-model": {
+      "duration_seconds": 3.041,
+      "finite": true,
+      "inference_executed": true,
+      "loaded": true,
+      "meta_present": true,
+      "model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "ok": true,
+      "operation": "bandgap",
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "status": "verified",
+      "trace_id": "wp663:band-gap-rf-model:f00bc69ca7f2",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "unit": "eV",
+      "value": 2.335,
+      "weight_present": true
+    },
+    "chat-qwen3-14b-q4-k-m": {
+      "duration_seconds": 0.548,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "inference_executed": true,
+      "loaded": true,
+      "model": "Qwen3-14B-Q4_K_M.gguf",
+      "ok": true,
+      "operation": "chat_completion",
+      "output_ok": true,
+      "output_preview": "OK",
+      "output_sha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:chat-qwen3-14b-q4-k-m:500a8806e85e",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "component:mlip": {
+      "availability": {
+        "generated_at": "2026-12-29T05:39:59.329655+00:00",
+        "message": "未发现真实 MLIP 权重。接口仅提供服务契约与物理检查清单，不会生成能量、力或应力。",
+        "model_files": [],
+        "ok": false,
+        "physics_boundary": {
+          "energy_force_relation": "F_i = -dE/dr_i",
+          "result_is_experimental_measurement": false,
+          "stress_units": "GPa"
+        },
+        "required_checks": [
+          "finite_energy_forces_stress",
+          "force_shape_equals_atoms_by_3",
+          "stress_shape_equals_3_by_3",
+          "periodic_cell_consistency",
+          "energy_force_sign_and_units",
+          "domain_coverage_for_all_species",
+          "out_of_domain_detection"
+        ],
+        "required_outputs": {
+          "energy": {
+            "shape": "scalar",
+            "unit": "eV"
+          },
+          "forces": {
+            "shape": "n_atoms x 3",
+            "unit": "eV/A"
+          },
+          "stress": {
+            "shape": "3 x 3",
+            "unit": "GPa"
+          }
+        },
+        "schema_version": "mat-ai/mlip-service-result/v1",
+        "service": "mlip",
+        "status": "requires_live_model"
+      },
+      "duration_seconds": 0.056,
+      "inference_executed": false,
+      "loaded": false,
+      "ok": true,
+      "operation": "mlip",
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:component:mlip",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only"
+    },
+    "component:paddleocr": {
+      "backend": "PaddleOCR/PP-OCRv5",
+      "duration_seconds": 0.269,
+      "inference_executed": true,
+      "input_image_sha256": "688f99871c0261236e1022acc823bb34a4a51276476c71455f4b24acfc4618a5",
+      "loaded": true,
+      "ok": true,
+      "operation": "paddleocr_ocr",
+      "output_ok": true,
+      "output_sha256": "233f73d0c50aa3c4c52b29a8b7aa0181bcf1efff4fedb518c9789d17da83bbf0",
+      "scientific_accuracy_independently_verified": false,
+      "scores": [
+        0.9640570878982544
+      ],
+      "texts": [
+        "0 10 20 30 40"
+      ],
+      "trace_id": "wp663:component:paddleocr",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only"
+    },
+    "component:plottracer": {
+      "csv_rows_including_header": 376,
+      "csv_sha256": "964b8d1831747b69ce11a4fd98b566b9d4b9e2a04fbe7a29e426438b0ecbf576",
+      "duration_seconds": 0.554,
+      "inference_executed": true,
+      "input_image_sha256": "c12da383e03c255c07d1d9b5f1a32b211799996804667ca590f9904127e04a58",
+      "loaded": true,
+      "metadata_keys": [
+        "argv",
+        "created_utc",
+        "inputs",
+        "plottracer",
+        "reproduce",
+        "versions"
+      ],
+      "ok": true,
+      "operation": "plottracer_trace",
+      "output_ok": true,
+      "returncode": 0,
+      "scientific_accuracy_independently_verified": false,
+      "stderr_preview": "plottracer: reference line at y = 4.59375 (-c 000000)\nplottracer: colours: -c d21e1e\n",
+      "trace_id": "wp663:component:plottracer",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only"
+    },
+    "curve-connection-scorer-v1": {
+      "duration_seconds": 0.809,
+      "feature_count": 8,
+      "finite": true,
+      "inference_executed": true,
+      "loaded": true,
+      "ok": true,
+      "operation": "connection_scorer",
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "score": 0.9613538810883717,
+      "trace_id": "wp663:curve-connection-scorer-v1:10b466793fab",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "evidence-fusion-ranker-v3": {
+      "duration_seconds": 0.373,
+      "feature_count": 35,
+      "finite": true,
+      "inference_executed": true,
+      "loaded": true,
+      "ok": true,
+      "operation": "evidence_ranker",
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "score": 0.0,
+      "trace_id": "wp663:evidence-fusion-ranker-v3:d0e8a70483e4",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "matcurvs-axis-yolo": {
+      "device": "cuda",
+      "duration_seconds": 5.235,
+      "durations_seconds": [
+        2.241431,
+        0.012829,
+        0.012162,
+        0.01262
+      ],
+      "inference_executed": true,
+      "inference_runs": 4,
+      "loaded": true,
+      "memory_allocated_bytes": [
+        266304000,
+        266304000,
+        266304000,
+        266304000
+      ],
+      "ok": true,
+      "operation": "yolo",
+      "output_batches": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:matcurvs-axis-yolo:cfec499d888f",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "matcurvs-legend-yolo": {
+      "device": "cpu",
+      "duration_seconds": 4.137,
+      "durations_seconds": [
+        1.602766
+      ],
+      "inference_executed": true,
+      "inference_runs": 1,
+      "loaded": true,
+      "memory_allocated_bytes": [],
+      "ok": true,
+      "operation": "yolo",
+      "output_batches": [
+        1
+      ],
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:matcurvs-legend-yolo:9e1bbdfcabef",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "project-foreground-hybrid": {
+      "config": {
+        "dec_layers": 3,
+        "encoder": "mit_b3",
+        "hidden_dim": 256,
+        "n_queries": 12
+      },
+      "device": "cpu",
+      "duration_seconds": 11.925,
+      "finite": true,
+      "foreground_pixels": 4096,
+      "inference_executed": true,
+      "loaded": true,
+      "ok": true,
+      "operation": "foreground",
+      "output_ok": true,
+      "output_shape": [
+        64,
+        64
+      ],
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:project-foreground-hybrid:747ce0d45602",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "project-instance-router": {
+      "device": "cpu",
+      "duration_seconds": 11.952,
+      "embedding_shape": [
+        1,
+        16,
+        32,
+        32
+      ],
+      "finite": true,
+      "inference_executed": true,
+      "loaded": true,
+      "mask_logits_shape": [
+        1,
+        12,
+        32,
+        32
+      ],
+      "ok": true,
+      "operation": "instance_router",
+      "output_keys": [
+        "aux_logits",
+        "centerline_features",
+        "centerline_logits",
+        "embeddings",
+        "mask_features",
+        "mask_logits",
+        "objectness_logits"
+      ],
+      "output_ok": true,
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:project-instance-router:0bef8266b1f4",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "rag-bge-reranker-v2-m3": {
+      "inference_executed": false,
+      "loaded": false,
+      "ok": false,
+      "operation": "presence_check",
+      "output_ok": false,
+      "scientific_accuracy_independently_verified": false,
+      "status": "optional_missing",
+      "trace_id": "wp663:rag-bge-reranker-v2-m3:missing",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": false
+    },
+    "rag-qwen3-embedding-0-6b": {
+      "inference_executed": false,
+      "loaded": false,
+      "ok": false,
+      "operation": "presence_check",
+      "output_ok": false,
+      "scientific_accuracy_independently_verified": false,
+      "status": "optional_missing",
+      "trace_id": "wp663:rag-qwen3-embedding-0-6b:missing",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": false
+    },
+    "vision-qwen2-5-vl-7b": {
+      "device": "cpu",
+      "generated_tokens": 1,
+      "inference_executed": true,
+      "inference_ok": true,
+      "inference_seconds": 5.708,
+      "input_tokens": 36,
+      "load_seconds": 18.24,
+      "loaded": true,
+      "model_class": "Qwen2_5_VLForConditionalGeneration",
+      "ok": true,
+      "operation": "vision_cpu_inference",
+      "output_ok": true,
+      "output_tensor_shape": [
+        1,
+        37
+      ],
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:vision-qwen2-5-vl-7b:e4849f88043a",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    },
+    "vision-qwen3-vl-4b": {
+      "device": "cpu",
+      "generated_tokens": 1,
+      "inference_executed": true,
+      "inference_ok": true,
+      "inference_seconds": 3.176,
+      "input_tokens": 85,
+      "load_seconds": 9.955,
+      "loaded": true,
+      "model_class": "Qwen3VLForConditionalGeneration",
+      "ok": true,
+      "operation": "vision_cpu_inference",
+      "output_ok": true,
+      "output_tensor_shape": [
+        1,
+        86
+      ],
+      "scientific_accuracy_independently_verified": false,
+      "trace_id": "wp663:vision-qwen3-vl-4b:0af633891c04",
+      "trace_persistence": "wp6_6_3_gpu_probe_log_json_only",
+      "weight_present": true
+    }
+  },
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.3-gpu-probe-log/v1",
+  "scope": "bounded_read_only_inference_no_training_no_download",
+  "started_at": "2026-12-29T05:38:04+00:00",
+  "trace_note": "Trace IDs are deterministic audit correlation tokens stored in this evidence file; no production Trace database was modified."
+}

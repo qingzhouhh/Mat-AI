@@ -1,0 +1,152 @@
+{
+  "aggregation_rules": {
+    "do_not_mix_oracle_k_and_auto_k": true,
+    "do_not_mix_pixel_and_physical_coordinates": true,
+    "do_not_mix_split_roles": true,
+    "do_not_report_model_self_confidence_as_accuracy": true,
+    "missing_data_is_null_not_zero": true,
+    "report_macro_and_micro_where_defined": true
+  },
+  "contract_version": "1.0.0",
+  "end_to_end_scientific_validity": {
+    "all_conditions_required": true,
+    "curve_required_conditions": [
+      "instance_extracted_correctly",
+      "identity_unambiguous",
+      "curve_count_and_relationships_correct",
+      "legend_supported_or_explicit_abstain",
+      "axis_calibration_valid",
+      "numeric_error_within_approved_tolerance",
+      "result_traceable"
+    ],
+    "denominator": "all_eligible_curves_in_the_frozen_gold_set",
+    "missing_required_condition": "counts_as_not_scientifically_valid",
+    "no_gold_dataset_result": null
+  },
+  "matcurvs": {
+    "axis_calibration": {
+      "coordinate_rule": "report_pixel_and_physical_units_separately",
+      "failed_calibration_rule": "keep_failed_rows_in_success_rate_denominator_and_exclude_from_error_metrics_with_explicit_count",
+      "metrics": [
+        "axis_detection_f1",
+        "tick_f1",
+        "calibration_success_rate",
+        "coordinate_mae",
+        "coordinate_rmse"
+      ]
+    },
+    "curve_count": {
+      "abstention_rule": "report_abstention_rate_separately_and_do_not_count_abstain_as_correct",
+      "metrics": [
+        "exact_k_rate",
+        "mean_abs_error",
+        "overcount_rate",
+        "undercount_rate"
+      ],
+      "secondary_reports": [
+        "within_1_rate",
+        "abstention_rate",
+        "coverage_rate"
+      ]
+    },
+    "curve_instance": {
+      "false_merge_rule": "one_predicted_instance_overlaps_multiple_ground_truth_instances",
+      "false_split_rule": "multiple_predicted_instances_partition_one_ground_truth_instance",
+      "match_rule": "hungarian_matching_on_pixel_iou_then_failure_taxonomy",
+      "metrics": [
+        "instance_precision",
+        "instance_recall",
+        "instance_f1",
+        "matched_iou",
+        "false_merge_rate",
+        "false_split_rate"
+      ]
+    },
+    "curve_tracking": {
+      "continuity_definition": "fraction_of_ground_truth_curve_length_recovered_without_unapproved_breaks",
+      "match_rule": "hungarian_matching_on_rasterized_curve_iou",
+      "metrics": [
+        "lr_at_0_5",
+        "mean_matched_iou",
+        "continuity",
+        "break_rate"
+      ]
+    },
+    "legend_binding": {
+      "accuracy_denominator": "records_with_explicit_human_ground_truth_binding",
+      "metrics": [
+        "binding_accuracy",
+        "unsupported_binding_rate",
+        "abstention_rate",
+        "human_review_rate"
+      ],
+      "unsupported_rule": "reported_binding_without_sufficient_visual_or_textual_evidence"
+    },
+    "numeric_recovery": {
+      "alignment_rule": "interpolate_only_by_predeclared_curve_parameter_and_record_missing_points",
+      "metrics": [
+        "pointwise_mae",
+        "normalized_coordinate_error",
+        "p95_error",
+        "missing_point_rate"
+      ],
+      "unit_rule": "never_compare_values_with_different_or_undocumented_units"
+    },
+    "panel_detection": {
+      "iou_aggregation": "mean_iou_over_matched_true_positives",
+      "match_rule": "hungarian_matching_on_box_iou_at_approved_threshold",
+      "metrics": [
+        "precision",
+        "recall",
+        "f1",
+        "iou"
+      ],
+      "secondary_reports": [
+        "macro_precision",
+        "macro_recall",
+        "macro_f1",
+        "mean_matched_iou",
+        "per_chart_type"
+      ]
+    }
+  },
+  "other_material_tools": {
+    "eis_gcd": [
+      "feature_point_error",
+      "metric_relative_error",
+      "unit_and_boundary_accuracy",
+      "human_reference_agreement"
+    ],
+    "literature_rag": [
+      "evidence_recall",
+      "retrieval_precision",
+      "citation_accuracy",
+      "unsupported_claim_rate",
+      "contradiction_detection"
+    ],
+    "llm_vlm_extraction": [
+      "entity_accuracy",
+      "experimental_condition_accuracy",
+      "numeric_unit_accuracy",
+      "factual_answer_accuracy",
+      "citation_accuracy",
+      "uncertainty_expression_quality",
+      "abstention_accuracy"
+    ],
+    "materials_property": [
+      "numerical_error",
+      "unit_accuracy",
+      "source_consistency",
+      "method_consistency",
+      "out_of_domain_detection"
+    ],
+    "structure": [
+      "formula_parse_accuracy",
+      "crystal_parse_success_rate",
+      "composition_constraint_accuracy",
+      "lattice_coordinate_consistency"
+    ]
+  },
+  "schema_version": "mat-ai/wp9-metrics-contract/v1",
+  "threshold_status": "proposed_pending_g7"
+}

@@ -9,8 +9,10 @@ import hashlib
 import inspect
 import json
 import time
+import types
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Callable, Literal
+from typing import Any, Callable, Literal, Union, get_args, get_origin
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -29,6 +31,7 @@ OutcomeClass = Literal[
     "validation_failure",
     "internal_failure",
 ]
+RiskLevel = Literal["low", "medium", "high", "critical"]
 
 
 class ToolErrorInfo(BaseModel):
@@ -59,6 +62,7 @@ class ToolResultEnvelope(BaseModel):
 
     schema_version: Literal["1.0"] = "1.0"
     tool: str
+    trace_id: str | None = None
     status: ToolStatus = "ok"
     outcome_class: OutcomeClass = "success"
     result: dict[str, Any] = Field(default_factory=dict)
@@ -70,6 +74,32 @@ class ToolResultEnvelope(BaseModel):
     fallback: ToolFallbackInfo | None = None
     attempts: int = Field(default=0, ge=0)
     duration_ms: float = Field(default=0.0, ge=0.0)
+
+
+class ToolRegistryContract(BaseModel):
+    """Complete registry metadata required before a plan step may execute."""
+
+    model_config = ConfigDict(extra="allow")
+
+    schema_version: Literal["1.0"] = "1.0"
+    tool_name: str
+    version: str = "1.0"
+    category: str = "calculation"
+    server: str | None = None
+    source: str | None = None
+    read_only: bool = True
+    idempotent: bool = False
+    risk_level: RiskLevel = "low"
+    requires_confirmation: bool = False
+    permissions: list[str] = Field(default_factory=list)
+    timeout_seconds: int = Field(default=120, ge=1)
+    max_attempts: int = Field(default=1, ge=1)
+    retry_backoff_seconds: float = Field(default=1.0, ge=0.0)
+    retryable_outcomes: list[str] = Field(default_factory=list)
+    retry_policy: dict[str, Any] = Field(default_factory=dict)
+    input_schema: dict[str, Any] | None = None
+    output_schema: dict[str, Any] | None = None
+    required_predecessors: list[str] = Field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -146,6 +176,111 @@ def policy_for_tool(spec: dict[str, Any]) -> ToolCallPolicy:
     )
 
 
+def _normalize_risk_level(
+    value: Any,
+    *,
+    read_only: bool,
+    category: str,
+    idempotent: bool,
+) -> RiskLevel:
+    raw = str(value or "").strip().lower()
+    if raw in {"low", "medium", "high", "critical"}:
+        return raw  # type: ignore[return-value]
+    if read_only:
+        return "low"
+    if category in {"eln", "write", "mutation"}:
+        return "high" if not idempotent else "medium"
+    return "medium"
+
+
+def _normalize_permissions(
+    value: Any,
+    *,
+    read_only: bool,
+    requires_confirmation: bool,
+) -> list[str]:
+    if isinstance(value, (list, tuple, set)):
+        explicit = [str(item).strip() for item in value if str(item).strip()]
+        if explicit:
+            return explicit
+    permissions = ["read"] if read_only else ["write"]
+    if requires_confirmation:
+        permissions.append("confirm")
+    return permissions
+
+
+def contract_for_tool(spec: dict[str, Any]) -> ToolRegistryContract:
+    """Build a complete tool contract from static or runtime registry metadata."""
+    policy = policy_for_tool(spec)
+    category = str(spec.get("category") or "calculation")
+    read_only = bool(spec.get("read_only", True))
+    idempotent = bool(spec.get("idempotent", False))
+    risk_level = _normalize_risk_level(
+        spec.get("risk_level"),
+        read_only=read_only,
+        category=category,
+        idempotent=idempotent,
+    )
+    explicit_confirmation = spec.get("requires_confirmation")
+    if explicit_confirmation is None:
+        requires_confirmation = not read_only and category in {"eln", "write", "mutation"}
+    else:
+        requires_confirmation = bool(explicit_confirmation)
+    retry_policy = {
+        "max_attempts": policy.max_attempts,
+        "retry_backoff_seconds": policy.retry_backoff_seconds,
+        "retryable_outcomes": sorted(policy.retryable_outcomes),
+    }
+    return ToolRegistryContract(
+        tool_name=str(spec.get("name") or spec.get("tool_name") or ""),
+        version=str(spec.get("version") or spec.get("tool_version") or "1.0"),
+        category=category,
+        server=(
+            str(spec.get("server"))
+            if spec.get("server") is not None
+            else None
+        ),
+        source=(
+            str(spec.get("source"))
+            if spec.get("source") is not None
+            else (
+                f"mcp:{spec['server']}"
+                if spec.get("server")
+                else None
+            )
+        ),
+        read_only=read_only,
+        idempotent=idempotent,
+        risk_level=risk_level,
+        requires_confirmation=requires_confirmation,
+        permissions=_normalize_permissions(
+            spec.get("permissions"),
+            read_only=read_only,
+            requires_confirmation=requires_confirmation,
+        ),
+        timeout_seconds=policy.timeout_seconds,
+        max_attempts=policy.max_attempts,
+        retry_backoff_seconds=policy.retry_backoff_seconds,
+        retryable_outcomes=sorted(policy.retryable_outcomes),
+        retry_policy=retry_policy,
+        input_schema=(
+            dict(spec["input_schema"])
+            if isinstance(spec.get("input_schema"), dict)
+            else None
+        ),
+        output_schema=(
+            dict(spec["output_schema"])
+            if isinstance(spec.get("output_schema"), dict)
+            else None
+        ),
+        required_predecessors=[
+            str(item)
+            for item in (spec.get("required_predecessors") or [])
+            if str(item).strip()
+        ],
+    )
+
+
 def _json_safe(value: Any) -> Any:
     # ##20261220 qing.zhou [PROJECT-ONLY] [SECURITY]
     # Every tool envelope passes through this boundary before traces, jobs or
@@ -189,6 +324,15 @@ def _normalize_status(payload: dict[str, Any]) -> tuple[ToolStatus, str | None]:
         "not_trained": ("error", "model_not_trained"),
         "model_missing": ("error", "model_missing"),
         "needs_selection": ("needs_review", "needs_selection"),
+        "prediction_available": ("ok", "prediction_available"),
+        "prediction_degraded": ("degraded", "prediction_degraded"),
+        "prediction_failed": ("error", "prediction_failed"),
+        "model_unavailable": ("error", "model_unavailable"),
+        "unsupported_input": ("error", "unsupported_input"),
+        "invalid_formula": ("error", "invalid_formula"),
+        "missing_feature": ("needs_review", "missing_feature"),
+        "out_of_scope": ("needs_review", "out_of_scope"),
+        "accepted": ("ok", "accepted"),
     }
     return mapping.get(raw, ("error", raw))
 
@@ -252,6 +396,7 @@ def normalize_tool_result(
             "schema_version",
             "outcome_class",
             "duration_ms",
+            "trace_id",
         }
         result = {
             key: value for key, value in raw_payload.items()
@@ -290,13 +435,23 @@ def normalize_tool_result(
     error_detail = _error_text(raw_payload) or str(
         result.get("error") or ""
     )
+    nested_error = (
+        raw_payload.get("error")
+        if isinstance(raw_payload.get("error"), dict)
+        else {}
+    )
     error_code = str(
         raw_payload.get("error_code")
+        or nested_error.get("code")
         or status_code
         or result.get("error")
         or ("error" if status == "error" else "")
     )[:160]
-    error_class = str(raw_payload.get("error_class") or "")
+    error_class = str(
+        raw_payload.get("error_class")
+        or nested_error.get("error_class")
+        or ""
+    )
     if not error_class:
         lowered = error_detail.lower()
         error_class = (
@@ -310,7 +465,9 @@ def normalize_tool_result(
             if status in {"error", "needs_review"}
             else "internal"
         )
-    retryable = bool(raw_payload.get("retryable", False))
+    retryable = bool(
+        raw_payload.get("retryable", nested_error.get("retryable", False))
+    )
     error = None
     # `needs_review` is a successful tool execution whose result needs human
     # review, not a runtime failure. Only status=error (or a non-review
@@ -344,6 +501,14 @@ def normalize_tool_result(
         caveat=raw_payload.get("caveat"),
     ) if fallback_used else None
 
+    trace_id_value = (
+        raw_payload.get("trace_id")
+        if raw_payload.get("trace_id") is not None
+        else result.get("trace_id")
+        if result.get("trace_id") is not None
+        else None
+    )
+
     if status == "error":
         outcome_class = _classify_error(error_class, error_code, error_detail)
     elif status == "needs_review":
@@ -359,6 +524,7 @@ def normalize_tool_result(
 
     return ToolResultEnvelope(
         tool=tool,
+        trace_id=str(trace_id_value) if trace_id_value else None,
         status=status,
         outcome_class=outcome_class,  # type: ignore[arg-type]
         result=result,
@@ -387,6 +553,107 @@ def hash_tool_input(value: Any) -> str:
 
 def hash_tool_output(value: Any) -> str:
     return _hash(value)
+
+
+def _type_schema(annotation: Any) -> dict[str, Any]:
+    if annotation is inspect.Parameter.empty:
+        return {}
+    if annotation in {str, int, float, bool}:
+        return {"type": {
+            str: "string",
+            int: "integer",
+            float: "number",
+            bool: "boolean",
+        }[annotation]}
+    if annotation is None or annotation is type(None):
+        return {"type": "null"}
+    origin = get_origin(annotation)
+    args = get_args(annotation)
+    if origin is Literal:
+        return {"enum": list(args)}
+    if origin in {list, tuple, set}:
+        item_schema = _type_schema(args[0]) if args else {}
+        return {"type": "array", **({"items": item_schema} if item_schema else {})}
+    if origin is dict:
+        return {"type": "object"}
+    if origin in {Union, types.UnionType}:
+        alternatives = [
+            _type_schema(item)
+            for item in args
+            if item is not type(None)
+        ]
+        alternatives = [item for item in alternatives if item]
+        if len(alternatives) == 1:
+            return alternatives[0]
+        if alternatives:
+            return {"anyOf": alternatives}
+    return {}
+
+
+def callable_input_schema(function: Callable[..., Any]) -> dict[str, Any]:
+    """Derive a compact JSON Schema from a wrapped Python callable signature."""
+    try:
+        signature = inspect.signature(function)
+    except (TypeError, ValueError):
+        return {"type": "object", "additionalProperties": True}
+    properties: dict[str, Any] = {}
+    required: list[str] = []
+    allows_extra = False
+    for parameter in signature.parameters.values():
+        if parameter.kind == inspect.Parameter.VAR_KEYWORD:
+            allows_extra = True
+            continue
+        if parameter.kind == inspect.Parameter.VAR_POSITIONAL:
+            continue
+        schema = _type_schema(parameter.annotation)
+        if parameter.default is not inspect.Parameter.empty:
+            default = parameter.default
+            if isinstance(default, (str, int, float, bool)) or default is None:
+                schema.setdefault("default", default)
+        elif parameter.kind in {
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+            inspect.Parameter.KEYWORD_ONLY,
+        }:
+            required.append(parameter.name)
+        properties[parameter.name] = schema
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": required,
+        "additionalProperties": True if allows_extra else False,
+    }
+
+
+def callable_accepts_trace_id(function: Callable[..., Any]) -> bool:
+    """Return whether a tool explicitly declares a ``trace_id`` argument.
+
+    Registry-backed lazy tools expose their input schema through a callable.
+    We require an explicit property instead of injecting into arbitrary
+    ``**kwargs`` wrappers, which avoids breaking strict MCP input schemas.
+    """
+    resolver = getattr(function, "input_schema", None)
+    if callable(resolver):
+        try:
+            schema = resolver()
+        except Exception:
+            schema = None
+        if isinstance(schema, Mapping):
+            properties = schema.get("properties")
+            if isinstance(properties, Mapping) and "trace_id" in properties:
+                return True
+    try:
+        signature = inspect.signature(function)
+    except (TypeError, ValueError):
+        return False
+    parameter = signature.parameters.get("trace_id")
+    return bool(
+        parameter is not None
+        and parameter.kind
+        not in {
+            inspect.Parameter.VAR_POSITIONAL,
+            inspect.Parameter.VAR_KEYWORD,
+        }
+    )
 
 
 def wrap_tool_callable(

@@ -1,0 +1,323 @@
+{
+  "schema_version": "mat-ai/wp10.7-rag-retrieval-config/v1",
+  "stage": "WP10.7",
+  "scope": {
+    "index_file": "data/index.json",
+    "dense_index_dir": "data/semantic_index_qwen3_0.6b",
+    "runtime_config_file": "config.json",
+    "controlled_reference_kind": "controlled_corpus_derived_title_reference_not_human_gold",
+    "evaluation_unit": "query",
+    "human_gold_available": false,
+    "not_evaluated_in_this_stage": [
+      "live_mcp_http_or_tunnel_latency",
+      "production_result_cache",
+      "index_rebuild_with_alternate_chunking",
+      "independent_human_relevance_labels",
+      "generated_claim_support_and_unsupported_claim_rate",
+      "llm_answer_generation"
+    ]
+  },
+  "source_integrity": {
+    "config.json": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+    "data/index.json": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca",
+    "data/semantic_index_qwen3_0.6b/metadata.json": "b8ca27e20ed46f5980988a836f11bc934f2409418888831171c7823c0d5abc6b",
+    "data/semantic_index_qwen3_0.6b/embeddings.npy": "8352620b871ca753bf77640e857457e18b85bc9caeb639e1e5c57903bf5a4b37",
+    "agent/semantic_retrieval.py": "9b3e6882933acf9525e67630730f7b2bb5c65741cd5bac4e1b1ee852db28236c",
+    "agent/retriever.py": "07664257003c004833274e5747d22bfac62a817776d40c930776553e8881bd84",
+    "scripts/build_index.py": "3528a86f03af9e13107d5d792e9fc60d1a0cbf3e4204ff28dfa2bad69297bfc8",
+    "scripts/build_semantic_index.py": "bd982c0b37059af53fd01a3be75ba291356962888515aeab49ff6adc1468101f",
+    "deploy/model_assets.manifest.json": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+  },
+  "historical_references": [
+    "mat-ai-change-codex-wp8-wp12.md",
+    "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json",
+    "docs/audit/wp10_2_optimization_priority_20261229T122322Z/WP10_2_OPTIMIZATION_PRIORITY.json",
+    "docs/audit/wp10_6_axis_calibration_20261229T143916Z/WP10_6_ACCEPTANCE.json"
+  ],
+  "model_assets": [
+    {
+      "key": "embedding",
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "weight_filename": "model.safetensors",
+      "expected_bytes": 1191586416,
+      "expected_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "manifest_repository": "Qwen/Qwen3-Embedding-0.6B",
+      "manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license_spdx": "Apache-2.0"
+    },
+    {
+      "key": "reranker",
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "weight_filename": "model.safetensors",
+      "expected_bytes": 2271071852,
+      "expected_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "manifest_repository": "BAAI/bge-reranker-v2-m3",
+      "manifest_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "license_spdx": "Apache-2.0"
+    }
+  ],
+  "benchmark": {
+    "reference_kind": "controlled_corpus_derived_title_reference_not_human_gold",
+    "relevance_rule": "all corpus chunks whose normalized title equals target_title",
+    "queries": [
+      {
+        "query_id": "q01",
+        "query": "electrocatalyst descriptors for energy storage applications",
+        "target_title": "Adsorption-energy-based activity descriptors for electrocatalysts in energy storage applications"
+      },
+      {
+        "query_id": "q02",
+        "query": "hydrogen evolution catalyst descriptor Mo W dichalcogenides",
+        "target_title": "Bond Electronegativity as Hydrogen Evolution Reaction Catalyst Descriptor for Transition Metal (TM = Mo, W) Dichalcogenides"
+      },
+      {
+        "query_id": "q03",
+        "query": "Li-ion battery structure property high-throughput calculations",
+        "target_title": "Quantitative description on structure property relationships of Li-ion battery materials for high-throughput computations"
+      },
+      {
+        "query_id": "q04",
+        "query": "surface acidity oxygen evolution Li-O2 battery catalyst descriptor",
+        "target_title": "Surface Acidity as Descriptor of Catalytic Activity for Oxygen Evolution Reaction in Li–O₂ Battery"
+      },
+      {
+        "query_id": "q05",
+        "query": "机器学习原子间势 跨尺度 材料模拟",
+        "target_title": "Recent advances in machine learning interatomic potentials for cross-scale computational simulation of materials"
+      },
+      {
+        "query_id": "q06",
+        "query": "nitrogen reduction atomic catalyst effective descriptor",
+        "target_title": "Effective Descriptor for Nitrogen Reduction on Atomic Catalysts"
+      },
+      {
+        "query_id": "q07",
+        "query": "surface electronegativity oxygen evolution Li-O2 battery catalyst",
+        "target_title": "Surface Electronegativity as an Activity Descriptor to Screen Oxygen Evolution Reaction Catalysts of Li–O2 Battery"
+      },
+      {
+        "query_id": "q08",
+        "query": "statistical AI multielement catalyst screening",
+        "target_title": "Statistical AI Enables Precise Screening of Multielement Catalysts"
+      },
+      {
+        "query_id": "q09",
+        "query": "magnetron sputtering high indium nitride optical thin film",
+        "target_title": "射频磁控溅射制备高In组分Al_...-x)In_xN薄膜及其光学性能"
+      },
+      {
+        "query_id": "q10",
+        "query": "manganese yttrium aluminum garnet luminescence range",
+        "target_title": "Mn离子对掺铈钇铝石榴石发光区范围的影响"
+      },
+      {
+        "query_id": "q11",
+        "query": "cerium catalyst oxygen vacancy characterization review",
+        "target_title": "稀土铈基催化材料氧空位的表征方法综述"
+      },
+      {
+        "query_id": "q12",
+        "query": "石榴石荧光材料 过渡金属离子 晶格调控",
+        "target_title": "过渡金属离子掺杂石榴石基荧光材料的晶格调控、光谱特性及应用"
+      }
+    ],
+    "out_of_corpus_control": {
+      "query_id": "negative_control",
+      "query": "不存在材料 XZQ-2099 的原位超导合成与结构解析",
+      "expected_behavior": "no_confirmed_evidence_or_explicit_needs_review"
+    }
+  },
+  "evaluation": {
+    "k_values": [1, 3, 5, 10],
+    "primary_k": 5,
+    "dense_alignment_sample_size": 8,
+    "dense_alignment_min_cosine": 0.995,
+    "citation_accuracy_minimum": 1.0
+  },
+  "dense_index_policy": {
+    "preserve_source_index": true,
+    "allow_isolated_rebuild_on_failure": true,
+    "isolated_directory": "isolated_dense_index",
+    "batch_size": 16,
+    "max_chars": 4000
+  },
+  "arms": [
+    {
+      "arm_id": "bm25_only_coarse30",
+      "retriever": "bm25",
+      "coarse_k": 30,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "dense_only_coarse30",
+      "retriever": "dense",
+      "coarse_k": 30,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_equal_coarse10",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+      "rank_constant": 60,
+      "coarse_k": 10,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_equal_coarse30",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_bm25_heavy_coarse30",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.7, "dense": 0.3},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_coarse30",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_equal_rerank512_n20",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 20,
+      "rerank_max_length": 512,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n20",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 20,
+      "rerank_max_length": 512,
+      "dedup": "none"
+    },
+    {
+      "arm_id": "hybrid_equal_rerank512_n20_dedup",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.5, "dense": 0.5},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 20,
+      "rerank_max_length": 512,
+      "dedup": "exact_text"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n20_dedup",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 20,
+      "rerank_max_length": 512,
+      "dedup": "exact_text"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank256_n20_dedup",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 20,
+      "rerank_max_length": 256,
+      "dedup": "exact_text"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank768_n20_dedup",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 20,
+      "rerank_max_length": 768,
+      "dedup": "exact_text"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n10_dedup",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 30,
+      "rerank_n": 10,
+      "rerank_max_length": 512,
+      "dedup": "exact_text"
+    },
+    {
+      "arm_id": "hybrid_dense_heavy_rerank512_n30_dedup",
+      "retriever": "hybrid",
+      "fusion_weights": {"bm25": 0.3, "dense": 0.7},
+      "rank_constant": 60,
+      "coarse_k": 40,
+      "rerank_n": 30,
+      "rerank_max_length": 512,
+      "dedup": "exact_text"
+    }
+  ],
+  "metadata_filter_controls": [
+    {
+      "control_id": "year_min_journal_retains_target",
+      "query_id": "q09",
+      "filters": {"year_min": 2021, "journal_contains": "学报", "has_doi": true},
+      "expect_target_retained": true
+    },
+    {
+      "control_id": "year_max_retains_target",
+      "query_id": "q10",
+      "filters": {"year_max": 2015, "has_doi": true},
+      "expect_target_retained": true
+    },
+    {
+      "control_id": "year_min_retains_target",
+      "query_id": "q11",
+      "filters": {"year_min": 2020, "has_doi": true},
+      "expect_target_retained": true
+    },
+    {
+      "control_id": "journal_year_retains_target",
+      "query_id": "q12",
+      "filters": {"year_min": 2022, "journal_contains": "学报", "has_doi": true},
+      "expect_target_retained": true
+    },
+    {
+      "control_id": "missing_metadata_fails_closed",
+      "query_id": "q01",
+      "filters": {"journal_contains": "Advanced Materials"},
+      "expect_target_retained": false
+    }
+  ],
+  "candidate_gate": {
+    "comparison_baseline_arm_id": "hybrid_equal_rerank512_n20",
+    "candidate_arm_id": "hybrid_dense_heavy_rerank512_n20_dedup",
+    "primary_k": 5,
+    "minimum_recall_ratio_to_baseline": 1.0,
+    "minimum_mrr_ratio_to_baseline": 1.0,
+    "minimum_ndcg_ratio_to_baseline": 1.0,
+    "minimum_evidence_hit_rate_ratio_to_baseline": 1.0,
+    "minimum_citation_accuracy": 1.0,
+    "maximum_latency_ratio_to_baseline": 1.5,
+    "maximum_p95_latency_seconds": 8.0
+  },
+  "claim_boundaries": {
+    "human_gold_claimed": false,
+    "independent_relevance_gold_available": false,
+    "scientific_validation_complete": false,
+    "model_promotion_allowed": false,
+    "production_retrieval_modified": false,
+    "release_ready": false,
+    "wp10_8_started": false
+  }
+}

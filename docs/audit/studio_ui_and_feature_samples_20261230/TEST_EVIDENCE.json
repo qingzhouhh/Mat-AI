@@ -1,0 +1,99 @@
+{
+  "schema_version": "materials-agent/studio-sample-test-evidence/v1",
+  "generated_at": "2026-12-30T08:50:00Z",
+  "repository": "/root/autodl-tmp/mat-ai/projects/material-agent",
+  "checks": [
+    {
+      "name": "full_agent_regression",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python -m pytest -q agent/tests",
+      "status": "passed",
+      "result": "1513 passed, 7 warnings in 108.50s"
+    },
+    {
+      "name": "worker_document_json_regression",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python -m pytest -q agent/tests/test_worker_contracts.py -k 'tool_run'",
+      "status": "passed",
+      "result": "2 passed, 28 deselected"
+    },
+    {
+      "name": "python_compile",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python -m compileall -q agent",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "release_security_check",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python scripts/release_security_check.py",
+      "status": "passed",
+      "ok": true,
+      "failure_count": 0,
+      "tracked_files_checked": 1439
+    },
+    {
+      "name": "targeted_secret_scan",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python scripts/scan_secrets.py agent/worker.py agent/tests/test_worker_contracts.py web/studio.html web/assets/mat-ai-theme.css web/assets/mat-ai-workbench.css",
+      "status": "passed",
+      "finding_count": 0,
+      "values_printed": false
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "studio_http",
+      "command": "curl -fsS -o /dev/null -w '%{http_code} %{size_download}\\n' http://127.0.0.1:8090/studio",
+      "status": "passed",
+      "http": 200,
+      "bytes": 218544
+    },
+    {
+      "name": "studio_ui_markers",
+      "command": "curl -fsS http://127.0.0.1:8090/studio | rg selected markers",
+      "status": "passed",
+      "markers_found": [
+        "chat-shell is-welcome",
+        ".chat-shell.is-welcome",
+        "answer.style.marginTop = \"8px\"",
+        "max-height: min(90vh, 920px)",
+        "grid-template-columns: repeat(auto-fit, minmax(132px, 1fr))"
+      ]
+    },
+    {
+      "name": "workbench_css_http",
+      "command": "curl -fsS -o /dev/null -w '%{http_code} %{size_download}\\n' http://127.0.0.1:8090/assets/mat-ai-workbench.css",
+      "status": "passed",
+      "http": 200,
+      "bytes": 8803
+    },
+    {
+      "name": "live_ready_endpoint",
+      "command": "curl -fsS http://127.0.0.1:8090/ready",
+      "status": "passed",
+      "ready": true,
+      "core_ready": true,
+      "capabilities": {
+        "chat": "ok",
+        "ocr": "ok",
+        "plottracer": "ok",
+        "vision": "ok",
+        "mcp": "ok"
+      },
+      "gpu_integrity": "passed"
+    },
+    {
+      "name": "mcp_stack",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python scripts/check_mcp_stack.py --host 127.0.0.1",
+      "status": "passed",
+      "servers_ok": 7,
+      "tools_total": 44
+    }
+  ],
+  "limitations": [
+    "No Chromium/Playwright/Selenium/Pyppeteer browser engine was available for screenshot-based visual regression.",
+    "Samples use isolated runtime users and do not establish production or scientific approval.",
+    "The generic repository secret scanner was also run separately and reported 32 pattern matches in existing test fixtures and ignored runtime security.env; values were not printed. Release security check passed with zero failures."
+  ]
+}

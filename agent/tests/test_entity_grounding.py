@@ -41,6 +41,20 @@ def test_entity_extraction_covers_people_teams_orgs_and_materials() -> None:
     assert "石榴石" in material.terms
 
 
+def test_institution_prefixed_person_queries_are_grounded_people() -> None:
+    zhao = _by_text("中科院硅酸盐所赵琳琳是做什么方向的")["赵琳琳"]
+    assert zhao.kind == "person"
+    assert zhao.terms == ("赵琳琳",)
+
+    sun = _by_text("中科院光机所孙炳恒是做什么的")["孙炳恒"]
+    assert sun.kind == "person"
+    assert sun.terms == ("孙炳恒",)
+
+    role = _by_text("中科院硅酸盐所赵琳琳研究员")["赵琳琳研究员"]
+    assert role.kind == "person"
+    assert role.terms == ("赵琳琳",)
+
+
 def test_entity_extraction_covers_formulas_quotes_and_spectral_labels() -> None:
     formula = _by_text("LiCoO2 的摩尔质量是多少")["LiCoO2"]
     assert formula.kind == "formula"

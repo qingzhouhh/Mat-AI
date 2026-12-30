@@ -1,0 +1,186 @@
+{
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check_id": "legacy_metrics_reproduced",
+      "evidence": {
+        "actual_mean_ev": 2.468454,
+        "bias_ev": -0.008208,
+        "mae_ev": 0.730709,
+        "median_absolute_error_ev": 0.535221,
+        "n": 3415,
+        "p90_absolute_error_ev": 1.623408,
+        "predicted_mean_ev": 2.460246,
+        "r2": 0.61513,
+        "r2_status": "available",
+        "rmse_ev": 1.00804
+      },
+      "passed": true
+    },
+    {
+      "check_id": "labels_preserved_without_clipping_or_deletion",
+      "evidence": {
+        "above_8_ev_count": 15,
+        "all_retained_in_source": true,
+        "distinct_reason_counts": {
+          "above_prompt_declared_maximum_8_ev": 15,
+          "duplicate_formula_target_conflict": 4
+        },
+        "duplicate_conflict_rows": 4,
+        "review_queue_file": "WP10_9_1_LABEL_REVIEW_QUEUE.json",
+        "total_review_rows": 19
+      },
+      "passed": true
+    },
+    {
+      "check_id": "group_split_zero_cross_split_overlap",
+      "evidence": {
+        "chemical_system_primary": {
+          "group_key": "chemical_system",
+          "no_overlap": true,
+          "overlap_counts": {
+            "internal_test__train": 0,
+            "internal_test__validation": 0,
+            "train__validation": 0
+          },
+          "overlap_total": 0
+        },
+        "exact_formula_primary": {
+          "group_key": "formula",
+          "no_overlap": true,
+          "overlap_counts": {
+            "internal_test__train": 0,
+            "internal_test__validation": 0,
+            "train__validation": 0
+          },
+          "overlap_total": 0
+        },
+        "legacy_mpid_primary": {
+          "group_key": "mpid",
+          "no_overlap": true,
+          "overlap_counts": {
+            "internal_test__train": 0,
+            "internal_test__validation": 0,
+            "train__validation": 0
+          },
+          "overlap_total": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "check_id": "historical_test_not_in_group_assignment",
+      "evidence": {
+        "assignment_input": "existing training split only",
+        "historical_test_path": "data/datasets/bandgap_test.parquet",
+        "historical_test_sha256": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+        "historical_test_used_for_assignment": false,
+        "historical_test_used_for_threshold_tuning": false,
+        "new_external_data_used": false,
+        "training_path": "data/datasets/bandgap_train.parquet",
+        "training_sha256": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87"
+      },
+      "passed": true
+    },
+    {
+      "check_id": "no_formula_match_promoted_to_verified_structure",
+      "evidence": {
+        "allowed_pairing_statuses": [
+          "exact_id_match",
+          "verified_structure_match",
+          "formula_only_unverified",
+          "ambiguous_formula_match",
+          "unmatched",
+          "incompatible_calculation_method"
+        ],
+        "ambiguous_formula_match_count": 3777,
+        "candidate_file": "WP10_9_4_PAIRING_CANDIDATES.jsonl",
+        "exact_id_match_count": 0,
+        "expanded_label_count": 17073,
+        "formula_only_unverified_count": 13190,
+        "incompatible_calculation_method_count_in_separate_jarvis_source": 75993,
+        "reliable_verified_structure_join_available": false,
+        "status_counts": {
+          "ambiguous_formula_match": 3777,
+          "formula_only_unverified": 13190,
+          "unmatched": 106
+        },
+        "status_counts_by_source_split": {
+          "historical_test:ambiguous_formula_match": 768,
+          "historical_test:formula_only_unverified": 2617,
+          "historical_test:unmatched": 30,
+          "train:ambiguous_formula_match": 3009,
+          "train:formula_only_unverified": 10573,
+          "train:unmatched": 76
+        },
+        "unmatched_count": 106,
+        "verified_structure_match_count": 0
+      },
+      "passed": true
+    },
+    {
+      "check_id": "jarvis_not_mixed_into_existing_labels",
+      "evidence": {
+        "calculation_method": "OptB88vdW",
+        "decode_errors": 0,
+        "direct_merge_allowed": false,
+        "exact_reference_overlap_with_legacy_numeric_bandgap_ids": 7,
+        "functional_counts": {
+          "OptB88vdW": 75993
+        },
+        "hse_gap_finite_count": 56,
+        "jarvis_formula_overlap_with_bandgap_formula_count": 11909,
+        "joint_pairing_status": "incompatible_calculation_method",
+        "mbj_bandgap_finite_count": 19805,
+        "optb88vdw_bandgap_finite_count": 75993,
+        "reference_exact_match_in_local_materials_project_count": 0,
+        "reference_exact_match_in_local_materials_project_formula_mismatch_count": 0,
+        "reference_prefix_counts": {
+          "Ben-": 54,
+          "ICSD-": 2,
+          "JQE-": 7039,
+          "JVASP-": 4569,
+          "Rebb-": 2,
+          "auid-": 10474,
+          "mp-": 49942,
+          "mvc-": 1528,
+          "other": 2383
+        },
+        "row_count": 75993,
+        "sample_record": {
+          "formula": "TiCuSiAs",
+          "functional": "OptB88vdW",
+          "jid": "JVASP-90856",
+          "optb88vdw_bandgap_ev": 0.0,
+          "reference": "mp-1080455",
+          "space_group_number": "129",
+          "space_group_symbol": "P4/nmm",
+          "unit": "eV"
+        },
+        "source": "local audited JARVIS-JDFT-3D cache",
+        "target_field": "optb88vdw_bandgap",
+        "training_allowed": "allowed_with_conditions_not_equal_to_authorization",
+        "unique_jid_count": 75993,
+        "unique_reference_count": 70016,
+        "unit": "eV"
+      },
+      "passed": true
+    },
+    {
+      "check_id": "training_blocked_fail_closed",
+      "evidence": {
+        "authorization_gate": "blocked",
+        "label_gate": "failed",
+        "license_gate": "requires_human_review",
+        "structure_gate": "blocked"
+      },
+      "passed": true
+    }
+  ],
+  "generated_at": "2026-12-29T19:23:40+00:00",
+  "holdout_touched": false,
+  "model_training_executed": false,
+  "production_model_modified": false,
+  "schema_version": "mat-ai/wp10.9.5-test-evidence/v1",
+  "stage": "WP10.9.5"
+}

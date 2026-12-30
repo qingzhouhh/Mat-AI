@@ -19,6 +19,33 @@ mat_ai_python_has_agent_deps() {
   "$candidate" -c 'import fastapi, mcp, pydantic' >/dev/null 2>&1
 }
 
+# Resolve an optional component interpreter without searching PATH.  A runtime
+# override or explicit config value wins; otherwise the project-controlled
+# environment is the only accepted default.  Callers check executability and
+# report the component as unavailable when the selected interpreter is absent.
+mat_ai_component_python() {
+  local root="$1"
+  local override="${2:-}"
+  local default_relative="$3"
+  if [[ -n "$override" ]]; then
+    printf '%s\n' "$override"
+  else
+    printf '%s\n' "$root/$default_relative"
+  fi
+}
+
+mat_ai_resolve_paddle_python() {
+  local root="$1"
+  local override="${2:-}"
+  mat_ai_component_python "$root" "$override" ".venv-paddle/bin/python"
+}
+
+mat_ai_resolve_plottracer_python() {
+  local root="$1"
+  local override="${2:-}"
+  mat_ai_component_python "$root" "$override" ".venv-plottracer/bin/python"
+}
+
 mat_ai_running_stack_python() {
   local root="$1"
   local pid_file pid argv0 executable cmdline

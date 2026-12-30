@@ -1,0 +1,60 @@
+{
+  "declared_metrics": {
+    "mae_ev": 0.7307,
+    "r2": 0.6151,
+    "rmse_ev": 1.008
+  },
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "historical_split": {
+    "historical_test_count": 3415,
+    "historical_test_role": "diagnostic_only_not_holdout",
+    "train_count": 13658
+  },
+  "interpretation": "The frozen RF remains reproducible as a historical baseline, but the historical test split is not chemical-system group-isolated and cannot be relabeled as an independent holdout.",
+  "leakage": {
+    "historical_test_rows_in_shared_systems": 1185,
+    "shared_chemical_system_count": 1025,
+    "shared_exact_formula_count": 1
+  },
+  "model": {
+    "asset_id": "band-gap-rf-model",
+    "feature_count": 11,
+    "feature_mode": "composition_only",
+    "metadata_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+    "model_family": "RandomForestRegressor",
+    "model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e"
+  },
+  "release_ready": false,
+  "reproduced_metrics": {
+    "historical_test": {
+      "actual_mean_ev": 2.468454,
+      "bias_ev": -0.008208,
+      "mae_ev": 0.730709,
+      "median_absolute_error_ev": 0.535221,
+      "n": 3415,
+      "p90_absolute_error_ev": 1.623408,
+      "predicted_mean_ev": 2.460246,
+      "r2": 0.61513,
+      "r2_status": "available",
+      "rmse_ev": 1.00804
+    },
+    "train": {
+      "actual_mean_ev": 2.470931,
+      "bias_ev": 0.001973,
+      "mae_ev": 0.59913,
+      "median_absolute_error_ev": 0.42588,
+      "n": 13658,
+      "p90_absolute_error_ev": 1.370795,
+      "predicted_mean_ev": 2.472905,
+      "r2": 0.74292,
+      "r2_status": "available",
+      "rmse_ev": 0.824602
+    }
+  },
+  "reproduction_matches_declared": true,
+  "reproduction_matches_model_metadata": true,
+  "schema_version": "mat-ai/wp10.9.0-historical-baseline/v1",
+  "source_audit_digest": "2e3cd183e0f6cca274bd73f6e82527a2ccdb70e0d6102a1d3256357618332eca",
+  "stage": "WP10.9.0",
+  "training_gate_effect": "historical_evidence_only_not_training_authorization"
+}

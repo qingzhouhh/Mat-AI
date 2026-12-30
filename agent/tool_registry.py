@@ -12,6 +12,9 @@ from typing import Any, Callable
 
 from agent.tool_contracts import (
     ToolCallPolicy,
+    ToolRegistryContract,
+    callable_input_schema,
+    contract_for_tool,
     normalize_tool_result,
     policy_for_tool,
     wrap_tool_callable,
@@ -39,6 +42,7 @@ class LazyTool:
         port: int | None,
         http_path: str,
         mcp_name: str | None = None,
+        version: str = "1.0",
         read_only: bool = True,
         timeout_seconds: float = 120,
     ) -> None:
@@ -49,9 +53,11 @@ class LazyTool:
         self.port = port
         self.http_path = http_path
         self.mcp_name = mcp_name or callable_name
+        self.version = version
         self.read_only = read_only
         self.timeout_seconds = timeout_seconds
         self._wrapped: Callable[..., Any] | None = None
+        self._input_schema: dict[str, Any] | None = None
 
     @property
     def loaded(self) -> bool:
@@ -64,8 +70,15 @@ class LazyTool:
             self._wrapped = wrap_tool_callable(
                 function,
                 name=self.name,
+                version=self.version,
             )
         return self._wrapped
+
+    def input_schema(self) -> dict[str, Any]:
+        """Resolve schema lazily for the selected tool only."""
+        if self._input_schema is None:
+            self._input_schema = callable_input_schema(self.load())
+        return dict(self._input_schema)
 
     @property
     def transport(self) -> str:
@@ -195,13 +208,24 @@ def iter_tool_specs(
     payload = load_registry(path)
     for server in payload.get("servers", []):
         for tool in server.get("tools", []):
-            yield {
+            spec = {
                 **tool,
                 "server": server["name"],
                 "module": server["module"],
                 "port": server.get("port"),
                 "http_path": server.get("http_path", "/mcp"),
+            }
+            contract = contract_for_tool(spec)
+            yield {
+                **spec,
+                "version": contract.version,
+                "risk_level": contract.risk_level,
+                "requires_confirmation": contract.requires_confirmation,
+                "permissions": list(contract.permissions),
+                "idempotent": contract.idempotent,
+                "source": contract.source,
                 "policy": policy_for_tool(tool).to_dict(),
+                "contract": contract.model_dump(mode="json"),
             }
 
 
@@ -218,7 +242,8 @@ def load_callable_tools(
             port=spec["port"],
             http_path=spec["http_path"],
             mcp_name=spec.get("mcp_name"),
-            read_only=bool(spec.get("read_only", True)),
+            version=str(spec.get("version") or "1.0"),
+            read_only=bool(spec["contract"].get("read_only", True)),
             timeout_seconds=float(
                 spec["policy"].get("timeout_seconds", 120)
             ),
@@ -235,6 +260,16 @@ def load_tool_policies(
         for tool in server.get("tools", []):
             output[str(tool["name"])] = policy_for_tool(tool)
     return output
+
+
+def load_tool_contracts(
+    path: str | Path | None = None,
+) -> dict[str, ToolRegistryContract]:
+    """Return complete static contracts keyed by Agent-facing tool name."""
+    return {
+        str(spec["name"]): contract_for_tool(spec)
+        for spec in iter_tool_specs(path)
+    }
 
 
 def planner_tool_text(path: str | Path | None = None) -> str:
@@ -285,12 +320,25 @@ async def build_runtime_registry(
             runtime_name = str(tool.get("mcp_name") or tool["name"])
             runtime = runtime_tools.get(runtime_name, {})
             policy = policy_for_tool(tool)
+            contract = contract_for_tool({
+                **tool,
+                "server": server["name"],
+                "input_schema": runtime.get("input_schema"),
+                "output_schema": runtime.get("output_schema"),
+            })
             tools.append({
                 **tool,
                 "mcp_registered_name": runtime_name,
                 "input_schema": runtime.get("input_schema"),
                 "output_schema": runtime.get("output_schema"),
+                "version": contract.version,
+                "risk_level": contract.risk_level,
+                "requires_confirmation": contract.requires_confirmation,
+                "permissions": list(contract.permissions),
+                "idempotent": contract.idempotent,
+                "source": contract.source,
                 "policy": policy.to_dict(),
+                "contract": contract.model_dump(mode="json"),
             })
         enriched_servers.append({**server, "tools": tools})
     result = {
@@ -305,7 +353,14 @@ async def build_runtime_registry(
 def register_all(agent, path: str | Path | None = None):
     tools = load_callable_tools(path)
     policies = load_tool_policies(path)
+    contracts = load_tool_contracts(path)
     for name, function in tools.items():
-        agent.register(name, function, policy=policies.get(name))
+        contract = contracts.get(name)
+        agent.register(
+            name,
+            function,
+            policy=policies.get(name),
+            version=contract.version if contract else "1.0",
+        )
     agent.set_tool_descriptions(planner_tool_text(path))
     return tools

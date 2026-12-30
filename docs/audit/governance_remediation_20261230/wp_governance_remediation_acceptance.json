@@ -1,0 +1,342 @@
+{
+  "schema_version": "materials-agent/governance-remediation-acceptance/v1",
+  "generated_at": "2026-12-30T07:29:34Z",
+  "repository": {
+    "root": "/root/autodl-tmp/mat-ai/projects/material-agent",
+    "git_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+    "branch": "main",
+    "git_writes_performed": false
+  },
+  "overall_status": {
+    "engineering_governance_verified": true,
+    "live_stack_verified": true,
+    "live_model_verified": true,
+    "context_conflict_live_verified": true,
+    "idempotency_live_verified": true,
+    "scientifically_verified": false,
+    "production_promotion_allowed": false,
+    "release_ready": false,
+    "wp10_6_frozen_source_status": "unresolved_source_freeze_mismatch"
+  },
+  "capabilities": {
+    "tool_execution_engineering": {
+      "status": "verified",
+      "evidence": [
+        "agent/execution/governance.py",
+        "agent/execution/retry_policy.py",
+        "agent/execution/timeout_policy.py",
+        "agent/execution/tool_executor.py",
+        "agent/core.py",
+        "agent/orchestration/runtime.py"
+      ],
+      "implemented": [
+        "idempotency_key_parameter_binding",
+        "same_key_same_payload_replay",
+        "same_key_different_payload_conflict",
+        "concurrent_in_progress_detection",
+        "non_idempotent_write_no_cache_no_retry",
+        "unified_retry_decision",
+        "exponential_backoff",
+        "max_attempts_and_total_retry_budget",
+        "tool_execution_trace_metadata"
+      ]
+    },
+    "state_and_context_management": {
+      "status": "verified",
+      "evidence": [
+        "agent/context_governance.py",
+        "agent/worker.py"
+      ],
+      "implemented": [
+        "constraint_extraction",
+        "explicit_revision_replacement",
+        "unresolved_conflict_needs_review",
+        "model_and_tool_block_on_conflict",
+        "history_budget_compression",
+        "checkpoint_sha256_verification"
+      ]
+    },
+    "evaluation_and_cost_accounting": {
+      "status": "verified_for_runtime_observation",
+      "scientific_accuracy_verified": false,
+      "evidence": [
+        "agent/runtime_metrics.py",
+        "agent/trace_store.py",
+        "agent/response_cache.py",
+        "agent/ollama.py",
+        "agent/verification/evidence_verifier.py"
+      ],
+      "implemented": [
+        "provider_reported_token_usage",
+        "llama_cpp_timings_usage",
+        "fail_closed_unmeasured_token_status",
+        "runtime_metrics_json",
+        "prometheus_metrics",
+        "cache_benefit_reporting",
+        "badcase_attribution_basis",
+        "explicit_cost_unavailable_without_pricing"
+      ]
+    }
+  },
+  "orchestration_profiles": {
+    "default_profile": "v2",
+    "environment_variable": "MATERIAL_AGENT_ORCHESTRATION_PROFILE",
+    "v1": {
+      "runtime": "agent.orchestration.runtime.OrchestrationRuntime",
+      "verifier": "agent.verification.EvidenceVerifier",
+      "compatibility": "historical evidence traceability"
+    },
+    "v2": {
+      "runtime": "agent.orchestration.runtime_v2.OrchestrationRuntimeV2",
+      "verifier": "agent.orchestration.runtime_v2.EvidenceVerifierV2",
+      "adds": [
+        "quality_contract",
+        "evidence_sufficiency",
+        "answer_allowed",
+        "review_required",
+        "needs_review_for_insufficient_or_out_of_corpus_evidence"
+      ]
+    },
+    "shared_mainline": [
+      "planner",
+      "router",
+      "tool_executor",
+      "workflow",
+      "job",
+      "trace",
+      "artifact"
+    ],
+    "hot_switch_supported": false,
+    "switch_method": "restart_api_and_workers_after_environment_change"
+  },
+  "service_snapshot": {
+    "deployment_mode": "local",
+    "orchestration_profile_loaded_by_api_and_workers": "v2",
+    "components": {
+      "agent-api": {"status": "running", "pid": 781465},
+      "agent-worker-cpu": {"status": "running", "pid": 781480},
+      "agent-worker-model": {"status": "running", "pid": 781509},
+      "agent-worker-vision": {"status": "running", "pid": 781548},
+      "agent-worker-gpu": {"status": "running", "pid": 781586},
+      "llama-server": {"status": "running", "pid": 781260, "health": "healthy"},
+      "ocr-paddle": {"status": "running", "pid": 781615},
+      "plottracer": {"status": "running", "pid": 783261}
+    },
+    "mcp": {
+      "server_count": 7,
+      "tool_count": 44,
+      "servers": {
+        "materials-calc": {"port": 8103, "ok": true, "tool_count": 13},
+        "document": {"port": 8104, "ok": true, "tool_count": 10},
+        "matcurvs": {"port": 8105, "ok": true, "tool_count": 6},
+        "literature": {"port": 8106, "ok": true, "tool_count": 2},
+        "property": {"port": 8107, "ok": true, "tool_count": 6},
+        "structure": {"port": 8108, "ok": true, "tool_count": 3},
+        "eln": {"port": 8109, "ok": true, "tool_count": 4}
+      }
+    },
+    "readiness": {
+      "ready": true,
+      "core_ready": true,
+      "capabilities": {
+        "chat": "ok",
+        "ocr": "ok",
+        "plottracer": "ok",
+        "vision": "ok",
+        "mcp": "ok"
+      },
+      "gpu_integrity": "passed"
+    },
+    "http": {
+      "/health": {"status": "ok"},
+      "/ready": 200,
+      "/studio": 200,
+      "/metrics": 200,
+      "/metrics/prometheus": 200,
+      "/docs": 200
+    }
+  },
+  "live_evidence": {
+    "model_chat": {
+      "request_id": "wp-live-v2-final-1798615582",
+      "job_id": "job_7deb92ec4bbb4cb2a26c",
+      "job_status": "succeeded",
+      "trace_id": "trace_982bb3ef169d4eacbf95d87043e52c3d",
+      "result_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_schema_version": "evidence-verification/v2",
+      "verification_status": "verified",
+      "evidence_sufficiency": "sufficient_for_current_tool_scope",
+      "answer_allowed": true,
+      "provenance_issues": [],
+      "quality_contract_status": "verified",
+      "trace_tool": "search_literature",
+      "trace_invocation_count": 1,
+      "trace_chain_length": 4,
+      "trace_truncated": false,
+      "workbench_result_available": true,
+      "workbench_trace_count": 1
+    },
+    "context_conflict_and_idempotency": {
+      "request_id": "wp-live-v2-conflict-20261230-final",
+      "job_id": "job_5f8d605fbf3543d8b3ec",
+      "job_status": "succeeded",
+      "result_status": "needs_review",
+      "review_required": true,
+      "warnings": ["context_constraint_conflict"],
+      "conflicts": [
+        {
+          "attribute": "temperature",
+          "values": ["300 K", "600 K"],
+          "resolution": "needs_review"
+        }
+      ],
+      "tool_or_model_executed": false,
+      "review_id": "rev_44b929bc633d509090c9",
+      "workbench_review_count": 1,
+      "same_request_same_payload_replay_same_job": true,
+      "same_request_different_payload_http_status": 409,
+      "same_request_different_payload_error": "request_id_conflict"
+    },
+    "metrics_snapshot": {
+      "jobs": {
+        "total": 2058,
+        "succeeded": 1436,
+        "failed": 553,
+        "cancelled": 69,
+        "queued": 0,
+        "running": 0
+      },
+      "model_invocations_24h": {
+        "inference_calls": 7,
+        "status_counts": {"ok": 7},
+        "token_usage": {
+          "input_tokens": 23208,
+          "output_tokens": 572,
+          "total_tokens": 23780,
+          "measured_calls": 7,
+          "unmeasured_calls": 0,
+          "incomplete_calls": 0,
+          "estimated_calls": 0,
+          "estimated": false,
+          "availability": "provider_reported",
+          "source_counts": {
+            "llama_cpp_timings": 3,
+            "provider_usage": 4
+          }
+        },
+        "cost_accounting": {
+          "currency": "USD",
+          "pricing_configured": false,
+          "cost_available": false,
+          "estimated_cost": null,
+          "reason": "pricing_not_configured"
+        }
+      },
+      "tool_invocations_24h": {
+        "invocations": 3,
+        "status_counts": {"ok": 3},
+        "failure_rate": 0.0,
+        "degraded_rate": 0.0,
+        "review_rate": 0.0,
+        "retry_count": 0,
+        "idempotency_replay_count": 0,
+        "badcase_cases": 0
+      }
+    }
+  },
+  "test_evidence": {
+    "targeted_regression": {
+      "command": "/root/autodl-tmp/local-llama/venv/bin/pytest -q agent/tests/test_orchestration_runtime_v2.py agent/tests/test_worker_contracts.py agent/tests/test_execution_governance.py agent/tests/test_context_governance.py agent/tests/test_runtime_metrics_governance.py agent/tests/test_tool_contracts.py",
+      "passed": 113,
+      "failed": 0,
+      "warnings": 1
+    },
+    "full_agent_suite": {
+      "command": "/root/autodl-tmp/local-llama/venv/bin/pytest -q agent/tests",
+      "passed": 1510,
+      "failed": 1,
+      "warnings": 7,
+      "duration_seconds": 109.9,
+      "failed_test": "agent/tests/test_wp10_6_axis_calibration.py::test_audit_artifacts_are_self_verifying_and_keep_release_closed",
+      "failure_reason": "source_sha256_mismatch:scripts/calibrate_axis_ocr.py",
+      "classification": "known_historical_freeze_mismatch_unresolved"
+    },
+    "compileall": {"command": "/root/autodl-tmp/local-llama/venv/bin/python -m compileall -q agent", "status": "passed"},
+    "release_security_check": {"ok": true, "failure_count": 0, "tracked_files_checked": 1421},
+    "secret_scan": {"finding_count": 0, "values_printed": false},
+    "git_diff_check": {"exit_code": 0}
+  },
+  "wp10_6_frozen_source_issue": {
+    "status": "unresolved_source_freeze_mismatch",
+    "file": "scripts/calibrate_axis_ocr.py",
+    "frozen_sha256": "d73159b0919f9e924c58e1b5654d79ec392880a731e12ac2aa2cc93802a5aff6",
+    "current_sha256": "17d201cdbf5cba7212020c48733df1ed3a0d685fb4a9e3b8bbc877fae01cc687",
+    "current_diff": {"insertions": 278, "deletions": 21},
+    "frozen_record_examples": [
+      "docs/audit/wp10_6_axis_calibration_20261229T143916Z/WP10_6_AXIS_CALIBRATION.json",
+      "docs/release/stage20/wp7/wp7_release_candidate_manifest.json"
+    ],
+    "historical_records_modified": false,
+    "test_expectation_modified": false,
+    "requires_user_decision": true,
+    "options": [
+      "approve_new_wp10_6_version_and_refreeze",
+      "approve_restore_original_to_frozen_sha"
+    ]
+  },
+  "key_files": [
+    {"path": "agent/context_governance.py", "sha256": "257ecfd9a93380804aafe7f76130fae3097ed9e7b004ffaba455d7f68df3c6f3"},
+    {"path": "agent/execution/__init__.py", "sha256": "037cd17066221184b6655ad663f39f6b2bc68609135636442e9f80d54da77812"},
+    {"path": "agent/execution/governance.py", "sha256": "1f20ce8ad0f53fa4a21db6913b8cb52b5659df95fc2d67891b3f2d04685e483e"},
+    {"path": "agent/execution/retry_policy.py", "sha256": "15d1ce249e2f67a52a7e2ec8d961577d98c6efae71bb4f5a2ab08ca2d9f5e504"},
+    {"path": "agent/execution/timeout_policy.py", "sha256": "5ae9c9d94ea46ba0f4f55410ec09ec13215b3ee00ed0dbafef7e467b83c440f6"},
+    {"path": "agent/execution/tool_executor.py", "sha256": "2822521d79d7527fde34ca95ce803fe78bc7ce697e9964296b417c369d771672"},
+    {"path": "agent/runtime_metrics.py", "sha256": "cfd404aa509be9efed10fece30d94152fec353689017da70a0ca006542eaee6b"},
+    {"path": "agent/core.py", "sha256": "0a8a3ab39e58f1fbf17a534848e229f8121b7edca2ca4cd1576817992ef0e950"},
+    {"path": "agent/worker.py", "sha256": "3c45341f1be15d1061f0ebb176c383b878a4cd66bf7f82af2bcb72d6084ed40d"},
+    {"path": "agent/trace_store.py", "sha256": "d48fbb0b4de2d7b9a59327d3780c28f49ac290964fd6dedcc673ac627d460716"},
+    {"path": "agent/response_cache.py", "sha256": "de6e16c7a722b609ac51801cf4f605af5f3487bef9d321052334d8ae715a24dd"},
+    {"path": "agent/ollama.py", "sha256": "698d20448aa4a17dbb0a74b103d15e444c6d8bf965f5d078309e7b454140891f"},
+    {"path": "agent/orchestration/runtime.py", "sha256": "4dacd586b79fb43afeebc5d2357ff64b9f7b689b56a7b80100bff5ac73d45cc6"},
+    {"path": "agent/orchestration/runtime_v2.py", "sha256": "091e2d77822f742eb1e9dd005e6c6f159bccd9f80bfd599db881091bfbe16e62"},
+    {"path": "agent/tool_contracts.py", "sha256": "92bbf3d7dec83a6c9618a7f151d9aa39bbc3aff2f1253de1af63fe7a86a46be7"},
+    {"path": "agent/verification/evidence_verifier.py", "sha256": "ab6c07a7a855a754f77dedf0dffee9633643c07e81f20563192164ce58e06847"},
+    {"path": "agent/tests/test_execution_governance.py", "sha256": "16c1a667bbe5961c2290cce4a1b40c31f4cce66d7f234c48e9b6f1789992d05b"},
+    {"path": "agent/tests/test_context_governance.py", "sha256": "e00a86073532ac38f2033a8968e8b9ec89a31776d2554edb8084cd613eb31b09"},
+    {"path": "agent/tests/test_runtime_metrics_governance.py", "sha256": "ceab6cbf4374d7019699a0476443ac8fa523ad6db4bf32ac1ff68bc1c35e90a9"},
+    {"path": "agent/tests/test_orchestration_runtime_v2.py", "sha256": "64bb607b0e1683d05e4bb128191a8967f5fe93f43ba4458c4984fbf2e8fcc421"},
+    {"path": "agent/tests/test_tool_contracts.py", "sha256": "99c594d1b620d11352134e4935ba7595a54ec702ceedcb93b7e438735afc1e6f"},
+    {"path": "agent/tests/test_worker_contracts.py", "sha256": "a68968b5ce55ca20f0acaf81b9ce713c2f26bfb78e42425520b8a8ef82cc460c"},
+    {"path": "scripts/calibrate_axis_ocr.py", "sha256": "17d201cdbf5cba7212020c48733df1ed3a0d685fb4a9e3b8bbc877fae01cc687", "status": "unresolved_source_freeze_mismatch"}
+  ],
+  "residual_items": [
+    {
+      "id": "GOV-REMED-001",
+      "status": "open_external_decision",
+      "summary": "WP10.6 historical freeze expects a different SHA-256 for scripts/calibrate_axis_ocr.py",
+      "action": "human_decision_required_before_refreeze_or_restore"
+    },
+    {
+      "id": "GOV-REMED-002",
+      "status": "not_configured",
+      "summary": "Monetary model cost accounting is unavailable because model pricing is not configured"
+    },
+    {
+      "id": "GOV-REMED-003",
+      "status": "not_verified",
+      "summary": "Scientific accuracy is not established by runtime success, token metrics or evidence traceability"
+    }
+  ],
+  "authorization_boundary": {
+    "service_restart_authorized_for_live_verification": true,
+    "shared_environment_modified": false,
+    "models_downloaded_or_modified": false,
+    "database_or_production_config_modified": false,
+    "matcurvs_holdout_modified": false,
+    "release_manifest_created": false,
+    "git_write_performed": false,
+    "wp9_or_production_transition_started": false
+  }
+}

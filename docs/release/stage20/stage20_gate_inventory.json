@@ -1,0 +1,376 @@
+{
+  "baseline_audit_generated_at": "2026-12-28T07:42:52+00:00",
+  "current_git_head": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+  "current_working_tree_clean": false,
+  "expected_gate_count": 12,
+  "formal_release_manifest_count": 0,
+  "formal_release_manifest_count_current": 0,
+  "formal_release_manifest_count_reported_by_stage19": 0,
+  "formal_release_manifest_present": false,
+  "formal_release_manifests": [],
+  "gate_count": 12,
+  "gates": [
+    {
+      "closure_condition": "完成变更归属并形成与候选版本绑定的代码检查结果",
+      "closure_work_package": "WP1/WP3",
+      "id": "code_checks",
+      "index": 1,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "candidate_commit": "f2dc0b77d924e49d132d635d701bba7d9723b3c2",
+        "release_bound_code_check_report_present": false,
+        "working_tree_clean": false
+      },
+      "status": "needs_review",
+      "title": "代码检查",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage19/stage19_release_gate_audit.json",
+          "sha256": "d149a38c46d51c8210bbfe8a7ac6846d7d58deed060edbeac267cb57e144fcca",
+          "size_bytes": 8853
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "在绑定候选摘要上执行并保存聚合测试结果",
+      "closure_work_package": "WP3",
+      "id": "unit_tests",
+      "index": 2,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "release_bound_aggregate_result_present": false,
+        "test_files_present": 95
+      },
+      "status": "needs_review",
+      "title": "单元测试",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "directory",
+          "path": "agent/tests"
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "在绑定候选摘要上重跑 7 个 MCP Server 的契约检查",
+      "closure_work_package": "WP3",
+      "id": "mcp_contract_tests",
+      "index": 3,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "mcp_server_count": 7,
+        "reason": "当前工作树未提交，Stage 7 报告不能作为正式发布候选的绑定结果。",
+        "registered_tool_count": 44,
+        "stage7_report_ok": true,
+        "stage7_report_status": null,
+        "stage7_result_is_current_commit_bound": false
+      },
+      "status": "needs_review",
+      "title": "MCP 契约测试",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "deploy/mcp_registry.json",
+          "sha256": "d8522cb7294a60e5fc91c97b81214c9c45b017d2fa2144995d058fe184c90bee",
+          "size_bytes": 32758
+        },
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage7/stage7_acceptance.json",
+          "sha256": "239ca8504138b57089c74f1dfd1c6733d408047f551c98abb4a5b92d6e74e59c",
+          "size_bytes": 58386
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "把 Stage 18 的本地行为证据绑定到发布候选",
+      "closure_work_package": "WP3",
+      "id": "agent_e2e_tests",
+      "index": 4,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "bound_to_formal_release": false,
+        "seven_e2e_behavior_verified": true,
+        "stage18_ok": true,
+        "stage18_status": "verified_with_explicit_boundaries"
+      },
+      "status": "local_verified_unbound",
+      "title": "Agent E2E 测试",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage18/stage18_acceptance.json",
+          "sha256": "eb664ecb9b609c6f19b6ab40bc8c3a374ffc004e61c98ad142c333d3747b7368",
+          "size_bytes": 4081
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "补齐可移植模型清单并执行候选绑定加载检查",
+      "closure_work_package": "WP6/WP3",
+      "id": "model_loading",
+      "index": 5,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "current_manifest_asset_count": 13,
+        "stage8_all_loaded": true,
+        "stage8_model_count": 11,
+        "stage8_status": "verified",
+        "static_release_manifest_compatibility": false
+      },
+      "status": "partial_local_evidence",
+      "title": "模型加载测试",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "deploy/model_assets.manifest.json",
+          "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026",
+          "size_bytes": 17313
+        },
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage8/live_model_acceptance.json",
+          "sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+          "size_bytes": 15079
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "把真实推理与模型摘要绑定到发布候选",
+      "closure_work_package": "WP6/WP3",
+      "id": "real_model_inference",
+      "index": 6,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "bandgap_model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "bandgap_real_inference_passed": true,
+        "release_bound_model_inference_evidence": false,
+        "uncertainty_status": "unavailable"
+      },
+      "status": "local_verified_unbound",
+      "title": "模型真实推理测试",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage8/live_model_acceptance.json",
+          "sha256": "227826c76189fae77f89934e1ef85eb5a409a14c6c464e4ef4f3dd3a367c12fd",
+          "size_bytes": 15079
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "取得并经责任人确认生产访问授权",
+      "closure_work_package": "WP5",
+      "id": "data_source_and_permissions",
+      "index": 7,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "external_data_scope": "local_audit_only",
+        "production_exposure_authorized": false,
+        "stage14_ok": true,
+        "stage14_status": "verified_with_access_boundary"
+      },
+      "status": "blocked_for_release",
+      "title": "数据来源与权限检查",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "configs/data_governance/external_sources.v1.json",
+          "sha256": "614d5147ef423dcc05ff2e50bdc1e0c2d73f0d6111828ff257ecc709ce475164",
+          "size_bytes": 10067
+        },
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage14/stage14_acceptance.json",
+          "sha256": "1582079bbf1bad6fa78fe54581923ebf11c26531b5e5a4d7af4753ffb458711c",
+          "size_bytes": 19828
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "提供绑定候选的 Trace 持久化与回放结果",
+      "closure_work_package": "WP3",
+      "id": "trace",
+      "index": 8,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "bound_to_formal_release": false,
+        "stage18_trace_event": true,
+        "stage8_trace_status": "verified"
+      },
+      "status": "local_verified_unbound",
+      "title": "Trace 检查",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage18/stage18_trace_audit.json",
+          "sha256": "40880dad510fac1662afbfd2a7d30fb0915481ae4cc19445f94f8643b445587d",
+          "size_bytes": 4830
+        },
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage8/trace_and_fault_injection.json",
+          "sha256": "3f73379a373a713de500d50a1fa73cf0440f17dd4ff0b34a9aee18c421d195ec",
+          "size_bytes": 4118
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "提供绑定候选的故障注入结果",
+      "closure_work_package": "WP3",
+      "id": "fault_injection",
+      "index": 9,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "bound_to_formal_release": false,
+        "stage8_fault_report_ok": true,
+        "stage8_fault_report_status": "verified"
+      },
+      "status": "local_verified_unbound",
+      "title": "故障注入测试",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage8/trace_and_fault_injection.json",
+          "sha256": "3f73379a373a713de500d50a1fa73cf0440f17dd4ff0b34a9aee18c421d195ec",
+          "size_bytes": 4118
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "在发布候选上重跑安全扫描并保存结果",
+      "closure_work_package": "WP3/WP7",
+      "id": "security_scan",
+      "index": 10,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "executed": true,
+        "failure_count": 0,
+        "scan_ok": true,
+        "scan_status": "passed",
+        "tracked_files_checked": 548,
+        "warning_count": 0
+      },
+      "status": "scanned_current_worktree_unbound",
+      "title": "安全扫描",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "scripts/release_security_check.py",
+          "sha256": "afcb089ee2a62fc31271f47f20523a72897367dffcaf2740c05c05cf3cc97927",
+          "size_bytes": 4868
+        },
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage19/stage19_acceptance.json",
+          "sha256": "5a085d7aa02c9b9c124be1301458afab5be5b19cf3b6b9921cadf4c8fdc1e7a3",
+          "size_bytes": 37353
+        }
+      ],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "先生成非正式候选清单，获批后再创建正式清单",
+      "closure_work_package": "WP2/WP7",
+      "id": "release_manifest",
+      "index": 11,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "formal_manifest_count": 0,
+        "formal_manifest_found": false,
+        "reason": "没有正式 Release Manifest；本轮明确禁止创建。"
+      },
+      "status": "blocked",
+      "title": "Release Manifest 检查",
+      "underlying_evidence_paths": [],
+      "verified_for_release": false
+    },
+    {
+      "closure_condition": "在隔离环境验证真实版本切换和恢复",
+      "closure_work_package": "WP4",
+      "id": "rollback_verification",
+      "index": 12,
+      "release_blocking": true,
+      "release_bound": false,
+      "stage19_evidence": {
+        "actual_rollback_verified": false,
+        "isolated_plan_fixture_ok": true,
+        "real_rollback_plan_available": false,
+        "reason": "当前没有正式版本和上一稳定版本，未执行真实回滚。"
+      },
+      "status": "blocked",
+      "title": "回滚验证",
+      "underlying_evidence_paths": [
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage8/rollback_validation.json",
+          "sha256": "3080e410656382b6edd5098bae6396215c807bfc6861e363e3e666f5e65b599d",
+          "size_bytes": 243
+        },
+        {
+          "exists": true,
+          "kind": "file",
+          "path": "data/reports/stage19/stage19_rollback_readiness.json",
+          "sha256": "981cb9fe0443bec5bf8550e81568cc9f74f5657a05a512dee56996b3665ec400",
+          "size_bytes": 1960
+        }
+      ],
+      "verified_for_release": false
+    }
+  ],
+  "generated_at": "2026-12-28T07:42:52+00:00",
+  "output_path": "docs/release/stage20/stage20_gate_inventory.json",
+  "release_blocking_gate_count": 12,
+  "release_ready": false,
+  "reported_gate_count": 12,
+  "schema_version": "mat-ai/stage20-wp0-gate-inventory/v1",
+  "source_report": "data/reports/stage19/stage19_release_gate_audit.json",
+  "source_report_error": null,
+  "source_report_readable": true,
+  "source_report_status": "audit_complete_release_blocked",
+  "status_counts": {
+    "blocked": 2,
+    "blocked_for_release": 1,
+    "local_verified_unbound": 4,
+    "needs_review": 3,
+    "partial_local_evidence": 1,
+    "scanned_current_worktree_unbound": 1
+  },
+  "verified_release_bound_gate_count": 0
+}

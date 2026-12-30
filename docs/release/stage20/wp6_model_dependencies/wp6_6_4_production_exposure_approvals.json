@@ -1,0 +1,81 @@
+{
+  "access_matrix_status": {
+    "all_sources_production_approved": false,
+    "any_source_production_approved": false,
+    "external_exposure_approved_sources": [],
+    "external_exposure_enabled": false,
+    "internal_research_blocked_sources": [
+      "materials_project"
+    ],
+    "internal_research_conditional_sources": [
+      "jarvis",
+      "starrydata2"
+    ],
+    "local_audit_allowed_sources": [
+      "materials_project",
+      "jarvis",
+      "starrydata2"
+    ],
+    "production_approved_sources": [],
+    "production_blocked_sources": [
+      "materials_project",
+      "jarvis",
+      "starrydata2"
+    ]
+  },
+  "approval_evidence_contract": {
+    "external_boolean": "external_exposure_allowed",
+    "external_required_approval_object": "external_exposure_approval",
+    "production_boolean": "service_exposure_allowed",
+    "required_approval_object": "service_exposure_approval",
+    "required_fields": [
+      "approved",
+      "approver",
+      "approved_at",
+      "scope",
+      "evidence_id"
+    ],
+    "rule": "A boolean flag without a complete approval object cannot authorize access."
+  },
+  "approved_production_source_count": 0,
+  "approved_production_sources": [],
+  "external_exposure_allowed": false,
+  "external_exposure_approval_present": false,
+  "generated_at": "2026-12-29T05:31:32+00:00",
+  "production_access_any_source_approved": false,
+  "production_access_state": "blocked_no_valid_approval",
+  "rejected_incomplete_approval_count": 0,
+  "release_ready": false,
+  "schema_version": "mat-ai/stage20-wp6.6.4-production-exposure-approvals/v1",
+  "service_exposure_allowed_boolean_is_not_authorization": true,
+  "source_decisions": [
+    {
+      "approved": false,
+      "dataset_id": "materials_project",
+      "policy_allowed": false,
+      "reason": "license_review_required",
+      "service_exposure_allowed_boolean": false,
+      "unsafe_boolean_without_approval": false,
+      "valid_approval_recorded": false
+    },
+    {
+      "approved": false,
+      "dataset_id": "jarvis",
+      "policy_allowed": false,
+      "reason": "service_exposure_not_authorized",
+      "service_exposure_allowed_boolean": false,
+      "unsafe_boolean_without_approval": false,
+      "valid_approval_recorded": false
+    },
+    {
+      "approved": false,
+      "dataset_id": "starrydata2",
+      "policy_allowed": false,
+      "reason": "service_exposure_not_authorized",
+      "service_exposure_allowed_boolean": false,
+      "unsafe_boolean_without_approval": false,
+      "valid_approval_recorded": false
+    }
+  ],
+  "wp5_acceptance_external_exposure_enabled": false
+}

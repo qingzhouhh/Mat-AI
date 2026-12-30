@@ -1,0 +1,75 @@
+{
+  "schema_version": "mat-ai/model-promotion-policy/v1",
+  "task": "embedding_centerline",
+  "description": "Embedding and centerline promotion gate on the locked L1 Holdout split.",
+  "required_conditions": {
+    "coordinate_space": "pixel",
+    "scale": "fixed",
+    "mode": "oracle_k",
+    "min_seeds": 1
+  },
+  "required_settings": {
+    "cache": "cold",
+    "image_size": 640,
+    "foreground_threshold": 0.25,
+    "foreground_mode": "query",
+    "embedding_clustering": "KMeans(n_init=5,random_state=42)",
+    "matching": "hungarian"
+  },
+  "primary_metrics": {
+    "embedding_lr05": {
+      "direction": "maximize",
+      "min_gain": 0.02
+    }
+  },
+  "guard_metrics": {
+    "embedding_lr06": {
+      "direction": "maximize",
+      "max_drop": 0.01
+    },
+    "embedding_lr07": {
+      "direction": "maximize",
+      "max_drop": 0.005
+    },
+    "centerline_f1": {
+      "direction": "maximize",
+      "max_drop": 0.0
+    },
+    "centerline_chamfer_px": {
+      "direction": "minimize",
+      "max_drop": 0.1
+    },
+    "mean_matched_iou": {
+      "direction": "maximize",
+      "max_drop": 0.005
+    },
+    "instance_purity": {
+      "direction": "maximize",
+      "max_drop": 0.01
+    }
+  },
+  "subset_guards": {
+    "crossing": {
+      "embedding_lr05": {
+        "direction": "maximize",
+        "max_drop": 0.02
+      }
+    },
+    "crowded": {
+      "embedding_lr05": {
+        "direction": "maximize",
+        "max_drop": 0.02
+      }
+    },
+    "long_curve": {
+      "embedding_lr05": {
+        "direction": "maximize",
+        "max_drop": 0.01
+      }
+    }
+  },
+  "performance": {
+    "allowed_gpu_integrity": ["passed"],
+    "max_cold_p95_ms": 500
+  }
+}

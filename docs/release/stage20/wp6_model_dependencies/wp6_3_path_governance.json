@@ -1,0 +1,713 @@
+{
+  "assets": [
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "chat-qwen3-14b-q4-k-m",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "declared_paths": [
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ],
+      "declared_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "chat",
+        "full_demo"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/Qwen3-14B-Q4_K_M.gguf",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root"
+      ],
+      "role": "Chat and planning LLM",
+      "symlink_components": [
+        "models",
+        "models/Qwen3-14B-Q4_K_M.gguf"
+      ],
+      "target_path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      }
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "vision-qwen3-vl-4b",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "directory_tree_sha256",
+      "content_sha256": "0af633891c0493ace43f7524b677be393bcfc60b843a34cdfc26a012b835cfaa",
+      "declared_paths": [
+        "models/Qwen3-VL-4B-Instruct"
+      ],
+      "declared_sha256": null,
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": null,
+      "manifest": {
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/Qwen3-VL-4B-Instruct",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root",
+        "manifest_directory_digest_missing"
+      ],
+      "role": "Curve counting, panel classification, and visual verification",
+      "symlink_components": [
+        "models",
+        "models/Qwen3-VL-4B-Instruct"
+      ],
+      "target_path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      }
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "vision-qwen2-5-vl-7b",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "directory_tree_sha256",
+      "content_sha256": "e4849f88043a8f1573585a84bf21a46a2f66ff52701f07ed85525e0580ea4f7b",
+      "declared_paths": [
+        "models/Qwen2.5-VL-7B-Instruct"
+      ],
+      "declared_sha256": null,
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": null,
+      "manifest": {
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/Qwen2.5-VL-7B-Instruct",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root",
+        "manifest_directory_digest_missing"
+      ],
+      "role": "Higher-quality curve counting and visual verification",
+      "symlink_components": [
+        "models",
+        "models/Qwen2.5-VL-7B-Instruct"
+      ],
+      "target_path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      }
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "classification": "missing",
+      "content_fingerprint_scope": null,
+      "content_sha256": null,
+      "declared_paths": [
+        "models/Qwen3-Embedding-0.6B"
+      ],
+      "declared_sha256": null,
+      "exit_conditions": [
+        "profile 范围决定已明确记录",
+        "要么登记已审核且摘要校验通过的资产，要么声明该 profile 不可用",
+        "资产使用前许可证据已批准"
+      ],
+      "first_declared_path_exists": false,
+      "hash_matches_declared": null,
+      "manifest": {
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "missing",
+      "profiles": [
+        "rag"
+      ],
+      "required_actions": [
+        "不得创建占位权重（placeholder）或虚构摘要",
+        "明确依赖该资产的 profile 是否属于本次发布声明",
+        "如确需使用，将固定 revision 下载到暂存区并在准入前计算摘要",
+        "移除或把依赖该资产的 profile 明确标记为不可用"
+      ],
+      "resolved_path": null,
+      "resolved_path_scope": "missing",
+      "risk_codes": [
+        "asset_path_missing"
+      ],
+      "role": "Dense semantic embedding for local literature retrieval",
+      "symlink_components": [],
+      "target_path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      }
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "classification": "missing",
+      "content_fingerprint_scope": null,
+      "content_sha256": null,
+      "declared_paths": [
+        "models/BAAI-bge-reranker-v2-m3"
+      ],
+      "declared_sha256": null,
+      "exit_conditions": [
+        "profile 范围决定已明确记录",
+        "要么登记已审核且摘要校验通过的资产，要么声明该 profile 不可用",
+        "资产使用前许可证据已批准"
+      ],
+      "first_declared_path_exists": false,
+      "hash_matches_declared": null,
+      "manifest": {
+        "registered": true,
+        "source_kind": "huggingface-model"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "missing",
+      "profiles": [
+        "rag"
+      ],
+      "required_actions": [
+        "不得创建占位权重（placeholder）或虚构摘要",
+        "明确依赖该资产的 profile 是否属于本次发布声明",
+        "如确需使用，将固定 revision 下载到暂存区并在准入前计算摘要",
+        "移除或把依赖该资产的 profile 明确标记为不可用"
+      ],
+      "resolved_path": null,
+      "resolved_path_scope": "missing",
+      "risk_codes": [
+        "asset_path_missing"
+      ],
+      "role": "Cross-encoder reranking for local literature retrieval",
+      "symlink_components": [],
+      "target_path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      }
+    },
+    {
+      "asset_class": "project_adapted_upstream_checkpoint",
+      "asset_id": "matcurvs-axis-yolo",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "declared_paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ],
+      "declared_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-adapted-upstream-checkpoint"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/axisLine.pt",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root"
+      ],
+      "role": "Axis and plot-box detector",
+      "symlink_components": [
+        "models",
+        "models/axisLine.pt"
+      ],
+      "target_path_policy": {
+        "admission_rule": "选中的 checkpoint 必须只有一个规范路径、一个批准的摘要，以及已审核的上游与衍生再分发依据。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并记录上游来源与适配交接信息"
+      }
+    },
+    {
+      "asset_class": "project_adapted_upstream_checkpoint",
+      "asset_id": "matcurvs-legend-yolo",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "declared_paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ],
+      "declared_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-adapted-upstream-checkpoint"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/legend.pt",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root"
+      ],
+      "role": "Legend detector",
+      "symlink_components": [
+        "models",
+        "models/legend.pt"
+      ],
+      "target_path_policy": {
+        "admission_rule": "选中的 checkpoint 必须只有一个规范路径、一个批准的摘要，以及已审核的上游与衍生再分发依据。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并记录上游来源与适配交接信息"
+      }
+    },
+    {
+      "asset_class": "project_trained_checkpoint",
+      "asset_id": "project-foreground-hybrid",
+      "classification": "fallback_path",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "declared_paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ],
+      "declared_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+      "exit_conditions": [
+        "首个声明路径存在并指向选中的资产",
+        "Manifest 路径与运行时路径一致",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": false,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-trained-checkpoint"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "为资产选择一个唯一规范路径",
+        "补齐首个声明路径，或把现有回退路径改为首个声明路径",
+        "在下一次发布审计前删除过期别名路径"
+      ],
+      "resolved_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+      "resolved_path_scope": "project",
+      "risk_codes": [
+        "first_declared_path_missing",
+        "fallback_path_selected"
+      ],
+      "role": "Foreground segmentation candidate for the guarded hybrid path",
+      "symlink_components": [],
+      "target_path_policy": {
+        "admission_rule": "Manifest 必须写明运行时实际解析的同一规范路径，发布前校验 checkpoint 摘要和训练数据谱系。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并保留训练运行与数据来源"
+      }
+    },
+    {
+      "asset_class": "project_trained_checkpoint",
+      "asset_id": "project-instance-router",
+      "classification": "fallback_path",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "declared_paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ],
+      "declared_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+      "exit_conditions": [
+        "首个声明路径存在并指向选中的资产",
+        "Manifest 路径与运行时路径一致",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": false,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-trained-checkpoint"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "为资产选择一个唯一规范路径",
+        "补齐首个声明路径，或把现有回退路径改为首个声明路径",
+        "在下一次发布审计前删除过期别名路径"
+      ],
+      "resolved_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+      "resolved_path_scope": "project",
+      "risk_codes": [
+        "first_declared_path_missing",
+        "fallback_path_selected"
+      ],
+      "role": "Instance candidate checkpoint for the ink-support router",
+      "symlink_components": [],
+      "target_path_policy": {
+        "admission_rule": "Manifest 必须写明运行时实际解析的同一规范路径，发布前校验 checkpoint 摘要和训练数据谱系。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并保留训练运行与数据来源"
+      }
+    },
+    {
+      "asset_class": "project_trained_json_model",
+      "asset_id": "evidence-fusion-ranker-v3",
+      "classification": "project_relative",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "declared_paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ],
+      "declared_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+      "exit_conditions": [
+        "路径保持项目相对且文件直接存在",
+        "摘要与批准的发布值一致",
+        "许可与署名证据已批准"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-trained-json-model"
+      },
+      "path_contract_satisfied": true,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "保留现有项目相对路径",
+        "在发布候选中保留已校验摘要",
+        "完成待审核的许可与署名审查"
+      ],
+      "resolved_path": "data/models/evidence_fusion_ranker_v3.json",
+      "resolved_path_scope": "project",
+      "risk_codes": [],
+      "role": "Small linear evidence-ranking model",
+      "symlink_components": [],
+      "target_path_policy": {
+        "admission_rule": "文件直接存在、固定摘要且训练数据来源获批时，可以保留为项目相对路径。",
+        "locator_pattern": "data/models/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "project_relative_asset",
+        "write_policy": "小型声明式模型文件可以保留为项目相对路径"
+      }
+    },
+    {
+      "asset_class": "project_trained_json_model",
+      "asset_id": "curve-connection-scorer-v1",
+      "classification": "project_relative",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "declared_paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ],
+      "declared_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+      "exit_conditions": [
+        "路径保持项目相对且文件直接存在",
+        "摘要与批准的发布值一致",
+        "许可与署名证据已批准"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-trained-json-model"
+      },
+      "path_contract_satisfied": true,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "保留现有项目相对路径",
+        "在发布候选中保留已校验摘要",
+        "完成待审核的许可与署名审查"
+      ],
+      "resolved_path": "data/models/curve_connection_scorer_v1.json",
+      "resolved_path_scope": "project",
+      "risk_codes": [],
+      "role": "Small linear trajectory-connection scorer",
+      "symlink_components": [],
+      "target_path_policy": {
+        "admission_rule": "文件直接存在、固定摘要且训练数据来源获批时，可以保留为项目相对路径。",
+        "locator_pattern": "data/models/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "project_relative_asset",
+        "write_policy": "小型声明式模型文件可以保留为项目相对路径"
+      }
+    },
+    {
+      "asset_class": "project_trained_artifact",
+      "asset_id": "band-gap-rf-model",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "declared_paths": [
+        "models/band_gap_rf.pkl"
+      ],
+      "declared_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-trained-model-artifact"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/band_gap_rf.pkl",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root"
+      ],
+      "role": "Composition-feature Random Forest band-gap regressor",
+      "symlink_components": [
+        "models",
+        "models/band_gap_rf.pkl"
+      ],
+      "target_path_policy": {
+        "admission_rule": "资产必须通过批准的部署模型根解析、匹配批准的摘要，并同时通过数据集和模型再分发审查。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并保留数据集与模型谱系"
+      }
+    },
+    {
+      "asset_class": "model_metadata_artifact",
+      "asset_id": "band-gap-rf-metadata",
+      "classification": "external_symlink",
+      "content_fingerprint_scope": "file_sha256",
+      "content_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "declared_paths": [
+        "models/band_gap_meta.json"
+      ],
+      "declared_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+      "exit_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致"
+      ],
+      "first_declared_path_exists": true,
+      "hash_matches_declared": true,
+      "manifest": {
+        "registered": true,
+        "source_kind": "project-trained-model-artifact"
+      },
+      "path_contract_satisfied": false,
+      "presence_status": "present",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "required_actions": [
+        "用明确的批准模型存储定位器替换仓库级外部符号链接",
+        "把不可变资产安装或挂载到批准的部署模型根内",
+        "重新校验内容指纹，并把批准摘要绑定到发布候选"
+      ],
+      "resolved_path": "models/band_gap_meta.json",
+      "resolved_path_scope": "external",
+      "risk_codes": [
+        "external_symlink_resolution",
+        "resolved_outside_project_root",
+        "unmanaged_model_root"
+      ],
+      "role": "Metadata and validation metrics for the band-gap random forest",
+      "symlink_components": [
+        "models",
+        "models/band_gap_meta.json"
+      ],
+      "target_path_policy": {
+        "admission_rule": "元数据沿用其描述模型的路径与许可决定，并且不得脱离匹配的模型摘要。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "与对应模型资产共同保存为不可变元数据"
+      }
+    }
+  ],
+  "boundaries": {
+    "downloads_performed": false,
+    "manifest_modified": false,
+    "model_files_modified": false,
+    "read_only_plan": true,
+    "release_ready": false
+  },
+  "generated_at": "2026-12-28T10:44:52+00:00",
+  "inputs": {
+    "manifest": {
+      "path": "deploy/model_assets.manifest.json",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    "model_inventory": {
+      "path": "docs/release/stage20/model_asset_inventory.json",
+      "sha256": "37db7875e24ce85bf50f488adc7000ceaff1ffa1ef8c09189eeeb37f2ebebca8"
+    }
+  },
+  "policy": {
+    "allowed_path_classes": [
+      "approved_deployment_model_store",
+      "project_relative_asset"
+    ],
+    "disallowed_for_release": [
+      "external_symlink_to_unmanaged_root",
+      "fallback_path_without_canonical_manifest_entry",
+      "missing_without_profile_exclusion"
+    ],
+    "policy_id": "mat-ai/model-asset-path-governance/v1",
+    "release_rule": "每个被声明 profile 所需的资产必须使用唯一规范路径，并位于批准的部署模型根内，或直接存在于项目相对路径；未管理的外部符号链接和回退别名不得绑定到发布。"
+  },
+  "schema_version": "mat-ai/stage20-wp6.3-path-governance/v1",
+  "summary": {
+    "external_symlink_asset_count": 7,
+    "external_symlink_asset_ids": [
+      "chat-qwen3-14b-q4-k-m",
+      "vision-qwen3-vl-4b",
+      "vision-qwen2-5-vl-7b",
+      "matcurvs-axis-yolo",
+      "matcurvs-legend-yolo",
+      "band-gap-rf-model",
+      "band-gap-rf-metadata"
+    ],
+    "fallback_path_asset_count": 2,
+    "fallback_path_asset_ids": [
+      "project-foreground-hybrid",
+      "project-instance-router"
+    ],
+    "manifest_asset_count": 13,
+    "missing_path_asset_count": 2,
+    "missing_path_asset_ids": [
+      "rag-qwen3-embedding-0-6b",
+      "rag-bge-reranker-v2-m3"
+    ],
+    "path_contract_satisfied_count": 2,
+    "project_relative_asset_count": 2,
+    "project_relative_asset_ids": [
+      "evidence-fusion-ranker-v3",
+      "curve-connection-scorer-v1"
+    ]
+  }
+}

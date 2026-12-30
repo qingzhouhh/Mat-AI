@@ -1,0 +1,1984 @@
+{
+  "asset_checks": {
+    "band-gap-rf-metadata": {
+      "asset_id": "band-gap-rf-metadata",
+      "declared_paths": [
+        "models/band_gap_meta.json"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Metadata and validation metrics for the band-gap random forest",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "models/band_gap_meta.json",
+        "expected_bytes": 388,
+        "expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "observed_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 388,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "band-gap-rf-model": {
+      "asset_id": "band-gap-rf-model",
+      "declared_paths": [
+        "models/band_gap_rf.pkl"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Composition-feature Random Forest band-gap regressor",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "models/band_gap_rf.pkl",
+        "expected_bytes": 25112002,
+        "expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "observed_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 25112002,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "curve-connection-scorer-v1": {
+      "asset_id": "curve-connection-scorer-v1",
+      "declared_paths": [
+        "data/models/curve_connection_scorer_v1.json"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Small linear trajectory-connection scorer",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "data/models/curve_connection_scorer_v1.json",
+        "expected_bytes": 1832,
+        "expected_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "observed_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 1832,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "evidence-fusion-ranker-v3": {
+      "asset_id": "evidence-fusion-ranker-v3",
+      "declared_paths": [
+        "data/models/evidence_fusion_ranker_v3.json"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Small linear evidence-ranking model",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "data/models/evidence_fusion_ranker_v3.json",
+        "expected_bytes": 6232,
+        "expected_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "observed_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 6232,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "matcurvs-axis-yolo": {
+      "asset_id": "matcurvs-axis-yolo",
+      "declared_paths": [
+        "models/axisLine.pt",
+        "models/axis_yolo11_best.pt"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Axis and plot-box detector",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "models/axisLine.pt",
+        "expected_bytes": 114394713,
+        "expected_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "observed_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 114394713,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "matcurvs-legend-yolo": {
+      "asset_id": "matcurvs-legend-yolo",
+      "declared_paths": [
+        "models/legend.pt",
+        "models/legend_yolo11_best.pt"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Legend detector",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "models/legend.pt",
+        "expected_bytes": 114417241,
+        "expected_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "observed_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 114417241,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "mlip-mace-mp-0b3-medium": {
+      "asset_id": "mlip-mace-mp-0b3-medium",
+      "declared_paths": [],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": false,
+      "release_license_approved": false,
+      "role": "Unregistered MACE-MP-0b3 Medium potential",
+      "runtime_binding": {
+        "issue": "manifest_not_registered",
+        "source": "unregistered_observed_asset",
+        "verified": false
+      },
+      "weight_integrity": {
+        "blocking_reasons": [
+          "manifest_not_registered",
+          "upstream_source_and_revision_not_verified"
+        ],
+        "display_path": "models/mlip/mace-mp-0b3-medium.model",
+        "expected_bytes": 79472952,
+        "expected_sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+        "file_digest_matches_prior_audit": true,
+        "observed_sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+        "scope": "unregistered_file_digest_against_prior_audit_only",
+        "size_bytes": 79472952,
+        "status": "blocked",
+        "verified": false
+      }
+    },
+    "project-foreground-hybrid": {
+      "asset_id": "project-foreground-hybrid",
+      "declared_paths": [
+        "models/mask2foremer_l1_q12_d3_h256_best.pt",
+        "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Foreground segmentation candidate for the guarded hybrid path",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+        "expected_bytes": 301236691,
+        "expected_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "observed_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 301236691,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "project-instance-router": {
+      "asset_id": "project-instance-router",
+      "declared_paths": [
+        "models/instance_router_best.pt",
+        "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+      ],
+      "manifest_license_spdx": "UNVERIFIED",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Instance candidate checkpoint for the ink-support router",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+        "expected_bytes": 238237843,
+        "expected_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "observed_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "scope": "manifest_declared_file_sha256",
+        "size_bytes": 238237843,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "rag-bge-reranker-v2-m3": {
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "declared_paths": [
+        "models/BAAI-bge-reranker-v2-m3"
+      ],
+      "manifest_license_spdx": "Apache-2.0",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Cross-encoder reranking for local literature retrieval",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "models/BAAI-bge-reranker-v2-m3/model.safetensors",
+        "expected_bytes": 2271071852,
+        "expected_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+        "observed_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+        "scope": "primary_tensor_file_only",
+        "size_bytes": 2271071852,
+        "status": "verified",
+        "verified": true
+      }
+    },
+    "rag-qwen3-embedding-0-6b": {
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "declared_paths": [
+        "models/Qwen3-Embedding-0.6B"
+      ],
+      "manifest_license_spdx": "Apache-2.0",
+      "registered": true,
+      "release_license_approved": false,
+      "role": "Dense semantic embedding for local literature retrieval",
+      "runtime_binding": {
+        "issue": null,
+        "source": "model_registry",
+        "verified": true
+      },
+      "weight_integrity": {
+        "blocking_reasons": [],
+        "display_path": "models/Qwen3-Embedding-0.6B/model.safetensors",
+        "expected_bytes": 1191586416,
+        "expected_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "observed_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "scope": "primary_tensor_file_only",
+        "size_bytes": 1191586416,
+        "status": "verified",
+        "verified": true
+      }
+    }
+  },
+  "decision": {
+    "candidate_accepted": false,
+    "four_families_evaluated_independently": true,
+    "model_admission_matrix_defined": true,
+    "next_phase_authorized": false,
+    "next_recommended_action": "Close family-specific evidence and authorization blockers; do not enter Phase 5 or production promotion without separate approval",
+    "production_approved": false,
+    "production_promotion_allowed": false,
+    "release_ready": false,
+    "runtime_is_separate_from_scientific_validation": true,
+    "scientifically_verified": false,
+    "training_authorized": false,
+    "unregistered_mlip_not_added_to_manifest": true
+  },
+  "families": {
+    "bandgap": {
+      "admission_state": "runtime_binding_verified",
+      "blocking_reasons": [
+        "data:training_license_review_required",
+        "data:pending_label_review",
+        "data:element_feature_training_disposition_missing",
+        "data:independent_evaluation_split_missing",
+        "data:verified_structure_pairing_count_zero",
+        "data:candidate_runtime_dependencies_missing",
+        "data:explicit_training_and_ablation_authorization_missing",
+        "scientific:historical_rf_metrics_are_not_independent_generalization",
+        "scientific:independent_evaluation_split_missing",
+        "scientific:generalization_not_verified",
+        "scientific:scientific_validation_complete_false",
+        "license:training_license_not_approved",
+        "license:model_asset_license_unverified",
+        "training_authorization:explicit_training_authorization_missing",
+        "candidate:accepted_candidate_count_zero",
+        "candidate:decision_retain_baseline",
+        "candidate:candidate_promoted_false",
+        "production:candidate_not_accepted",
+        "production:production_approval_missing"
+      ],
+      "candidate_accepted": false,
+      "details": {
+        "accepted_candidate_count": 0,
+        "structure_model_state": "structure_model_blocked",
+        "training_authorized": false,
+        "training_readiness_state": "training_blocked",
+        "verified_structure_pairing_count": 0
+      },
+      "epistemic_boundaries": [
+        "RF inference success is not independent scientific validation.",
+        "Historical R2/MAE/RMSE remain a non-independent diagnostic baseline.",
+        "JARVIS OptB88vdW data were not merged into existing BandGap labels."
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/WP10_8_ACCEPTANCE.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_1_INPUT_GUARD_AUDIT.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_2_RF_ADMISSION_AUDIT.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_9_CANDIDATE_DATASET_MANIFEST.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family_id": "bandgap",
+      "gates": {
+        "candidate": {
+          "blocking_reasons": [
+            "accepted_candidate_count_zero",
+            "decision_retain_baseline",
+            "candidate_promoted_false"
+          ],
+          "details": {
+            "accepted_candidate_count": 0,
+            "candidate_count": 6,
+            "decision": "retain_baseline"
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+            "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "data": {
+          "blocking_reasons": [
+            "training_license_review_required",
+            "pending_label_review",
+            "element_feature_training_disposition_missing",
+            "independent_evaluation_split_missing",
+            "verified_structure_pairing_count_zero",
+            "candidate_runtime_dependencies_missing",
+            "explicit_training_and_ablation_authorization_missing"
+          ],
+          "details": {
+            "data_license_explicitly_approved": false,
+            "independent_test_ready": false,
+            "structure_model_state": "structure_model_blocked",
+            "training_readiness_state": "training_blocked",
+            "verified_structure_pairing_count": 0
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_9_CANDIDATE_DATASET_MANIFEST.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "dependency": {
+          "blocking_reasons": [],
+          "details": {},
+          "evidence_refs": [
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_2_RF_ADMISSION_AUDIT.json",
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_1_INPUT_GUARD_AUDIT.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        },
+        "license": {
+          "blocking_reasons": [
+            "training_license_not_approved",
+            "model_asset_license_unverified"
+          ],
+          "details": {
+            "declared_spdx": [
+              "UNVERIFIED"
+            ]
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+            "deploy/model_assets.manifest.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "production": {
+          "blocking_reasons": [
+            "candidate_not_accepted",
+            "production_approval_missing"
+          ],
+          "details": {
+            "release_ready": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "runtime": {
+          "blocking_reasons": [],
+          "details": {
+            "guard_checks_passed": true,
+            "normal_prediction_available": true,
+            "scope": "wp10.10_admission_guard_and_historical_rf_call"
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_2_RF_ADMISSION_AUDIT.json",
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_1_INPUT_GUARD_AUDIT.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        },
+        "scientific": {
+          "blocking_reasons": [
+            "historical_rf_metrics_are_not_independent_generalization",
+            "independent_evaluation_split_missing",
+            "generalization_not_verified",
+            "scientific_validation_complete_false"
+          ],
+          "details": {
+            "generalization_verified": false,
+            "historical_rf_status": "reproducible_historical_baseline_only",
+            "scientific_validation_complete": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/WP10_8_ACCEPTANCE.json",
+            "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "training_authorization": {
+          "blocking_reasons": [
+            "explicit_training_authorization_missing"
+          ],
+          "details": {
+            "model_training_executed": false,
+            "training_authorized": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+            "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "weight_integrity": {
+          "blocking_reasons": [],
+          "details": {},
+          "evidence_refs": [
+            "deploy/model_assets.manifest.json",
+            "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_2_RF_ADMISSION_AUDIT.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        }
+      },
+      "label": "BandGap",
+      "model_asset_summary": {
+        "asset_count": 2,
+        "assets": [
+          {
+            "asset_id": "band-gap-rf-model",
+            "declared_paths": [
+              "models/band_gap_rf.pkl"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Composition-feature Random Forest band-gap regressor",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "models/band_gap_rf.pkl",
+              "expected_bytes": 25112002,
+              "expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+              "observed_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 25112002,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "band-gap-rf-metadata",
+            "declared_paths": [
+              "models/band_gap_meta.json"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Metadata and validation metrics for the band-gap random forest",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "models/band_gap_meta.json",
+              "expected_bytes": 388,
+              "expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+              "observed_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 388,
+              "status": "verified",
+              "verified": true
+            }
+          }
+        ],
+        "registered_asset_count": 2,
+        "runtime_binding_verified_count": 2,
+        "weight_integrity_verified_count": 2
+      },
+      "model_ids": [
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    },
+    "matcurvs": {
+      "admission_state": "runtime_binding_verified",
+      "blocking_reasons": [
+        "data:formal_human_gold_not_materialized",
+        "data:independent_real_world_image_truth_missing",
+        "data:one_shot_round2_holdout_already_consumed",
+        "data:new_independent_holdout_missing",
+        "scientific:scientific_validation_not_complete",
+        "scientific:g7_not_ready",
+        "scientific:formal_human_gold_missing",
+        "license:model_weight_license_not_approved",
+        "candidate:formal_holdout_gate_failed",
+        "candidate:mean_abs_error_reduction_below_0.02",
+        "candidate:baseline_retained",
+        "production:candidate_not_accepted",
+        "production:production_approval_missing",
+        "production:production_default_unchanged"
+      ],
+      "candidate_accepted": false,
+      "details": {
+        "baseline_status": "scoped_candidate_baseline_frozen",
+        "formal_holdout_passed": false,
+        "round2_decision": "retain_baseline"
+      },
+      "epistemic_boundaries": [
+        "Runtime inference evidence does not establish image-level scientific accuracy.",
+        "The historical Round 2 one-shot Holdout was not rerun or modified."
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+        "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json",
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family_id": "matcurvs",
+      "gates": {
+        "candidate": {
+          "blocking_reasons": [
+            "formal_holdout_gate_failed",
+            "mean_abs_error_reduction_below_0.02",
+            "baseline_retained"
+          ],
+          "details": {
+            "decision": "retain_baseline",
+            "failed_checks": [
+              "mean_abs_error"
+            ],
+            "violations": [
+              {
+                "check": "mean_abs_error",
+                "requirement": "reduction >= 0.02 and strictly > 0"
+              }
+            ]
+          },
+          "evidence_refs": [
+            "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+            "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "data": {
+          "blocking_reasons": [
+            "formal_human_gold_not_materialized",
+            "independent_real_world_image_truth_missing",
+            "one_shot_round2_holdout_already_consumed",
+            "new_independent_holdout_missing"
+          ],
+          "details": {
+            "formal_human_gold_baseline": false,
+            "holdout_execution_one_shot": true,
+            "human_gold_evaluation_complete": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+            "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json",
+            "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "dependency": {
+          "blocking_reasons": [],
+          "details": {},
+          "evidence_refs": [
+            "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+            "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        },
+        "license": {
+          "blocking_reasons": [
+            "model_weight_license_not_approved"
+          ],
+          "details": {
+            "declared_spdx": [
+              "UNVERIFIED"
+            ]
+          },
+          "evidence_refs": [
+            "deploy/model_assets.manifest.json",
+            "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "production": {
+          "blocking_reasons": [
+            "candidate_not_accepted",
+            "production_approval_missing",
+            "production_default_unchanged"
+          ],
+          "details": {
+            "production": {
+              "production_applied": false,
+              "production_default_changed": false,
+              "release_manifest_created": false,
+              "release_ready": false
+            }
+          },
+          "evidence_refs": [
+            "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "runtime": {
+          "blocking_reasons": [],
+          "details": {
+            "real_inference_verified_asset_count": 6,
+            "scope": "recorded_wp6_6_3_runtime_and_wp10_1_baseline"
+          },
+          "evidence_refs": [
+            "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+            "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        },
+        "scientific": {
+          "blocking_reasons": [
+            "scientific_validation_not_complete",
+            "g7_not_ready",
+            "formal_human_gold_missing"
+          ],
+          "details": {
+            "g7_ready": false,
+            "scientific_validation_complete": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+            "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "weight_integrity": {
+          "blocking_reasons": [],
+          "details": {},
+          "evidence_refs": [
+            "deploy/model_assets.manifest.json",
+            "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        }
+      },
+      "label": "MatCurvs",
+      "model_asset_summary": {
+        "asset_count": 6,
+        "assets": [
+          {
+            "asset_id": "matcurvs-axis-yolo",
+            "declared_paths": [
+              "models/axisLine.pt",
+              "models/axis_yolo11_best.pt"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Axis and plot-box detector",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "models/axisLine.pt",
+              "expected_bytes": 114394713,
+              "expected_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+              "observed_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 114394713,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "matcurvs-legend-yolo",
+            "declared_paths": [
+              "models/legend.pt",
+              "models/legend_yolo11_best.pt"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Legend detector",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "models/legend.pt",
+              "expected_bytes": 114417241,
+              "expected_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+              "observed_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 114417241,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "project-foreground-hybrid",
+            "declared_paths": [
+              "models/mask2foremer_l1_q12_d3_h256_best.pt",
+              "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Foreground segmentation candidate for the guarded hybrid path",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+              "expected_bytes": 301236691,
+              "expected_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+              "observed_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 301236691,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "project-instance-router",
+            "declared_paths": [
+              "models/instance_router_best.pt",
+              "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Instance candidate checkpoint for the ink-support router",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+              "expected_bytes": 238237843,
+              "expected_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+              "observed_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 238237843,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "evidence-fusion-ranker-v3",
+            "declared_paths": [
+              "data/models/evidence_fusion_ranker_v3.json"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Small linear evidence-ranking model",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "data/models/evidence_fusion_ranker_v3.json",
+              "expected_bytes": 6232,
+              "expected_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+              "observed_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 6232,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "curve-connection-scorer-v1",
+            "declared_paths": [
+              "data/models/curve_connection_scorer_v1.json"
+            ],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Small linear trajectory-connection scorer",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "data/models/curve_connection_scorer_v1.json",
+              "expected_bytes": 1832,
+              "expected_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+              "observed_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+              "scope": "manifest_declared_file_sha256",
+              "size_bytes": 1832,
+              "status": "verified",
+              "verified": true
+            }
+          }
+        ],
+        "registered_asset_count": 6,
+        "runtime_binding_verified_count": 6,
+        "weight_integrity_verified_count": 6
+      },
+      "model_ids": [
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "evidence-fusion-ranker-v3",
+        "curve-connection-scorer-v1"
+      ],
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    },
+    "mlip": {
+      "admission_state": "not_registered",
+      "blocking_reasons": [
+        "registration:manifest_not_registered",
+        "weight_integrity:manifest_not_registered",
+        "weight_integrity:upstream_source_and_revision_not_verified",
+        "weight_integrity:file_digest_does_not_establish_registered_model_integrity",
+        "runtime:manifest_not_registered",
+        "runtime:model_not_loaded",
+        "runtime:inference_not_executed",
+        "dependency:mace_torch_dependency_missing",
+        "dependency:isolated_runtime_authorization_pending",
+        "data:scientific_verification_not_completed",
+        "data:energy_forces_stress_and_finite_difference_reference_missing",
+        "scientific:scientific_verified_false",
+        "scientific:energy_forces_stress_and_finite_difference_not_verified",
+        "scientific:upstream_source_and_revision_pending",
+        "license:license_evidence_pending",
+        "candidate:not_registered_in_model_assets_manifest",
+        "candidate:mace_torch_dependency_missing",
+        "candidate:upstream_source_and_revision_pending",
+        "candidate:license_evidence_pending",
+        "candidate:isolated_runtime_authorization_pending",
+        "production:production_not_enabled",
+        "production:production_approval_missing"
+      ],
+      "candidate_accepted": false,
+      "details": {
+        "blocked_reasons": [
+          "not_registered_in_model_assets_manifest",
+          "mace_torch_dependency_missing",
+          "upstream_source_and_revision_pending",
+          "license_evidence_pending",
+          "isolated_runtime_authorization_pending"
+        ],
+        "capability_state": "requires_external_authorization",
+        "status": "blocked"
+      },
+      "epistemic_boundaries": [
+        "File existence and SHA-256 consistency do not prove model loading, inference, or scientific correctness.",
+        "The unregistered weight was not added to the model manifest."
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_4_MLIP_REPORT.md",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family_id": "mlip",
+      "gates": {
+        "candidate": {
+          "blocking_reasons": [
+            "not_registered_in_model_assets_manifest",
+            "mace_torch_dependency_missing",
+            "upstream_source_and_revision_pending",
+            "license_evidence_pending",
+            "isolated_runtime_authorization_pending"
+          ],
+          "details": {},
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "data": {
+          "blocking_reasons": [
+            "scientific_verification_not_completed",
+            "energy_forces_stress_and_finite_difference_reference_missing"
+          ],
+          "details": {},
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_4_MLIP_REPORT.md"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "dependency": {
+          "blocking_reasons": [
+            "mace_torch_dependency_missing",
+            "isolated_runtime_authorization_pending"
+          ],
+          "details": {
+            "ase_module_available": true,
+            "mace_module_available": false,
+            "torch_module_available": true
+          },
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "license": {
+          "blocking_reasons": [
+            "license_evidence_pending"
+          ],
+          "details": {},
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "production": {
+          "blocking_reasons": [
+            "production_not_enabled",
+            "production_approval_missing"
+          ],
+          "details": {},
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "registration": {
+          "blocking_reasons": [
+            "manifest_not_registered"
+          ],
+          "details": {
+            "manifest_asset_count": 13,
+            "registered": false
+          },
+          "evidence_refs": [
+            "deploy/model_assets.manifest.json",
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "runtime": {
+          "blocking_reasons": [
+            "manifest_not_registered",
+            "model_not_loaded",
+            "inference_not_executed"
+          ],
+          "details": {
+            "inference_executed": false,
+            "model_loaded": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "scientific": {
+          "blocking_reasons": [
+            "scientific_verified_false",
+            "energy_forces_stress_and_finite_difference_not_verified",
+            "upstream_source_and_revision_pending"
+          ],
+          "details": {},
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "weight_integrity": {
+          "blocking_reasons": [
+            "manifest_not_registered",
+            "upstream_source_and_revision_not_verified",
+            "file_digest_does_not_establish_registered_model_integrity"
+          ],
+          "details": {
+            "expected_sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+            "file_digest_matches_prior_audit": true,
+            "hash_verification_requested": true,
+            "observed_sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012"
+          },
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+            "deploy/model_assets.manifest.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        }
+      },
+      "label": "MLIP",
+      "model_asset_summary": {
+        "asset_count": 1,
+        "assets": [
+          {
+            "asset_id": "mlip-mace-mp-0b3-medium",
+            "declared_paths": [],
+            "manifest_license_spdx": "UNVERIFIED",
+            "registered": false,
+            "release_license_approved": false,
+            "role": "Unregistered MACE-MP-0b3 Medium potential",
+            "runtime_binding": {
+              "issue": "manifest_not_registered",
+              "source": "unregistered_observed_asset",
+              "verified": false
+            },
+            "weight_integrity": {
+              "blocking_reasons": [
+                "manifest_not_registered",
+                "upstream_source_and_revision_not_verified"
+              ],
+              "display_path": "models/mlip/mace-mp-0b3-medium.model",
+              "expected_bytes": 79472952,
+              "expected_sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+              "file_digest_matches_prior_audit": true,
+              "observed_sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+              "scope": "unregistered_file_digest_against_prior_audit_only",
+              "size_bytes": 79472952,
+              "status": "blocked",
+              "verified": false
+            }
+          }
+        ],
+        "registered_asset_count": 0,
+        "runtime_binding_verified_count": 0,
+        "weight_integrity_verified_count": 0
+      },
+      "model_ids": [
+        "mlip-mace-mp-0b3-medium"
+      ],
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    },
+    "rag": {
+      "admission_state": "runtime_binding_verified",
+      "blocking_reasons": [
+        "data:human_relevance_gold_missing",
+        "data:relevance_status:pending_human_review",
+        "scientific:scientific_validation_not_complete",
+        "scientific:human_relevance_gold_missing",
+        "scientific:controlled_reference_is_not_human_gold_accuracy",
+        "license:explicit_release_license_approval_missing",
+        "candidate:candidate_retrieval_gate_failed",
+        "candidate:offline_candidate_not_accepted",
+        "candidate:baseline_retained",
+        "production:production_promotion_not_allowed",
+        "production:production_approval_missing"
+      ],
+      "candidate_accepted": false,
+      "details": {
+        "embedding_model_hash": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "index_gate_passed": true,
+        "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862"
+      },
+      "epistemic_boundaries": [
+        "Controlled-reference retrieval metrics are not human-gold accuracy.",
+        "The production Dense index was not repaired by this admission audit."
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family_id": "rag",
+      "gates": {
+        "candidate": {
+          "blocking_reasons": [
+            "candidate_retrieval_gate_failed",
+            "offline_candidate_not_accepted",
+            "baseline_retained"
+          ],
+          "details": {
+            "acceptance_status": "baseline_retained_candidate_not_selected",
+            "selected_retrieval_config_id": "hybrid_rrf_equal_c30_rerank512_n20_dedup_after"
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+          ],
+          "passed": false,
+          "status": "blocked"
+        },
+        "data": {
+          "blocking_reasons": [
+            "human_relevance_gold_missing",
+            "relevance_status:pending_human_review"
+          ],
+          "details": {
+            "human_relevance_gold_available": false,
+            "human_reviewed_count": 0,
+            "isolated_index_gate_passed": true,
+            "relevance_status": "pending_human_review"
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json",
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "dependency": {
+          "blocking_reasons": [],
+          "details": {
+            "recorded_loaded_models": [
+              "dense_embedding",
+              "bge_reranker"
+            ]
+          },
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        },
+        "license": {
+          "blocking_reasons": [
+            "explicit_release_license_approval_missing"
+          ],
+          "details": {
+            "declared_spdx": [
+              "Apache-2.0"
+            ]
+          },
+          "evidence_refs": [
+            "deploy/model_assets.manifest.json",
+            "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "production": {
+          "blocking_reasons": [
+            "production_promotion_not_allowed",
+            "production_approval_missing"
+          ],
+          "details": {
+            "production_assets_unchanged": true,
+            "production_switch_not_executed": true
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+          ],
+          "passed": false,
+          "status": "requires_authorization"
+        },
+        "runtime": {
+          "blocking_reasons": [],
+          "details": {
+            "binding_verified": true,
+            "dense_and_reranker_executed": true,
+            "scope": "recorded_wp8_runtime"
+          },
+          "evidence_refs": [
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json",
+            "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        },
+        "scientific": {
+          "blocking_reasons": [
+            "scientific_validation_not_complete",
+            "human_relevance_gold_missing",
+            "controlled_reference_is_not_human_gold_accuracy"
+          ],
+          "details": {
+            "scientific_validation_complete": false
+          },
+          "evidence_refs": [
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+            "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json"
+          ],
+          "passed": false,
+          "status": "requires_human_review"
+        },
+        "weight_integrity": {
+          "blocking_reasons": [],
+          "details": {
+            "primary_weight_files": [
+              "rag-qwen3-embedding-0-6b",
+              "rag-bge-reranker-v2-m3"
+            ]
+          },
+          "evidence_refs": [
+            "deploy/model_assets.manifest.json",
+            "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json"
+          ],
+          "passed": true,
+          "status": "passed"
+        }
+      },
+      "label": "RAG",
+      "model_asset_summary": {
+        "asset_count": 2,
+        "assets": [
+          {
+            "asset_id": "rag-qwen3-embedding-0-6b",
+            "declared_paths": [
+              "models/Qwen3-Embedding-0.6B"
+            ],
+            "manifest_license_spdx": "Apache-2.0",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Dense semantic embedding for local literature retrieval",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "models/Qwen3-Embedding-0.6B/model.safetensors",
+              "expected_bytes": 1191586416,
+              "expected_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "observed_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "scope": "primary_tensor_file_only",
+              "size_bytes": 1191586416,
+              "status": "verified",
+              "verified": true
+            }
+          },
+          {
+            "asset_id": "rag-bge-reranker-v2-m3",
+            "declared_paths": [
+              "models/BAAI-bge-reranker-v2-m3"
+            ],
+            "manifest_license_spdx": "Apache-2.0",
+            "registered": true,
+            "release_license_approved": false,
+            "role": "Cross-encoder reranking for local literature retrieval",
+            "runtime_binding": {
+              "issue": null,
+              "source": "model_registry",
+              "verified": true
+            },
+            "weight_integrity": {
+              "blocking_reasons": [],
+              "display_path": "models/BAAI-bge-reranker-v2-m3/model.safetensors",
+              "expected_bytes": 2271071852,
+              "expected_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+              "observed_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+              "scope": "primary_tensor_file_only",
+              "size_bytes": 2271071852,
+              "status": "verified",
+              "verified": true
+            }
+          }
+        ],
+        "registered_asset_count": 2,
+        "runtime_binding_verified_count": 2,
+        "weight_integrity_verified_count": 2
+      },
+      "model_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "production_approved": false,
+      "promotion_allowed": false,
+      "scientifically_evaluated": false
+    }
+  },
+  "gate_summary": {
+    "candidate": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "data": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "dependency": {
+      "blocked_family_count": 1,
+      "passed_family_count": 3
+    },
+    "license": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "production": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "registration": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "runtime": {
+      "blocked_family_count": 1,
+      "passed_family_count": 3
+    },
+    "scientific": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "training_authorization": {
+      "blocked_family_count": 4,
+      "passed_family_count": 0
+    },
+    "weight_integrity": {
+      "blocked_family_count": 1,
+      "passed_family_count": 3
+    }
+  },
+  "generated_at": "2026-12-30T02:44:54Z",
+  "input_fingerprints": [
+    {
+      "bytes": 17313,
+      "exists": true,
+      "path": "deploy/model_assets.manifest.json",
+      "role": "model_asset_manifest",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    {
+      "bytes": 20283,
+      "exists": true,
+      "path": "docs/roadmap/phase0/MAT_AI_MODEL_REGISTRY_AUDIT.json",
+      "role": "historical_registry_audit",
+      "sha256": "a895c55677c66deb5c2507996f06ce82a07fc46ced51a29021046c5d95d0b9bf"
+    },
+    {
+      "bytes": 24183,
+      "exists": true,
+      "path": "docs/roadmap/phase1/MAT_AI_MODEL_ADMISSION.json",
+      "role": "historical_model_admission",
+      "sha256": "dd6bb7d75d212fb408a2889c55246cd8edac8c6b636f4ccbb4773a997f9e2c23"
+    },
+    {
+      "bytes": 4961,
+      "exists": true,
+      "path": "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json",
+      "role": "runtime_capability_evidence",
+      "sha256": "98dcae7377430f81c1a64b4563ac47daaed593784c334487a029c173f3eba168"
+    },
+    {
+      "bytes": 5890,
+      "exists": true,
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_2_rag_acceptance.json",
+      "role": "rag_runtime_and_weight_evidence",
+      "sha256": "ad7f76eba3e99b8b647619405575815d91738dd181362489f580f97e80577e07"
+    },
+    {
+      "bytes": 914,
+      "exists": true,
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+      "role": "rag_index_integrity_evidence",
+      "sha256": "b4016a14c7143a1ee144ee9227af1587bcc37502d65e0ba05f9fbacd2f1455c1"
+    },
+    {
+      "bytes": 1514,
+      "exists": true,
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json",
+      "role": "rag_relevance_gap_evidence",
+      "sha256": "6ec01d3833805003d40b4668a9c811287b149f7fbc8122f99414fc41d0aea412"
+    },
+    {
+      "bytes": 2376,
+      "exists": true,
+      "path": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+      "role": "rag_candidate_acceptance_evidence",
+      "sha256": "5af6e34cc751cf90b031ebc74c47c0917869c732bf8245508d1e84d527e01fe8"
+    },
+    {
+      "bytes": 94470,
+      "exists": true,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+      "role": "matcurvs_baseline_evidence",
+      "sha256": "1cc19f65d4603879ce90fac364f87bfbeb12d366a89d2a1ef84bfc1015621ea6"
+    },
+    {
+      "bytes": 25323,
+      "exists": true,
+      "path": "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json",
+      "role": "matcurvs_candidate_freeze_evidence",
+      "sha256": "c15e71d3f77db673c6e3f1cdf6489e89d0852ebfcc730e9c5a54927678cf85a3"
+    },
+    {
+      "bytes": 8064,
+      "exists": true,
+      "path": "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+      "role": "matcurvs_one_shot_holdout_evidence",
+      "sha256": "1b5e5d6ee4345d82a704853cda700a505bd7c995447a7ac1e725514735d89c98"
+    },
+    {
+      "bytes": 1182,
+      "exists": true,
+      "path": "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/WP10_8_ACCEPTANCE.json",
+      "role": "bandgap_historical_audit_evidence",
+      "sha256": "cc077dff6eebc06106ade5a66f1540607779f6e19363fed40f4cde2a1840bd66"
+    },
+    {
+      "bytes": 8134,
+      "exists": true,
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+      "role": "bandgap_training_readiness_evidence",
+      "sha256": "30fd0137deef9c373abffe45f0fd7a1ef095ca30ce9da6a56176bb038df1938e"
+    },
+    {
+      "bytes": 6880,
+      "exists": true,
+      "path": "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+      "role": "bandgap_blocker_register",
+      "sha256": "72b1b520a834dc403998e66c5b9a317886dc24565ef4032b3026700340a53c41"
+    },
+    {
+      "bytes": 1484,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json",
+      "role": "bandgap_dual_route_evidence",
+      "sha256": "dabdae1828d8495ee4137729ba207648687a59974404b4ad1aeb21b491a0cca2"
+    },
+    {
+      "bytes": 35422,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_1_INPUT_GUARD_AUDIT.json",
+      "role": "bandgap_input_guard_evidence",
+      "sha256": "e62877fbdc2a473d2c32111dded0c71b227d9775188442056b8326db995ee1f5"
+    },
+    {
+      "bytes": 3547,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_2_RF_ADMISSION_AUDIT.json",
+      "role": "bandgap_runtime_admission_evidence",
+      "sha256": "e733b378c7d87d5106e0b838827e9e42e4398132d8ca66cfbc0105bfd595e3f9"
+    },
+    {
+      "bytes": 1049,
+      "exists": true,
+      "path": "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_9_CANDIDATE_DATASET_MANIFEST.json",
+      "role": "bandgap_dataset_preparation_evidence",
+      "sha256": "9c643db0056b2d25810e71345d87585d5e676e0e45ebe8b4dcbb929eca783030"
+    },
+    {
+      "bytes": 2301,
+      "exists": true,
+      "path": "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+      "role": "bandgap_generalization_evidence",
+      "sha256": "c1fbf2e0dc89af9c6d94c523ede074a6d59dd0126ca25e3ff58ef6ffe4ea1f2f"
+    },
+    {
+      "bytes": 62491,
+      "exists": true,
+      "path": "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+      "role": "bandgap_candidate_acceptance_evidence",
+      "sha256": "68f54d1b1af429cdcfc01d1cd28c1ae71deb924785e7bed784c3a264591b0cea"
+    },
+    {
+      "bytes": 1448,
+      "exists": true,
+      "path": "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+      "role": "mlip_weight_and_runtime_evidence",
+      "sha256": "23ceff1094503305a9103d74929f69174b18eb4563ead9ec2d83821a586ecbbd"
+    }
+  ],
+  "input_load_errors": [],
+  "phase": "Phase 4",
+  "policy": {
+    "candidate_acceptance_is_not_production_approval": true,
+    "dependencies_installed_or_upgraded": false,
+    "dependency_or_hash_success_is_not_scientific_validation": true,
+    "missing_or_incomplete_approval_is_fail_closed": true,
+    "model_loaded_or_inferred_by_phase4": false,
+    "model_manifest_modified": false,
+    "model_registered_by_phase4": false,
+    "model_weights_modified": false,
+    "production_switch_executed": false,
+    "runtime_binding_is_not_scientific_validation": true,
+    "scientific_evaluation_is_not_candidate_acceptance": true,
+    "second_admission_contract_created": false,
+    "second_model_registry_created": false,
+    "services_started_stopped_or_restarted": false,
+    "source_admission_contract": "matcurvs_patch.runtime.model_admission",
+    "source_registry": "matcurvs_patch.runtime.model_registry.ModelRegistry",
+    "training_or_tuning_executed": false
+  },
+  "read_only": true,
+  "roadmap_version": "1.0",
+  "schema_version": "mat-ai/roadmap-phase4-model-admission-view/v1",
+  "source_registry_summary": {
+    "candidate_accepted_count": 0,
+    "model_count": 14,
+    "production_approved_count": 0,
+    "registered_model_count": 13,
+    "runtime_binding_verified_count": 13,
+    "scientifically_evaluated_count": 0,
+    "weight_integrity_verified_count": 0
+  },
+  "summary": {
+    "blocked_family_count": 4,
+    "candidate_accepted_family_count": 0,
+    "data_ready_family_count": 0,
+    "dependency_verified_family_count": 3,
+    "family_count": 4,
+    "manifest_registered_asset_count": 13,
+    "phase4_model_asset_count": 11,
+    "phase4_registered_asset_count": 10,
+    "phase4_unregistered_observed_asset_count": 1,
+    "production_approved_family_count": 0,
+    "runtime_verified_family_count": 3,
+    "scientifically_evaluated_family_count": 0,
+    "weight_hash_verification_executed": true,
+    "weight_integrity_verified_asset_count": 10
+  },
+  "unresolved_items": [
+    {
+      "blocking_reasons": [
+        "human_relevance_gold_missing",
+        "relevance_status:pending_human_review"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_1_INDEX_BUILD_ACCEPTANCE.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "rag",
+      "gate": "data",
+      "item_id": "phase4:rag:data",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_validation_not_complete",
+        "human_relevance_gold_missing",
+        "controlled_reference_is_not_human_gold_accuracy"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_2_RELEVANCE_BENCHMARK_SPEC.json"
+      ],
+      "family": "rag",
+      "gate": "scientific",
+      "item_id": "phase4:rag:scientific",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "explicit_release_license_approval_missing"
+      ],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/release/stage20/wp6_model_dependencies/wp6_6_3_capability_matrix.json"
+      ],
+      "family": "rag",
+      "gate": "license",
+      "item_id": "phase4:rag:license",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_retrieval_gate_failed",
+        "offline_candidate_not_accepted",
+        "baseline_retained"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "rag",
+      "gate": "candidate",
+      "item_id": "phase4:rag:candidate",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "production_promotion_not_allowed",
+        "production_approval_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "rag",
+      "gate": "production",
+      "item_id": "phase4:rag:production",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "formal_human_gold_not_materialized",
+        "independent_real_world_image_truth_missing",
+        "one_shot_round2_holdout_already_consumed",
+        "new_independent_holdout_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+        "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json",
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+      ],
+      "family": "matcurvs",
+      "gate": "data",
+      "item_id": "phase4:matcurvs:data",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_validation_not_complete",
+        "g7_not_ready",
+        "formal_human_gold_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+      ],
+      "family": "matcurvs",
+      "gate": "scientific",
+      "item_id": "phase4:matcurvs:scientific",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "model_weight_license_not_approved"
+      ],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json"
+      ],
+      "family": "matcurvs",
+      "gate": "license",
+      "item_id": "phase4:matcurvs:license",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "formal_holdout_gate_failed",
+        "mean_abs_error_reduction_below_0.02",
+        "baseline_retained"
+      ],
+      "evidence_refs": [
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+        "data/reports/matcurvs_round2/span_filter_scoped_candidate_v1/candidate_freeze.json"
+      ],
+      "family": "matcurvs",
+      "gate": "candidate",
+      "item_id": "phase4:matcurvs:candidate",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_not_accepted",
+        "production_approval_missing",
+        "production_default_unchanged"
+      ],
+      "evidence_refs": [
+        "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json"
+      ],
+      "family": "matcurvs",
+      "gate": "production",
+      "item_id": "phase4:matcurvs:production",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "training_license_review_required",
+        "pending_label_review",
+        "element_feature_training_disposition_missing",
+        "independent_evaluation_split_missing",
+        "verified_structure_pairing_count_zero",
+        "candidate_runtime_dependencies_missing",
+        "explicit_training_and_ablation_authorization_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_9_CANDIDATE_DATASET_MANIFEST.json"
+      ],
+      "family": "bandgap",
+      "gate": "data",
+      "item_id": "phase4:bandgap:data",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "historical_rf_metrics_are_not_independent_generalization",
+        "independent_evaluation_split_missing",
+        "generalization_not_verified",
+        "scientific_validation_complete_false"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_8_bandgap_optimization_20261229T180701Z/WP10_8_ACCEPTANCE.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json"
+      ],
+      "family": "bandgap",
+      "gate": "scientific",
+      "item_id": "phase4:bandgap:scientific",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "training_license_not_approved",
+        "model_asset_license_unverified"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_TRAINING_READINESS.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family": "bandgap",
+      "gate": "license",
+      "item_id": "phase4:bandgap:license",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "explicit_training_authorization_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_5_BLOCKER_REGISTER.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "bandgap",
+      "gate": "training_authorization",
+      "item_id": "phase4:bandgap:training_authorization",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "accepted_candidate_count_zero",
+        "decision_retain_baseline",
+        "candidate_promoted_false"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_ACCEPTANCE.json",
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json"
+      ],
+      "family": "bandgap",
+      "gate": "candidate",
+      "item_id": "phase4:bandgap:candidate",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "candidate_not_accepted",
+        "production_approval_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp10_12_candidate_acceptance_20261230T004432Z/WP10_CANDIDATE_ACCEPTANCE.json",
+        "docs/audit/wp10_10_bandgap_dual_route_20261230T001131Z/WP10_10_ACCEPTANCE.json"
+      ],
+      "family": "bandgap",
+      "gate": "production",
+      "item_id": "phase4:bandgap:production",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "manifest_not_registered"
+      ],
+      "evidence_refs": [
+        "deploy/model_assets.manifest.json",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "registration",
+      "item_id": "phase4:mlip:registration",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "manifest_not_registered",
+        "upstream_source_and_revision_not_verified",
+        "file_digest_does_not_establish_registered_model_integrity"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+        "deploy/model_assets.manifest.json"
+      ],
+      "family": "mlip",
+      "gate": "weight_integrity",
+      "item_id": "phase4:mlip:weight_integrity",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "manifest_not_registered",
+        "model_not_loaded",
+        "inference_not_executed"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "runtime",
+      "item_id": "phase4:mlip:runtime",
+      "status": "requires_authorization"
+    },
+    {
+      "blocking_reasons": [
+        "mace_torch_dependency_missing",
+        "isolated_runtime_authorization_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "dependency",
+      "item_id": "phase4:mlip:dependency",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_verification_not_completed",
+        "energy_forces_stress_and_finite_difference_reference_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json",
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/WP8_4_MLIP_REPORT.md"
+      ],
+      "family": "mlip",
+      "gate": "data",
+      "item_id": "phase4:mlip:data",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "scientific_verified_false",
+        "energy_forces_stress_and_finite_difference_not_verified",
+        "upstream_source_and_revision_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "scientific",
+      "item_id": "phase4:mlip:scientific",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "license_evidence_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "license",
+      "item_id": "phase4:mlip:license",
+      "status": "requires_human_review"
+    },
+    {
+      "blocking_reasons": [
+        "not_registered_in_model_assets_manifest",
+        "mace_torch_dependency_missing",
+        "upstream_source_and_revision_pending",
+        "license_evidence_pending",
+        "isolated_runtime_authorization_pending"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "candidate",
+      "item_id": "phase4:mlip:candidate",
+      "status": "blocked"
+    },
+    {
+      "blocking_reasons": [
+        "production_not_enabled",
+        "production_approval_missing"
+      ],
+      "evidence_refs": [
+        "docs/audit/wp8_batch_acceptance_20261229T094341Z/wp8_4_mlip_acceptance.json"
+      ],
+      "family": "mlip",
+      "gate": "production",
+      "item_id": "phase4:mlip:production",
+      "status": "requires_authorization"
+    }
+  ],
+  "view_digest_without_timestamp": "4ddc3d2799513dc2e2a4d2815151d64383c87ab4281e1a51a4f94f5209df6fec"
+}

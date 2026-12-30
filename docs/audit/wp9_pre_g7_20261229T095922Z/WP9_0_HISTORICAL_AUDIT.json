@@ -1,0 +1,1426 @@
+{
+  "audit_checks": {
+    "dataset_manifest_hashes_match": true,
+    "dataset_manifest_present": true,
+    "dataset_split_counts_match": true,
+    "historical_holdout_locked": true,
+    "holdout_lock_matches_split": true,
+    "project_model_hash_mismatches_zero": true,
+    "round2_execution_evidence_verified": true,
+    "stage10_audit_present": true,
+    "training_code_present": true,
+    "training_configs_present": true
+  },
+  "data_governance": {
+    "checks": {
+      "curve_split_sum_matches_manifest": true,
+      "holdout_lock_matches_expanded_holdout": true,
+      "manifest_file_hashes": {
+        "all_match": true,
+        "checks": [
+          {
+            "actual_sha256": "a02a0bbf332f0d7cab17a72cb54da0c22c4872499071121d044699d875041295",
+            "exists": true,
+            "expected_sha256": "a02a0bbf332f0d7cab17a72cb54da0c22c4872499071121d044699d875041295",
+            "match": true,
+            "name": "duplicates",
+            "path": "data/governance/matcurvs_l1_stage4_v1/duplicate_report.json"
+          },
+          {
+            "actual_sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd",
+            "exists": true,
+            "expected_sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd",
+            "match": true,
+            "name": "holdout_lock",
+            "path": "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json"
+          },
+          {
+            "actual_sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea",
+            "exists": true,
+            "expected_sha256": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea",
+            "match": true,
+            "name": "labels",
+            "path": "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl"
+          },
+          {
+            "actual_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+            "exists": true,
+            "expected_sha256": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+            "match": true,
+            "name": "samples",
+            "path": "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl"
+          },
+          {
+            "actual_sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+            "exists": true,
+            "expected_sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+            "match": true,
+            "name": "splits",
+            "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json"
+          }
+        ]
+      },
+      "sample_split_sum_matches_manifest": true
+    },
+    "dataset_report": {
+      "bytes": 1681,
+      "exists": true,
+      "kind": "file",
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_report.json",
+      "sha256": "0c85e3d9b21ef54da14ff6cac62f6be00d05183f447baad88d4158cbc5a02a56"
+    },
+    "holdout_lock": {
+      "bytes": 21319,
+      "exists": true,
+      "kind": "file",
+      "path": "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+      "sha256": "82bd1efa0a558f3476eb51253ccabf554cb332c03a146314a4c0c01dc1c864dd"
+    },
+    "identity": {
+      "curve_count": 455,
+      "dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+      "dataset_id": "matcurvs_l1",
+      "dataset_version": "stage4-v1",
+      "label_origin": {
+        "human_manual": 204
+      },
+      "license_status": {
+        "access_controlled": 204
+      },
+      "publication_eligible": false,
+      "sample_count": 204,
+      "source_version": "public-l1-204"
+    },
+    "load_errors": {
+      "dataset_manifest": null,
+      "dataset_report": null,
+      "holdout_lock": null,
+      "split_manifest": null
+    },
+    "manifest": {
+      "bytes": 1382,
+      "exists": true,
+      "kind": "file",
+      "path": "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "sha256": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29"
+    },
+    "observed_files": [
+      "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json",
+      "data/governance/matcurvs_l1_stage4_v1/dataset_report.json",
+      "data/governance/matcurvs_l1_stage4_v1/duplicate_report.json",
+      "data/governance/matcurvs_l1_stage4_v1/holdout_lock.json",
+      "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl",
+      "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl",
+      "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+      "data/governance/matcurvs_l1_stage4_v1/usage_foreground_train_val_v1.json"
+    ],
+    "split_manifest": {
+      "bytes": 46719,
+      "exists": true,
+      "kind": "file",
+      "path": "data/governance/matcurvs_l1_stage4_v1/split_manifest.json",
+      "sha256": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6"
+    },
+    "splits": {
+      "curve_counts": {
+        "holdout": 203,
+        "train": 198,
+        "val": 54
+      },
+      "holdout_group_count": 72,
+      "holdout_locked": true,
+      "locked_group_count": 72,
+      "locked_sample_count": 90,
+      "sample_counts": {
+        "holdout": 90,
+        "train": 91,
+        "val": 23
+      }
+    }
+  },
+  "evaluation_evidence": {
+    "baseline_manifest.json": {
+      "ok": true,
+      "path": "data/reports/stage10/baseline_manifest.json",
+      "sha256": "859720e30757ae6c2931269855b3d8de993aef01fc40745438368b76103ee577",
+      "status": "verified"
+    },
+    "evaluation_protocol_audit.json": {
+      "invalid_report_count": 0,
+      "ok": true,
+      "path": "data/reports/stage10/evaluation_protocol_audit.json",
+      "report_count": 21,
+      "sha256": "aa21ed65fb85455fb3f252fa242cbf0ca719bc388981266e1533a762d2d8d7b5",
+      "status": "verified"
+    },
+    "experiment_registry_audit.json": {
+      "invalid_record_count": 0,
+      "ok": true,
+      "path": "data/reports/stage10/experiment_registry_audit.json",
+      "record_count": 6,
+      "sha256": "1b454c8b38687d71adb135ba63018a99523d829682038ac7684a5de745dc19c1",
+      "status": "verified"
+    },
+    "promotion_decision_audit.json": {
+      "decision_count": 6,
+      "ok": true,
+      "path": "data/reports/stage10/promotion_decision_audit.json",
+      "sha256": "5890756b043032a99b92209db58313473b6905c16af7db570348163c01b91368",
+      "status": "verified"
+    },
+    "stage10_acceptance.json": {
+      "ok": true,
+      "path": "data/reports/stage10/stage10_acceptance.json",
+      "release_ready": false,
+      "sha256": "e9185b243525a8f841aeb0fdda655c56f0b18e8c4100b54084a43af8de6b97f7",
+      "status": "requires_live_dataset"
+    },
+    "task_coverage.json": {
+      "ok": null,
+      "path": "data/reports/stage10/task_coverage.json",
+      "sha256": "da2ad6677113433644eb90ed7faecdb32626c37c43371b9707741f7589d1242d",
+      "status": null,
+      "tasks": {
+        "axis_calibration": "verified",
+        "curve_count": "verified",
+        "curve_tracking": "verified",
+        "embedding_centerline": "needs_review",
+        "evidence_fusion": "requires_live_dataset",
+        "foreground": "verified",
+        "legend_binding": "requires_live_dataset",
+        "ocr": "requires_live_dataset"
+      }
+    }
+  },
+  "experiments": {
+    "registry": {
+      "bytes": 109632,
+      "exists": true,
+      "kind": "file",
+      "path": "data/model_optimization_pilot/model_experiments.jsonl",
+      "record_count": 6,
+      "sha256": "7b01054fb53cde55da634311ae987c70319a8713669424a5fb377cd328f7692d"
+    },
+    "registry_records": [
+      {
+        "checkpoint_project_path": "data/model_optimization_pilot/foreground_governed_candidate_v1/mask2foremer_l1_q12_d3_h256_best.pt",
+        "checkpoint_sha256": "b58c8bedc811c5272b4bcdfc8ad22656b0b4508c0439af2c09b05abf40bca226",
+        "created_at": "2026-12-24T14:56:24+00:00",
+        "experiment_id": "foreground-stage4-v1-bce-dice-iou-seed42",
+        "model_id": "foreground-mask2former",
+        "task": "foreground"
+      },
+      {
+        "checkpoint_project_path": "data/model_optimization_pilot/foreground_governed_candidate_v2_official_iou/mask2foremer_l1_q12_d3_h256_best.pt",
+        "checkpoint_sha256": "7ab929116c639f8858e09509495b484124d3092d9cdabaf6b83845023745fa7d",
+        "created_at": "2026-12-24T14:59:41+00:00",
+        "experiment_id": "foreground-stage4-v2-official-iou-seed42",
+        "model_id": "foreground-mask2former",
+        "task": "foreground"
+      },
+      {
+        "checkpoint_project_path": "data/model_optimization_pilot/foreground_governed_candidate_v3_synth2000/mask2foremer_l1_q12_d3_h256_best.pt",
+        "checkpoint_sha256": "0fb79b2f93587894aa87a7ecdf1932ce52df7f1cbb82f08eff410453a6c19f74",
+        "created_at": "2026-12-24T15:09:21+00:00",
+        "experiment_id": "foreground-stage4-v3-official-iou-synth2000-seed42",
+        "model_id": "foreground-mask2former",
+        "task": "foreground"
+      },
+      {
+        "checkpoint_project_path": "data/model_optimization_pilot/embedding_governed_candidate_v2/embedding_best.pt",
+        "checkpoint_sha256": "fc2bf486858f7cc435d744463b67bb54d76a84b89af4fc2c95dfdca460bcdc3d",
+        "created_at": "2026-12-24T15:31:49+00:00",
+        "experiment_id": "embedding-stage4-v2-freeze-composite-seed42",
+        "model_id": "embedding-mask2former",
+        "task": "embedding_centerline"
+      },
+      {
+        "checkpoint_project_path": "data/model_optimization_pilot/tracking_governed_candidate_v1/connection_scorer.json",
+        "checkpoint_sha256": "5876b6f1bbda9ebaaaf300c8052ed5cb42bfd32b6bc648ff70ab87b9d838aa70",
+        "created_at": "2026-12-24T15:44:45+00:00",
+        "experiment_id": "tracking-stage4-v1-balanced-logistic-seed42",
+        "model_id": "curve-connection-scorer-governed-v1",
+        "task": "curve_tracking"
+      },
+      {
+        "checkpoint_project_path": "data/model_optimization_pilot/curve_count_governed_candidate_v1/curve_count_model.json",
+        "checkpoint_sha256": "d30ce13cb00b1d119c1f4c5c2d37f16b8449fdb824406198aaf8e4affb57fd6d",
+        "created_at": "2026-12-24T15:53:53+00:00",
+        "experiment_id": "curve-count-stage4-v1-ridge-seed42",
+        "model_id": "curve-count-ridge-governed-v1",
+        "task": "curve_count"
+      }
+    ],
+    "training_run_count": 7,
+    "training_runs": [
+      {
+        "config_project_path": "configs/model_optimization/curve_count_candidate_v1.json",
+        "dataset_version": "stage4-v1",
+        "declared_model_sha256": "d30ce13cb00b1d119c1f4c5c2d37f16b8449fdb824406198aaf8e4affb57fd6d",
+        "holdout_used": false,
+        "model_id": "curve-count-ridge-governed-v1",
+        "model_project_path": "data/model_optimization_pilot/curve_count_governed_candidate_v1/curve_count_model.json",
+        "path": "data/model_optimization_pilot/curve_count_governed_candidate_v1/training_run.json",
+        "schema_version": "mat-ai/curve-count-training-run/v1",
+        "sha256": "8f3c5a6f667e2ba346cc43461fbb234dc9ea2b074964d82e9bf9560c1ebeb4af",
+        "task_hint": "curve_count_governed_candidate_v1",
+        "training_command": "scripts/train_curve_count.py --dataset-dir data/governance/matcurvs_l1_stage4_v1 --config configs/model_optimization/curve_count_candidate_v1.json --output-dir data/model_optimization_pilot/curve_count_governed_candidate_v1 --json",
+        "training_script": "scripts/train_curve_count.py"
+      },
+      {
+        "config_project_path": null,
+        "dataset_version": null,
+        "declared_model_sha256": null,
+        "holdout_used": null,
+        "model_id": null,
+        "model_project_path": null,
+        "path": "data/model_optimization_pilot/embedding_governed_candidate_v1/training_run.json",
+        "schema_version": "mat-ai/embedding-training-run/v1",
+        "sha256": "608756234c1c5df3b4e2bb517d3964215f1ca72dca00ca5b028479bffb864bbd",
+        "task_hint": "embedding_governed_candidate_v1",
+        "training_command": null,
+        "training_script": null
+      },
+      {
+        "config_project_path": null,
+        "dataset_version": null,
+        "declared_model_sha256": null,
+        "holdout_used": null,
+        "model_id": null,
+        "model_project_path": null,
+        "path": "data/model_optimization_pilot/embedding_governed_candidate_v2/training_run.json",
+        "schema_version": "mat-ai/embedding-training-run/v1",
+        "sha256": "33b95c333626a4408ecac458b81685c15d3a9a76254e2ac7fedd02db38d7d198",
+        "task_hint": "embedding_governed_candidate_v2",
+        "training_command": null,
+        "training_script": null
+      },
+      {
+        "config_project_path": null,
+        "dataset_version": null,
+        "declared_model_sha256": null,
+        "holdout_used": null,
+        "model_id": null,
+        "model_project_path": null,
+        "path": "data/model_optimization_pilot/foreground_governed_candidate_v1/training_run.json",
+        "schema_version": null,
+        "sha256": "77915eca5f5fe6fb4afacaa89a19649ffebc3745f506a86450de2fc9d126d5ca",
+        "task_hint": "foreground_governed_candidate_v1",
+        "training_command": null,
+        "training_script": null
+      },
+      {
+        "config_project_path": null,
+        "dataset_version": null,
+        "declared_model_sha256": null,
+        "holdout_used": null,
+        "model_id": null,
+        "model_project_path": null,
+        "path": "data/model_optimization_pilot/foreground_governed_candidate_v2_official_iou/training_run.json",
+        "schema_version": null,
+        "sha256": "4b198dbba2abd64d743d3b5d2d7550440f6e2b790ab62290f5a7ad940a391d0b",
+        "task_hint": "foreground_governed_candidate_v2_official_iou",
+        "training_command": null,
+        "training_script": null
+      },
+      {
+        "config_project_path": null,
+        "dataset_version": null,
+        "declared_model_sha256": null,
+        "holdout_used": null,
+        "model_id": null,
+        "model_project_path": null,
+        "path": "data/model_optimization_pilot/foreground_governed_candidate_v3_synth2000/training_run.json",
+        "schema_version": null,
+        "sha256": "28dafc0d63ba8f090a7e896ede100046b9cf2706a296e8bfc65ddf2b14fe435d",
+        "task_hint": "foreground_governed_candidate_v3_synth2000",
+        "training_command": null,
+        "training_script": null
+      },
+      {
+        "config_project_path": "configs/model_optimization/tracking_candidate_v1.json",
+        "dataset_version": "stage4-v1",
+        "declared_model_sha256": "5876b6f1bbda9ebaaaf300c8052ed5cb42bfd32b6bc648ff70ab87b9d838aa70",
+        "holdout_used": false,
+        "model_id": "curve-connection-scorer-governed-v1",
+        "model_project_path": "data/model_optimization_pilot/tracking_governed_candidate_v1/connection_scorer.json",
+        "path": "data/model_optimization_pilot/tracking_governed_candidate_v1/training_run.json",
+        "schema_version": "mat-ai/tracking-training-run/v1",
+        "sha256": "9f78b282287139a0eaff2284f9389f0b9930aecaf8cc4a0d50c1abc13b3da290",
+        "task_hint": "tracking_governed_candidate_v1",
+        "training_command": "scripts/train_connection_scorer.py --dataset-dir data/governance/matcurvs_l1_stage4_v1 --config configs/model_optimization/tracking_candidate_v1.json --output-dir data/model_optimization_pilot/tracking_governed_candidate_v1 --json",
+        "training_script": "scripts/train_connection_scorer.py"
+      }
+    ]
+  },
+  "generated_at": "2026-12-29T09:59:22+00:00",
+  "historical_boundary": {
+    "allowed_use": [
+      "historical_error_analysis",
+      "baseline_context",
+      "regression_context"
+    ],
+    "forbidden_use": [
+      "new_hyperparameter_or_threshold_tuning",
+      "new_candidate_promotion_evidence",
+      "training_data",
+      "independent_gold_dataset_replacement"
+    ],
+    "historical_holdout_consumed_for_round2": true,
+    "holdout_reuse_allowed": false
+  },
+  "historical_error_propagation": {
+    "auto_k_by_count_direction": {
+      "exact": {
+        "curve_weighted_lr05": 0.7938931297709924,
+        "mean_matched_iou": 0.5863053388366887,
+        "panel_lr05": 0.7775757575757576,
+        "panels": 55,
+        "zero_lr05_panels": 8
+      },
+      "over": {
+        "curve_weighted_lr05": 0.3,
+        "mean_matched_iou": 0.46533304678901255,
+        "panel_lr05": 0.308641975308642,
+        "panels": 27,
+        "zero_lr05_panels": 17
+      },
+      "under": {
+        "curve_weighted_lr05": 0.4375,
+        "mean_matched_iou": 0.5171196862501526,
+        "panel_lr05": 0.42083333333333334,
+        "panels": 8,
+        "zero_lr05_panels": 1
+      }
+    },
+    "auto_k_overall": {
+      "curve_weighted_lr05": 0.6403940886699507,
+      "exact_count_panels": 55,
+      "exact_count_rate": 0.6111111111111112,
+      "gt_curves": 203,
+      "latency_seconds_p50": 7.047000000000001,
+      "latency_seconds_p95": 20.365700000000004,
+      "mean_abs_count_error": 0.6,
+      "mean_matched_iou": 0.543863815436916,
+      "panel_lr05": 0.6051851851851852,
+      "panels": 90
+    },
+    "availability": {
+      "axis_calibration_metrics": "available",
+      "curve_count_metrics": "available",
+      "curve_structure_metrics": "available",
+      "end_to_end_scientific_success_rate": "not_defined_by_current_baseline",
+      "legend_binding_accuracy": "unavailable_no_legend_gt",
+      "panel_detection_accuracy": "unavailable_in_current_reports",
+      "peak_position_accuracy": "unavailable_no_peak_gt"
+    },
+    "available": true,
+    "boundary": "本报告只分析既有锁定 v92/v93 基线的逐面板结果；Holdout 不用于阈值、规则或模型选择。曲线结构与计数指标不能替代完整科研结论正确率。",
+    "error_propagation": {
+      "exact_count_panels": {
+        "curve_weighted_lr05": 0.7938931297709924,
+        "curve_weighted_lr06": 0.5877862595419847,
+        "curve_weighted_lr07": 0.3893129770992366,
+        "error_panels": 0,
+        "exact_count_panels": 55,
+        "exact_count_rate": 1.0,
+        "full_lr05_panels": 38,
+        "gt_curves": 131,
+        "latency_seconds_p50": 6.096,
+        "latency_seconds_p95": 18.3074,
+        "mean_abs_count_error": 0.0,
+        "mean_matched_iou": 0.5863053388366887,
+        "panel_lr05": 0.7775757575757576,
+        "panel_lr06": 0.5309090909090909,
+        "panel_lr07": 0.3409090909090909,
+        "panels": 55,
+        "partial_lr05_panels": 9,
+        "valid_panels": 55,
+        "zero_lr05_panels": 8
+      },
+      "mean_matched_iou_gap_exact_minus_wrong": 0.1091353458851298,
+      "panel_lr05_gap_exact_minus_wrong": 0.44329004329004335,
+      "route_panel_lr05_gap_lite_minus_plottracer": 0.2535107169253511,
+      "wrong_count_panels": {
+        "curve_weighted_lr05": 0.3611111111111111,
+        "curve_weighted_lr06": 0.25,
+        "curve_weighted_lr07": 0.09722222222222222,
+        "error_panels": 0,
+        "exact_count_panels": 0,
+        "exact_count_rate": 0.0,
+        "full_lr05_panels": 7,
+        "gt_curves": 72,
+        "latency_seconds_p50": 8.743,
+        "latency_seconds_p95": 27.428199999999997,
+        "mean_abs_count_error": 1.542857142857143,
+        "mean_matched_iou": 0.4771699929515589,
+        "panel_lr05": 0.33428571428571424,
+        "panel_lr06": 0.24047619047619045,
+        "panel_lr07": 0.07095238095238095,
+        "panels": 35,
+        "partial_lr05_panels": 10,
+        "valid_panels": 35,
+        "zero_lr05_panels": 18
+      }
+    },
+    "new_evaluation_executed_by_wp9": false,
+    "oracle_k_overall": {
+      "curve_weighted_lr05": 0.7142857142857143,
+      "gt_curves": 203,
+      "latency_seconds_p50": 7.0625,
+      "latency_seconds_p95": 22.8573,
+      "mean_matched_iou": 0.5644822376465753,
+      "panel_lr05": 0.7,
+      "panels": 90
+    },
+    "path": "data/reports/stage1_matcurvs/error_propagation_baseline.json",
+    "sha256": "22670d58f0ab02a958a8ef55d1a26ee3aaae5289ab09dd697902a7d8b074637d",
+    "source_role": "historical_consumed_holdout_read_only_analysis"
+  },
+  "limitations": [
+    "模型文件存在或哈希一致不等于科学准确率已验证。",
+    "该审计不加载模型、不启动服务、不执行训练，也不重新运行历史 Holdout。",
+    "历史 Holdout 结果只能用于错误分析和回归背景，不能作为新候选的独立证明。"
+  ],
+  "model_assets": {
+    "assets": [
+      {
+        "actual_bytes": 9001752960,
+        "asset_id": "chat-qwen3-14b-q4-k-m",
+        "download_repository": null,
+        "download_revision": null,
+        "expected_bytes": 9001752960,
+        "expected_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+        "hash_limit_bytes": 536870912,
+        "hash_status": "skipped_large_file",
+        "hash_verified": false,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/Qwen3-14B-Q4_K_M.gguf"
+        ],
+        "profiles": [
+          "chat",
+          "full_demo"
+        ],
+        "project_path": "models/Qwen3-14B-Q4_K_M.gguf",
+        "role": "Chat and planning LLM",
+        "runtime": "llama-server OpenAI-compatible endpoint",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": "Qwen/Qwen3-14B-GGUF",
+        "source_revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+        "status": "present_unverified"
+      },
+      {
+        "actual_bytes": 9088459196,
+        "asset_id": "vision-qwen3-vl-4b",
+        "directory_inventory_sha256": "b436c0caeea1b16d5975554a105c0250d330dfa4c9c3e44fda6235be092195de",
+        "download_repository": null,
+        "download_revision": null,
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "file_count": 34,
+        "hash_status": "directory_inventory_only",
+        "hash_verified": false,
+        "kind": "directory",
+        "license_spdx": "Apache-2.0",
+        "manifest_paths": [
+          "models/Qwen3-VL-4B-Instruct"
+        ],
+        "profiles": [
+          "full_demo"
+        ],
+        "project_path": "models/Qwen3-VL-4B-Instruct",
+        "role": "Curve counting, panel classification, and visual verification",
+        "runtime": "Transformers on a healthy accelerator with explicit CPU fallback",
+        "runtime_binding": null,
+        "size_verified": null,
+        "source_repository": "Qwen/Qwen3-VL-4B-Instruct",
+        "source_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "status": "present_directory_unverified"
+      },
+      {
+        "actual_bytes": 16595985489,
+        "asset_id": "vision-qwen2-5-vl-7b",
+        "directory_inventory_sha256": "22b0de03c54b3ccb1b85fa429352d8216930c9886d375ad5840ec3d863e428fd",
+        "download_repository": null,
+        "download_revision": null,
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "file_count": 42,
+        "hash_status": "directory_inventory_only",
+        "hash_verified": false,
+        "kind": "directory",
+        "license_spdx": "Apache-2.0",
+        "manifest_paths": [
+          "models/Qwen2.5-VL-7B-Instruct"
+        ],
+        "profiles": [
+          "full_demo"
+        ],
+        "project_path": "models/Qwen2.5-VL-7B-Instruct",
+        "role": "Higher-quality curve counting and visual verification",
+        "runtime": "Transformers on a healthy accelerator; higher memory footprint than the 4B model",
+        "runtime_binding": null,
+        "size_verified": null,
+        "source_repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "source_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+        "status": "present_directory_unverified"
+      },
+      {
+        "asset_id": "rag-qwen3-embedding-0-6b",
+        "download_repository": null,
+        "download_revision": null,
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "hash_status": "not_checked",
+        "hash_verified": false,
+        "license_spdx": "Apache-2.0",
+        "manifest_paths": [
+          "models/Qwen3-Embedding-0.6B"
+        ],
+        "profiles": [
+          "rag"
+        ],
+        "project_path": null,
+        "role": "Dense semantic embedding for local literature retrieval",
+        "runtime": "Transformers sentence-embedding inference",
+        "runtime_binding": {
+          "asset_id": "rag-qwen3-embedding-0-6b",
+          "issue": null,
+          "manifest_repository": "Qwen/Qwen3-Embedding-0.6B",
+          "manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "resolution_source": "manifest_plus_runtime_config_storage_root",
+          "resolved_directory_name": "Qwen3-Embedding-0.6B",
+          "resolved_inside_project": false,
+          "resolved_project_path": null,
+          "status": "ok"
+        },
+        "size_verified": null,
+        "source_repository": "Qwen/Qwen3-Embedding-0.6B",
+        "source_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "status": "runtime_bound_outside_project"
+      },
+      {
+        "asset_id": "rag-bge-reranker-v2-m3",
+        "download_repository": null,
+        "download_revision": null,
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "hash_status": "not_checked",
+        "hash_verified": false,
+        "license_spdx": "Apache-2.0",
+        "manifest_paths": [
+          "models/BAAI-bge-reranker-v2-m3"
+        ],
+        "profiles": [
+          "rag"
+        ],
+        "project_path": null,
+        "role": "Cross-encoder reranking for local literature retrieval",
+        "runtime": "Transformers sequence-classification reranker",
+        "runtime_binding": {
+          "asset_id": "rag-bge-reranker-v2-m3",
+          "issue": null,
+          "manifest_repository": "BAAI/bge-reranker-v2-m3",
+          "manifest_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+          "resolution_source": "manifest_plus_runtime_config_storage_root",
+          "resolved_directory_name": "BAAI-bge-reranker-v2-m3",
+          "resolved_inside_project": false,
+          "resolved_project_path": null,
+          "status": "ok"
+        },
+        "size_verified": null,
+        "source_repository": "BAAI/bge-reranker-v2-m3",
+        "source_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "status": "runtime_bound_outside_project"
+      },
+      {
+        "actual_bytes": 114394713,
+        "actual_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "asset_id": "matcurvs-axis-yolo",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 114394713,
+        "expected_sha256": "cfec499d888fdf28f4475b2f2a040fc6a3275d2b0c34fabee6d9ebe816512569",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/axisLine.pt",
+          "models/axis_yolo11_best.pt"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "models/axisLine.pt",
+        "role": "Axis and plot-box detector",
+        "runtime": "CPU-pinned small-object detector",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": "https://github.com/yinliang420/matcurvs",
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 114417241,
+        "actual_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "asset_id": "matcurvs-legend-yolo",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 114417241,
+        "expected_sha256": "9e1bbdfcabeff45a0faa19eb276b97a96d9ba3f96b0f561eae48832df0403310",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/legend.pt",
+          "models/legend_yolo11_best.pt"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "models/legend.pt",
+        "role": "Legend detector",
+        "runtime": "CPU-pinned small-object detector",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": "https://github.com/yinliang420/matcurvs",
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 301236691,
+        "actual_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "asset_id": "project-foreground-hybrid",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 301236691,
+        "expected_sha256": "747ce0d456024216c86c6795238d1244e009296f3aa82d8fa37d36c75dc6f354",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/mask2foremer_l1_q12_d3_h256_best.pt",
+          "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "training_runs/l1_foreground_20261210/mask2foremer_l1_q12_d3_h256_best.pt",
+        "role": "Foreground segmentation candidate for the guarded hybrid path",
+        "runtime": "PyTorch checkpoint used only when the guarded hybrid branch is available",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": null,
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 238237843,
+        "actual_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "asset_id": "project-instance-router",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 238237843,
+        "expected_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/instance_router_best.pt",
+          "training_runs/embedding_mix725_v2_1e/embedding_best.pt"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+        "role": "Instance candidate checkpoint for the ink-support router",
+        "runtime": "Optional candidate generator guarded by deterministic ink-support scoring",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": null,
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 6232,
+        "actual_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "asset_id": "evidence-fusion-ranker-v3",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 6232,
+        "expected_sha256": "d0e8a70483e4460b360d7518004fb1c21e668c17280f9de8a28e27a56b3b3b4b",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "data/models/evidence_fusion_ranker_v3.json"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "data/models/evidence_fusion_ranker_v3.json",
+        "role": "Small linear evidence-ranking model",
+        "runtime": "JSON-loaded deterministic linear scorer",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": null,
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 1832,
+        "actual_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "asset_id": "curve-connection-scorer-v1",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 1832,
+        "expected_sha256": "10b466793fab6aed7de82b294e6e663890a97f817e0be570bf621df6f57d5184",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "data/models/curve_connection_scorer_v1.json"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "data/models/curve_connection_scorer_v1.json",
+        "role": "Small linear trajectory-connection scorer",
+        "runtime": "JSON-loaded deterministic trajectory scorer",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": null,
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 25112002,
+        "actual_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "asset_id": "band-gap-rf-model",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 25112002,
+        "expected_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/band_gap_rf.pkl"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "models/band_gap_rf.pkl",
+        "role": "Composition-feature Random Forest band-gap regressor",
+        "runtime": "scikit-learn Random Forest loaded by mcp_servers/property.py",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": null,
+        "source_revision": null,
+        "status": "verified"
+      },
+      {
+        "actual_bytes": 388,
+        "actual_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "asset_id": "band-gap-rf-metadata",
+        "download_repository": "qingzhouhh/Mat-AI-model",
+        "download_revision": "9160926db05cac46cee0528a3612a918d8e36b8e",
+        "expected_bytes": 388,
+        "expected_sha256": "fe6f824454d8ab33941cb87e75f6accede96f29f238bf08c5a8bd49284a2c907",
+        "hash_status": "verified",
+        "hash_verified": true,
+        "kind": "file",
+        "license_spdx": "UNVERIFIED",
+        "manifest_paths": [
+          "models/band_gap_meta.json"
+        ],
+        "profiles": [
+          "full_demo",
+          "project_models"
+        ],
+        "project_path": "models/band_gap_meta.json",
+        "role": "Metadata and validation metrics for the band-gap random forest",
+        "runtime": "JSON metadata read before band_gap_rf.pkl prediction",
+        "runtime_binding": null,
+        "size_verified": true,
+        "source_repository": null,
+        "source_revision": null,
+        "status": "verified"
+      }
+    ],
+    "error": null,
+    "hash_verification": {
+      "large_files_are_not_hashed_to_avoid_multi_gb_reads": true,
+      "max_checked_file_bytes": 536870912,
+      "requested": true
+    },
+    "manifest": {
+      "bytes": 17313,
+      "exists": true,
+      "kind": "file",
+      "path": "deploy/model_assets.manifest.json",
+      "sha256": "a0c74e285a1acf9ba726c283f52b62d49d70cd78f0740fe3bba307dc892f7026"
+    },
+    "summary": {
+      "asset_count": 13,
+      "mismatch_count": 0,
+      "missing_count": 0,
+      "present_unverified_count": 3,
+      "runtime_bound_outside_project_count": 2,
+      "verified_count": 8
+    }
+  },
+  "round2_holdout": {
+    "evidence_checks": {
+      "gate_decision_matches_ledger": true,
+      "gate_report_hash_declared": true,
+      "gate_report_hash_match": true,
+      "ledger_completed": true
+    },
+    "execution": {
+      "candidate_id": "matcurvs-round2-short-span-v1",
+      "completed_at": "2026-12-27T13:20:24+00:00",
+      "decision": "retain_baseline",
+      "gate_decision": "retain_baseline",
+      "gate_passed": false,
+      "passed": false,
+      "started_at": "2026-12-27T13:02:20+00:00",
+      "status": "completed"
+    },
+    "gate_error": null,
+    "historical_holdout_consumed_for_round2": true,
+    "historical_role": "read_only_error_analysis_and_baseline_context",
+    "holdout_reuse_allowed": false,
+    "ledger_error": null,
+    "source_refs": [
+      {
+        "bytes": 798,
+        "exists": true,
+        "kind": "file",
+        "path": "data/reports/matcurvs_round2/formal_holdout_execution_ledger/matcurvs-round2-short-span-v1.json",
+        "sha256": "de63c224abebefa33de5f14897e22a82d28111412e6ed4d6362453f0ff01fcba"
+      },
+      {
+        "bytes": 8064,
+        "exists": true,
+        "kind": "file",
+        "path": "data/reports/matcurvs_round2/formal_holdout_gate_v1/gate_report.json",
+        "sha256": "1b5e5d6ee4345d82a704853cda700a505bd7c995447a7ac1e725514735d89c98"
+      }
+    ]
+  },
+  "schema_version": "mat-ai/wp9-historical-audit/v1",
+  "scope": "read_only_stage4_stage10_model_data_metric_and_serving_audit",
+  "serving_paths": {
+    "binding_count": 10,
+    "bindings": [
+      {
+        "asset_id": "band-gap-rf-metadata",
+        "entrypoints": [
+          {
+            "bytes": 24703,
+            "exists": true,
+            "kind": "file",
+            "path": "model_services/bandgap.py",
+            "sha256": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430"
+          },
+          {
+            "bytes": 4304,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/property.py",
+            "sha256": "7e6d1ae0070a36a26900289c1ddb9b6abfaf9c168a1d973e8a318309fb625be3"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "band-gap-rf-model",
+        "entrypoints": [
+          {
+            "bytes": 24703,
+            "exists": true,
+            "kind": "file",
+            "path": "model_services/bandgap.py",
+            "sha256": "f204b83c6e81d95ab390aca4e9b49e8809a3d8c3703ddf4b5e8a4b6763b49430"
+          },
+          {
+            "bytes": 4304,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/property.py",
+            "sha256": "7e6d1ae0070a36a26900289c1ddb9b6abfaf9c168a1d973e8a318309fb625be3"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "curve-connection-scorer-v1",
+        "entrypoints": [
+          {
+            "bytes": 35530,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/model_optimization/tracking.py",
+            "sha256": "33db948af2013da329f3b92ff766f61cb5a47d8b56935857140133ca0e34907d"
+          },
+          {
+            "bytes": 851358,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/matcurvs_tool.py",
+            "sha256": "1b320581a758385d4900be8ee3dd299e78963448b12514fde9fe3e37e8733932"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "evidence-fusion-ranker-v3",
+        "entrypoints": [
+          {
+            "bytes": 25776,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/evidence_ranker.py",
+            "sha256": "1b10f95d9be021edba53337a386079f069adf279cb582ad8ae333cb9deb18d79"
+          },
+          {
+            "bytes": 851358,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/matcurvs_tool.py",
+            "sha256": "1b320581a758385d4900be8ee3dd299e78963448b12514fde9fe3e37e8733932"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "matcurvs-axis-yolo",
+        "entrypoints": [
+          {
+            "bytes": 41800,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/model_optimization/axis_calibration.py",
+            "sha256": "fc91e7789844bc3edf44259339b1953a7f5208e80c1183b66371e6c3a7fcb477"
+          },
+          {
+            "bytes": 16002,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/official_pipeline.py",
+            "sha256": "8da6c3fba7de1bc07120c17db829a39bb3fcfbcc2638f4488e100727e238f266"
+          },
+          {
+            "bytes": 20319,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/pipeline/extraction_pipeline.py",
+            "sha256": "9fe677bcfa533f8ea4f0801a4f02062d5789cc26427baea62be98f20287557c9"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "matcurvs-legend-yolo",
+        "entrypoints": [
+          {
+            "bytes": 16002,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/official_pipeline.py",
+            "sha256": "8da6c3fba7de1bc07120c17db829a39bb3fcfbcc2638f4488e100727e238f266"
+          },
+          {
+            "bytes": 20319,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/pipeline/extraction_pipeline.py",
+            "sha256": "9fe677bcfa533f8ea4f0801a4f02062d5789cc26427baea62be98f20287557c9"
+          },
+          {
+            "bytes": 851358,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/matcurvs_tool.py",
+            "sha256": "1b320581a758385d4900be8ee3dd299e78963448b12514fde9fe3e37e8733932"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "project-foreground-hybrid",
+        "entrypoints": [
+          {
+            "bytes": 17647,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/model_optimization/foreground.py",
+            "sha256": "a1abdd8721f73a1948f5c8650c56ea845256a3bb264ba2c75c5b37b436db65ad"
+          },
+          {
+            "bytes": 20319,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/pipeline/extraction_pipeline.py",
+            "sha256": "9fe677bcfa533f8ea4f0801a4f02062d5789cc26427baea62be98f20287557c9"
+          },
+          {
+            "bytes": 851358,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/matcurvs_tool.py",
+            "sha256": "1b320581a758385d4900be8ee3dd299e78963448b12514fde9fe3e37e8733932"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "project-instance-router",
+        "entrypoints": [
+          {
+            "bytes": 851358,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/matcurvs_tool.py",
+            "sha256": "1b320581a758385d4900be8ee3dd299e78963448b12514fde9fe3e37e8733932"
+          },
+          {
+            "bytes": 26017,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/model_optimization/embedding.py",
+            "sha256": "0338490341488c2805c5016535eb4c9934f48ba56da3ec3dce1ee65da3118a5b"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "rag-bge-reranker-v2-m3",
+        "entrypoints": [
+          {
+            "bytes": 40878,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/literature.py",
+            "sha256": "7eab06d468fd93f1d5c65b4d0e72d539a2507f6b52df89c74006a9d853bf22b4"
+          },
+          {
+            "bytes": 7358,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/runtime/model_bindings.py",
+            "sha256": "8d8b030177fbb52b044ec0ee1fc6bcfc90dcfe383717ad9f49694fe80a0d91c3"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      },
+      {
+        "asset_id": "rag-qwen3-embedding-0-6b",
+        "entrypoints": [
+          {
+            "bytes": 40878,
+            "exists": true,
+            "kind": "file",
+            "path": "mcp_servers/literature.py",
+            "sha256": "7eab06d468fd93f1d5c65b4d0e72d539a2507f6b52df89c74006a9d853bf22b4"
+          },
+          {
+            "bytes": 7358,
+            "exists": true,
+            "kind": "file",
+            "path": "matcurvs_patch/runtime/model_bindings.py",
+            "sha256": "8d8b030177fbb52b044ec0ee1fc6bcfc90dcfe383717ad9f49694fe80a0d91c3"
+          }
+        ],
+        "execution_verified_by_wp9_0": false,
+        "note": "WP9.0 records code paths only; no service or model inference is started."
+      }
+    ]
+  },
+  "status": "verified_historical_audit",
+  "training_code": {
+    "script_count": 21,
+    "scripts": [
+      {
+        "bytes": 78628,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_agent_hybrid_hold90.py",
+        "sha256": "05e120cb2072c251d3197312a6fc0009cf0f9528ddb755fc86986d9f064b7aa8"
+      },
+      {
+        "bytes": 4676,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_axis_calibration.py",
+        "sha256": "67cbb940637bc6f1d45530cc3539855b36ad8ed2f249e201f5342c14938eafd7"
+      },
+      {
+        "bytes": 3532,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_curve_count.py",
+        "sha256": "a394ba3eedbea423a3e468bcce7c71c79348b33296aab40500cd50351866167c"
+      },
+      {
+        "bytes": 3372,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_curve_tracking.py",
+        "sha256": "9b3f24a1468f14a1e21eb11b078c55c4c014e85ee9fb1c8ab7a24fdab5db6484"
+      },
+      {
+        "bytes": 3450,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_embedding_centerline.py",
+        "sha256": "93de9dc23b60cb949e2ad509c70257e72b0f52c8308a1df527ffb4e31b50d177"
+      },
+      {
+        "bytes": 2984,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_evidence_fusion.py",
+        "sha256": "44e55228cf9a95a60dec14de3148dd37e36123b7d24a9a27076c86daa3eedd18"
+      },
+      {
+        "bytes": 3615,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_foreground.py",
+        "sha256": "b0e1586fe9bc1a410c754991307af0615e09350d538c22943195656768d283be"
+      },
+      {
+        "bytes": 2470,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_instance_checkpoint.py",
+        "sha256": "5e6d3ad8295d8157e714182225c0ed1632847f57610befc5a970c1cf9186efa1"
+      },
+      {
+        "bytes": 25695,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/evaluate_matcurvs_round2_span_filter.py",
+        "sha256": "08f1e28a299a6a2f71c554f9e203499e38db0e82d4595d92d326e643a6a5bfc2"
+      },
+      {
+        "bytes": 18553,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/freeze_matcurvs_round2_candidate.py",
+        "sha256": "eb3308d25cdfa4fba2d7d57efb50f67864196a5a1e1b18c7c819487263c1af35"
+      },
+      {
+        "bytes": 3723,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/register_model_experiment.py",
+        "sha256": "3803187d91c67e27a8f6585dbaad58fe656f38d603c66bb020157a61cf2af639"
+      },
+      {
+        "bytes": 23406,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/run_matcurvs_round2_baseline.py",
+        "sha256": "a790a8e5feb03121865866a0be0c6ac95cb1f1580af04daec9e5de6e751b1789"
+      },
+      {
+        "bytes": 27047,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/run_matcurvs_round2_holdout_gate.py",
+        "sha256": "099b8ffec28cc4e1cd5ea00710ef3e6ac935f6442dc86f6bc342bb85046f2bb4"
+      },
+      {
+        "bytes": 2230,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_bandgap.py",
+        "sha256": "e78fcbef7c1927fa26d568509f58c34b6ec1a277d1b8e702db7b25716a537a8e"
+      },
+      {
+        "bytes": 17328,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_candidate_router.py",
+        "sha256": "3d9f19c8de159e12ed47a1e0b8177e35f450becd9cab2353af2f219cd8489790"
+      },
+      {
+        "bytes": 9333,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_connection_scorer.py",
+        "sha256": "ef7e0fdcc84103ec4cca60cbc83feec511e17c967e9c7d722d73a2c49451acb1"
+      },
+      {
+        "bytes": 11710,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_curve_count.py",
+        "sha256": "394ecc3483776ca171bbaf7d702750ae5bf6ba98dde889e5a228d76c5860f58d"
+      },
+      {
+        "bytes": 28555,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_instance_aux.py",
+        "sha256": "696a1553d19a7cc2ae94cb374cc8dfb5323aa608803e4fa6c43521a62d6a8a64"
+      },
+      {
+        "bytes": 54889,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_l1_embedding.py",
+        "sha256": "0f0a55d92b47433c19791e8b4645894cd6e49aa12337994337caf27a7036f34b"
+      },
+      {
+        "bytes": 55894,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/train_l1_foreground.py",
+        "sha256": "8ad15a3cee5ce8d33a80e5f6b9c256991bb573f7b7cdd86844d2a6aa7c160ff2"
+      },
+      {
+        "bytes": 11370,
+        "exists": true,
+        "kind": "file",
+        "path": "scripts/validate_evaluation_report.py",
+        "sha256": "701b303ce445865b8da9ea429df5cd47fc48f68fe1c427906488cdf130bfd2b7"
+      }
+    ]
+  },
+  "training_configs": {
+    "config_count": 14,
+    "configs": [
+      {
+        "bytes": 2395,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/evaluation/baselines/matcurvs_hold90_v1.json",
+        "sha256": "ba3d35870c7934d5920d73fb2617355cf8641707307dfad9706c4a916a9ff4fc"
+      },
+      {
+        "bytes": 9577,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/evaluation/protocol.v1.json",
+        "sha256": "883394526b646bd0077b440f7eb22951e97306724055dfec7f55c0a674f06ca9"
+      },
+      {
+        "bytes": 18945,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/evaluation/research_tasks.v1.json",
+        "sha256": "66079966e55c54e6ac4cec10aa34fe446de12f1cf663f0a7850f6c43d134bdb4"
+      },
+      {
+        "bytes": 1353,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/curve_count_candidate_v1.json",
+        "sha256": "0a9eae0b3108dd66292fe77a3a8d3bfba548364be71fa5c5e111897059dfe9cb"
+      },
+      {
+        "bytes": 886,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/curve_count_promotion_v1.json",
+        "sha256": "2c9be9525b7797797362ec373b738ef19a30c13abe7c0a4dd6d913d915ff138f"
+      },
+      {
+        "bytes": 1511,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/embedding_candidate_v2.json",
+        "sha256": "2019651509444255bbd9355495325610565f9c91395b92ca495c6b4c4f9b20fb"
+      },
+      {
+        "bytes": 1672,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/embedding_promotion_v1.json",
+        "sha256": "d1c67560b902db6e54c672475c70758a60b1af8397a43671669c7e7a759ef432"
+      },
+      {
+        "bytes": 1261,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/foreground_candidate_v1.json",
+        "sha256": "c37416e23a9b4477cd019045a243e51c2faec32660257e613f91aa01b81047c5"
+      },
+      {
+        "bytes": 1272,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/foreground_candidate_v2_official_iou.json",
+        "sha256": "aad869e14156b25b8c90b3c9f79cda79eb8f4db7d8012bbf4b2bdf28085904c5"
+      },
+      {
+        "bytes": 1422,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/foreground_candidate_v3_synth2000.json",
+        "sha256": "6e82c5c6ac1d245f7e0ef683cc1d9d65d6e8e1a0eca74c9910aa7ff50609f199"
+      },
+      {
+        "bytes": 1264,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/foreground_promotion_v1.json",
+        "sha256": "63b8b981551daddf2456f9f464c57a22591ac004a63ea9b6747fe08ed00bf27a"
+      },
+      {
+        "bytes": 1673,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/tracking_candidate_v1.json",
+        "sha256": "7db0df9487e841901ad83687573a7b8bab1a1b527c60d9c668be83b558c863d9"
+      },
+      {
+        "bytes": 1608,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/model_optimization/tracking_promotion_v1.json",
+        "sha256": "abf7d50a05a008f9b729b6ad23dea7104091fc8ca38edc137cb60cdeb515e93a"
+      },
+      {
+        "bytes": 1479,
+        "exists": true,
+        "kind": "file",
+        "path": "configs/pseudolabels/pilot_policy.json",
+        "sha256": "1bc274a781c60f11e579d60068fc484022ba6fa5925ce5157bb81267b445cadc"
+      }
+    ]
+  },
+  "warnings": [
+    "some optional model assets resolve through explicit external runtime bindings"
+  ]
+}

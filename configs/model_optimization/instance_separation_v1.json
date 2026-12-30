@@ -1,0 +1,127 @@
+{
+  "schema_version": "mat-ai/wp10.3-instance-separation-config/v1",
+  "stage": "WP10.3",
+  "experiment": {
+    "checkpoint": "training_runs/embedding_mix725_v2_1e/embedding_best.pt",
+    "checkpoint_sha256": "0bef8266b1f45b338915b298aa107b9b24b8e23e31b87e5dd9f4b760fe4a8dcd",
+    "governance_dataset": "data/governance/matcurvs_l1_stage4_v1",
+    "governance_dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+    "governance_dataset_version": "stage4-v1",
+    "governance_split": "val",
+    "allow_historical_stage4_holdout": false,
+    "independent_benchmark": "data/benchmarks/wp9-independent-reference-v1",
+    "independent_benchmark_freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "independent_benchmark_split": "test",
+    "image_size": 640,
+    "foreground_threshold": 0.25,
+    "foreground_mode": "query",
+    "device": "auto",
+    "seed": 42
+  },
+  "metric_contract": {
+    "instance_iou_threshold": 0.5,
+    "matching": "hungarian",
+    "false_merge_min_fraction": 0.1,
+    "false_merge_min_pixels": 10,
+    "false_split_min_fraction": 0.2,
+    "false_split_min_pixels": 10,
+    "continuity_definition": "largest_8_connected_component_pixel_fraction",
+    "modes": [
+      "oracle_k"
+    ],
+    "coordinate_space": "pixel",
+    "claim_ceiling": "scoped_reference_evaluation_only"
+  },
+  "candidates": [
+    {
+      "candidate_id": "baseline_kmeans",
+      "method": "embedding_kmeans",
+      "parameters": {
+        "smooth_sigma": 0.0,
+        "color_weight": 0.0,
+        "spatial_weight": 0.0
+      }
+    },
+    {
+      "candidate_id": "masked_smooth_sigma1_5",
+      "method": "embedding_kmeans",
+      "parameters": {
+        "smooth_sigma": 1.5,
+        "color_weight": 0.0,
+        "spatial_weight": 0.0
+      }
+    },
+    {
+      "candidate_id": "masked_smooth_sigma3_0",
+      "method": "embedding_kmeans",
+      "parameters": {
+        "smooth_sigma": 3.0,
+        "color_weight": 0.0,
+        "spatial_weight": 0.0
+      }
+    },
+    {
+      "candidate_id": "color_spatial_kmeans",
+      "method": "embedding_kmeans",
+      "parameters": {
+        "smooth_sigma": 0.0,
+        "color_weight": 0.25,
+        "spatial_weight": 0.15
+      }
+    },
+    {
+      "candidate_id": "graph_refine_015",
+      "method": "graph_refine",
+      "parameters": {
+        "smooth_sigma": 0.0,
+        "color_weight": 0.0,
+        "spatial_weight": 0.0,
+        "iterations": 1,
+        "pairwise_weight": 0.15,
+        "change_margin": 0.02,
+        "edge_color_weight": 0.0,
+        "edge_color_sigma": 12.0
+      }
+    },
+    {
+      "candidate_id": "graph_refine_color_025",
+      "method": "graph_refine",
+      "parameters": {
+        "smooth_sigma": 0.0,
+        "color_weight": 0.0,
+        "spatial_weight": 0.0,
+        "iterations": 1,
+        "pairwise_weight": 0.25,
+        "change_margin": 0.02,
+        "edge_color_weight": 0.5,
+        "edge_color_sigma": 12.0
+      }
+    }
+  ],
+  "selection_gate": {
+    "minimum_instance_f1_gain": 0.005,
+    "maximum_embedding_lr05_drop": 0.005,
+    "maximum_matched_iou_drop": 0.005,
+    "maximum_false_merge_increase": 0.01,
+    "maximum_false_split_increase": 0.01,
+    "maximum_continuity_drop": 0.01,
+    "hard_subsets": [
+      "crossing",
+      "crowded",
+      "long_curve"
+    ],
+    "maximum_hard_subset_embedding_lr05_drop": 0.02,
+    "maximum_hard_subset_instance_f1_drop": 0.02,
+    "maximum_hard_subset_false_merge_increase": 0.02,
+    "maximum_hard_subset_false_split_increase": 0.02,
+    "maximum_latency_p95_overhead_ms": 50.0,
+    "maximum_latency_p95_ratio": 1.25
+  },
+  "claim_boundaries": {
+    "formal_promotion_allowed": false,
+    "human_gold_accuracy_allowed": false,
+    "historical_holdout_reuse_allowed": false,
+    "synthetic_claim_ceiling": "accuracy_within_generated_domain",
+    "governance_claim_ceiling": "scoped_validation_experiment_only"
+  }
+}

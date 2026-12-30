@@ -1,0 +1,176 @@
+{
+  "boundary": {
+    "data_downloaded": false,
+    "jarvis_mixed_into_existing_labels": false,
+    "training_executed": false,
+    "weak_formula_match_marked_verified": false
+  },
+  "compatibility_decisions": [
+    {
+      "direct_label_structure_join_allowed": false,
+      "left": "bandgap_legacy_labels",
+      "reason": "Legacy numeric IDs have zero exact intersection with the local mp-* namespace; formula-only matches do not prove structure or provenance identity.",
+      "right": "local_materials_project_summary",
+      "status": "no_exact_identifier_match"
+    },
+    {
+      "direct_label_join_allowed": false,
+      "left": "bandgap_legacy_labels",
+      "reason": "The existing label calculation method is not recorded while JARVIS targets use OptB88vdW; numerical labels cannot be mixed as one target contract.",
+      "right": "jarvis_jdft_3d",
+      "status": "incompatible_calculation_method"
+    },
+    {
+      "direct_label_join_allowed": false,
+      "left": "local_materials_project_summary",
+      "reason": "JARVIS references may point to mp-* structures, but structure identity does not make different band-gap calculations interchangeable.",
+      "right": "jarvis_jdft_3d",
+      "status": "structural_reference_only_not_label_equivalence"
+    }
+  ],
+  "generated_at": "2026-12-29T19:23:28+00:00",
+  "jarvis_audit": {
+    "calculation_method": "OptB88vdW",
+    "decode_errors": 0,
+    "direct_merge_allowed": false,
+    "exact_reference_overlap_with_legacy_numeric_bandgap_ids": 7,
+    "functional_counts": {
+      "OptB88vdW": 75993
+    },
+    "hse_gap_finite_count": 56,
+    "jarvis_formula_overlap_with_bandgap_formula_count": 11909,
+    "joint_pairing_status": "incompatible_calculation_method",
+    "mbj_bandgap_finite_count": 19805,
+    "optb88vdw_bandgap_finite_count": 75993,
+    "reference_exact_match_in_local_materials_project_count": 0,
+    "reference_exact_match_in_local_materials_project_formula_mismatch_count": 0,
+    "reference_prefix_counts": {
+      "Ben-": 54,
+      "ICSD-": 2,
+      "JQE-": 7039,
+      "JVASP-": 4569,
+      "Rebb-": 2,
+      "auid-": 10474,
+      "mp-": 49942,
+      "mvc-": 1528,
+      "other": 2383
+    },
+    "row_count": 75993,
+    "sample_record": {
+      "formula": "TiCuSiAs",
+      "functional": "OptB88vdW",
+      "jid": "JVASP-90856",
+      "optb88vdw_bandgap_ev": 0.0,
+      "reference": "mp-1080455",
+      "space_group_number": "129",
+      "space_group_symbol": "P4/nmm",
+      "unit": "eV"
+    },
+    "source": "local audited JARVIS-JDFT-3D cache",
+    "target_field": "optb88vdw_bandgap",
+    "training_allowed": "allowed_with_conditions_not_equal_to_authorization",
+    "unique_jid_count": 75993,
+    "unique_reference_count": 70016,
+    "unit": "eV"
+  },
+  "schema_version": "mat-ai/wp10.9.4-source-compatibility/v1",
+  "sources": {
+    "bandgap_legacy_labels": {
+      "calculation_method": "not_recorded",
+      "crystal_system_available": false,
+      "registry_evidence": {
+        "dataset_id": "materials_project",
+        "evaluation_allowed": "pending_review",
+        "evidence_ids": [
+          "mp-openapi",
+          "mp-api-getting-started",
+          "mp-api-large-downloads",
+          "mp-database-versions",
+          "mp-access-controlled-data",
+          "mp-citation-policy",
+          "mp-openapi-summary-schema",
+          "mp-aws-open-data",
+          "mp-terms-blocked",
+          "mp-citation-page-blocked"
+        ],
+        "license": "Product-specific terms; no single global data license was confirmed. The general Materials Project terms page returned HTTP 403 during review, while the GNoME subset is explicitly non-commercial.",
+        "license_status": "review_required",
+        "redistribution": "pending_review",
+        "training_allowed": "pending_review",
+        "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available."
+      },
+      "source": "Materials Project via HF-Mirror / vinven7/materials-bandgap-prediction",
+      "structure_id_field": "legacy numeric mpid",
+      "structure_id_namespace": "numeric legacy",
+      "target_field": "completion values",
+      "training_license_status": "review_required",
+      "unit": "eV"
+    },
+    "jarvis_jdft_3d": {
+      "calculation_method": "OptB88vdW",
+      "crystal_system_available": "space group fields present",
+      "license_status": "CC BY 4.0 audit recorded; training permission is conditional and not authorization",
+      "registry_evidence": {
+        "dataset_id": "jarvis",
+        "evaluation_allowed": "allowed_with_conditions",
+        "evidence_ids": [
+          "jarvis-release",
+          "jarvis-figshare-doi",
+          "jarvis-database-docs",
+          "jarvis-figshare-code",
+          "jarvis-notebook-units",
+          "jarvis-atoms-schema",
+          "jarvis-citation-paper",
+          "jarvis-website-probe",
+          "jarvis-ndownloader-probe"
+        ],
+        "license": "CC BY 4.0 for the JARVIS-DFT 3D Figshare dataset. The repository LICENSE.rst governs the jarvis-tools software and is not treated as the dataset license.",
+        "license_status": "public_open",
+        "redistribution": "allowed_with_conditions",
+        "training_allowed": "allowed_with_conditions",
+        "version": "jarvis-tools release v2024.10.30 (commit ac16eb5e6b5eb89360bcada5b1356e8144510422, published 2024-11-20); JARVIS-DFT 3D data file jdft_3d-12-12-2022.json via Figshare DOI 10.6084/m9.figshare.6815699; official database table lists 75,993 entries."
+      },
+      "source": "JARVIS-DFT 3D jdft_3d-12-12-2022.json",
+      "structure_id_field": "jid plus reference",
+      "structure_id_namespace": "JVASP-* and mp-* references",
+      "target_field": "optb88vdw_bandgap",
+      "unit": "eV"
+    },
+    "local_materials_project_summary": {
+      "calculation_method": "not_recorded_in_local_summary",
+      "crystal_system_available": true,
+      "license_status": "review_required_product_specific_terms",
+      "provider_license_marker_counts": {
+        "BY-C": 28013
+      },
+      "provider_license_marker_is_training_approval": false,
+      "registry_evidence": {
+        "dataset_id": "materials_project",
+        "evaluation_allowed": "pending_review",
+        "evidence_ids": [
+          "mp-openapi",
+          "mp-api-getting-started",
+          "mp-api-large-downloads",
+          "mp-database-versions",
+          "mp-access-controlled-data",
+          "mp-citation-policy",
+          "mp-openapi-summary-schema",
+          "mp-aws-open-data",
+          "mp-terms-blocked",
+          "mp-citation-page-blocked"
+        ],
+        "license": "Product-specific terms; no single global data license was confirmed. The general Materials Project terms page returned HTTP 403 during review, while the GNoME subset is explicitly non-commercial.",
+        "license_status": "review_required",
+        "redistribution": "pending_review",
+        "training_allowed": "pending_review",
+        "version": "API contract version 0.88.5; documented database release v2026.09.28; the live API database version must be pinned with get_database_version or builder_meta when an API key is available."
+      },
+      "source": "Materials Project Summary snapshot 2026.09.28",
+      "structure_id_field": "material_id",
+      "structure_id_namespace": "mp-*",
+      "target_field": "band_gap",
+      "unit": "eV"
+    }
+  },
+  "stage": "WP10.9.4"
+}

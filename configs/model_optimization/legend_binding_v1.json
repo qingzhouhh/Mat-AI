@@ -1,0 +1,151 @@
+{
+  "schema_version": "mat-ai/wp10.5-legend-binding-config/v1",
+  "stage": "WP10.5",
+  "scope": {
+    "governance_dataset": "data/governance/matcurvs_l1_stage4_v1",
+    "governance_dataset_digest": "af1ac893595fbf99121da1281584bcb84911cf8a56d88bec3f70826294a9eeb5",
+    "governance_dataset_version": "stage4-v1",
+    "allow_historical_stage4_holdout": false,
+    "independent_benchmark": "data/benchmarks/wp9-independent-reference-v1",
+    "independent_benchmark_freeze_sha256": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "synthetic_validation_split": "validation",
+    "synthetic_confirmatory_split": "test",
+    "historical_round2_holdout_allowed": false,
+    "evaluation_unit": "legend_entry",
+    "oracle_inputs": [
+      "legend_panel_id",
+      "legend_box",
+      "swatch_box",
+      "curve_instance_panel_id",
+      "curve_instance_mask",
+      "curve_instance_centerline"
+    ],
+    "not_evaluated_in_this_stage": [
+      "legend_localization_from_full_image",
+      "legend_text_ocr",
+      "curve_instance_detection",
+      "marker_recognition",
+      "real_paper_generalization"
+    ]
+  },
+  "source_integrity": {
+    "data/governance/matcurvs_l1_stage4_v1/dataset_manifest.json": "eab9277cbda8bc0aa4099cac12df9d46c33f33cecfc5539094c970f3eee05f29",
+    "data/governance/matcurvs_l1_stage4_v1/manifest.jsonl": "e89740941413dda7d3be3efe6dba1cfaead5a8d8097119f8308ba63c01ce6bb9",
+    "data/governance/matcurvs_l1_stage4_v1/label_manifest.jsonl": "3e4ddeb186a2b928a23989a13a710ae9081f9468a596cdf7591f8a63668c40ea",
+    "data/governance/matcurvs_l1_stage4_v1/split_manifest.json": "758ea4291aca503d05fb9f02f11f56bd0c6d8b60ce5b24295e960afe71de81f6",
+    "data/benchmarks/wp9-independent-reference-v1/freeze.json": "5fc3298f35faa46aaa2c5bbd8b645e2e8ce3be2187fb8243a14b8dfd2a8b06e2",
+    "data/benchmarks/wp9-independent-reference-v1/synthetic/manifest.json": "6e243ef8d9021b8177163d406056a39b78f9c74be6866c4a431f88d289197dd9",
+    "matcurvs_patch/data_governance/synthetic.py": "a6e47471bae665ecc972cafcefccab4eff03a74618bf500250133474443ed1eb",
+    "matcurvs_patch/model_optimization/metrics.py": "ccf5965d0c90e9688c85603efd31a6b8655a65ce7d39b55bd918f5ee643f7fae",
+    "configs/scientific_validation/annotation_protocol.v1.json": "00c9edb49faee855e54545abddfb4642351eba9a1a6a98b2c045c92b61f1f529",
+    "configs/scientific_validation/metrics.v1.json": "dbf58b85414f5706bdf2152a13190e36c31cd5fdf5d0993c08bf361a5063fc62",
+    "configs/scientific_validation/reference_benchmark_metrics.v1.json": "1df50f67be9200db4786f5da46c822b2b48d7969692e19b6e1b7ffc6b996ebdd",
+    "configs/scientific_validation/reference_synthetic_sample.schema.v1.json": "39478f49290a39e069d76051fa9601efb835f82a584258af2a7751d736edcfdd"
+  },
+  "historical_references": [
+    "mat-ai-change-codex-wp8-wp12.md",
+    "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+    "docs/audit/wp10_2_optimization_priority_20261229T122322Z/WP10_2_OPTIMIZATION_PRIORITY.json",
+    "docs/audit/wp10_4_curve_count_tracking_20261229T135846Z/WP10_4_CURVE_COUNT_TRACKING.json"
+  ],
+  "governance_policy": {
+    "requires_supervised_legend_truth_for_allowed_accuracy_claim": true,
+    "governed_accuracy_claim_allowed": false,
+    "synthetic_claim_scope": "deterministic_generator_domain_candidate_agreement_only",
+    "human_gold_claimed": false,
+    "material_property_inference_from_color_allowed": false
+  },
+  "chart_type_policy": {
+    "enabled_chart_types": [
+      "functional_line_chart"
+    ],
+    "known_disabled_chart_types": [
+      "anomalous_chart",
+      "eis_nyquist",
+      "galvanostatic_curve",
+      "raman_spectrum",
+      "xps_spectrum",
+      "xrd_pattern"
+    ],
+    "synthetic_scenario_chart_types": {
+      "long_occlusion": "functional_line_chart",
+      "short_breaks": "functional_line_chart",
+      "dense_legend": "functional_line_chart",
+      "noisy_crowded": "functional_line_chart",
+      "multi_panel": "functional_line_chart",
+      "anomalous_chart": "anomalous_chart"
+    },
+    "unknown_behavior": "abstain",
+    "reason": "Legend-binding proposals are enabled only for explicitly scoped functional line charts. Anomalous, non-chart, and unknown inputs must abstain."
+  },
+  "extraction": {
+    "min_swatch_contrast": 18.0,
+    "min_swatch_ink_pixels": 12,
+    "min_curve_ink_pixels": 12,
+    "ink_threshold_fraction_of_peak": 0.55,
+    "core_threshold_fraction_of_peak": 0.80,
+    "style_min_gap_runs": 3,
+    "style_dotted_max_median_run_px": 12.0,
+    "style_dashed_max_median_run_px": 100.0,
+    "style_dashed_min_median_gap_px": 20.0,
+    "color_distance_denominator": 441.6729559300637
+  },
+  "binding": {
+    "blocked_surface_policy": "human_review_required_for_any_real_paper_binding",
+    "require_panel_match": true,
+    "max_color_distance_normalized": 0.12,
+    "min_evidence_score": 0.72,
+    "ambiguity_margin": 0.12,
+    "weights": {
+      "color_similarity": 0.8,
+      "line_style_similarity": 0.2
+    },
+    "style_similarity": {
+      "matched": 1.0,
+      "unavailable_or_interrupted": 0.5,
+      "mismatch": 0.0,
+      "hard_reject_mismatch": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "legacy_color_only_global",
+        "method": "legacy_color_only_global",
+        "review_required": false,
+        "claim_status": "audited_baseline_not_for_production"
+      },
+      {
+        "candidate_id": "guarded_multi_evidence_v1",
+        "method": "guarded_multi_evidence",
+        "review_required": true,
+        "claim_status": "provisional_candidate_pending_human_review"
+      }
+    ]
+  },
+  "validation_gate": {
+    "maximum_unsupported_binding_rate": 0.0,
+    "maximum_panel_leakage_count": 0,
+    "maximum_style_mismatch_proposals": 0,
+    "maximum_unreviewed_proposal_count": 0,
+    "minimum_proposal_coverage": 0.70,
+    "minimum_accuracy_over_baseline": 0.0
+  },
+  "confirmatory_gate": {
+    "maximum_unsupported_binding_rate": 0.0,
+    "maximum_panel_leakage_count": 0,
+    "maximum_style_mismatch_proposals": 0,
+    "maximum_unreviewed_proposal_count": 0,
+    "minimum_proposal_coverage": 0.50,
+    "minimum_accuracy_over_baseline": 0.0
+  },
+  "claim_boundaries": {
+    "human_gold_accuracy_claimed": false,
+    "real_paper_accuracy_claimed": false,
+    "legend_localization_accuracy_claimed": false,
+    "ocr_accuracy_claimed": false,
+    "marker_recognition_accuracy_claimed": false,
+    "model_training_allowed": false,
+    "model_promotion_allowed": false,
+    "release_ready": false,
+    "wp10_6_started": false
+  }
+}

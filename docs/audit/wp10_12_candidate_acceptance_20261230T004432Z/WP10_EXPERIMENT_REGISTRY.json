@@ -1,0 +1,202 @@
+{
+  "baseline_model_id": "existing_bandgap_random_forest",
+  "baseline_model_sha256": "f00bc69ca7f26104d7d58b7481daffd9057a00ffcf8356043b8560a07516ec5e",
+  "candidate_promoted": false,
+  "decision": "retain_baseline",
+  "executed_candidate_experiment_count": 0,
+  "experiment_count": 6,
+  "experiments": [
+    {
+      "candidate_id": "existing_bandgap_random_forest",
+      "decision": "retain_as_frozen_baseline",
+      "evaluation_executed": false,
+      "evidence_refs": [
+        "docs/audit/wp10_9_bandgap_data_governance_20261229T192324Z/WP10_9_0_HISTORICAL_BASELINE.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json"
+      ],
+      "execution_status": "historical_evidence_only",
+      "experiment_type": "historical_baseline_diagnostic",
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "independent_acceptance_evidence": false,
+      "metrics": {
+        "actual_mean_ev": 2.468454,
+        "bias_ev": -0.008208,
+        "mae_ev": 0.730709,
+        "median_absolute_error_ev": 0.535221,
+        "n": 3415,
+        "p90_absolute_error_ev": 1.623408,
+        "predicted_mean_ev": 2.460246,
+        "r2": 0.61513,
+        "r2_status": "available",
+        "rmse_ev": 1.00804
+      },
+      "metrics_role": "non_independent_historical_diagnostic_only",
+      "promotion_eligible": false,
+      "registry_entry_id": "wp10_exp::historical_baseline::existing_bandgap_random_forest",
+      "role": "frozen_baseline_only",
+      "training_executed": false
+    },
+    {
+      "candidate_id": "composition_random_forest_retrain",
+      "decision": "blocked_retain_baseline",
+      "evaluation_executed": false,
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+      ],
+      "execution_status": "not_executed_blocked",
+      "experiment_type": "controlled_candidate",
+      "family": "RandomForestRegressor",
+      "feature_mode": "composition_only",
+      "independent_acceptance_evidence": false,
+      "metrics": null,
+      "metrics_role": "not_available_no_execution",
+      "missing_modules": [],
+      "promotion_eligible": false,
+      "registry_entry_id": "wp10_exp::candidate::composition_random_forest_retrain",
+      "role": "controlled_candidate",
+      "run_id": null,
+      "training_executed": false,
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "training_license_not_approved"
+      ]
+    },
+    {
+      "candidate_id": "composition_xgboost",
+      "decision": "blocked_retain_baseline",
+      "evaluation_executed": false,
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+      ],
+      "execution_status": "not_executed_blocked",
+      "experiment_type": "controlled_candidate",
+      "family": "XGBoostRegressor",
+      "feature_mode": "composition_only",
+      "independent_acceptance_evidence": false,
+      "metrics": null,
+      "metrics_role": "not_available_no_execution",
+      "missing_modules": [
+        "xgboost"
+      ],
+      "promotion_eligible": false,
+      "registry_entry_id": "wp10_exp::candidate::composition_xgboost",
+      "role": "controlled_candidate",
+      "run_id": null,
+      "training_executed": false,
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved"
+      ]
+    },
+    {
+      "candidate_id": "composition_lightgbm",
+      "decision": "blocked_retain_baseline",
+      "evaluation_executed": false,
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+      ],
+      "execution_status": "not_executed_blocked",
+      "experiment_type": "controlled_candidate",
+      "family": "LightGBMRegressor",
+      "feature_mode": "composition_only",
+      "independent_acceptance_evidence": false,
+      "metrics": null,
+      "metrics_role": "not_available_no_execution",
+      "missing_modules": [
+        "lightgbm"
+      ],
+      "promotion_eligible": false,
+      "registry_entry_id": "wp10_exp::candidate::composition_lightgbm",
+      "role": "optional_controlled_candidate",
+      "run_id": null,
+      "training_executed": false,
+      "upstream_blockers": [
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved"
+      ]
+    },
+    {
+      "candidate_id": "crystal_graph_cnn",
+      "decision": "blocked_retain_baseline",
+      "evaluation_executed": false,
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+      ],
+      "execution_status": "not_executed_blocked",
+      "experiment_type": "controlled_candidate",
+      "family": "CGCNN",
+      "feature_mode": "structure_aware",
+      "independent_acceptance_evidence": false,
+      "metrics": null,
+      "metrics_role": "not_available_no_execution",
+      "missing_modules": [
+        "torch_geometric"
+      ],
+      "promotion_eligible": false,
+      "registry_entry_id": "wp10_exp::candidate::crystal_graph_cnn",
+      "role": "controlled_candidate",
+      "run_id": null,
+      "training_executed": false,
+      "upstream_blockers": [
+        "calculation_method_not_verified",
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved",
+        "verified_structure_pairing_count_is_zero"
+      ]
+    },
+    {
+      "candidate_id": "crystal_graph_megnet",
+      "decision": "blocked_retain_baseline",
+      "evaluation_executed": false,
+      "evidence_refs": [
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_CANDIDATE_REGISTRY.json",
+        "docs/audit/wp10_11_bandgap_ablation_generalization_20261230T003649Z/WP10_11_1_ABLATION_PLAN.json"
+      ],
+      "execution_status": "not_executed_blocked",
+      "experiment_type": "controlled_candidate",
+      "family": "MEGNet",
+      "feature_mode": "structure_aware",
+      "independent_acceptance_evidence": false,
+      "metrics": null,
+      "metrics_role": "not_available_no_execution",
+      "missing_modules": [
+        "torch_geometric"
+      ],
+      "promotion_eligible": false,
+      "registry_entry_id": "wp10_exp::candidate::crystal_graph_megnet",
+      "role": "controlled_candidate",
+      "run_id": null,
+      "training_executed": false,
+      "upstream_blockers": [
+        "calculation_method_not_verified",
+        "explicit_training_authorization_missing",
+        "independent_evaluation_split_missing",
+        "label_review_pending",
+        "required_modules_not_available",
+        "training_license_not_approved",
+        "verified_structure_pairing_count_is_zero"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-30T00:44:32+00:00",
+  "independent_acceptance_experiment_count": 0,
+  "registered_candidate_count": 6,
+  "schema_version": "mat-ai/wp10-experiment-registry/v1",
+  "stage": "WP10.12"
+}

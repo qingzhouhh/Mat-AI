@@ -22,6 +22,11 @@ from matcurvs_patch.inference_runtime import (
     evict_cuda_caches,
     register_cuda_cache_evictor,
 )
+from matcurvs_patch.runtime.gpu_manager import GPU_RUNTIME
+from matcurvs_patch.runtime.model_runtime import (
+    load_torch_checkpoint,
+    record_model_cache_hit,
+)
 
 from matcurvs_patch.runtime_paths import ensure_matcurvs_import_path
 
@@ -35,7 +40,6 @@ STD = np.asarray([0.229, 0.224, 0.225], dtype=np.float32)
 _CACHE: dict[str, tuple[Any, dict[str, Any]]] = {}
 _CUDA_CACHE_OWNER = "foreground_mask2former"
 _FOREGROUND_CUDA_MIN_FREE_GIB = 5.0
-_GIB = 1024.0 ** 3
 
 
 def _evict_model_cache() -> int:
@@ -46,14 +50,12 @@ def _evict_model_cache() -> int:
 
 
 def _ensure_cuda_capacity_for_foreground() -> None:
-    if not torch.cuda.is_available():
+    if not GPU_RUNTIME.available():
         return
-    free_bytes, _ = torch.cuda.mem_get_info()
-    if float(free_bytes) / _GIB >= _FOREGROUND_CUDA_MIN_FREE_GIB:
+    if GPU_RUNTIME.free_gib() >= _FOREGROUND_CUDA_MIN_FREE_GIB:
         return
     evict_cuda_caches(keep={_CUDA_CACHE_OWNER})
-    free_bytes, _ = torch.cuda.mem_get_info()
-    free_gib = float(free_bytes) / _GIB
+    free_gib = GPU_RUNTIME.free_gib()
     if free_gib < _FOREGROUND_CUDA_MIN_FREE_GIB:
         raise RuntimeError(
             "insufficient_cuda_memory_for_foreground: "
@@ -68,11 +70,31 @@ register_cuda_cache_evictor(_CUDA_CACHE_OWNER, _evict_model_cache)
 def _load_model(checkpoint: Path) -> tuple[Any, dict[str, Any]]:
     key = str(checkpoint.resolve())
     if key in _CACHE:
+        record_model_cache_hit(
+            model_id="matcurvs-foreground-hybrid",
+            source=checkpoint,
+            device="cpu",
+            adapter="torch_checkpoint",
+            cache_key=key,
+            metadata={"format": "torch_weights_only"},
+        )
         return _CACHE[key]
     with MODEL_INFERENCE_LOCK:
         if key in _CACHE:
+            record_model_cache_hit(
+                model_id="matcurvs-foreground-hybrid",
+                source=checkpoint,
+                device="cpu",
+                adapter="torch_checkpoint",
+                cache_key=key,
+                metadata={"format": "torch_weights_only"},
+            )
             return _CACHE[key]
-        payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        payload, _ = load_torch_checkpoint(
+            checkpoint,
+            model_id="matcurvs-foreground-hybrid",
+            map_location="cpu",
+        )
         config = payload.get("config", {})
         model = Mask2FormerStyleModel(
             encoder_name=config.get("encoder", "mit_b3"),

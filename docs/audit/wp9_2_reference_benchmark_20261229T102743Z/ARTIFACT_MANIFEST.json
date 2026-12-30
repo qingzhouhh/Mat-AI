@@ -1,0 +1,142 @@
+{
+  "artifact_count": 27,
+  "artifacts": [
+    {
+      "bytes": 1640,
+      "path": "CONNECTION_TEST_EVIDENCE.json",
+      "sha256": "913f40f0f3151b30c8c2b732b718bd51db1f832b92031b68d6b21b8e84ba41a9"
+    },
+    {
+      "bytes": 14081,
+      "path": "G8_0_GIT_READONLY_AUDIT.json",
+      "sha256": "f4b8549f5f241760f70031c05927b90f1347660ef59c92a7427fd072b13222ad"
+    },
+    {
+      "bytes": 588,
+      "path": "G8_0_GIT_READONLY_AUDIT.md",
+      "sha256": "107ab93bf866cc14a17e77d03448b65f828a57db5c36477d28bb593f45fd18ed"
+    },
+    {
+      "bytes": 5521,
+      "path": "MCP_INTEGRATION_AUDIT.json",
+      "sha256": "de037028b3f372f166ea6290b2ce080e9e292a532d4c5b06f36249f098cc4286"
+    },
+    {
+      "bytes": 1187,
+      "path": "MCP_INTEGRATION_AUDIT.md",
+      "sha256": "fc6bddbdeae3425ec093536679bcc8662c554ffaa3a93d25f5efe719493fea91"
+    },
+    {
+      "bytes": 19837,
+      "path": "STDIO_CONNECTION_AUDIT.json",
+      "sha256": "0a6bc0a56fdb4be07f8917854274cbd6cdc3b5d7e08104a82ea1d4706b95429b"
+    },
+    {
+      "bytes": 1101,
+      "path": "STDIO_CONNECTION_AUDIT.md",
+      "sha256": "615b18ff123bffc4d72d27b27ad56c29dbfe6063660075853ea974e5de4eea29"
+    },
+    {
+      "bytes": 2546,
+      "path": "TUNNEL_CONNECTION_AUDIT.json",
+      "sha256": "3811ccf1086d8898fc92296269e585f3b8f07c78e55dee8af0cfa14a4b26522c"
+    },
+    {
+      "bytes": 590,
+      "path": "TUNNEL_CONNECTION_AUDIT.md",
+      "sha256": "5225f44dd5734042a526b56dca3dbb3aa47cc378aa1d5c1eae74566974fcdb8d"
+    },
+    {
+      "bytes": 2604,
+      "path": "WP9_2_ACCEPTANCE.json",
+      "sha256": "97a2ddeb602a7b085e8e4064d7163c4ae532d6e89cda91727ed3320138666a9e"
+    },
+    {
+      "bytes": 67210,
+      "path": "WP9_2_BENCHMARK_MANIFEST.json",
+      "sha256": "7583bd6749aa6b32cb8c94696ace8a5e1ed3c442e58e336f73ebe2368fa6541c"
+    },
+    {
+      "bytes": 2928,
+      "path": "WP9_2_IMPLEMENTATION_REPORT.md",
+      "sha256": "b9861e3de8e3d601422dc6c5f57c40082fb70bfc5b73e0ebe948cf9bd5e21da2"
+    },
+    {
+      "bytes": 7706,
+      "path": "WP9_2_LICENSE_AUDIT.json",
+      "sha256": "cf1375c270f22c602bc116c07fd2e769bea4e72d33ef8c753bbe3261ced7ff46"
+    },
+    {
+      "bytes": 966,
+      "path": "WP9_2_LICENSE_AUDIT.md",
+      "sha256": "814eabe206ca006a8b25d9a7dc45de194f34ba6804deadabb858e87b506d7d78"
+    },
+    {
+      "bytes": 796,
+      "path": "WP9_2_METRICS_REPORT.md",
+      "sha256": "2fce90d4e8a5f7b34828a20fb1e7607650867d1241bcd7684db17d4c6c8de21d"
+    },
+    {
+      "bytes": 4082,
+      "path": "WP9_2_METRICS_SELF_CHECK.json",
+      "sha256": "c42894081a15ca11be8d27fb5673fd6fbaca5ed04160d469a66fbf59c82d5dd6"
+    },
+    {
+      "bytes": 32758,
+      "path": "deploy/mcp_registry.json",
+      "sha256": "d8522cb7294a60e5fc91c97b81214c9c45b017d2fa2144995d058fe184c90bee"
+    },
+    {
+      "bytes": 5025,
+      "path": "configs/scientific_validation/independent_reference_benchmark.v1.json",
+      "sha256": "fce6eee82fa36f8538d4ebf31a64c49817224a7f9955fa0531a212459cf2db3a"
+    },
+    {
+      "bytes": 2630,
+      "path": "configs/scientific_validation/reference_benchmark_metrics.v1.json",
+      "sha256": "1df50f67be9200db4786f5da46c822b2b48d7969692e19b6e1b7ffc6b996ebdd"
+    },
+    {
+      "bytes": 80590,
+      "path": "matcurvs_patch/model_optimization/reference_benchmarks.py",
+      "sha256": "48e90c062cf528d1a6107678aa84963ce9ec11def52cdb00b999da83dab33848"
+    },
+    {
+      "bytes": 26381,
+      "path": "matcurvs_patch/model_optimization/connection_audit.py",
+      "sha256": "7b50c178d7f4ccf8b1b79b571e160bfa097098037f28c7f52a4baff4e07db0d7"
+    },
+    {
+      "bytes": 2061,
+      "path": "scripts/build_wp9_reference_benchmark.py",
+      "sha256": "aaa2d67086cdca1fbf998c1923c37c0809ffc47915b5173e097c4508753c389d"
+    },
+    {
+      "bytes": 3747,
+      "path": "scripts/evaluate_reference_benchmark.py",
+      "sha256": "4e1760156e8970a71fd2e5cbce4ef1162b22fa9a49d4ff9ce0191a653c1b2dfe"
+    },
+    {
+      "bytes": 23339,
+      "path": "scripts/run_wp9_2_reference_and_connection_audit.py",
+      "sha256": "df04e0209cc90ffd403eae60637d2ce82c1b9a7cd7ba2ddaef4b09366b364ca2"
+    },
+    {
+      "bytes": 2771,
+      "path": "benchmark:manifest.json",
+      "sha256": "2005aaef7931872c9615430c6db7c5c9c78e87abbf6d04de48ee5ba78be72a2f"
+    },
+    {
+      "bytes": 106974,
+      "path": "benchmark:freeze.json",
+      "sha256": "a98df21e9066f16e3ac43fcde50c78e9bfea87bc15ef39dbbe797bb9d5580fe4"
+    },
+    {
+      "bytes": 4367,
+      "path": "benchmark:split_manifest.json",
+      "sha256": "82652b9915f7057a93bc296f1818e45277b3e0295d04f136bc7738b885df7dc1"
+    }
+  ],
+  "generated_at": "2026-12-29T10:28:16+00:00",
+  "schema_version": "mat-ai/wp9.2-artifact-manifest/v1"
+}

@@ -1,0 +1,67 @@
+{
+  "accept_threshold": 0.9,
+  "auto_accept_splits": [
+    "train"
+  ],
+  "calibration": null,
+  "confidence_weight": 0.25,
+  "excluded_splits": [
+    "validation",
+    "test",
+    "diagnostic",
+    "holdout"
+  ],
+  "feature_weights": {
+    "axis_constraint": 0.1,
+    "color_consistency": 0.1,
+    "count_evidence": 0.1,
+    "foreground_score": 0.15,
+    "geometry_continuity": 0.15,
+    "ink_support": 0.2,
+    "legend_consistency": 0.1,
+    "text_consistency": 0.1
+  },
+  "min_independent_sources": 2,
+  "min_pairwise_agreement": 0.8,
+  "mode": "draft",
+  "policy_id": "pseudo-label-pilot-v1",
+  "required_evidence": {
+    "curve_count": [
+      "count_evidence"
+    ],
+    "foreground": [
+      "ink_support"
+    ],
+    "instance": [
+      "ink_support",
+      "geometry_continuity"
+    ],
+    "label_binding": [
+      "legend_consistency"
+    ],
+    "ocr": [
+      "text_consistency"
+    ],
+    "trajectory": [
+      "ink_support",
+      "geometry_continuity"
+    ],
+    "x_axis": [
+      "axis_constraint"
+    ]
+  },
+  "review_threshold": 0.45,
+  "schema_version": "mat-ai/pseudo-label-policy/v1",
+  "verified_sources": [
+    {
+      "model_version": "v1",
+      "source_model": "pilot_tracker_a",
+      "weight_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "model_version": "v1",
+      "source_model": "pilot_tracker_b",
+      "weight_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ]
+}

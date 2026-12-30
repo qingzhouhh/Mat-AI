@@ -1,0 +1,641 @@
+{
+  "checks": {
+    "external_component_pin_count_is_four": true,
+    "llama_server_component_pinned": true,
+    "matcurvs_source_pinned": true,
+    "no_personal_absolute_paths": true,
+    "paddleocr_component_pinned": true,
+    "plottracer_component_pinned": true,
+    "project_paddle_cache_copy_matches_configured_cache": true,
+    "runtime_config_alignment": true,
+    "runtime_target_manifest_present": true
+  },
+  "component_report_checks": {
+    "external_component_pin_count_is_four": true,
+    "llama_server_component_pinned": true,
+    "matcurvs_source_pinned": true,
+    "no_personal_absolute_paths": true,
+    "paddleocr_component_pinned": true,
+    "plottracer_component_pinned": true,
+    "runtime_target_manifest_present": true
+  },
+  "components": {
+    "llama_server": {
+      "binary": {
+        "available": true,
+        "name": "llama-server",
+        "sha256": "b50cccd4579c15b9f1ebdd1ca646cfc038ff6912a8fc18bd85ace16ab8950e94",
+        "size_bytes": 30840
+      },
+      "build_options": {
+        "BUILD_SHARED_LIBS": "ON",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_ARCHITECTURES": "86",
+        "CMAKE_CUDA_FLAGS": "",
+        "CMAKE_CXX_FLAGS": "",
+        "CMAKE_C_FLAGS": "",
+        "CMAKE_GENERATOR": "Unix Makefiles",
+        "GGML_BACKEND_DL": "OFF",
+        "GGML_BLAS": "OFF",
+        "GGML_BUILD_EXAMPLES": "OFF",
+        "GGML_BUILD_TESTS": "OFF",
+        "GGML_CPU": "ON",
+        "GGML_CUDA": "ON",
+        "GGML_CUDA_COMPRESSION_MODE": "size",
+        "GGML_CUDA_FA": "ON",
+        "GGML_CUDA_FA_ALL_QUANTS": "OFF",
+        "GGML_CUDA_FA_QUANTS": "q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3",
+        "GGML_CUDA_FORCE_CUBLAS": "OFF",
+        "GGML_CUDA_FORCE_MMQ": "OFF",
+        "GGML_CUDA_GRAPHS": "ON",
+        "GGML_CUDA_NCCL": "ON",
+        "GGML_CUDA_NO_PEER_COPY": "OFF",
+        "GGML_CUDA_NO_VMM": "OFF",
+        "GGML_LLAMAFILE": "ON",
+        "GGML_LTO": "OFF",
+        "GGML_NATIVE": "ON",
+        "GGML_OPENMP": "ON",
+        "GGML_STATIC": "OFF",
+        "LLAMA_BUILD_APP": "ON",
+        "LLAMA_BUILD_COMMON": "ON",
+        "LLAMA_BUILD_MTMD": "OFF",
+        "LLAMA_BUILD_SERVER": "ON",
+        "LLAMA_BUILD_TESTS": "ON",
+        "LLAMA_BUILD_TOOLS": "ON",
+        "LLAMA_BUILD_UI": "OFF",
+        "LLAMA_OPENSSL": "ON",
+        "LLAMA_USE_PREBUILT_UI": "ON"
+      },
+      "build_options_sha256": "b8ae3e7141d589279e7e902bcd42f51f2c14924d8a1fef1798907d1ab24fc523",
+      "compiler_versions": {
+        "c": "11.4.0",
+        "cuda": "12.4.131",
+        "cxx": "11.4.0"
+      },
+      "distribution_mode": "source_build_external_binary",
+      "expected_build": 13150,
+      "expected_commit": "0bc838c75ca2daedab8791077f954a0b8eff0c15",
+      "expected_version": "1.1.1-dev",
+      "issues": [],
+      "pinning_checks": {
+        "binary_build_and_version_match_target": true,
+        "binary_fingerprinted": true,
+        "binary_matches_target_observation": true,
+        "binary_version_matches_source_commit": true,
+        "build_metadata_captured": true,
+        "shared_libraries_fingerprinted": true,
+        "source_archive_fingerprinted": true,
+        "source_commit_pinned": true
+      },
+      "role": "llama.cpp OpenAI-compatible chat and vision model server",
+      "shared_libraries": [
+        {
+          "resolved_name": "libllama-server-impl.so",
+          "scope": "build_output",
+          "sha256": "5fbd01aff227de6010e3a32336469f00251344513202813dce1c0a9b5d9e1ebb",
+          "size_bytes": 8344904,
+          "soname": "libllama-server-impl.so"
+        },
+        {
+          "resolved_name": "libllama-common.so.1",
+          "scope": "build_output",
+          "sha256": "2db61de6a7e8ae19906b313e4a475aaac0b26bf4c89781e732ff6dc4101753ab",
+          "size_bytes": 7402256,
+          "soname": "libllama-common.so.1"
+        },
+        {
+          "resolved_name": "libmtmd.so.1",
+          "scope": "build_output",
+          "sha256": "9e3db8567c09828f4e2e4cc9fa112a96a60a3b5eeca2c470ec95fdeb866c8bf0",
+          "size_bytes": 3081360,
+          "soname": "libmtmd.so.1"
+        },
+        {
+          "resolved_name": "libllama.so.1",
+          "scope": "build_output",
+          "sha256": "150174dadff1660d3af5ea6ec1ff445a5871e7c86b33624b0c149c3dda5955d8",
+          "size_bytes": 6125920,
+          "soname": "libllama.so.1"
+        },
+        {
+          "resolved_name": "libggml.so.1",
+          "scope": "build_output",
+          "sha256": "61a6b872ee5d6da0ba824593408f1e5f68381fe11be7fc52761a27b03e0eb6d2",
+          "size_bytes": 55384,
+          "soname": "libggml.so.1"
+        },
+        {
+          "resolved_name": "libggml-base.so.1",
+          "scope": "build_output",
+          "sha256": "5182bd00ad70a9de1907f9242238c539090f01ead744d45988977e437ec99b6d",
+          "size_bytes": 951976,
+          "soname": "libggml-base.so.1"
+        },
+        {
+          "resolved_name": "libggml-cpu.so.1",
+          "scope": "build_output",
+          "sha256": "bdd84c766d79c0e2c49a52b4316633909858b38ad81bede001ca84a18099fae1",
+          "size_bytes": 1615264,
+          "soname": "libggml-cpu.so.1"
+        },
+        {
+          "resolved_name": "libggml-cuda.so.1",
+          "scope": "build_output",
+          "sha256": "d6456aa3012eca599bd9f524339e11e669749fba4fa5663a449ad3f4457da165",
+          "size_bytes": 299775176,
+          "soname": "libggml-cuda.so.1"
+        }
+      ],
+      "source": {
+        "available": true,
+        "branch": "master",
+        "describe": "b13133-17-g0bc838c75",
+        "dirty_entries": [],
+        "head": "0bc838c75ca2daedab8791077f954a0b8eff0c15",
+        "issues": [],
+        "origin": "https://github.com/ggml-org/llama.cpp",
+        "short_head": "0bc838c75ca2",
+        "source_archive_sha256": "52834d6b1ff28c43df5012ec7428dd14a3e18a2e566840bf07d33423d630c5a0",
+        "worktree_clean": true
+      },
+      "system_dependencies": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libcrypto.so.3",
+        "libcublas.so.12",
+        "libcublasLt.so.12",
+        "libcuda.so.1",
+        "libcudart.so.12",
+        "libdl.so.2",
+        "libgcc_s.so.1",
+        "libgomp.so.1",
+        "libm.so.6",
+        "libnccl.so.2",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libssl.so.3",
+        "libstdc++.so.6"
+      ],
+      "version_probe": {
+        "build": 13150,
+        "commit": "0bc838c75",
+        "compiler": "GNU 11.4.0",
+        "platform": "Linux x86_64",
+        "version": "1.1.1-dev"
+      }
+    },
+    "matcurvs_matdeplot": {
+      "classified_worktree_entries": [
+        {
+          "classification": "runtime",
+          "code": " M",
+          "included_in_runtime": true,
+          "patch_path": "matcurvs_patch/upstream/matdeplot_detector_device.patch",
+          "path": "src/matdeplot/detectors.py",
+          "state": "modified"
+        },
+        {
+          "classification": "training_only",
+          "code": " M",
+          "included_in_runtime": false,
+          "patch_path": "matcurvs_patch/upstream/trainer_amp_stability.patch",
+          "path": "training/foreground/engine.py",
+          "state": "modified"
+        },
+        {
+          "classification": "training_only",
+          "code": " M",
+          "included_in_runtime": false,
+          "patch_path": "matcurvs_patch/upstream/trainer_metrics_history.patch",
+          "path": "training/foreground/train.py",
+          "state": "modified"
+        },
+        {
+          "classification": "local_data_mount",
+          "code": "??",
+          "included_in_runtime": false,
+          "path": "datasets",
+          "reason": "Training data mount; not imported by MatDeplot runtime.",
+          "state": "untracked",
+          "symlink": true
+        }
+      ],
+      "distribution_mode": "clean_upstream_commit_plus_controlled_runtime_patch",
+      "excluded_overlays": [
+        {
+          "applies_to_clean_upstream": true,
+          "effective_file_sha256": "ca29682c886a6c827d6eea1802ffd1ed165e1fff1ae571da66884f593f919e81",
+          "included_in_runtime": false,
+          "issues": [],
+          "matches_observed_checkout": true,
+          "patch_id": "foreground-amp-stability",
+          "patch_path": "matcurvs_patch/upstream/trainer_amp_stability.patch",
+          "patch_sha256": "8ba54000cf8378350b3c20b9b43277e5b669c94371814a2f5648e1a0eedc6e8e",
+          "rationale": "AMP, gradient scaling and clipping are training-only changes.",
+          "scope": "training_only",
+          "upstream_file": "training/foreground/engine.py",
+          "upstream_file_sha256": "ad8d083b69b62151edc5f83c009fce559a264c908fad239665fa9b7430d98434"
+        },
+        {
+          "applies_to_clean_upstream": true,
+          "effective_file_sha256": "2d15f660b60c23fa249969fb78a55381c8d54df7e6ad2ab16b9a4279c3b82da8",
+          "included_in_runtime": false,
+          "issues": [],
+          "matches_observed_checkout": true,
+          "patch_id": "foreground-metrics-history",
+          "patch_path": "matcurvs_patch/upstream/trainer_metrics_history.patch",
+          "patch_sha256": "18bc1e8db7e059619c8cd9b3940fd809a1ff1cb7d237b4a069a7de0a23af400e",
+          "rationale": "Checkpoint metric normalization is training-only validation.",
+          "scope": "training_only",
+          "upstream_file": "training/foreground/train.py",
+          "upstream_file_sha256": "9ad60f36545ec7e761a7c51c6f916bcdb24b546df82092cd3ef1f7833642ae0d"
+        }
+      ],
+      "expected_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+      "git": {
+        "available": true,
+        "branch": "main",
+        "describe": "ee46694-dirty",
+        "dirty_entries": [
+          {
+            "code": " M",
+            "path": "src/matdeplot/detectors.py",
+            "state": "modified"
+          },
+          {
+            "code": " M",
+            "path": "training/foreground/engine.py",
+            "state": "modified"
+          },
+          {
+            "code": " M",
+            "path": "training/foreground/train.py",
+            "state": "modified"
+          },
+          {
+            "code": "??",
+            "path": "datasets",
+            "state": "untracked"
+          }
+        ],
+        "head": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+        "issues": [],
+        "origin": "https://github.com/yinliang420/matcurvs.git",
+        "short_head": "ee46694a364c",
+        "source_archive_sha256": "421c7821e40fb0f01d1be3a1a930ebd3441437be592a30b4a3494db65758e459",
+        "worktree_clean": false
+      },
+      "issues": [],
+      "package_name": "matdeplot",
+      "pinning_checks": {
+        "runtime_patch_verified": true,
+        "source_archive_fingerprinted": true,
+        "training_and_local_data_excluded": true,
+        "upstream_commit_pinned": true,
+        "worktree_changes_classified": true
+      },
+      "repository": "https://github.com/yinliang420/matcurvs.git",
+      "requires_python": ">=3.9",
+      "role": "MatCurvs/MatDeplot curve extraction source",
+      "runtime_patches": [
+        {
+          "applies_to_clean_upstream": true,
+          "effective_file_sha256": "ad0963f1850b6e7eaf56fa71158407be192248ff5a58e0fb0ab20f298fcac4cb",
+          "included_in_runtime": true,
+          "issues": [],
+          "matches_observed_checkout": true,
+          "patch_id": "matdeplot-detector-device",
+          "patch_path": "matcurvs_patch/upstream/matdeplot_detector_device.patch",
+          "patch_sha256": "8856f448f4fe2181883f40cc4a119910368c9e5eaec4669ac53ad107ee6770ce",
+          "rationale": "Allow Agent-managed CPU execution of small YOLO detectors.",
+          "scope": "runtime",
+          "upstream_file": "src/matdeplot/detectors.py",
+          "upstream_file_sha256": "42d34362237c8a4bb41bf0b9ab59080922bb65eb0d08e57efdd7676b5960c637"
+        }
+      ],
+      "runtime_source_materialization": {
+        "base_archive_sha256": "421c7821e40fb0f01d1be3a1a930ebd3441437be592a30b4a3494db65758e459",
+        "base_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+        "clean_base_plus_runtime_patch_is_deterministic": true,
+        "effective_runtime_file_sha256": {
+          "src/matdeplot/detectors.py": "ad0963f1850b6e7eaf56fa71158407be192248ff5a58e0fb0ab20f298fcac4cb"
+        },
+        "observed_checkout_runtime_clean": false,
+        "runtime_input_clean": true,
+        "runtime_patch_paths": [
+          "matcurvs_patch/upstream/matdeplot_detector_device.patch"
+        ]
+      },
+      "unclassified_worktree_entries": [],
+      "version": "0.1.0"
+    },
+    "paddleocr": {
+      "dependency_lock": {
+        "all_exact": true,
+        "all_hashed": true,
+        "issues": [],
+        "package_count": 72,
+        "path": "deploy/requirements-paddle.lock.txt",
+        "sha256": "5af6889742ebd49a8b2d6b717ba9dae9462d53a697cf80b56aa0f430c6cc013b"
+      },
+      "expected_packages": {
+        "numpy": "2.3.5",
+        "opencv-contrib-python": "4.10.0.84",
+        "paddleocr": "3.8.0",
+        "paddlepaddle": "3.2.1",
+        "paddlex": "3.8.0"
+      },
+      "expected_python_version": "3.12.4",
+      "expected_version": "3.8.0",
+      "issues": [],
+      "model_cache_relative": null,
+      "model_cache_scope": "configured_external_cache",
+      "package_matches": {
+        "numpy": true,
+        "opencv-contrib-python": true,
+        "paddleocr": true,
+        "paddlepaddle": true,
+        "paddlex": true
+      },
+      "packages": {
+        "numpy": "2.3.5",
+        "opencv-contrib-python": "4.10.0.84",
+        "paddleocr": "3.8.0",
+        "paddlepaddle": "3.2.1",
+        "paddlex": "3.8.0"
+      },
+      "pinning_checks": {
+        "dependency_lock_valid": true,
+        "python_packages_match_target": true,
+        "required_weights_fingerprinted": true
+      },
+      "python_implementation": "CPython",
+      "python_version": "3.12.4",
+      "role": "PaddleOCR coordinate-axis calibration service",
+      "version": "3.8.0",
+      "weights": [
+        {
+          "complete": true,
+          "config_path": "official_models/PP-OCRv5_server_det/inference.yml",
+          "config_sha256": "28fb721efc3634fc8aa677e474b9602cb815a91cf569ef357a7a553d7b3ce685",
+          "model": "PP-OCRv5_server_det",
+          "role": "text_detection",
+          "weight_path": "official_models/PP-OCRv5_server_det/inference.pdiparams",
+          "weight_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+          "weight_size_bytes": 87932887
+        },
+        {
+          "complete": true,
+          "config_path": "official_models/PP-OCRv5_server_rec/inference.yml",
+          "config_sha256": "2c719dba044c4e2228aef8ff92f5f575394d75d24c16de096a33b7cfd902f66d",
+          "model": "PP-OCRv5_server_rec",
+          "role": "text_recognition",
+          "weight_path": "official_models/PP-OCRv5_server_rec/inference.pdiparams",
+          "weight_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+          "weight_size_bytes": 84390117
+        },
+        {
+          "complete": true,
+          "config_path": "official_models/PP-LCNet_x1_0_textline_ori/inference.yml",
+          "config_sha256": "8d5120d0e1a30a9df7ed46aa9119da3796ed066777089d1c1d705f132d5e90f9",
+          "model": "PP-LCNet_x1_0_textline_ori",
+          "role": "textline_orientation",
+          "weight_path": "official_models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+          "weight_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+          "weight_size_bytes": 6743918
+        }
+      ]
+    },
+    "plottracer": {
+      "dependency_lock": {
+        "all_exact": true,
+        "all_hashed": true,
+        "issues": [],
+        "package_count": 22,
+        "path": "deploy/requirements-plottracer.lock.txt",
+        "sha256": "a6f1087d0df2e15565aae5196abc3f63d10dfa766c4e78ab53e74c0da26d8eab"
+      },
+      "expected_packages": {
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "opencv-python": "5.1.0.95",
+        "plottracer": "0.2.0",
+        "rapidocr": "3.9.2"
+      },
+      "expected_python_version": "3.14.10",
+      "expected_version": "0.2.0",
+      "issues": [],
+      "package_matches": {
+        "numpy": true,
+        "onnxruntime": true,
+        "opencv-python": true,
+        "plottracer": true,
+        "rapidocr": true
+      },
+      "packages": {
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "opencv-python": "5.1.0.95",
+        "plottracer": "0.2.0",
+        "rapidocr": "3.9.2"
+      },
+      "pinning_checks": {
+        "dependency_lock_valid": true,
+        "python_packages_match_target": true,
+        "required_weights_fingerprinted": true,
+        "source_identity_pinned": true,
+        "source_snapshot_available": true
+      },
+      "python_implementation": "CPython",
+      "python_version": "3.14.10",
+      "rapidocr_artifacts": [
+        {
+          "kind": "config",
+          "name": "config.yaml",
+          "sha256": "06623941e188461a0bc263fe16175cb5e5f6f6b01f4387e546d3a741569fc021",
+          "size_bytes": 4225
+        },
+        {
+          "kind": "config",
+          "name": "default_models.yaml",
+          "sha256": "db47df9d6b071721f1633667b41cfef1e40b5d7f09be030aaea8be801ca2f2f5",
+          "size_bytes": 71521
+        },
+        {
+          "kind": "model_weight",
+          "name": "models/PP-OCRv6_det_small.onnx",
+          "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+          "size_bytes": 9929594
+        },
+        {
+          "kind": "model_weight",
+          "name": "models/PP-OCRv6_rec_small.onnx",
+          "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+          "size_bytes": 21234383
+        },
+        {
+          "kind": "model_weight",
+          "name": "models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+          "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "size_bytes": 585532
+        }
+      ],
+      "required_rapidocr_weights": [
+        "PP-OCRv6_det_small.onnx",
+        "PP-OCRv6_rec_small.onnx",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx"
+      ],
+      "role": "Plottracer plot digitization and RapidOCR service",
+      "source_commit": "b46ba8fafae2d69252b7e82f535037cbd39675fc",
+      "source_commit_origin": "deploy/environments/runtime-targets.json",
+      "source_repository": "https://github.com/SMTG-Bham/plottracer.git",
+      "source_snapshot": {
+        "available": true,
+        "git_metadata_present": false,
+        "path_scope": "external_source_snapshot",
+        "pyproject_version": "0.2.0",
+        "tree": {
+          "file_count": 123,
+          "sha256": "dc0424f4851ea4400d3602d5283ccc38e4f1b838564a725be8c94e5cf8dc6ddd",
+          "total_bytes": 3060382
+        }
+      },
+      "source_tag": "v0.2.0",
+      "version": "0.2.0"
+    }
+  },
+  "config_alignment": {
+    "checks": {
+      "llama_binary_matches_runtime_config": true,
+      "paddle_cache_matches_runtime_config": true,
+      "paddle_det_model_matches_target": true,
+      "paddle_python_matches_runtime_config": true,
+      "paddle_rec_model_matches_target": true,
+      "plottracer_cli_matches_runtime_config": true,
+      "plottracer_cli_shebang_matches_environment": true,
+      "plottracer_python_matches_runtime_config": true
+    },
+    "config": {
+      "fields": {
+        "llama_server_bin": "/root/for_SICCAS/local-llama/src/build/bin/llama-server",
+        "paddle_ocr_cache_home": "/root/autodl-tmp/mat-ai/cache/paddlex",
+        "paddle_ocr_det_model": "PP-OCRv5_server_det",
+        "paddle_ocr_python": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+        "paddle_ocr_rec_model": "PP-OCRv5_server_rec",
+        "plottracer_bin": "/root/autodl-tmp/mat-ai/tools-bin/plottracer",
+        "rapid_ocr_python": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python"
+      },
+      "path": "config.json",
+      "sha256": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4",
+      "source": "runtime_config"
+    },
+    "runtime_config_available": true
+  },
+  "failed_checks": [],
+  "generated_at": "2026-12-28T23:00:56+00:00",
+  "limitations": [
+    "Plottracer's local source snapshot has no .git metadata; the commit identity is recorded from runtime-targets.json and the source is anchored by its stable tree SHA-256.",
+    "No upstream network fetch or model inference was performed in this audit."
+  ],
+  "observed_paths": {
+    "llama_binary": "/root/for_SICCAS/local-llama/src/build/bin/llama-server",
+    "llama_build_dir": "/root/for_SICCAS/local-llama/src/build",
+    "llama_source": "/root/for_SICCAS/local-llama/src",
+    "matcurvs_repo": "/root/for_SICCAS/Mat-AI/matcurvs",
+    "paddle_cache": "/root/autodl-tmp/mat-ai/cache/paddlex",
+    "paddle_python": "/root/autodl-tmp/mat-ai/envs/paddleocr/bin/python",
+    "plottracer_cli": "/root/autodl-tmp/mat-ai/tools-bin/plottracer",
+    "plottracer_python": "/root/autodl-tmp/mat-ai/envs/uv-tools/plottracer/bin/python",
+    "plottracer_source": "/root/autodl-tmp/mat-ai/tools/plottracer"
+  },
+  "ok": true,
+  "paddle_cache_fingerprints": {
+    "configured": [
+      {
+        "config_exists": true,
+        "config_path": "/root/autodl-tmp/mat-ai/cache/paddlex/official_models/PP-OCRv5_server_det/inference.yml",
+        "config_sha256": "28fb721efc3634fc8aa677e474b9602cb815a91cf569ef357a7a553d7b3ce685",
+        "config_size_bytes": 903,
+        "model": "PP-OCRv5_server_det",
+        "role": "text_detection",
+        "weight_exists": true,
+        "weight_path": "/root/autodl-tmp/mat-ai/cache/paddlex/official_models/PP-OCRv5_server_det/inference.pdiparams",
+        "weight_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+        "weight_size_bytes": 87932887
+      },
+      {
+        "config_exists": true,
+        "config_path": "/root/autodl-tmp/mat-ai/cache/paddlex/official_models/PP-OCRv5_server_rec/inference.yml",
+        "config_sha256": "2c719dba044c4e2228aef8ff92f5f575394d75d24c16de096a33b7cfd902f66d",
+        "config_size_bytes": 148345,
+        "model": "PP-OCRv5_server_rec",
+        "role": "text_recognition",
+        "weight_exists": true,
+        "weight_path": "/root/autodl-tmp/mat-ai/cache/paddlex/official_models/PP-OCRv5_server_rec/inference.pdiparams",
+        "weight_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+        "weight_size_bytes": 84390117
+      },
+      {
+        "config_exists": true,
+        "config_path": "/root/autodl-tmp/mat-ai/cache/paddlex/official_models/PP-LCNet_x1_0_textline_ori/inference.yml",
+        "config_sha256": "8d5120d0e1a30a9df7ed46aa9119da3796ed066777089d1c1d705f132d5e90f9",
+        "config_size_bytes": 735,
+        "model": "PP-LCNet_x1_0_textline_ori",
+        "role": "textline_orientation",
+        "weight_exists": true,
+        "weight_path": "/root/autodl-tmp/mat-ai/cache/paddlex/official_models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+        "weight_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+        "weight_size_bytes": 6743918
+      }
+    ],
+    "project_copy": [
+      {
+        "config_exists": true,
+        "config_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/cache/paddlex/official_models/PP-OCRv5_server_det/inference.yml",
+        "config_sha256": "28fb721efc3634fc8aa677e474b9602cb815a91cf569ef357a7a553d7b3ce685",
+        "config_size_bytes": 903,
+        "model": "PP-OCRv5_server_det",
+        "role": "text_detection",
+        "weight_exists": true,
+        "weight_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/cache/paddlex/official_models/PP-OCRv5_server_det/inference.pdiparams",
+        "weight_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d",
+        "weight_size_bytes": 87932887
+      },
+      {
+        "config_exists": true,
+        "config_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/cache/paddlex/official_models/PP-OCRv5_server_rec/inference.yml",
+        "config_sha256": "2c719dba044c4e2228aef8ff92f5f575394d75d24c16de096a33b7cfd902f66d",
+        "config_size_bytes": 148345,
+        "model": "PP-OCRv5_server_rec",
+        "role": "text_recognition",
+        "weight_exists": true,
+        "weight_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/cache/paddlex/official_models/PP-OCRv5_server_rec/inference.pdiparams",
+        "weight_sha256": "63853f062a5f4089befc16f565a68277618e0da5cb45468b49d11079de0ada77",
+        "weight_size_bytes": 84390117
+      },
+      {
+        "config_exists": true,
+        "config_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/cache/paddlex/official_models/PP-LCNet_x1_0_textline_ori/inference.yml",
+        "config_sha256": "8d5120d0e1a30a9df7ed46aa9119da3796ed066777089d1c1d705f132d5e90f9",
+        "config_size_bytes": 735,
+        "model": "PP-LCNet_x1_0_textline_ori",
+        "role": "textline_orientation",
+        "weight_exists": true,
+        "weight_path": "/root/autodl-tmp/mat-ai/projects/material-agent/data/cache/paddlex/official_models/PP-LCNet_x1_0_textline_ori/inference.pdiparams",
+        "weight_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+        "weight_size_bytes": 6743918
+      }
+    ],
+    "project_copy_matches_configured": true
+  },
+  "schema_version": "mat-ai/stage20-wp6.4.5-asset-integrity/v1",
+  "summary": {
+    "configured_component_count": 4,
+    "external_component_pin_count": 4,
+    "llama_shared_library_count": 8,
+    "matcurvs_excluded_overlay_count": 2,
+    "matcurvs_runtime_patch_count": 1,
+    "paddleocr_weight_count": 3,
+    "plottracer_rapidocr_weight_count": 3
+  }
+}

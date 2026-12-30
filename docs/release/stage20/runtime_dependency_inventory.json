@@ -1,0 +1,2810 @@
+{
+  "boundaries": {
+    "downloads_performed": false,
+    "model_files_modified": false,
+    "production_state_modified": false,
+    "read_only": true,
+    "release_ready": false,
+    "service_state_modified": false,
+    "training_started": false
+  },
+  "config_snapshot": {
+    "available": true,
+    "error": null,
+    "values": {
+      "count_primary_model": "qwen2.5-vl-7b",
+      "count_verifier_model": "qwen3-vl-4b",
+      "foreground_threshold": 0.3,
+      "instance_router_enabled": true,
+      "llama_backend": "llama-server",
+      "llama_context_size": 8192,
+      "llama_gpu_layers": 26,
+      "use_dense_retrieval": true,
+      "use_plottracer": true,
+      "use_reranker": true
+    }
+  },
+  "declared_missing_imports": [],
+  "dependency_lock": {
+    "boundary": "Range constraints and an unpinned interpreter do not reproduce an exact binary environment.",
+    "dependency_reproducibility_ready": false,
+    "exact_pin_count": 1,
+    "hash_pinned_requirement_count": 0,
+    "lockfile_candidates_found": [],
+    "lockfile_present": false,
+    "range_or_unpinned_count": 32,
+    "requirement_declaration_count": 33
+  },
+  "environment": {
+    "cuda_toolkit_compiler_available": false,
+    "cuda_toolkit_nvcc": null,
+    "gpu_memory_integrity_rechecked_in_wp6": false,
+    "gpus": [
+      {
+        "compute_capability": "8.6",
+        "driver_version": "595.71.05",
+        "index": 0,
+        "memory_free_mib": 14359,
+        "memory_total_mib": 24576,
+        "name": "NVIDIA GeForce RTX 3090"
+      }
+    ],
+    "libc": "glibc-2.35",
+    "machine": "x86_64",
+    "os": {
+      "id": "ubuntu",
+      "name": "Ubuntu 22.04.4 LTS",
+      "version_id": "22.04"
+    },
+    "pip_version": "26.3",
+    "platform": "Linux-5.15.0-136-generic-x86_64-with-glibc2.35",
+    "python_compiler": "GCC 11.2.0",
+    "python_executable_inside_project": false,
+    "python_executable_name": "python3.12",
+    "python_executable_scope": "external",
+    "python_implementation": "CPython",
+    "python_prefix_inside_project": false,
+    "python_version": "3.12.4",
+    "torch": {
+      "cuda_available": true,
+      "cuda_version": "12.4",
+      "cudnn_version": 90100,
+      "device_count": 1,
+      "gpu_names": [
+        "NVIDIA GeForce RTX 3090"
+      ],
+      "installed": true,
+      "version": "2.5.1+cu124"
+    }
+  },
+  "generated_at": "2026-12-28T10:31:30+00:00",
+  "implicit_runtime_requirements": [
+    {
+      "declared_in_requirements": false,
+      "installed_version": "1.10.1",
+      "package": "accelerate",
+      "reason": "TransformersAutoModelAdapter uses device_map='auto'",
+      "source": "matcurvs_patch/runtime/model_runtime.py"
+    }
+  ],
+  "import_scan": {
+    "base_runtime_roots": [
+      "agent",
+      "mcp_servers",
+      "matcurvs_patch",
+      "materials_data_service",
+      "model_services"
+    ],
+    "base_runtime_scripts": [
+      "scripts/run_mcp_http.py",
+      "scripts/ocr_calibration_service.py",
+      "scripts/plottracer_service.py"
+    ],
+    "local_source_imports": [
+      {
+        "base_runtime_import": true,
+        "count": 33,
+        "distribution": "matdeplot",
+        "external_component_import": false,
+        "module": "matdeplot",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "matcurvs_patch/centerline_model.py",
+          "matcurvs_patch/curve_count_cv.py",
+          "matcurvs_patch/embedding_model.py",
+          "matcurvs_patch/foreground_engine.py",
+          "matcurvs_patch/model_optimization/axis_calibration.py",
+          "matcurvs_patch/model_optimization/embedding.py",
+          "matcurvs_patch/model_optimization/foreground.py",
+          "matcurvs_patch/official_pipeline.py",
+          "matcurvs_patch/plottracer_adapter.py",
+          "matcurvs_patch/precision_engine.py",
+          "mcp_servers/matcurvs_tool.py",
+          "scripts/calibrate_axis_ocr.py",
+          "scripts/train_instance_aux.py",
+          "scripts/train_l1_embedding.py",
+          "scripts/train_l1_foreground.py"
+        ]
+      }
+    ],
+    "optional_script_root": "scripts",
+    "parse_errors": [],
+    "python_file_count": 322,
+    "third_party_imports": [
+      {
+        "base_runtime_import": false,
+        "count": 1,
+        "distribution": "Pillow",
+        "external_component_import": false,
+        "module": "PIL",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/probe_vision_model_runtime.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "anyio",
+        "external_component_import": false,
+        "module": "anyio",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "scripts/run_mcp_http.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "ase",
+        "external_component_import": false,
+        "module": "ase",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "mcp_servers/materials_calc.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 40,
+        "distribution": "opencv-python-headless",
+        "external_component_import": false,
+        "module": "cv2",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "matcurvs_patch/curve_count_cv.py",
+          "matcurvs_patch/curve_tracer.py",
+          "matcurvs_patch/data_governance/images.py",
+          "matcurvs_patch/data_governance/synthetic.py",
+          "matcurvs_patch/evidence_ranker.py",
+          "matcurvs_patch/foreground_engine.py",
+          "matcurvs_patch/ink_router.py",
+          "matcurvs_patch/lite_engine.py",
+          "matcurvs_patch/model_optimization/axis_calibration.py",
+          "matcurvs_patch/model_optimization/curve_count.py",
+          "matcurvs_patch/model_optimization/embedding.py",
+          "matcurvs_patch/model_optimization/foreground.py",
+          "matcurvs_patch/model_optimization/tracking.py",
+          "matcurvs_patch/official_pipeline.py",
+          "matcurvs_patch/plottracer_adapter.py",
+          "matcurvs_patch/precision_engine.py",
+          "mcp_servers/curve_tracking_utils.py",
+          "mcp_servers/document_tool.py",
+          "mcp_servers/matcurvs_tool.py",
+          "mcp_servers/materials_calc.py",
+          "mcp_servers/pdf_panel_geometry.py",
+          "scripts/analyze_extraction_failures.py",
+          "scripts/build_document_batch_manifest.py",
+          "scripts/build_instance_dataset.py",
+          "scripts/build_instance_review_queue.py",
+          "scripts/build_union_dataset.py",
+          "scripts/calibrate_axis_ocr.py",
+          "scripts/evaluate_agent_hybrid_hold90.py",
+          "scripts/evaluate_matcurvs_round2_span_filter.py",
+          "scripts/mine_mn_pseudolabels.py",
+          "scripts/ocr_calibration_service.py",
+          "scripts/rapid_ocr_json.py",
+          "scripts/run_matcurvs_round2_baseline.py",
+          "scripts/train_instance_aux.py",
+          "scripts/train_l1_embedding.py",
+          "scripts/train_l1_foreground.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 7,
+        "distribution": "fastapi",
+        "external_component_import": false,
+        "module": "fastapi",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/api.py",
+          "model_services/e2e_acceptance.py",
+          "scripts/run_mcp_http.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 4,
+        "distribution": "httpx",
+        "external_component_import": false,
+        "module": "httpx",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/ollama.py",
+          "scripts/check_api_consistency.py",
+          "scripts/runtime_diagnostic_report.py",
+          "scripts/verify_single_host_runtime.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 4,
+        "distribution": "httpx2",
+        "external_component_import": false,
+        "module": "httpx2",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/api.py",
+          "agent/health_probes.py",
+          "agent/tool_registry.py",
+          "scripts/check_mcp_stack.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 1,
+        "distribution": "huggingface-hub",
+        "external_component_import": false,
+        "module": "huggingface_hub",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/download_model_assets.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 1,
+        "distribution": "joblib",
+        "external_component_import": false,
+        "module": "joblib",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/train_candidate_router.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "jsonschema",
+        "external_component_import": false,
+        "module": "jsonschema",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/planning/plan_validator.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 2,
+        "distribution": "matplotlib",
+        "external_component_import": false,
+        "module": "matplotlib",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/spectrum_templates.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 12,
+        "distribution": "mcp",
+        "external_component_import": false,
+        "module": "mcp",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/api.py",
+          "agent/tool_registry.py",
+          "mcp_servers/_compat.py",
+          "scripts/check_mcp_stack.py",
+          "scripts/mcp_client_demo.py",
+          "scripts/mcp_reliability_demo.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 7,
+        "distribution": "mp-api",
+        "external_component_import": false,
+        "module": "mp_api",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/check_api.py",
+          "scripts/download_mp.py",
+          "scripts/download_mp_energy.py",
+          "scripts/download_mp_energy_battery.py",
+          "scripts/download_mp_expanded.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 63,
+        "distribution": "numpy",
+        "external_component_import": false,
+        "module": "numpy",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/chart_analyzer.py",
+          "agent/electrochem_metrics.py",
+          "agent/featurize.py",
+          "agent/micrograph_fibers.py",
+          "agent/numeric.py",
+          "agent/semantic_retrieval.py",
+          "agent/spectrum_templates.py",
+          "agent/xps_analysis.py",
+          "matcurvs_patch/arbitration/candidate_arbitrator.py",
+          "matcurvs_patch/characterization_priors.py",
+          "matcurvs_patch/curve_count_cv.py",
+          "matcurvs_patch/curve_tracer.py",
+          "matcurvs_patch/data_governance/images.py",
+          "matcurvs_patch/data_governance/synthetic.py",
+          "matcurvs_patch/evidence_ranker.py",
+          "matcurvs_patch/foreground_engine.py",
+          "matcurvs_patch/ink_router.py",
+          "matcurvs_patch/lite_engine.py",
+          "matcurvs_patch/model_optimization/axis_calibration.py",
+          "matcurvs_patch/model_optimization/curve_count.py",
+          "matcurvs_patch/model_optimization/curve_count_training.py",
+          "matcurvs_patch/model_optimization/embedding.py",
+          "matcurvs_patch/model_optimization/foreground.py",
+          "matcurvs_patch/model_optimization/metrics.py",
+          "matcurvs_patch/model_optimization/round2_validation.py",
+          "matcurvs_patch/model_optimization/tracking.py",
+          "matcurvs_patch/model_optimization/tracking_training.py",
+          "matcurvs_patch/plottracer_adapter.py",
+          "matcurvs_patch/precision_engine.py",
+          "matcurvs_patch/runtime/stage8_acceptance.py",
+          "mcp_servers/curve_tracking_utils.py",
+          "mcp_servers/document_tool.py",
+          "mcp_servers/matcurvs_tool.py",
+          "mcp_servers/materials_calc.py",
+          "mcp_servers/pdf_panel_geometry.py",
+          "model_services/bandgap.py",
+          "scripts/analyze_extraction_failures.py",
+          "scripts/build_instance_dataset.py",
+          "scripts/build_instance_review_queue.py",
+          "scripts/ocr_calibration_service.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "openpyxl",
+        "external_component_import": false,
+        "module": "openpyxl",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "mcp_servers/matcurvs_tool.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 1,
+        "distribution": "paddleocr",
+        "external_component_import": false,
+        "module": "paddleocr",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/calibrate_axis_ocr.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 3,
+        "distribution": "pandas",
+        "external_component_import": false,
+        "module": "pandas",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "mcp_servers/document_tool.py",
+          "model_services/bandgap.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "pint",
+        "external_component_import": false,
+        "module": "pint",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "mcp_servers/materials_calc.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 1,
+        "distribution": "plottracer",
+        "external_component_import": true,
+        "module": "plottracer",
+        "scopes": [
+          "external_component_script"
+        ],
+        "sources": [
+          "scripts/plottracer_service.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "polars",
+        "external_component_import": false,
+        "module": "polars",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "model_services/bandgap.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 3,
+        "distribution": "pyarrow",
+        "external_component_import": false,
+        "module": "pyarrow",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/download_mp_expanded.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 5,
+        "distribution": "pydantic",
+        "external_component_import": false,
+        "module": "pydantic",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/api.py",
+          "agent/planning/contracts.py",
+          "agent/planning/plan_validator.py",
+          "agent/planning/planner.py",
+          "agent/tool_contracts.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 27,
+        "distribution": "pymatgen",
+        "external_component_import": false,
+        "module": "pymatgen",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/cif_library.py",
+          "agent/core.py",
+          "agent/materials_project.py",
+          "agent/materials_project_route.py",
+          "agent/recipe_extractor.py",
+          "agent/xrd_phase_db.py",
+          "agent/xrd_phase_match.py",
+          "agent/xrd_prediction_route.py",
+          "materials_data_service/entity_alignment.py",
+          "mcp_servers/materials_calc.py",
+          "mcp_servers/structure.py",
+          "model_services/structure.py",
+          "scripts/audit_mp_electrons_sample.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 6,
+        "distribution": "PyMuPDF",
+        "external_component_import": false,
+        "module": "pymupdf",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/paper_processor.py",
+          "agent/recipe_extractor.py",
+          "mcp_servers/document_tool.py",
+          "scripts/build_document_batch_manifest.py",
+          "scripts/ingest_document_batch.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 2,
+        "distribution": "pypdf",
+        "external_component_import": false,
+        "module": "pypdf",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/pdf_to_text.py",
+          "scripts/prepare_local_papers.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 2,
+        "distribution": "qwen-vl-utils",
+        "external_component_import": false,
+        "module": "qwen_vl_utils",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "mcp_servers/matcurvs_tool.py"
+        ]
+      },
+      {
+        "base_runtime_import": false,
+        "count": 1,
+        "distribution": "rapidocr",
+        "external_component_import": false,
+        "module": "rapidocr",
+        "scopes": [
+          "optional_script"
+        ],
+        "sources": [
+          "scripts/rapid_ocr_json.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "requests",
+        "external_component_import": false,
+        "module": "requests",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/materials_project.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 25,
+        "distribution": "scipy",
+        "external_component_import": false,
+        "module": "scipy",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/electrochem_metrics.py",
+          "agent/xps_analysis.py",
+          "matcurvs_patch/characterization_priors.py",
+          "matcurvs_patch/ink_router.py",
+          "matcurvs_patch/lite_engine.py",
+          "matcurvs_patch/model_optimization/embedding.py",
+          "matcurvs_patch/model_optimization/metrics.py",
+          "matcurvs_patch/model_optimization/tracking.py",
+          "mcp_servers/curve_tracking_utils.py",
+          "mcp_servers/matcurvs_tool.py",
+          "mcp_servers/materials_calc.py",
+          "scripts/evaluate_agent_hybrid_hold90.py",
+          "scripts/train_instance_aux.py",
+          "scripts/train_l1_embedding.py",
+          "scripts/train_l1_foreground.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 2,
+        "distribution": "segmentation-models-pytorch",
+        "external_component_import": false,
+        "module": "segmentation_models_pytorch",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "matcurvs_patch/model_optimization/foreground.py",
+          "scripts/train_l1_foreground.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 3,
+        "distribution": "scikit-image",
+        "external_component_import": false,
+        "module": "skimage",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/micrograph_fibers.py",
+          "matcurvs_patch/curve_tracer.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 18,
+        "distribution": "scikit-learn",
+        "external_component_import": false,
+        "module": "sklearn",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "matcurvs_patch/foreground_engine.py",
+          "matcurvs_patch/model_optimization/curve_count_training.py",
+          "matcurvs_patch/model_optimization/embedding.py",
+          "matcurvs_patch/model_optimization/metrics.py",
+          "matcurvs_patch/model_optimization/tracking.py",
+          "matcurvs_patch/model_optimization/tracking_training.py",
+          "matcurvs_patch/precision_engine.py",
+          "model_services/bandgap.py",
+          "scripts/train_candidate_router.py",
+          "scripts/train_l1_embedding.py",
+          "scripts/train_l1_foreground.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 3,
+        "distribution": "smact",
+        "external_component_import": false,
+        "module": "smact",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "mcp_servers/structure.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "starlette",
+        "external_component_import": false,
+        "module": "starlette",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/api.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 50,
+        "distribution": "torch",
+        "external_component_import": false,
+        "module": "torch",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "agent/semantic_retrieval.py",
+          "matcurvs_patch/centerline_model.py",
+          "matcurvs_patch/embedding_model.py",
+          "matcurvs_patch/foreground_engine.py",
+          "matcurvs_patch/inference_runtime.py",
+          "matcurvs_patch/model_optimization/embedding.py",
+          "matcurvs_patch/model_optimization/foreground.py",
+          "matcurvs_patch/precision_engine.py",
+          "matcurvs_patch/runtime/gpu_manager.py",
+          "matcurvs_patch/runtime/model_runtime.py",
+          "matcurvs_patch/runtime/performance_report.py",
+          "matcurvs_patch/runtime/stage8_acceptance.py",
+          "matcurvs_patch/runtime/vision_runtime.py",
+          "matcurvs_patch/vision_compat.py",
+          "mcp_servers/literature.py",
+          "mcp_servers/matcurvs_tool.py",
+          "scripts/check_gpu_full_vram.py",
+          "scripts/check_gpu_memory_integrity.py",
+          "scripts/evaluate_instance_checkpoint.py",
+          "scripts/probe_vision_model_runtime.py",
+          "scripts/train_instance_aux.py",
+          "scripts/train_l1_embedding.py",
+          "scripts/train_l1_foreground.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 3,
+        "distribution": "transformers",
+        "external_component_import": false,
+        "module": "transformers",
+        "scopes": [
+          "base_runtime",
+          "optional_script"
+        ],
+        "sources": [
+          "matcurvs_patch/runtime/model_runtime.py",
+          "matcurvs_patch/runtime/vision_runtime.py",
+          "scripts/probe_vision_model_runtime.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 1,
+        "distribution": "ultralytics",
+        "external_component_import": false,
+        "module": "ultralytics",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "matcurvs_patch/runtime/model_runtime.py"
+        ]
+      },
+      {
+        "base_runtime_import": true,
+        "count": 2,
+        "distribution": "uvicorn",
+        "external_component_import": false,
+        "module": "uvicorn",
+        "scopes": [
+          "base_runtime"
+        ],
+        "sources": [
+          "agent/api.py",
+          "scripts/run_mcp_http.py"
+        ]
+      }
+    ]
+  },
+  "local_source_dependencies": [
+    {
+      "available": true,
+      "declared_in_requirements": false,
+      "direct_import_count": 33,
+      "distribution": null,
+      "module": "matdeplot",
+      "provided_by": "external matcurvs checkout",
+      "runtime_source": {
+        "available": true,
+        "git_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+        "git_dirty": true,
+        "git_dirty_file_count": 4,
+        "path": "src",
+        "scope": "external"
+      },
+      "sources": [
+        "matcurvs_patch/centerline_model.py",
+        "matcurvs_patch/curve_count_cv.py",
+        "matcurvs_patch/embedding_model.py",
+        "matcurvs_patch/foreground_engine.py",
+        "matcurvs_patch/model_optimization/axis_calibration.py",
+        "matcurvs_patch/model_optimization/embedding.py",
+        "matcurvs_patch/model_optimization/foreground.py",
+        "matcurvs_patch/official_pipeline.py",
+        "matcurvs_patch/plottracer_adapter.py",
+        "matcurvs_patch/precision_engine.py",
+        "mcp_servers/matcurvs_tool.py",
+        "scripts/calibrate_axis_ocr.py",
+        "scripts/train_instance_aux.py",
+        "scripts/train_l1_embedding.py",
+        "scripts/train_l1_foreground.py"
+      ],
+      "status": "available_external_source_dependency"
+    }
+  ],
+  "packages": [
+    {
+      "base_runtime_required": false,
+      "canonical_package": "accelerate",
+      "declared_in_requirements": false,
+      "direct_import_count": 0,
+      "external_component_required": false,
+      "implicit_runtime_requirement": true,
+      "import_modules": [],
+      "import_sources": [],
+      "installed_version": "1.10.1",
+      "package": "accelerate",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "anyio",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "anyio"
+      ],
+      "import_sources": [
+        "scripts/run_mcp_http.py"
+      ],
+      "installed_version": "4.16.0",
+      "package": "anyio",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "ase",
+      "declared_in_requirements": true,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "ase"
+      ],
+      "import_sources": [
+        "mcp_servers/materials_calc.py"
+      ],
+      "installed_version": "3.30.0",
+      "package": "ase",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "ase>=3.23,<4"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "fastapi",
+      "declared_in_requirements": true,
+      "direct_import_count": 7,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "fastapi"
+      ],
+      "import_sources": [
+        "agent/api.py",
+        "model_services/e2e_acceptance.py",
+        "scripts/run_mcp_http.py"
+      ],
+      "installed_version": "0.115.14",
+      "package": "fastapi",
+      "requirement_files": [
+        "deploy/requirements-api.txt"
+      ],
+      "requirements": [
+        "fastapi==0.115.14"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "httpx",
+      "declared_in_requirements": true,
+      "direct_import_count": 4,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "httpx"
+      ],
+      "import_sources": [
+        "agent/ollama.py",
+        "scripts/check_api_consistency.py",
+        "scripts/runtime_diagnostic_report.py",
+        "scripts/verify_single_host_runtime.py"
+      ],
+      "installed_version": "0.29.0",
+      "package": "httpx",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "httpx>=0.28,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "httpx2",
+      "declared_in_requirements": true,
+      "direct_import_count": 4,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "httpx2"
+      ],
+      "import_sources": [
+        "agent/api.py",
+        "agent/health_probes.py",
+        "agent/tool_registry.py",
+        "scripts/check_mcp_stack.py"
+      ],
+      "installed_version": "2.18.1",
+      "package": "httpx2",
+      "requirement_files": [
+        "deploy/requirements-api.txt",
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "httpx2>=2.18,<3",
+        "httpx2>=2.18,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "huggingface-hub",
+      "declared_in_requirements": true,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "huggingface_hub"
+      ],
+      "import_sources": [
+        "scripts/download_model_assets.py"
+      ],
+      "installed_version": "0.36.2",
+      "package": "huggingface-hub",
+      "requirement_files": [
+        "deploy/requirements-model-download.txt"
+      ],
+      "requirements": [
+        "huggingface_hub>=0.36,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "huggingface-hub",
+      "declared_in_requirements": true,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "huggingface_hub"
+      ],
+      "import_sources": [
+        "scripts/download_model_assets.py"
+      ],
+      "installed_version": "0.36.2",
+      "package": "huggingface_hub",
+      "requirement_files": [
+        "deploy/requirements-model-download.txt"
+      ],
+      "requirements": [
+        "huggingface_hub>=0.36,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "joblib",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "joblib"
+      ],
+      "import_sources": [
+        "scripts/train_candidate_router.py"
+      ],
+      "installed_version": "1.6.0",
+      "package": "joblib",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "jsonschema",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "jsonschema"
+      ],
+      "import_sources": [
+        "agent/planning/plan_validator.py"
+      ],
+      "installed_version": "4.23.0",
+      "package": "jsonschema",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "matplotlib",
+      "declared_in_requirements": true,
+      "direct_import_count": 2,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "matplotlib"
+      ],
+      "import_sources": [
+        "agent/spectrum_templates.py"
+      ],
+      "installed_version": "3.9.2",
+      "package": "matplotlib",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "matplotlib>=3.9,<4"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "mcp",
+      "declared_in_requirements": true,
+      "direct_import_count": 12,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "mcp"
+      ],
+      "import_sources": [
+        "agent/api.py",
+        "agent/tool_registry.py",
+        "mcp_servers/_compat.py",
+        "scripts/check_mcp_stack.py",
+        "scripts/mcp_client_demo.py",
+        "scripts/mcp_reliability_demo.py"
+      ],
+      "installed_version": "2.3.0",
+      "package": "mcp",
+      "requirement_files": [
+        "deploy/requirements-api.txt",
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "mcp>=2.0,<3",
+        "mcp>=2.0,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "mp-api",
+      "declared_in_requirements": false,
+      "direct_import_count": 7,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "mp_api"
+      ],
+      "import_sources": [
+        "scripts/check_api.py",
+        "scripts/download_mp.py",
+        "scripts/download_mp_energy.py",
+        "scripts/download_mp_energy_battery.py",
+        "scripts/download_mp_expanded.py"
+      ],
+      "installed_version": "0.47.2",
+      "package": "mp-api",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "numpy",
+      "declared_in_requirements": true,
+      "direct_import_count": 63,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "numpy"
+      ],
+      "import_sources": [
+        "agent/chart_analyzer.py",
+        "agent/electrochem_metrics.py",
+        "agent/featurize.py",
+        "agent/micrograph_fibers.py",
+        "agent/numeric.py",
+        "agent/semantic_retrieval.py",
+        "agent/spectrum_templates.py",
+        "agent/xps_analysis.py",
+        "matcurvs_patch/arbitration/candidate_arbitrator.py",
+        "matcurvs_patch/characterization_priors.py",
+        "matcurvs_patch/curve_count_cv.py",
+        "matcurvs_patch/curve_tracer.py",
+        "matcurvs_patch/data_governance/images.py",
+        "matcurvs_patch/data_governance/synthetic.py",
+        "matcurvs_patch/evidence_ranker.py",
+        "matcurvs_patch/foreground_engine.py",
+        "matcurvs_patch/ink_router.py",
+        "matcurvs_patch/lite_engine.py",
+        "matcurvs_patch/model_optimization/axis_calibration.py",
+        "matcurvs_patch/model_optimization/curve_count.py",
+        "matcurvs_patch/model_optimization/curve_count_training.py",
+        "matcurvs_patch/model_optimization/embedding.py",
+        "matcurvs_patch/model_optimization/foreground.py",
+        "matcurvs_patch/model_optimization/metrics.py",
+        "matcurvs_patch/model_optimization/round2_validation.py",
+        "matcurvs_patch/model_optimization/tracking.py",
+        "matcurvs_patch/model_optimization/tracking_training.py",
+        "matcurvs_patch/plottracer_adapter.py",
+        "matcurvs_patch/precision_engine.py",
+        "matcurvs_patch/runtime/stage8_acceptance.py",
+        "mcp_servers/curve_tracking_utils.py",
+        "mcp_servers/document_tool.py",
+        "mcp_servers/matcurvs_tool.py",
+        "mcp_servers/materials_calc.py",
+        "mcp_servers/pdf_panel_geometry.py",
+        "model_services/bandgap.py",
+        "scripts/analyze_extraction_failures.py",
+        "scripts/build_instance_dataset.py",
+        "scripts/build_instance_review_queue.py",
+        "scripts/ocr_calibration_service.py"
+      ],
+      "installed_version": "2.1.3",
+      "package": "numpy",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "numpy>=2.1,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "opencv-python-headless",
+      "declared_in_requirements": true,
+      "direct_import_count": 40,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "cv2"
+      ],
+      "import_sources": [
+        "matcurvs_patch/curve_count_cv.py",
+        "matcurvs_patch/curve_tracer.py",
+        "matcurvs_patch/data_governance/images.py",
+        "matcurvs_patch/data_governance/synthetic.py",
+        "matcurvs_patch/evidence_ranker.py",
+        "matcurvs_patch/foreground_engine.py",
+        "matcurvs_patch/ink_router.py",
+        "matcurvs_patch/lite_engine.py",
+        "matcurvs_patch/model_optimization/axis_calibration.py",
+        "matcurvs_patch/model_optimization/curve_count.py",
+        "matcurvs_patch/model_optimization/embedding.py",
+        "matcurvs_patch/model_optimization/foreground.py",
+        "matcurvs_patch/model_optimization/tracking.py",
+        "matcurvs_patch/official_pipeline.py",
+        "matcurvs_patch/plottracer_adapter.py",
+        "matcurvs_patch/precision_engine.py",
+        "mcp_servers/curve_tracking_utils.py",
+        "mcp_servers/document_tool.py",
+        "mcp_servers/matcurvs_tool.py",
+        "mcp_servers/materials_calc.py",
+        "mcp_servers/pdf_panel_geometry.py",
+        "scripts/analyze_extraction_failures.py",
+        "scripts/build_document_batch_manifest.py",
+        "scripts/build_instance_dataset.py",
+        "scripts/build_instance_review_queue.py",
+        "scripts/build_union_dataset.py",
+        "scripts/calibrate_axis_ocr.py",
+        "scripts/evaluate_agent_hybrid_hold90.py",
+        "scripts/evaluate_matcurvs_round2_span_filter.py",
+        "scripts/mine_mn_pseudolabels.py",
+        "scripts/ocr_calibration_service.py",
+        "scripts/rapid_ocr_json.py",
+        "scripts/run_matcurvs_round2_baseline.py",
+        "scripts/train_instance_aux.py",
+        "scripts/train_l1_embedding.py",
+        "scripts/train_l1_foreground.py"
+      ],
+      "installed_version": "5.1.0.95",
+      "package": "opencv-python-headless",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "opencv-python-headless>=4.10,<6"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "openpyxl",
+      "declared_in_requirements": true,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "openpyxl"
+      ],
+      "import_sources": [
+        "mcp_servers/matcurvs_tool.py"
+      ],
+      "installed_version": "3.1.5",
+      "package": "openpyxl",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "openpyxl>=3.1,<4"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "paddleocr",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "paddleocr"
+      ],
+      "import_sources": [
+        "scripts/calibrate_axis_ocr.py"
+      ],
+      "installed_version": null,
+      "package": "paddleocr",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "imported_but_missing"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "pandas",
+      "declared_in_requirements": true,
+      "direct_import_count": 3,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pandas"
+      ],
+      "import_sources": [
+        "mcp_servers/document_tool.py",
+        "model_services/bandgap.py"
+      ],
+      "installed_version": "3.1.2",
+      "package": "pandas",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "pandas>=2.2,<4"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "pillow",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "PIL"
+      ],
+      "import_sources": [
+        "scripts/probe_vision_model_runtime.py"
+      ],
+      "installed_version": "11.0.0",
+      "package": "Pillow",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "pint",
+      "declared_in_requirements": true,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pint"
+      ],
+      "import_sources": [
+        "mcp_servers/materials_calc.py"
+      ],
+      "installed_version": "0.26.2",
+      "package": "pint",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "pint>=0.24,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "plottracer",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": true,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "plottracer"
+      ],
+      "import_sources": [
+        "scripts/plottracer_service.py"
+      ],
+      "installed_version": null,
+      "package": "plottracer",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "imported_but_missing"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "polars",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "polars"
+      ],
+      "import_sources": [
+        "model_services/bandgap.py"
+      ],
+      "installed_version": "2.2.0",
+      "package": "polars",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "pyarrow",
+      "declared_in_requirements": false,
+      "direct_import_count": 3,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pyarrow"
+      ],
+      "import_sources": [
+        "scripts/download_mp_expanded.py"
+      ],
+      "installed_version": "27.0.0",
+      "package": "pyarrow",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "pydantic",
+      "declared_in_requirements": true,
+      "direct_import_count": 5,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pydantic"
+      ],
+      "import_sources": [
+        "agent/api.py",
+        "agent/planning/contracts.py",
+        "agent/planning/plan_validator.py",
+        "agent/planning/planner.py",
+        "agent/tool_contracts.py"
+      ],
+      "installed_version": "2.14.4",
+      "package": "pydantic",
+      "requirement_files": [
+        "deploy/requirements-api.txt"
+      ],
+      "requirements": [
+        "pydantic>=2.14,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "pymatgen",
+      "declared_in_requirements": true,
+      "direct_import_count": 27,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pymatgen"
+      ],
+      "import_sources": [
+        "agent/cif_library.py",
+        "agent/core.py",
+        "agent/materials_project.py",
+        "agent/materials_project_route.py",
+        "agent/recipe_extractor.py",
+        "agent/xrd_phase_db.py",
+        "agent/xrd_phase_match.py",
+        "agent/xrd_prediction_route.py",
+        "materials_data_service/entity_alignment.py",
+        "mcp_servers/materials_calc.py",
+        "mcp_servers/structure.py",
+        "model_services/structure.py",
+        "scripts/audit_mp_electrons_sample.py"
+      ],
+      "installed_version": "2026.10.24",
+      "package": "pymatgen",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "pymatgen>=2025.1,<2027"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "pymupdf",
+      "declared_in_requirements": true,
+      "direct_import_count": 6,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pymupdf"
+      ],
+      "import_sources": [
+        "agent/paper_processor.py",
+        "agent/recipe_extractor.py",
+        "mcp_servers/document_tool.py",
+        "scripts/build_document_batch_manifest.py",
+        "scripts/ingest_document_batch.py"
+      ],
+      "installed_version": "2.2",
+      "package": "PyMuPDF",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "PyMuPDF>=1.25,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "pypdf",
+      "declared_in_requirements": true,
+      "direct_import_count": 2,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "pypdf"
+      ],
+      "import_sources": [
+        "scripts/pdf_to_text.py",
+        "scripts/prepare_local_papers.py"
+      ],
+      "installed_version": "7.3.1",
+      "package": "pypdf",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "pypdf>=5,<8"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "pytest",
+      "declared_in_requirements": true,
+      "direct_import_count": 0,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [],
+      "import_sources": [],
+      "installed_version": "9.2.0",
+      "package": "pytest",
+      "requirement_files": [
+        "deploy/requirements-dev.txt"
+      ],
+      "requirements": [
+        "pytest>=8,<10"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "python-multipart",
+      "declared_in_requirements": true,
+      "direct_import_count": 0,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [],
+      "import_sources": [],
+      "installed_version": "0.0.34",
+      "package": "python-multipart",
+      "requirement_files": [
+        "deploy/requirements-api.txt",
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "python-multipart>=0.0.9,<1",
+        "python-multipart>=0.0.9,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "pyyaml",
+      "declared_in_requirements": true,
+      "direct_import_count": 0,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [],
+      "import_sources": [],
+      "installed_version": "6.0.2",
+      "package": "PyYAML",
+      "requirement_files": [
+        "deploy/requirements-api.txt",
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "PyYAML>=6,<7",
+        "PyYAML>=6,<7"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "qwen-vl-utils",
+      "declared_in_requirements": true,
+      "direct_import_count": 2,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "qwen_vl_utils"
+      ],
+      "import_sources": [
+        "mcp_servers/matcurvs_tool.py"
+      ],
+      "installed_version": "0.0.14",
+      "package": "qwen-vl-utils",
+      "requirement_files": [
+        "deploy/requirements-vision.txt"
+      ],
+      "requirements": [
+        "qwen-vl-utils>=0.0.14,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": false,
+      "canonical_package": "rapidocr",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "rapidocr"
+      ],
+      "import_sources": [
+        "scripts/rapid_ocr_json.py"
+      ],
+      "installed_version": null,
+      "package": "rapidocr",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "imported_but_missing"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "requests",
+      "declared_in_requirements": true,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "requests"
+      ],
+      "import_sources": [
+        "agent/materials_project.py"
+      ],
+      "installed_version": "2.34.2",
+      "package": "requests",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "requests>=2.32,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "scikit-image",
+      "declared_in_requirements": true,
+      "direct_import_count": 3,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "skimage"
+      ],
+      "import_sources": [
+        "agent/micrograph_fibers.py",
+        "matcurvs_patch/curve_tracer.py"
+      ],
+      "installed_version": "0.26.0",
+      "package": "scikit-image",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "scikit-image>=0.24,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "scikit-learn",
+      "declared_in_requirements": true,
+      "direct_import_count": 18,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "sklearn"
+      ],
+      "import_sources": [
+        "matcurvs_patch/foreground_engine.py",
+        "matcurvs_patch/model_optimization/curve_count_training.py",
+        "matcurvs_patch/model_optimization/embedding.py",
+        "matcurvs_patch/model_optimization/metrics.py",
+        "matcurvs_patch/model_optimization/tracking.py",
+        "matcurvs_patch/model_optimization/tracking_training.py",
+        "matcurvs_patch/precision_engine.py",
+        "model_services/bandgap.py",
+        "scripts/train_candidate_router.py",
+        "scripts/train_l1_embedding.py",
+        "scripts/train_l1_foreground.py"
+      ],
+      "installed_version": "1.9.1",
+      "package": "scikit-learn",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "scikit-learn>=1.5,<2"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "scipy",
+      "declared_in_requirements": true,
+      "direct_import_count": 25,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "scipy"
+      ],
+      "import_sources": [
+        "agent/electrochem_metrics.py",
+        "agent/xps_analysis.py",
+        "matcurvs_patch/characterization_priors.py",
+        "matcurvs_patch/ink_router.py",
+        "matcurvs_patch/lite_engine.py",
+        "matcurvs_patch/model_optimization/embedding.py",
+        "matcurvs_patch/model_optimization/metrics.py",
+        "matcurvs_patch/model_optimization/tracking.py",
+        "mcp_servers/curve_tracking_utils.py",
+        "mcp_servers/matcurvs_tool.py",
+        "mcp_servers/materials_calc.py",
+        "scripts/evaluate_agent_hybrid_hold90.py",
+        "scripts/train_instance_aux.py",
+        "scripts/train_l1_embedding.py",
+        "scripts/train_l1_foreground.py"
+      ],
+      "installed_version": "1.18.1",
+      "package": "scipy",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "scipy>=1.14,<2"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "segmentation-models-pytorch",
+      "declared_in_requirements": true,
+      "direct_import_count": 2,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "segmentation_models_pytorch"
+      ],
+      "import_sources": [
+        "matcurvs_patch/model_optimization/foreground.py",
+        "scripts/train_l1_foreground.py"
+      ],
+      "installed_version": "0.6.0",
+      "package": "segmentation-models-pytorch",
+      "requirement_files": [
+        "deploy/requirements-vision.txt"
+      ],
+      "requirements": [
+        "segmentation-models-pytorch>=0.4,<1"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "smact",
+      "declared_in_requirements": true,
+      "direct_import_count": 3,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "smact"
+      ],
+      "import_sources": [
+        "mcp_servers/structure.py"
+      ],
+      "installed_version": "4.0.2",
+      "package": "smact",
+      "requirement_files": [
+        "deploy/requirements-core.txt"
+      ],
+      "requirements": [
+        "smact>=4,<5"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "starlette",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "starlette"
+      ],
+      "import_sources": [
+        "agent/api.py"
+      ],
+      "installed_version": "0.46.2",
+      "package": "starlette",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "torch",
+      "declared_in_requirements": true,
+      "direct_import_count": 50,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "torch"
+      ],
+      "import_sources": [
+        "agent/semantic_retrieval.py",
+        "matcurvs_patch/centerline_model.py",
+        "matcurvs_patch/embedding_model.py",
+        "matcurvs_patch/foreground_engine.py",
+        "matcurvs_patch/inference_runtime.py",
+        "matcurvs_patch/model_optimization/embedding.py",
+        "matcurvs_patch/model_optimization/foreground.py",
+        "matcurvs_patch/precision_engine.py",
+        "matcurvs_patch/runtime/gpu_manager.py",
+        "matcurvs_patch/runtime/model_runtime.py",
+        "matcurvs_patch/runtime/performance_report.py",
+        "matcurvs_patch/runtime/stage8_acceptance.py",
+        "matcurvs_patch/runtime/vision_runtime.py",
+        "matcurvs_patch/vision_compat.py",
+        "mcp_servers/literature.py",
+        "mcp_servers/matcurvs_tool.py",
+        "scripts/check_gpu_full_vram.py",
+        "scripts/check_gpu_memory_integrity.py",
+        "scripts/evaluate_instance_checkpoint.py",
+        "scripts/probe_vision_model_runtime.py",
+        "scripts/train_instance_aux.py",
+        "scripts/train_l1_embedding.py",
+        "scripts/train_l1_foreground.py"
+      ],
+      "installed_version": "2.5.1+cu124",
+      "package": "torch",
+      "requirement_files": [
+        "deploy/requirements-vision.txt"
+      ],
+      "requirements": [
+        "torch>=2.5,<3"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "transformers",
+      "declared_in_requirements": true,
+      "direct_import_count": 3,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "transformers"
+      ],
+      "import_sources": [
+        "matcurvs_patch/runtime/model_runtime.py",
+        "matcurvs_patch/runtime/vision_runtime.py",
+        "scripts/probe_vision_model_runtime.py"
+      ],
+      "installed_version": "4.57.6",
+      "package": "transformers",
+      "requirement_files": [
+        "deploy/requirements-vision.txt"
+      ],
+      "requirements": [
+        "transformers>=4.51,<5"
+      ],
+      "status": "installed_and_declared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "ultralytics",
+      "declared_in_requirements": false,
+      "direct_import_count": 1,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "ultralytics"
+      ],
+      "import_sources": [
+        "matcurvs_patch/runtime/model_runtime.py"
+      ],
+      "installed_version": "8.4.231",
+      "package": "ultralytics",
+      "requirement_files": [],
+      "requirements": [],
+      "status": "installed_but_undeclared"
+    },
+    {
+      "base_runtime_required": true,
+      "canonical_package": "uvicorn",
+      "declared_in_requirements": true,
+      "direct_import_count": 2,
+      "external_component_required": false,
+      "implicit_runtime_requirement": false,
+      "import_modules": [
+        "uvicorn"
+      ],
+      "import_sources": [
+        "agent/api.py",
+        "scripts/run_mcp_http.py"
+      ],
+      "installed_version": "0.56.0",
+      "package": "uvicorn",
+      "requirement_files": [
+        "deploy/requirements-api.txt"
+      ],
+      "requirements": [
+        "uvicorn>=0.56,<1"
+      ],
+      "status": "installed_and_declared"
+    }
+  ],
+  "requirement_evaluations": [
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "ase>=3.23,<4",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=3.23"
+        }
+      ],
+      "installed_version": "3.30.0",
+      "package": "ase"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "fastapi==0.115.14",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "==0.115.14"
+        }
+      ],
+      "installed_version": "0.115.14",
+      "package": "fastapi"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "httpx>=0.28,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.28"
+        }
+      ],
+      "installed_version": "0.29.0",
+      "package": "httpx"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "httpx2>=2.18,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.18"
+        },
+        {
+          "requirement": "httpx2>=2.18,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<3,>=2.18"
+        }
+      ],
+      "installed_version": "2.18.1",
+      "package": "httpx2"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "huggingface_hub>=0.36,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-model-download.txt",
+          "specifier": "<1,>=0.36"
+        }
+      ],
+      "installed_version": "0.36.2",
+      "package": "huggingface-hub"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "matplotlib>=3.9,<4",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=3.9"
+        }
+      ],
+      "installed_version": "3.9.2",
+      "package": "matplotlib"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "mcp>=2.0,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.0"
+        },
+        {
+          "requirement": "mcp>=2.0,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<3,>=2.0"
+        }
+      ],
+      "installed_version": "2.3.0",
+      "package": "mcp"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "numpy>=2.1,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.1"
+        }
+      ],
+      "installed_version": "2.1.3",
+      "package": "numpy"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "opencv-python-headless>=4.10,<6",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<6,>=4.10"
+        }
+      ],
+      "installed_version": "5.1.0.95",
+      "package": "opencv-python-headless"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "openpyxl>=3.1,<4",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=3.1"
+        }
+      ],
+      "installed_version": "3.1.5",
+      "package": "openpyxl"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "pandas>=2.2,<4",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=2.2"
+        }
+      ],
+      "installed_version": "3.1.2",
+      "package": "pandas"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "pint>=0.24,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.24"
+        }
+      ],
+      "installed_version": "0.26.2",
+      "package": "pint"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "pydantic>=2.14,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<3,>=2.14"
+        }
+      ],
+      "installed_version": "2.14.4",
+      "package": "pydantic"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "pymatgen>=2025.1,<2027",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<2027,>=2025.1"
+        }
+      ],
+      "installed_version": "2026.10.24",
+      "package": "pymatgen"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "PyMuPDF>=1.25,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=1.25"
+        }
+      ],
+      "installed_version": "2.2",
+      "package": "pymupdf"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "pypdf>=5,<8",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<8,>=5"
+        }
+      ],
+      "installed_version": "7.3.1",
+      "package": "pypdf"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "pytest>=8,<10",
+          "satisfied": true,
+          "source_file": "deploy/requirements-dev.txt",
+          "specifier": "<10,>=8"
+        }
+      ],
+      "installed_version": "9.2.0",
+      "package": "pytest"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "python-multipart>=0.0.9,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.0.9"
+        },
+        {
+          "requirement": "python-multipart>=0.0.9,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<1,>=0.0.9"
+        }
+      ],
+      "installed_version": "0.0.34",
+      "package": "python-multipart"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "PyYAML>=6,<7",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<7,>=6"
+        },
+        {
+          "requirement": "PyYAML>=6,<7",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<7,>=6"
+        }
+      ],
+      "installed_version": "6.0.2",
+      "package": "pyyaml"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "qwen-vl-utils>=0.0.14,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<1,>=0.0.14"
+        }
+      ],
+      "installed_version": "0.0.14",
+      "package": "qwen-vl-utils"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "requests>=2.32,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.32"
+        }
+      ],
+      "installed_version": "2.34.2",
+      "package": "requests"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "scikit-image>=0.24,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.24"
+        }
+      ],
+      "installed_version": "0.26.0",
+      "package": "scikit-image"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "scikit-learn>=1.5,<2",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<2,>=1.5"
+        }
+      ],
+      "installed_version": "1.9.1",
+      "package": "scikit-learn"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "scipy>=1.14,<2",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<2,>=1.14"
+        }
+      ],
+      "installed_version": "1.18.1",
+      "package": "scipy"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "segmentation-models-pytorch>=0.4,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<1,>=0.4"
+        }
+      ],
+      "installed_version": "0.6.0",
+      "package": "segmentation-models-pytorch"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "smact>=4,<5",
+          "satisfied": true,
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<5,>=4"
+        }
+      ],
+      "installed_version": "4.0.2",
+      "package": "smact"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "torch>=2.5,<3",
+          "satisfied": true,
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<3,>=2.5"
+        }
+      ],
+      "installed_version": "2.5.1+cu124",
+      "package": "torch"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "transformers>=4.51,<5",
+          "satisfied": true,
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<5,>=4.51"
+        }
+      ],
+      "installed_version": "4.57.6",
+      "package": "transformers"
+    },
+    {
+      "all_satisfied": true,
+      "evaluations": [
+        {
+          "requirement": "uvicorn>=0.56,<1",
+          "satisfied": true,
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<1,>=0.56"
+        }
+      ],
+      "installed_version": "0.56.0",
+      "package": "uvicorn"
+    }
+  ],
+  "requirements_files": [
+    {
+      "declaration_count": 20,
+      "declarations": [
+        {
+          "canonical_package": "numpy",
+          "exact_pin": false,
+          "package": "numpy",
+          "requirement": "numpy>=2.1,<3",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.1"
+        },
+        {
+          "canonical_package": "opencv-python-headless",
+          "exact_pin": false,
+          "package": "opencv-python-headless",
+          "requirement": "opencv-python-headless>=4.10,<6",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<6,>=4.10"
+        },
+        {
+          "canonical_package": "scipy",
+          "exact_pin": false,
+          "package": "scipy",
+          "requirement": "scipy>=1.14,<2",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<2,>=1.14"
+        },
+        {
+          "canonical_package": "scikit-learn",
+          "exact_pin": false,
+          "package": "scikit-learn",
+          "requirement": "scikit-learn>=1.5,<2",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<2,>=1.5"
+        },
+        {
+          "canonical_package": "matplotlib",
+          "exact_pin": false,
+          "package": "matplotlib",
+          "requirement": "matplotlib>=3.9,<4",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=3.9"
+        },
+        {
+          "canonical_package": "pymupdf",
+          "exact_pin": false,
+          "package": "PyMuPDF",
+          "requirement": "PyMuPDF>=1.25,<3",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=1.25"
+        },
+        {
+          "canonical_package": "pyyaml",
+          "exact_pin": false,
+          "package": "PyYAML",
+          "requirement": "PyYAML>=6,<7",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<7,>=6"
+        },
+        {
+          "canonical_package": "pint",
+          "exact_pin": false,
+          "package": "pint",
+          "requirement": "pint>=0.24,<1",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.24"
+        },
+        {
+          "canonical_package": "pymatgen",
+          "exact_pin": false,
+          "package": "pymatgen",
+          "requirement": "pymatgen>=2025.1,<2027",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<2027,>=2025.1"
+        },
+        {
+          "canonical_package": "ase",
+          "exact_pin": false,
+          "package": "ase",
+          "requirement": "ase>=3.23,<4",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=3.23"
+        },
+        {
+          "canonical_package": "scikit-image",
+          "exact_pin": false,
+          "package": "scikit-image",
+          "requirement": "scikit-image>=0.24,<1",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.24"
+        },
+        {
+          "canonical_package": "pandas",
+          "exact_pin": false,
+          "package": "pandas",
+          "requirement": "pandas>=2.2,<4",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=2.2"
+        },
+        {
+          "canonical_package": "openpyxl",
+          "exact_pin": false,
+          "package": "openpyxl",
+          "requirement": "openpyxl>=3.1,<4",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<4,>=3.1"
+        },
+        {
+          "canonical_package": "mcp",
+          "exact_pin": false,
+          "package": "mcp",
+          "requirement": "mcp>=2.0,<3",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.0"
+        },
+        {
+          "canonical_package": "python-multipart",
+          "exact_pin": false,
+          "package": "python-multipart",
+          "requirement": "python-multipart>=0.0.9,<1",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.0.9"
+        },
+        {
+          "canonical_package": "httpx",
+          "exact_pin": false,
+          "package": "httpx",
+          "requirement": "httpx>=0.28,<1",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<1,>=0.28"
+        },
+        {
+          "canonical_package": "httpx2",
+          "exact_pin": false,
+          "package": "httpx2",
+          "requirement": "httpx2>=2.18,<3",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.18"
+        },
+        {
+          "canonical_package": "smact",
+          "exact_pin": false,
+          "package": "smact",
+          "requirement": "smact>=4,<5",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<5,>=4"
+        },
+        {
+          "canonical_package": "pypdf",
+          "exact_pin": false,
+          "package": "pypdf",
+          "requirement": "pypdf>=5,<8",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<8,>=5"
+        },
+        {
+          "canonical_package": "requests",
+          "exact_pin": false,
+          "package": "requests",
+          "requirement": "requests>=2.32,<3",
+          "source_file": "deploy/requirements-core.txt",
+          "specifier": "<3,>=2.32"
+        }
+      ],
+      "exact_pin_count": 0,
+      "exists": true,
+      "includes": [],
+      "path": "deploy/requirements-core.txt",
+      "sha256": "9ae8cc0cc0cae61e45ab7d1429a1647e6cb506e4047844d4390507a6b332c5c8"
+    },
+    {
+      "declaration_count": 7,
+      "declarations": [
+        {
+          "canonical_package": "fastapi",
+          "exact_pin": true,
+          "package": "fastapi",
+          "requirement": "fastapi==0.115.14",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "==0.115.14"
+        },
+        {
+          "canonical_package": "uvicorn",
+          "exact_pin": false,
+          "package": "uvicorn",
+          "requirement": "uvicorn>=0.56,<1",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<1,>=0.56"
+        },
+        {
+          "canonical_package": "pydantic",
+          "exact_pin": false,
+          "package": "pydantic",
+          "requirement": "pydantic>=2.14,<3",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<3,>=2.14"
+        },
+        {
+          "canonical_package": "pyyaml",
+          "exact_pin": false,
+          "package": "PyYAML",
+          "requirement": "PyYAML>=6,<7",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<7,>=6"
+        },
+        {
+          "canonical_package": "python-multipart",
+          "exact_pin": false,
+          "package": "python-multipart",
+          "requirement": "python-multipart>=0.0.9,<1",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<1,>=0.0.9"
+        },
+        {
+          "canonical_package": "mcp",
+          "exact_pin": false,
+          "package": "mcp",
+          "requirement": "mcp>=2.0,<3",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<3,>=2.0"
+        },
+        {
+          "canonical_package": "httpx2",
+          "exact_pin": false,
+          "package": "httpx2",
+          "requirement": "httpx2>=2.18,<3",
+          "source_file": "deploy/requirements-api.txt",
+          "specifier": "<3,>=2.18"
+        }
+      ],
+      "exact_pin_count": 1,
+      "exists": true,
+      "includes": [],
+      "path": "deploy/requirements-api.txt",
+      "sha256": "8d982ccdbb2252ac440ba381a03bc28ad312eab00a6841d8a6c760870e05b821"
+    },
+    {
+      "declaration_count": 4,
+      "declarations": [
+        {
+          "canonical_package": "torch",
+          "exact_pin": false,
+          "package": "torch",
+          "requirement": "torch>=2.5,<3",
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<3,>=2.5"
+        },
+        {
+          "canonical_package": "transformers",
+          "exact_pin": false,
+          "package": "transformers",
+          "requirement": "transformers>=4.51,<5",
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<5,>=4.51"
+        },
+        {
+          "canonical_package": "segmentation-models-pytorch",
+          "exact_pin": false,
+          "package": "segmentation-models-pytorch",
+          "requirement": "segmentation-models-pytorch>=0.4,<1",
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<1,>=0.4"
+        },
+        {
+          "canonical_package": "qwen-vl-utils",
+          "exact_pin": false,
+          "package": "qwen-vl-utils",
+          "requirement": "qwen-vl-utils>=0.0.14,<1",
+          "source_file": "deploy/requirements-vision.txt",
+          "specifier": "<1,>=0.0.14"
+        }
+      ],
+      "exact_pin_count": 0,
+      "exists": true,
+      "includes": [],
+      "path": "deploy/requirements-vision.txt",
+      "sha256": "f7b7ba8b7f6b952222ca6f1ab5a004dd81e56483ab550676486b9d1621f963f3"
+    },
+    {
+      "declaration_count": 0,
+      "declarations": [],
+      "exact_pin_count": 0,
+      "exists": true,
+      "includes": [
+        "requirements-api.txt",
+        "requirements-core.txt",
+        "requirements-vision.txt"
+      ],
+      "path": "deploy/requirements-agent.txt",
+      "sha256": "d8617c7a56463b742d16829cafa840e5ee37d29d8c4100ba67b53ea2688ca385"
+    },
+    {
+      "declaration_count": 1,
+      "declarations": [
+        {
+          "canonical_package": "huggingface-hub",
+          "exact_pin": false,
+          "package": "huggingface_hub",
+          "requirement": "huggingface_hub>=0.36,<1",
+          "source_file": "deploy/requirements-model-download.txt",
+          "specifier": "<1,>=0.36"
+        }
+      ],
+      "exact_pin_count": 0,
+      "exists": true,
+      "includes": [],
+      "path": "deploy/requirements-model-download.txt",
+      "sha256": "16456bd529d19576868f031e609b0860c46f95288f15859399a7ae8bcf404515"
+    },
+    {
+      "declaration_count": 1,
+      "declarations": [
+        {
+          "canonical_package": "pytest",
+          "exact_pin": false,
+          "package": "pytest",
+          "requirement": "pytest>=8,<10",
+          "source_file": "deploy/requirements-dev.txt",
+          "specifier": "<10,>=8"
+        }
+      ],
+      "exact_pin_count": 0,
+      "exists": true,
+      "includes": [
+        "requirements-agent.txt"
+      ],
+      "path": "deploy/requirements-dev.txt",
+      "sha256": "5834c6557cdcef322c6e1163dc888c9d5801d901f37a7f18d8f7e4c8f02bcfd8"
+    }
+  ],
+  "runtime_components": [
+    {
+      "available": true,
+      "component": "llama-server",
+      "configured_path": {
+        "basename": "llama-server",
+        "configured": true,
+        "exists": true,
+        "parent_name": "bin",
+        "scope": "external"
+      },
+      "ollama_available": false,
+      "reproducibility_status": "external_binary_not_repository_pinned",
+      "role": "OpenAI-compatible text model runtime",
+      "scope": "external",
+      "version": "version: 1.1.1-dev (build 13150, commit 0bc838c75)"
+    },
+    {
+      "available": true,
+      "cache_assets_registered_in_model_manifest": false,
+      "component": "paddleocr",
+      "configured_path": {
+        "basename": "python3.12",
+        "configured": true,
+        "exists": true,
+        "parent_name": "bin",
+        "scope": "external"
+      },
+      "packages": {
+        "numpy": "2.3.5",
+        "paddleocr": "3.8.0",
+        "paddlepaddle": "3.2.1",
+        "paddlepaddle-gpu": null
+      },
+      "project_local_environment_present": false,
+      "python_version": "3.12.4",
+      "reproducibility_status": "external_environment_not_repository_pinned",
+      "role": "isolated coordinate-axis OCR service"
+    },
+    {
+      "available": true,
+      "bundled_ocr_weights_registered_in_model_manifest": false,
+      "component": "plottracer",
+      "configured_path": {
+        "basename": "python3.14",
+        "configured": true,
+        "exists": true,
+        "parent_name": "bin",
+        "scope": "external"
+      },
+      "packages": {
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "opencv-python": "5.1.0.95",
+        "plottracer": "0.2.0",
+        "rapidocr": "3.9.2"
+      },
+      "project_local_environment_present": false,
+      "python_version": "3.14.10",
+      "reproducibility_status": "external_environment_not_repository_pinned",
+      "role": "isolated curve-tracing and RapidOCR service"
+    },
+    {
+      "available": true,
+      "component": "matcurvs-source",
+      "git_commit": "ee46694a364c769cc604b2dfaf0858319d91dee0",
+      "git_dirty": true,
+      "git_dirty_file_count": 4,
+      "path": "src",
+      "reproducibility_status": "external_or_dirty_source_checkout",
+      "role": "MatDeplot/MatCurvs source dependency for foreground and routing models",
+      "scope": "external"
+    }
+  ],
+  "schema_version": "mat-ai/runtime-dependency-inventory/v1",
+  "undeclared_runtime_imports": [
+    {
+      "import_count": 1,
+      "import_sources": [
+        "scripts/run_mcp_http.py"
+      ],
+      "installed_version": "4.16.0",
+      "module": "anyio",
+      "package": "anyio",
+      "severity": "transitive_direct_import_not_declared",
+      "transitive_parent": "fastapi/mcp"
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "agent/planning/plan_validator.py"
+      ],
+      "installed_version": "4.23.0",
+      "module": "jsonschema",
+      "package": "jsonschema",
+      "severity": "blocking_requirement_gap",
+      "transitive_parent": null
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "model_services/bandgap.py"
+      ],
+      "installed_version": "2.2.0",
+      "module": "polars",
+      "package": "polars",
+      "severity": "blocking_requirement_gap",
+      "transitive_parent": null
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "agent/api.py"
+      ],
+      "installed_version": "0.46.2",
+      "module": "starlette",
+      "package": "starlette",
+      "severity": "transitive_direct_import_not_declared",
+      "transitive_parent": "fastapi"
+    },
+    {
+      "import_count": 1,
+      "import_sources": [
+        "matcurvs_patch/runtime/model_runtime.py"
+      ],
+      "installed_version": "8.4.231",
+      "module": "ultralytics",
+      "package": "ultralytics",
+      "severity": "blocking_requirement_gap",
+      "transitive_parent": null
+    }
+  ],
+  "warnings": [
+    "gpu_memory_integrity_not_rechecked_during_read_only_wp6",
+    "nvcc_not_on_path_torch_inference_can_still_use_bundled_cuda"
+  ]
+}

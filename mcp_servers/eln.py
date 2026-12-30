@@ -8,10 +8,15 @@ import os
 import sqlite3
 import sys
 import uuid
+from contextlib import AbstractContextManager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from agent.sqlite_readonly import (
+    ReadOnlyDatabaseUnavailable,
+    readonly_sqlite_connection,
+)
 from mcp_servers._compat import make_server, register_tools, run_stdio
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,6 +138,35 @@ def _connect() -> sqlite3.Connection:
         """
     )
     return connection
+
+
+def _connect_readonly() -> AbstractContextManager[sqlite3.Connection]:
+    """Open an existing ELN database without creating files or mutating it."""
+    return readonly_sqlite_connection(DB_PATH)
+
+
+def _readonly_failure(
+    exc: BaseException,
+    *,
+    result: dict[str, Any],
+) -> dict[str, Any]:
+    reason = (
+        exc.reason
+        if isinstance(exc, ReadOnlyDatabaseUnavailable)
+        else f"{type(exc).__name__}: {exc}"
+    )
+    status = (
+        "not_found"
+        if isinstance(exc, ReadOnlyDatabaseUnavailable)
+        and exc.reason == "database_not_found"
+        else "error"
+    )
+    return {
+        "status": status,
+        "result": result,
+        "error": reason,
+        "source": f"local_engine:sqlite:{DB_PATH}",
+    }
 
 
 def record_experiment(record: dict) -> dict:
@@ -288,81 +322,110 @@ def record_experiment(record: dict) -> dict:
 
 def get_experiment(experiment_id: str) -> dict:
     """Read one experiment with its measurements and approvals."""
-    connection = _connect()
     try:
-        row = connection.execute(
-            "SELECT * FROM experiments WHERE experiment_id = ?", (experiment_id,)
-        ).fetchone()
-        if row is None:
+        with _connect_readonly() as connection:
+            row = connection.execute(
+                "SELECT * FROM experiments WHERE experiment_id = ?",
+                (experiment_id,),
+            ).fetchone()
+            if row is None:
+                return {
+                    "status": "not_found",
+                    "result": {"experiment_id": experiment_id},
+                    "source": f"local_engine:sqlite:{DB_PATH}",
+                }
+            measurements = [
+                dict(item)
+                for item in connection.execute(
+                    "SELECT * FROM measurements WHERE experiment_id = ? ORDER BY created_at",
+                    (experiment_id,),
+                )
+            ]
+            approvals = [
+                dict(item)
+                for item in connection.execute(
+                    "SELECT * FROM approvals WHERE experiment_id = ? ORDER BY created_at",
+                    (experiment_id,),
+                )
+            ]
+            result = dict(row)
+            for key in (
+                "recipe_json",
+                "process_json",
+                "result_json",
+                "evidence_json",
+            ):
+                result[key] = json.loads(result[key])
+            for item in measurements:
+                item["data_json"] = json.loads(item["data_json"])
+            result["measurements"] = measurements
+            result["approvals"] = approvals
             return {
-                "status": "not_found",
-                "result": {"experiment_id": experiment_id},
+                "status": "ok",
+                "result": result,
                 "source": f"local_engine:sqlite:{DB_PATH}",
             }
-        measurements = [
-            dict(item)
-            for item in connection.execute(
-                "SELECT * FROM measurements WHERE experiment_id = ? ORDER BY created_at",
-                (experiment_id,),
-            )
-        ]
-        approvals = [
-            dict(item)
-            for item in connection.execute(
-                "SELECT * FROM approvals WHERE experiment_id = ? ORDER BY created_at",
-                (experiment_id,),
-            )
-        ]
-        result = dict(row)
-        for key in ("recipe_json", "process_json", "result_json", "evidence_json"):
-            result[key] = json.loads(result[key])
-        for item in measurements:
-            item["data_json"] = json.loads(item["data_json"])
-        result["measurements"] = measurements
-        result["approvals"] = approvals
-        return {
-            "status": "ok",
-            "result": result,
-            "source": f"local_engine:sqlite:{DB_PATH}",
-        }
-    finally:
-        connection.close()
+    except (ReadOnlyDatabaseUnavailable, sqlite3.Error) as exc:
+        return _readonly_failure(
+            exc,
+            result={"experiment_id": experiment_id},
+        )
 
 
 def search_experiments(query: str = "", limit: int = 10) -> dict:
     """Search structured experiment JSON and return compact citable records."""
     safe_limit = max(1, min(int(limit), 100))
-    connection = _connect()
     try:
-        if query.strip():
-            pattern = f"%{query.strip()}%"
-            rows = connection.execute(
-                """
-                SELECT * FROM experiments
-                WHERE title LIKE ? OR sample_id LIKE ? OR recipe_json LIKE ?
-                   OR process_json LIKE ? OR result_json LIKE ? OR evidence_json LIKE ?
-                ORDER BY created_at DESC LIMIT ?
-                """,
-                (pattern, pattern, pattern, pattern, pattern, pattern, safe_limit),
-            ).fetchall()
-        else:
-            rows = connection.execute(
-                "SELECT * FROM experiments ORDER BY created_at DESC LIMIT ?",
-                (safe_limit,),
-            ).fetchall()
-        results = []
-        for row in rows:
-            item = dict(row)
-            for key in ("recipe_json", "process_json", "result_json", "evidence_json"):
-                item[key] = json.loads(item[key])
-            results.append(item)
-        return {
-            "status": "ok",
-            "result": {"query": query, "count": len(results), "records": results},
-            "source": f"local_engine:sqlite:{DB_PATH}",
-        }
-    finally:
-        connection.close()
+        with _connect_readonly() as connection:
+            if query.strip():
+                pattern = f"%{query.strip()}%"
+                rows = connection.execute(
+                    """
+                    SELECT * FROM experiments
+                    WHERE title LIKE ? OR sample_id LIKE ? OR recipe_json LIKE ?
+                       OR process_json LIKE ? OR result_json LIKE ? OR evidence_json LIKE ?
+                    ORDER BY created_at DESC LIMIT ?
+                    """,
+                    (
+                        pattern,
+                        pattern,
+                        pattern,
+                        pattern,
+                        pattern,
+                        pattern,
+                        safe_limit,
+                    ),
+                ).fetchall()
+            else:
+                rows = connection.execute(
+                    "SELECT * FROM experiments ORDER BY created_at DESC LIMIT ?",
+                    (safe_limit,),
+                ).fetchall()
+            results = []
+            for row in rows:
+                item = dict(row)
+                for key in (
+                    "recipe_json",
+                    "process_json",
+                    "result_json",
+                    "evidence_json",
+                ):
+                    item[key] = json.loads(item[key])
+                results.append(item)
+            return {
+                "status": "ok",
+                "result": {
+                    "query": query,
+                    "count": len(results),
+                    "records": results,
+                },
+                "source": f"local_engine:sqlite:{DB_PATH}",
+            }
+    except (ReadOnlyDatabaseUnavailable, sqlite3.Error) as exc:
+        return _readonly_failure(
+            exc,
+            result={"query": query, "count": 0, "records": []},
+        )
 
 
 def record_approval(

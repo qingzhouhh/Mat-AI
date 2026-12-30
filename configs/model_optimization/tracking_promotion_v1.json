@@ -1,0 +1,73 @@
+{
+  "schema_version": "mat-ai/model-promotion-policy/v1",
+  "task": "curve_tracking",
+  "description": "Curve-fragment connection promotion gate on the locked L1 Holdout split.",
+  "required_conditions": {
+    "coordinate_space": "pixel",
+    "scale": "fixed",
+    "mode": "oracle_k",
+    "min_seeds": 1
+  },
+  "required_settings": {
+    "cache": "cold",
+    "threshold": 0.5,
+    "segmentation_source": "oracle_annotation_fragments",
+    "candidate_graph": "all_segment_pairs_gap_norm_le_2.0"
+  },
+  "primary_metrics": {
+    "curve_lr05": {
+      "direction": "maximize",
+      "min_gain": 0.02
+    }
+  },
+  "guard_metrics": {
+    "curve_lr06": {
+      "direction": "maximize",
+      "max_drop": 0.01
+    },
+    "curve_lr07": {
+      "direction": "maximize",
+      "max_drop": 0.01
+    },
+    "track_continuity": {
+      "direction": "maximize",
+      "max_drop": 0.02
+    },
+    "mean_matched_iou": {
+      "direction": "maximize",
+      "max_drop": 0.005
+    },
+    "false_merge_rate": {
+      "direction": "minimize",
+      "max_drop": 0.01
+    },
+    "false_split_rate": {
+      "direction": "minimize",
+      "max_drop": 0.02
+    }
+  },
+  "subset_guards": {
+    "crossing": {
+      "curve_lr05": {
+        "direction": "maximize",
+        "max_drop": 0.02
+      }
+    },
+    "crowded": {
+      "curve_lr05": {
+        "direction": "maximize",
+        "max_drop": 0.03
+      }
+    },
+    "long_curve": {
+      "curve_lr05": {
+        "direction": "maximize",
+        "max_drop": 0.01
+      }
+    }
+  },
+  "performance": {
+    "allowed_gpu_integrity": ["not_checked"],
+    "max_cold_p95_ms": 500.0
+  }
+}

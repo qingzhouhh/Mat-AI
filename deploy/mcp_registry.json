@@ -55,9 +55,9 @@
           "callable": "predict_property",
           "category": "property",
           "read_only": true,
-          "description": "Predict a supported material property and return not_trained when no model exists.",
+          "description": "Predict a supported material property; BandGap calls are input-guarded, retain trace/model fingerprints, and fail closed for unsupported inputs.",
           "display_name": "材料性质模型预测",
-          "description_zh": "按化学式调用已训练的性质模型，例如带隙。若目标性质没有可用模型，会明确返回 not_trained，而不是编造数值。",
+          "description_zh": "按化学式调用已训练的性质模型。带隙模型先经过元素支持、缺失特征、公式和适用范围 Guard；不支持输入返回明确拒绝状态，预测成功不等于科学验证通过。",
           "example_args": {
             "formula": "SiO2",
             "target": "band_gap"
@@ -94,6 +94,54 @@
           "example_args": {
             "identifiers": ["mp-1020122", "mp-19017"],
             "properties": ["band_gap_eV", "formation_energy_per_atom_eV"]
+          }
+        },
+        {
+          "name": "query_materials_data",
+          "callable": "query_materials_data",
+          "category": "property",
+          "read_only": true,
+          "timeout_seconds": 120,
+          "max_attempts": 1,
+          "description": "Query audited local Materials Project, JARVIS and Starrydata2 records through one fail-closed service contract. Production access is denied unless the External Dataset Registry authorizes license verification and service exposure.",
+          "display_name": "本地材料数据库统一查询",
+          "description_zh": "统一查询本地已审计的 Materials Project、JARVIS 或 Starrydata2 记录，可读取材料元数据、性质或晶体结构。默认 production 模式会按共享 Registry 拒绝未授权访问；只有服务端显式设置 MATERIALS_DATA_ACCESS_MODE=local_audit 时才允许隔离审计查询，结果仍带非生产告警。",
+          "example_args": {
+            "identifier": "mp-aaahikhk",
+            "operation": "get_material_properties",
+            "sources": ["materials_project"],
+            "properties": ["band_gap", "density"]
+          }
+        },
+        {
+          "name": "query_jarvis_material",
+          "callable": "query_jarvis_material",
+          "category": "property",
+          "read_only": true,
+          "timeout_seconds": 120,
+          "max_attempts": 1,
+          "description": "Query JARVIS-DFT metadata or selected properties from the audited local JDFT-3D archive, preserving functional, version and pending-unit warnings.",
+          "display_name": "JARVIS 本地材料查询",
+          "description_zh": "按 JVASP 编号或 JARVIS 精确化学式查询本地 JDFT-3D 材料元数据和指定性质。保留计算方法、版本与缺失值；ehull 的单位语义尚未确认，归一化值保持为空并标记 pending_review。",
+          "example_args": {
+            "identifier": "JVASP-90856",
+            "properties": ["optb88vdw_bandgap", "density"]
+          }
+        },
+        {
+          "name": "query_starrydata2_curves",
+          "callable": "query_starrydata2_curves",
+          "category": "property",
+          "read_only": true,
+          "timeout_seconds": 120,
+          "max_attempts": 1,
+          "description": "Query Starrydata2 experimental curves by material, sample, paper SID or DOI while preserving source axis/property names, units, paper links and quality warnings.",
+          "display_name": "Starrydata2 实验曲线查询",
+          "description_zh": "按材料、样品、论文 SID 或 DOI 查询 Starrydata2 BatteryMaterials 实验曲线，返回原始 x/y 点、轴名称、单位、论文与样品关联及质量告警。不做单位转换、寻峰拟合，也不会把整条曲线擅自折算成单一标量。",
+          "example_args": {
+            "material": "Li|S",
+            "property_name": "Discharge capacity",
+            "limit": 5
           }
         }
       ]

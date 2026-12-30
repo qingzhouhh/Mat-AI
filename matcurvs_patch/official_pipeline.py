@@ -178,8 +178,12 @@ class PaddleOCRCalibrationBridge:
     def _result_from_payload(payload: dict) -> CalibrationResult:
         def mapping(key: str) -> AxisMapping:
             item = payload[key]
+            kind = str(item["kind"])
+            calibrated = bool(
+                item.get("calibrated", kind in {"linear", "log10"})
+            )
             return AxisMapping(
-                kind=str(item["kind"]),
+                kind=kind,
                 coefficients=tuple(
                     float(value) for value in item["coefficients"]
                 ),
@@ -190,7 +194,7 @@ class PaddleOCRCalibrationBridge:
                     )
                     for tick in item.get("ticks", [])
                 ],
-                calibrated=bool(payload["calibrated"]),
+                calibrated=calibrated,
             )
 
         return CalibrationResult(

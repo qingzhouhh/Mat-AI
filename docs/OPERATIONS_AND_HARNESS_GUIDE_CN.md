@@ -12,7 +12,7 @@
 Mat-AI 可以分成两层单独使用：
 
 1. **完整 Agent**：包含 REST/SSE、SQLite Job、4 类 Worker、Agent Core、Request Router、Trace、Review 和 Artifact。
-2. **MCP 工具层**：包含 7 个 MCP Server、41 个工具，可以被 Codex、Claude Code 或其他 Harness 直接调用。
+2. **MCP 工具层**：包含 7 个 MCP Server、44 个工具，可以被 Codex、Claude Code 或其他 Harness 直接调用。
 
 | 使用目标 | 正确入口 | 编排者 | 经过 Mat-AI Job/Worker | 结果 |
 | --- | --- | --- | --- | --- |
@@ -33,9 +33,9 @@ Mat-AI 可以分成两层单独使用：
 
 | 部署目标 | 依次完成 | 完成标志 |
 | --- | --- | --- |
-| 先跑通文本 Agent、材料计算和 MCP | 1.1 → 2 → 3.2 → 3.4 → 3.5 | 页面可打开，`/ready` 可访问，7 个 MCP Server 共 41 个工具可初始化 |
+| 先跑通文本 Agent、材料计算和 MCP | 1.1 → 2 → 3.2 → 3.4 → 3.5 | 页面可打开，`/ready` 可访问，7 个 MCP Server 共 44 个工具可初始化 |
 | 体验完整图谱与 PDF 分析 | 1.1-1.7 → 2 → 3.1-3.5 → 4 | `/ready` 中对话、视觉、OCR、Plottracer 等已准备能力均为 `ok` |
-| 让 Codex 直接使用材料工具 | 先完成文本 Agent 路线，再执行 5.1 | Codex 能看到 7 个 MCP Server、41 个工具 |
+| 让 Codex 直接使用材料工具 | 先完成文本 Agent 路线，再执行 5.1 | Codex 能看到 7 个 MCP Server、44 个工具 |
 | 让 Codex 使用完整 Agent | 完成文本或完整部署，再执行 5.3 | Codex 可通过 REST 提交任务并读取 Job/SSE/Artifact |
 
 如果暂时没有模型或完整的视觉文件，先用第 1.7 节的降级启动方式验证确定性能力。降级模式会
@@ -43,7 +43,7 @@ Mat-AI 可以分成两层单独使用：
 
 ### 0.2 6 类任务和 7 个 MCP Server 怎么对应
 
-Skill 是任务分类、调用顺序和证据要求；MCP Server 是工具所在的独立进程。
+本项目中的 Skill 是对任务分类、调用顺序和证据要求的人类可读命名，不是单独的运行时插件或 Skill Engine；运行时策略由 Agent 代码实现。MCP Server 是工具所在的独立进程。
 两者不是一一对应：`materials-calc` 同时承担图谱曲线计算和材料结构计算，
 `materials-structure` 也同时用于材料查询和结构计算：
 
@@ -56,7 +56,7 @@ Skill 是任务分类、调用顺序和证据要求；MCP Server 是工具所在
 | 文献证据与材料问答 | `materials-literature` | 本地静态文献和在线检索 |
 | 实验记录与人工复核 | `materials-eln` | 实验记录、查询、修订与审批 |
 
-所以当前是 **6 类 Skill、7 个 MCP Server、41 个工具**。除六个对应任务领域的
+所以当前是 **6 类 Skill、7 个 MCP Server、44 个工具**。除六个对应任务领域的
 Server 外，同时用于图谱分析和结构计算的 `materials-calc` 是通用计算层，没有多出来
 却没人用的服务。完整说明见 [`SKILLS.md`](../SKILLS.md)。
 
@@ -108,7 +108,7 @@ Git 仓库里只有源码、配置模板、文件清单、依赖、文档和检�
 
 | 目标 | clone 后要补什么 | 启动方式 | 怎么算通过 |
 | --- | --- | --- | --- |
-| 页面、REST、确定性与 MCP 工具 | 主 Python 环境、`config.json` | 降级模式 | 页面可打开，7 个 MCP Server 可列出 41 个工具 |
+| 页面、REST、确定性与 MCP 工具 | 主 Python 环境、`config.json` | 降级模式 | 页面可打开，7 个 MCP Server 可列出 44 个工具 |
 | 文本 Agent / Chat | 上述环境 + 一个对话模型服务 | 缺少视觉资产时用降级模式 | `/ready` 的 `capabilities.chat=ok`，并完成一次真实 `/v1/chat` |
 | 完整视觉与曲线分析 | 对话模型 + `full_demo` 资产 + OCR/Plottracer 环境；需要上游官方链路时再准备 `matcurvs_repo/` | GPU 探针通过后正常启动 | 相关能力均 `ok`，模型、OCR、Plottracer 和 Worker 均可探测 |
 | 完整部署 `ready=true` | 以上能力 + 真实本地文献及全部配置路径 | 正常启动并运行完整检查 | `/ready.ready=true` 且完整 readiness 脚本成功 |
@@ -527,7 +527,7 @@ fi
 预期结果：
 
 ```text
-7 个 MCP Server 均可初始化，合计 41 个工具
+7 个 MCP Server 均可初始化，合计 44 个工具
 8103-8109 可访问 /mcp
 stdio 模式可启动独立 MCP 子进程
 Agent 核心、配置路径、数据库和已声明资产符合预期
@@ -684,7 +684,7 @@ MCP HTTP 客户端使用：
 
 这是当前仓库直接支持的项目级 Codex 接入方式。
 
-开始前先确认三件事：模型服务已就绪；服务栈已启动；`check_mcp_stack.py` 能看到 7 个 Server、41 个工具。Codex 的 MCP 配置只需要 `.codex/config.toml`，不需要把配置写成 `.jsonl`，也不需要真实令牌出现在仓库中。
+开始前先确认三件事：模型服务已就绪；服务栈已启动；`check_mcp_stack.py` 能看到 7 个 Server、44 个工具。Codex 的 MCP 配置只需要 `.codex/config.toml`，不需要把配置写成 `.jsonl`，也不需要真实令牌出现在仓库中。
 
 #### 使用 Streamable HTTP
 
@@ -750,7 +750,7 @@ tool_timeout_sec = 300
 在仓库根目录启动 Codex 后发送：
 
 ```text
-列出当前可见的 MCP Server 和工具，确认是否为 7 个 Server、41 个工具。
+列出当前可见的 MCP Server 和工具，确认是否为 7 个 Server、44 个工具。
 然后调用 parse_composition_tool，参数 formula="SiO2"，
 只报告工具实际返回的 status、elements、atom_fractions、
 mass_fractions 和 molar_mass_g_mol。
@@ -850,7 +850,7 @@ Codex
 | `agent/worker.py` | 资源 Worker | 按 `cpu/model/vision/gpu` 领取 Job，执行 Agent、工具、PDF、MatCurvs 或维护任务 |
 | `agent/agent_service.py` | 常驻 Agent 服务 | 在 CPU Worker 中复用 Agent 和工具环境，减少重复导入与加载 |
 | `agent/core.py` | Agent 编排 | 有界规划、工具选择、调用、证据校验、限制过滤和答案组织 |
-| `agent/tool_registry.py` | 工具注册表 | 读取 `deploy/mcp_registry.json`，懒加载 41 个工具，路由 HTTP MCP 或进程内调用 |
+| `agent/tool_registry.py` | 工具注册表 | 读取 `deploy/mcp_registry.json`，懒加载 44 个工具，路由 HTTP MCP 或进程内调用 |
 | `agent/contracts.py`、`agent/tool_contracts.py` | 公共数据结构 | 坐标空间、单位、状态、置信度、超时、重试、错误归一化和 provenance |
 | `agent/chart_analyzer.py`、`agent/analyzers/` | 图型规则 | 区分 XRD/Raman/XPS/EIS/GCD/CV/UV-Vis/显微图并调用对应分析器 |
 | `agent/paper_processor.py` | 论文处理 | PDF 正文、Figure/panel、曲线、结构化摘要、配方草稿和 ZIP 打包 |
@@ -865,7 +865,7 @@ Codex
 
 ### 6.2 一次请求怎么走到 SSE
 
-把 vLLM/对话模型、SSE、Worker、Skill、MCP 和工具放在同一条线上，实际顺序是：
+把 vLLM/对话模型、SSE、Worker、任务策略、MCP 和工具放在同一条线上，实际顺序是：
 
 ```text
 [1] 模型服务（已支持的 llama-server/Ollama，或未来适配后的 vLLM）
@@ -884,14 +884,14 @@ Codex
       cpu/model/vision/gpu 各自领取匹配队列；
       Worker 维护心跳、租约、重试、超时和取消，并调用常驻 Agent 执行上下文。
 
-[5] Agent Core + Skill 策略
+[5] Agent Core + 任务策略（代码实现）
       Agent Core 做权威路由和有限步数规划；
-      Skill 由 request_router、core、chart_analyzer/analyzers 与领域先验共同实现，
+      任务策略由 request_router、core、chart_analyzer/analyzers 与领域先验共同实现，
       选择确定性快路径、工具顺序、提示约束和证据校验规则。
 
 [6] Tool Registry + MCP + Tools
       Tool Registry 读取 deploy/mcp_registry.json；
-      优先经 Streamable HTTP MCP 调用 7 个常驻 Server 的 41 个工具，
+      优先经 Streamable HTTP MCP 调用 7 个常驻 Server 的 44 个工具，
       或按部署策略回退到 inprocess 同一实现；工具只产证据和数值。
 
 [7] 返回格式、调用记录和产物
@@ -959,9 +959,9 @@ Agent Core 会生成带“非实测数据”标识的示意 PNG 并注册为 Art
 两类产物分别标注来源，模板不参与实测定量。示例图只展示常见坐标轴和峰形，
 不用于物相鉴定、价态判断或定量分析。
 
-### 6.6 Skill 在代码里对应哪里
+### 6.6 Task Skill 文档在代码里对应哪里
 
-仓库根目录的 [`SKILLS.md`](../SKILLS.md) 是任务分类和“任务 → 工具”对照；它给使用者和代码 Agent 看，不是运行时插件，也不会让模型绕过工具直接给数值。六类任务和七个 MCP Server 的对应关系见第 0.2 节；具体落点如下：
+仓库根目录的 [`SKILLS.md`](../SKILLS.md) 是任务分类和“任务 → 工具”对照；它给使用者和代码 Agent 看，不是运行时插件，不存在由该文件动态装载的独立 Skill Engine，也不会让模型绕过工具直接给数值。六类任务和七个 MCP Server 的对应关系见第 0.2 节；具体落点如下：
 
 | 落点 | 作用 |
 | --- | --- |
@@ -1192,7 +1192,7 @@ if [[ "$(cat data/runtime/stack.mode)" == "dual" ]]; then
   "$MATERIAL_AGENT_PYTHON" scripts/check_api_consistency.py --summary
 fi
 
-# 2. 7 个 MCP Server / 41 个工具
+# 2. 7 个 MCP Server / 44 个工具
 "$MATERIAL_AGENT_PYTHON" scripts/check_mcp_stack.py --host 127.0.0.1
 
 # 3. Agent、配置、依赖与模型服务

@@ -1,0 +1,43 @@
+{
+  "artifact_count": 7,
+  "artifacts": [
+    {
+      "bytes": 11105,
+      "path": "agent/tests/test_wp10_1_baseline_freeze.py",
+      "sha256": "125045173a3dcd0c8024ae63bc781ca07a017ee9204e64fde1ca9c1ab8290723"
+    },
+    {
+      "bytes": 1527,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_ACCEPTANCE.json",
+      "sha256": "165af861a6aee2ef1c536e4d24a3e8b4c5660affd04b54eac777e62c1f587c6d"
+    },
+    {
+      "bytes": 94470,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.json",
+      "sha256": "1cc19f65d4603879ce90fac364f87bfbeb12d366a89d2a1ef84bfc1015621ea6"
+    },
+    {
+      "bytes": 7028,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_BASELINE_FREEZE.md",
+      "sha256": "2bfcffb1d7bed9d8d47e11fb53fa7397327cc963e479dc4dcea035b86b23b334"
+    },
+    {
+      "bytes": 6058,
+      "path": "docs/audit/wp10_1_baseline_freeze_20261229T114328Z/WP10_1_ENVIRONMENT_BINDING.json",
+      "sha256": "4c4120f0027038758d7891d510bb6cdfe22972a1a3c13b276930d17cf81ed182"
+    },
+    {
+      "bytes": 75335,
+      "path": "matcurvs_patch/model_optimization/baseline_freeze.py",
+      "sha256": "b13aedf41c57c85364117beae2ff68212e613113bea8d2763a7ada21f66e53e8"
+    },
+    {
+      "bytes": 2670,
+      "path": "scripts/run_wp10_1_baseline_freeze.py",
+      "sha256": "4ca6820e748d127bb93a5824767d82202fef46104bf7b98ab0c70de2c0ab5299"
+    }
+  ],
+  "generated_at": "2026-12-29T11:43:55+00:00",
+  "schema_version": "mat-ai/wp10.1-artifact-manifest/v1",
+  "stage": "WP10.1"
+}

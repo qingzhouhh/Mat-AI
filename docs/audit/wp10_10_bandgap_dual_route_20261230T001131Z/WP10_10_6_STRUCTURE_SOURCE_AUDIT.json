@@ -1,0 +1,76 @@
+{
+  "boundary": {
+    "data_downloaded": false,
+    "formula_match_promoted_to_verified": false,
+    "jarvis_merged_into_bandgap_labels": false,
+    "model_prediction_used_as_structure_evidence": false,
+    "training_executed": false
+  },
+  "generated_at": "2026-12-30T00:11:56+00:00",
+  "identity_matching_levels": {
+    "exact_material_id_match": 0,
+    "exact_structure_id_match": 0,
+    "formula_ambiguous_rows": 3777,
+    "formula_match_rows": 16967,
+    "formula_single_candidate_rows": 13190,
+    "fuzzy_candidate_match_rows": 0,
+    "structure_fingerprint_match": 0,
+    "unmatched_rows": 106
+  },
+  "pairing_status_counts": {
+    "ambiguous": 3777,
+    "candidate": 13190,
+    "unmatched": 106
+  },
+  "read_errors": [],
+  "schema_version": "mat-ai/wp10.10.6-structure-source-audit/v1",
+  "sources": {
+    "bandgap_labels": {
+      "calculation_method": "not_recorded",
+      "label_field": "completion",
+      "license_status": "review_required",
+      "original_id_field": "legacy numeric mpid",
+      "paths": [
+        "data/datasets/bandgap_train.parquet",
+        "data/datasets/bandgap_test.parquet"
+      ],
+      "record_count": 17073,
+      "sha256": {
+        "data/datasets/bandgap_test.parquet": "1e5918ef22f9af45a3f1101ab66fd8ca3d4dcaa53c51a01dda41582eafa1501a",
+        "data/datasets/bandgap_train.parquet": "fce7d7d25cac538b67589a28c29f91796d8a9e2727fc4118692c79ef50c6dc87"
+      },
+      "source": "Materials Project via HF-Mirror / vinven7/materials-bandgap-prediction",
+      "structure_field_present": false,
+      "training_authorized": false,
+      "unit": "eV"
+    },
+    "jarvis_jdft_3d": {
+      "archive_path": "data/external/raw/jarvis/energy_20261225/jdft_3d-12-12-2022.json.zip",
+      "archive_sha256": "d4c64660e9e1fa45c82bd8868a96ec10162195eed69636445972c05550d8d0d6",
+      "cache_path": "data/external/derived/stage9_3/jarvis_jdft3d_record_cache.sqlite",
+      "cache_sha256": "c27ddd7c787f1f8dc236952e867383d553a73a97bbda3bca2388cb1457688df7",
+      "calculation_method": "OptB88vdW",
+      "direct_merge_into_bandgap_training_allowed": false,
+      "isolated_data_domain": true,
+      "row_count": 75993
+    },
+    "materials_project_summary": {
+      "candidate_structure_id_count": 28013,
+      "embedded_structure_count": 28013,
+      "index_path": "data/external/derived/stage9_3/materials_project_summary_index.sqlite",
+      "index_sha256": "4649619d281985ea140a588c8f73893851cdc760852ad4dc07d0082389c79f52",
+      "license_status": "review_required_product_specific_terms",
+      "material_count": 163211,
+      "path": "data/external/raw/materials_project/expanded_20261225/summary/summary.jsonl",
+      "provider_license_marker_is_training_approval": false,
+      "read_error_count": 0,
+      "sha256": "13d1fa892dc5c052795b3c75238dbd7aba00251cf077705bab398848a30a39d6"
+    }
+  },
+  "stage": "WP10.10.6",
+  "wp10_9_pairing_status_counts": {
+    "ambiguous_formula_match": 3777,
+    "formula_only_unverified": 13190,
+    "unmatched": 106
+  }
+}

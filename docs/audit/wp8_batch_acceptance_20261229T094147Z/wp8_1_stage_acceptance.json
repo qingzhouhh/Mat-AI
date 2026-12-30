@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-29T09:41:47Z",
+  "stages": {
+    "WP8.1.3": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "route": "GET /v1/artifacts?job_id=...",
+      "implementation": "explicit metadata job_id filter, ownership and safe blobs",
+      "live_service_verified": false
+    },
+    "WP8.1.4": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "route": "GET /v1/traces/{trace_id}",
+      "implementation": "read-only owner-scoped trace chain with redaction and retry/fallback evidence",
+      "live_service_verified": false
+    },
+    "WP8.1.5": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "routes": [
+        "GET /v1/reviews",
+        "GET /v1/reviews/{id}",
+        "GET /v1/reviews/{id}/revisions"
+      ],
+      "implementation": "read-only review views and immutable revision materialization",
+      "live_service_verified": false
+    },
+    "WP8.1.6": {
+      "status": "accepted_local_with_limits",
+      "tests_ok": true,
+      "ui": "Research Workbench as ninth Studio entry; original eight entries preserved",
+      "implementation": "read-only Job/Trace/Artifact/Review integration with explicit partial/unavailable states",
+      "live_browser_verified": false
+    }
+  }
+}

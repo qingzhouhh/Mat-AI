@@ -158,7 +158,7 @@ Skill 负责“任务分类、工具顺序和证据要求”，MCP Server 负责
 | 文献证据与材料问答 | `materials-literature` | 本地静态文献检索与在线文献检索 |
 | 实验记录与人工复核 | `materials-eln` | 实验记录、查询、修订与人工审批 |
 
-所以当前保持 **6 类 Skill、7 个 MCP Server、41 个工具**，不需要为了数量对齐再拆出第七类任务。
+所以当前保持 **6 类 Skill、7 个 MCP Server、44 个工具**，不需要为了数量对齐再拆出第七类任务。
 除六个对应任务领域的 Server 外，同时服务图谱分析和结构计算的 `materials-calc`
 是通用计算层，没有多余的服务。要新增 Skill，应是因为出现了新的材料任务类型，
 而不是因为多了一个服务进程。
@@ -180,7 +180,7 @@ Codex 直接走 MCP 时，由 Codex 自己规划，不经过 Mat-AI 的 SQLite J
 通过 `POST /v1/chat`、CLI 或 Studio 提交任务，让 Mat-AI 自己完成：
 
 ```text
-任务理解 -> 确定性快路径 / Skill 策略 -> Tool 调用
+任务理解 -> 确定性快路径 / 代码中的任务策略 -> Tool 调用
 -> 证据校验 -> Job/Trace/Review/Artifact -> 带限制的回答
 ```
 

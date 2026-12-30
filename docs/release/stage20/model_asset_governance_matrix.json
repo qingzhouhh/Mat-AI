@@ -1,0 +1,1028 @@
+{
+  "boundaries": {
+    "manifest_modified": false,
+    "production_state_modified": false,
+    "read_only_plan": true,
+    "release_ready": false,
+    "weights_modified": false
+  },
+  "generated_at": "2026-12-28T10:44:52+00:00",
+  "policy": {
+    "current_global_decision": "blocked",
+    "gate_definitions": [
+      {
+        "gate": "asset_present",
+        "requirement": "所需资产在选中的定位器上存在。"
+      },
+      {
+        "gate": "path_contract_satisfied",
+        "requirement": "定位器解析到批准的部署模型根内，或属于直接存在的项目相对资产；不得使用未管理符号链接或回退别名。"
+      },
+      {
+        "gate": "approved_digest_verified",
+        "requirement": "当前内容指纹与批准的参考摘要一致；只观测到目录哈希但没有批准值时，不通过本门禁。"
+      },
+      {
+        "gate": "license_evidence_approved",
+        "requirement": "已针对固定上游 revision 或训练数据谱系审核许可、商业使用和再分发证据。"
+      },
+      {
+        "gate": "attribution_notice_ready",
+        "requirement": "所需署名与 NOTICE 材料已经准备并随发布附带。"
+      },
+      {
+        "gate": "manifest_registered",
+        "requirement": "资产及批准摘要已经登记到审核后的 Manifest。"
+      }
+    ],
+    "policy_id": "mat-ai/model-asset-release-admission/v1",
+    "release_ready": false,
+    "rules": [
+      "文件存在或历史上推理成功，不等于通过发布准入。",
+      "指向未管理外部根的仓库符号链接只允许用于本地诊断，不得用于发布声明。",
+      "回退路径不是 Manifest 的规范路径；发布前必须确定唯一权威路径。",
+      "缺失的可选 profile 不得伪造；未安装并审核资产时，必须明确声明该 profile 不可用。",
+      "官方 MatCurvs 复现声明必须使用已授权且匹配声明摘要的官方制品；当前项目训练 checkpoint 和启发式链路不能替代该声明。",
+      "源码许可证不自动覆盖模型权重、训练数据或运行时缓存权重。",
+      "每个被声明的 profile 必须让全部所需资产通过全部准入门禁，否则 `release_ready` 保持 `false`。"
+    ]
+  },
+  "profiles": [
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "current_decision": "blocked_path_and_license",
+      "denied_claims": [
+        "chat"
+      ],
+      "digest_failure_ids": [],
+      "license_failure_ids": [
+        "chat-qwen3-14b-q4-k-m"
+      ],
+      "missing_asset_ids": [],
+      "path_failure_ids": [
+        "chat-qwen3-14b-q4-k-m"
+      ],
+      "present_asset_count": 1,
+      "profile": "chat",
+      "required_asset_count": 1,
+      "required_asset_ids": [
+        "chat-qwen3-14b-q4-k-m"
+      ]
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "current_decision": "blocked_path_and_license",
+      "denied_claims": [
+        "full_demo"
+      ],
+      "digest_failure_ids": [
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b"
+      ],
+      "license_failure_ids": [
+        "chat-qwen3-14b-q4-k-m",
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b",
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "evidence-fusion-ranker-v3",
+        "curve-connection-scorer-v1",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "missing_asset_ids": [],
+      "path_failure_ids": [
+        "chat-qwen3-14b-q4-k-m",
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b",
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "present_asset_count": 11,
+      "profile": "full_demo",
+      "required_asset_count": 11,
+      "required_asset_ids": [
+        "chat-qwen3-14b-q4-k-m",
+        "vision-qwen3-vl-4b",
+        "vision-qwen2-5-vl-7b",
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "evidence-fusion-ranker-v3",
+        "curve-connection-scorer-v1",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ]
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "current_decision": "blocked_path_and_license",
+      "denied_claims": [
+        "project_models"
+      ],
+      "digest_failure_ids": [],
+      "license_failure_ids": [
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "evidence-fusion-ranker-v3",
+        "curve-connection-scorer-v1",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "missing_asset_ids": [],
+      "path_failure_ids": [
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ],
+      "present_asset_count": 8,
+      "profile": "project_models",
+      "required_asset_count": 8,
+      "required_asset_ids": [
+        "matcurvs-axis-yolo",
+        "matcurvs-legend-yolo",
+        "project-foreground-hybrid",
+        "project-instance-router",
+        "evidence-fusion-ranker-v3",
+        "curve-connection-scorer-v1",
+        "band-gap-rf-model",
+        "band-gap-rf-metadata"
+      ]
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "current_decision": "blocked_missing_asset_and_license",
+      "denied_claims": [
+        "rag"
+      ],
+      "digest_failure_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "license_failure_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "missing_asset_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "path_failure_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ],
+      "present_asset_count": 0,
+      "profile": "rag",
+      "required_asset_count": 2,
+      "required_asset_ids": [
+        "rag-qwen3-embedding-0-6b",
+        "rag-bge-reranker-v2-m3"
+      ]
+    },
+    {
+      "admitted": false,
+      "allowed_claims": [],
+      "current_decision": "blocked_not_bundled_and_license",
+      "denied_claims": [
+        "official_matcurvs_reproduction"
+      ],
+      "digest_failure_ids": [
+        "official-matcurvs-foreground",
+        "official-matcurvs-subfigure"
+      ],
+      "license_failure_ids": [
+        "official-matcurvs-foreground",
+        "official-matcurvs-subfigure"
+      ],
+      "missing_asset_ids": [
+        "official-matcurvs-foreground",
+        "official-matcurvs-subfigure"
+      ],
+      "path_failure_ids": [
+        "official-matcurvs-foreground",
+        "official-matcurvs-subfigure"
+      ],
+      "present_asset_count": 0,
+      "profile": "official_matcurvs_reproduction",
+      "required_asset_count": 2,
+      "required_asset_ids": [
+        "official-matcurvs-foreground",
+        "official-matcurvs-subfigure"
+      ]
+    }
+  ],
+  "schema_version": "mat-ai/model-asset-governance-matrix/v1",
+  "subjects": [
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "chat-qwen3-14b-q4-k-m",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P0",
+      "profiles": [
+        "chat",
+        "full_demo"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "固定 revision 下的上游模型卡与许可证快照",
+        "明确的商业使用、再分发和衍生模型条款",
+        "所需的署名与 NOTICE 文本",
+        "许可证据快照的 SHA-256 及审查记录"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "vision-qwen3-vl-4b",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "Apache-2.0",
+      "digest_status": "fingerprinted_without_approved_reference_digest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "固定 revision 下的上游模型卡与许可证快照",
+        "明确的商业使用、再分发和衍生模型条款",
+        "所需的署名与 NOTICE 文本",
+        "许可证据快照的 SHA-256 及审查记录"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "vision-qwen2-5-vl-7b",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "Apache-2.0",
+      "digest_status": "fingerprinted_without_approved_reference_digest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "固定 revision 下的上游模型卡与许可证快照",
+        "明确的商业使用、再分发和衍生模型条款",
+        "所需的署名与 NOTICE 文本",
+        "许可证据快照的 SHA-256 及审查记录"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "rag-qwen3-embedding-0-6b",
+      "closure_conditions": [
+        "profile 范围决定已明确记录",
+        "要么登记已审核且摘要校验通过的资产，要么声明该 profile 不可用",
+        "资产使用前许可证据已批准",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "Apache-2.0",
+      "digest_status": "missing",
+      "license_status": "pending_review_missing_asset",
+      "owner_roles": [
+        "model-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      },
+      "path_status": "missing",
+      "presence_status": "missing",
+      "priority": "P2",
+      "profiles": [
+        "rag"
+      ],
+      "reason_codes": [
+        "asset_missing",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_missing_asset_and_license",
+      "required_license_evidence": [
+        "固定 revision 下的上游模型卡与许可证快照",
+        "明确的商业使用、再分发和衍生模型条款",
+        "所需的署名与 NOTICE 文本",
+        "许可证据快照的 SHA-256 及审查记录"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "public_upstream_model",
+      "asset_id": "rag-bge-reranker-v2-m3",
+      "closure_conditions": [
+        "profile 范围决定已明确记录",
+        "要么登记已审核且摘要校验通过的资产，要么声明该 profile 不可用",
+        "资产使用前许可证据已批准",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "Apache-2.0",
+      "digest_status": "missing",
+      "license_status": "pending_review_missing_asset",
+      "owner_roles": [
+        "model-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "发布声明必须解析到批准的部署模型根，校验批准的摘要，且不依赖仓库级符号链接。",
+        "locator_pattern": "approved-model-store/<repository>/<revision>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "固定 revision，只安装到受管理的部署模型存储中"
+      },
+      "path_status": "missing",
+      "presence_status": "missing",
+      "priority": "P2",
+      "profiles": [
+        "rag"
+      ],
+      "reason_codes": [
+        "asset_missing",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_missing_asset_and_license",
+      "required_license_evidence": [
+        "固定 revision 下的上游模型卡与许可证快照",
+        "明确的商业使用、再分发和衍生模型条款",
+        "所需的署名与 NOTICE 文本",
+        "许可证据快照的 SHA-256 及审查记录"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_adapted_upstream_checkpoint",
+      "asset_id": "matcurvs-axis-yolo",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "选中的 checkpoint 必须只有一个规范路径、一个批准的摘要，以及已审核的上游与衍生再分发依据。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并记录上游来源与适配交接信息"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "上游源码许可证和独立的上游权重许可条款",
+        "允许适配并再分发源 checkpoint 的证明",
+        "项目侧对适配 checkpoint 的发布条款",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_adapted_upstream_checkpoint",
+      "asset_id": "matcurvs-legend-yolo",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "选中的 checkpoint 必须只有一个规范路径、一个批准的摘要，以及已审核的上游与衍生再分发依据。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并记录上游来源与适配交接信息"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "上游源码许可证和独立的上游权重许可条款",
+        "允许适配并再分发源 checkpoint 的证明",
+        "项目侧对适配 checkpoint 的发布条款",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_trained_checkpoint",
+      "asset_id": "project-foreground-hybrid",
+      "closure_conditions": [
+        "首个声明路径存在并指向选中的资产",
+        "Manifest 路径与运行时路径一致",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "Manifest 必须写明运行时实际解析的同一规范路径，发布前校验 checkpoint 摘要和训练数据谱系。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并保留训练运行与数据来源"
+      },
+      "path_status": "fallback_path",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "预训练 backbone 与训练代码的许可证据",
+        "训练数据谱系、数据集许可和合成数据来源",
+        "训练后 checkpoint 的再分发许可",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_trained_checkpoint",
+      "asset_id": "project-instance-router",
+      "closure_conditions": [
+        "首个声明路径存在并指向选中的资产",
+        "Manifest 路径与运行时路径一致",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "Manifest 必须写明运行时实际解析的同一规范路径，发布前校验 checkpoint 摘要和训练数据谱系。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并保留训练运行与数据来源"
+      },
+      "path_status": "fallback_path",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "预训练 backbone 与训练代码的许可证据",
+        "训练数据谱系、数据集许可和合成数据来源",
+        "训练后 checkpoint 的再分发许可",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_trained_json_model",
+      "asset_id": "evidence-fusion-ranker-v3",
+      "closure_conditions": [
+        "路径保持项目相对且文件直接存在",
+        "摘要与批准的发布值一致",
+        "许可与署名证据已批准",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "文件直接存在、固定摘要且训练数据来源获批时，可以保留为项目相对路径。",
+        "locator_pattern": "data/models/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "project_relative_asset",
+        "write_policy": "小型声明式模型文件可以保留为项目相对路径"
+      },
+      "path_status": "project_relative",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_license",
+      "required_license_evidence": [
+        "训练或校准数据来源及再分发条款",
+        "特征生成代码和项目发布条款",
+        "JSON 参数可随源码树发布的依据"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_trained_json_model",
+      "asset_id": "curve-connection-scorer-v1",
+      "closure_conditions": [
+        "路径保持项目相对且文件直接存在",
+        "摘要与批准的发布值一致",
+        "许可与署名证据已批准",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "文件直接存在、固定摘要且训练数据来源获批时，可以保留为项目相对路径。",
+        "locator_pattern": "data/models/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "project_relative_asset",
+        "write_policy": "小型声明式模型文件可以保留为项目相对路径"
+      },
+      "path_status": "project_relative",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_license",
+      "required_license_evidence": [
+        "训练或校准数据来源及再分发条款",
+        "特征生成代码和项目发布条款",
+        "JSON 参数可随源码树发布的依据"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "project_trained_artifact",
+      "asset_id": "band-gap-rf-model",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "data-governance-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "资产必须通过批准的部署模型根解析、匹配批准的摘要，并同时通过数据集和模型再分发审查。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "作为不可变发布资产保存，并保留数据集与模型谱系"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "上游数据集条款和引用义务",
+        "训练代码与模型制品的再分发条款",
+        "将制品绑定到批准快照的数据集/模型谱系"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "model_metadata_artifact",
+      "asset_id": "band-gap-rf-metadata",
+      "closure_conditions": [
+        "解析后的定位器位于批准的部署模型根内",
+        "项目路径组件不再指向未管理位置",
+        "批准摘要与当前内容指纹一致",
+        "保存已批准的许可证据快照并绑定摘要",
+        "明确记录商业使用和再分发决定",
+        "按要求附带署名和 NOTICE 材料",
+        "profile 发布声明必须引用已批准的审查记录"
+      ],
+      "declared_license_spdx": "UNVERIFIED",
+      "digest_status": "verified_against_manifest",
+      "license_status": "pending_review",
+      "owner_roles": [
+        "model-owner",
+        "license-reviewer"
+      ],
+      "path_policy": {
+        "admission_rule": "元数据沿用其描述模型的路径与许可决定，并且不得脱离匹配的模型摘要。",
+        "locator_pattern": "approved-model-store/<asset_id>/<approved_version>/<artifact>",
+        "repository_symlink_allowed": false,
+        "target_path_class": "approved_deployment_model_store",
+        "write_policy": "与对应模型资产共同保存为不可变元数据"
+      },
+      "path_status": "external_symlink",
+      "presence_status": "present",
+      "priority": "P1",
+      "profiles": [
+        "full_demo",
+        "project_models"
+      ],
+      "reason_codes": [
+        "path_contract_not_satisfied",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_path_and_license",
+      "required_license_evidence": [
+        "与对应模型相同的数据来源和再分发证据",
+        "确认元数据不包含受限内容"
+      ],
+      "subject_type": "manifest_asset"
+    },
+    {
+      "asset_class": "not_bundled_asset",
+      "asset_id": "official-matcurvs-foreground",
+      "closure_conditions": [
+        "将官方复现声明移出当前范围，或取得授权制品",
+        "如使用，必须让授权制品匹配声明摘要并记录来源权利",
+        "明确区分当前项目训练 checkpoint 与启发式链路，不能混用官方复现口径"
+      ],
+      "declared_license_spdx": null,
+      "digest_status": "declared_only_asset_absent",
+      "license_status": "pending_source_and_license",
+      "owner_roles": [
+        "release-owner",
+        "license-reviewer"
+      ],
+      "path_policy": null,
+      "path_status": "not_available",
+      "presence_status": "not_bundled",
+      "priority": "scope_conditional",
+      "profiles": [
+        "official_matcurvs_reproduction"
+      ],
+      "reason_codes": [
+        "asset_not_bundled",
+        "official_reproduction_scope_not_authorized"
+      ],
+      "release_eligible": false,
+      "release_status": "component_excluded_from_current_claim",
+      "required_license_evidence": [
+        "权利人许可，或明确声明该资产不在发布范围内",
+        "声明官方复现时必须提供授权制品并匹配摘要",
+        "署名与 NOTICE 要求"
+      ],
+      "subject_type": "not_bundled_component"
+    },
+    {
+      "asset_class": "not_bundled_asset",
+      "asset_id": "official-matcurvs-subfigure",
+      "closure_conditions": [
+        "将官方复现声明移出当前范围，或取得授权制品",
+        "如使用，必须让授权制品匹配声明摘要并记录来源权利",
+        "明确区分当前项目训练 checkpoint 与启发式链路，不能混用官方复现口径"
+      ],
+      "declared_license_spdx": null,
+      "digest_status": "declared_only_asset_absent",
+      "license_status": "pending_source_and_license",
+      "owner_roles": [
+        "release-owner",
+        "license-reviewer"
+      ],
+      "path_policy": null,
+      "path_status": "not_available",
+      "presence_status": "not_bundled",
+      "priority": "scope_conditional",
+      "profiles": [
+        "official_matcurvs_reproduction"
+      ],
+      "reason_codes": [
+        "asset_not_bundled",
+        "official_reproduction_scope_not_authorized"
+      ],
+      "release_eligible": false,
+      "release_status": "component_excluded_from_current_claim",
+      "required_license_evidence": [
+        "权利人许可，或明确声明该资产不在发布范围内",
+        "声明官方复现时必须提供授权制品并匹配摘要",
+        "署名与 NOTICE 要求"
+      ],
+      "subject_type": "not_bundled_component"
+    },
+    {
+      "asset_class": "external_component_cached_model",
+      "asset_id": "paddleocr-pp-lcnet-x1-0-textline-ori",
+      "closure_conditions": [
+        "在已审核清单中登记缓存资产及摘要",
+        "记录固定组件版本的许可与署名要求",
+        "在启动或就绪检查中验证缓存完整性"
+      ],
+      "declared_license_spdx": null,
+      "digest_status": "weight_and_tree_fingerprinted_unregistered",
+      "license_status": "pending_review_unregistered_cache",
+      "owner_roles": [
+        "runtime-owner",
+        "license-reviewer"
+      ],
+      "path_policy": null,
+      "path_status": "unregistered_runtime_cache",
+      "presence_status": "runtime_cache",
+      "priority": "P1",
+      "profiles": [
+        "axis_ocr_runtime"
+      ],
+      "reason_codes": [
+        "runtime_cache_not_registered_in_model_manifest",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_unregistered_cache_and_license",
+      "required_license_evidence": [
+        "固定组件版本下的组件与模型权重许可证据",
+        "在已审核的模型/缓存清单中登记",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "runtime_cache_asset"
+    },
+    {
+      "asset_class": "external_component_cached_model",
+      "asset_id": "paddleocr-pp-ocrv5-server-det",
+      "closure_conditions": [
+        "在已审核清单中登记缓存资产及摘要",
+        "记录固定组件版本的许可与署名要求",
+        "在启动或就绪检查中验证缓存完整性"
+      ],
+      "declared_license_spdx": null,
+      "digest_status": "weight_and_tree_fingerprinted_unregistered",
+      "license_status": "pending_review_unregistered_cache",
+      "owner_roles": [
+        "runtime-owner",
+        "license-reviewer"
+      ],
+      "path_policy": null,
+      "path_status": "unregistered_runtime_cache",
+      "presence_status": "runtime_cache",
+      "priority": "P1",
+      "profiles": [
+        "axis_ocr_runtime"
+      ],
+      "reason_codes": [
+        "runtime_cache_not_registered_in_model_manifest",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_unregistered_cache_and_license",
+      "required_license_evidence": [
+        "固定组件版本下的组件与模型权重许可证据",
+        "在已审核的模型/缓存清单中登记",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "runtime_cache_asset"
+    },
+    {
+      "asset_class": "external_component_cached_model",
+      "asset_id": "paddleocr-pp-ocrv5-server-rec",
+      "closure_conditions": [
+        "在已审核清单中登记缓存资产及摘要",
+        "记录固定组件版本的许可与署名要求",
+        "在启动或就绪检查中验证缓存完整性"
+      ],
+      "declared_license_spdx": null,
+      "digest_status": "weight_and_tree_fingerprinted_unregistered",
+      "license_status": "pending_review_unregistered_cache",
+      "owner_roles": [
+        "runtime-owner",
+        "license-reviewer"
+      ],
+      "path_policy": null,
+      "path_status": "unregistered_runtime_cache",
+      "presence_status": "runtime_cache",
+      "priority": "P1",
+      "profiles": [
+        "axis_ocr_runtime"
+      ],
+      "reason_codes": [
+        "runtime_cache_not_registered_in_model_manifest",
+        "license_evidence_not_approved"
+      ],
+      "release_eligible": false,
+      "release_status": "blocked_unregistered_cache_and_license",
+      "required_license_evidence": [
+        "固定组件版本下的组件与模型权重许可证据",
+        "在已审核的模型/缓存清单中登记",
+        "所需的署名与 NOTICE 文本"
+      ],
+      "subject_type": "runtime_cache_asset"
+    }
+  ],
+  "summary": {
+    "blocked_profile_count": 5,
+    "external_symlink_asset_count": 7,
+    "fallback_path_asset_count": 2,
+    "license_verified_count": 0,
+    "manifest_asset_count": 13,
+    "missing_asset_count": 2,
+    "not_bundled_asset_count": 2,
+    "release_eligible_subject_count": 0,
+    "release_ready": false,
+    "runtime_cache_asset_count": 3,
+    "subject_count": 18
+  }
+}

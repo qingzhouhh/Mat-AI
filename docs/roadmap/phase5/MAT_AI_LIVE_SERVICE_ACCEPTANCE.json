@@ -1,0 +1,636 @@
+{
+  "api": {
+    "api_health_and_ready_verified": true,
+    "diagnostics": {
+      "checks_passed": 18,
+      "checks_total": 18,
+      "core_ready": true,
+      "ok": true,
+      "ready": true,
+      "reported_gpu_integrity": "passed",
+      "status_code": 200
+    },
+    "final_ready": {
+      "capabilities": {
+        "chat": "ok",
+        "mcp": "ok",
+        "ocr": "ok",
+        "plottracer": "ok",
+        "vision": "ok"
+      },
+      "core_ready": true,
+      "fresh_gpu_probe_executed": false,
+      "ready": true,
+      "reported_gpu_integrity": "passed",
+      "status_code": 200
+    },
+    "health": {
+      "ok": true,
+      "status": "ok",
+      "status_code": 200
+    },
+    "mcp_registry": {
+      "matches_7_servers_44_tools": true,
+      "ok": true,
+      "server_count": 7,
+      "status_code": 200,
+      "tool_count": 44
+    },
+    "ready": {
+      "capabilities": {
+        "chat": "ok",
+        "mcp": "ok",
+        "ocr": "ok",
+        "plottracer": "ok",
+        "vision": "ok"
+      },
+      "core_ready": true,
+      "fresh_gpu_probe_executed": false,
+      "ok": true,
+      "ready": true,
+      "reported_gpu_integrity": "passed",
+      "status_code": 200
+    },
+    "studio": {
+      "ok": true,
+      "status_code": 200
+    },
+    "version": {
+      "agent_api": "0.1.0",
+      "ok": true,
+      "status_code": 200
+    },
+    "workbench_assets": {
+      "css": {
+        "duration_ms": 2.4,
+        "ok": true,
+        "path": "/assets/mat-ai-workbench.css",
+        "reachable": true,
+        "status_code": 200
+      },
+      "javascript": {
+        "duration_ms": 2.6,
+        "ok": true,
+        "path": "/assets/mat-ai-workbench.js",
+        "reachable": true,
+        "status_code": 200
+      }
+    }
+  },
+  "blocking_reasons": [
+    "worker_execution_not_verified_without_authorized_local_test_job",
+    "workbench_browser_e2e_unavailable_no_browser_runtime",
+    "isolated_deployment_not_authorized_or_executed",
+    "real_rollback_not_authorized_or_executed"
+  ],
+  "boundaries": {
+    "business_data_or_database_modified": false,
+    "dependencies_installed_or_modified": false,
+    "formal_release_manifest_created": false,
+    "git_write_operation_performed": false,
+    "holdout_accessed_or_modified": false,
+    "job_created": false,
+    "model_or_data_downloaded": false,
+    "production_configuration_modified": false,
+    "services_started_stopped_or_restarted_by_acceptance": false
+  },
+  "decisions": {
+    "api_live_verified": true,
+    "isolated_deployment_verified": false,
+    "live_verified": false,
+    "mcp_protocol_live_verified": true,
+    "mcp_read_only_call_contract_verified": true,
+    "phase5_full_complete": false,
+    "production_promotion_allowed": false,
+    "release_manifest_created": false,
+    "release_ready": false,
+    "rollback_verified": false,
+    "workbench_browser_e2e_verified": false,
+    "workbench_live_api_verified": true,
+    "worker_execution_live_verified": false,
+    "worker_runtime_verified": true
+  },
+  "exit_recommendation": "Keep live_verified=false until resident Worker execution and Workbench browser E2E evidence are separately authorized and completed; the full seven-server MCP read-only call contract is verified independently.",
+  "generated_at": "2026-12-30T09:04:58Z",
+  "llama_server": {
+    "ok": true,
+    "status": "{\"status\":\"ok\"}",
+    "status_code": 200
+  },
+  "mcp": {
+    "eln_sqlite_read_only_evidence": {
+      "after": {
+        "database": {
+          "exists": true,
+          "sha256": "e6a9c6b1af91efc573714073538c6b9011344c533abe14162e3723e79b978f54",
+          "size": 69632
+        },
+        "shm": {
+          "exists": false
+        },
+        "wal": {
+          "exists": false
+        }
+      },
+      "before": {
+        "database": {
+          "exists": true,
+          "sha256": "e6a9c6b1af91efc573714073538c6b9011344c533abe14162e3723e79b978f54",
+          "size": 69632
+        },
+        "shm": {
+          "exists": false
+        },
+        "wal": {
+          "exists": false
+        }
+      },
+      "database": "data/eln/materials_agent.db",
+      "sidecar_files_absent": true,
+      "unchanged": true
+    },
+    "initialized_server_count": 7,
+    "list_tools_server_count": 7,
+    "mcp_full_read_only_tool_live_verified": true,
+    "mcp_protocol_live_verified": true,
+    "read_only_call_count": 7,
+    "read_only_call_verified_count": 7,
+    "server_count": 7,
+    "servers": [
+      {
+        "duration_ms": 268.2,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "outcome_class": "success",
+        "port": 8103,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "materials-calc",
+        "result_status": "ok",
+        "server": "materials-calc",
+        "tool": "validate_units",
+        "tool_count": 13,
+        "tool_is_error": false,
+        "tool_names": [
+          "analyze_structure",
+          "validate_units",
+          "validate_charge",
+          "validate_recipe_record",
+          "build_crystal",
+          "predict_xrd_peaks",
+          "match_xrd_phases",
+          "analyze_image",
+          "detect_image_type",
+          "analyze_xrd_image",
+          "dft_interface",
+          "md_interface",
+          "analyze_curve_file"
+        ],
+        "valid": true
+      },
+      {
+        "duration_ms": 31.4,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "outcome_class": "success",
+        "port": 8104,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "materials-document",
+        "result_count": 2,
+        "result_status": "ok",
+        "server": "document",
+        "tool": "search_pdf_document",
+        "tool_count": 10,
+        "tool_is_error": false,
+        "tool_names": [
+          "extract_pdf_document",
+          "extract_pdf_recipe",
+          "extract_pdf_document_mineru",
+          "extract_pdf_document_docling",
+          "search_pdf_document",
+          "find_pdf_figures",
+          "extract_pdf_figure_curves",
+          "process_pdf_chart_workflow",
+          "process_pdf_document_figures",
+          "process_paper"
+        ]
+      },
+      {
+        "confidence": 0.1,
+        "curve_count": 1,
+        "duration_ms": 283.7,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "outcome_class": "degraded",
+        "port": 8105,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "matcurvs",
+        "result_status": "degraded",
+        "server": "matcurvs",
+        "tool": "count_chart_curves_cv",
+        "tool_count": 6,
+        "tool_is_error": false,
+        "tool_names": [
+          "extract_curves",
+          "extract_curves_precision",
+          "count_chart_curves",
+          "count_chart_curves_consensus",
+          "count_chart_curves_cv",
+          "classify_chart_panel"
+        ]
+      },
+      {
+        "duration_ms": 53.1,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "outcome_class": "success",
+        "port": 8106,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "materials-literature",
+        "result_count": 3,
+        "result_status": "ok",
+        "server": "literature",
+        "tool": "search_literature_tool",
+        "tool_count": 2,
+        "tool_is_error": false,
+        "tool_names": [
+          "search_literature_tool",
+          "search_online_literature"
+        ]
+      },
+      {
+        "duration_ms": 76.7,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "model_call_permitted": true,
+        "outcome_class": "success",
+        "port": 8107,
+        "prediction_executed": false,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "materials-property",
+        "result_status": "ok",
+        "server": "property",
+        "tool": "predict_property_tool",
+        "tool_count": 6,
+        "tool_is_error": false,
+        "tool_names": [
+          "predict_property_tool",
+          "discover_materials",
+          "compare_materials",
+          "query_materials_data",
+          "query_jarvis_material",
+          "query_starrydata2_curves"
+        ]
+      },
+      {
+        "duration_ms": 40.4,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "outcome_class": "success",
+        "port": 8108,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "materials-structure",
+        "result_status": "ok",
+        "server": "structure",
+        "tool": "parse_composition_tool",
+        "tool_count": 3,
+        "tool_is_error": false,
+        "tool_names": [
+          "parse_composition_tool",
+          "resolve_material_tool",
+          "check_composition_feasibility"
+        ]
+      },
+      {
+        "duration_ms": 43.5,
+        "initialize_ok": true,
+        "list_tools_ok": true,
+        "outcome_class": "success",
+        "port": 8109,
+        "protocol_version": "2025-11-25",
+        "read_only_call_executed": true,
+        "read_only_call_verified": true,
+        "registry_name": "materials-eln",
+        "result_status": "ok",
+        "server": "eln",
+        "tool": "search_experiments",
+        "tool_count": 4,
+        "tool_is_error": false,
+        "tool_names": [
+          "record_experiment",
+          "get_experiment",
+          "search_experiments",
+          "record_approval"
+        ]
+      }
+    ],
+    "tool_count": 44,
+    "tool_count_baseline_matches_7_servers_44_tools": true
+  },
+  "observations": [
+    "Service health was verified before and after the read-only probes.",
+    "GPU integrity is the status reported by the running API readiness endpoint; no new GPU stress test was executed.",
+    "Workbench trace items marked availability=not_found remain visible as missing-reference evidence and are not converted into successful trace reads.",
+    "The frozen MAT_AI_LIVE_SERVICE_PROBE.json and the Phase 5 offline preflight files were not overwritten."
+  ],
+  "processes": {
+    "all_alive_and_command_matched": true,
+    "deployment_mode": "local",
+    "expected_local_services": [
+      "agent-api",
+      "agent-worker-cpu",
+      "agent-worker-gpu",
+      "agent-worker-model",
+      "agent-worker-vision",
+      "llama-server",
+      "mcp-document",
+      "mcp-eln",
+      "mcp-literature",
+      "mcp-matcurvs",
+      "mcp-materials-calc",
+      "mcp-property",
+      "mcp-structure",
+      "ocr-paddle",
+      "plottracer"
+    ],
+    "services": {
+      "agent-api": {
+        "alive": true,
+        "command_matches": true,
+        "name": "agent-api",
+        "pid": 842937,
+        "pid_file_present": true
+      },
+      "agent-worker-cpu": {
+        "alive": true,
+        "command_matches": true,
+        "name": "agent-worker-cpu",
+        "pid": 842951,
+        "pid_file_present": true
+      },
+      "agent-worker-gpu": {
+        "alive": true,
+        "command_matches": true,
+        "name": "agent-worker-gpu",
+        "pid": 843072,
+        "pid_file_present": true
+      },
+      "agent-worker-model": {
+        "alive": true,
+        "command_matches": true,
+        "name": "agent-worker-model",
+        "pid": 842986,
+        "pid_file_present": true
+      },
+      "agent-worker-vision": {
+        "alive": true,
+        "command_matches": true,
+        "name": "agent-worker-vision",
+        "pid": 843027,
+        "pid_file_present": true
+      },
+      "llama-server": {
+        "alive": true,
+        "command_matches": true,
+        "name": "llama-server",
+        "pid": 842706,
+        "pid_file_present": true
+      },
+      "mcp-document": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-document",
+        "pid": 845065,
+        "pid_file_present": true
+      },
+      "mcp-eln": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-eln",
+        "pid": 845096,
+        "pid_file_present": true
+      },
+      "mcp-literature": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-literature",
+        "pid": 844758,
+        "pid_file_present": true
+      },
+      "mcp-matcurvs": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-matcurvs",
+        "pid": 844969,
+        "pid_file_present": true
+      },
+      "mcp-materials-calc": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-materials-calc",
+        "pid": 844936,
+        "pid_file_present": true
+      },
+      "mcp-property": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-property",
+        "pid": 844866,
+        "pid_file_present": true
+      },
+      "mcp-structure": {
+        "alive": true,
+        "command_matches": true,
+        "name": "mcp-structure",
+        "pid": 844899,
+        "pid_file_present": true
+      },
+      "ocr-paddle": {
+        "alive": true,
+        "command_matches": true,
+        "name": "ocr-paddle",
+        "pid": 843102,
+        "pid_file_present": true
+      },
+      "plottracer": {
+        "alive": true,
+        "command_matches": true,
+        "name": "plottracer",
+        "pid": 844751,
+        "pid_file_present": true
+      }
+    }
+  },
+  "schema_version": "mat-ai/roadmap-phase5-live-service-acceptance/v1",
+  "scope": "strict_read_only_phase5_live_service_acceptance",
+  "source_refs": [
+    {
+      "exists": true,
+      "path": "agent/api.py",
+      "sha256": "8241bad0e0efae7fb657d38c01722ea77eaba831c96ade3f98cae36e810e5c12"
+    },
+    {
+      "exists": true,
+      "path": "agent/workbench.py",
+      "sha256": "9a2f0ece2bcc5489b5686c24f5d2125c68ef1d2825ff95af01f766b528ded2f5"
+    },
+    {
+      "exists": true,
+      "path": "deploy/mcp_registry.json",
+      "sha256": "f04009ae710d63a330575068928f919977afd2b691f0cccdf359699abead371d"
+    },
+    {
+      "exists": true,
+      "path": "config.json",
+      "sha256": "a05df3b07d987d34e1b80bc7213306b854acaaa6a36c96e9b2e5bc577e718dd4"
+    },
+    {
+      "exists": true,
+      "path": "scripts/local_stack.sh",
+      "sha256": "07db20da9402ca1474df5441e008d36186f0f346707cf7e527bc4b9fc5fb7973"
+    },
+    {
+      "exists": true,
+      "path": "mcp_servers/eln.py",
+      "sha256": "5cfede2dcab2797552bb2b3d551c1bb33d3effb6719b1ef60b69e5c75940e997"
+    },
+    {
+      "exists": true,
+      "path": "matcurvs_patch/runtime/phase5_release_preflight.py",
+      "sha256": "149177f2a293eece435207453625fd9172438b2e0bc052ce62ab15986393a150"
+    },
+    {
+      "exists": true,
+      "path": "scripts/run_roadmap_phase5_live_acceptance.py",
+      "sha256": "3ed850d89f33324bb4968b20401f3225f7386d7975bb06d4b797e95c0a8b8373"
+    }
+  ],
+  "status": "partial_read_only_live_checks_passed",
+  "unix_socket_services": {
+    "ocr-paddle": {
+      "file_exists": true,
+      "ok": true,
+      "pid": 843102,
+      "reachable": true,
+      "ready": true,
+      "reported_service": "ocr-paddle",
+      "service": "ocr-paddle",
+      "socket": "data/runtime/ocr-paddle.sock"
+    },
+    "plottracer": {
+      "file_exists": true,
+      "ok": true,
+      "pid": 844751,
+      "reachable": true,
+      "ready": true,
+      "reported_service": "plottracer",
+      "service": "plottracer",
+      "socket": "data/runtime/plottracer.sock"
+    }
+  },
+  "workbench": {
+    "artifact_job_filter_returned": 0,
+    "artifact_job_filter_status": 200,
+    "browser_e2e_verified": false,
+    "browser_runtime": {
+      "automation_modules_present": {
+        "playwright": false,
+        "pyppeteer": false,
+        "selenium": false
+      },
+      "available": false,
+      "browser_binaries_present": {
+        "chromium": false,
+        "chromium-browser": false,
+        "firefox": false,
+        "google-chrome": false
+      },
+      "browser_e2e_verified": false
+    },
+    "cross_user_workbench_hidden": true,
+    "existing_job_available": true,
+    "jobs_list_status": 200,
+    "live_api_verified": true,
+    "missing_job_returns_404": true,
+    "owner_workbench_http_ok": true,
+    "sections": {
+      "artifacts": {
+        "returned": 0,
+        "status": "ok",
+        "total": 0,
+        "truncated": false,
+        "warning_count": 0
+      },
+      "events": {
+        "returned": 3,
+        "status": "ok",
+        "total": 3,
+        "truncated": false,
+        "warning_count": 0
+      },
+      "reviews": {
+        "returned": 1,
+        "status": "ok",
+        "total": 1,
+        "truncated": false,
+        "warning_count": 0
+      },
+      "traces": {
+        "returned": 0,
+        "status": "ok",
+        "total": 0,
+        "truncated": false,
+        "warning_count": 0
+      }
+    },
+    "selected_existing_job_id": "job_5f8d605fbf3543d8b3ec",
+    "trace_detail_checked": 0,
+    "trace_reference_statuses": {}
+  },
+  "worker": {
+    "queue_snapshot": {
+      "active_count": 0,
+      "database": "data/jobs/agent_jobs.db",
+      "queued_count": 0,
+      "read_only_connection": true,
+      "running_count": 0,
+      "status_counts": {
+        "cancelled": 69,
+        "failed": 557,
+        "succeeded": 1487
+      }
+    },
+    "resource_classes": {
+      "cpu": {
+        "binding_log_verified": true,
+        "process_alive": true
+      },
+      "gpu": {
+        "binding_log_verified": true,
+        "process_alive": true
+      },
+      "model": {
+        "binding_log_verified": true,
+        "process_alive": true
+      },
+      "vision": {
+        "binding_log_verified": true,
+        "process_alive": true
+      }
+    },
+    "worker_execution_limitation": "No diagnostic Job was submitted because the read-only acceptance boundary prohibits mutating the local Job database.",
+    "worker_execution_live_verified": false,
+    "worker_runtime_verified": true
+  }
+}

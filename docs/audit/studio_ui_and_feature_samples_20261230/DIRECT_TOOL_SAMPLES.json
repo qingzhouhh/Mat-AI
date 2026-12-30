@@ -1,0 +1,1571 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T08:34:54.549774+00:00",
+  "user_id": "studio-verification-dfbc97fa74",
+  "session_id": "studio-samples-896f0162",
+  "base_url": "http://127.0.0.1:8090",
+  "cases": [
+    {
+      "case_id": "unit_validation",
+      "ui_feature": "工具实验室/单位校验",
+      "domain": "数值与单位",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "validate_units",
+      "input": {
+        "value": 350,
+        "unit": "mAh/g",
+        "expected_dimension": "mAh/g"
+      },
+      "job_id": "job_3ef8e9e6302843568c5d",
+      "job_status": "succeeded",
+      "duration_ms": 837.5,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "valid": true,
+        "input_dimension": "[current] * [time] / [mass]",
+        "expected_dimension": "[current] * [time] / [mass]",
+        "si_value": 1260000.0,
+        "si_unit": "ampere * second / kilogram",
+        "converted_value": null,
+        "converted_unit": null
+      },
+      "boundary": "验证量纲一致性，不构成实验验证。"
+    },
+    {
+      "case_id": "formula_parse",
+      "ui_feature": "化学式解析",
+      "domain": "化学式分析",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "parse_composition",
+      "input": {
+        "formula": "Fe2O3"
+      },
+      "job_id": "job_0a6c9144fda84f7f80f9",
+      "job_status": "succeeded",
+      "duration_ms": 827.0,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "formula": "Fe2O3",
+        "elements": [
+          "Fe",
+          "O"
+        ],
+        "atom_counts": {
+          "Fe": 2,
+          "O": 3
+        },
+        "atom_fractions": {
+          "Fe": 0.4,
+          "O": 0.6
+        },
+        "mass_fractions": {
+          "Fe": 0.6994,
+          "O": 0.3006
+        },
+        "molar_mass_g_mol": 159.687
+      },
+      "boundary": "成分解析不是结构鉴定。"
+    },
+    {
+      "case_id": "formula_feasibility",
+      "ui_feature": "化学计量可行性",
+      "domain": "化学式分析",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "check_composition_feasibility",
+      "input": {
+        "formula": "LiCoO2",
+        "oxidation_states_set": "icsd24",
+        "max_solutions": 8
+      },
+      "job_id": "job_47eb65e17c0347fba126",
+      "job_status": "succeeded",
+      "duration_ms": 831.8,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "formula": "LiCoO2",
+        "pymatgen_formula": "Li1 Co1 O2",
+        "reduced_formula": "LiCoO2",
+        "elements": {
+          "Li": {
+            "amount": 1.0,
+            "metal": true
+          },
+          "Co": {
+            "amount": 1.0,
+            "metal": true
+          },
+          "O": {
+            "amount": 2.0,
+            "metal": false
+          }
+        },
+        "integer_ratio": {
+          "Li": 1,
+          "Co": 1,
+          "O": 2
+        },
+        "oxidation_states_set": "icsd24",
+        "oxidation_states_set_quality": "broad_screened",
+        "conservative_oxidation_states_set": "pymatgen_sp",
+        "feasible": true,
+        "screen_result": "pass",
+        "candidate_oxidation_states": [
+          {
+            "oxidation_states": {
+              "Li": 1,
+              "Co": 3,
+              "O": -2
+            },
+            "oxidation_states_source": "pymatgen_sp",
+            "charge_neutral": true,
+            "pauling_electronegativity_test": true
+          },
+          {
+            "oxidation_states": {
+              "Li": 1,
+              "Co": 1,
+              "O": -1
+            },
+            "oxidation_states_source": "icsd24",
+            "charge_neutral": true,
+            "pauling_electronegativity_test": true
+          }
+        ],
+        "returned_candidate_count": 2,
+        "solution_counts": {
+          "primary": 2,
+          "conservative_pymatgen_sp": 1,
+          "broad_icsd24": 2
+        },
+        "candidate_counts": {
+          "conservative_pymatgen_sp": 1,
+          "primary_extra": 1,
+          "broad_icsd24_fallback": 0,
+          "total": 2
+        },
+        "review_reasons": []
+      },
+      "boundary": "SMACT 仅作化学合理性筛选，不代表热力学稳定或可合成。"
+    },
+    {
+      "case_id": "crystal_build",
+      "ui_feature": "晶体构建",
+      "domain": "晶体结构",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "build_crystal",
+      "input": {
+        "structure": "fcc",
+        "element": "Cu",
+        "a": 3.61
+      },
+      "job_id": "job_4b12fe2c0fc04342a25b",
+      "job_status": "succeeded",
+      "duration_ms": 843.7,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "n_atoms": 1,
+        "cell_lengths_A": [
+          2.553,
+          2.553,
+          2.553
+        ],
+        "chemical_symbols": [
+          "Cu"
+        ],
+        "volume_A3": 11.76
+      },
+      "boundary": "理想晶体契约样例，不作为实验样品数据。"
+    },
+    {
+      "case_id": "structure_analyze",
+      "ui_feature": "结构属性分析",
+      "domain": "晶体结构",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "analyze_structure",
+      "input": {
+        "formula": "SiO2"
+      },
+      "job_id": "job_638d63ce0405492dadca",
+      "job_status": "succeeded",
+      "duration_ms": 825.4,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "formula": "Si1 O2",
+        "molar_mass_g_mol": 60.084,
+        "elements": [
+          "Si",
+          "O"
+        ],
+        "atomic_fractions": {
+          "Si": 0.3333,
+          "O": 0.6667
+        },
+        "mass_fractions": {
+          "Si": 0.4674,
+          "O": 0.5326
+        }
+      },
+      "boundary": "用于验证结构契约与周期边界输入。"
+    },
+    {
+      "case_id": "xrd_predict",
+      "ui_feature": "XRD 模拟",
+      "domain": "XRD 分析",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "predict_xrd_peaks",
+      "input": {
+        "formula": "SiO2",
+        "phase": "alpha-quartz",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "job_id": "job_f72f3ac615e149608417",
+      "job_status": "succeeded",
+      "duration_ms": 1638.8,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "canonical_formula": "SiO2",
+        "phase": "alpha-quartz",
+        "structure_parameters": {
+          "atom_count": 9,
+          "space_group": "P3_221",
+          "space_group_number": 154,
+          "lattice": {
+            "a": 4.9134,
+            "b": 4.9134,
+            "c": 5.4052,
+            "alpha": 90.0,
+            "beta": 90.0,
+            "gamma": 120.0
+          },
+          "volume_A3": 113.0073,
+          "density_g_cm3": 2.6487
+        },
+        "provenance": {
+          "source": "local-reviewed",
+          "source_id": "mat-ai-local:SiO2:alpha-quartz",
+          "structure_type": "reference_crystal",
+          "conditions": "ambient crystalline alpha-quartz reference",
+          "cif_file": "cif/sio2_alpha_quartz.cif",
+          "sha256": "f6085615d942a4490d8cac39baff712880ef24c954f2ffc6ed5f7b64498f7a94",
+          "cif_root": "structures",
+          "license": null,
+          "source_url": null
+        },
+        "wavelength": "Cu Kα (1.5406 Å)",
+        "range_2theta_degree": [
+          10.0,
+          60.0
+        ],
+        "peaks": [
+          {
+            "two_theta": 20.88,
+            "d_spacing_angstrom": 4.2551,
+            "intensity": 25.3,
+            "hkl": [
+              1,
+              0,
+              -1,
+              0
+            ],
+            "multiplicity": 6
+          },
+          {
+            "two_theta": 26.66,
+            "d_spacing_angstrom": 3.3434,
+            "intensity": 100.0,
+            "hkl": [
+              1,
+              0,
+              -1,
+              1
+            ],
+            "multiplicity": 12
+          },
+          {
+            "two_theta": 36.58,
+            "d_spacing_angstrom": 2.4567,
+            "intensity": 9.6,
+            "hkl": [
+              2,
+              -1,
+              -1,
+              0
+            ],
+            "multiplicity": 6
+          },
+          {
+            "two_theta": 39.5,
+            "d_spacing_angstrom": 2.2813,
+            "intensity": 37.1,
+            "hkl": [
+              1,
+              0,
+              -1,
+              2
+            ],
+            "multiplicity": 12
+          },
+          {
+            "_truncated_count": 8
+          }
+        ],
+        "n_peaks": 12,
+        "method": "ideal kinematic powder diffraction from explicit crystal structure"
+      },
+      "boundary": "理想 Cu Kα 运动学粉末谱，不是实验精修。"
+    },
+    {
+      "case_id": "xrd_phase_match",
+      "ui_feature": "XRD 候选物相匹配",
+      "domain": "XRD 分析",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "match_xrd_phases",
+      "input": {
+        "observed_peaks": [
+          31.7,
+          45.45,
+          56.47,
+          66.24,
+          {
+            "_truncated_count": 1
+          }
+        ],
+        "candidate_formula": "NaCl",
+        "peak_tolerance_deg": 0.35,
+        "top_k": 5
+      },
+      "job_id": "job_fed8c685c41144649122",
+      "job_status": "succeeded",
+      "duration_ms": 824.2,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": true,
+      "error_code": null,
+      "result_summary": {
+        "schema_version": "materials-agent/xrd-phase-match/v1",
+        "task": "xrd_phase_candidate_screening",
+        "task_definition": "以真实标定的 2θ 峰位（可选相对强度、候选化学式和波长）为输入，比较本地已验证 CIF 的理想粉末参考谱，输出排序后的候选物相及其峰匹配证据。",
+        "status": "ok",
+        "identification_status": "candidate_requires_confirmation",
+        "final_identification": false,
+        "output_semantics": {
+          "result_type": "ranked_candidate_phases",
+          "final_phase_identification": false,
+          "candidate_requires_confirmation": true,
+          "reason": "当前只依据本地 CIF 的理想粉末峰位进行候选排序；不是完整实验物相鉴定或定量相分析。"
+        },
+        "observed_peaks": [
+          {
+            "two_theta_deg": 31.7,
+            "relative_intensity": null
+          },
+          {
+            "two_theta_deg": 45.45,
+            "relative_intensity": null
+          },
+          {
+            "two_theta_deg": 56.47,
+            "relative_intensity": null
+          },
+          {
+            "two_theta_deg": 66.24,
+            "relative_intensity": null
+          },
+          {
+            "_truncated_count": 1
+          }
+        ],
+        "candidate_formula_filter": "NaCl",
+        "peak_tolerance_deg": 0.35,
+        "wavelength": "Cu Kα (1.5406 Å)",
+        "library_scope": {
+          "catalog_id": "mat-ai-local-phases-v1",
+          "available_phase_count": 1,
+          "coverage_status": "small_local_subset",
+          "note": "仅比较本地已验证 CIF；未收录相不会被自动发现，也不默认查询 Materials Project。"
+        },
+        "candidates": [
+          {
+            "phase_id": "nacl-rock-salt",
+            "formula": "NaCl",
+            "phase": "rock-salt",
+            "space_group": "Fm-3m (225)",
+            "reference_peak_count": 8,
+            "provenance": {
+              "source": "local-reviewed",
+              "source_id": "mat-ai-local:NaCl:rock-salt",
+              "structure_type": "reference_crystal",
+              "conditions": "ambient pressure/temperature reference",
+              "cif_file": "cif/nacl_rock_salt.cif",
+              "sha256": "5474bf233a84cda3c1941b74ab0cebb597ad2adec59c3dcbc4e3f4cc2cc27335",
+              "cif_root": "structures",
+              "license": null,
+              "source_url": null
+            },
+            "score": 0.930608,
+            "observed_coverage": 1.0,
+            "strong_reference_coverage": 0.833333,
+            "matched_observed_count": 5,
+            "matched_strong_reference_count": 5,
+            "strong_reference_count": 6,
+            "mean_abs_position_error_deg": 0.041019,
+            "matched_pairs": [
+              {
+                "observed_two_theta_deg": 31.7,
+                "reference_two_theta_deg": 31.729347,
+                "abs_error_deg": 0.029347,
+                "reference_intensity": 100.0,
+                "hkl": [
+                  "<depth-limit>",
+                  "<depth-limit>",
+                  "<depth-limit>"
+                ]
+              },
+              {
+                "observed_two_theta_deg": 45.45,
+                "reference_two_theta_deg": 45.485986,
+                "abs_error_deg": 0.035986,
+                "reference_intensity": 65.628,
+                "hkl": [
+                  "<depth-limit>",
+                  "<depth-limit>",
+                  "<depth-limit>"
+                ]
+              },
+              {
+                "observed_two_theta_deg": 56.47,
+                "reference_two_theta_deg": 56.521396,
+                "abs_error_deg": 0.051396,
+                "reference_intensity": 21.224,
+                "hkl": [
+                  "<depth-limit>",
+                  "<depth-limit>",
+                  "<depth-limit>"
+                ]
+              },
+              {
+                "observed_two_theta_deg": 66.24,
+                "reference_two_theta_deg": 66.286257,
+                "abs_error_deg": 0.046257,
+                "reference_intensity": 9.318,
+                "hkl": [
+                  "<depth-limit>",
+                  "<depth-limit>",
+                  "<depth-limit>"
+                ]
+              },
+              {
+                "_truncated_count": 1
+              }
+            ],
+            "unmatched_strong_reference": [
+              {
+                "two_theta_deg": 84.073586,
+                "intensity": 18.233,
+                "hkl": [
+                  "<depth-limit>",
+                  "<depth-limit>",
+                  "<depth-limit>"
+                ]
+              }
+            ],
+            "rank": 1,
+            "candidate_label": "候选物相（需人工确认）"
+          }
+        ],
+        "top_candidate": {
+          "phase_id": "nacl-rock-salt",
+          "formula": "NaCl",
+          "phase": "rock-salt",
+          "space_group": "Fm-3m (225)",
+          "reference_peak_count": 8,
+          "provenance": {
+            "source": "local-reviewed",
+            "source_id": "mat-ai-local:NaCl:rock-salt",
+            "structure_type": "reference_crystal",
+            "conditions": "ambient pressure/temperature reference",
+            "cif_file": "cif/nacl_rock_salt.cif",
+            "sha256": "5474bf233a84cda3c1941b74ab0cebb597ad2adec59c3dcbc4e3f4cc2cc27335",
+            "cif_root": "structures",
+            "license": null,
+            "source_url": null
+          },
+          "score": 0.930608,
+          "observed_coverage": 1.0,
+          "strong_reference_coverage": 0.833333,
+          "matched_observed_count": 5,
+          "matched_strong_reference_count": 5,
+          "strong_reference_count": 6,
+          "mean_abs_position_error_deg": 0.041019,
+          "matched_pairs": [
+            {
+              "observed_two_theta_deg": 31.7,
+              "reference_two_theta_deg": 31.729347,
+              "abs_error_deg": 0.029347,
+              "reference_intensity": 100.0,
+              "hkl": [
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "observed_two_theta_deg": 45.45,
+              "reference_two_theta_deg": 45.485986,
+              "abs_error_deg": 0.035986,
+              "reference_intensity": 65.628,
+              "hkl": [
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "observed_two_theta_deg": 56.47,
+              "reference_two_theta_deg": 56.521396,
+              "abs_error_deg": 0.051396,
+              "reference_intensity": 21.224,
+              "hkl": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "observed_two_theta_deg": 66.24,
+              "reference_two_theta_deg": 66.286257,
+              "abs_error_deg": 0.046257,
+              "reference_intensity": 9.318,
+              "hkl": [
+                4,
+                0,
+                0
+              ]
+            },
+            {
+              "_truncated_count": 1
+            }
+          ],
+          "unmatched_strong_reference": [
+            {
+              "two_theta_deg": 84.073586,
+              "intensity": 18.233,
+              "hkl": [
+                4,
+                2,
+                2
+              ]
+            }
+          ],
+          "rank": 1,
+          "candidate_label": "候选物相（需人工确认）"
+        },
+        "top_score_margin": null,
+        "ambiguity_reason": null,
+        "evaluation_errors": [],
+        "refusals": [
+          {
+            "code": "xrd_phase_identification_not_unique",
+            "message": "匹配分数只表示与本地理想粉末峰位的一致性，不能代替实验物相鉴定。",
+            "blocking": false
+          }
+        ],
+        "limitations": [
+          "参考谱由理想晶体学 CIF 计算，未包含晶粒尺寸、应变、择优取向、仪器展宽和固溶体。",
+          "本地库规模和收录范围有限；零候选不等于样品无晶体相。",
+          "若需使用 Materials Project，必须由用户显式指定数据源与 material_id。"
+        ],
+        "confirmation_requirements": [
+          "使用完整的实验峰表和参考卡片复核 top candidates，而不仅检查最强峰。",
+          "确认 X 射线波长、零漂、择优取向、仪器展宽、背景和可能的杂相。",
+          "定量相含量、晶胞和微应变需原始全谱及 Rietveld/Le Bail/Williamson-Hall 流程。"
+        ],
+        "review_required": true
+      },
+      "boundary": "候选排序不是最终物相鉴定。"
+    },
+    {
+      "case_id": "mp_discovery",
+      "ui_feature": "MP 材料库/筛选发现",
+      "domain": "材料查询",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "discover_materials",
+      "input": {
+        "elements": [
+          "Li",
+          "Fe",
+          "O"
+        ],
+        "band_gap_min": 1,
+        "band_gap_max": 2.5,
+        "energy_above_hull_max": 0.05,
+        "limit": 5
+      },
+      "job_id": "job_a780867c258249e19d7c",
+      "job_status": "succeeded",
+      "duration_ms": 2446.6,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "mode": "screen",
+        "criteria": {
+          "elements": [
+            "Li",
+            "Fe",
+            "O"
+          ],
+          "band_gap_min_eV": 1.0,
+          "band_gap_max_eV": 2.5,
+          "energy_above_hull_max_eV_per_atom": 0.05
+        },
+        "selection_rule": "按 energy_above_hull 升序排序；空值置后，同值按 material_id 升序。",
+        "profile": null,
+        "polymorphs": [],
+        "candidates": [
+          {
+            "material_id": "mp-1177781",
+            "formula": "Li2VFe(P2O7)2",
+            "chemsys": "Fe-Li-O-P-V",
+            "elements": [
+              "Fe",
+              "Li",
+              "O",
+              "P",
+              {
+                "_truncated_count": 1
+              }
+            ],
+            "nelements": 5,
+            "nsites": 44,
+            "crystal_system": "Triclinic",
+            "space_group_symbol": "P1",
+            "space_group_number": 1,
+            "band_gap_eV": 2.0322,
+            "energy_above_hull_eV_per_atom": 0.0,
+            "formation_energy_per_atom_eV": -2.62901199,
+            "is_stable": true,
+            "is_metal": false,
+            "density_g_cm3": 2.88337147,
+            "volume_A3": 539.68358759,
+            "total_magnetization_muB": 9.04e-05,
+            "ordering": "AFM",
+            "bulk_modulus_gpa": null,
+            "shear_modulus_gpa": null,
+            "deprecated": false,
+            "theoretical": true
+          },
+          {
+            "material_id": "mp-1222830",
+            "formula": "Li2InFe(P2O7)2",
+            "chemsys": "Fe-In-Li-O-P",
+            "elements": [
+              "Fe",
+              "In",
+              "Li",
+              "O",
+              {
+                "_truncated_count": 1
+              }
+            ],
+            "nelements": 5,
+            "nsites": 44,
+            "crystal_system": "Triclinic",
+            "space_group_symbol": "P1",
+            "space_group_number": 1,
+            "band_gap_eV": 2.3707,
+            "energy_above_hull_eV_per_atom": 0.0,
+            "formation_energy_per_atom_eV": -2.56564919,
+            "is_stable": true,
+            "is_metal": false,
+            "density_g_cm3": 3.32582538,
+            "volume_A3": 531.67166091,
+            "total_magnetization_muB": 0.0,
+            "ordering": "AFM",
+            "bulk_modulus_gpa": null,
+            "shear_modulus_gpa": null,
+            "deprecated": false,
+            "theoretical": true
+          },
+          {
+            "material_id": "mp-1222972",
+            "formula": "Li2TiFe(PO4)3",
+            "chemsys": "Fe-Li-O-P-Ti",
+            "elements": [
+              "Fe",
+              "Li",
+              "O",
+              "P",
+              {
+                "_truncated_count": 1
+              }
+            ],
+            "nelements": 5,
+            "nsites": 76,
+            "crystal_system": "Orthorhombic",
+            "space_group_symbol": "Pna2_1",
+            "space_group_number": 33,
+            "band_gap_eV": 2.3733,
+            "energy_above_hull_eV_per_atom": 0.0,
+            "formation_energy_per_atom_eV": -2.75651866,
+            "is_stable": true,
+            "is_metal": false,
+            "density_g_cm3": 2.91338019,
+            "volume_A3": 917.67000398,
+            "total_magnetization_muB": 20.0098649,
+            "ordering": "FM",
+            "bulk_modulus_gpa": null,
+            "shear_modulus_gpa": null,
+            "deprecated": false,
+            "theoretical": true
+          },
+          {
+            "material_id": "mp-510641",
+            "formula": "LiFeAsO4",
+            "chemsys": "As-Fe-Li-O",
+            "elements": [
+              "As",
+              "Fe",
+              "Li",
+              "O"
+            ],
+            "nelements": 4,
+            "nsites": 28,
+            "crystal_system": "Orthorhombic",
+            "space_group_symbol": "Pnma",
+            "space_group_number": 62,
+            "band_gap_eV": 2.0793,
+            "energy_above_hull_eV_per_atom": 0.0,
+            "formation_energy_per_atom_eV": -1.92361894,
+            "is_stable": true,
+            "is_metal": false,
+            "density_g_cm3": 4.08570485,
+            "volume_A3": 327.91342264,
+            "total_magnetization_muB": 1.7e-06,
+            "ordering": "AFM",
+            "bulk_modulus_gpa": null,
+            "shear_modulus_gpa": null,
+            "deprecated": false,
+            "theoretical": false
+          },
+          {
+            "_truncated_count": 1
+          }
+        ],
+        "returned": 5,
+        "total_doc": 413,
+        "truncated": true,
+        "sort_by": "energy_above_hull",
+        "descending": false,
+        "decision_summary": {
+          "headline": "命中 413 条，返回 5 条；首条为 mp-1177781 Li2VFe(P2O7)2。",
+          "key_points": [],
+          "selection_rule": "按 energy_above_hull 升序排序；空值置后，同值按 material_id 升序。"
+        },
+        "units": {
+          "band_gap_eV": "eV",
+          "energy_above_hull_eV_per_atom": "eV/atom",
+          "formation_energy_per_atom_eV": "eV/atom",
+          "density_g_cm3": "g/cm^3",
+          "volume_A3": "A^3",
+          "total_magnetization_muB": "mu_B",
+          "bulk_modulus_gpa": "GPa",
+          "shear_modulus_gpa": "GPa"
+        },
+        "provenance": {
+          "source": "materials_project_rest_v2",
+          "api_version": "0.88.5",
+          "retrieved_at": "2026-12-30T08:34:42.090863+00:00",
+          "cache_hit": false
+        },
+        "source": "materials_project_rest_v2",
+        "api_version": "0.88.5",
+        "retrieved_at": "2026-12-30T08:34:42.090863+00:00",
+        "cache_hit": false
+      },
+      "boundary": "DFT 数据库筛选，不代表实验测量或可合成性。"
+    },
+    {
+      "case_id": "mp_archive_formula",
+      "ui_feature": "MP 材料库/材料档案",
+      "domain": "材料查询",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "discover_materials",
+      "input": {
+        "formula": "SiO2",
+        "limit": 4
+      },
+      "job_id": "job_538cfb814e304f1db221",
+      "job_status": "succeeded",
+      "duration_ms": 1640.9,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "mode": "lookup",
+        "criteria": {
+          "target_type": "formula",
+          "target": "SiO2"
+        },
+        "selection_rule": "精确化学式匹配后按 energy_above_hull 升序；profile 使用第一条记录。",
+        "profile": {
+          "material_id": "mp-7000",
+          "formula": "SiO2",
+          "chemsys": "O-Si",
+          "elements": [
+            "O",
+            "Si"
+          ],
+          "nelements": 2,
+          "nsites": 9,
+          "crystal_system": "Trigonal",
+          "space_group_symbol": "P3_121",
+          "space_group_number": 152,
+          "band_gap_eV": 5.678,
+          "energy_above_hull_eV_per_atom": 0.0,
+          "formation_energy_per_atom_eV": -3.27283134,
+          "is_stable": true,
+          "is_metal": false,
+          "density_g_cm3": 2.63424242,
+          "volume_A3": 113.62545097,
+          "total_magnetization_muB": 0.0,
+          "ordering": "Unknown",
+          "bulk_modulus_gpa": {
+            "voigt": 30.156,
+            "reuss": 29.439,
+            "vrh": 29.797
+          },
+          "shear_modulus_gpa": {
+            "voigt": 48.697,
+            "reuss": 44.578,
+            "vrh": 46.637
+          },
+          "deprecated": false,
+          "theoretical": false
+        },
+        "polymorphs": [
+          {
+            "material_id": "mp-7000",
+            "formula": "SiO2",
+            "chemsys": "O-Si",
+            "elements": [
+              "O",
+              "Si"
+            ],
+            "nelements": 2,
+            "nsites": 9,
+            "crystal_system": "Trigonal",
+            "space_group_symbol": "P3_121",
+            "space_group_number": 152,
+            "band_gap_eV": 5.678,
+            "energy_above_hull_eV_per_atom": 0.0,
+            "formation_energy_per_atom_eV": -3.27283134,
+            "is_stable": true,
+            "is_metal": false,
+            "density_g_cm3": 2.63424242,
+            "volume_A3": 113.62545097,
+            "total_magnetization_muB": 0.0,
+            "ordering": "Unknown",
+            "bulk_modulus_gpa": {
+              "voigt": 30.156,
+              "reuss": 29.439,
+              "vrh": 29.797
+            },
+            "shear_modulus_gpa": {
+              "voigt": 48.697,
+              "reuss": 44.578,
+              "vrh": 46.637
+            },
+            "deprecated": false,
+            "theoretical": false
+          },
+          {
+            "material_id": "mp-6930",
+            "formula": "SiO2",
+            "chemsys": "O-Si",
+            "elements": [
+              "O",
+              "Si"
+            ],
+            "nelements": 2,
+            "nsites": 9,
+            "crystal_system": "Trigonal",
+            "space_group_symbol": "P3_221",
+            "space_group_number": 154,
+            "band_gap_eV": 5.6695,
+            "energy_above_hull_eV_per_atom": 0.0006257,
+            "formation_energy_per_atom_eV": -3.27220564,
+            "is_stable": false,
+            "is_metal": false,
+            "density_g_cm3": 2.63225757,
+            "volume_A3": 113.71113006,
+            "total_magnetization_muB": 0.0,
+            "ordering": "Unknown",
+            "bulk_modulus_gpa": {
+              "voigt": 33.607,
+              "reuss": 33.529,
+              "vrh": 33.568
+            },
+            "shear_modulus_gpa": {
+              "voigt": 48.372,
+              "reuss": 44.079,
+              "vrh": 46.226
+            },
+            "deprecated": false,
+            "theoretical": false
+          },
+          {
+            "material_id": "mp-12787",
+            "formula": "SiO2",
+            "chemsys": "O-Si",
+            "elements": [
+              "O",
+              "Si"
+            ],
+            "nelements": 2,
+            "nsites": 18,
+            "crystal_system": "Monoclinic",
+            "space_group_symbol": "C2/c",
+            "space_group_number": 15,
+            "band_gap_eV": 5.6273,
+            "energy_above_hull_eV_per_atom": 0.00277219,
+            "formation_energy_per_atom_eV": -3.27005916,
+            "is_stable": false,
+            "is_metal": false,
+            "density_g_cm3": 2.63875665,
+            "volume_A3": 226.86213461,
+            "total_magnetization_muB": 0.0,
+            "ordering": "Unknown",
+            "bulk_modulus_gpa": null,
+            "shear_modulus_gpa": null,
+            "deprecated": false,
+            "theoretical": false
+          },
+          {
+            "material_id": "mp-7029",
+            "formula": "SiO2",
+            "chemsys": "O-Si",
+            "elements": [
+              "O",
+              "Si"
+            ],
+            "nelements": 2,
+            "nsites": 12,
+            "crystal_system": "Tetragonal",
+            "space_group_symbol": "P4_32_12",
+            "space_group_number": 96,
+            "band_gap_eV": 5.5081,
+            "energy_above_hull_eV_per_atom": 0.00530614,
+            "formation_energy_per_atom_eV": -3.26752521,
+            "is_stable": false,
+            "is_metal": false,
+            "density_g_cm3": 2.33601732,
+            "volume_A3": 170.84175974,
+            "total_magnetization_muB": 0.0,
+            "ordering": "Unknown",
+            "bulk_modulus_gpa": null,
+            "shear_modulus_gpa": null,
+            "deprecated": false,
+            "theoretical": true
+          }
+        ],
+        "candidates": [],
+        "returned": 4,
+        "total_doc": 322,
+        "truncated": true,
+        "decision_summary": {
+          "headline": "mp-7000 SiO2：带隙 5.678 eV；e_hull 0 eV/atom；形成能 -3.2728313 eV/atom；稳定。",
+          "key_points": [
+            "该化学式返回 4 个条目；profile 按 e_hull 最低规则选择。"
+          ],
+          "selection_rule": "精确化学式匹配后按 energy_above_hull 升序；profile 使用第一条记录。"
+        },
+        "units": {
+          "band_gap_eV": "eV",
+          "energy_above_hull_eV_per_atom": "eV/atom",
+          "formation_energy_per_atom_eV": "eV/atom",
+          "density_g_cm3": "g/cm^3",
+          "volume_A3": "A^3",
+          "total_magnetization_muB": "mu_B",
+          "bulk_modulus_gpa": "GPa",
+          "shear_modulus_gpa": "GPa"
+        },
+        "provenance": {
+          "source": "materials_project_rest_v2",
+          "api_version": "0.88.5",
+          "retrieved_at": "2026-12-30T08:34:43.765080+00:00",
+          "cache_hit": false
+        },
+        "source": "materials_project_rest_v2",
+        "api_version": "0.88.5",
+        "retrieved_at": "2026-12-30T08:34:43.765080+00:00",
+        "cache_hit": false
+      },
+      "boundary": "按精确化学式返回候选晶型；不替代实验结构鉴定。"
+    },
+    {
+      "case_id": "mp_compare",
+      "ui_feature": "MP 性质并排对比",
+      "domain": "材料查询",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "compare_materials",
+      "input": {
+        "identifiers": [
+          "mp-1020122",
+          "mp-19017"
+        ],
+        "properties": [
+          "band_gap_eV",
+          "formation_energy_per_atom_eV"
+        ]
+      },
+      "job_id": "job_321ffa021fbe4b1e908f",
+      "job_status": "succeeded",
+      "duration_ms": 3256.9,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "properties": [
+          "band_gap_eV",
+          "formation_energy_per_atom_eV"
+        ],
+        "property_columns": [
+          {
+            "property": "band_gap_eV",
+            "label": "带隙",
+            "unit": "eV"
+          },
+          {
+            "property": "formation_energy_per_atom_eV",
+            "label": "每原子形成能",
+            "unit": "eV/atom"
+          }
+        ],
+        "matrix": [
+          {
+            "identifier": "mp-1020122",
+            "found": true,
+            "material_id": "mp-1020122",
+            "formula": "MgS2O7",
+            "candidate_count": 1,
+            "resolution_rule": null,
+            "band_gap_eV": 5.5211,
+            "formation_energy_per_atom_eV": -2.14514759
+          },
+          {
+            "identifier": "mp-19017",
+            "found": true,
+            "material_id": "mp-19017",
+            "formula": "LiFePO4",
+            "candidate_count": 1,
+            "resolution_rule": null,
+            "band_gap_eV": 3.9224,
+            "formation_energy_per_atom_eV": -2.47989601
+          }
+        ],
+        "tradeoffs": [
+          {
+            "property": "band_gap_eV",
+            "label": "带隙",
+            "unit": "eV",
+            "present_count": 2,
+            "missing_material_ids": [],
+            "kind": "numeric",
+            "min": 3.9224,
+            "min_material_ids": [
+              "mp-19017"
+            ],
+            "max": 5.5211,
+            "max_material_ids": [
+              "mp-1020122"
+            ],
+            "spread": 1.5987
+          },
+          {
+            "property": "formation_energy_per_atom_eV",
+            "label": "每原子形成能",
+            "unit": "eV/atom",
+            "present_count": 2,
+            "missing_material_ids": [],
+            "kind": "numeric",
+            "min": -2.47989601,
+            "min_material_ids": [
+              "mp-19017"
+            ],
+            "max": -2.14514759,
+            "max_material_ids": [
+              "mp-1020122"
+            ],
+            "spread": 0.33474842
+          }
+        ],
+        "found_count": 2,
+        "requested_count": 2,
+        "selection_rule": "mp-id 按 ID 精确匹配；化学式按精确式匹配并选择 energy_above_hull 最低条目；不计算主观总分。",
+        "decision_summary": {
+          "headline": "共请求 2 个材料，命中 2 个。",
+          "key_points": [
+            "共 2 个对比字段；缺失值保持 null。"
+          ],
+          "selection_rule": "mp-id 按 ID 精确匹配；化学式按精确式匹配并选择 energy_above_hull 最低条目；不计算主观总分。"
+        },
+        "units": {
+          "band_gap_eV": "eV",
+          "energy_above_hull_eV_per_atom": "eV/atom",
+          "formation_energy_per_atom_eV": "eV/atom",
+          "density_g_cm3": "g/cm^3",
+          "volume_A3": "A^3",
+          "total_magnetization_muB": "mu_B",
+          "bulk_modulus_gpa": "GPa",
+          "shear_modulus_gpa": "GPa"
+        },
+        "provenance": {
+          "source": "materials_project_rest_v2",
+          "api_version": "0.88.5",
+          "retrieved_at": "2026-12-30T08:34:45.814689+00:00",
+          "cache_hit": false
+        },
+        "source": "materials_project_rest_v2",
+        "api_version": "0.88.5",
+        "retrieved_at": "2026-12-30T08:34:45.814689+00:00",
+        "cache_hit": false
+      },
+      "boundary": "确定性性质矩阵，不做主观总分。"
+    },
+    {
+      "case_id": "mp_material_data",
+      "ui_feature": "Material 数据查询",
+      "domain": "材料查询",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "query_materials_data",
+      "input": {
+        "identifier": "mp-1020122",
+        "operation": "get_material_properties",
+        "sources": [
+          "materials_project"
+        ],
+        "properties": [
+          "band_gap",
+          "density"
+        ]
+      },
+      "job_id": "job_3e814cb3fe9444cfba42",
+      "job_status": "failed",
+      "duration_ms": 827.1,
+      "technical_pass": false,
+      "envelope_status": null,
+      "envelope_outcome_class": null,
+      "review_required": null,
+      "error_code": "{'code': 'error', 'error_class': 'recognition', 'retryable': False, 'detail': 'materials data access blocked by the shared registry policy'}",
+      "result_summary": {},
+      "boundary": "受控只读数据源查询；授权状态由注册表决定。"
+    },
+    {
+      "case_id": "jarvis_query",
+      "ui_feature": "JARVIS 材料查询",
+      "domain": "材料查询",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "query_jarvis_material",
+      "input": {
+        "identifier": "JVASP-90856",
+        "properties": [
+          "optb88vdw_bandgap",
+          "density"
+        ]
+      },
+      "job_id": "job_6f90637d4e1242deaf22",
+      "job_status": "failed",
+      "duration_ms": 827.2,
+      "technical_pass": false,
+      "envelope_status": null,
+      "envelope_outcome_class": null,
+      "review_required": null,
+      "error_code": "{'code': 'error', 'error_class': 'recognition', 'retryable': False, 'detail': 'materials data access blocked by the shared registry policy'}",
+      "result_summary": {},
+      "boundary": "JARVIS OptB88vdW 与 MP 标签口径不同，不直接混并。"
+    },
+    {
+      "case_id": "starrydata_query",
+      "ui_feature": "Starrydata2 曲线查询",
+      "domain": "材料查询",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "query_starrydata2_curves",
+      "input": {
+        "material": "Li|S",
+        "property_name": "Discharge capacity",
+        "limit": 2
+      },
+      "job_id": "job_5a57fc4cf9b14b48bdc1",
+      "job_status": "failed",
+      "duration_ms": 831.2,
+      "technical_pass": false,
+      "envelope_status": null,
+      "envelope_outcome_class": null,
+      "review_required": null,
+      "error_code": "{'code': 'error', 'error_class': 'recognition', 'retryable': False, 'detail': 'materials data access blocked by the shared registry policy'}",
+      "result_summary": {},
+      "boundary": "Starrydata2 数值曲线不得冒充图像像素真值。"
+    },
+    {
+      "case_id": "literature_search",
+      "ui_feature": "文献检索",
+      "domain": "文献检索",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "search_literature",
+      "input": {
+        "query": "XRD Rietveld 精修中差谱和 Rwp 的含义",
+        "top_k": 3
+      },
+      "job_id": "job_055bcbcf08864cdcad62",
+      "job_status": "succeeded",
+      "duration_ms": 830.7,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "results": [
+          {
+            "text": "\n9\n0. 112\n图10　\n(a)Ca6 - xBaEuxP4 O17 的XRD 图谱及在2θ = 32. 9° ~ 33. 4°区间的放大图;Ca6 - x BaEux P4 O17 的Rietveld 精修结果:\n(b)x = 0. 01,(c)x = 0. 05,(d)x = 0. 11\n[13] 。\nFig. 10　\n(a)XRD patterns of Ca6 - xBaEuxP4O17(x = 0 - 0. 11) and the corresponding magnified XRD patterns(2θ = 32. 9° - 33. 4°).\nRietveld refinement results of Ca6 - xBaEuxP4 O17 samples: (b)x = 0. 01, (c)x = 0. 05, (d)x = 0. 11\n[13] .\n随着Eu 掺杂量的增加,其XRD 主衍射峰逐渐向\n高角度偏移。收集Ca6 - xBaEuxP4O17 ( x = 0. 01,0.\n05,0. 11)样品的高质量XRD 衍射图谱,采用Rietveld 结构精修方法确定Eu\n2 + 离子在Ca\n2 + / Ba\n2 +\n格位的占位率,结果如图10 和表3 所示。根据精\n修所得结果, 掺杂后的荧光粉的化学式应写为\nCa6 - 3xBa1 - 2xEu5 xP4O17。\n上述结果对比表明, Rietveld 结构精修在表\n征较低掺杂浓度掺杂离子的占据格位及占位率方\n面具有一定的局限性,在表征一系列从低掺杂浓\n表3　\n精修所得Ca6 - x BaEux P4 O17 ( x = 0,0. 01,0. 05,\n0. 11)样品的化学式\n[13]\nTab. 3 　\nChemical formulas of Ca6 - x BaEux P4 O17 ( x = 0,\n0. 01, 0. 05, 0. 11) samples suggested by Rietveld\nrefinement\n[13]\nx\nChemical formula with site occupancies\n0\n[ Ca(1) ] 2 [ Ca(2) ] 4 BaP4 O17\n0. 01\n[Ca(1)1. 997Eu0. 003][Ca(2)3. 997Eu0. 003](Ba0. 996Eu0. 004)P4O17\n0. 05\n[Ca(1)1. 984Eu0. 016][Ca(2)3. 986Eu0. 014](Ba0. 98Eu0. 02)P4O17\n0. 11\n[Ca(1)1. 964Eu0. 036][Ca(2)3. 97Eu0. 03](Ba0. 955Eu0. 045)P4O17\n\n[p.11]\n36\n　\n发　\n　\n光　\n　\n学　\n　\n报\n第43 卷\n度到高掺杂浓度样品",
+            "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/paper_batches/mn_20261211/8d654aef2a0322b986d5.md",
+            "score": 0.198685,
+            "bm25_score": 46.6333,
+            "dense_score": 0.0,
+            "rerank_score": 0.198685,
+            "chunk_id": 11018,
+            "title": "荧光粉中激活剂离子掺杂格位分析",
+            "authors": [
+              "姬海鹏"
+            ],
+            "year": 2022,
+            "journal": "发光学报",
+            "abstract": "荧光粉的发光特性由激活剂离子的电子构型决定,同时也受激活剂离子在基质中的配位环境的影响。 配位环境对激活剂离子发光性能的影响主要体现在电子云膨胀效应和晶体场劈裂效应这两个方面。电子云 膨胀效应的强弱取决于激活剂离子与配体离子的成键特性(离子键与共价键成分的比例) 以及阴离子极化率 的大小;而晶体场劈裂效应的大小取决于激活剂离子与配体离子所形成最近邻配位多面体的配位数、平均键 长、畸变程度和点群对称性等。了解激活剂离子所占据格位以分析其所形成最近邻配位多面体构型,对理解 荧光粉的发光特性和开发新型荧光粉具有重要意义。本综述总结了文献中所用研究激活剂离子格位占据的 8 种方法,并通过荧光粉研究实例(主要是以Ce 3 + 、Eu 2 + 或Mn 4 + 为激活剂离子的白光LED 用荧光粉) 展示了 每种方法的特点,通过对比分析指出了各种方法的优势和劣势。这8 种方法可归为三类:光谱学方法、结构分 析法和计算光谱学方法,其中光谱学方法包括以下五类谱图的测试和分析:激发波长依赖的发光光谱与监测 波长依赖的激发光谱、波长依赖的荧光衰减曲线、时间分辨发射光谱、变温发射光谱与变温荧光衰减曲线,以 及掺杂浓度依赖的发射光谱。",
+            "keywords": [
+              "荧光材料",
+              "激活剂",
+              "掺杂格位 中图分类号: O482. 31 文献标识码: A DOI: 10. 37188 / CJL. 20210309"
+            ],
+            "source_document": "/root/autodl-tmp/mat-ai/projects/material-agent/data/paper_batches/mn_20261211/Mn/荧光粉中激活剂离子掺杂格位分析_NormalPdf.pdf",
+            "page": 11,
+            "section": "9"
+          },
+          {
+            "text": "后\n荧光粉的X 射线衍射谱( XRD) 与未掺杂基质物\n相的XRD 有所不同。多数情况下,实验所合成荧\n光粉为多晶粉体,利用粉晶结构精修方法如Rietveld 方法,可将激活剂离子分别放入不同的可\n能晶体学掺杂格位,通过比较其理论所得XRD 与\n实测XRD 之间的异同而确定激活剂离子在不同\n格位的掺杂占据情况。\n相对于绝大多数基质中所含离子而言,稀土\n激活剂离子Ce\n3 + 和Eu\n2 + 具有更大的相对原子质\n量,为通过Rietveld 等晶体结构精修过程分析\nCe\n3 + / Eu\n2 + 在荧光粉中的格位占据及占位率提供\n了有利条件;但受浓度猝灭效应制约,荧光粉中激\n活剂离子的掺杂浓度一般不高,使得通过晶体结\n构精修方法精确分析激活剂离子的格位占据和占\n位率具有一定困难。因此,在文献中该方法也常\n与前文所述光谱学方法联用,用于分析激活剂离\n子的掺杂格位。\n2019 年, 夏志国等\n[10] 报道了Rb3YSi2O7 ∶\nEu\n2 + 荧光粉中对Eu\n2 + 离子进行选择性格位占据\n以获得蓝光激发下的宽带红光发射(λex = 450 nm,\nλ em,max = 622 nm)。在Rb3YSi2O7 晶体结构( 空间\n群P63 / mmc) 中存在形成[ Rb1O9 ]、[ Rb2O6 ] 和\n[YO6]三种配位多面体的阳离子格位可供Eu 离\n子占据。利用TOPAS 软件尝试通过结构精修确\n定Eu 离子的占据格位。精修初始模型中设置Eu\n可同时占据上述三种阳离子格位,但精修结果表\n明只有Y\n3 + 格位有Eu 离子占据,而其他阳离子格\n位Eu 的占位率为零,见表1。但作者指出上述精\n修结果不能排除少量Eu 离子占据Rb\n+ 格位的可\n能性:如表1 所示,Eu 离子占位率精修结果的标\n准偏差为0. 000 8(0. 08% ),因此Rietveld 精修不\n能给出Eu 占位率低于0. 24% (3 倍标准偏差,即\n0. 24% )的占位率精修结果\n[24] 。荧光光谱结果表\n明该荧光粉表现出基于Eu\n2 + 离子4f→5d 跃迁的\n表1　\nRb3 YSi2 O7 ∶0. 02Eu 样品精修后所得原子坐标、占位率与各向同性位移参数\n[10]\nTab. 1　\nFractional atomic coordinates and isotropic displacement parameters of Rb3 YSi2 O7 ∶0. 02Eu\n[10]\n　\n　\n　\nx\n　\n　\ny\n　\n　\n　\nz\nBiso / (10\n- 2 nm\n2 )\nOccupancy\nRb1\n1 / 3\n2 / 3\n0. 100 234(19)\n0. 998(6)\n1\nRb2\n0\n0\n1 / 4\n1. 160(8)\n1\nY\n0\n0\n0\n0. 164(6)\n0. 924 2(8)\nEu\n0\n",
+            "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/paper_batches/mn_20261211/8d654aef2a0322b986d5.md",
+            "score": 0.096365,
+            "bm25_score": 50.4709,
+            "dense_score": 0.0,
+            "rerank_score": 0.096365,
+            "chunk_id": 11016,
+            "title": "荧光粉中激活剂离子掺杂格位分析",
+            "authors": [
+              "姬海鹏"
+            ],
+            "year": 2022,
+            "journal": "发光学报",
+            "abstract": "荧光粉的发光特性由激活剂离子的电子构型决定,同时也受激活剂离子在基质中的配位环境的影响。 配位环境对激活剂离子发光性能的影响主要体现在电子云膨胀效应和晶体场劈裂效应这两个方面。电子云 膨胀效应的强弱取决于激活剂离子与配体离子的成键特性(离子键与共价键成分的比例) 以及阴离子极化率 的大小;而晶体场劈裂效应的大小取决于激活剂离子与配体离子所形成最近邻配位多面体的配位数、平均键 长、畸变程度和点群对称性等。了解激活剂离子所占据格位以分析其所形成最近邻配位多面体构型,对理解 荧光粉的发光特性和开发新型荧光粉具有重要意义。本综述总结了文献中所用研究激活剂离子格位占据的 8 种方法,并通过荧光粉研究实例(主要是以Ce 3 + 、Eu 2 + 或Mn 4 + 为激活剂离子的白光LED 用荧光粉) 展示了 每种方法的特点,通过对比分析指出了各种方法的优势和劣势。这8 种方法可归为三类:光谱学方法、结构分 析法和计算光谱学方法,其中光谱学方法包括以下五类谱图的测试和分析:激发波长依赖的发光光谱与监测 波长依赖的激发光谱、波长依赖的荧光衰减曲线、时间分辨发射光谱、变温发射光谱与变温荧光衰减曲线,以 及掺杂浓度依赖的发射光谱。",
+            "keywords": [
+              "荧光材料",
+              "激活剂",
+              "掺杂格位 中图分类号: O482. 31 文献标识码: A DOI: 10. 37188 / CJL. 20210309"
+            ],
+            "source_document": "/root/autodl-tmp/mat-ai/projects/material-agent/data/paper_batches/mn_20261211/Mn/荧光粉中激活剂离子掺杂格位分析_NormalPdf.pdf",
+            "section": "后"
+          },
+          {
+            "text": "## 问：结晶学术语/描述 \"X-ray diffraction (XRD) analysis was performed on a Rigaku MiniFlex 600 X-ray powder diffractometer (CuKα radiation) in \" 是什么意思？\n\n答：俄文原文为 \"Рентгенофазовый анализ (РФА) проводили на порошковом рентгеновском дифрактометре Rigaku MiniFlex 600 (излучение CuK) в диапазоне углов дифракции 2 = 10–120.\"。该条目来自 COD 晶体学开放数据库的俄英对照术语库。\n\n来源：HF ascolda/ru_en_Crystallography_and_Spectroscopy（源自 COD）",
+            "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/cod-crystallography-glossary.md",
+            "score": 0.076408,
+            "bm25_score": 0.0,
+            "dense_score": 0.572796,
+            "rerank_score": 0.076408,
+            "chunk_id": 359,
+            "title": "COD 结晶学术语库（俄英对照）",
+            "section": "问：结晶学术语/描述 \"X-ray diffraction (XRD) analysis was performed on a Rigaku MiniFlex 600 X-ray powder diffractometer (CuKα radiation) in \" 是什么意思？"
+          }
+        ],
+        "meta": {
+          "index_size": 14877,
+          "cache_hit": false,
+          "corpus_mode": "local_static_snapshot",
+          "freshness_verified": false,
+          "requested_dense": true,
+          "requested_reranker": true,
+          "dense_loaded": true,
+          "reranker_loaded": true,
+          "degraded": false,
+          "degradation_reasons": [],
+          "cuda_free_gib": 17.211,
+          "cuda_min_free_gib": 1.5,
+          "retrieval_mode": "hybrid_full",
+          "queue_admission": {
+            "service": "retrieval",
+            "wait_ms": 0.176,
+            "slot_count": 1
+          },
+          "algorithm": "bm25+dense-rrf+bge-rerank",
+          "bm25_candidates": 30,
+          "dense_candidates": 30,
+          "fused_candidates": 20,
+          "dense_available": true,
+          "reranker": true,
+          "rrf": true,
+          "dense_executed": true,
+          "reranker_executed": true,
+          "entity_grounding": {
+            "checked": false,
+            "matched": true,
+            "partial": false,
+            "entities": [],
+            "matched_entities": [],
+            "missing_entities": [],
+            "discarded_results": 0,
+            "action": "no_named_entity"
+          },
+          "out_of_corpus_assessment": {
+            "schema_version": "literature-ooc-assessment/v1",
+            "status": "uncalibrated_fail_closed_heuristic",
+            "out_of_corpus": false,
+            "support_term_count": 10,
+            "matched_terms": [
+              "xrd",
+              "rietveld",
+              "精修"
+            ],
+            "binary_lexical_coverage": 0.3,
+            "weighted_lexical_coverage": 0.2054,
+            "top_rerank_score": 0.198685,
+            "thresholds": {
+              "minimum_weighted_lexical_coverage": 0.2,
+              "minimum_top_rerank_score": 0.05
+            },
+            "retrieval_mode": "hybrid_full",
+            "candidate_count": 3,
+            "returned_count": 3
+          },
+          "retrieval_diagnostics": {
+            "schema_version": "mat-ai/retrieval-diagnostics/v1",
+            "requested": [
+              "bm25",
+              "dense",
+              "rerank"
+            ],
+            "executed": [
+              "bm25",
+              "dense",
+              "rerank"
+            ],
+            "effective_mode": "hybrid_full",
+            "fallback_reasons": [],
+            "degraded": false,
+            "cache_hit": false,
+            "dense_loaded": true,
+            "reranker_loaded": true,
+            "dense_executed": true,
+            "reranker_executed": true,
+            "bm25_candidates": 30,
+            "dense_candidates": 30
+          }
+        }
+      },
+      "boundary": "本地静态文献快照检索，不代表实时联网。"
+    },
+    {
+      "case_id": "eln_readonly_search",
+      "ui_feature": "科研知识管理/ELN 查询",
+      "domain": "科研知识管理",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "search_experiments",
+      "input": {
+        "query": "LiFePO4",
+        "limit": 5
+      },
+      "job_id": "job_fcdd8adf1cfb4e2285c5",
+      "job_status": "succeeded",
+      "duration_ms": 830.5,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "query": "LiFePO4",
+        "count": 1,
+        "records": [
+          {
+            "experiment_id": "exp_ea54baea5eea4ed6",
+            "project_id": "smoke-matrix",
+            "sample_id": "sample-lifepo4",
+            "title": "Smoke experiment",
+            "status": "planned",
+            "recipe_json": {},
+            "process_json": {},
+            "result_json": {},
+            "evidence_json": [],
+            "operator": "local-agent",
+            "parent_experiment_id": null,
+            "created_at": "2026-12-19T07:35:27.472733+00:00",
+            "idempotency_key": "smoke-matrix-v1",
+            "request_hash": "2977da6eff7e8cd7241d7c6e39bb5a59acd58db384a4bd11208478b22e608eaa"
+          }
+        ]
+      },
+      "boundary": "只读查询，不创建或修改实验记录。"
+    },
+    {
+      "case_id": "recipe_validation",
+      "ui_feature": "实验配方校验",
+      "domain": "科研知识管理",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "validate_recipe_record",
+      "input": {
+        "record": {
+          "formula": "LiFePO4",
+          "components": [
+            {
+              "name": "Li2CO3",
+              "amount": 1,
+              "unit": "mol"
+            }
+          ],
+          "temperature_c": 700,
+          "duration_min": 120
+        }
+      },
+      "job_id": "job_1df5f1690b154a76bad1",
+      "job_status": "succeeded",
+      "duration_ms": 831.2,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "source_span_missing",
+          "source_document_missing"
+        ],
+        "normalized_fraction_total": 0.0,
+        "input_shape": "legacy_flat",
+        "accepted_shapes": [
+          "legacy_flat",
+          "eln_preview"
+        ]
+      },
+      "boundary": "契约校验不等于配方已获实验验证。"
+    },
+    {
+      "case_id": "dft_interface",
+      "ui_feature": "DFT 计算任务接口",
+      "domain": "计算任务准备",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "dft_interface",
+      "input": {
+        "formula": "LiFePO4",
+        "task": "bandgap",
+        "functional": "PBE"
+      },
+      "job_id": "job_a847d0cacb464d45821d",
+      "job_status": "succeeded",
+      "duration_ms": 833.5,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "status": "interface_only",
+        "suggested_engine": "VASP (licensed) or Quantum ESPRESSO (open-source)",
+        "task_template": {
+          "system": "LiFePO4",
+          "functional": "PBE",
+          "calculation": "bandgap",
+          "encut_eV": 400,
+          "kpoints": [
+            4,
+            4,
+            4
+          ],
+          "requires": "HPC cluster + pseudopotentials"
+        },
+        "local_alternative": "pymatgen 可生成 POSCAR/POTCAR 输入文件；实际计算需外部引擎"
+      },
+      "boundary": "仅生成接口任务描述，不执行 DFT。"
+    },
+    {
+      "case_id": "md_interface",
+      "ui_feature": "MD 计算任务接口",
+      "domain": "计算任务准备",
+      "entry": "POST /v1/tools/run",
+      "tool_name": "md_interface",
+      "input": {
+        "formula": "LiFePO4",
+        "ensemble": "NVT",
+        "temperature_k": 300
+      },
+      "job_id": "job_bddc4235bb474663a6e4",
+      "job_status": "succeeded",
+      "duration_ms": 832.2,
+      "technical_pass": true,
+      "envelope_status": "ok",
+      "envelope_outcome_class": "success",
+      "review_required": false,
+      "error_code": null,
+      "result_summary": {
+        "status": "interface_only",
+        "legacy_engine": "XMD (deprecated)",
+        "recommended_engine": "ASE MolecularDynamics",
+        "template": {
+          "ensemble": "NVT",
+          "temperature_K": 300,
+          "timestep_fs": 1.0,
+          "steps": 1000,
+          "potential": "EMT (ASE built-in, fast) or external"
+        },
+        "hint": " ASE 的 EMT 势函数可对 Cu/Ag/Au/Ni/Pd/Pt 做快速 MD 演示"
+      },
+      "boundary": "仅生成接口任务描述，不执行 MD。"
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "technical_passed": 15,
+    "failed": 3
+  }
+}
