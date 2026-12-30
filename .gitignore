@@ -64,3 +64,8 @@ security.env
 # Reproducible evaluation-only caches (kept local)
 eval/cache/
 /pytest-of-root/
+
+# Internal working notes and generated presentation drafts (not product docs)
+/mat-ai-change-codex-*.md
+/mat-ai-presentation*.html
+/mat-ai-demo-*.html

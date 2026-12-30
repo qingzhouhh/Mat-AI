@@ -367,7 +367,19 @@ curl -sS -H "X-User-Id: $USER_ID" -o artifact.bin "$BASE/v1/artifacts/<artifact_
 - 重要结果是否有 Trace、Artifact 和来源，而不是只展示一段自然语言。
 - 若演示 Memory，明确说明它默认关闭、需要隔离数据库和显式开关；REST 只覆盖部分管理动作，召回只是上下文，不是科学证据，且 Studio 尚无独立 Memory 页面。
 
-## 6. 样例和验收证据
+## 6. 常见问题与降级处理
+
+| 现象 | 检查与处理 | 解释边界 |
+| --- | --- | --- |
+| `8090` 不可达 | 查看 `./scripts/local_stack.sh status` 与 `data/logs/`，不要临时修改生产配置 | 先区分服务未启动与接口返回错误 |
+| 公开入口返回 `401` | 使用有效 API Key；不要将 Key 输出到日志或屏幕 | 这是公开 profile 的鉴权门禁，不是接口丢失 |
+| 对话模型不可用 | 改用工具实验室或命令行中的确定性工具 | 模型不可用不影响确定性链路，也不能伪造结果 |
+| 图谱分析为 `degraded` | 查看 `coordinate_space`、`warnings` 与降级原因；必要时改用已校准 CSV | 降级是质量合同的一部分，不隐藏原始限制 |
+| Memory 返回 `disabled` | 检查显式开关和独立数据库路径 | 默认关闭，只读接口不得静默建库 |
+| 外部数据工具被策略阻断 | 保留阻断信息，改用本地公开样本或获准数据 | 共享 Registry 采用 fail-closed 访问策略 |
+| 工具返回 `needs_review` | 在工作台或审核接口查看原因与修正记录 | 执行成功不等于科学验证通过 |
+
+## 7. 样例和验收证据
 
 - [可直接验证的题目与预期结果](DEMO_VALIDATION_CASES.md)
 - [机器可读题库](demo_validation_cases.json)
