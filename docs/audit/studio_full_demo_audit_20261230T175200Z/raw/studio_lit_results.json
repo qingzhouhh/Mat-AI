@@ -1,0 +1,387 @@
+{
+  "user_id": "studio-lit-audit-a180fe37",
+  "results": [
+    {
+      "name": "rietveld",
+      "query": "XRD Rietveld 精修中差谱、Bragg 反射和 Rwp 分别代表什么？",
+      "http_status": 200,
+      "job_id": "job_44e04101de754174a2cc",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "trace_id": null,
+      "result_count": 5,
+      "caveat": null,
+      "meta": {
+        "index_size": 14877,
+        "cache_hit": false,
+        "corpus_mode": "local_static_snapshot",
+        "freshness_verified": false,
+        "requested_dense": true,
+        "requested_reranker": true,
+        "dense_loaded": true,
+        "reranker_loaded": true,
+        "degraded": false,
+        "degradation_reasons": [],
+        "cuda_free_gib": 17.211,
+        "cuda_min_free_gib": 1.5,
+        "retrieval_mode": "hybrid_full",
+        "queue_admission": {
+          "service": "retrieval",
+          "wait_ms": 0.131,
+          "slot_count": 1
+        },
+        "algorithm": "bm25+dense-rrf+bge-rerank",
+        "bm25_candidates": 30,
+        "dense_candidates": 30,
+        "fused_candidates": 20,
+        "dense_available": true,
+        "reranker": true,
+        "rrf": true,
+        "dense_executed": true,
+        "reranker_executed": true,
+        "entity_grounding": {
+          "checked": false,
+          "matched": true,
+          "partial": false,
+          "entities": [],
+          "matched_entities": [],
+          "missing_entities": [],
+          "discarded_results": 0,
+          "action": "no_named_entity"
+        },
+        "out_of_corpus_assessment": {
+          "schema_version": "literature-ooc-assessment/v1",
+          "status": "uncalibrated_fail_closed_heuristic",
+          "out_of_corpus": false,
+          "support_term_count": 15,
+          "matched_terms": [
+            "xrd",
+            "rietveld",
+            "精修",
+            "分别",
+            "什么"
+          ],
+          "binary_lexical_coverage": 0.3333,
+          "weighted_lexical_coverage": 0.2126,
+          "top_rerank_score": 0.146942,
+          "thresholds": {
+            "minimum_weighted_lexical_coverage": 0.2,
+            "minimum_top_rerank_score": 0.05
+          },
+          "retrieval_mode": "hybrid_full",
+          "candidate_count": 5,
+          "returned_count": 5
+        },
+        "retrieval_diagnostics": {
+          "schema_version": "mat-ai/retrieval-diagnostics/v1",
+          "requested": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "executed": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "effective_mode": "hybrid_full",
+          "fallback_reasons": [],
+          "degraded": false,
+          "cache_hit": false,
+          "dense_loaded": true,
+          "reranker_loaded": true,
+          "dense_executed": true,
+          "reranker_executed": true,
+          "bm25_candidates": 30,
+          "dense_candidates": 30
+        }
+      },
+      "titles": [
+        "GLGA Cr CEJ 高热稳",
+        "COD 结晶学术语库（俄英对照）",
+        "材料物理基础手册（晶体学·相图·扩散·力学·热力学·表征）",
+        "荧光粉中激活剂离子掺杂格位分析",
+        "荧光粉中激活剂离子掺杂格位分析"
+      ],
+      "duration_ms": 1050.2
+    },
+    {
+      "name": "ml_materials",
+      "query": "机器学习预测材料性质 模型 数据规模 评价指标 局限性",
+      "http_status": 200,
+      "job_id": "job_bd813f33b6c844759e06",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "trace_id": null,
+      "result_count": 1,
+      "caveat": null,
+      "meta": {
+        "index_size": 14877,
+        "cache_hit": false,
+        "corpus_mode": "local_static_snapshot",
+        "freshness_verified": false,
+        "requested_dense": true,
+        "requested_reranker": true,
+        "dense_loaded": true,
+        "reranker_loaded": true,
+        "degraded": false,
+        "degradation_reasons": [],
+        "cuda_free_gib": 17.211,
+        "cuda_min_free_gib": 1.5,
+        "retrieval_mode": "hybrid_full",
+        "queue_admission": {
+          "service": "retrieval",
+          "wait_ms": 0.14,
+          "slot_count": 1
+        },
+        "algorithm": "bm25+dense-rrf+bge-rerank",
+        "bm25_candidates": 30,
+        "dense_candidates": 30,
+        "fused_candidates": 20,
+        "dense_available": true,
+        "reranker": true,
+        "rrf": true,
+        "dense_executed": true,
+        "reranker_executed": true,
+        "entity_grounding": {
+          "checked": true,
+          "matched": true,
+          "partial": false,
+          "entities": [
+            {
+              "text": "机器学习预测材料",
+              "kind": "material",
+              "terms": [
+                "机器学习预测材料",
+                "机器学习预测"
+              ],
+              "required": true
+            }
+          ],
+          "matched_entities": [
+            "机器学习预测材料"
+          ],
+          "missing_entities": [],
+          "candidate_count": 5,
+          "returned_count": 1,
+          "discarded_results": 4,
+          "action": "grounded"
+        },
+        "retrieval_diagnostics": {
+          "schema_version": "mat-ai/retrieval-diagnostics/v1",
+          "requested": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "executed": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "effective_mode": "hybrid_full",
+          "fallback_reasons": [],
+          "degraded": false,
+          "cache_hit": false,
+          "dense_loaded": true,
+          "reranker_loaded": true,
+          "dense_executed": true,
+          "reranker_executed": true,
+          "bm25_candidates": 30,
+          "dense_candidates": 30
+        }
+      },
+      "titles": [
+        "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）"
+      ],
+      "duration_ms": 1039.6
+    },
+    {
+      "name": "ood",
+      "query": "火星土壤超导机制 量子纠缠 火星基地能源",
+      "http_status": 200,
+      "job_id": "job_8ca0e200af2d4135b2f3",
+      "job_status": "succeeded",
+      "envelope_status": "needs_review",
+      "trace_id": null,
+      "result_count": 0,
+      "caveat": "本地静态文献库未发现足够的词面覆盖与重排支持；已拒绝返回仅语义相近但无法支持该查询的片段。",
+      "meta": {
+        "index_size": 14877,
+        "cache_hit": false,
+        "corpus_mode": "local_static_snapshot",
+        "freshness_verified": false,
+        "requested_dense": true,
+        "requested_reranker": true,
+        "dense_loaded": true,
+        "reranker_loaded": true,
+        "degraded": false,
+        "degradation_reasons": [],
+        "cuda_free_gib": 17.211,
+        "cuda_min_free_gib": 1.5,
+        "retrieval_mode": "hybrid_full",
+        "queue_admission": {
+          "service": "retrieval",
+          "wait_ms": 0.136,
+          "slot_count": 1
+        },
+        "algorithm": "bm25+dense-rrf+bge-rerank",
+        "bm25_candidates": 30,
+        "dense_candidates": 30,
+        "fused_candidates": 20,
+        "dense_available": true,
+        "reranker": true,
+        "rrf": true,
+        "dense_executed": true,
+        "reranker_executed": true,
+        "entity_grounding": {
+          "checked": false,
+          "matched": true,
+          "partial": false,
+          "entities": [],
+          "matched_entities": [],
+          "missing_entities": [],
+          "discarded_results": 0,
+          "action": "no_named_entity"
+        },
+        "out_of_corpus_assessment": {
+          "schema_version": "literature-ooc-assessment/v1",
+          "status": "uncalibrated_fail_closed_heuristic",
+          "out_of_corpus": true,
+          "support_term_count": 14,
+          "matched_terms": [
+            "机制",
+            "量子"
+          ],
+          "binary_lexical_coverage": 0.1429,
+          "weighted_lexical_coverage": 0.0642,
+          "top_rerank_score": 0.002663,
+          "thresholds": {
+            "minimum_weighted_lexical_coverage": 0.2,
+            "minimum_top_rerank_score": 0.05
+          },
+          "retrieval_mode": "hybrid_full",
+          "candidate_count": 5,
+          "returned_count": 0
+        },
+        "out_of_corpus_reason": "low_lexical_and_reranker_support",
+        "retrieval_diagnostics": {
+          "schema_version": "mat-ai/retrieval-diagnostics/v1",
+          "requested": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "executed": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "effective_mode": "hybrid_full",
+          "fallback_reasons": [],
+          "degraded": false,
+          "cache_hit": false,
+          "dense_loaded": true,
+          "reranker_loaded": true,
+          "dense_executed": true,
+          "reranker_executed": true,
+          "bm25_candidates": 30,
+          "dense_candidates": 30
+        }
+      },
+      "titles": [],
+      "duration_ms": 1046.5
+    },
+    {
+      "name": "empty_like",
+      "query": "某种未公开新型陶瓷 超高压 百万大气压 长期稳定性 实验数据",
+      "http_status": 200,
+      "job_id": "job_c63032194d284622860d",
+      "job_status": "succeeded",
+      "envelope_status": "needs_review",
+      "trace_id": null,
+      "result_count": 0,
+      "caveat": "本地静态文献库未收录实体“某种未公开新型陶瓷”；已丢弃仅语义相近但未包含该实体的片段。",
+      "meta": {
+        "index_size": 14877,
+        "cache_hit": false,
+        "corpus_mode": "local_static_snapshot",
+        "freshness_verified": false,
+        "requested_dense": true,
+        "requested_reranker": true,
+        "dense_loaded": true,
+        "reranker_loaded": true,
+        "degraded": false,
+        "degradation_reasons": [],
+        "cuda_free_gib": 17.211,
+        "cuda_min_free_gib": 1.5,
+        "retrieval_mode": "hybrid_full",
+        "queue_admission": {
+          "service": "retrieval",
+          "wait_ms": 0.133,
+          "slot_count": 1
+        },
+        "algorithm": "bm25+dense-rrf+bge-rerank",
+        "bm25_candidates": 30,
+        "dense_candidates": 30,
+        "fused_candidates": 20,
+        "dense_available": true,
+        "reranker": true,
+        "rrf": true,
+        "dense_executed": true,
+        "reranker_executed": true,
+        "entity_grounding": {
+          "checked": true,
+          "matched": false,
+          "partial": false,
+          "entities": [
+            {
+              "text": "某种未公开新型陶瓷",
+              "kind": "material",
+              "terms": [
+                "某种未公开新型陶瓷",
+                "某种未公开新型",
+                "某种未公开新型材料"
+              ],
+              "required": true
+            }
+          ],
+          "matched_entities": [],
+          "missing_entities": [
+            "某种未公开新型陶瓷"
+          ],
+          "candidate_count": 5,
+          "returned_count": 0,
+          "discarded_results": 5,
+          "action": "entity_not_in_local_corpus"
+        },
+        "out_of_corpus_reason": "entity_not_in_local_corpus",
+        "retrieval_diagnostics": {
+          "schema_version": "mat-ai/retrieval-diagnostics/v1",
+          "requested": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "executed": [
+            "bm25",
+            "dense",
+            "rerank"
+          ],
+          "effective_mode": "hybrid_full",
+          "fallback_reasons": [],
+          "degraded": false,
+          "cache_hit": false,
+          "dense_loaded": true,
+          "reranker_loaded": true,
+          "dense_executed": true,
+          "reranker_executed": true,
+          "bm25_candidates": 30,
+          "dense_candidates": 30
+        }
+      },
+      "titles": [],
+      "duration_ms": 1047.7
+    }
+  ]
+}

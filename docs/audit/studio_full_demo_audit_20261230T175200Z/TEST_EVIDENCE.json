@@ -1,0 +1,112 @@
+{
+  "schema_version": "materials-agent/studio-full-demo-test-evidence/v1",
+  "generated_at": "2026-12-30T23:38:09.362630+00:00",
+  "repository": {
+    "path": "/root/autodl-tmp/mat-ai/projects/material-agent",
+    "branch": "main",
+    "head": "b0e8fde5c13634b0ccab31d779b611b9c1ccacc0",
+    "relation_to_origin_main": "ahead 1",
+    "worktree_before_audit": "clean"
+  },
+  "service": {
+    "base_url": "http://127.0.0.1:8090",
+    "ready": {
+      "ready": true,
+      "core_ready": true,
+      "capabilities": {
+        "chat": "ok",
+        "ocr": "ok",
+        "plottracer": "ok",
+        "vision": "ok",
+        "mcp": "ok"
+      },
+      "gpu_integrity": "passed"
+    },
+    "api_consistency": "aligned",
+    "mcp_servers_ok": 7,
+    "mcp_tools_total": 44
+  },
+  "checks": [
+    {
+      "name": "full_agent_regression",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python -m pytest -q agent/tests",
+      "status": "failed_historical_governance_only",
+      "result": "1570 passed, 4 failed, 9 warnings in 111.87s",
+      "failures": [
+        "agent/tests/test_roadmap_phase0_baseline.py::test_phase0_package_contains_all_deliverables_and_valid_hashes",
+        "agent/tests/test_roadmap_phase0_baseline.py::test_phase0_generator_check_mode_passes",
+        "agent/tests/test_roadmap_phase5.py::test_phase5_generator_check_mode_passes",
+        "agent/tests/test_roadmap_phase5_live_acceptance.py::test_phase5_live_acceptance_source_hashes_match"
+      ],
+      "failure_classification": "release_governance_blocker_not_studio_runtime_failure"
+    },
+    {
+      "name": "python_compileall",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python -m compileall -q agent mcp_servers matcurvs_patch materials_data_service scripts",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "release_security_check",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python scripts/release_security_check.py",
+      "status": "passed",
+      "ok": true,
+      "failure_count": 0,
+      "tracked_files_checked": 1397,
+      "values_printed": false
+    },
+    {
+      "name": "secret_scan_full",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python scripts/scan_secrets.py",
+      "status": "completed_with_fixture_matches",
+      "finding_count": 38,
+      "breakdown": {
+        "agent_test_fixtures": 36,
+        "local_runtime_security_env": 2
+      },
+      "values_printed": false,
+      "note": "38 项为模式匹配；未在本任务中修改或输出值。正式安全门禁以 release_security_check 为准，本审计另记录未提交的本地运行文件命中。"
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "node_inline_js_syntax",
+      "status": "passed",
+      "exit_code": 0,
+      "source": "raw/studio_ui_static_audit.json"
+    },
+    {
+      "name": "memory_isolated_demo",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python scripts/demo_memory.py --json",
+      "status": "passed",
+      "scenarios_passed": 6,
+      "database_mode": "temporary_isolated"
+    },
+    {
+      "name": "studio_real_demo_sample_pack",
+      "command": "/root/autodl-tmp/local-llama/venv/bin/python docs/audit/studio_full_demo_audit_20261230T175200Z/run_demo_sample_pack_probes.py",
+      "source": "raw/studio_demo_sample_pack_results.json",
+      "status": "passed_with_expected_boundaries",
+      "result": "7/7 technical pass; 4 ok/verified; 3 degraded/review; real PDFs 13 and 6 pages"
+    },
+    {
+      "name": "cif_upload_boundary",
+      "command": "POST /v1/uploads with sio2_alpha_quartz.cif",
+      "status": "passed_fail_closed",
+      "http_status": 400,
+      "detail": "unsupported_file_type"
+    }
+  ],
+  "browser_verification": "not_browser_verified",
+  "limitations": [
+    "无真实浏览器引擎，无法完成截图、滚动条、响应式视觉回归。",
+    "Controlled/Synthetic 测试只证明工程契约，不等于人工 Relevance Gold 或真实科学准确率。",
+    "Memory 在隔离临时 SQLite 中通过，运行服务默认禁用。",
+    "真实 PDF SP-01/SP-02 已通过长耗时 Figure/曲线/ZIP 探测，但两份均非 XRD/Rietveld 论文，Card 18/19 的精确任务仍缺受控 fixture。",
+    "SP-01/SP-02 耗时 122–233 秒且强制 review，只能作为预跑或录屏边界演示，不适合现场等待。"
+  ]
+}

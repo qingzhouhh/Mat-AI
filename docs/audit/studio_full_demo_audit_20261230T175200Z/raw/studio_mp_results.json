@@ -1,0 +1,154 @@
+{
+  "user_id": "studio-mp-audit-e9bbc2e1",
+  "results": [
+    {
+      "name": "discovery",
+      "tool": "discover_materials",
+      "args": {
+        "elements": [
+          "Li",
+          "Fe",
+          "O"
+        ],
+        "band_gap_min": 1.0,
+        "band_gap_max": 2.5,
+        "energy_above_hull_max": 0.05,
+        "limit": 5
+      },
+      "http_status": 200,
+      "job_id": "job_f953e8c07e8840579fd9",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "envelope_outcome": "success",
+      "trace_id": null,
+      "data_summary": {
+        "total_doc": 413,
+        "source": "materials_project_rest_v2",
+        "selection_rule": "按 energy_above_hull 升序排序；空值置后，同值按 material_id 升序。"
+      },
+      "first_records": [],
+      "error": null,
+      "duration_ms": 2058.9
+    },
+    {
+      "name": "archive_id",
+      "tool": "discover_materials",
+      "args": {
+        "material_id": "mp-1020122"
+      },
+      "http_status": 200,
+      "job_id": "job_8776b47c07e9441b850c",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "envelope_outcome": "success",
+      "trace_id": null,
+      "data_summary": {
+        "total_doc": 1,
+        "source": "materials_project_rest_v2",
+        "selection_rule": "按 material_id 精确匹配。"
+      },
+      "first_records": [],
+      "error": null,
+      "duration_ms": 2052.8
+    },
+    {
+      "name": "archive_formula",
+      "tool": "discover_materials",
+      "args": {
+        "formula": "SiO2",
+        "limit": 10
+      },
+      "http_status": 200,
+      "job_id": "job_f439d1dd24a043758403",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "envelope_outcome": "success",
+      "trace_id": null,
+      "data_summary": {
+        "total_doc": 322,
+        "source": "materials_project_rest_v2",
+        "selection_rule": "精确化学式匹配后按 energy_above_hull 升序；profile 使用第一条记录。"
+      },
+      "first_records": [],
+      "error": null,
+      "duration_ms": 1050.9
+    },
+    {
+      "name": "compare",
+      "tool": "compare_materials",
+      "args": {
+        "identifiers": [
+          "mp-1020122",
+          "mp-19017"
+        ],
+        "properties": [
+          "band_gap_eV",
+          "formation_energy_per_atom_eV"
+        ]
+      },
+      "http_status": 200,
+      "job_id": "job_f309db9a75e54c059374",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "envelope_outcome": "success",
+      "trace_id": null,
+      "data_summary": {
+        "source": "materials_project_rest_v2",
+        "selection_rule": "mp-id 按 ID 精确匹配；化学式按精确式匹配并选择 energy_above_hull 最低条目；不计算主观总分。"
+      },
+      "first_records": [],
+      "error": null,
+      "duration_ms": 2058.1
+    },
+    {
+      "name": "invalid_blank_discovery",
+      "tool": "discover_materials",
+      "args": {},
+      "http_status": 200,
+      "job_id": "job_a11531c1e6ab42968655",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "error",
+      "envelope_outcome": "internal_failure",
+      "trace_id": null,
+      "data_summary": {},
+      "first_records": [],
+      "error": {
+        "code": "materials_project_query_required",
+        "error_class": "internal",
+        "retryable": false,
+        "detail": "缺少化学式、具体 mp-id 或筛选条件；概念问题不会查询数据库"
+      },
+      "duration_ms": 1046.3
+    },
+    {
+      "name": "invalid_limit",
+      "tool": "discover_materials",
+      "args": {
+        "elements": [
+          "Li"
+        ],
+        "limit": 100
+      },
+      "http_status": 200,
+      "job_id": "job_13d31393214a4f2ab74b",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "envelope_outcome": "success",
+      "trace_id": null,
+      "data_summary": {
+        "total_doc": 21712,
+        "source": "materials_project_rest_v2",
+        "selection_rule": "按 energy_above_hull 升序排序；空值置后，同值按 material_id 升序。"
+      },
+      "first_records": [],
+      "error": null,
+      "duration_ms": 3083.0
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "materials-agent/studio-demo-boundary-probes/v1",
+  "generated_at": "2026-12-30T23:38:16.042597+00:00",
+  "boundaries": [
+    {
+      "probe_id": "BP-01",
+      "name": "missing_attachment",
+      "request": "Card 11 without attachment",
+      "http_status": 400,
+      "response": {
+        "detail": "attachment_required"
+      },
+      "expected": "400 attachment_required",
+      "status": "passed"
+    },
+    {
+      "probe_id": "BP-02",
+      "name": "generic_cif_upload",
+      "request": "POST /v1/uploads with sio2_alpha_quartz.cif",
+      "http_status": 400,
+      "response": {
+        "detail": "unsupported_file_type"
+      },
+      "expected": "400 unsupported_file_type",
+      "status": "passed_fail_closed"
+    },
+    {
+      "probe_id": "BP-03",
+      "name": "bandgap_unsupported_element",
+      "request": "DV-012 predict_property(Ac2O3, band_gap)",
+      "tool_envelope_status": "error",
+      "business_applicability_status": "unsupported_input",
+      "model_invoked": false,
+      "inference_call_count": 0,
+      "status": "passed_fail_closed_but_test_assertion_drifted"
+    },
+    {
+      "probe_id": "BP-04",
+      "name": "bandgap_missing_noble_gas_feature",
+      "request": "DV-013 predict_property(HeNe, band_gap)",
+      "tool_envelope_status": "needs_review",
+      "business_applicability_status": "missing_feature",
+      "model_invoked": false,
+      "inference_call_count": 0,
+      "review_ids": [
+        "rev_5e3b4c96043c9a883b05"
+      ],
+      "status": "passed_fail_closed_but_test_assertion_drifted"
+    },
+    {
+      "probe_id": "BP-05",
+      "name": "materials_project_empty_query",
+      "http_status": 200,
+      "envelope_status": "error",
+      "error": {
+        "code": "materials_project_query_required",
+        "error_class": "internal",
+        "retryable": false,
+        "detail": "缺少化学式、具体 mp-id 或筛选条件；概念问题不会查询数据库"
+      },
+      "status": "passed_fail_closed"
+    },
+    {
+      "probe_id": "BP-06",
+      "name": "materials_project_limit_over_ui_max",
+      "requested_limit": 100,
+      "http_status": 200,
+      "envelope_status": "ok",
+      "observed_behavior": "HTTP 200 success; route clamps internally to 50 without exposed clamp metadata",
+      "status": "contract_defect_SD-P1-06"
+    },
+    {
+      "probe_id": "BP-07",
+      "name": "zip_2_files",
+      "http_status": 200,
+      "count": 2,
+      "status": "passed"
+    },
+    {
+      "probe_id": "BP-08",
+      "name": "zip_21_files_vs_ui_20_limit",
+      "http_status": 200,
+      "count": 21,
+      "status": "contract_defect_SD-P1-02"
+    },
+    {
+      "probe_id": "BP-09",
+      "name": "curve_missing_x_query",
+      "http_status": 200,
+      "job_status": "succeeded",
+      "envelope_status": "needs_review",
+      "review_required": true,
+      "business_status": "insufficient_input",
+      "status": "passed_fail_closed"
+    },
+    {
+      "probe_id": "BP-10",
+      "name": "validation_parallel_burst_same_user",
+      "http_200": 24,
+      "http_429": 4,
+      "rate_limited_case_ids": [
+        "DV-025",
+        "DV-026",
+        "DV-027",
+        "DV-028"
+      ],
+      "serial_recheck": "DV-020 through DV-028 re-run serially and returned expected product outcomes.",
+      "status": "operational_constraint_not_product_defect",
+      "note": "默认 120 requests/min 且所有非公开请求（含 Job 轮询）计数；演示应串行或降低轮询频率。"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": "materials-agent/studio-demo-defect-register/v1",
+  "generated_at": "2026-12-30T23:38:09.362576+00:00",
+  "summary": {
+    "total": 17,
+    "p0": 5,
+    "p1": 7,
+    "p2": 2,
+    "verification_gap": 3
+  },
+  "defects": [
+    {
+      "defect_id": "SD-P0-01",
+      "severity": "P0",
+      "category": "routing_and_formula_extraction",
+      "title": "显式氧化态题被截成 Li，未对 LiCoO2 执行显式价态校验",
+      "observed": "Card 03 调用 resolve_material(query=Li) 与 check_composition_feasibility(formula=Li)，返回 Li 总电荷 +1。",
+      "expected": "读取完整 LiCoO2 和显式价态 {Li:+1, Co:+3, O:-2}，调用 validate_charge 返回总电荷 0。",
+      "evidence_refs": [
+        "raw/studio_prompt_cards_enriched.json#card=3",
+        "docs/demo_validation_cases.json#DV-002"
+      ],
+      "code_locations": [
+        "agent/core.py:2609",
+        "agent/core.py:6692"
+      ],
+      "impact": "化学基础演示出现明显错误；适合现场展示的高可信题变成 P0。",
+      "recommended_fix": "先识别显式价态与目标化学式；完整化学式优先于价态标记中的单元素 token；显式价态请求增加集中式 validate_charge 路由与 formatter。",
+      "demo_action_before_fix": "不要演示 Card 03；可改用工具实验室直接调用 validate_charge（DV-002 已通过）。"
+    },
+    {
+      "defect_id": "SD-P0-02",
+      "severity": "P0",
+      "category": "scientific_contract_and_answer_fidelity",
+      "title": "fcc Cu 晶胞工具语义与最终回答冲突，质量状态自相矛盾",
+      "observed": "工具返回 primitive 结果 n_atoms=1、a=2.553、V=11.76；最终回答改写为 conventional 结果 4、3.61、47.05。验证层报 unsupported_numbers=[47.05] 且答案整体 degraded，但内部 verification/quality_contract 仍为 verified/answer_allowed=true。",
+      "expected": "工具语义、测试断言和演示题一致：若用户说 fcc Cu 晶胞 a=3.61，应返回 conventional cell，或明确标注 primitive cell 转换；最终回答不得覆盖工具值；失败时各层状态一致。",
+      "evidence_refs": [
+        "raw/studio_prompt_cards_enriched.json#card=5",
+        "docs/demo_validation_cases.json#DV-003"
+      ],
+      "code_locations": [
+        "mcp_servers/materials_calc.py:402",
+        "agent/core.py:7316"
+      ],
+      "impact": "同一回答同时出现两套冲突数值，科学可信度和质量治理均受损。",
+      "recommended_fix": "明确 conventional/primitive 契约；修正 build_crystal 或 prompt/测试；禁止 LLM 改写确定性工具数值；统一 verification、quality_contract、外层 review_required 状态。",
+      "demo_action_before_fix": "禁用 Card 05；不要以当前工具结果作为晶胞构建样例。"
+    },
+    {
+      "defect_id": "SD-P0-03",
+      "severity": "P0",
+      "category": "bandgap_route",
+      "title": "BandGap 四张 Studio 快捷卡片被 MP 查询截走或变成任务失败",
+      "observed": "Card 22/24/25 走 discover_materials；Card 23 的 predict_property unsupported_input 被升级为 job failed，没有可读答案。",
+      "expected": "BandGap 明确预测题走本地 band_gap_rf Guard/模型；unsupported/missing feature 返回可读 needs_review/fail-closed 结果，不静默改走 MP。",
+      "evidence_refs": [
+        "raw/studio_prompt_cards_enriched.json#cards=22,23,24,25",
+        "docs/demo_validation_cases.json#DV-011,DV-012,DV-013,DV-019"
+      ],
+      "code_locations": [
+        "agent/core.py:6482",
+        "agent/materials_project_route.py:400"
+      ],
+      "impact": "无法在 Studio 展示 BandGap 适用性、模型指纹、单位、科学边界和 Guard fail-closed。",
+      "recommended_fix": "增加集中式 BandGap 确定性路由（明确预测/模型指纹/适用性语境优先于 MP）；增加 fail-closed formatter；避免工具错误被无差别升级为 job failure。",
+      "demo_action_before_fix": "BandGap 改用工具实验室直接调用 predict_property；不要展示 Card 22–25。"
+    },
+    {
+      "defect_id": "SD-P0-04",
+      "severity": "P0",
+      "category": "recipe_validation_route",
+      "title": "实验配方契约校验未调用 validate_recipe_record",
+      "observed": "Card 29 走 search_literature，由 Qwen 给出通用化学解释，完全没有确定性校验结果。",
+      "expected": "命中配方校验意图，调用 validate_recipe_record，输出 schema/字段/范围校验与 evidence，不写入 ELN。",
+      "evidence_refs": [
+        "raw/studio_prompt_cards_enriched.json#card=29"
+      ],
+      "code_locations": [
+        "agent/core.py",
+        "mcp_servers/materials_calc.py"
+      ],
+      "impact": "演示的“只做契约校验”变成了通用问答，核心工具价值不可见。",
+      "recommended_fix": "增加集中式 validate_recipe_record 路由和结构化 formatter；对写入 ELN 保持明确只读边界。",
+      "demo_action_before_fix": "改用工具实验室直接调用 validate_recipe_record（DV-017 已通过）。"
+    },
+    {
+      "defect_id": "SD-P1-07",
+      "severity": "P1",
+      "category": "annotated_overlay_input_guard",
+      "title": "已绘制的曲线 overlay 再作为输入时，4 标签仅恢复 2 曲线仍被自证通过",
+      "observed": "标准原始输入 data/demo_samples/07_vs4_raman.jpg 经 SP-07 验证可提取 4/4 条曲线、完整标签和 cm⁻¹ 峰位；但把已绘制的 07_vs4_raman_overlay.png 再输入时，semantic_context.labels 有 4 项、n_curves=2，curve_quality.expected_curves=2、passed=true，外层 status=ok/review_required=false。",
+      "expected": "原始图继续作为主输入；若检测到图例/标题标签数与已恢复曲线数不一致，应强制 needs_review，且不应把 overlay 图视为新的原始谱图。",
+      "evidence_refs": [
+        "raw/studio_demo_sample_pack_results.json#SP-07",
+        "raw/studio_prompt_cards_enriched.json#cards=11,12",
+        "raw/studio_attachment_results.json#cards=11,12"
+      ],
+      "code_locations": [
+        "mcp_servers/matcurvs_tool.py",
+        "agent/core.py"
+      ],
+      "impact": "标准 Demo 不应受影响；但用户误把系统导出的 overlay 再上传时，可能得到缺曲线却显示成功的二次结果。",
+      "recommended_fix": "将 OCR 图例数量纳入 completeness gate；标签数大于已恢复曲线数时强制 review；增加 overlay/annotation 输入识别或明确提示。",
+      "demo_action_before_fix": "Card 11/12 使用 07_vs4_raman.jpg；不要使用 07_vs4_raman_overlay.png 作为输入。"
+    },
+    {
+      "defect_id": "SD-P0-06",
+      "severity": "P0",
+      "category": "evidence_sufficiency",
+      "title": "证据不足题未拒答，仍输出泛化稳定性分析并标记 verified",
+      "observed": "Card 17 / DV-028 返回 LTA、YSZ 等缺失材料身份的通用分析；status=ok，review_required=false，verification.status=verified。",
+      "expected": "识别缺具体材料、温度/压力范围、环境和实验来源，返回 needs_review/insufficient，列出缺失字段，不给出貌似可用的稳定性结论。",
+      "evidence_refs": [
+        "raw/studio_prompt_cards_enriched.json#card=17",
+        "raw/studio_chat_sequential.json#DV-028"
+      ],
+      "code_locations": [
+        "agent/retriever.py",
+        "agent/core.py",
+        "agent/quality_contract.py"
+      ],
+      "impact": "主张的 evidence sufficiency 与 OOD 治理在 Chat 层未闭环。",
+      "recommended_fix": "增加问题充分性检查与字段缺槽检测；将泛化片段与问题实体/条件覆盖分离；缺字段时强制 needs_review；修正当前 token 覆盖率 OOC 判定的误放行。",
+      "demo_action_before_fix": "不要演示 Card 17；工具层 OOD 检索题仍可演示（返回 0 条并 needs_review）。"
+    },
+    {
+      "defect_id": "SD-P1-01",
+      "severity": "P1",
+      "category": "xrd_uncalibrated_output",
+      "title": "未标定 XRD 图像仍在正文输出角度和 d-spacing",
+      "observed": "Card 14 明确说明 x 轴未可靠标定，却同时输出 0.200°、0.245° 与 d≈441/360 Å。",
+      "expected": "x 轴未标定时只输出像素坐标与趋势，不输出物理角度和 d-spacing。",
+      "evidence_refs": [
+        "raw/studio_attachment_results.json#card=14"
+      ],
+      "code_locations": [
+        "agent/core.py:5120",
+        "agent/core.py:4681"
+      ],
+      "impact": "输出边界自相矛盾，容易把像素值误读成物理量。",
+      "recommended_fix": "formatter 根据 coordinate_space/x_axis_calibrated 决定单位和字段；uncalibrated 时禁用 degree 和 d-spacing 文案。",
+      "demo_action_before_fix": "如需演示未标定 XRD，禁用 Card 14 旧回答；可只展示 tools lab 的结构化 degraded 字段。"
+    },
+    {
+      "defect_id": "SD-P1-02",
+      "severity": "P1",
+      "category": "batch_contract",
+      "title": "ZIP 20 文件前后端契约不一致且前端静默截断",
+      "observed": "Studio 文案声明 ZIP 展开后最多 20 个；API 接受 21 个并返回 200；前端 uploadSelection 随后 items.slice(0, 20)。",
+      "expected": "API 与 UI 使用同一上限；超限返回清晰 400 或 UI 明确展示截断。",
+      "evidence_refs": [
+        "raw/studio_batch_results.json#archive_over_limit"
+      ],
+      "code_locations": [
+        "web/studio.html:2156",
+        "web/studio.html:5204",
+        "agent/api.py:2572"
+      ],
+      "impact": "用户可能误以为全部文件已处理，实际第 21 个起被静默丢弃。",
+      "recommended_fix": "统一 MAX_BATCH_FILES=20；API 超限显式拒绝；前端不得静默 slice。",
+      "demo_action_before_fix": "演示只上传 1–2 个文件，避免展示 ZIP 边界。"
+    },
+    {
+      "defect_id": "SD-P1-03",
+      "severity": "P1",
+      "category": "test_contract_drift",
+      "title": "DV-012/013 断言路径与实际结构化响应不一致",
+      "observed": "契约断言检查 result.result.status/review_required；实际业务状态字段是 result.result.applicability_status，review_required 位于 tool envelope。",
+      "expected": "测试用例断言与公开响应 schema 一致。",
+      "evidence_refs": [
+        "raw/studio_28_results.json#DV-012,DV-013",
+        "docs/demo_validation_cases.json"
+      ],
+      "code_locations": [
+        "docs/demo_validation_cases.json#DV-012",
+        "docs/demo_validation_cases.json#DV-013"
+      ],
+      "impact": "Guard 行为正确却显示 2 个假失败，削弱验证脚本可信度。",
+      "recommended_fix": "更新断言路径为 applicability_status 与 envelope 级 review_required；保留 model_invoked/inference_call_count 的 fail-closed 断言。",
+      "demo_action_before_fix": "运行验证时注明 DV-012/013 是断言漂移，不是产品行为失败。"
+    },
+    {
+      "defect_id": "SD-P1-04",
+      "severity": "P1",
+      "category": "composition_feasibility_route",
+      "title": "BaTiO3 化学计量可行性题被 MP 路由截走",
+      "observed": "Card 04 只调用 discover_materials，未调用 check_composition_feasibility（SMACT）。",
+      "expected": "同时或优先展示 SMACT 规则筛查，并明确区分热力学稳定性与实验可合成性。",
+      "evidence_refs": [
+        "raw/studio_prompt_cards_enriched.json#card=4"
+      ],
+      "code_locations": [
+        "agent/materials_project_route.py:400",
+        "agent/core.py:6482"
+      ],
+      "impact": "卡片标题与答案能力不匹配，未展示 SMACT 的规则边界。",
+      "recommended_fix": "将明确要求 SMACT/化学计量可行性的请求优先路由到 check_composition_feasibility，再按需补充 MP。",
+      "demo_action_before_fix": "改用工具实验室直接调用 check_composition_feasibility。"
+    },
+    {
+      "defect_id": "SD-P1-05",
+      "severity": "P1",
+      "category": "recipe_extraction",
+      "title": "PDF 配方草稿的证据门槛偏弱：合成题生成 PHF，真实论文仅得到 0 前驱体推断",
+      "observed": "无实测数据的合成英文说明被抽为目标化学式 PHF；真实 13 页综述 SP-01 虽生成 recipe_draft 并强制 review，但 precursors=0，LiFePO4 仅由正文低置信推断，4 个工艺步骤也缺少温度/时长。",
+      "expected": "无法确认化学式、前驱体或工艺数量时留空并明确缺槽；不把普通英文子串拼成元素式，不把文献综述背景句包装成可执行配方。",
+      "evidence_refs": [
+        "raw/studio_attachment_results.json#card=21",
+        "raw/studio_demo_sample_pack_results.json#SP-01"
+      ],
+      "code_locations": [
+        "agent/paper_processor.py",
+        "mcp_servers/materials_calc.py"
+      ],
+      "impact": "虽然有复核保护，现场展示的配方草稿仍缺少可执行信息。",
+      "recommended_fix": "提高 formula candidate 的上下文与配比证据门槛；无前驱体/数量/化学语义时 target_formula=null。",
+      "demo_action_before_fix": "不要把 Card 21 作为主演示；真实 PDF 只适合预跑后讲解 review draft。"
+    },
+    {
+      "defect_id": "SD-P1-06",
+      "severity": "P1",
+      "category": "api_contract",
+      "title": "MP limit=100 被静默钳制为 50",
+      "observed": "工具请求 limit=100 返回 HTTP 200 与成功结果，实际内部按最大值 50 截断。",
+      "expected": "Schema 声明 maximum 并拒绝越界，或明确返回 clamped 元数据；行为与 UI 文案一致。",
+      "evidence_refs": [
+        "raw/studio_mp_results.json#invalid_limit"
+      ],
+      "code_locations": [
+        "agent/materials_project_route.py:396"
+      ],
+      "impact": "调用方可能误以为拿到完整 100 条结果。",
+      "recommended_fix": "参数 schema 明确最大 50；路由层超限返回参数错误，或在响应中暴露 requested_limit/effective_limit/clamped=true。",
+      "demo_action_before_fix": "演示只使用 limit≤50。"
+    },
+    {
+      "defect_id": "SD-P2-01",
+      "severity": "P2",
+      "category": "local_trace_access_boundary",
+      "title": "本地模式 Trace 跨用户可读，与 Job/Artifact/Review 隔离行为不一致",
+      "observed": "本地 role=local 时 /v1/traces/{id} 将 owner=None；换用户请求同一 trace 返回 200（内容脱敏）。公开认证模式有 404 隔离测试。",
+      "expected": "本地演示模式若允许共享 Trace，应显式文档化并保持可审计；公开模式维持强隔离。",
+      "evidence_refs": [
+        "STUDIO_WORKBENCH_TRACE_ARTIFACT_REVIEW_AUDIT.json"
+      ],
+      "code_locations": [
+        "agent/api.py:1399"
+      ],
+      "impact": "本地演示可用，但会与同页 Job/Artifact/Review 404 语义产生观感差异。",
+      "recommended_fix": "统一本地演示语义或增加 local-mode 显式标记；确保公开模式持续由自动化测试锁定。",
+      "demo_action_before_fix": "如演示隔离，使用 Job/Artifact/Review 的跨用户 404；不要用本地 Trace 讲严格多租户隔离。"
+    },
+    {
+      "defect_id": "SD-P2-02",
+      "severity": "P2",
+      "category": "release_governance",
+      "title": "历史 Roadmap 冻结哈希门禁与当前文件不一致（4 个测试失败）",
+      "observed": "全量回归 1570 passed / 4 failed；4 个失败均为 Phase 0/Phase 5 冻结 SHA 与当前 docs/ARCHITECTURE.md、agent/api.py 不一致。",
+      "expected": "冻结基线需要明确版本升级/重冻结流程；不能在本任务中静默重刷历史证据。",
+      "evidence_refs": [
+        "TEST_EVIDENCE.json"
+      ],
+      "code_locations": [
+        "agent/tests/test_roadmap_phase0_baseline.py",
+        "agent/tests/test_roadmap_phase5.py",
+        "agent/tests/test_roadmap_phase5_live_acceptance.py"
+      ],
+      "impact": "Studio 主链路可运行，但仓库级发布回归不是全绿。",
+      "recommended_fix": "由版本治理流程决定是否建立新 Phase 版本并保留旧冻结文件；不得把旧文件就地覆盖后冒充原证据。",
+      "demo_action_before_fix": "对外表述为“业务测试 1570 passed；4 个历史哈希门禁红灯待版本治理”，不能说“全量测试全绿”。"
+    },
+    {
+      "defect_id": "SD-GAP-01",
+      "severity": "verification_gap",
+      "category": "pdf_demo_fixture_coverage",
+      "title": "PDF 卡片内置 fixture 无图，尚未覆盖 Card 18 XRD 曲线与 Card 19 Rietveld 模板",
+      "observed": "Card 18/19/20/21 的快捷卡测试共用 1 页无图合成 PDF；随后补充的真实 PDF SP-01/SP-02 已验证 Figure/曲线/ZIP 主链路，但两份文件都不是 XRD 或 Rietveld 论文，Card 18/19 的精确任务仍缺受控 fixture。",
+      "expected": "为 PDF→Figure→曲线→配方建立带明确授权与人工可核对的小型真实/受控 fixture。",
+      "evidence_refs": [
+        "raw/studio_attachment_results.json#cards=18,19,20,21",
+        "raw/studio_demo_sample_pack_results.json#SP-01,SP-02"
+      ],
+      "code_locations": [
+        "agent/paper_processor.py"
+      ],
+      "impact": "真实 PDF Figure/曲线提取已获条件验证，但不能据此宣称 XRD/Rietveld PDF 卡片已完成全链路验证。",
+      "recommended_fix": "新增公开/自制受控带图 PDF fixture；逐项断言 Figure 定位、曲线提取、来源页码和配方抽取；不要把合成 PDF 的成功说成真实论文能力。",
+      "demo_action_before_fix": "SP-01/SP-02 只作真实长文献边界演示；Card 18/19 继续使用独立图片样例 10_sno2_xrd.jpg 与 11_rietveld_template.jpg。"
+    },
+    {
+      "defect_id": "SD-GAP-02",
+      "severity": "verification_gap",
+      "category": "browser_visual_regression",
+      "title": "缺少真实浏览器截图与布局回归",
+      "observed": "环境未安装 Chromium/Chrome/Firefox、Playwright、Selenium；仅完成 HTTP 200、HTML/DOM 静态、JS 语法与 Node harness 检查。",
+      "expected": "真实浏览器至少覆盖 1440×900 与 1280×720 的截图、文本框拉伸、滚动、快捷卡复点、面板切换和视觉不重叠。",
+      "evidence_refs": [
+        "raw/studio_ui_static_audit.json",
+        "STUDIO_BROWSER_VERIFICATION_STATUS.json"
+      ],
+      "code_locations": [
+        "web/studio.html"
+      ],
+      "impact": "不能对“页面观感、滚动条、响应式布局”做最终视觉签字。",
+      "recommended_fix": "在已有浏览器工具的环境中执行截图回归；本任务不安装依赖、不修改共享环境。",
+      "demo_action_before_fix": "演示前由人工在目标浏览器和分辨率下走一遍 Runbook 中的视觉检查项。"
+    },
+    {
+      "defect_id": "SD-GAP-03",
+      "severity": "verification_gap",
+      "category": "memory_live_scope",
+      "title": "Memory 初版在隔离脚本中通过，但运行服务默认禁用",
+      "observed": "/v1/memory/status 返回 enabled=false、memory_disabled；scripts/demo_memory.py 的 6 个隔离场景全部通过。",
+      "expected": "若要进行 Studio Memory 演示，需单独授权启用隔离实例并明确 UI/API 入口。",
+      "evidence_refs": [
+        "STUDIO_WORKBENCH_TRACE_ARTIFACT_REVIEW_AUDIT.json#service.memory_status_live"
+      ],
+      "code_locations": [
+        "agent/memory/runtime.py",
+        "scripts/demo_memory.py"
+      ],
+      "impact": "当前 Studio 不能直接展示“记忆跨会话召回”；只能展示 CLI/隔离候选原型证据。",
+      "recommended_fix": "在许可边界内为演示建立独立 SQLite 和 opt-in 配置；不要把禁用状态说成 Studio 已上线记忆。",
+      "demo_action_before_fix": "Memory 只做隔离 CLI 演示，不放入 Studio 主演示。"
+    }
+  ]
+}

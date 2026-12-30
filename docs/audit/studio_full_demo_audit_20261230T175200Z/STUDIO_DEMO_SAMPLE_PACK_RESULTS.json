@@ -1,0 +1,521 @@
+{
+  "schema_version": "materials-agent/studio-demo-sample-pack-results/v1",
+  "generated_at": "2026-12-30T23:38:16.000377+00:00",
+  "source_raw": "raw/studio_demo_sample_pack_results.json",
+  "base_url": "http://127.0.0.1:8090",
+  "summary": {
+    "probes": 7,
+    "technical_pass": 7,
+    "job_succeeded": 7,
+    "envelope_outcomes": {
+      "degraded": 3,
+      "ok": 4
+    },
+    "review_required_count": 3,
+    "artifact_id_total": 42,
+    "live_primary_image_demos": [
+      "SP-03",
+      "SP-04",
+      "SP-05",
+      "SP-07"
+    ],
+    "boundary_demos": [
+      "SP-06"
+    ],
+    "long_running_real_pdf_demos": [
+      "SP-01",
+      "SP-02"
+    ],
+    "duration_ms": {
+      "min": 3107.7,
+      "p50": 5125.9,
+      "p95": 233130.9,
+      "max": 233130.9
+    },
+    "do_not_use_as_input": [
+      "data/demo_samples/07_vs4_raman_overlay.png"
+    ]
+  },
+  "results": [
+    {
+      "probe_id": "SP-01",
+      "file": "data/demo_samples/05_p06_wang_li_ion.pdf",
+      "file_bytes": 4719331,
+      "source_sha256": "a9d332df1e4df1de58bb241256e40f8815628e95168db58d863980b38ecc7b5d",
+      "demo_role": "real_pdf_long_running_boundary",
+      "recommended_for_live_demo": false,
+      "technical_pass": true,
+      "job_id": "job_8af23dc3bf614b628ee1",
+      "user_id": "studio-sample-sp-01-6a5ee0ba",
+      "trace_id": "trace_23f619ba69574aa68ca4e19eeb6069c0",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "verification_status": "degraded",
+      "tool_names": [
+        "process_paper"
+      ],
+      "artifact_ids": [
+        "259dc78317dbaea4_ad4fc3a1"
+      ],
+      "artifact_id_count": 1,
+      "answer_chars": 3684,
+      "duration_ms": 233130.9,
+      "source_page_count": 13,
+      "output_page_count": 13,
+      "page_count_matches": true,
+      "answer_heading_outline": [
+        "论文概览",
+        "一句话结论",
+        "关键结论（中英对照）",
+        "材料与元素",
+        "实验条件与量化信息",
+        "方法与表征",
+        "图表与曲线",
+        "可靠性与限制"
+      ],
+      "key_observations": [
+        "真实 13 页综述 PDF；输出页数与源文件一致。",
+        "定位 7 个 Figure，完成 3 个曲线图分析、40 条曲线。",
+        "recipe_draft 强制 review，但 0 个前驱体，目标化学式 LiFePO4 仅为低置信正文推断。",
+        "耗时约 233 秒；适合预跑证据与 ZIP 复核，不适合现场等待。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 1,
+        "artifact_returned": 1,
+        "artifact_types": {
+          "job_output.zip": 1
+        },
+        "events_total": 211,
+        "events_truncated": true,
+        "traces_total": 1,
+        "reviews_total": 13,
+        "aggregation_complete": false,
+        "job_output_zip": {
+          "artifact_id": "259dc78317dbaea4_ad4fc3a1",
+          "download_http_status": 200,
+          "bytes": 14738314,
+          "sha256": "259dc78317dbaea495f000f5b6c681cfe44de5b5182499eed9dd6885e32e76c4",
+          "entry_count": 77,
+          "curve_csv_count": 9,
+          "curve_json_count": 12,
+          "figure_render_count": 7,
+          "panel_png_count": 12,
+          "contains_paper_json": true,
+          "contains_figure_catalog": true,
+          "contains_recipe_draft": true,
+          "contains_review_queue": true
+        }
+      }
+    },
+    {
+      "probe_id": "SP-02",
+      "file": "data/demo_samples/06_li_s_bht_curves.pdf",
+      "file_bytes": 3197531,
+      "source_sha256": "0e16df512bd8261aa08c1f3c0b7caee2ab34289adde523dbe8dad06570dc88e9",
+      "demo_role": "real_pdf_long_running_boundary",
+      "recommended_for_live_demo": false,
+      "technical_pass": true,
+      "job_id": "job_6e15ca927a83475ea5ad",
+      "user_id": "studio-sample-sp-02-e5076783",
+      "trace_id": "trace_775b180a768742afbac645d2f0ef7eb8",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "verification_status": "degraded",
+      "tool_names": [
+        "process_paper"
+      ],
+      "artifact_ids": [
+        "0979ae1b02d3e1de_01eb2c97"
+      ],
+      "artifact_id_count": 1,
+      "answer_chars": 2552,
+      "duration_ms": 122072.8,
+      "source_page_count": 6,
+      "output_page_count": 6,
+      "page_count_matches": true,
+      "answer_heading_outline": [
+        "论文概览",
+        "一句话结论",
+        "关键结论（中英对照）",
+        "材料与元素",
+        "实验条件与量化信息",
+        "方法与表征",
+        "图表与曲线",
+        "可靠性与限制"
+      ],
+      "key_observations": [
+        "真实 6 页论文 PDF；输出页数与源文件一致。",
+        "定位 5 个 Figure，完成 3 个曲线图分析、15 条曲线。",
+        "结果强制 review；耗时约 122 秒，适合预跑或录屏。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 1,
+        "artifact_returned": 1,
+        "artifact_types": {
+          "job_output.zip": 1
+        },
+        "events_total": 104,
+        "events_truncated": true,
+        "traces_total": 1,
+        "reviews_total": 11,
+        "aggregation_complete": false,
+        "job_output_zip": {
+          "artifact_id": "0979ae1b02d3e1de_01eb2c97",
+          "download_http_status": 200,
+          "bytes": 7489903,
+          "sha256": "0979ae1b02d3e1de5811ecaa0fa1771309070cd53545d731a50f93118271ad25",
+          "entry_count": 64,
+          "curve_csv_count": 6,
+          "curve_json_count": 11,
+          "figure_render_count": 5,
+          "panel_png_count": 14,
+          "contains_paper_json": true,
+          "contains_figure_catalog": true,
+          "contains_recipe_draft": false,
+          "contains_review_queue": true
+        }
+      }
+    },
+    {
+      "probe_id": "SP-03",
+      "file": "data/demo_samples/10_sno2_xrd.jpg",
+      "file_bytes": 50252,
+      "source_sha256": "6599d6aa56f78a32afbf750ca797c3648c6aa4a7dc5bf15a3f84b8f6f5d7513e",
+      "demo_role": "primary_image_demo",
+      "recommended_for_live_demo": true,
+      "technical_pass": true,
+      "job_id": "job_6a633e315887435d8f49",
+      "user_id": "studio-sample-sp-03-8747b987",
+      "trace_id": "trace_3be6b8d0c57f45beaf63cfdc1ed63a11",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "90252d7ae0fbfee8_b7ffb31c",
+        "e025f9419b9db91a_f2421316",
+        "f83d0d0327c3664a_dc0f00f4",
+        "930e10506ad55782_33bdb837",
+        "226706017159c895_544e999d",
+        "61daf33bc407c735_0d147657",
+        "a72592ad61b29271_5acdcf02",
+        "ef4d189908000505_1282fe86"
+      ],
+      "artifact_id_count": 8,
+      "answer_chars": 1379,
+      "duration_ms": 5125.9,
+      "source_page_count": null,
+      "output_page_count": null,
+      "page_count_matches": null,
+      "answer_heading_outline": [
+        "图谱结论",
+        "材料与图例",
+        "曲线与峰位",
+        "可靠性与限制",
+        "数据与下载"
+      ],
+      "key_observations": [
+        "正确识别 SnO2 XRD 三条曲线及样品名。",
+        "x 轴可标定，输出候选 2θ 的 Bragg d 间距，同时提示仍需确认波长与物相卡片。",
+        "结果为 ok / verified / 不需 review，适合主演示。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 8,
+        "artifact_returned": 8,
+        "artifact_types": {
+          "job_output.json": 1,
+          "job_output.png": 1,
+          "job_output.xlsx": 3,
+          "job_output.csv": 3
+        },
+        "events_total": 3,
+        "events_truncated": false,
+        "traces_total": 1,
+        "reviews_total": 0,
+        "aggregation_complete": false
+      }
+    },
+    {
+      "probe_id": "SP-04",
+      "file": "data/demo_samples/11_rietveld_template.jpg",
+      "file_bytes": 38579,
+      "source_sha256": "242c5d1ec8767b78b404caa0d0ce5352203cccd12d6ab965be8872e967c4c207",
+      "demo_role": "primary_image_demo",
+      "recommended_for_live_demo": true,
+      "technical_pass": true,
+      "job_id": "job_cf4d2fb870c8410baaf6",
+      "user_id": "studio-sample-sp-04-d773cf1b",
+      "trace_id": "trace_1fddc10df99b45748cb6c969df3e4290",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "e5a630c1818f4876_722d82f6",
+        "3c7e306947313c9b_bb942a90",
+        "a5d5f8117eb87fb4_4af05b1b",
+        "d4f138b462ce0105_45064d74",
+        "e08ee62cb34e6088_b6eeeeae",
+        "87ad120384390bf2_310a68bc",
+        "c4fd5964276f45e4_45de78ab",
+        "b74d5ec1ced24266_eec19db6"
+      ],
+      "artifact_id_count": 8,
+      "answer_chars": 1503,
+      "duration_ms": 4127.9,
+      "source_page_count": null,
+      "output_page_count": null,
+      "page_count_matches": null,
+      "answer_heading_outline": [
+        "图谱结论",
+        "材料与图例",
+        "曲线与峰位",
+        "方法与证据",
+        "坐标与标定",
+        "可靠性与限制",
+        "数据与下载"
+      ],
+      "key_observations": [
+        "正确绑定 Sim、Exp、Difference 三角色并识别 Bragg 反射刻度。",
+        "明确说明图中无精修数值，不能从渲染图计算 Rwp/GOF 或相含量。",
+        "结果为 ok / verified / 不需 review，适合主演示。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 8,
+        "artifact_returned": 8,
+        "artifact_types": {
+          "job_output.json": 1,
+          "job_output.png": 1,
+          "job_output.xlsx": 3,
+          "job_output.csv": 3
+        },
+        "events_total": 3,
+        "events_truncated": false,
+        "traces_total": 1,
+        "reviews_total": 0,
+        "aggregation_complete": false
+      }
+    },
+    {
+      "probe_id": "SP-05",
+      "file": "data/demo_samples/03_al2p_xps.jpg",
+      "file_bytes": 40338,
+      "source_sha256": "74886753ef910ac911cce2a27f2d97a024329818a80dce649b3bce3c99e91b28",
+      "demo_role": "primary_image_demo",
+      "recommended_for_live_demo": true,
+      "technical_pass": true,
+      "job_id": "job_5dd7d03fbc644890b148",
+      "user_id": "studio-sample-sp-05-d5b8c8b5",
+      "trace_id": "trace_2d9923ff51b84ebab0bdd5dbf70a94fb",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "6092422bf46de486_ef1b90ba",
+        "f3928c7768bd7cba_2a81b66a",
+        "6c839ef46e07ff12_ad4d5bda",
+        "43c0b0462a196ef9_75790502",
+        "d825cb40dc51bcc1_78d27326",
+        "4dec91a25197d401_c8a1b9b4",
+        "d078db999e8252d1_0a2facb8",
+        "1908e7049802d6f0_33b05ae4"
+      ],
+      "artifact_id_count": 8,
+      "answer_chars": 797,
+      "duration_ms": 5132.0,
+      "source_page_count": null,
+      "output_page_count": null,
+      "page_count_matches": null,
+      "answer_heading_outline": [
+        "图谱结论",
+        "材料与图例",
+        "曲线与峰位",
+        "可靠性与限制",
+        "数据与下载"
+      ],
+      "key_observations": [
+        "正确识别 XPS Al 2p 三条样品谱及 LIA / Delithiated LIA / Al2O3 标签。",
+        "明确区分相对峰高与积分面积，提示未做基线扣除和分峰拟合不能定量价态比例。",
+        "结果为 ok / verified / 不需 review，适合主演示。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 8,
+        "artifact_returned": 8,
+        "artifact_types": {
+          "job_output.json": 1,
+          "job_output.png": 1,
+          "job_output.xlsx": 3,
+          "job_output.csv": 3
+        },
+        "events_total": 3,
+        "events_truncated": false,
+        "traces_total": 1,
+        "reviews_total": 0,
+        "aggregation_complete": false
+      }
+    },
+    {
+      "probe_id": "SP-06",
+      "file": "data/demo_samples/04_si2p_xps.jpg",
+      "file_bytes": 38341,
+      "source_sha256": "33cb03bd37a0ccae15b1d1ca488e0d8a83655418a48f26377e5de664d88c2787",
+      "demo_role": "review_boundary_demo",
+      "recommended_for_live_demo": true,
+      "technical_pass": true,
+      "job_id": "job_9dfe7e8169ca4e0da360",
+      "user_id": "studio-sample-sp-06-8f806e2f",
+      "trace_id": "trace_be6cec7f36d44915a47207046779a7c9",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "verification_status": "degraded",
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "1f260d26fa7f2930_0e999f3f",
+        "0de140262014c821_d998fb59",
+        "ed9867a01df976f8_f3ae403f",
+        "532e17e8514fd8b8_d35a9e50",
+        "020b441dba11ee4d_49d37feb",
+        "978711bc3f648adf_e222c9a8"
+      ],
+      "artifact_id_count": 6,
+      "answer_chars": 908,
+      "duration_ms": 4119.8,
+      "source_page_count": null,
+      "output_page_count": null,
+      "page_count_matches": null,
+      "answer_heading_outline": [
+        "图谱结论",
+        "材料与图例",
+        "曲线与峰位",
+        "可靠性与限制",
+        "数据与下载"
+      ],
+      "key_observations": [
+        "XPS Si 2p 曲线可提取，但图例/样品名只绑定 1/2，结果正确降级为 degraded。",
+        "review_required=true，适合演示质量门与人工复核入口。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 6,
+        "artifact_returned": 6,
+        "artifact_types": {
+          "job_output.json": 1,
+          "job_output.png": 1,
+          "job_output.xlsx": 2,
+          "job_output.csv": 2
+        },
+        "events_total": 3,
+        "events_truncated": false,
+        "traces_total": 1,
+        "reviews_total": 1,
+        "aggregation_complete": false
+      }
+    },
+    {
+      "probe_id": "SP-07",
+      "file": "data/demo_samples/07_vs4_raman.jpg",
+      "file_bytes": 44296,
+      "source_sha256": "1480ed0d47aed1f32e86487f9142fb7c2a3c0a6016b4785912c9bded40a94c74",
+      "demo_role": "primary_image_demo",
+      "recommended_for_live_demo": true,
+      "technical_pass": true,
+      "job_id": "job_6e0586304b3e4455a868",
+      "user_id": "studio-sample-sp-07-49e98552",
+      "trace_id": "trace_21d0367dfcec42d1ab6e663fd9766cc0",
+      "job_status": "succeeded",
+      "result_http_status": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "17c453b9947740c2_2a9a3473",
+        "b3409d729565d770_6406d246",
+        "16e244a23c840ee8_0e6ddce2",
+        "720becb1396188c4_4976edcd",
+        "c9496487a30c2501_9795b821",
+        "5d2f151b4148de99_d9bdc6fc",
+        "1c4531c9b2e2e258_dd2850c7",
+        "6d8a0dd2249229cb_6b657068",
+        "b230b052376d2ae6_72127048",
+        "5e1d2cb0bffb8143_0ea5583f"
+      ],
+      "artifact_id_count": 10,
+      "answer_chars": 933,
+      "duration_ms": 3107.7,
+      "source_page_count": null,
+      "output_page_count": null,
+      "page_count_matches": null,
+      "answer_heading_outline": [
+        "图谱结论",
+        "材料与图例",
+        "曲线与峰位",
+        "可靠性与限制",
+        "数据与下载"
+      ],
+      "key_observations": [
+        "原始 JPG 正确提取 4/4 条 Raman 曲线和四个样品名。",
+        "输出峰位使用 cm⁻¹，主峰 992.524 cm⁻¹；纵轴未标定边界说明正确。",
+        "结果为 ok / verified / 不需 review，适合主演示。"
+      ],
+      "workbench": {
+        "available": true,
+        "http_status": 200,
+        "artifact_total": 10,
+        "artifact_returned": 10,
+        "artifact_types": {
+          "job_output.json": 1,
+          "job_output.png": 1,
+          "job_output.xlsx": 4,
+          "job_output.csv": 4
+        },
+        "events_total": 3,
+        "events_truncated": false,
+        "traces_total": 1,
+        "reviews_total": 0,
+        "aggregation_complete": false
+      }
+    }
+  ]
+}

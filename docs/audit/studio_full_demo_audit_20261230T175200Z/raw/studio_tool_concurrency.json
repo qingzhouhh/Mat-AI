@@ -1,0 +1,103 @@
+{
+  "schema_version": "mat-ai/studio-tool-concurrency-probe/v1",
+  "generated_at": "2026-12-30T17:42:30.249636+00:00",
+  "concurrency": 8,
+  "results": [
+    {
+      "index": 0,
+      "tool": "parse_composition",
+      "user_id": "concurrency-0-ccf1f986",
+      "submit_http": 200,
+      "job_id": "job_fcaefb2aef85485db91a",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1133.1
+    },
+    {
+      "index": 1,
+      "tool": "parse_composition",
+      "user_id": "concurrency-1-adc66962",
+      "submit_http": 200,
+      "job_id": "job_43495ca7f18e44898187",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1135.1
+    },
+    {
+      "index": 2,
+      "tool": "parse_composition",
+      "user_id": "concurrency-2-4d751815",
+      "submit_http": 200,
+      "job_id": "job_887d189ae4f64837acde",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1125.6
+    },
+    {
+      "index": 3,
+      "tool": "parse_composition",
+      "user_id": "concurrency-3-f9e12191",
+      "submit_http": 200,
+      "job_id": "job_fa49e7fdaf8045bfb578",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1122.2
+    },
+    {
+      "index": 4,
+      "tool": "validate_charge",
+      "user_id": "concurrency-4-25c8a1ee",
+      "submit_http": 200,
+      "job_id": "job_021be53dc1e84cf882e2",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1136.2
+    },
+    {
+      "index": 5,
+      "tool": "validate_charge",
+      "user_id": "concurrency-5-4bcb61c7",
+      "submit_http": 200,
+      "job_id": "job_dbe22f297d5640eab6ef",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 2131.8
+    },
+    {
+      "index": 6,
+      "tool": "validate_charge",
+      "user_id": "concurrency-6-abc83e44",
+      "submit_http": 200,
+      "job_id": "job_52504bf011874f8e9c13",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1136.0
+    },
+    {
+      "index": 7,
+      "tool": "validate_charge",
+      "user_id": "concurrency-7-b316b4b6",
+      "submit_http": 200,
+      "job_id": "job_9ba79478000e42ea99bb",
+      "job_status": "succeeded",
+      "result_http": 200,
+      "envelope_status": "ok",
+      "duration_ms": 1137.1
+    }
+  ],
+  "summary": {
+    "submitted_200": 8,
+    "jobs_succeeded": 8,
+    "envelopes_ok": 8,
+    "duration_ms_p50": 1135.5,
+    "duration_ms_p95": 1137.1,
+    "duration_ms_max": 2131.8
+  }
+}

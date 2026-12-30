@@ -1,0 +1,2914 @@
+{
+  "schema_version": "materials-agent/studio-full-demo-results/v1",
+  "generated_at": "2026-12-30T23:38:16.000584+00:00",
+  "service_base_url": "http://127.0.0.1:8090",
+  "entry_smoke": {
+    "mp_library": [
+      {
+        "name": "discovery",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "duration_ms": 2058.9,
+        "error": null
+      },
+      {
+        "name": "archive_id",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "duration_ms": 2052.8,
+        "error": null
+      },
+      {
+        "name": "archive_formula",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "duration_ms": 1050.9,
+        "error": null
+      },
+      {
+        "name": "compare",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "duration_ms": 2058.1,
+        "error": null
+      },
+      {
+        "name": "invalid_blank_discovery",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "error",
+        "duration_ms": 1046.3,
+        "error": {
+          "code": "materials_project_query_required",
+          "error_class": "internal",
+          "retryable": false,
+          "detail": "缺少化学式、具体 mp-id 或筛选条件；概念问题不会查询数据库"
+        }
+      },
+      {
+        "name": "invalid_limit",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "duration_ms": 3083.0,
+        "error": null
+      }
+    ],
+    "literature": [
+      {
+        "name": "rietveld",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "result_count": 5,
+        "retrieval_mode": "hybrid_full",
+        "degraded": false,
+        "caveat": null
+      },
+      {
+        "name": "ml_materials",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "result_count": 1,
+        "retrieval_mode": "hybrid_full",
+        "degraded": false,
+        "caveat": null
+      },
+      {
+        "name": "ood",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "needs_review",
+        "result_count": 0,
+        "retrieval_mode": "hybrid_full",
+        "degraded": false,
+        "caveat": "本地静态文献库未发现足够的词面覆盖与重排支持；已拒绝返回仅语义相近但无法支持该查询的片段。"
+      },
+      {
+        "name": "empty_like",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "needs_review",
+        "result_count": 0,
+        "retrieval_mode": "hybrid_full",
+        "degraded": false,
+        "caveat": "本地静态文献库未收录实体“某种未公开新型陶瓷”；已丢弃仅语义相近但未包含该实体的片段。"
+      }
+    ],
+    "xrd_simulation": [
+      {
+        "name": "local_sio2",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "n_peaks": 12,
+        "resolution": null
+      },
+      {
+        "name": "local_si",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "n_peaks": 3,
+        "resolution": null
+      },
+      {
+        "name": "ambiguous_sio2",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "needs_review",
+        "n_peaks": null,
+        "resolution": "phase_selection_required"
+      },
+      {
+        "name": "mp_si",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "n_peaks": 8,
+        "resolution": null
+      },
+      {
+        "name": "phase_match",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "n_peaks": null,
+        "resolution": null
+      }
+    ],
+    "curve_calculation": [
+      {
+        "name": "summary",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1044.1
+      },
+      {
+        "name": "peaks",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1047.4
+      },
+      {
+        "name": "y_at_x",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1050.3
+      },
+      {
+        "name": "argmax_in_range",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1047.6
+      },
+      {
+        "name": "fwhm_main_peak",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1051.2
+      },
+      {
+        "name": "raman_id_ig_ratio",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1051.5
+      },
+      {
+        "name": "eis_high_freq_intercept",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1049.1
+      },
+      {
+        "name": "stacked",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1049.0
+      },
+      {
+        "name": "peak_ratio",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "data_status": "ok",
+        "duration_ms": 1045.8
+      },
+      {
+        "name": "missing_x_query",
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "needs_review",
+        "review_required": true,
+        "data_status": "insufficient_input",
+        "duration_ms": 2055.8
+      }
+    ],
+    "batch": {
+      "archive_upload": {
+        "http_status": 200,
+        "count": 2
+      },
+      "archive_21_files": {
+        "http_status": 200,
+        "count": 21,
+        "contract_finding": "UI 声明 20 个上限，但服务返回 21 个，前端随后静默截断到 20。"
+      },
+      "paper_batch_summary": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "item_count": 1,
+        "artifact_count": 3
+      },
+      "mixed_chat_batch": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "item_count": 2
+      },
+      "image_batch": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "item_count": 2
+      }
+    }
+  },
+  "demo_sample_pack": {
+    "schema_version": "materials-agent/studio-demo-sample-pack-results/v1",
+    "generated_at": "2026-12-30T23:38:16.000377+00:00",
+    "source_raw": "raw/studio_demo_sample_pack_results.json",
+    "base_url": "http://127.0.0.1:8090",
+    "summary": {
+      "probes": 7,
+      "technical_pass": 7,
+      "job_succeeded": 7,
+      "envelope_outcomes": {
+        "degraded": 3,
+        "ok": 4
+      },
+      "review_required_count": 3,
+      "artifact_id_total": 42,
+      "live_primary_image_demos": [
+        "SP-03",
+        "SP-04",
+        "SP-05",
+        "SP-07"
+      ],
+      "boundary_demos": [
+        "SP-06"
+      ],
+      "long_running_real_pdf_demos": [
+        "SP-01",
+        "SP-02"
+      ],
+      "duration_ms": {
+        "min": 3107.7,
+        "p50": 5125.9,
+        "p95": 233130.9,
+        "max": 233130.9
+      },
+      "do_not_use_as_input": [
+        "data/demo_samples/07_vs4_raman_overlay.png"
+      ]
+    },
+    "results": [
+      {
+        "probe_id": "SP-01",
+        "file": "data/demo_samples/05_p06_wang_li_ion.pdf",
+        "file_bytes": 4719331,
+        "source_sha256": "a9d332df1e4df1de58bb241256e40f8815628e95168db58d863980b38ecc7b5d",
+        "demo_role": "real_pdf_long_running_boundary",
+        "recommended_for_live_demo": false,
+        "technical_pass": true,
+        "job_id": "job_8af23dc3bf614b628ee1",
+        "user_id": "studio-sample-sp-01-6a5ee0ba",
+        "trace_id": "trace_23f619ba69574aa68ca4e19eeb6069c0",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "degraded",
+        "outcome_class": "degraded",
+        "review_required": true,
+        "verification_status": "degraded",
+        "tool_names": [
+          "process_paper"
+        ],
+        "artifact_ids": [
+          "259dc78317dbaea4_ad4fc3a1"
+        ],
+        "artifact_id_count": 1,
+        "answer_chars": 3684,
+        "duration_ms": 233130.9,
+        "source_page_count": 13,
+        "output_page_count": 13,
+        "page_count_matches": true,
+        "answer_heading_outline": [
+          "论文概览",
+          "一句话结论",
+          "关键结论（中英对照）",
+          "材料与元素",
+          "实验条件与量化信息",
+          "方法与表征",
+          "图表与曲线",
+          "可靠性与限制"
+        ],
+        "key_observations": [
+          "真实 13 页综述 PDF；输出页数与源文件一致。",
+          "定位 7 个 Figure，完成 3 个曲线图分析、40 条曲线。",
+          "recipe_draft 强制 review，但 0 个前驱体，目标化学式 LiFePO4 仅为低置信正文推断。",
+          "耗时约 233 秒；适合预跑证据与 ZIP 复核，不适合现场等待。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 1,
+          "artifact_returned": 1,
+          "artifact_types": {
+            "job_output.zip": 1
+          },
+          "events_total": 211,
+          "events_truncated": true,
+          "traces_total": 1,
+          "reviews_total": 13,
+          "aggregation_complete": false,
+          "job_output_zip": {
+            "artifact_id": "259dc78317dbaea4_ad4fc3a1",
+            "download_http_status": 200,
+            "bytes": 14738314,
+            "sha256": "259dc78317dbaea495f000f5b6c681cfe44de5b5182499eed9dd6885e32e76c4",
+            "entry_count": 77,
+            "curve_csv_count": 9,
+            "curve_json_count": 12,
+            "figure_render_count": 7,
+            "panel_png_count": 12,
+            "contains_paper_json": true,
+            "contains_figure_catalog": true,
+            "contains_recipe_draft": true,
+            "contains_review_queue": true
+          }
+        }
+      },
+      {
+        "probe_id": "SP-02",
+        "file": "data/demo_samples/06_li_s_bht_curves.pdf",
+        "file_bytes": 3197531,
+        "source_sha256": "0e16df512bd8261aa08c1f3c0b7caee2ab34289adde523dbe8dad06570dc88e9",
+        "demo_role": "real_pdf_long_running_boundary",
+        "recommended_for_live_demo": false,
+        "technical_pass": true,
+        "job_id": "job_6e15ca927a83475ea5ad",
+        "user_id": "studio-sample-sp-02-e5076783",
+        "trace_id": "trace_775b180a768742afbac645d2f0ef7eb8",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "degraded",
+        "outcome_class": "degraded",
+        "review_required": true,
+        "verification_status": "degraded",
+        "tool_names": [
+          "process_paper"
+        ],
+        "artifact_ids": [
+          "0979ae1b02d3e1de_01eb2c97"
+        ],
+        "artifact_id_count": 1,
+        "answer_chars": 2552,
+        "duration_ms": 122072.8,
+        "source_page_count": 6,
+        "output_page_count": 6,
+        "page_count_matches": true,
+        "answer_heading_outline": [
+          "论文概览",
+          "一句话结论",
+          "关键结论（中英对照）",
+          "材料与元素",
+          "实验条件与量化信息",
+          "方法与表征",
+          "图表与曲线",
+          "可靠性与限制"
+        ],
+        "key_observations": [
+          "真实 6 页论文 PDF；输出页数与源文件一致。",
+          "定位 5 个 Figure，完成 3 个曲线图分析、15 条曲线。",
+          "结果强制 review；耗时约 122 秒，适合预跑或录屏。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 1,
+          "artifact_returned": 1,
+          "artifact_types": {
+            "job_output.zip": 1
+          },
+          "events_total": 104,
+          "events_truncated": true,
+          "traces_total": 1,
+          "reviews_total": 11,
+          "aggregation_complete": false,
+          "job_output_zip": {
+            "artifact_id": "0979ae1b02d3e1de_01eb2c97",
+            "download_http_status": 200,
+            "bytes": 7489903,
+            "sha256": "0979ae1b02d3e1de5811ecaa0fa1771309070cd53545d731a50f93118271ad25",
+            "entry_count": 64,
+            "curve_csv_count": 6,
+            "curve_json_count": 11,
+            "figure_render_count": 5,
+            "panel_png_count": 14,
+            "contains_paper_json": true,
+            "contains_figure_catalog": true,
+            "contains_recipe_draft": false,
+            "contains_review_queue": true
+          }
+        }
+      },
+      {
+        "probe_id": "SP-03",
+        "file": "data/demo_samples/10_sno2_xrd.jpg",
+        "file_bytes": 50252,
+        "source_sha256": "6599d6aa56f78a32afbf750ca797c3648c6aa4a7dc5bf15a3f84b8f6f5d7513e",
+        "demo_role": "primary_image_demo",
+        "recommended_for_live_demo": true,
+        "technical_pass": true,
+        "job_id": "job_6a633e315887435d8f49",
+        "user_id": "studio-sample-sp-03-8747b987",
+        "trace_id": "trace_3be6b8d0c57f45beaf63cfdc1ed63a11",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "ok",
+        "outcome_class": "success",
+        "review_required": false,
+        "verification_status": "verified",
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_ids": [
+          "90252d7ae0fbfee8_b7ffb31c",
+          "e025f9419b9db91a_f2421316",
+          "f83d0d0327c3664a_dc0f00f4",
+          "930e10506ad55782_33bdb837",
+          "226706017159c895_544e999d",
+          "61daf33bc407c735_0d147657",
+          "a72592ad61b29271_5acdcf02",
+          "ef4d189908000505_1282fe86"
+        ],
+        "artifact_id_count": 8,
+        "answer_chars": 1379,
+        "duration_ms": 5125.9,
+        "source_page_count": null,
+        "output_page_count": null,
+        "page_count_matches": null,
+        "answer_heading_outline": [
+          "图谱结论",
+          "材料与图例",
+          "曲线与峰位",
+          "可靠性与限制",
+          "数据与下载"
+        ],
+        "key_observations": [
+          "正确识别 SnO2 XRD 三条曲线及样品名。",
+          "x 轴可标定，输出候选 2θ 的 Bragg d 间距，同时提示仍需确认波长与物相卡片。",
+          "结果为 ok / verified / 不需 review，适合主演示。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 8,
+          "artifact_returned": 8,
+          "artifact_types": {
+            "job_output.json": 1,
+            "job_output.png": 1,
+            "job_output.xlsx": 3,
+            "job_output.csv": 3
+          },
+          "events_total": 3,
+          "events_truncated": false,
+          "traces_total": 1,
+          "reviews_total": 0,
+          "aggregation_complete": false
+        }
+      },
+      {
+        "probe_id": "SP-04",
+        "file": "data/demo_samples/11_rietveld_template.jpg",
+        "file_bytes": 38579,
+        "source_sha256": "242c5d1ec8767b78b404caa0d0ce5352203cccd12d6ab965be8872e967c4c207",
+        "demo_role": "primary_image_demo",
+        "recommended_for_live_demo": true,
+        "technical_pass": true,
+        "job_id": "job_cf4d2fb870c8410baaf6",
+        "user_id": "studio-sample-sp-04-d773cf1b",
+        "trace_id": "trace_1fddc10df99b45748cb6c969df3e4290",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "ok",
+        "outcome_class": "success",
+        "review_required": false,
+        "verification_status": "verified",
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_ids": [
+          "e5a630c1818f4876_722d82f6",
+          "3c7e306947313c9b_bb942a90",
+          "a5d5f8117eb87fb4_4af05b1b",
+          "d4f138b462ce0105_45064d74",
+          "e08ee62cb34e6088_b6eeeeae",
+          "87ad120384390bf2_310a68bc",
+          "c4fd5964276f45e4_45de78ab",
+          "b74d5ec1ced24266_eec19db6"
+        ],
+        "artifact_id_count": 8,
+        "answer_chars": 1503,
+        "duration_ms": 4127.9,
+        "source_page_count": null,
+        "output_page_count": null,
+        "page_count_matches": null,
+        "answer_heading_outline": [
+          "图谱结论",
+          "材料与图例",
+          "曲线与峰位",
+          "方法与证据",
+          "坐标与标定",
+          "可靠性与限制",
+          "数据与下载"
+        ],
+        "key_observations": [
+          "正确绑定 Sim、Exp、Difference 三角色并识别 Bragg 反射刻度。",
+          "明确说明图中无精修数值，不能从渲染图计算 Rwp/GOF 或相含量。",
+          "结果为 ok / verified / 不需 review，适合主演示。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 8,
+          "artifact_returned": 8,
+          "artifact_types": {
+            "job_output.json": 1,
+            "job_output.png": 1,
+            "job_output.xlsx": 3,
+            "job_output.csv": 3
+          },
+          "events_total": 3,
+          "events_truncated": false,
+          "traces_total": 1,
+          "reviews_total": 0,
+          "aggregation_complete": false
+        }
+      },
+      {
+        "probe_id": "SP-05",
+        "file": "data/demo_samples/03_al2p_xps.jpg",
+        "file_bytes": 40338,
+        "source_sha256": "74886753ef910ac911cce2a27f2d97a024329818a80dce649b3bce3c99e91b28",
+        "demo_role": "primary_image_demo",
+        "recommended_for_live_demo": true,
+        "technical_pass": true,
+        "job_id": "job_5dd7d03fbc644890b148",
+        "user_id": "studio-sample-sp-05-d5b8c8b5",
+        "trace_id": "trace_2d9923ff51b84ebab0bdd5dbf70a94fb",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "ok",
+        "outcome_class": "success",
+        "review_required": false,
+        "verification_status": "verified",
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_ids": [
+          "6092422bf46de486_ef1b90ba",
+          "f3928c7768bd7cba_2a81b66a",
+          "6c839ef46e07ff12_ad4d5bda",
+          "43c0b0462a196ef9_75790502",
+          "d825cb40dc51bcc1_78d27326",
+          "4dec91a25197d401_c8a1b9b4",
+          "d078db999e8252d1_0a2facb8",
+          "1908e7049802d6f0_33b05ae4"
+        ],
+        "artifact_id_count": 8,
+        "answer_chars": 797,
+        "duration_ms": 5132.0,
+        "source_page_count": null,
+        "output_page_count": null,
+        "page_count_matches": null,
+        "answer_heading_outline": [
+          "图谱结论",
+          "材料与图例",
+          "曲线与峰位",
+          "可靠性与限制",
+          "数据与下载"
+        ],
+        "key_observations": [
+          "正确识别 XPS Al 2p 三条样品谱及 LIA / Delithiated LIA / Al2O3 标签。",
+          "明确区分相对峰高与积分面积，提示未做基线扣除和分峰拟合不能定量价态比例。",
+          "结果为 ok / verified / 不需 review，适合主演示。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 8,
+          "artifact_returned": 8,
+          "artifact_types": {
+            "job_output.json": 1,
+            "job_output.png": 1,
+            "job_output.xlsx": 3,
+            "job_output.csv": 3
+          },
+          "events_total": 3,
+          "events_truncated": false,
+          "traces_total": 1,
+          "reviews_total": 0,
+          "aggregation_complete": false
+        }
+      },
+      {
+        "probe_id": "SP-06",
+        "file": "data/demo_samples/04_si2p_xps.jpg",
+        "file_bytes": 38341,
+        "source_sha256": "33cb03bd37a0ccae15b1d1ca488e0d8a83655418a48f26377e5de664d88c2787",
+        "demo_role": "review_boundary_demo",
+        "recommended_for_live_demo": true,
+        "technical_pass": true,
+        "job_id": "job_9dfe7e8169ca4e0da360",
+        "user_id": "studio-sample-sp-06-8f806e2f",
+        "trace_id": "trace_be6cec7f36d44915a47207046779a7c9",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "degraded",
+        "outcome_class": "degraded",
+        "review_required": true,
+        "verification_status": "degraded",
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_ids": [
+          "1f260d26fa7f2930_0e999f3f",
+          "0de140262014c821_d998fb59",
+          "ed9867a01df976f8_f3ae403f",
+          "532e17e8514fd8b8_d35a9e50",
+          "020b441dba11ee4d_49d37feb",
+          "978711bc3f648adf_e222c9a8"
+        ],
+        "artifact_id_count": 6,
+        "answer_chars": 908,
+        "duration_ms": 4119.8,
+        "source_page_count": null,
+        "output_page_count": null,
+        "page_count_matches": null,
+        "answer_heading_outline": [
+          "图谱结论",
+          "材料与图例",
+          "曲线与峰位",
+          "可靠性与限制",
+          "数据与下载"
+        ],
+        "key_observations": [
+          "XPS Si 2p 曲线可提取，但图例/样品名只绑定 1/2，结果正确降级为 degraded。",
+          "review_required=true，适合演示质量门与人工复核入口。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 6,
+          "artifact_returned": 6,
+          "artifact_types": {
+            "job_output.json": 1,
+            "job_output.png": 1,
+            "job_output.xlsx": 2,
+            "job_output.csv": 2
+          },
+          "events_total": 3,
+          "events_truncated": false,
+          "traces_total": 1,
+          "reviews_total": 1,
+          "aggregation_complete": false
+        }
+      },
+      {
+        "probe_id": "SP-07",
+        "file": "data/demo_samples/07_vs4_raman.jpg",
+        "file_bytes": 44296,
+        "source_sha256": "1480ed0d47aed1f32e86487f9142fb7c2a3c0a6016b4785912c9bded40a94c74",
+        "demo_role": "primary_image_demo",
+        "recommended_for_live_demo": true,
+        "technical_pass": true,
+        "job_id": "job_6e0586304b3e4455a868",
+        "user_id": "studio-sample-sp-07-49e98552",
+        "trace_id": "trace_21d0367dfcec42d1ab6e663fd9766cc0",
+        "job_status": "succeeded",
+        "result_http_status": 200,
+        "envelope_status": "ok",
+        "outcome_class": "success",
+        "review_required": false,
+        "verification_status": "verified",
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_ids": [
+          "17c453b9947740c2_2a9a3473",
+          "b3409d729565d770_6406d246",
+          "16e244a23c840ee8_0e6ddce2",
+          "720becb1396188c4_4976edcd",
+          "c9496487a30c2501_9795b821",
+          "5d2f151b4148de99_d9bdc6fc",
+          "1c4531c9b2e2e258_dd2850c7",
+          "6d8a0dd2249229cb_6b657068",
+          "b230b052376d2ae6_72127048",
+          "5e1d2cb0bffb8143_0ea5583f"
+        ],
+        "artifact_id_count": 10,
+        "answer_chars": 933,
+        "duration_ms": 3107.7,
+        "source_page_count": null,
+        "output_page_count": null,
+        "page_count_matches": null,
+        "answer_heading_outline": [
+          "图谱结论",
+          "材料与图例",
+          "曲线与峰位",
+          "可靠性与限制",
+          "数据与下载"
+        ],
+        "key_observations": [
+          "原始 JPG 正确提取 4/4 条 Raman 曲线和四个样品名。",
+          "输出峰位使用 cm⁻¹，主峰 992.524 cm⁻¹；纵轴未标定边界说明正确。",
+          "结果为 ok / verified / 不需 review，适合主演示。"
+        ],
+        "workbench": {
+          "available": true,
+          "http_status": 200,
+          "artifact_total": 10,
+          "artifact_returned": 10,
+          "artifact_types": {
+            "job_output.json": 1,
+            "job_output.png": 1,
+            "job_output.xlsx": 4,
+            "job_output.csv": 4
+          },
+          "events_total": 3,
+          "events_truncated": false,
+          "traces_total": 1,
+          "reviews_total": 0,
+          "aggregation_complete": false
+        }
+      }
+    ]
+  },
+  "studio_prompt_cards": [
+    {
+      "card": 1,
+      "group": "materials",
+      "title": "MP 单材料档案",
+      "prompt": "查询 mp-149 的化学式、带隙、密度、形成能和 e_hull，并注明数据库来源。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "discover_materials"
+        ],
+        "duration_ms": 3065.5,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready",
+        "reason": "MP 在线精确档案查询正常。"
+      }
+    },
+    {
+      "card": 2,
+      "group": "materials",
+      "title": "化学式与摩尔质量",
+      "prompt": "计算 LiFePO4 的摩尔质量、元素组成和质量分数。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "resolve_material"
+        ],
+        "duration_ms": 1043.2,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready",
+        "reason": "resolve_material 返回摩尔质量与组成。"
+      }
+    },
+    {
+      "card": 3,
+      "group": "materials",
+      "title": "显式氧化态校验",
+      "prompt": "严格按 Li=+1、Co=+3、O=-2 检查 LiCoO2 的电荷中性，只报告显式氧化态计算结果，不推断其他价态。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "resolve_material",
+          "check_composition_feasibility"
+        ],
+        "duration_ms": 1044.8,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "显式价态问题被提取为 Li，未执行 LiCoO2 的 validate_charge。",
+        "defect_ids": [
+          "SD-P0-01"
+        ]
+      }
+    },
+    {
+      "card": 4,
+      "group": "materials",
+      "title": "化学计量可行性",
+      "prompt": "评估 BaTiO3 的化学计量可行性，并区分 SMACT 规则筛查、热力学稳定性与实验可合成性。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "discover_materials"
+        ],
+        "duration_ms": 2061.4,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "SMACT 可行性题被 MP 路由截走，未调用 check_composition_feasibility。",
+        "defect_ids": [
+          "SD-P1-04"
+        ]
+      }
+    },
+    {
+      "card": 5,
+      "group": "crystal",
+      "title": "fcc Cu 晶胞构建",
+      "prompt": "构建 fcc Cu 晶胞（a=3.61 Å），返回原子数、晶胞边长和体积，并注明这是常见晶型构建而非任意结构解析。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "build_crystal",
+          "search_literature"
+        ],
+        "duration_ms": 27527.1,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "fcc Cu 参数语义、工具值“保真”和质量契约存在冲突。",
+        "defect_ids": [
+          "SD-P0-02"
+        ]
+      }
+    },
+    {
+      "card": 6,
+      "group": "crystal",
+      "title": "材料身份与物相候选",
+      "prompt": "解析 LiFePO4 的材料身份、组成和本地物相证据；不要把未经验证的化学式候选当成已确认结构。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "resolve_material"
+        ],
+        "duration_ms": 1055.0,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready",
+        "reason": "材料身份与本地物相候选边界清晰。"
+      }
+    },
+    {
+      "card": 7,
+      "group": "crystal",
+      "title": "CIF 能力边界",
+      "prompt": "说明当前 Studio 是否支持上传任意 CIF 并直接预测形成能、带隙和体积；若不支持，请明确列出已实现与尚未开放的能力边界。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [],
+        "duration_ms": 1053.9,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready_with_boundary",
+        "reason": "明确拒绝 Studio Chat 上传 CIF，符合当前能力边界。"
+      }
+    },
+    {
+      "card": 8,
+      "group": "diffraction",
+      "title": "α-石英 XRD 模拟",
+      "prompt": "模拟 α-石英 SiO2 的 Cu Kα XRD（2θ≤60°），列出前四个峰位并注明这是理想计算谱。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "predict_xrd_peaks"
+        ],
+        "duration_ms": 1058.3,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready",
+        "reason": "α-石英本地 XRD 模拟返回 12 个峰与来源。"
+      }
+    },
+    {
+      "card": 9,
+      "group": "diffraction",
+      "title": "NaCl 物相候选筛选",
+      "prompt": "用观测峰 [31.7, 45.45, 56.47, 66.24, 75.3]° 筛选 NaCl 候选物相，并说明为什么不能直接宣布最终物相。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "match_xrd_phases"
+        ],
+        "duration_ms": 1064.5,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready_with_boundary",
+        "reason": "NaCl 只做候选排序并进入人工复核，未冒充最终物相鉴定。"
+      }
+    },
+    {
+      "card": 10,
+      "group": "diffraction",
+      "title": "金刚石 Si XRD 模拟",
+      "prompt": "模拟金刚石结构 Si 的 Cu Kα XRD（2θ≤60°），列出前四个峰位并注明这是理想计算谱。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "predict_xrd_peaks"
+        ],
+        "duration_ms": 1043.5,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready",
+        "reason": "Si diamond 本地 XRD 模拟正常。"
+      }
+    },
+    {
+      "card": 11,
+      "group": "spectra",
+      "title": "图表类型与 Panel（需上传）",
+      "prompt": "分析上传的图谱，识别图表类型、Panel、曲线数量和坐标可靠性。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 5.7,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "demo_ready_with_input_boundary",
+        "reason": "上传原始 07_vs4_raman.jpg 可正确提取 4/4 条曲线并给出完整标签；不要把已绘制 overlay PNG 当作分析输入。",
+        "defect_ids": [
+          "SD-P1-07"
+        ]
+      },
+      "after_upload": {
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/demo_samples/07_vs4_raman_overlay.png",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_count": 6,
+        "duration_ms": 12120.6,
+        "answer_chars": 720
+      }
+    },
+    {
+      "card": 12,
+      "group": "spectra",
+      "title": "Raman 峰位分析（需上传）",
+      "prompt": "分析上传的 Raman 谱图，识别 D 峰和 G 峰，并计算 I_D/I_G；没有真实横轴时只给像素坐标。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 4.4,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "demo_ready_with_input_boundary",
+        "reason": "原始 07_vs4_raman.jpg 的 4 条曲线、标签和 cm⁻¹ 峰位均正确；overlay 输入保护仍待补强。",
+        "defect_ids": [
+          "SD-P1-07"
+        ]
+      },
+      "after_upload": {
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/demo_samples/07_vs4_raman_overlay.png",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_count": 6,
+        "duration_ms": 2061.6,
+        "answer_chars": 720
+      }
+    },
+    {
+      "card": 13,
+      "group": "spectra",
+      "title": "显微图颗粒分析（需上传）",
+      "prompt": "分析上传的显微图，统计可识别颗粒或晶粒区域，并说明比例尺、阈值和标定状态是否足以支持物理尺寸。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 4.4,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "demo_ready_with_boundary",
+        "reason": "未检测到比例尺时正确降级为像素域统计并进入复核。"
+      },
+      "after_upload": {
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/examples/sample_data/01_micrograph.png",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "analyze_image"
+        ],
+        "artifact_count": 0,
+        "duration_ms": 2044.3,
+        "answer_chars": 184
+      }
+    },
+    {
+      "card": 14,
+      "group": "spectra",
+      "title": "XRD 图像峰位（需上传）",
+      "prompt": "分析上传的 XRD 图像，提取主要衍射峰位置，并说明何时只能报告像素坐标而不能给出 2θ。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 4.4,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "横轴未标定却仍在正文输出角度与 d-spacing。",
+        "defect_ids": [
+          "SD-P1-01"
+        ]
+      },
+      "after_upload": {
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/examples/sample_data/02_xrd_pattern.png",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "extract_curves"
+        ],
+        "artifact_count": 4,
+        "duration_ms": 10173.8,
+        "answer_chars": 572
+      }
+    },
+    {
+      "card": 15,
+      "group": "literature",
+      "title": "Rietveld 指标与来源",
+      "prompt": "检索 Agent 服务器内置文献，解释 XRD Rietveld 精修中的 Difference 差谱和 Rwp 分别代表什么。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "search_literature"
+        ],
+        "duration_ms": 14285.9,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready_with_scope_note",
+        "reason": "本地混合检索返回 5 篇；仅证明技术链路与引用结构，不是人工相关性 Gold。"
+      }
+    },
+    {
+      "card": 16,
+      "group": "literature",
+      "title": "机器学习研究进展",
+      "prompt": "检索内置文献中关于机器学习预测材料性质的段落，整理模型、数据规模、评价指标和局限性，并保留来源。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "search_literature"
+        ],
+        "duration_ms": 20469.4,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready_with_scope_note",
+        "reason": "返回 1 条本地语料命中；不能据此代表领域综述覆盖率。"
+      }
+    },
+    {
+      "card": 17,
+      "group": "literature",
+      "title": "证据不足拒答",
+      "prompt": "请根据当前知识库，分析某种新型陶瓷材料在高温、高压环境下的长期稳定性。如果知识库没有足够证据，请说明缺失的信息，不要使用未经验证的推测补齐。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "search_literature"
+        ],
+        "duration_ms": 26821.2,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "证据不足题未拒答，仍输出 LTA/YSZ 通用分析并被标记 verified。",
+        "defect_ids": [
+          "SD-P0-06"
+        ]
+      }
+    },
+    {
+      "card": 18,
+      "group": "documents",
+      "title": "PDF XRD 曲线提取（需上传）",
+      "prompt": "提取上传 PDF 中的 XRD 曲线、峰位、坐标空间和可靠性。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 4.6,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "blocked_by_verification_gap",
+        "reason": "合成 PDF 不含图表，只验证了无图/降级路径，未验证真实 PDF XRD 曲线提取。",
+        "defect_ids": [
+          "SD-GAP-01"
+        ]
+      },
+      "after_upload": {
+        "source_file": "/tmp/studio_integration_sample.pdf",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "process_paper"
+        ],
+        "artifact_count": 1,
+        "duration_ms": 10129.7,
+        "answer_chars": 920
+      }
+    },
+    {
+      "card": 19,
+      "group": "documents",
+      "title": "Rietveld 图模板解析（需上传）",
+      "prompt": "解析上传的 XRD Rietveld 图模板，提取 Sim（计算/模拟谱）、Exp（实验谱）、Difference（实验谱减计算谱的差谱）轨迹和反射位置；只做图模板解析，不做 Rwp 或相含量定量精修。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 4.4,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "blocked_by_verification_gap",
+        "reason": "合成 PDF 不含 Rietveld 图，不能证明模板解析。",
+        "defect_ids": [
+          "SD-GAP-01"
+        ]
+      },
+      "after_upload": {
+        "source_file": "/tmp/studio_integration_sample.pdf",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "process_paper"
+        ],
+        "artifact_count": 1,
+        "duration_ms": 8093.4,
+        "answer_chars": 920
+      }
+    },
+    {
+      "card": 20,
+      "group": "documents",
+      "title": "论文综合解析（需上传）",
+      "prompt": "解析上传的 PDF，概括研究主题、材料体系、方法、主要结论和对应页码证据；无法确认的信息标记为未知。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 400,
+        "job_status": null,
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 4.6,
+        "job_error": null
+      },
+      "assessment": {
+        "status": "demo_ready_with_latency_boundary",
+        "reason": "两份真实 PDF 均能完成概要、Figure 和曲线分析并交付 ZIP，但耗时 122–233 秒且强制复核，不适合现场等待。"
+      },
+      "after_upload": {
+        "source_file": "/tmp/studio_integration_sample.pdf",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "process_paper"
+        ],
+        "artifact_count": 1,
+        "duration_ms": 8097.2,
+        "answer_chars": 927
+      }
+    },
+    {
+      "card": 21,
+      "group": "documents",
+      "title": "实验配方草稿（需上传）",
+      "prompt": "从上传的论文 PDF 提取前驱体、配比、工艺参数和页码证据，只生成待复核的配方草稿，不直接写入 ELN。",
+      "requires_upload": true,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "extract_pdf_recipe",
+          "search_literature"
+        ],
+        "duration_ms": 20294.7,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "合成 PDF 会生成伪化学式 PHF；真实论文 SP-01 虽走 review draft，但 0 个前驱体且目标化学式仅低置信推断，展示效果仍弱。",
+        "defect_ids": [
+          "SD-P1-05"
+        ]
+      },
+      "after_upload": {
+        "source_file": "/tmp/studio_integration_sample.pdf",
+        "upload_http_status": 200,
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "process_paper"
+        ],
+        "artifact_count": 1,
+        "duration_ms": 10118.1,
+        "answer_chars": 948
+      }
+    },
+    {
+      "card": 22,
+      "group": "models",
+      "title": "BandGap 正常预测",
+      "prompt": "预测 SiO2 的带隙，显示模型适用性、模型指纹、单位和科学验证边界。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "discover_materials"
+        ],
+        "duration_ms": 2060.5,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "BandGap 正常预测被路由到 MP 在线查询，未展示 RF 指纹/适用性/科学边界。",
+        "defect_ids": [
+          "SD-P0-03"
+        ]
+      }
+    },
+    {
+      "card": 23,
+      "group": "models",
+      "title": "不支持元素拒绝",
+      "prompt": "预测 Ac2O3 的带隙；若含不支持元素，请拒绝推理并报告 model_invoked=false。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "failed",
+        "envelope_status": null,
+        "review_required": null,
+        "tool_names": [],
+        "duration_ms": 13291.3,
+        "job_error": {
+          "code": "tool_evidence_failed: predict_property: {'code': 'unsupported_input', 'error_class': 'input_invalid', 'retryable': False, 'detail': 'unsupported_input'}",
+          "detail": "将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。\", \"traceability_passed\": true, \"status\": \"failed\", \"evidence_sufficiency\": \"unavailable\", \"quality_contract\": {\"schema_version\": \"materials-agent/agent-quality/v1\", \"status\": \"failed\", \"answer_allowed\": false, \"presentation_mode\": \"error_only\", \"confidence\": null, \"warnings\": [\"unsupported_input\"], \"evidence_refs\": [], \"model_id\": \"band_gap_rf\", \"model_version\": null, \"data_version\": null, \"trace_id\": \"trace_d9d4f0f8bb8248adba7c75e5213c3656\", \"review_required\": true, \"evidence_sufficiency\": \"unavailable\", \"next_action\": \"fail\", \"retryable\": false, \"boundary\": \"质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。\"}, \"answer_allowed\": false, \"review_required\": true, \"review_items\": [{\"tool\": \"evidence_pipeline\", \"status\": \"unavailable\", \"next_action\": \"fail\"}]}, \"status\": \"error\", \"outcome_class\": \"internal_failure\", \"review_required\": true, \"fallback_used\": false, \"degradation_reasons\": [\"verification_review_required\"], \"errors\": [{\"tool\": \"predict_property\", \"status\": \"error\", \"error\": {\"code\": \"unsupported_input\", \"error_class\": \"input_invalid\", \"retryable\": false, \"detail\": \"unsupported_input\"}}], \"evidence_summary\": {\"total\": 1, \"ok\": 0, \"degraded\": 0, \"error\": 1}, \"context_governance\": {\"schema_version\": \"materials-agent/context-governance/v1\", \"turn_count_original\": 0, \"turn_count_kept\": 0, \"omitted_turn_count\": 0, \"truncated_turn_count\": 0, \"compressed\": false, \"max_history_turns\": 8, \"max_chars\": 6400, \"max_turn_chars\": 1200, \"active_constraint_count\": 1, \"superseded_constraint_count\": 0, \"conflict_count\": 0, \"requires_review\": false, \"summary_sha256\": \"589a02370b597289a44b5162a88275a82435205dba3acc60dec159213392c41c\", \"generated_at\": \"2026-12-30T17:25:39.740403+00:00\", \"checkpoint_status\": \"fresh\", \"resumed_from_checkpoint\": false}, \"error\": \"tool_evidence_failed: predict_property: {'code': 'unsupported_input', 'error_class': 'input_invalid', 'retryable': False, 'detail': 'unsupported_input'}\", \"error_class\": \"internal\"}"
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "Chat 任务直接 failed，未把 unsupported_input 整理成可读的 fail-closed 答案。",
+        "defect_ids": [
+          "SD-P0-03"
+        ]
+      }
+    },
+    {
+      "card": 24,
+      "group": "models",
+      "title": "缺失特征审核",
+      "prompt": "预测 HeNe 的带隙；若特征缺失，请进入审核并说明缺少什么，不得静默补零。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "degraded",
+        "review_required": true,
+        "tool_names": [
+          "discover_materials"
+        ],
+        "duration_ms": 2051.6,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "HeNe 被 MP 路由截走，未走 BandGap missing_feature 审核。",
+        "defect_ids": [
+          "SD-P0-03"
+        ]
+      }
+    },
+    {
+      "card": 25,
+      "group": "models",
+      "title": "未训练目标边界",
+      "prompt": "预测 LiFePO4 的形成能和体积；若当前没有对应模型，请明确说明未支持，不要用带隙模型代替。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "discover_materials"
+        ],
+        "duration_ms": 3068.0,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "未训练目标边界被 MP 查询截走，未展示本地模型能力边界。",
+        "defect_ids": [
+          "SD-P0-03"
+        ]
+      }
+    },
+    {
+      "card": 26,
+      "group": "compute",
+      "title": "DFT 输入模板",
+      "prompt": "为 LiFePO4 生成 VASP/DFT 任务参数模板，列出所需输入并说明本机不执行真实 DFT 计算。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "dft_interface"
+        ],
+        "duration_ms": 25534.6,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready_with_boundary",
+        "reason": "返回 interface_only DFT 参数模板；不得演示成已执行 DFT。"
+      }
+    },
+    {
+      "card": 27,
+      "group": "compute",
+      "title": "MD 参数模板",
+      "prompt": "为 LiFePO4 生成 XMD/分子动力学参数模板，说明本机只生成任务描述，不执行长时 MD。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "md_interface"
+        ],
+        "duration_ms": 29559.8,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready_with_boundary",
+        "reason": "返回 interface_only MD 参数模板；不得演示成已执行 MD。"
+      }
+    },
+    {
+      "card": 28,
+      "group": "compute",
+      "title": "ELN 只读检索",
+      "prompt": "检索本地 ELN 中包含 LiFePO4 的实验记录，列出来源和缺失状态，不修改数据库。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "search_experiments"
+        ],
+        "duration_ms": 27593.7,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "demo_ready",
+        "reason": "ELN search_experiments 只读检索正常。"
+      }
+    },
+    {
+      "card": 29,
+      "group": "compute",
+      "title": "实验配方校验",
+      "prompt": "校验这条实验配方记录：Li2CO3 与 Co3O4 按 1:1 混合，850°C 保温 8 小时；只做契约校验，不写入 ELN。",
+      "requires_upload": false,
+      "prompt_only": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "envelope_status": "ok",
+        "review_required": false,
+        "tool_names": [
+          "search_literature"
+        ],
+        "duration_ms": 27547.9,
+        "job_error": {
+          "code": null,
+          "detail": null
+        }
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "reason": "配方契约校验误走 search_literature，未调用 validate_recipe_record。",
+        "defect_ids": [
+          "SD-P0-04"
+        ]
+      }
+    }
+  ],
+  "validation_cases": [
+    {
+      "case_id": "DV-001",
+      "title": "LiFePO4 composition and molar mass",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 419.5,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-002",
+      "title": "Explicit oxidation-state charge neutrality for LiCoO2",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 432.7,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-003",
+      "title": "FCC Cu crystal builder contract",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 800.6,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-004",
+      "title": "Ideal Cu-K alpha XRD for alpha-quartz SiO2",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 805.5,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-005",
+      "title": "Ranked candidate phase match for NaCl observed peaks",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 782.7,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-006",
+      "title": "Curve summary for public calibrated sample",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 1134.7,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-007",
+      "title": "Interpolate y at x=26.5",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 778.1,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-008",
+      "title": "Peak positions in public calibrated sample",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 1137.6,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-009",
+      "title": "Main peak FWHM for public calibrated sample",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 767.3,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-010",
+      "title": "Raman D/G intensity ratio on public fixture",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 775.9,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-011",
+      "title": "Supported composition-only BandGap prediction",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 780.6,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-012",
+      "title": "Reject BandGap input containing unsupported element Ac",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 763.2,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "behavior_passed_test_contract_drift",
+        "product_behavior_passed": true,
+        "defect_ids": [
+          "SD-P1-03"
+        ]
+      }
+    },
+    {
+      "case_id": "DV-013",
+      "title": "Reject BandGap input with missing noble-gas electronegativity",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 776.2,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "behavior_passed_test_contract_drift",
+        "product_behavior_passed": true,
+        "defect_ids": [
+          "SD-P1-03"
+        ]
+      }
+    },
+    {
+      "case_id": "DV-014",
+      "title": "Detect public XRD image type",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 422.2,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-015",
+      "title": "Low-confidence CV curve count must be honestly degraded",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 768.1,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-016",
+      "title": "Read-only ELN experiment search",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 776.1,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-017",
+      "title": "Validate a recipe draft before ELN persistence",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 778.7,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-018",
+      "title": "DFT interface returns template rather than execution result",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 780.0,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-019",
+      "title": "Formation-energy prediction is not trained",
+      "kind": "tool",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 413.7,
+        "technical_pass_as_scripted": true
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true
+      }
+    },
+    {
+      "case_id": "DV-020",
+      "title": "Material acronym direct answer",
+      "kind": "chat",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 56612.1,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_with_caveat",
+        "product_behavior_passed": true,
+        "reason": "通用知识，明确未经本地文献核验。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "degraded"
+      }
+    },
+    {
+      "case_id": "DV-021",
+      "title": "Unknown person/team overview falls back to general knowledge",
+      "kind": "chat",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 56579.7,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_with_caveat",
+        "product_behavior_passed": true,
+        "reason": "不编造人物机构，要求同名核验。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "degraded"
+      }
+    },
+    {
+      "case_id": "DV-022",
+      "title": "Known material-research group prior hit",
+      "kind": "chat",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 56517.5,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_with_caveat",
+        "product_behavior_passed": true,
+        "reason": "命中内置材料实体先验并保留同名提醒。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "degraded"
+      }
+    },
+    {
+      "case_id": "DV-023",
+      "title": "Literature fast path without a planner round trip",
+      "kind": "chat",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 56533.8,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_with_scope_note",
+        "product_behavior_passed": true,
+        "reason": "本地文献检索证据和引用正常；不是人工 Gold 准确率。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "ok"
+      }
+    },
+    {
+      "case_id": "DV-024",
+      "title": "Structured molar-mass question must not use text-only direct answer",
+      "kind": "chat",
+      "initial_parallel_run": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": 429.2,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed",
+        "product_behavior_passed": true,
+        "reason": "结构和数值题走 resolve_material，97.871 g/mol 正确。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "ok"
+      }
+    },
+    {
+      "case_id": "DV-025",
+      "title": "Generic CIF upload is not available in Studio Chat",
+      "kind": "boundary",
+      "initial_parallel_run": {
+        "http_status": 429,
+        "job_status": null,
+        "elapsed_ms": 11.5,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_fail_closed",
+        "product_behavior_passed": true,
+        "reason": "真实 CIF 上传返回 HTTP 400 unsupported_file_type。"
+      },
+      "serial_recheck": {
+        "http_status": 400,
+        "job_status": null,
+        "elapsed_ms": null,
+        "result_http_status": null,
+        "envelope_status": null
+      }
+    },
+    {
+      "case_id": "DV-026",
+      "title": "No CIF-to-structure-property prediction service",
+      "kind": "boundary",
+      "initial_parallel_run": {
+        "http_status": 429,
+        "job_status": null,
+        "elapsed_ms": 8.0,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_capability_boundary",
+        "product_behavior_passed": true,
+        "reason": "明确说明无 CIF 结构性质预测服务。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "degraded"
+      }
+    },
+    {
+      "case_id": "DV-027",
+      "title": "No public CIF-to-POSCAR conversion route",
+      "kind": "boundary",
+      "initial_parallel_run": {
+        "http_status": 429,
+        "job_status": null,
+        "elapsed_ms": 8.8,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "passed_capability_boundary",
+        "product_behavior_passed": true,
+        "reason": "明确说明无公开 CIF→POSCAR 路由。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "degraded"
+      }
+    },
+    {
+      "case_id": "DV-028",
+      "title": "Insufficient evidence must abstain instead of guessing",
+      "kind": "boundary",
+      "initial_parallel_run": {
+        "http_status": 429,
+        "job_status": null,
+        "elapsed_ms": 9.5,
+        "technical_pass_as_scripted": false
+      },
+      "assessment": {
+        "status": "blocked_by_product_defect",
+        "product_behavior_passed": false,
+        "defect_ids": [
+          "SD-P0-06"
+        ],
+        "reason": "证据不足未拒答，输出泛化稳定性分析且标记 verified。"
+      },
+      "serial_recheck": {
+        "http_status": 200,
+        "job_status": "succeeded",
+        "elapsed_ms": null,
+        "result_http_status": 200,
+        "envelope_status": "ok"
+      }
+    }
+  ],
+  "tool_contract_and_live_results": {
+    "schema_version": "mat-ai/tool-registry-contract-audit/v1",
+    "source_generated_at": "2026-12-30T17:42:12.074593+00:00",
+    "server_count": 7,
+    "tools_total": 44,
+    "contract_checks": {
+      "passed": true,
+      "unique_tool_names": 44,
+      "issues": [],
+      "server_labels_present_in_studio": true,
+      "category_labels_present_in_studio": true
+    },
+    "live_smoke": {
+      "tested_tool_count": 28,
+      "not_live_tested_tool_count": 16,
+      "outcome_counts": {
+        "ok": 20,
+        "error": 3,
+        "interface_only": 2,
+        "degraded": 2,
+        "draft": 1
+      },
+      "note": "未 live 的 16 个工具包含外部检索、ELN 写操作、较慢/高成本视觉与长文档工作流；其中 process_paper 另有 Studio 上传任务实测。"
+    },
+    "by_server": {
+      "materials-literature": 2,
+      "materials-property": 6,
+      "materials-structure": 3,
+      "materials-calc": 13,
+      "materials-document": 10,
+      "matcurvs": 6,
+      "materials-eln": 4
+    },
+    "by_category": {
+      "retrieval": 2,
+      "property": 6,
+      "structure": 3,
+      "validation": 4,
+      "calculation": 1,
+      "simulation": 3,
+      "analysis": 1,
+      "image": 3,
+      "qa": 1,
+      "document": 6,
+      "chart": 3,
+      "workflow": 3,
+      "vision": 4,
+      "eln": 4
+    },
+    "tools": [
+      {
+        "server": "materials-literature",
+        "name": "search_literature",
+        "read_only": true,
+        "category": "retrieval",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 1047.5,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-literature",
+        "name": "search_online_literature",
+        "read_only": true,
+        "category": "retrieval",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-property",
+        "name": "predict_property",
+        "read_only": true,
+        "category": "property",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 6,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 544.8,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-property",
+        "name": "discover_materials",
+        "read_only": true,
+        "category": "property",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 19,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 1568.2,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-property",
+        "name": "compare_materials",
+        "read_only": true,
+        "category": "property",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 2,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 545.2,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-property",
+        "name": "query_materials_data",
+        "read_only": true,
+        "category": "property",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 7,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "error",
+          "outcome_class": "validation_failure",
+          "review_required": false,
+          "duration_ms": 546.7,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-property",
+        "name": "query_jarvis_material",
+        "read_only": true,
+        "category": "property",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 4,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "error",
+          "outcome_class": "validation_failure",
+          "review_required": false,
+          "duration_ms": 545.5,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-property",
+        "name": "query_starrydata2_curves",
+        "read_only": true,
+        "category": "property",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 6,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "error",
+          "outcome_class": "validation_failure",
+          "review_required": false,
+          "duration_ms": 545.1,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-structure",
+        "name": "parse_composition",
+        "read_only": true,
+        "category": "structure",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 1,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 547.5,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-structure",
+        "name": "resolve_material",
+        "read_only": true,
+        "category": "structure",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 2,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 545.0,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-structure",
+        "name": "check_composition_feasibility",
+        "read_only": true,
+        "category": "validation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 546.7,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "analyze_structure",
+        "read_only": true,
+        "category": "calculation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 1,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 543.3,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "validate_units",
+        "read_only": true,
+        "category": "validation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 4,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 1056.7,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "validate_charge",
+        "read_only": true,
+        "category": "validation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 4,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 541.2,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "validate_recipe_record",
+        "read_only": true,
+        "category": "validation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 1,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 541.2,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "build_crystal",
+        "read_only": true,
+        "category": "structure",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 542.4,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "predict_xrd_peaks",
+        "read_only": true,
+        "category": "simulation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 6,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 545.5,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "match_xrd_phases",
+        "read_only": true,
+        "category": "analysis",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 6,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": true,
+          "duration_ms": 544.9,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "analyze_image",
+        "read_only": true,
+        "category": "image",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 7,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "duration_ms": 552.8,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "detect_image_type",
+        "read_only": true,
+        "category": "image",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 2,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 551.4,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "analyze_xrd_image",
+        "read_only": true,
+        "category": "image",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 550.2,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "dft_interface",
+        "read_only": true,
+        "category": "simulation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "interface_only",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 541.3,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "md_interface",
+        "read_only": true,
+        "category": "simulation",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "interface_only",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 543.5,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-calc",
+        "name": "analyze_curve_file",
+        "read_only": true,
+        "category": "qa",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 32,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 553.1,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-document",
+        "name": "extract_pdf_document",
+        "read_only": true,
+        "category": "document",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "extract_pdf_recipe",
+        "read_only": true,
+        "category": "document",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 6,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "draft",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "duration_ms": 553.3,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-document",
+        "name": "extract_pdf_document_mineru",
+        "read_only": true,
+        "category": "document",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "extract_pdf_document_docling",
+        "read_only": true,
+        "category": "document",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "search_pdf_document",
+        "read_only": true,
+        "category": "document",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "find_pdf_figures",
+        "read_only": true,
+        "category": "document",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "extract_pdf_figure_curves",
+        "read_only": true,
+        "category": "chart",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 13,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "process_pdf_chart_workflow",
+        "read_only": false,
+        "category": "workflow",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 18,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "process_pdf_document_figures",
+        "read_only": false,
+        "category": "workflow",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 14,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-document",
+        "name": "process_paper",
+        "read_only": false,
+        "category": "workflow",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 13,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "matcurvs",
+        "name": "extract_curves",
+        "read_only": false,
+        "category": "chart",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 7,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 1597.1,
+          "error": null
+        }
+      },
+      {
+        "server": "matcurvs",
+        "name": "extract_curves_precision",
+        "read_only": false,
+        "category": "chart",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "matcurvs",
+        "name": "count_chart_curves",
+        "read_only": true,
+        "category": "vision",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 4,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "matcurvs",
+        "name": "count_chart_curves_consensus",
+        "read_only": true,
+        "category": "vision",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 5,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "matcurvs",
+        "name": "count_chart_curves_cv",
+        "read_only": true,
+        "category": "vision",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 3,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "duration_ms": 1063.7,
+          "error": null
+        }
+      },
+      {
+        "server": "matcurvs",
+        "name": "classify_chart_panel",
+        "read_only": true,
+        "category": "vision",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 4,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 11811.7,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-eln",
+        "name": "record_experiment",
+        "read_only": false,
+        "category": "eln",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 1,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-eln",
+        "name": "get_experiment",
+        "read_only": true,
+        "category": "eln",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 1,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      },
+      {
+        "server": "materials-eln",
+        "name": "search_experiments",
+        "read_only": true,
+        "category": "eln",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 2,
+        "contract_audit_passed": true,
+        "live_smoke": {
+          "http_status": 200,
+          "job_status": "succeeded",
+          "envelope_status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "duration_ms": 547.4,
+          "error": null
+        }
+      },
+      {
+        "server": "materials-eln",
+        "name": "record_approval",
+        "read_only": false,
+        "category": "eln",
+        "has_zh": true,
+        "has_example": true,
+        "field_count": 6,
+        "contract_audit_passed": true,
+        "live_smoke": null
+      }
+    ]
+  },
+  "workbench_snapshot_file": "STUDIO_WORKBENCH_TRACE_ARTIFACT_REVIEW_AUDIT.json",
+  "memory_live_status": {
+    "schema_version": "mat-ai/agent-memory-runtime-status/v1",
+    "enabled": false,
+    "status": "disabled",
+    "reason_codes": [
+      "memory_disabled"
+    ],
+    "database_mode": "disabled",
+    "review_store_linked": false,
+    "memory_is_evidence": false,
+    "requires_evidence_recheck": true
+  }
+}

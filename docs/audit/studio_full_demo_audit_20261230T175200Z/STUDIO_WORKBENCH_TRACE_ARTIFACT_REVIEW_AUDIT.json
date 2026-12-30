@@ -1,0 +1,220 @@
+{
+  "schema_version": "materials-agent/studio-workbench-trace-artifact-review-audit/v1",
+  "generated_at": "2026-12-30T23:38:09.355335+00:00",
+  "service": {
+    "base_url": "http://127.0.0.1:8090",
+    "ready": {
+      "ready": true,
+      "core_ready": true,
+      "capabilities": {
+        "chat": "ok",
+        "ocr": "ok",
+        "plottracer": "ok",
+        "vision": "ok",
+        "mcp": "ok"
+      },
+      "gpu_integrity": "passed"
+    },
+    "version": {
+      "agent_api": "0.1.0",
+      "planner_model": "Qwen3-14B-Q4_K_M.gguf",
+      "temperature_fallback": 0.2,
+      "temperature_profiles": {
+        "planner": 0.1,
+        "pdf_answer": 0.1,
+        "chart_answer": 0.1,
+        "xrd_simulation": 0.05,
+        "literature_answer": 0.15,
+        "curve_calculation": 0.05,
+        "image_knowledge": 0.2,
+        "tool_explanation": 0.2,
+        "general_knowledge": 0.35,
+        "open_chat": 0.4
+      },
+      "retrieval_algorithm": "BM25 + dense/RRF + BGE rerank",
+      "retrieval_runtime_note": "actual path is reported per search_literature result",
+      "runtime_contract": {
+        "schema_version": "materials-agent/runtime-contract/v1",
+        "profile_schema_version": "materials-agent/runtime-profile/v1",
+        "profile": "local",
+        "service_version": "0.1.0",
+        "source_fingerprint": "c8ce2edc1bd6473a4133fb5723b436888b2cf6d25e22640822f239abb058e8ef",
+        "configuration_fingerprint": "d538e134a644666a1512a5d816a018c7e3a9d74da11ca63375f5c97b0048b4ef",
+        "openapi_fingerprint": "33e2a1c81170a28a30b19a45f4770b64c216beb5c192c2b56bcb4fe91c75d1d8",
+        "auth_required": false
+      }
+    },
+    "memory_status_live": {
+      "schema_version": "mat-ai/agent-memory-runtime-status/v1",
+      "enabled": false,
+      "status": "disabled",
+      "reason_codes": [
+        "memory_disabled"
+      ],
+      "database_mode": "disabled",
+      "review_store_linked": false,
+      "memory_is_evidence": false,
+      "requires_evidence_recheck": true
+    }
+  },
+  "job_id": "job_a731061cc5e54cf8b8f5",
+  "job_owner": "studio-attach-11-dcdabd",
+  "job_and_workbench": {
+    "owner_job_http_status": 200,
+    "owner_workbench_http_status": 200,
+    "workbench_schema_version": "materials-agent/job-workbench/v1",
+    "sections": {
+      "events": {
+        "status": "ok",
+        "total": 3,
+        "returned": 3,
+        "truncated": false
+      },
+      "artifacts": {
+        "status": "ok",
+        "total": 6,
+        "returned": 6,
+        "truncated": false
+      },
+      "traces": {
+        "status": "ok",
+        "total": 1,
+        "returned": 1,
+        "truncated": false
+      },
+      "reviews": {
+        "status": "ok",
+        "total": 0,
+        "returned": 0,
+        "truncated": false
+      }
+    },
+    "aggregation": {
+      "complete": false,
+      "unavailable_sections": [],
+      "warnings": [
+        "result_summary_truncated"
+      ]
+    }
+  },
+  "trace": {
+    "trace_id": "trace_624d42bbc4aa4b2c8103f9620f21a107",
+    "owner_http_status": 200,
+    "invocation_count": 2,
+    "step_count": 2,
+    "tools": [
+      "detect_image_type",
+      "extract_curves"
+    ],
+    "input_output_hashes_present": true,
+    "cross_user_http_status_in_local_mode": 200,
+    "cross_user_invocation_count_in_local_mode": 2,
+    "cross_user_boundary": "本地无鉴权模式 role=local 将 owner=None，跨用户可读取脱敏 Trace；公开认证模式仍由 owner 隔离。该差异已记录为 SD-P2-01。"
+  },
+  "artifacts": {
+    "owner_list_http_status": 200,
+    "owner_list_count": 6,
+    "other_list_http_status": 200,
+    "other_list_count": 0,
+    "other_detail_http_status": 404,
+    "other_download_http_status": 404,
+    "downloads_verified": [
+      {
+        "artifact_id": "7d3cde3e7c2f5b7f_62c660e7",
+        "artifact_type": "job_output.json",
+        "size_bytes": 136295,
+        "detail_http_status": 200,
+        "download_http_status": 200,
+        "expected_sha256": "7d3cde3e7c2f5b7f592e187829ab2bd7f2688e877754f4822474771c29a8c869",
+        "actual_sha256": "7d3cde3e7c2f5b7f592e187829ab2bd7f2688e877754f4822474771c29a8c869",
+        "sha256_matches": true
+      },
+      {
+        "artifact_id": "cb47874305f7190b_d8d23da5",
+        "artifact_type": "job_output.png",
+        "size_bytes": 195724,
+        "detail_http_status": 200,
+        "download_http_status": 200,
+        "expected_sha256": "cb47874305f7190b4e11de1493c412e15ce26843f7c64111e34e347536683a92",
+        "actual_sha256": "cb47874305f7190b4e11de1493c412e15ce26843f7c64111e34e347536683a92",
+        "sha256_matches": true
+      },
+      {
+        "artifact_id": "d397618e7a78237f_c6af76db",
+        "artifact_type": "job_output.xlsx",
+        "size_bytes": 19151,
+        "detail_http_status": 200,
+        "download_http_status": 200,
+        "expected_sha256": "d397618e7a78237f6d9d81344adaa4e37b7170ae0ca21cf1fe614048baebb4c5",
+        "actual_sha256": "d397618e7a78237f6d9d81344adaa4e37b7170ae0ca21cf1fe614048baebb4c5",
+        "sha256_matches": true
+      },
+      {
+        "artifact_id": "7bc8efaefc401e77_14cc8de3",
+        "artifact_type": "job_output.xlsx",
+        "size_bytes": 19184,
+        "detail_http_status": 200,
+        "download_http_status": 200,
+        "expected_sha256": "7bc8efaefc401e77e0313c55d36aea6a3c61dae83fb1fbe21acafb7a81b3cd0e",
+        "actual_sha256": "7bc8efaefc401e77e0313c55d36aea6a3c61dae83fb1fbe21acafb7a81b3cd0e",
+        "sha256_matches": true
+      },
+      {
+        "artifact_id": "5a904c9f2b09ede8_0fe10a87",
+        "artifact_type": "job_output.csv",
+        "size_bytes": 20384,
+        "detail_http_status": 200,
+        "download_http_status": 200,
+        "expected_sha256": "5a904c9f2b09ede85692415401cc3d938d35a8e07049c614914045f8a494f467",
+        "actual_sha256": "5a904c9f2b09ede85692415401cc3d938d35a8e07049c614914045f8a494f467",
+        "sha256_matches": true
+      },
+      {
+        "artifact_id": "9725824f93de0357_f0d7f71c",
+        "artifact_type": "job_output.csv",
+        "size_bytes": 20425,
+        "detail_http_status": 200,
+        "download_http_status": 200,
+        "expected_sha256": "9725824f93de0357c83c65a2192c5dd3f5d40340824c2eec22808d86cb45a846",
+        "actual_sha256": "9725824f93de0357c83c65a2192c5dd3f5d40340824c2eec22808d86cb45a846",
+        "sha256_matches": true
+      }
+    ],
+    "all_sha256_match": true
+  },
+  "review": {
+    "review_id": "rev_b4699527e7fcb575492d",
+    "owner_detail_http_status": 200,
+    "owner_status": "pending",
+    "owner_reasons": [
+      "explicit_review_item"
+    ],
+    "revisions_http_status": 200,
+    "revisions": [],
+    "cross_user_detail_http_status": 404,
+    "cross_user_revisions_http_status": 404,
+    "cross_user_boundary": "Review 详情与修订按用户隔离，跨用户均返回 404。"
+  },
+  "sse": {
+    "captured_bytes": 41267,
+    "event_names": [
+      "job_event",
+      "job_event",
+      "job_event",
+      "status",
+      "result",
+      "done"
+    ],
+    "contains_queued": false,
+    "contains_claimed": false,
+    "contains_completed": false,
+    "contains_status": true,
+    "contains_result": true,
+    "contains_done": true
+  },
+  "cross_user_job_and_workbench": {
+    "job_http_status": 404,
+    "workbench_http_status": 404,
+    "result": "跨用户 Job / Workbench 返回 404，隔离正常。"
+  }
+}

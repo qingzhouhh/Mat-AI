@@ -1,0 +1,315 @@
+{
+  "schema_version": "mat-ai/studio-ui-static-audit/v1",
+  "generated_at": "2026-12-30T17:39:19.403353+00:00",
+  "source": "web/studio.html",
+  "html_bytes": 236554,
+  "html_sha256": "374cda78cc98ce77baabcceba156deba64f5f7f08194e4cbc0ae19d368ee9902",
+  "static_id_count": 132,
+  "duplicate_ids": [],
+  "rail_tabs": [
+    {
+      "key": "chat",
+      "label": "◌ 对话",
+      "target_panel": "panel-chat"
+    },
+    {
+      "key": "workbench",
+      "label": "▦ 研究工作台",
+      "target_panel": "panel-workbench"
+    },
+    {
+      "key": "materials",
+      "label": "◇ MP 材料库",
+      "target_panel": "panel-discovery"
+    },
+    {
+      "key": "batch",
+      "label": "▤ 批量文件",
+      "target_panel": "panel-batch"
+    },
+    {
+      "key": "image",
+      "label": "⌁ 图谱分析",
+      "target_panel": "panel-image"
+    },
+    {
+      "key": "xrd",
+      "label": "∿ XRD 模拟",
+      "target_panel": "panel-xrd"
+    },
+    {
+      "key": "literature",
+      "label": "⌕ 文献检索",
+      "target_panel": "panel-literature"
+    },
+    {
+      "key": "experiment",
+      "label": "△ 曲线计算",
+      "target_panel": "panel-experiment"
+    },
+    {
+      "key": "tools",
+      "label": "⚙ 工具实验室",
+      "target_panel": "panel-tools"
+    }
+  ],
+  "panels": [
+    "panel-chat",
+    "panel-discovery",
+    "panel-archive",
+    "panel-batch",
+    "panel-image",
+    "panel-xrd",
+    "panel-literature",
+    "panel-experiment",
+    "panel-tools",
+    "panel-workbench"
+  ],
+  "prompt_groups": [
+    {
+      "group": "materials",
+      "count": 4,
+      "titles": [
+        "MP 单材料档案",
+        "化学式与摩尔质量",
+        "显式氧化态校验",
+        "化学计量可行性"
+      ]
+    },
+    {
+      "group": "crystal",
+      "count": 3,
+      "titles": [
+        "fcc Cu 晶胞构建",
+        "材料身份与物相候选",
+        "CIF 能力边界"
+      ]
+    },
+    {
+      "group": "diffraction",
+      "count": 3,
+      "titles": [
+        "α-石英 XRD 模拟",
+        "NaCl 物相候选筛选",
+        "金刚石 Si XRD 模拟"
+      ]
+    },
+    {
+      "group": "spectra",
+      "count": 4,
+      "titles": [
+        "图表类型与 Panel（需上传）",
+        "Raman 峰位分析（需上传）",
+        "显微图颗粒分析（需上传）",
+        "XRD 图像峰位（需上传）"
+      ]
+    },
+    {
+      "group": "curves",
+      "count": 0,
+      "titles": []
+    },
+    {
+      "group": "literature",
+      "count": 3,
+      "titles": [
+        "Rietveld 指标与来源",
+        "机器学习研究进展",
+        "证据不足拒答"
+      ]
+    },
+    {
+      "group": "documents",
+      "count": 4,
+      "titles": [
+        "PDF XRD 曲线提取（需上传）",
+        "Rietveld 图模板解析（需上传）",
+        "论文综合解析（需上传）",
+        "实验配方草稿（需上传）"
+      ]
+    },
+    {
+      "group": "models",
+      "count": 4,
+      "titles": [
+        "BandGap 正常预测",
+        "不支持元素拒绝",
+        "缺失特征审核",
+        "未训练目标边界"
+      ]
+    },
+    {
+      "group": "compute",
+      "count": 4,
+      "titles": [
+        "DFT 输入模板",
+        "MD 参数模板",
+        "ELN 只读检索",
+        "实验配方校验"
+      ]
+    }
+  ],
+  "dynamic_static_refs": [
+    "expCurveLabel",
+    "expRangeA",
+    "expRangeB",
+    "expSecondaryLabel",
+    "expSeriesIndex",
+    "expXQuery",
+    "expXRanges"
+  ],
+  "missing_static_id_refs": [],
+  "missing_query_selector_id_refs": [],
+  "inline_script": {
+    "chars": 133185,
+    "node_check_exit": 0,
+    "stderr": ""
+  },
+  "live_assets": [
+    {
+      "url": "/studio",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 236554,
+      "etag": "\"c5a3ee2e9b6cbc22ce02e0fc42747766\"",
+      "last_modified": "Wed, 30 Dec 2026 16:58:10 GMT",
+      "cache_control": "no-cache, max-age=0, must-revalidate"
+    },
+    {
+      "url": "/chat",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 81282,
+      "etag": "\"b67102ed17967aac45359f7811cd83de\"",
+      "last_modified": "Wed, 30 Dec 2026 15:00:29 GMT",
+      "cache_control": "no-cache, max-age=0, must-revalidate"
+    },
+    {
+      "url": "/demo",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 19367,
+      "etag": "\"cb86bf19809e5f2af313922b455335d5\"",
+      "last_modified": "Mon, 14 Dec 2026 11:01:52 GMT",
+      "cache_control": "no-cache, max-age=0, must-revalidate"
+    },
+    {
+      "url": "/demo/tools",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 8601,
+      "etag": "\"6f49ae84a8efda4630471adeece428e7\"",
+      "last_modified": "Mon, 14 Dec 2026 11:01:52 GMT",
+      "cache_control": "no-cache, max-age=0, must-revalidate"
+    },
+    {
+      "url": "/ready",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 140,
+      "etag": null,
+      "last_modified": null,
+      "cache_control": null
+    },
+    {
+      "url": "/version",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 931,
+      "etag": null,
+      "last_modified": null,
+      "cache_control": null
+    },
+    {
+      "url": "/assets/mat-ai-theme.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 24300,
+      "etag": "\"f5107719f4e7ce5d77a2eb1a90b28635\"",
+      "last_modified": "Wed, 30 Dec 2026 15:55:30 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    },
+    {
+      "url": "/assets/mat-ai-job-stream.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 15467,
+      "etag": "\"09d6e9af2cc7eef61031cb5643cae210\"",
+      "last_modified": "Thu, 24 Dec 2026 05:55:20 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    },
+    {
+      "url": "/assets/mat-ai-rich-text.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 8476,
+      "etag": "\"d6d1106e2c2b8cb7960d725d70b89820\"",
+      "last_modified": "Wed, 30 Dec 2026 15:00:29 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    },
+    {
+      "url": "/assets/mat-ai-research-readiness.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 24677,
+      "etag": "\"3995747bf91d70fa566e40528b34ea9b\"",
+      "last_modified": "Sat, 19 Dec 2026 17:17:37 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    },
+    {
+      "url": "/assets/mat-ai-access-bootstrap.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 969,
+      "etag": "\"b2563d634e42606e047b5e91b583f184\"",
+      "last_modified": "Mon, 21 Dec 2026 01:56:41 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    },
+    {
+      "url": "/assets/mat-ai-workbench.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 41515,
+      "etag": "\"70fe3fa5a00a788bf0c0a73678025ede\"",
+      "last_modified": "Wed, 30 Dec 2026 08:58:43 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    },
+    {
+      "url": "/assets/mat-ai-workbench.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 8803,
+      "etag": "\"f74f5ae42056beae87bc33e39e6ff4bf\"",
+      "last_modified": "Wed, 30 Dec 2026 08:31:58 GMT",
+      "cache_control": "public, max-age=300, stale-while-revalidate=60"
+    }
+  ],
+  "checks": {
+    "unique_static_ids": true,
+    "nine_rail_tabs": true,
+    "rail_tab_panel_mapping_complete": true,
+    "mp_subtabs_present": true,
+    "prompt_groups_nine": true,
+    "prompt_card_count_29": true,
+    "all_prompt_cards_have_title_and_description": true,
+    "all_prompt_cards_nonempty": true,
+    "prompt_strings_unique": true,
+    "curve_shortcut_cards_four": true,
+    "curve_shortcuts_target_experiment": true,
+    "chat_textarea_rows_2": true,
+    "chat_textarea_css_min_64_max_176": true,
+    "auto_height_handler_present": true,
+    "card_click_only_fills_input": true,
+    "post_chat_catalog_clone_present": true,
+    "dynamic_experiment_fields_explained": true,
+    "no_unexpected_missing_static_id_refs": true,
+    "no_missing_query_selector_id_refs": true,
+    "inline_javascript_syntax_ok": true,
+    "all_pages_and_static_assets_200": true
+  },
+  "passed": true,
+  "browser_limitations": [
+    "No Chromium/Chrome/Firefox, Playwright, or Selenium runtime is installed in this environment.",
+    "No screenshot/DOM layout assertion was executed; responsive height, scroll behavior and visual overlap remain not_browser_verified."
+  ]
+}

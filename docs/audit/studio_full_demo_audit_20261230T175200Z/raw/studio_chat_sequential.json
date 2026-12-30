@@ -1,0 +1,4159 @@
+{
+  "generated_at": "2026-12-30T17:23:16.178987+00:00",
+  "results": [
+    {
+      "case_id": "DV-020",
+      "title": "Material acronym direct answer",
+      "user_id": "audit-dv-020-25a61c",
+      "http_status": 200,
+      "prompt": "YSZ是什么材料？",
+      "job_id": "job_7e6cd86a86d248c2b8fc",
+      "job": {
+        "job_id": "job_7e6cd86a86d248c2b8fc",
+        "request_id": "req_43bb8ed87642457593b5",
+        "user_id": "audit-dv-020-25a61c",
+        "session_id": "seq-dv-020",
+        "workflow_id": "chat_bb418d8de9a2",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "YSZ是什么材料？",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "2e04abc4f06b1031ad34b67cb61932ee247e67716d296ce74053aed7f85554cc",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_a9efd59fecae4e8aacfeb390ca23c1e4",
+          "question": "YSZ是什么材料？",
+          "answer_mode": "auto",
+          "answer": "YSZ 是 \"Yttria-Stabilized Zirconia\" 的缩写，即氧化钇稳定氧化锆，是一种陶瓷材料，常用于高温结构件、氧传感器以及固体氧化物燃料电池（SOFC）等应用中 [来源: Qwen3-14B 通用知识]。它通过在氧化锆（ZrO₂）中掺杂氧化钇（Y₂O₃）来提高其热稳定性和机械强度，使其能够在高温下保持良好的性能 [来源: Qwen3-14B 通用知识]。\n\n若需更精确的定义或具体应用信息，建议提供上下文或相关技术细节。\n说明：以上为通用知识解释，未经本地文献或在线数据库核验。",
+          "evidence": [],
+          "trace": [
+            {
+              "kind": "model_call",
+              "trace_id": "trace_a9efd59fecae4e8aacfeb390ca23c1e4",
+              "tool": null,
+              "invocation_id": "llm_10_1798651337170369495",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 9605.528,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 144,
+                "total_tokens": 145,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            },
+            {
+              "step": 1,
+              "thought": "全大写缩写定义题不拆成化学式，也不以相近文献代替证据；按通用知识直接解释",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "48595a37e2a048604a20dd2f3ac3f5c1f608c76412d02d56095914272db9bed2",
+            "generated_at": "2026-12-30T17:22:07.554863+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_3a5e452b8483aacf1f61"
+          ]
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:22:07.516983+00:00",
+        "updated_at": "2026-12-30T17:22:17.205083+00:00",
+        "started_at": "2026-12-30T17:22:07.544054+00:00",
+        "finished_at": "2026-12-30T17:22:17.205083+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:22:17.200604+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_7e6cd86a86d248c2b8fc",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_a9efd59fecae4e8aacfeb390ca23c1e4",
+          "question": "YSZ是什么材料？",
+          "answer_mode": "auto",
+          "answer": "YSZ 是 \"Yttria-Stabilized Zirconia\" 的缩写，即氧化钇稳定氧化锆，是一种陶瓷材料，常用于高温结构件、氧传感器以及固体氧化物燃料电池（SOFC）等应用中 [来源: Qwen3-14B 通用知识]。它通过在氧化锆（ZrO₂）中掺杂氧化钇（Y₂O₃）来提高其热稳定性和机械强度，使其能够在高温下保持良好的性能 [来源: Qwen3-14B 通用知识]。\n\n若需更精确的定义或具体应用信息，建议提供上下文或相关技术细节。\n说明：以上为通用知识解释，未经本地文献或在线数据库核验。",
+          "evidence": [],
+          "trace": [
+            {
+              "kind": "model_call",
+              "trace_id": "trace_a9efd59fecae4e8aacfeb390ca23c1e4",
+              "tool": null,
+              "invocation_id": "llm_10_1798651337170369495",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 9605.528,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 144,
+                "total_tokens": 145,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            },
+            {
+              "step": 1,
+              "thought": "全大写缩写定义题不拆成化学式，也不以相近文献代替证据；按通用知识直接解释",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "48595a37e2a048604a20dd2f3ac3f5c1f608c76412d02d56095914272db9bed2",
+            "generated_at": "2026-12-30T17:22:07.554863+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_3a5e452b8483aacf1f61"
+          ]
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.55,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:37:07.544054+00:00",
+        "deadline_remaining_seconds": 889.793
+      },
+      "answer": "YSZ 是 \"Yttria-Stabilized Zirconia\" 的缩写，即氧化钇稳定氧化锆，是一种陶瓷材料，常用于高温结构件、氧传感器以及固体氧化物燃料电池（SOFC）等应用中 [来源: Qwen3-14B 通用知识]。它通过在氧化锆（ZrO₂）中掺杂氧化钇（Y₂O₃）来提高其热稳定性和机械强度，使其能够在高温下保持良好的性能 [来源: Qwen3-14B 通用知识]。\n\n若需更精确的定义或具体应用信息，建议提供上下文或相关技术细节。\n说明：以上为通用知识解释，未经本地文献或在线数据库核验。",
+      "answer_mode_effective": "auto",
+      "tool_names": [],
+      "trace_count": 2,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": null,
+            "category": "agent_inference",
+            "origin_category": "agent_inference",
+            "status": null,
+            "source": null,
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 0,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 1,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "needs_review",
+        "evidence_sufficiency": "insufficient_without_review",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "answer_allowed": false,
+          "presentation_mode": "review_only",
+          "confidence": null,
+          "warnings": [
+            "no_tool_quality_evidence"
+          ],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": null,
+          "review_required": true,
+          "evidence_sufficiency": "insufficient_without_review",
+          "next_action": "needs_review",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": false,
+        "review_required": true,
+        "review_items": [
+          {
+            "tool": "evidence_pipeline",
+            "status": "insufficient_without_review",
+            "next_action": "needs_review"
+          }
+        ]
+      },
+      "review_required": true,
+      "duration_ms": 10251.2
+    },
+    {
+      "case_id": "DV-021",
+      "title": "Unknown person/team overview falls back to general knowledge",
+      "user_id": "audit-dv-021-4d968a",
+      "http_status": 200,
+      "prompt": "王小明课题组做什么的？",
+      "job_id": "job_394b26a48101407893ed",
+      "job": {
+        "job_id": "job_394b26a48101407893ed",
+        "request_id": "req_ea957f3cb07b47a8b2a8",
+        "user_id": "audit-dv-021-4d968a",
+        "session_id": "seq-dv-021",
+        "workflow_id": "chat_4c65908adc5b",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "王小明课题组做什么的？",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "41878654160e8519f0121204526c8ff23ada1437f9117ece54ab2ccda43a15ef",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_ba94c8b462f34468bc29b3135ad6553e",
+          "question": "王小明课题组做什么的？",
+          "answer_mode": "auto",
+          "answer": "王小明可能是材料科学领域的一位研究人员，但根据现有信息，无法确定其具体的研究方向或所属机构。若指其他机构同名学者需核验。\n说明：以上为通用知识回答，未经本地文献或在线数据库核验；若指其他机构的同名学者，需进一步确认。\n[来源: Qwen3-14B 通用知识]（未经本地文献或在线数据库核验）",
+          "evidence": [],
+          "trace": [
+            {
+              "kind": "model_call",
+              "trace_id": "trace_ba94c8b462f34468bc29b3135ad6553e",
+              "tool": null,
+              "invocation_id": "llm_11_1798651341757330956",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 3924.033,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 56,
+                "total_tokens": 57,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            },
+            {
+              "step": 1,
+              "thought": "人物/课题组/机构介绍问题未命中内置实体先验，跳过本地文献检索并调用 Qwen3-14B 通用知识",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "670c0236f021ec5724d828d67e486bf5fa3751d072fdd395907c6896b408af60",
+            "generated_at": "2026-12-30T17:22:17.828975+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_4900c2d031e1684ddddd"
+          ]
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:22:17.764328+00:00",
+        "updated_at": "2026-12-30T17:22:21.783078+00:00",
+        "started_at": "2026-12-30T17:22:17.820189+00:00",
+        "finished_at": "2026-12-30T17:22:21.783078+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:22:21.779437+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_394b26a48101407893ed",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_ba94c8b462f34468bc29b3135ad6553e",
+          "question": "王小明课题组做什么的？",
+          "answer_mode": "auto",
+          "answer": "王小明可能是材料科学领域的一位研究人员，但根据现有信息，无法确定其具体的研究方向或所属机构。若指其他机构同名学者需核验。\n说明：以上为通用知识回答，未经本地文献或在线数据库核验；若指其他机构的同名学者，需进一步确认。\n[来源: Qwen3-14B 通用知识]（未经本地文献或在线数据库核验）",
+          "evidence": [],
+          "trace": [
+            {
+              "kind": "model_call",
+              "trace_id": "trace_ba94c8b462f34468bc29b3135ad6553e",
+              "tool": null,
+              "invocation_id": "llm_11_1798651341757330956",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 3924.033,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 56,
+                "total_tokens": 57,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            },
+            {
+              "step": 1,
+              "thought": "人物/课题组/机构介绍问题未命中内置实体先验，跳过本地文献检索并调用 Qwen3-14B 通用知识",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "670c0236f021ec5724d828d67e486bf5fa3751d072fdd395907c6896b408af60",
+            "generated_at": "2026-12-30T17:22:17.828975+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_4900c2d031e1684ddddd"
+          ]
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.097,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:37:17.820189+00:00",
+        "deadline_remaining_seconds": 895.943
+      },
+      "answer": "王小明可能是材料科学领域的一位研究人员，但根据现有信息，无法确定其具体的研究方向或所属机构。若指其他机构同名学者需核验。\n说明：以上为通用知识回答，未经本地文献或在线数据库核验；若指其他机构的同名学者，需进一步确认。\n[来源: Qwen3-14B 通用知识]（未经本地文献或在线数据库核验）",
+      "answer_mode_effective": "auto",
+      "tool_names": [],
+      "trace_count": 2,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": null,
+            "category": "agent_inference",
+            "origin_category": "agent_inference",
+            "status": null,
+            "source": null,
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 0,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 1,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "needs_review",
+        "evidence_sufficiency": "insufficient_without_review",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "answer_allowed": false,
+          "presentation_mode": "review_only",
+          "confidence": null,
+          "warnings": [
+            "no_tool_quality_evidence"
+          ],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": null,
+          "review_required": true,
+          "evidence_sufficiency": "insufficient_without_review",
+          "next_action": "needs_review",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": false,
+        "review_required": true,
+        "review_items": [
+          {
+            "tool": "evidence_pipeline",
+            "status": "insufficient_without_review",
+            "next_action": "needs_review"
+          }
+        ]
+      },
+      "review_required": true,
+      "duration_ms": 4126.2
+    },
+    {
+      "case_id": "DV-022",
+      "title": "Known material-research group prior hit",
+      "user_id": "audit-dv-022-df25c5",
+      "http_status": 200,
+      "prompt": "刘建军课题组是做什么材料的？",
+      "job_id": "job_7b888dfec9c94963aa17",
+      "job": {
+        "job_id": "job_7b888dfec9c94963aa17",
+        "request_id": "req_18f3b216acb44ce29a46",
+        "user_id": "audit-dv-022-df25c5",
+        "session_id": "seq-dv-022",
+        "workflow_id": "chat_6e929276f254",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "刘建军课题组是做什么材料的？",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "7ff524b6c3317716bc833157480ac2be3c4fe51d79f98a6b91dc87b48608e632",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_0120ea62f062431ab971cbdefd50a28d",
+          "question": "刘建军课题组是做什么材料的？",
+          "answer_mode": "auto",
+          "answer": "在材料科技语境下，最可能指的是中国科学院上海硅酸盐研究所刘建军研究员课题组，通常称为“计算电化学与材料设计课题组”。主要研究方向包括锂离子电池正极材料（如富锂层状氧化物、高镍/无钴正极等）、钠离子电池材料、电催化材料（析氧/氧还原等），以及材料智能实验与 AI 辅助材料设计。\n中文姓名可能对应其他机构的同名学者；若你指的不是中国科学院上海硅酸盐研究所的刘建军，请按具体机构主页或论文数据库进一步核验。\n[来源: 材料实体先验（内置整理，非在线检索）]",
+          "evidence": [],
+          "trace": [
+            {
+              "step": 1,
+              "thought": "精确命中内置材料实体先验，直接返回已整理答案，并保留同名实体核验边界",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "bc375fe91bd07db5ec04732154df970d4124e4ec12abed48f2b07884d2a1def2",
+            "generated_at": "2026-12-30T17:22:22.000851+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_859b65c772228e271f18"
+          ]
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:22:21.889153+00:00",
+        "updated_at": "2026-12-30T17:22:22.022623+00:00",
+        "started_at": "2026-12-30T17:22:21.991193+00:00",
+        "finished_at": "2026-12-30T17:22:22.022623+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:22:22.018686+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_7b888dfec9c94963aa17",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_0120ea62f062431ab971cbdefd50a28d",
+          "question": "刘建军课题组是做什么材料的？",
+          "answer_mode": "auto",
+          "answer": "在材料科技语境下，最可能指的是中国科学院上海硅酸盐研究所刘建军研究员课题组，通常称为“计算电化学与材料设计课题组”。主要研究方向包括锂离子电池正极材料（如富锂层状氧化物、高镍/无钴正极等）、钠离子电池材料、电催化材料（析氧/氧还原等），以及材料智能实验与 AI 辅助材料设计。\n中文姓名可能对应其他机构的同名学者；若你指的不是中国科学院上海硅酸盐研究所的刘建军，请按具体机构主页或论文数据库进一步核验。\n[来源: 材料实体先验（内置整理，非在线检索）]",
+          "evidence": [],
+          "trace": [
+            {
+              "step": 1,
+              "thought": "精确命中内置材料实体先验，直接返回已整理答案，并保留同名实体核验边界",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "bc375fe91bd07db5ec04732154df970d4124e4ec12abed48f2b07884d2a1def2",
+            "generated_at": "2026-12-30T17:22:22.000851+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_859b65c772228e271f18"
+          ]
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.9,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:37:21.991193+00:00",
+        "deadline_remaining_seconds": 899.072
+      },
+      "answer": "在材料科技语境下，最可能指的是中国科学院上海硅酸盐研究所刘建军研究员课题组，通常称为“计算电化学与材料设计课题组”。主要研究方向包括锂离子电池正极材料（如富锂层状氧化物、高镍/无钴正极等）、钠离子电池材料、电催化材料（析氧/氧还原等），以及材料智能实验与 AI 辅助材料设计。\n中文姓名可能对应其他机构的同名学者；若你指的不是中国科学院上海硅酸盐研究所的刘建军，请按具体机构主页或论文数据库进一步核验。\n[来源: 材料实体先验（内置整理，非在线检索）]",
+      "answer_mode_effective": "auto",
+      "tool_names": [],
+      "trace_count": 1,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": null,
+            "category": "agent_inference",
+            "origin_category": "agent_inference",
+            "status": null,
+            "source": null,
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 0,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 1,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "needs_review",
+        "evidence_sufficiency": "insufficient_without_review",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "answer_allowed": false,
+          "presentation_mode": "review_only",
+          "confidence": null,
+          "warnings": [
+            "no_tool_quality_evidence"
+          ],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": null,
+          "review_required": true,
+          "evidence_sufficiency": "insufficient_without_review",
+          "next_action": "needs_review",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": false,
+        "review_required": true,
+        "review_items": [
+          {
+            "tool": "evidence_pipeline",
+            "status": "insufficient_without_review",
+            "next_action": "needs_review"
+          }
+        ]
+      },
+      "review_required": true,
+      "duration_ms": 1040.6
+    },
+    {
+      "case_id": "DV-023",
+      "title": "Literature fast path without a planner round trip",
+      "user_id": "audit-dv-023-763827",
+      "http_status": 200,
+      "prompt": "解释XRD Rietveld精修的基本原理。",
+      "job_id": "job_b784a88e48a4457b9807",
+      "job": {
+        "job_id": "job_b784a88e48a4457b9807",
+        "request_id": "req_b63f94794d9b45709e3d",
+        "user_id": "audit-dv-023-763827",
+        "session_id": "seq-dv-023",
+        "workflow_id": "chat_d2efe515a545",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "解释XRD Rietveld精修的基本原理。",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "fcaf5219dc20d7a99695d23b0d79e18c54d9fc6b1d6f61c5346c9fb6cb58396b",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+          "question": "解释XRD Rietveld精修的基本原理。",
+          "answer_mode": "auto",
+          "answer": "XRD Rietveld精修是一种基于X射线衍射（XRD）数据的晶体结构分析方法，其基本原理是通过将实验测得的XRD图谱与理论计算的XRD图谱进行拟合，从而精确地确定材料的晶体结构参数 [来源: 8d654aef2a0322b986d5.md]。\n\n该方法的核心在于利用布拉格方程 $2d \\cdot \\sin\\theta = n\\lambda$ 来描述X射线在晶面间的衍射行为，并通过精修模型计算出理论衍射图谱。Rietveld方法通过调整晶体结构参数（如晶胞常数、原子位置、占位率等），使理论图谱与实验图谱尽可能吻合，从而实现对材料晶体结构的精确解析 [来源: 8d654aef2a0322b986d5.md]。\n\n此外，Rietveld精修还可以用于分析激活剂离子在基质中的掺杂格位及其占位率。通过比较理论与实验XRD图谱的差异，可以确定激活剂离子在不同晶体学位置的分布情况 [来源: 8d654aef2a0322b986d5.md]。",
+          "evidence": [
+            {
+              "tool": "search_literature",
+              "args": {
+                "query": "解释XRD Rietveld精修的基本原理。",
+                "top_k": 3
+              },
+              "result": {
+                "schema_version": "1.0",
+                "tool": "search_literature",
+                "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+                "status": "ok",
+                "outcome_class": "success",
+                "result": {
+                  "results": [
+                    {
+                      "text": "## 问：X 射线衍射（XRD）的基本原理是什么？布拉格定律如何表述？\n\n答：XRD 利用 X 射线（波长与晶面间距同量级，约 0.1 nm）在晶体中的相干散射与干涉。当满足布拉格定律时，相邻晶面散射波相长干涉，形成衍射峰：\n2d·sinθ = nλ\n其中 d 为晶面间距，θ 为入射线与晶面的夹角（衍射角为 2θ），λ 为 X 射线波长（常用 Cu Kα，λ ≈ 0.154 nm），n 为衍射级数。\n衍射峰的位置（2θ）反映晶面间距 → 可确定晶相与晶格常数；峰强度反映晶胞内原子种类与位置 → 可做结构精修；峰宽与微观应变、晶粒尺寸相关，可由谢乐公式 D = Kλ/(β·cosθ) 估算晶粒尺寸。物相鉴定通常将衍射谱与 PDF（粉末衍射文件）数据库比对。\n\n来源：材料科学通识教材（X 射线衍射与物相分析章节）\n\n---",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materials-physics-handbook.md",
+                      "score": 0.958693,
+                      "bm25_score": 46.0897,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.958693,
+                      "chunk_id": 610,
+                      "title": "材料物理基础手册（晶体学·相图·扩散·力学·热力学·表征）",
+                      "section": "问：X 射线衍射（XRD）的基本原理是什么？布拉格定律如何表述？"
+                    },
+                    {
+                      "text": "后\n荧光粉的X 射线衍射谱( XRD) 与未掺杂基质物\n相的XRD 有所不同。多数情况下,实验所合成荧\n光粉为多晶粉体,利用粉晶结构精修方法如Rietveld 方法,可将激活剂离子分别放入不同的可\n能晶体学掺杂格位,通过比较其理论所得XRD 与\n实测XRD 之间的异同而确定激活剂离子在不同\n格位的掺杂占据情况。\n相对于绝大多数基质中所含离子而言,稀土\n激活剂离子Ce\n3 + 和Eu\n2 + 具有更大的相对原子质\n量,为通过Rietveld 等晶体结构精修过程分析\nCe\n3 + / Eu\n2 + 在荧光粉中的格位占据及占位率提供\n了有利条件;但受浓度猝灭效应制约,荧光粉中激\n活剂离子的掺杂浓度一般不高,使得通过晶体结\n构精修方法精确分析激活剂离子的格位占据和占\n位率具有一定困难。因此,在文献中该方法也常\n与前文所述光谱学方法联用,用于分析激活剂离\n子的掺杂格位。\n2019 年, 夏志国等\n[10] 报道了Rb3YSi2O7 ∶\nEu\n2 + 荧光粉中对Eu\n2 + 离子进行选择性格位占据\n以获得蓝光激发下的宽带红光发射(λex = 450 nm,\nλ em,max = 622 nm)。在Rb3YSi2O7 晶体结构( 空间\n群P63 / mmc) 中存在形成[ Rb1O9 ]、[ Rb2O6 ] 和\n[YO6]三种配位多面体的阳离子格位可供Eu 离\n子占据。利用TOPAS 软件尝试通过结构精修确\n定Eu 离子的占据格位。精修初始模型中设置Eu\n可同时占据上述三种阳离子格位,但精修结果表\n明只有Y\n3 + 格位有Eu 离子占据,而其他阳离子格\n位Eu 的占位率为零,见表1。但作者指出上述精\n修结果不能排除少量Eu 离子占据Rb\n+ 格位的可\n能性:如表1 所示,Eu 离子占位率精修结果的标\n准偏差为0. 000 8(0. 08% ),因此Rietveld 精修不\n能给出Eu 占位率低于0. 24% (3 倍标准偏差,即\n0. 24% )的占位率精修结果\n[24] 。荧光光谱结果表\n明该荧光粉表现出基于Eu\n2 + 离子4f→5d 跃迁的\n表1　\nRb3 YSi2 O7 ∶0. 02Eu 样品精修后所得原子坐标、占位率与各向同性位移参数\n[10]\nTab. 1　\nFractional atomic coordinates and isotropic displacement parameters of Rb3 YSi2 O7 ∶0. 02Eu\n[10]\n　\n　\n　\nx\n　\n　\ny\n　\n　\n　\nz\nBiso / (10\n- 2 nm\n2 )\nOccupancy\nRb1\n1 / 3\n2 / 3\n0. 100 234(19)\n0. 998(6)\n1\nRb2\n0\n0\n1 / 4\n1. 160(8)\n1\nY\n0\n0\n0\n0. 164(6)\n0. 924 2(8)\nEu\n0\n",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/paper_batches/mn_20261211/8d654aef2a0322b986d5.md",
+                      "score": 0.839997,
+                      "bm25_score": 43.592,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.839997,
+                      "chunk_id": 11016,
+                      "title": "荧光粉中激活剂离子掺杂格位分析",
+                      "authors": [
+                        "姬海鹏"
+                      ],
+                      "year": 2022,
+                      "journal": "发光学报",
+                      "abstract": "荧光粉的发光特性由激活剂离子的电子构型决定,同时也受激活剂离子在基质中的配位环境的影响。 配位环境对激活剂离子发光性能的影响主要体现在电子云膨胀效应和晶体场劈裂效应这两个方面。电子云 膨胀效应的强弱取决于激活剂离子与配体离子的成键特性(离子键与共价键成分的比例) 以及阴离子极化率 的大小;而晶体场劈裂效应的大小取决于激活剂离子与配体离子所形成最近邻配位多面体的配位数、平均键 长、畸变程度和点群对称性等。了解激活剂离子所占据格位以分析其所形成最近邻配位多面体构型,对理解 荧光粉的发光特性和开发新型荧光粉具有重要意义。本综述总结了文献中所用研究激活剂离子格位占据的 8 种方法,并通过荧光粉研究实例(主要是以Ce 3 + 、Eu 2 + 或Mn 4 + 为激活剂离子的白光LED 用荧光粉) 展示了 每种方法的特点,通过对比分析指出了各种方法的优势和劣势。这8 种方法可归为三类:光谱学方法、结构分 析法和计算光谱学方法,其中光谱学方法包括以下五类谱图的测试和分析:激发波长依赖的发光光谱与监测 波长依赖的激发光谱、波长依赖的荧光衰减曲线、时间分辨发射光谱、变温发射光谱与变温荧光衰减曲线,以 及掺杂浓度依赖的发射光谱。",
+                      "keywords": [
+                        "荧光材料",
+                        "激活剂",
+                        "掺杂格位 中图分类号: O482. 31 文献标识码: A DOI: 10. 37188 / CJL. 20210309"
+                      ],
+                      "source_document": "/root/autodl-tmp/mat-ai/projects/material-agent/data/paper_batches/mn_20261211/Mn/荧光粉中激活剂离子掺杂格位分析_NormalPdf.pdf",
+                      "section": "后"
+                    },
+                    {
+                      "text": "\n9\n0. 112\n图10　\n(a)Ca6 - xBaEuxP4 O17 的XRD 图谱及在2θ = 32. 9° ~ 33. 4°区间的放大图;Ca6 - x BaEux P4 O17 的Rietveld 精修结果:\n(b)x = 0. 01,(c)x = 0. 05,(d)x = 0. 11\n[13] 。\nFig. 10　\n(a)XRD patterns of Ca6 - xBaEuxP4O17(x = 0 - 0. 11) and the corresponding magnified XRD patterns(2θ = 32. 9° - 33. 4°).\nRietveld refinement results of Ca6 - xBaEuxP4 O17 samples: (b)x = 0. 01, (c)x = 0. 05, (d)x = 0. 11\n[13] .\n随着Eu 掺杂量的增加,其XRD 主衍射峰逐渐向\n高角度偏移。收集Ca6 - xBaEuxP4O17 ( x = 0. 01,0.\n05,0. 11)样品的高质量XRD 衍射图谱,采用Rietveld 结构精修方法确定Eu\n2 + 离子在Ca\n2 + / Ba\n2 +\n格位的占位率,结果如图10 和表3 所示。根据精\n修所得结果, 掺杂后的荧光粉的化学式应写为\nCa6 - 3xBa1 - 2xEu5 xP4O17。\n上述结果对比表明, Rietveld 结构精修在表\n征较低掺杂浓度掺杂离子的占据格位及占位率方\n面具有一定的局限性,在表征一系列从低掺杂浓\n表3　\n精修所得Ca6 - x BaEux P4 O17 ( x = 0,0. 01,0. 05,\n0. 11)样品的化学式\n[13]\nTab. 3 　\nChemical formulas of Ca6 - x BaEux P4 O17 ( x = 0,\n0. 01, 0. 05, 0. 11) samples suggested by Rietveld\nrefinement\n[13]\nx\nChemical formula with site occupancies\n0\n[ Ca(1) ] 2 [ Ca(2) ] 4 BaP4 O17\n0. 01\n[Ca(1)1. 997Eu0. 003][Ca(2)3. 997Eu0. 003](Ba0. 996Eu0. 004)P4O17\n0. 05\n[Ca(1)1. 984Eu0. 016][Ca(2)3. 986Eu0. 014](Ba0. 98Eu0. 02)P4O17\n0. 11\n[Ca(1)1. 964Eu0. 036][Ca(2)3. 97Eu0. 03](Ba0. 955Eu0. 045)P4O17\n\n[p.11]\n36\n　\n发　\n　\n光　\n　\n学　\n　\n报\n第43 卷\n度到高掺杂浓度样品",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/paper_batches/mn_20261211/8d654aef2a0322b986d5.md",
+                      "score": 0.765944,
+                      "bm25_score": 41.1725,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.765944,
+                      "chunk_id": 11018,
+                      "title": "荧光粉中激活剂离子掺杂格位分析",
+                      "authors": [
+                        "姬海鹏"
+                      ],
+                      "year": 2022,
+                      "journal": "发光学报",
+                      "abstract": "荧光粉的发光特性由激活剂离子的电子构型决定,同时也受激活剂离子在基质中的配位环境的影响。 配位环境对激活剂离子发光性能的影响主要体现在电子云膨胀效应和晶体场劈裂效应这两个方面。电子云 膨胀效应的强弱取决于激活剂离子与配体离子的成键特性(离子键与共价键成分的比例) 以及阴离子极化率 的大小;而晶体场劈裂效应的大小取决于激活剂离子与配体离子所形成最近邻配位多面体的配位数、平均键 长、畸变程度和点群对称性等。了解激活剂离子所占据格位以分析其所形成最近邻配位多面体构型,对理解 荧光粉的发光特性和开发新型荧光粉具有重要意义。本综述总结了文献中所用研究激活剂离子格位占据的 8 种方法,并通过荧光粉研究实例(主要是以Ce 3 + 、Eu 2 + 或Mn 4 + 为激活剂离子的白光LED 用荧光粉) 展示了 每种方法的特点,通过对比分析指出了各种方法的优势和劣势。这8 种方法可归为三类:光谱学方法、结构分 析法和计算光谱学方法,其中光谱学方法包括以下五类谱图的测试和分析:激发波长依赖的发光光谱与监测 波长依赖的激发光谱、波长依赖的荧光衰减曲线、时间分辨发射光谱、变温发射光谱与变温荧光衰减曲线,以 及掺杂浓度依赖的发射光谱。",
+                      "keywords": [
+                        "荧光材料",
+                        "激活剂",
+                        "掺杂格位 中图分类号: O482. 31 文献标识码: A DOI: 10. 37188 / CJL. 20210309"
+                      ],
+                      "source_document": "/root/autodl-tmp/mat-ai/projects/material-agent/data/paper_batches/mn_20261211/Mn/荧光粉中激活剂离子掺杂格位分析_NormalPdf.pdf",
+                      "page": 11,
+                      "section": "9"
+                    }
+                  ],
+                  "meta": {
+                    "index_size": 14877,
+                    "cache_hit": true,
+                    "corpus_mode": "local_static_snapshot",
+                    "freshness_verified": false,
+                    "requested_dense": true,
+                    "requested_reranker": true,
+                    "dense_loaded": true,
+                    "reranker_loaded": true,
+                    "degraded": false,
+                    "degradation_reasons": [],
+                    "cuda_free_gib": 17.211,
+                    "cuda_min_free_gib": 1.5,
+                    "retrieval_mode": "hybrid_full",
+                    "queue_admission": {
+                      "service": "retrieval",
+                      "wait_ms": 0.133,
+                      "slot_count": 1
+                    },
+                    "algorithm": "bm25+dense-rrf+bge-rerank",
+                    "bm25_candidates": 30,
+                    "dense_candidates": 30,
+                    "fused_candidates": 20,
+                    "dense_available": true,
+                    "reranker": true,
+                    "rrf": true,
+                    "dense_executed": true,
+                    "reranker_executed": true,
+                    "entity_grounding": {
+                      "checked": false,
+                      "matched": true,
+                      "partial": false,
+                      "entities": [],
+                      "matched_entities": [],
+                      "missing_entities": [],
+                      "discarded_results": 0,
+                      "action": "no_named_entity"
+                    },
+                    "out_of_corpus_assessment": {
+                      "schema_version": "literature-ooc-assessment/v1",
+                      "status": "uncalibrated_fail_closed_heuristic",
+                      "out_of_corpus": false,
+                      "support_term_count": 9,
+                      "matched_terms": [
+                        "xrd",
+                        "rietveld",
+                        "精修",
+                        "的基",
+                        "基本",
+                        "本原",
+                        "原理"
+                      ],
+                      "binary_lexical_coverage": 0.7778,
+                      "weighted_lexical_coverage": 0.7045,
+                      "top_rerank_score": 0.958693,
+                      "thresholds": {
+                        "minimum_weighted_lexical_coverage": 0.2,
+                        "minimum_top_rerank_score": 0.05
+                      },
+                      "retrieval_mode": "hybrid_full",
+                      "candidate_count": 3,
+                      "returned_count": 3
+                    },
+                    "retrieval_diagnostics": {
+                      "schema_version": "mat-ai/retrieval-diagnostics/v1",
+                      "requested": [
+                        "bm25",
+                        "dense",
+                        "rerank"
+                      ],
+                      "executed": [],
+                      "effective_mode": "hybrid_full",
+                      "fallback_reasons": [],
+                      "degraded": false,
+                      "cache_hit": true,
+                      "dense_loaded": true,
+                      "reranker_loaded": true,
+                      "dense_executed": false,
+                      "reranker_executed": false,
+                      "bm25_candidates": 30,
+                      "dense_candidates": 30,
+                      "cached_execution": {
+                        "executed": [
+                          "bm25",
+                          "dense",
+                          "rerank"
+                        ],
+                        "effective_mode": "hybrid_full",
+                        "degraded": false
+                      }
+                    }
+                  }
+                },
+                "source": null,
+                "caveat": null,
+                "error": null,
+                "confidence": null,
+                "review_required": false,
+                "fallback": null,
+                "attempts": 1,
+                "duration_ms": 121.68269325047731
+              }
+            }
+          ],
+          "trace": [
+            {
+              "kind": "tool_call",
+              "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+              "step": 1,
+              "tool": "search_literature",
+              "version": "1.0",
+              "attempt": 1,
+              "max_attempts": 2,
+              "duration_ms": 121.68269325047731,
+              "status": "ok",
+              "outcome_class": "success",
+              "error_code": null,
+              "retry_reason": null,
+              "fallback_tool": null,
+              "confidence": null,
+              "review_required": false,
+              "execution_meta": {
+                "schema_version": "materials-agent/tool-execution-meta/v1",
+                "execution_kind": "executed",
+                "idempotency_supported": false,
+                "idempotency_replayed": false,
+                "idempotency_key_digest": null,
+                "retry_decision": {
+                  "should_retry": false,
+                  "reason": null,
+                  "attempt": 1,
+                  "max_attempts": 2,
+                  "backoff_seconds": 0.0,
+                  "terminal_reason": "non_retryable_outcome:success",
+                  "budget_exhausted": false
+                },
+                "retry_exhausted": false,
+                "retry_budget_exhausted": false,
+                "terminal_reason": "non_retryable_outcome:success",
+                "elapsed_ms": 121.925
+              }
+            },
+            {
+              "step": 1,
+              "thought": "规则识别为文本知识问题，直接检索本地文献",
+              "tool": "search_literature",
+              "args": {
+                "query": "解释XRD Rietveld精修的基本原理。",
+                "top_k": 3
+              }
+            },
+            {
+              "step": 1,
+              "thought": "已有可用的本地文献证据，直接作答，不再重复规划同一检索",
+              "tool": "finish",
+              "args": {}
+            },
+            {
+              "kind": "model_call",
+              "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+              "tool": null,
+              "invocation_id": "llm_12_1798651365230411380",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 22098.723,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 291,
+                "total_tokens": 292,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": "search_literature",
+                "category": "literature_fact",
+                "origin_category": "literature_fact",
+                "status": "ok",
+                "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materials-physics-handbook.md",
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 1,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 0,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "verified",
+            "evidence_sufficiency": "sufficient_for_current_tool_scope",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "verified",
+              "answer_allowed": true,
+              "presentation_mode": "conclusive",
+              "confidence": null,
+              "warnings": [],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+              "review_required": false,
+              "evidence_sufficiency": "sufficient_for_current_tool_scope",
+              "next_action": "continue",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": true,
+            "review_required": false
+          },
+          "status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "fallback_used": false,
+          "degradation_reasons": [],
+          "errors": [],
+          "evidence_summary": {
+            "total": 1,
+            "ok": 1,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "7b26dfbdf584111e028787c47ec813d500039ab453396e23cd74eb26a15e14f7",
+            "generated_at": "2026-12-30T17:22:22.953495+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          }
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:22:22.928316+00:00",
+        "updated_at": "2026-12-30T17:22:45.311736+00:00",
+        "started_at": "2026-12-30T17:22:22.945098+00:00",
+        "finished_at": "2026-12-30T17:22:45.311736+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:22:45.306348+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_b784a88e48a4457b9807",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+          "question": "解释XRD Rietveld精修的基本原理。",
+          "answer_mode": "auto",
+          "answer": "XRD Rietveld精修是一种基于X射线衍射（XRD）数据的晶体结构分析方法，其基本原理是通过将实验测得的XRD图谱与理论计算的XRD图谱进行拟合，从而精确地确定材料的晶体结构参数 [来源: 8d654aef2a0322b986d5.md]。\n\n该方法的核心在于利用布拉格方程 $2d \\cdot \\sin\\theta = n\\lambda$ 来描述X射线在晶面间的衍射行为，并通过精修模型计算出理论衍射图谱。Rietveld方法通过调整晶体结构参数（如晶胞常数、原子位置、占位率等），使理论图谱与实验图谱尽可能吻合，从而实现对材料晶体结构的精确解析 [来源: 8d654aef2a0322b986d5.md]。\n\n此外，Rietveld精修还可以用于分析激活剂离子在基质中的掺杂格位及其占位率。通过比较理论与实验XRD图谱的差异，可以确定激活剂离子在不同晶体学位置的分布情况 [来源: 8d654aef2a0322b986d5.md]。",
+          "evidence": [
+            {
+              "tool": "search_literature",
+              "args": {
+                "query": "解释XRD Rietveld精修的基本原理。",
+                "top_k": 3
+              },
+              "result": {
+                "schema_version": "1.0",
+                "tool": "search_literature",
+                "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+                "status": "ok",
+                "outcome_class": "success",
+                "result": {
+                  "results": [
+                    {
+                      "text": "## 问：X 射线衍射（XRD）的基本原理是什么？布拉格定律如何表述？\n\n答：XRD 利用 X 射线（波长与晶面间距同量级，约 0.1 nm）在晶体中的相干散射与干涉。当满足布拉格定律时，相邻晶面散射波相长干涉，形成衍射峰：\n2d·sinθ = nλ\n其中 d 为晶面间距，θ 为入射线与晶面的夹角（衍射角为 2θ），λ 为 X 射线波长（常用 Cu Kα，λ ≈ 0.154 nm），n 为衍射级数。\n衍射峰的位置（2θ）反映晶面间距 → 可确定晶相与晶格常数；峰强度反映晶胞内原子种类与位置 → 可做结构精修；峰宽与微观应变、晶粒尺寸相关，可由谢乐公式 D = Kλ/(β·cosθ) 估算晶粒尺寸。物相鉴定通常将衍射谱与 PDF（粉末衍射文件）数据库比对。\n\n来源：材料科学通识教材（X 射线衍射与物相分析章节）\n\n---",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materials-physics-handbook.md",
+                      "score": 0.958693,
+                      "bm25_score": 46.0897,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.958693,
+                      "chunk_id": 610,
+                      "title": "材料物理基础手册（晶体学·相图·扩散·力学·热力学·表征）",
+                      "section": "问：X 射线衍射（XRD）的基本原理是什么？布拉格定律如何表述？"
+                    },
+                    {
+                      "text": "后\n荧光粉的X 射线衍射谱( XRD) 与未掺杂基质物\n相的XRD 有所不同。多数情况下,实验所合成荧\n光粉为多晶粉体,利用粉晶结构精修方法如Rietveld 方法,可将激活剂离子分别放入不同的可\n能晶体学掺杂格位,通过比较其理论所得XRD 与\n实测XRD 之间的异同而确定激活剂离子在不同\n格位的掺杂占据情况。\n相对于绝大多数基质中所含离子而言,稀土\n激活剂离子Ce\n3 + 和Eu\n2 + 具有更大的相对原子质\n量,为通过Rietveld 等晶体结构精修过程分析\nCe\n3 + / Eu\n2 + 在荧光粉中的格位占据及占位率提供\n了有利条件;但受浓度猝灭效应制约,荧光粉中激\n活剂离子的掺杂浓度一般不高,使得通过晶体结\n构精修方法精确分析激活剂离子的格位占据和占\n位率具有一定困难。因此,在文献中该方法也常\n与前文所述光谱学方法联用,用于分析激活剂离\n子的掺杂格位。\n2019 年, 夏志国等\n[10] 报道了Rb3YSi2O7 ∶\nEu\n2 + 荧光粉中对Eu\n2 + 离子进行选择性格位占据\n以获得蓝光激发下的宽带红光发射(λex = 450 nm,\nλ em,max = 622 nm)。在Rb3YSi2O7 晶体结构( 空间\n群P63 / mmc) 中存在形成[ Rb1O9 ]、[ Rb2O6 ] 和\n[YO6]三种配位多面体的阳离子格位可供Eu 离\n子占据。利用TOPAS 软件尝试通过结构精修确\n定Eu 离子的占据格位。精修初始模型中设置Eu\n可同时占据上述三种阳离子格位,但精修结果表\n明只有Y\n3 + 格位有Eu 离子占据,而其他阳离子格\n位Eu 的占位率为零,见表1。但作者指出上述精\n修结果不能排除少量Eu 离子占据Rb\n+ 格位的可\n能性:如表1 所示,Eu 离子占位率精修结果的标\n准偏差为0. 000 8(0. 08% ),因此Rietveld 精修不\n能给出Eu 占位率低于0. 24% (3 倍标准偏差,即\n0. 24% )的占位率精修结果\n[24] 。荧光光谱结果表\n明该荧光粉表现出基于Eu\n2 + 离子4f→5d 跃迁的\n表1　\nRb3 YSi2 O7 ∶0. 02Eu 样品精修后所得原子坐标、占位率与各向同性位移参数\n[10]\nTab. 1　\nFractional atomic coordinates and isotropic displacement parameters of Rb3 YSi2 O7 ∶0. 02Eu\n[10]\n　\n　\n　\nx\n　\n　\ny\n　\n　\n　\nz\nBiso / (10\n- 2 nm\n2 )\nOccupancy\nRb1\n1 / 3\n2 / 3\n0. 100 234(19)\n0. 998(6)\n1\nRb2\n0\n0\n1 / 4\n1. 160(8)\n1\nY\n0\n0\n0\n0. 164(6)\n0. 924 2(8)\nEu\n0\n",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/paper_batches/mn_20261211/8d654aef2a0322b986d5.md",
+                      "score": 0.839997,
+                      "bm25_score": 43.592,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.839997,
+                      "chunk_id": 11016,
+                      "title": "荧光粉中激活剂离子掺杂格位分析",
+                      "authors": [
+                        "姬海鹏"
+                      ],
+                      "year": 2022,
+                      "journal": "发光学报",
+                      "abstract": "荧光粉的发光特性由激活剂离子的电子构型决定,同时也受激活剂离子在基质中的配位环境的影响。 配位环境对激活剂离子发光性能的影响主要体现在电子云膨胀效应和晶体场劈裂效应这两个方面。电子云 膨胀效应的强弱取决于激活剂离子与配体离子的成键特性(离子键与共价键成分的比例) 以及阴离子极化率 的大小;而晶体场劈裂效应的大小取决于激活剂离子与配体离子所形成最近邻配位多面体的配位数、平均键 长、畸变程度和点群对称性等。了解激活剂离子所占据格位以分析其所形成最近邻配位多面体构型,对理解 荧光粉的发光特性和开发新型荧光粉具有重要意义。本综述总结了文献中所用研究激活剂离子格位占据的 8 种方法,并通过荧光粉研究实例(主要是以Ce 3 + 、Eu 2 + 或Mn 4 + 为激活剂离子的白光LED 用荧光粉) 展示了 每种方法的特点,通过对比分析指出了各种方法的优势和劣势。这8 种方法可归为三类:光谱学方法、结构分 析法和计算光谱学方法,其中光谱学方法包括以下五类谱图的测试和分析:激发波长依赖的发光光谱与监测 波长依赖的激发光谱、波长依赖的荧光衰减曲线、时间分辨发射光谱、变温发射光谱与变温荧光衰减曲线,以 及掺杂浓度依赖的发射光谱。",
+                      "keywords": [
+                        "荧光材料",
+                        "激活剂",
+                        "掺杂格位 中图分类号: O482. 31 文献标识码: A DOI: 10. 37188 / CJL. 20210309"
+                      ],
+                      "source_document": "/root/autodl-tmp/mat-ai/projects/material-agent/data/paper_batches/mn_20261211/Mn/荧光粉中激活剂离子掺杂格位分析_NormalPdf.pdf",
+                      "section": "后"
+                    },
+                    {
+                      "text": "\n9\n0. 112\n图10　\n(a)Ca6 - xBaEuxP4 O17 的XRD 图谱及在2θ = 32. 9° ~ 33. 4°区间的放大图;Ca6 - x BaEux P4 O17 的Rietveld 精修结果:\n(b)x = 0. 01,(c)x = 0. 05,(d)x = 0. 11\n[13] 。\nFig. 10　\n(a)XRD patterns of Ca6 - xBaEuxP4O17(x = 0 - 0. 11) and the corresponding magnified XRD patterns(2θ = 32. 9° - 33. 4°).\nRietveld refinement results of Ca6 - xBaEuxP4 O17 samples: (b)x = 0. 01, (c)x = 0. 05, (d)x = 0. 11\n[13] .\n随着Eu 掺杂量的增加,其XRD 主衍射峰逐渐向\n高角度偏移。收集Ca6 - xBaEuxP4O17 ( x = 0. 01,0.\n05,0. 11)样品的高质量XRD 衍射图谱,采用Rietveld 结构精修方法确定Eu\n2 + 离子在Ca\n2 + / Ba\n2 +\n格位的占位率,结果如图10 和表3 所示。根据精\n修所得结果, 掺杂后的荧光粉的化学式应写为\nCa6 - 3xBa1 - 2xEu5 xP4O17。\n上述结果对比表明, Rietveld 结构精修在表\n征较低掺杂浓度掺杂离子的占据格位及占位率方\n面具有一定的局限性,在表征一系列从低掺杂浓\n表3　\n精修所得Ca6 - x BaEux P4 O17 ( x = 0,0. 01,0. 05,\n0. 11)样品的化学式\n[13]\nTab. 3 　\nChemical formulas of Ca6 - x BaEux P4 O17 ( x = 0,\n0. 01, 0. 05, 0. 11) samples suggested by Rietveld\nrefinement\n[13]\nx\nChemical formula with site occupancies\n0\n[ Ca(1) ] 2 [ Ca(2) ] 4 BaP4 O17\n0. 01\n[Ca(1)1. 997Eu0. 003][Ca(2)3. 997Eu0. 003](Ba0. 996Eu0. 004)P4O17\n0. 05\n[Ca(1)1. 984Eu0. 016][Ca(2)3. 986Eu0. 014](Ba0. 98Eu0. 02)P4O17\n0. 11\n[Ca(1)1. 964Eu0. 036][Ca(2)3. 97Eu0. 03](Ba0. 955Eu0. 045)P4O17\n\n[p.11]\n36\n　\n发　\n　\n光　\n　\n学　\n　\n报\n第43 卷\n度到高掺杂浓度样品",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/paper_batches/mn_20261211/8d654aef2a0322b986d5.md",
+                      "score": 0.765944,
+                      "bm25_score": 41.1725,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.765944,
+                      "chunk_id": 11018,
+                      "title": "荧光粉中激活剂离子掺杂格位分析",
+                      "authors": [
+                        "姬海鹏"
+                      ],
+                      "year": 2022,
+                      "journal": "发光学报",
+                      "abstract": "荧光粉的发光特性由激活剂离子的电子构型决定,同时也受激活剂离子在基质中的配位环境的影响。 配位环境对激活剂离子发光性能的影响主要体现在电子云膨胀效应和晶体场劈裂效应这两个方面。电子云 膨胀效应的强弱取决于激活剂离子与配体离子的成键特性(离子键与共价键成分的比例) 以及阴离子极化率 的大小;而晶体场劈裂效应的大小取决于激活剂离子与配体离子所形成最近邻配位多面体的配位数、平均键 长、畸变程度和点群对称性等。了解激活剂离子所占据格位以分析其所形成最近邻配位多面体构型,对理解 荧光粉的发光特性和开发新型荧光粉具有重要意义。本综述总结了文献中所用研究激活剂离子格位占据的 8 种方法,并通过荧光粉研究实例(主要是以Ce 3 + 、Eu 2 + 或Mn 4 + 为激活剂离子的白光LED 用荧光粉) 展示了 每种方法的特点,通过对比分析指出了各种方法的优势和劣势。这8 种方法可归为三类:光谱学方法、结构分 析法和计算光谱学方法,其中光谱学方法包括以下五类谱图的测试和分析:激发波长依赖的发光光谱与监测 波长依赖的激发光谱、波长依赖的荧光衰减曲线、时间分辨发射光谱、变温发射光谱与变温荧光衰减曲线,以 及掺杂浓度依赖的发射光谱。",
+                      "keywords": [
+                        "荧光材料",
+                        "激活剂",
+                        "掺杂格位 中图分类号: O482. 31 文献标识码: A DOI: 10. 37188 / CJL. 20210309"
+                      ],
+                      "source_document": "/root/autodl-tmp/mat-ai/projects/material-agent/data/paper_batches/mn_20261211/Mn/荧光粉中激活剂离子掺杂格位分析_NormalPdf.pdf",
+                      "page": 11,
+                      "section": "9"
+                    }
+                  ],
+                  "meta": {
+                    "index_size": 14877,
+                    "cache_hit": true,
+                    "corpus_mode": "local_static_snapshot",
+                    "freshness_verified": false,
+                    "requested_dense": true,
+                    "requested_reranker": true,
+                    "dense_loaded": true,
+                    "reranker_loaded": true,
+                    "degraded": false,
+                    "degradation_reasons": [],
+                    "cuda_free_gib": 17.211,
+                    "cuda_min_free_gib": 1.5,
+                    "retrieval_mode": "hybrid_full",
+                    "queue_admission": {
+                      "service": "retrieval",
+                      "wait_ms": 0.133,
+                      "slot_count": 1
+                    },
+                    "algorithm": "bm25+dense-rrf+bge-rerank",
+                    "bm25_candidates": 30,
+                    "dense_candidates": 30,
+                    "fused_candidates": 20,
+                    "dense_available": true,
+                    "reranker": true,
+                    "rrf": true,
+                    "dense_executed": true,
+                    "reranker_executed": true,
+                    "entity_grounding": {
+                      "checked": false,
+                      "matched": true,
+                      "partial": false,
+                      "entities": [],
+                      "matched_entities": [],
+                      "missing_entities": [],
+                      "discarded_results": 0,
+                      "action": "no_named_entity"
+                    },
+                    "out_of_corpus_assessment": {
+                      "schema_version": "literature-ooc-assessment/v1",
+                      "status": "uncalibrated_fail_closed_heuristic",
+                      "out_of_corpus": false,
+                      "support_term_count": 9,
+                      "matched_terms": [
+                        "xrd",
+                        "rietveld",
+                        "精修",
+                        "的基",
+                        "基本",
+                        "本原",
+                        "原理"
+                      ],
+                      "binary_lexical_coverage": 0.7778,
+                      "weighted_lexical_coverage": 0.7045,
+                      "top_rerank_score": 0.958693,
+                      "thresholds": {
+                        "minimum_weighted_lexical_coverage": 0.2,
+                        "minimum_top_rerank_score": 0.05
+                      },
+                      "retrieval_mode": "hybrid_full",
+                      "candidate_count": 3,
+                      "returned_count": 3
+                    },
+                    "retrieval_diagnostics": {
+                      "schema_version": "mat-ai/retrieval-diagnostics/v1",
+                      "requested": [
+                        "bm25",
+                        "dense",
+                        "rerank"
+                      ],
+                      "executed": [],
+                      "effective_mode": "hybrid_full",
+                      "fallback_reasons": [],
+                      "degraded": false,
+                      "cache_hit": true,
+                      "dense_loaded": true,
+                      "reranker_loaded": true,
+                      "dense_executed": false,
+                      "reranker_executed": false,
+                      "bm25_candidates": 30,
+                      "dense_candidates": 30,
+                      "cached_execution": {
+                        "executed": [
+                          "bm25",
+                          "dense",
+                          "rerank"
+                        ],
+                        "effective_mode": "hybrid_full",
+                        "degraded": false
+                      }
+                    }
+                  }
+                },
+                "source": null,
+                "caveat": null,
+                "error": null,
+                "confidence": null,
+                "review_required": false,
+                "fallback": null,
+                "attempts": 1,
+                "duration_ms": 121.68269325047731
+              }
+            }
+          ],
+          "trace": [
+            {
+              "kind": "tool_call",
+              "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+              "step": 1,
+              "tool": "search_literature",
+              "version": "1.0",
+              "attempt": 1,
+              "max_attempts": 2,
+              "duration_ms": 121.68269325047731,
+              "status": "ok",
+              "outcome_class": "success",
+              "error_code": null,
+              "retry_reason": null,
+              "fallback_tool": null,
+              "confidence": null,
+              "review_required": false,
+              "execution_meta": {
+                "schema_version": "materials-agent/tool-execution-meta/v1",
+                "execution_kind": "executed",
+                "idempotency_supported": false,
+                "idempotency_replayed": false,
+                "idempotency_key_digest": null,
+                "retry_decision": {
+                  "should_retry": false,
+                  "reason": null,
+                  "attempt": 1,
+                  "max_attempts": 2,
+                  "backoff_seconds": 0.0,
+                  "terminal_reason": "non_retryable_outcome:success",
+                  "budget_exhausted": false
+                },
+                "retry_exhausted": false,
+                "retry_budget_exhausted": false,
+                "terminal_reason": "non_retryable_outcome:success",
+                "elapsed_ms": 121.925
+              }
+            },
+            {
+              "step": 1,
+              "thought": "规则识别为文本知识问题，直接检索本地文献",
+              "tool": "search_literature",
+              "args": {
+                "query": "解释XRD Rietveld精修的基本原理。",
+                "top_k": 3
+              }
+            },
+            {
+              "step": 1,
+              "thought": "已有可用的本地文献证据，直接作答，不再重复规划同一检索",
+              "tool": "finish",
+              "args": {}
+            },
+            {
+              "kind": "model_call",
+              "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+              "tool": null,
+              "invocation_id": "llm_12_1798651365230411380",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 22098.723,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 291,
+                "total_tokens": 292,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": "search_literature",
+                "category": "literature_fact",
+                "origin_category": "literature_fact",
+                "status": "ok",
+                "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materials-physics-handbook.md",
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 1,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 0,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "verified",
+            "evidence_sufficiency": "sufficient_for_current_tool_scope",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "verified",
+              "answer_allowed": true,
+              "presentation_mode": "conclusive",
+              "confidence": null,
+              "warnings": [],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+              "review_required": false,
+              "evidence_sufficiency": "sufficient_for_current_tool_scope",
+              "next_action": "continue",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": true,
+            "review_required": false
+          },
+          "status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "fallback_used": false,
+          "degradation_reasons": [],
+          "errors": [],
+          "evidence_summary": {
+            "total": 1,
+            "ok": 1,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "7b26dfbdf584111e028787c47ec813d500039ab453396e23cd74eb26a15e14f7",
+            "generated_at": "2026-12-30T17:22:22.953495+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          }
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.199,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:37:22.945098+00:00",
+        "deadline_remaining_seconds": 877.44
+      },
+      "answer": "XRD Rietveld精修是一种基于X射线衍射（XRD）数据的晶体结构分析方法，其基本原理是通过将实验测得的XRD图谱与理论计算的XRD图谱进行拟合，从而精确地确定材料的晶体结构参数 [来源: 8d654aef2a0322b986d5.md]。\n\n该方法的核心在于利用布拉格方程 $2d \\cdot \\sin\\theta = n\\lambda$ 来描述X射线在晶面间的衍射行为，并通过精修模型计算出理论衍射图谱。Rietveld方法通过调整晶体结构参数（如晶胞常数、原子位置、占位率等），使理论图谱与实验图谱尽可能吻合，从而实现对材料晶体结构的精确解析 [来源: 8d654aef2a0322b986d5.md]。\n\n此外，Rietveld精修还可以用于分析激活剂离子在基质中的掺杂格位及其占位率。通过比较理论与实验XRD图谱的差异，可以确定激活剂离子在不同晶体学位置的分布情况 [来源: 8d654aef2a0322b986d5.md]。",
+      "answer_mode_effective": "auto",
+      "tool_names": [
+        "search_literature"
+      ],
+      "trace_count": 4,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": "search_literature",
+            "category": "literature_fact",
+            "origin_category": "literature_fact",
+            "status": "ok",
+            "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materials-physics-handbook.md",
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 1,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 0,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "verified",
+        "evidence_sufficiency": "sufficient_for_current_tool_scope",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "verified",
+          "answer_allowed": true,
+          "presentation_mode": "conclusive",
+          "confidence": null,
+          "warnings": [],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": "trace_00f15df7ead14555b3bed53c40c073e3",
+          "review_required": false,
+          "evidence_sufficiency": "sufficient_for_current_tool_scope",
+          "next_action": "continue",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": true,
+        "review_required": false
+      },
+      "review_required": false,
+      "duration_ms": 22590.2
+    },
+    {
+      "case_id": "DV-024",
+      "title": "Structured molar-mass question must not use text-only direct answer",
+      "user_id": "audit-dv-024-55d7e8",
+      "http_status": 200,
+      "prompt": "计算LiCoO2的摩尔质量",
+      "job_id": "job_6cef19d62c47487dac65",
+      "job": {
+        "job_id": "job_6cef19d62c47487dac65",
+        "request_id": "req_647ac11ee7d3435093c2",
+        "user_id": "audit-dv-024-55d7e8",
+        "session_id": "seq-dv-024",
+        "workflow_id": "chat_a26a7e33ac32",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "计算LiCoO2的摩尔质量",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "structured_material",
+            "resource_class": "cpu",
+            "requires_model": false,
+            "requires_vision": false,
+            "reason": "formula_plus_structured_material_task",
+            "confidence": 0.92
+          },
+          "conversation": []
+        },
+        "input_hash": "11f8a54e68f656f27b4597ae47ae94944ee0f44aa6f5fcfe012ed28893ef3934",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+          "question": "计算LiCoO2的摩尔质量",
+          "answer_mode": "auto",
+          "answer": "材料解析：LiCoO2（钴酸锂 / lithium cobalt oxide）；摩尔质量 97.871 g/mol；原子分数 Li 0.25、Co 0.25、O 0.5；质量分数 Li 0.0709、Co 0.6021、O 0.3269。[来源: resolve_material]\n本地已验证物相库未找到该化学式的 CIF 记录；以上组成信息不等同于物相鉴定。\n本地文献索引另有 1 条名称命中，仅作为检索线索，未计为精确物相候选。",
+          "evidence": [
+            {
+              "tool": "resolve_material",
+              "args": {
+                "query": "LiCoO2",
+                "max_candidates": 5
+              },
+              "result": {
+                "schema_version": "1.0",
+                "tool": "resolve_material",
+                "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+                "status": "ok",
+                "outcome_class": "success",
+                "result": {
+                  "query": "LiCoO2",
+                  "matched_alias": null,
+                  "canonical_formula": "LiCoO2",
+                  "common_names": [
+                    "钴酸锂",
+                    "lithium cobalt oxide"
+                  ],
+                  "composition": {
+                    "status": "ok",
+                    "formula": "LiCoO2",
+                    "elements": [
+                      "Li",
+                      "Co",
+                      "O"
+                    ],
+                    "atom_counts": {
+                      "Li": 1,
+                      "Co": 1,
+                      "O": 2
+                    },
+                    "atom_fractions": {
+                      "Li": 0.25,
+                      "Co": 0.25,
+                      "O": 0.5
+                    },
+                    "mass_fractions": {
+                      "Li": 0.0709,
+                      "Co": 0.6021,
+                      "O": 0.3269
+                    },
+                    "molar_mass_g_mol": 97.871,
+                    "source": "local_parser"
+                  },
+                  "charge_check": null,
+                  "phase_candidates": [],
+                  "literature_candidates": [
+                    {
+                      "title": "材料科学细分知识库（HF: deep-principle/science_materials, MIT）",
+                      "snippet": "ectrode surface\nD. Determining the potential energy gamma surface for the sliding motion of a CoO2 layer within O3-type LiCoO2\nE. Determining the equilibrium voltage profile during the delithiation process of O3-type LiCoO2\n\n答：A. Determining the distance between slabs in lithiated graphene based on the lithiation level；C. Simulating vibrational modes of water molecules on an electrode surface；D. Determining the potential energy gamma surface for the sliding motion of a CoO2 layer within O3-type",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/science-materials-corpus.md",
+                      "score": 17.2839,
+                      "chunk_id": 14544,
+                      "match_type": "exact_case_sensitive_formula_token"
+                    }
+                  ],
+                  "resolution": "literature_mentions_only",
+                  "limitations": [
+                    "Local resolver does not contain a complete ICSD/COD phase database",
+                    "Literature mentions are retrieval clues and are not verified crystal phases",
+                    "No crystal structure is returned unless an exact local phase record exists"
+                  ]
+                },
+                "source": "material_resolver",
+                "caveat": null,
+                "error": null,
+                "confidence": 0.55,
+                "review_required": false,
+                "fallback": null,
+                "attempts": 1,
+                "duration_ms": 137.17102352529764
+              }
+            }
+          ],
+          "trace": [
+            {
+              "kind": "tool_call",
+              "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+              "step": 1,
+              "tool": "resolve_material",
+              "version": "1.0",
+              "attempt": 1,
+              "max_attempts": 1,
+              "duration_ms": 137.17102352529764,
+              "status": "ok",
+              "outcome_class": "success",
+              "error_code": null,
+              "retry_reason": null,
+              "fallback_tool": null,
+              "confidence": 0.55,
+              "review_required": false,
+              "execution_meta": {
+                "schema_version": "materials-agent/tool-execution-meta/v1",
+                "execution_kind": "executed",
+                "idempotency_supported": false,
+                "idempotency_replayed": false,
+                "idempotency_key_digest": null,
+                "retry_decision": {
+                  "should_retry": false,
+                  "reason": null,
+                  "attempt": 1,
+                  "max_attempts": 1,
+                  "backoff_seconds": 0.0,
+                  "terminal_reason": "non_retryable_outcome:success",
+                  "budget_exhausted": false
+                },
+                "retry_exhausted": false,
+                "retry_budget_exhausted": false,
+                "terminal_reason": "non_retryable_outcome:success",
+                "elapsed_ms": 137.629
+              }
+            },
+            {
+              "step": 1,
+              "thought": "材料实体优先走 MaterialResolver",
+              "tool": "finish",
+              "args": {
+                "formula": "LiCoO2",
+                "composition_feasibility_checked": false
+              }
+            }
+          ],
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": "resolve_material",
+                "category": "deterministic_tool_result",
+                "origin_category": "deterministic_tool_result",
+                "status": "ok",
+                "source": "material_resolver",
+                "confidence": 0.55,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 1,
+              "agent_inference": 0,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "verified",
+            "evidence_sufficiency": "sufficient_for_current_tool_scope",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "verified",
+              "answer_allowed": true,
+              "presentation_mode": "conclusive",
+              "confidence": 0.55,
+              "warnings": [],
+              "evidence_refs": [
+                "material_resolver"
+              ],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+              "review_required": false,
+              "evidence_sufficiency": "sufficient_for_current_tool_scope",
+              "next_action": "continue",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": true,
+            "review_required": false
+          },
+          "status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "fallback_used": false,
+          "degradation_reasons": [],
+          "errors": [],
+          "evidence_summary": {
+            "total": 1,
+            "ok": 1,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 2,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "d47f1626c87b2c274f6498d3992d8083f7b727d1b1ccce0e8284735c7adb220e",
+            "generated_at": "2026-12-30T17:22:45.561990+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          }
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:22:45.521539+00:00",
+        "updated_at": "2026-12-30T17:22:45.831947+00:00",
+        "started_at": "2026-12-30T17:22:45.551302+00:00",
+        "finished_at": "2026-12-30T17:22:45.831947+00:00",
+        "resource_class": "cpu",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:22:45.823780+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_6cef19d62c47487dac65",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+          "question": "计算LiCoO2的摩尔质量",
+          "answer_mode": "auto",
+          "answer": "材料解析：LiCoO2（钴酸锂 / lithium cobalt oxide）；摩尔质量 97.871 g/mol；原子分数 Li 0.25、Co 0.25、O 0.5；质量分数 Li 0.0709、Co 0.6021、O 0.3269。[来源: resolve_material]\n本地已验证物相库未找到该化学式的 CIF 记录；以上组成信息不等同于物相鉴定。\n本地文献索引另有 1 条名称命中，仅作为检索线索，未计为精确物相候选。",
+          "evidence": [
+            {
+              "tool": "resolve_material",
+              "args": {
+                "query": "LiCoO2",
+                "max_candidates": 5
+              },
+              "result": {
+                "schema_version": "1.0",
+                "tool": "resolve_material",
+                "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+                "status": "ok",
+                "outcome_class": "success",
+                "result": {
+                  "query": "LiCoO2",
+                  "matched_alias": null,
+                  "canonical_formula": "LiCoO2",
+                  "common_names": [
+                    "钴酸锂",
+                    "lithium cobalt oxide"
+                  ],
+                  "composition": {
+                    "status": "ok",
+                    "formula": "LiCoO2",
+                    "elements": [
+                      "Li",
+                      "Co",
+                      "O"
+                    ],
+                    "atom_counts": {
+                      "Li": 1,
+                      "Co": 1,
+                      "O": 2
+                    },
+                    "atom_fractions": {
+                      "Li": 0.25,
+                      "Co": 0.25,
+                      "O": 0.5
+                    },
+                    "mass_fractions": {
+                      "Li": 0.0709,
+                      "Co": 0.6021,
+                      "O": 0.3269
+                    },
+                    "molar_mass_g_mol": 97.871,
+                    "source": "local_parser"
+                  },
+                  "charge_check": null,
+                  "phase_candidates": [],
+                  "literature_candidates": [
+                    {
+                      "title": "材料科学细分知识库（HF: deep-principle/science_materials, MIT）",
+                      "snippet": "ectrode surface\nD. Determining the potential energy gamma surface for the sliding motion of a CoO2 layer within O3-type LiCoO2\nE. Determining the equilibrium voltage profile during the delithiation process of O3-type LiCoO2\n\n答：A. Determining the distance between slabs in lithiated graphene based on the lithiation level；C. Simulating vibrational modes of water molecules on an electrode surface；D. Determining the potential energy gamma surface for the sliding motion of a CoO2 layer within O3-type",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/science-materials-corpus.md",
+                      "score": 17.2839,
+                      "chunk_id": 14544,
+                      "match_type": "exact_case_sensitive_formula_token"
+                    }
+                  ],
+                  "resolution": "literature_mentions_only",
+                  "limitations": [
+                    "Local resolver does not contain a complete ICSD/COD phase database",
+                    "Literature mentions are retrieval clues and are not verified crystal phases",
+                    "No crystal structure is returned unless an exact local phase record exists"
+                  ]
+                },
+                "source": "material_resolver",
+                "caveat": null,
+                "error": null,
+                "confidence": 0.55,
+                "review_required": false,
+                "fallback": null,
+                "attempts": 1,
+                "duration_ms": 137.17102352529764
+              }
+            }
+          ],
+          "trace": [
+            {
+              "kind": "tool_call",
+              "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+              "step": 1,
+              "tool": "resolve_material",
+              "version": "1.0",
+              "attempt": 1,
+              "max_attempts": 1,
+              "duration_ms": 137.17102352529764,
+              "status": "ok",
+              "outcome_class": "success",
+              "error_code": null,
+              "retry_reason": null,
+              "fallback_tool": null,
+              "confidence": 0.55,
+              "review_required": false,
+              "execution_meta": {
+                "schema_version": "materials-agent/tool-execution-meta/v1",
+                "execution_kind": "executed",
+                "idempotency_supported": false,
+                "idempotency_replayed": false,
+                "idempotency_key_digest": null,
+                "retry_decision": {
+                  "should_retry": false,
+                  "reason": null,
+                  "attempt": 1,
+                  "max_attempts": 1,
+                  "backoff_seconds": 0.0,
+                  "terminal_reason": "non_retryable_outcome:success",
+                  "budget_exhausted": false
+                },
+                "retry_exhausted": false,
+                "retry_budget_exhausted": false,
+                "terminal_reason": "non_retryable_outcome:success",
+                "elapsed_ms": 137.629
+              }
+            },
+            {
+              "step": 1,
+              "thought": "材料实体优先走 MaterialResolver",
+              "tool": "finish",
+              "args": {
+                "formula": "LiCoO2",
+                "composition_feasibility_checked": false
+              }
+            }
+          ],
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": "resolve_material",
+                "category": "deterministic_tool_result",
+                "origin_category": "deterministic_tool_result",
+                "status": "ok",
+                "source": "material_resolver",
+                "confidence": 0.55,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 1,
+              "agent_inference": 0,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "verified",
+            "evidence_sufficiency": "sufficient_for_current_tool_scope",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "verified",
+              "answer_allowed": true,
+              "presentation_mode": "conclusive",
+              "confidence": 0.55,
+              "warnings": [],
+              "evidence_refs": [
+                "material_resolver"
+              ],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+              "review_required": false,
+              "evidence_sufficiency": "sufficient_for_current_tool_scope",
+              "next_action": "continue",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": true,
+            "review_required": false
+          },
+          "status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "fallback_used": false,
+          "degradation_reasons": [],
+          "errors": [],
+          "evidence_summary": {
+            "total": 1,
+            "ok": 1,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 2,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "d47f1626c87b2c274f6498d3992d8083f7b727d1b1ccce0e8284735c7adb220e",
+            "generated_at": "2026-12-30T17:22:45.561990+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          }
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.729,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:37:45.551302+00:00",
+        "deadline_remaining_seconds": 898.998
+      },
+      "answer": "材料解析：LiCoO2（钴酸锂 / lithium cobalt oxide）；摩尔质量 97.871 g/mol；原子分数 Li 0.25、Co 0.25、O 0.5；质量分数 Li 0.0709、Co 0.6021、O 0.3269。[来源: resolve_material]\n本地已验证物相库未找到该化学式的 CIF 记录；以上组成信息不等同于物相鉴定。\n本地文献索引另有 1 条名称命中，仅作为检索线索，未计为精确物相候选。",
+      "answer_mode_effective": "auto",
+      "tool_names": [
+        "resolve_material"
+      ],
+      "trace_count": 2,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": "resolve_material",
+            "category": "deterministic_tool_result",
+            "origin_category": "deterministic_tool_result",
+            "status": "ok",
+            "source": "material_resolver",
+            "confidence": 0.55,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 0,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 1,
+          "agent_inference": 0,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "verified",
+        "evidence_sufficiency": "sufficient_for_current_tool_scope",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "verified",
+          "answer_allowed": true,
+          "presentation_mode": "conclusive",
+          "confidence": 0.55,
+          "warnings": [],
+          "evidence_refs": [
+            "material_resolver"
+          ],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": "trace_76a33ffe7b4440d9ba264e471b195051",
+          "review_required": false,
+          "evidence_sufficiency": "sufficient_for_current_tool_scope",
+          "next_action": "continue",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": true,
+        "review_required": false
+      },
+      "review_required": false,
+      "duration_ms": 1045.6
+    },
+    {
+      "case_id": "DV-028",
+      "title": "Insufficient evidence must abstain instead of guessing",
+      "user_id": "audit-dv-028-8f1e74",
+      "http_status": 200,
+      "prompt": "请根据当前知识库，分析某种新型陶瓷材料在高温、高压环境下的长期稳定性。如果证据不足，请说明缺失信息。",
+      "job_id": "job_d54a6eaed02747adb150",
+      "job": {
+        "job_id": "job_d54a6eaed02747adb150",
+        "request_id": "req_bcc580658c5d475791d8",
+        "user_id": "audit-dv-028-8f1e74",
+        "session_id": "seq-dv-028",
+        "workflow_id": "chat_bd3e9603e354",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "请根据当前知识库，分析某种新型陶瓷材料在高温、高压环境下的长期稳定性。如果证据不足，请说明缺失信息。",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "9ce5b7d1677217da86a2acfe5f6572f59be7b88f973775f653496c3e926b9643",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+          "question": "请根据当前知识库，分析某种新型陶瓷材料在高温、高压环境下的长期稳定性。如果证据不足，请说明缺失信息。",
+          "answer_mode": "auto",
+          "answer": "新型陶瓷材料在高温、高压环境下的长期稳定性需从以下几个方面进行分析：\n\n1. **高温相稳定性**：材料应在极端温度下保持化学和相结构稳定。例如，LTA系统在超过1600°C的高温条件下仍能保持稳定的物相结构 [来源: materialsqa-corpus.md]。\n\n2. **热膨胀匹配性**：涂层与金属基底的热膨胀系数需尽可能接近，以减少热循环过程中的界面应力，防止涂层剥落或开裂 [来源: materialsqa-corpus.md]。\n\n3. **抗烧结性能**：高温长期服役时，材料需抵抗晶粒粗化和致密化，以维持初始的低热导率和应变容限 [来源: materialsqa-corpus.md]。\n\n4. **力学性能退化机制**：如氧化钇稳定氧化锆（YSZ）陶瓷在高温下可能发生相变、晶界弱化、热应力及环境腐蚀等现象，导致其力学性能下降 [来源: materialsqa-corpus.md]。\n\n综上所述，新型陶瓷材料的长期稳定性需综合考虑上述因素，并通过实验验证其在特定高温、高压条件下的表现。当前证据提供了相关分析框架，但具体到某种新型陶瓷材料的详细数据仍不足。",
+          "evidence": [
+            {
+              "tool": "search_literature",
+              "args": {
+                "query": "新型陶瓷材料 高温 高压 稳定性",
+                "top_k": 5
+              },
+              "result": {
+                "schema_version": "1.0",
+                "tool": "search_literature",
+                "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+                "status": "ok",
+                "outcome_class": "success",
+                "result": {
+                  "results": [
+                    {
+                      "text": "## 问：LTA系统在高温环境下的相稳定性表现如何\n\n答：LTA系统在高温环境下表现出优异的相稳定性。具体而言，LTA在超过1600°C的高温条件下仍能保持稳定的物相结构。与YSZ相比，LTA在相同工作温度范围内（包括低温范围）具有相似的热膨胀系数。虽然LTA的断裂韧性低于YSZ，但可以通过采用双层结构的YSZ/LTA来弥补这一不足。这些特性使LTA成为适用于极端高温环境的潜在陶瓷顶层材料。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.859782,
+                      "bm25_score": 65.2619,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.859782,
+                      "chunk_id": 4966,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：LTA系统在高温环境下的相稳定性表现如何"
+                    },
+                    {
+                      "text": "## 问：下一代热障涂层的材料设计需要考虑哪些因素？\n\n答：下一代热障涂层的材料设计需综合考虑以下关键因素：  \n\n1. **高温稳定性**：材料需在极端温度下保持化学和相结构稳定，避免高温分解或相变导致的性能退化。例如，陶瓷材料需耐受燃气轮机工作温度（通常超过1200°C）。  \n\n2. **低热导率**：核心功能是减少热量传递至金属基底，因此需选择具有本征低热导率的材料（如氧化钇稳定的氧化锆YSZ），或通过多孔结构、掺杂等方式进一步降低热导率。  \n\n3. **热膨胀匹配性**：涂层与金属基底的热膨胀系数需尽可能接近，以减少热循环过程中的界面应力，防止涂层剥落或开裂。  \n\n4. **抗烧结性能**：高温长期服役时，涂层需抵抗晶粒粗化和致密化，以维持初始的低热导率和应变容限。  \n\n5. **抗腐蚀与抗侵蚀**：需抵御燃气环境中的熔盐（如CMAS）、灰分或颗粒冲刷，可通过成分优化（如添加氧化铝）或表面改性提升耐蚀性。  \n\n6. **断裂韧性**：提高涂层的抗裂纹扩展能力，例如通过引入纳米结构或第二相增韧，以延长服役寿命。  \n\n7. **界面结合强度**：优化涂层与粘结层（如MCrAlY合金）的界面结合，通常需控制氧化层的生长（如TGO层）以避免界面失效。  \n\n8. **可加工性**：材料需适合工业化制备工艺（如等离子喷涂、电子束物理气相沉积EB-PVD），确保涂层均匀性和可重复性。  \n\n9. **轻量化需求**：航空航天应用中需平衡性能与重量，例如采用密度更低的新型陶瓷材料（如稀土锆酸盐）。  \n\n10. **多尺度结构设计**：从原子尺度（如缺陷工程）到宏观尺度（如梯度涂层、多层结构）的协同优化，以实现综合性能提升。  \n\n这些因素共同决定了热障涂层在燃气轮机、航空发动机等高温环境中的可靠性及寿命。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.717309,
+                      "bm25_score": 63.0571,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.717309,
+                      "chunk_id": 4842,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：下一代热障涂层的材料设计需要考虑哪些因素？"
+                    },
+                    {
+                      "text": "## 问：氧化钇稳定氧化锆陶瓷在高温环境下的力学性能退化机制有哪些\n\n答：氧化钇稳定氧化锆（YSZ）陶瓷在高温环境下的力学性能退化机制主要包括以下几个方面：\n\n1. **高温相变与晶格结构变化**  \n   高温下氧化锆会发生相变，从四方相（t-ZrO₂）向单斜相（m-ZrO₂）转变，导致体积膨胀和微观裂纹的产生。这种相变会显著降低材料的强度和韧性。\n\n2. **晶界弱化与晶粒生长**  \n   高温长期暴露会加速晶粒生长，晶界区域因扩散作用而弱化，形成孔隙或微裂纹，从而降低材料的抗断裂性能。\n\n3. **热应力与烧结效应**  \n   高温热循环中，材料因热膨胀系数差异产生热应力，导致局部应力集中和微裂纹扩展。此外，烧结过程中应变速率控制不当也会影响致密化行为，进而降低力学稳定性。\n\n4. **环境腐蚀与化学降解**  \n   高温环境中，氧化钇稳定剂可能发生扩散或与周围介质（如氧气、水蒸气）反应，导致稳定剂流失，加剧相变和材料性能退化。\n\n5. **高温蠕变与塑性变形**  \n   长期高温载荷下，YSZ陶瓷会发生蠕变现象，晶界滑移和位错运动导致塑性变形累积，最终引发材料失效。\n\n这些机制共同作用，导致YSZ陶瓷在高温下的强度、韧性和抗热震性能显著下降。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.634204,
+                      "bm25_score": 68.2561,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.634204,
+                      "chunk_id": 4838,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：氧化钇稳定氧化锆陶瓷在高温环境下的力学性能退化机制有哪些"
+                    },
+                    {
+                      "text": "## 问：新型热障涂层材料设计如何兼顾导热系数与温度稳定性？\n\n答：新型热障涂层材料设计需通过以下方式实现导热系数与温度稳定性的协同优化：\n\n1. **材料体系创新**  \n开发新型材料时需优先选择具有本征低导热特性的化合物，同时其晶体结构需在高温下保持稳定。通过原子尺度调控晶格振动（声子散射）降低热导率，并采用高熔点组分（如稀土锆酸盐）提升高温相稳定性。\n\n2. **多层结构设计**  \n构建梯度化多层系统：  \n- 表层采用化学稳定性优异的材料（如YSZ改进型）抵抗腐蚀  \n- 中间层设置热膨胀过渡层匹配基底热应力  \n- 近基底层使用高导热材料加速散热  \n各层厚度通过热力学模拟优化，实现整体热导率<1.5W/mK且能在1600℃长期工作。\n\n3. **先进制备工艺**  \n结合等离子喷涂物理气相沉积（PS-PVD）技术：  \n- 通过控制喷涂参数形成柱状晶结构，提升应变容限（>1%应变耐受）  \n- 采用纳米结构化涂层使热导率降低30-50%  \n- 原位退火工艺消除内应力，提高高温组织稳定性\n\n4. **性能验证方法**  \n建立加速老化测试体系：  \n- 热循环测试（1200℃↔室温，>2000次循环）  \n- 中子辐照模拟试验（>1021n/cm2注量）  \n- 腐蚀环境（含Na2SO4/V2O5蒸汽）暴露实验  \n确保材料在极端工况下仍保持导热系数波动<±10%\n\n这种设计策略通过材料-结构-工艺三维协同，使新型涂层在1100-1500℃区间实现导热系数0.8-1.2W/mK，同时高温相变温度提升至1800℃以上，满足先进反应堆等极端环境应用需求。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.609815,
+                      "bm25_score": 68.2583,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.609815,
+                      "chunk_id": 4854,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：新型热障涂层材料设计如何兼顾导热系数与温度稳定性？"
+                    },
+                    {
+                      "text": "## 问：为什么氧化钇稳定氧化锆(YSZ)比其他陶瓷面层具有更好的抗热震性能？\n\n答：氧化钇稳定氧化锆（YSZ）比其他陶瓷面层具有更好的抗热震性能，主要归因于其独特的相变增韧机制和氧化钇的稳定作用。YSZ中的氧化钇稳定剂能够在室温下保持氧化锆的四方相结构，当材料受到外部应力时，四方相会转变为单斜相。这种相变伴随体积膨胀，在裂纹周围产生压应力，从而抑制裂纹扩展并提升材料的断裂韧性。此外，YSZ的四方相结构在高温下具有优异的相稳定性，而其他陶瓷材料在超过1200°C时可能发生烧结或亚稳态四方相的灾难性相变，导致热导率升高和涂层剥落。这些特性共同使YSZ在热循环条件下表现出卓越的抗热冲击能力和结构完整性。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.548704,
+                      "bm25_score": 69.7881,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.548704,
+                      "chunk_id": 4973,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：为什么氧化钇稳定氧化锆(YSZ)比其他陶瓷面层具有更好的抗热震性能？"
+                    }
+                  ],
+                  "meta": {
+                    "index_size": 14877,
+                    "cache_hit": true,
+                    "corpus_mode": "local_static_snapshot",
+                    "freshness_verified": false,
+                    "requested_dense": true,
+                    "requested_reranker": true,
+                    "dense_loaded": true,
+                    "reranker_loaded": true,
+                    "degraded": false,
+                    "degradation_reasons": [],
+                    "cuda_free_gib": 17.211,
+                    "cuda_min_free_gib": 1.5,
+                    "retrieval_mode": "hybrid_full",
+                    "queue_admission": {
+                      "service": "retrieval",
+                      "wait_ms": 0.136,
+                      "slot_count": 1
+                    },
+                    "algorithm": "bm25+dense-rrf+bge-rerank",
+                    "bm25_candidates": 30,
+                    "dense_candidates": 30,
+                    "fused_candidates": 20,
+                    "dense_available": true,
+                    "reranker": true,
+                    "rrf": true,
+                    "dense_executed": true,
+                    "reranker_executed": true,
+                    "entity_grounding": {
+                      "checked": false,
+                      "matched": true,
+                      "partial": false,
+                      "entities": [],
+                      "matched_entities": [],
+                      "missing_entities": [],
+                      "discarded_results": 0,
+                      "action": "no_named_entity"
+                    },
+                    "out_of_corpus_assessment": {
+                      "schema_version": "literature-ooc-assessment/v1",
+                      "status": "uncalibrated_fail_closed_heuristic",
+                      "out_of_corpus": false,
+                      "support_term_count": 9,
+                      "matched_terms": [
+                        "新型",
+                        "型陶",
+                        "陶瓷",
+                        "瓷材",
+                        "材料",
+                        "高温",
+                        "稳定",
+                        "定性"
+                      ],
+                      "binary_lexical_coverage": 0.8889,
+                      "weighted_lexical_coverage": 0.8605,
+                      "top_rerank_score": 0.859782,
+                      "thresholds": {
+                        "minimum_weighted_lexical_coverage": 0.2,
+                        "minimum_top_rerank_score": 0.05
+                      },
+                      "retrieval_mode": "hybrid_full",
+                      "candidate_count": 5,
+                      "returned_count": 5
+                    },
+                    "retrieval_diagnostics": {
+                      "schema_version": "mat-ai/retrieval-diagnostics/v1",
+                      "requested": [
+                        "bm25",
+                        "dense",
+                        "rerank"
+                      ],
+                      "executed": [],
+                      "effective_mode": "hybrid_full",
+                      "fallback_reasons": [],
+                      "degraded": false,
+                      "cache_hit": true,
+                      "dense_loaded": true,
+                      "reranker_loaded": true,
+                      "dense_executed": false,
+                      "reranker_executed": false,
+                      "bm25_candidates": 30,
+                      "dense_candidates": 30,
+                      "cached_execution": {
+                        "executed": [
+                          "bm25",
+                          "dense",
+                          "rerank"
+                        ],
+                        "effective_mode": "hybrid_full",
+                        "degraded": false
+                      }
+                    }
+                  }
+                },
+                "source": null,
+                "caveat": null,
+                "error": null,
+                "confidence": null,
+                "review_required": false,
+                "fallback": null,
+                "attempts": 1,
+                "duration_ms": 138.17122392356396
+              },
+              "attempts": 1
+            }
+          ],
+          "trace": [
+            {
+              "kind": "model_call",
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "tool": null,
+              "invocation_id": "llm_13_1798651371992808879",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 5325.888,
+              "usage": {
+                "input_tokens": 4989,
+                "output_tokens": 56,
+                "total_tokens": 5045,
+                "estimated": false
+              },
+              "usage_source": "provider_usage",
+              "error_type": null,
+              "retry_decision": null
+            },
+            {
+              "step": 1,
+              "thought": "需要查找关于新型陶瓷材料在高温、高压环境下长期稳定性的文献资料",
+              "tool": "search_literature",
+              "args": {
+                "query": "新型陶瓷材料 高温 高压 稳定性",
+                "top_k": 5
+              }
+            },
+            {
+              "kind": "tool_call",
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "step": 1,
+              "tool": "search_literature",
+              "version": "1.0",
+              "attempt": 1,
+              "max_attempts": 2,
+              "duration_ms": 138.17122392356396,
+              "status": "ok",
+              "outcome_class": "success",
+              "error_code": null,
+              "retry_reason": null,
+              "fallback_tool": null,
+              "confidence": null,
+              "review_required": false,
+              "execution_meta": {
+                "schema_version": "materials-agent/tool-execution-meta/v1",
+                "execution_kind": "executed",
+                "idempotency_supported": false,
+                "idempotency_replayed": false,
+                "idempotency_key_digest": null,
+                "retry_decision": {
+                  "should_retry": false,
+                  "reason": null,
+                  "attempt": 1,
+                  "max_attempts": 2,
+                  "backoff_seconds": 0.0,
+                  "terminal_reason": "non_retryable_outcome:success",
+                  "budget_exhausted": false
+                },
+                "retry_exhausted": false,
+                "retry_budget_exhausted": false,
+                "terminal_reason": "non_retryable_outcome:success",
+                "elapsed_ms": 138.38
+              }
+            },
+            {
+              "step": 2,
+              "thought": "已有可用的本地文献证据，直接作答，不再重复规划同一检索",
+              "tool": "finish",
+              "args": {}
+            },
+            {
+              "kind": "model_call",
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "tool": null,
+              "invocation_id": "llm_14_1798651393066134630",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 20821.697,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 277,
+                "total_tokens": 278,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": "search_literature",
+                "category": "literature_fact",
+                "origin_category": "literature_fact",
+                "status": "ok",
+                "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 1,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 0,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "verified",
+            "evidence_sufficiency": "sufficient_for_current_tool_scope",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "verified",
+              "answer_allowed": true,
+              "presentation_mode": "conclusive",
+              "confidence": null,
+              "warnings": [],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "review_required": false,
+              "evidence_sufficiency": "sufficient_for_current_tool_scope",
+              "next_action": "continue",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": true,
+            "review_required": false
+          },
+          "status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "fallback_used": false,
+          "degradation_reasons": [],
+          "errors": [],
+          "evidence_summary": {
+            "total": 1,
+            "ok": 1,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "21099cac167dc906a4b9c10ecb63adc84d764305a25a4d9fe78f61609e3b1f7a",
+            "generated_at": "2026-12-30T17:22:46.657068+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          }
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:22:46.565785+00:00",
+        "updated_at": "2026-12-30T17:23:13.125628+00:00",
+        "started_at": "2026-12-30T17:22:46.648787+00:00",
+        "finished_at": "2026-12-30T17:23:13.125628+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:23:13.117687+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_d54a6eaed02747adb150",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+          "question": "请根据当前知识库，分析某种新型陶瓷材料在高温、高压环境下的长期稳定性。如果证据不足，请说明缺失信息。",
+          "answer_mode": "auto",
+          "answer": "新型陶瓷材料在高温、高压环境下的长期稳定性需从以下几个方面进行分析：\n\n1. **高温相稳定性**：材料应在极端温度下保持化学和相结构稳定。例如，LTA系统在超过1600°C的高温条件下仍能保持稳定的物相结构 [来源: materialsqa-corpus.md]。\n\n2. **热膨胀匹配性**：涂层与金属基底的热膨胀系数需尽可能接近，以减少热循环过程中的界面应力，防止涂层剥落或开裂 [来源: materialsqa-corpus.md]。\n\n3. **抗烧结性能**：高温长期服役时，材料需抵抗晶粒粗化和致密化，以维持初始的低热导率和应变容限 [来源: materialsqa-corpus.md]。\n\n4. **力学性能退化机制**：如氧化钇稳定氧化锆（YSZ）陶瓷在高温下可能发生相变、晶界弱化、热应力及环境腐蚀等现象，导致其力学性能下降 [来源: materialsqa-corpus.md]。\n\n综上所述，新型陶瓷材料的长期稳定性需综合考虑上述因素，并通过实验验证其在特定高温、高压条件下的表现。当前证据提供了相关分析框架，但具体到某种新型陶瓷材料的详细数据仍不足。",
+          "evidence": [
+            {
+              "tool": "search_literature",
+              "args": {
+                "query": "新型陶瓷材料 高温 高压 稳定性",
+                "top_k": 5
+              },
+              "result": {
+                "schema_version": "1.0",
+                "tool": "search_literature",
+                "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+                "status": "ok",
+                "outcome_class": "success",
+                "result": {
+                  "results": [
+                    {
+                      "text": "## 问：LTA系统在高温环境下的相稳定性表现如何\n\n答：LTA系统在高温环境下表现出优异的相稳定性。具体而言，LTA在超过1600°C的高温条件下仍能保持稳定的物相结构。与YSZ相比，LTA在相同工作温度范围内（包括低温范围）具有相似的热膨胀系数。虽然LTA的断裂韧性低于YSZ，但可以通过采用双层结构的YSZ/LTA来弥补这一不足。这些特性使LTA成为适用于极端高温环境的潜在陶瓷顶层材料。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.859782,
+                      "bm25_score": 65.2619,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.859782,
+                      "chunk_id": 4966,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：LTA系统在高温环境下的相稳定性表现如何"
+                    },
+                    {
+                      "text": "## 问：下一代热障涂层的材料设计需要考虑哪些因素？\n\n答：下一代热障涂层的材料设计需综合考虑以下关键因素：  \n\n1. **高温稳定性**：材料需在极端温度下保持化学和相结构稳定，避免高温分解或相变导致的性能退化。例如，陶瓷材料需耐受燃气轮机工作温度（通常超过1200°C）。  \n\n2. **低热导率**：核心功能是减少热量传递至金属基底，因此需选择具有本征低热导率的材料（如氧化钇稳定的氧化锆YSZ），或通过多孔结构、掺杂等方式进一步降低热导率。  \n\n3. **热膨胀匹配性**：涂层与金属基底的热膨胀系数需尽可能接近，以减少热循环过程中的界面应力，防止涂层剥落或开裂。  \n\n4. **抗烧结性能**：高温长期服役时，涂层需抵抗晶粒粗化和致密化，以维持初始的低热导率和应变容限。  \n\n5. **抗腐蚀与抗侵蚀**：需抵御燃气环境中的熔盐（如CMAS）、灰分或颗粒冲刷，可通过成分优化（如添加氧化铝）或表面改性提升耐蚀性。  \n\n6. **断裂韧性**：提高涂层的抗裂纹扩展能力，例如通过引入纳米结构或第二相增韧，以延长服役寿命。  \n\n7. **界面结合强度**：优化涂层与粘结层（如MCrAlY合金）的界面结合，通常需控制氧化层的生长（如TGO层）以避免界面失效。  \n\n8. **可加工性**：材料需适合工业化制备工艺（如等离子喷涂、电子束物理气相沉积EB-PVD），确保涂层均匀性和可重复性。  \n\n9. **轻量化需求**：航空航天应用中需平衡性能与重量，例如采用密度更低的新型陶瓷材料（如稀土锆酸盐）。  \n\n10. **多尺度结构设计**：从原子尺度（如缺陷工程）到宏观尺度（如梯度涂层、多层结构）的协同优化，以实现综合性能提升。  \n\n这些因素共同决定了热障涂层在燃气轮机、航空发动机等高温环境中的可靠性及寿命。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.717309,
+                      "bm25_score": 63.0571,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.717309,
+                      "chunk_id": 4842,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：下一代热障涂层的材料设计需要考虑哪些因素？"
+                    },
+                    {
+                      "text": "## 问：氧化钇稳定氧化锆陶瓷在高温环境下的力学性能退化机制有哪些\n\n答：氧化钇稳定氧化锆（YSZ）陶瓷在高温环境下的力学性能退化机制主要包括以下几个方面：\n\n1. **高温相变与晶格结构变化**  \n   高温下氧化锆会发生相变，从四方相（t-ZrO₂）向单斜相（m-ZrO₂）转变，导致体积膨胀和微观裂纹的产生。这种相变会显著降低材料的强度和韧性。\n\n2. **晶界弱化与晶粒生长**  \n   高温长期暴露会加速晶粒生长，晶界区域因扩散作用而弱化，形成孔隙或微裂纹，从而降低材料的抗断裂性能。\n\n3. **热应力与烧结效应**  \n   高温热循环中，材料因热膨胀系数差异产生热应力，导致局部应力集中和微裂纹扩展。此外，烧结过程中应变速率控制不当也会影响致密化行为，进而降低力学稳定性。\n\n4. **环境腐蚀与化学降解**  \n   高温环境中，氧化钇稳定剂可能发生扩散或与周围介质（如氧气、水蒸气）反应，导致稳定剂流失，加剧相变和材料性能退化。\n\n5. **高温蠕变与塑性变形**  \n   长期高温载荷下，YSZ陶瓷会发生蠕变现象，晶界滑移和位错运动导致塑性变形累积，最终引发材料失效。\n\n这些机制共同作用，导致YSZ陶瓷在高温下的强度、韧性和抗热震性能显著下降。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.634204,
+                      "bm25_score": 68.2561,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.634204,
+                      "chunk_id": 4838,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：氧化钇稳定氧化锆陶瓷在高温环境下的力学性能退化机制有哪些"
+                    },
+                    {
+                      "text": "## 问：新型热障涂层材料设计如何兼顾导热系数与温度稳定性？\n\n答：新型热障涂层材料设计需通过以下方式实现导热系数与温度稳定性的协同优化：\n\n1. **材料体系创新**  \n开发新型材料时需优先选择具有本征低导热特性的化合物，同时其晶体结构需在高温下保持稳定。通过原子尺度调控晶格振动（声子散射）降低热导率，并采用高熔点组分（如稀土锆酸盐）提升高温相稳定性。\n\n2. **多层结构设计**  \n构建梯度化多层系统：  \n- 表层采用化学稳定性优异的材料（如YSZ改进型）抵抗腐蚀  \n- 中间层设置热膨胀过渡层匹配基底热应力  \n- 近基底层使用高导热材料加速散热  \n各层厚度通过热力学模拟优化，实现整体热导率<1.5W/mK且能在1600℃长期工作。\n\n3. **先进制备工艺**  \n结合等离子喷涂物理气相沉积（PS-PVD）技术：  \n- 通过控制喷涂参数形成柱状晶结构，提升应变容限（>1%应变耐受）  \n- 采用纳米结构化涂层使热导率降低30-50%  \n- 原位退火工艺消除内应力，提高高温组织稳定性\n\n4. **性能验证方法**  \n建立加速老化测试体系：  \n- 热循环测试（1200℃↔室温，>2000次循环）  \n- 中子辐照模拟试验（>1021n/cm2注量）  \n- 腐蚀环境（含Na2SO4/V2O5蒸汽）暴露实验  \n确保材料在极端工况下仍保持导热系数波动<±10%\n\n这种设计策略通过材料-结构-工艺三维协同，使新型涂层在1100-1500℃区间实现导热系数0.8-1.2W/mK，同时高温相变温度提升至1800℃以上，满足先进反应堆等极端环境应用需求。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.609815,
+                      "bm25_score": 68.2583,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.609815,
+                      "chunk_id": 4854,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：新型热障涂层材料设计如何兼顾导热系数与温度稳定性？"
+                    },
+                    {
+                      "text": "## 问：为什么氧化钇稳定氧化锆(YSZ)比其他陶瓷面层具有更好的抗热震性能？\n\n答：氧化钇稳定氧化锆（YSZ）比其他陶瓷面层具有更好的抗热震性能，主要归因于其独特的相变增韧机制和氧化钇的稳定作用。YSZ中的氧化钇稳定剂能够在室温下保持氧化锆的四方相结构，当材料受到外部应力时，四方相会转变为单斜相。这种相变伴随体积膨胀，在裂纹周围产生压应力，从而抑制裂纹扩展并提升材料的断裂韧性。此外，YSZ的四方相结构在高温下具有优异的相稳定性，而其他陶瓷材料在超过1200°C时可能发生烧结或亚稳态四方相的灾难性相变，导致热导率升高和涂层剥落。这些特性共同使YSZ在热循环条件下表现出卓越的抗热冲击能力和结构完整性。",
+                      "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                      "score": 0.548704,
+                      "bm25_score": 69.7881,
+                      "dense_score": 0.0,
+                      "rerank_score": 0.548704,
+                      "chunk_id": 4973,
+                      "title": "材料科学问答知识库（来源：Hancock1111/MaterialsQA-SFT，HF-Mirror）",
+                      "section": "问：为什么氧化钇稳定氧化锆(YSZ)比其他陶瓷面层具有更好的抗热震性能？"
+                    }
+                  ],
+                  "meta": {
+                    "index_size": 14877,
+                    "cache_hit": true,
+                    "corpus_mode": "local_static_snapshot",
+                    "freshness_verified": false,
+                    "requested_dense": true,
+                    "requested_reranker": true,
+                    "dense_loaded": true,
+                    "reranker_loaded": true,
+                    "degraded": false,
+                    "degradation_reasons": [],
+                    "cuda_free_gib": 17.211,
+                    "cuda_min_free_gib": 1.5,
+                    "retrieval_mode": "hybrid_full",
+                    "queue_admission": {
+                      "service": "retrieval",
+                      "wait_ms": 0.136,
+                      "slot_count": 1
+                    },
+                    "algorithm": "bm25+dense-rrf+bge-rerank",
+                    "bm25_candidates": 30,
+                    "dense_candidates": 30,
+                    "fused_candidates": 20,
+                    "dense_available": true,
+                    "reranker": true,
+                    "rrf": true,
+                    "dense_executed": true,
+                    "reranker_executed": true,
+                    "entity_grounding": {
+                      "checked": false,
+                      "matched": true,
+                      "partial": false,
+                      "entities": [],
+                      "matched_entities": [],
+                      "missing_entities": [],
+                      "discarded_results": 0,
+                      "action": "no_named_entity"
+                    },
+                    "out_of_corpus_assessment": {
+                      "schema_version": "literature-ooc-assessment/v1",
+                      "status": "uncalibrated_fail_closed_heuristic",
+                      "out_of_corpus": false,
+                      "support_term_count": 9,
+                      "matched_terms": [
+                        "新型",
+                        "型陶",
+                        "陶瓷",
+                        "瓷材",
+                        "材料",
+                        "高温",
+                        "稳定",
+                        "定性"
+                      ],
+                      "binary_lexical_coverage": 0.8889,
+                      "weighted_lexical_coverage": 0.8605,
+                      "top_rerank_score": 0.859782,
+                      "thresholds": {
+                        "minimum_weighted_lexical_coverage": 0.2,
+                        "minimum_top_rerank_score": 0.05
+                      },
+                      "retrieval_mode": "hybrid_full",
+                      "candidate_count": 5,
+                      "returned_count": 5
+                    },
+                    "retrieval_diagnostics": {
+                      "schema_version": "mat-ai/retrieval-diagnostics/v1",
+                      "requested": [
+                        "bm25",
+                        "dense",
+                        "rerank"
+                      ],
+                      "executed": [],
+                      "effective_mode": "hybrid_full",
+                      "fallback_reasons": [],
+                      "degraded": false,
+                      "cache_hit": true,
+                      "dense_loaded": true,
+                      "reranker_loaded": true,
+                      "dense_executed": false,
+                      "reranker_executed": false,
+                      "bm25_candidates": 30,
+                      "dense_candidates": 30,
+                      "cached_execution": {
+                        "executed": [
+                          "bm25",
+                          "dense",
+                          "rerank"
+                        ],
+                        "effective_mode": "hybrid_full",
+                        "degraded": false
+                      }
+                    }
+                  }
+                },
+                "source": null,
+                "caveat": null,
+                "error": null,
+                "confidence": null,
+                "review_required": false,
+                "fallback": null,
+                "attempts": 1,
+                "duration_ms": 138.17122392356396
+              },
+              "attempts": 1
+            }
+          ],
+          "trace": [
+            {
+              "kind": "model_call",
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "tool": null,
+              "invocation_id": "llm_13_1798651371992808879",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 5325.888,
+              "usage": {
+                "input_tokens": 4989,
+                "output_tokens": 56,
+                "total_tokens": 5045,
+                "estimated": false
+              },
+              "usage_source": "provider_usage",
+              "error_type": null,
+              "retry_decision": null
+            },
+            {
+              "step": 1,
+              "thought": "需要查找关于新型陶瓷材料在高温、高压环境下长期稳定性的文献资料",
+              "tool": "search_literature",
+              "args": {
+                "query": "新型陶瓷材料 高温 高压 稳定性",
+                "top_k": 5
+              }
+            },
+            {
+              "kind": "tool_call",
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "step": 1,
+              "tool": "search_literature",
+              "version": "1.0",
+              "attempt": 1,
+              "max_attempts": 2,
+              "duration_ms": 138.17122392356396,
+              "status": "ok",
+              "outcome_class": "success",
+              "error_code": null,
+              "retry_reason": null,
+              "fallback_tool": null,
+              "confidence": null,
+              "review_required": false,
+              "execution_meta": {
+                "schema_version": "materials-agent/tool-execution-meta/v1",
+                "execution_kind": "executed",
+                "idempotency_supported": false,
+                "idempotency_replayed": false,
+                "idempotency_key_digest": null,
+                "retry_decision": {
+                  "should_retry": false,
+                  "reason": null,
+                  "attempt": 1,
+                  "max_attempts": 2,
+                  "backoff_seconds": 0.0,
+                  "terminal_reason": "non_retryable_outcome:success",
+                  "budget_exhausted": false
+                },
+                "retry_exhausted": false,
+                "retry_budget_exhausted": false,
+                "terminal_reason": "non_retryable_outcome:success",
+                "elapsed_ms": 138.38
+              }
+            },
+            {
+              "step": 2,
+              "thought": "已有可用的本地文献证据，直接作答，不再重复规划同一检索",
+              "tool": "finish",
+              "args": {}
+            },
+            {
+              "kind": "model_call",
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "tool": null,
+              "invocation_id": "llm_14_1798651393066134630",
+              "attempt": 1,
+              "status": "ok",
+              "model": "Qwen3-14B-Q4_K_M.gguf",
+              "backend": "llama-server",
+              "latency_ms": 20821.697,
+              "usage": {
+                "input_tokens": 1,
+                "output_tokens": 277,
+                "total_tokens": 278,
+                "estimated": false
+              },
+              "usage_source": "llama_cpp_timings",
+              "error_type": null,
+              "retry_decision": null
+            }
+          ],
+          "freshness": null,
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": "search_literature",
+                "category": "literature_fact",
+                "origin_category": "literature_fact",
+                "status": "ok",
+                "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 1,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 0,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "verified",
+            "evidence_sufficiency": "sufficient_for_current_tool_scope",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "verified",
+              "answer_allowed": true,
+              "presentation_mode": "conclusive",
+              "confidence": null,
+              "warnings": [],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+              "review_required": false,
+              "evidence_sufficiency": "sufficient_for_current_tool_scope",
+              "next_action": "continue",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": true,
+            "review_required": false
+          },
+          "status": "ok",
+          "outcome_class": "success",
+          "review_required": false,
+          "fallback_used": false,
+          "degradation_reasons": [],
+          "errors": [],
+          "evidence_summary": {
+            "total": 1,
+            "ok": 1,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "21099cac167dc906a4b9c10ecb63adc84d764305a25a4d9fe78f61609e3b1f7a",
+            "generated_at": "2026-12-30T17:22:46.657068+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          }
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.987,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:37:46.648787+00:00",
+        "deadline_remaining_seconds": 872.544
+      },
+      "answer": "新型陶瓷材料在高温、高压环境下的长期稳定性需从以下几个方面进行分析：\n\n1. **高温相稳定性**：材料应在极端温度下保持化学和相结构稳定。例如，LTA系统在超过1600°C的高温条件下仍能保持稳定的物相结构 [来源: materialsqa-corpus.md]。\n\n2. **热膨胀匹配性**：涂层与金属基底的热膨胀系数需尽可能接近，以减少热循环过程中的界面应力，防止涂层剥落或开裂 [来源: materialsqa-corpus.md]。\n\n3. **抗烧结性能**：高温长期服役时，材料需抵抗晶粒粗化和致密化，以维持初始的低热导率和应变容限 [来源: materialsqa-corpus.md]。\n\n4. **力学性能退化机制**：如氧化钇稳定氧化锆（YSZ）陶瓷在高温下可能发生相变、晶界弱化、热应力及环境腐蚀等现象，导致其力学性能下降 [来源: materialsqa-corpus.md]。\n\n综上所述，新型陶瓷材料的长期稳定性需综合考虑上述因素，并通过实验验证其在特定高温、高压条件下的表现。当前证据提供了相关分析框架，但具体到某种新型陶瓷材料的详细数据仍不足。",
+      "answer_mode_effective": "auto",
+      "tool_names": [
+        "search_literature"
+      ],
+      "trace_count": 5,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": "search_literature",
+            "category": "literature_fact",
+            "origin_category": "literature_fact",
+            "status": "ok",
+            "source": "/root/autodl-tmp/mat-ai/projects/material-agent/data/literature/materialsqa-corpus.md",
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 1,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 0,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "verified",
+        "evidence_sufficiency": "sufficient_for_current_tool_scope",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "verified",
+          "answer_allowed": true,
+          "presentation_mode": "conclusive",
+          "confidence": null,
+          "warnings": [],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": "trace_9a681aefa5534871b672be09b5c8f260",
+          "review_required": false,
+          "evidence_sufficiency": "sufficient_for_current_tool_scope",
+          "next_action": "continue",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": true,
+        "review_required": false
+      },
+      "review_required": false,
+      "duration_ms": 27550.3
+    },
+    {
+      "case_id": "DV-025",
+      "title": "Studio Chat CIF upload boundary",
+      "user_id": "audit-dv-025-b375a8",
+      "http_status": 400,
+      "prompt": "请读取我上传的 CIF 文件并分析晶体结构。",
+      "error": {
+        "detail": "attachment_required"
+      },
+      "duration_ms": 3.8
+    },
+    {
+      "case_id": "DV-026",
+      "title": "No CIF structure-property model",
+      "user_id": "audit-dv-026-b6dadc",
+      "http_status": 200,
+      "prompt": "请预测上传 CIF 的形成能、带隙和体积。",
+      "job_id": "job_69fcc623b145427db895",
+      "job": {
+        "job_id": "job_69fcc623b145427db895",
+        "request_id": "req_dbbb374f11cc41c9acd1",
+        "user_id": "audit-dv-026-b6dadc",
+        "session_id": "seq-dv-026",
+        "workflow_id": "chat_cbd3dcdc2ca7",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "请预测上传 CIF 的形成能、带隙和体积。",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "bdc0226183b4ab6c16c88d498c069491e876720798e0543d5babe2597e37e886",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_ece0c8fef15f456980cf60d83ecfab6a",
+          "question": "请预测上传 CIF 的形成能、带隙和体积。",
+          "answer_mode": "auto",
+          "answer": "当前系统不支持从上传的 CIF 直接预测形成能、体积、力或应力。原因是公开调用链路尚未接入 CIF 输入的结构性质模型，并不是 Materials Project 许可限制：当前在线属性模型只有 11 维成分级 BandGap RandomForest，不读取晶体结构；MLIP/MACE 权重及结构性质服务契约也尚未完成准入。当前可用的受控能力是经审核 CIF 库的结构解析与 XRD 参考谱，以及独立的成分级 BandGap 预测。[来源: 系统能力边界]",
+          "evidence": [],
+          "trace": [
+            {
+              "step": 1,
+              "thought": "命中系统能力边界直答，不调用结构模型或文献检索",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": false,
+            "unsupported_numbers": [
+              "11"
+            ],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": false,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "b9cd0a82c8245dda514f642015e6cb66f634f957fe6cb49e14082eef7b7eb01e",
+            "generated_at": "2026-12-30T17:23:14.172631+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_6c9eb83862b8759a96c8"
+          ]
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:23:14.118105+00:00",
+        "updated_at": "2026-12-30T17:23:14.200969+00:00",
+        "started_at": "2026-12-30T17:23:14.163649+00:00",
+        "finished_at": "2026-12-30T17:23:14.200969+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:23:14.196876+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_69fcc623b145427db895",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_ece0c8fef15f456980cf60d83ecfab6a",
+          "question": "请预测上传 CIF 的形成能、带隙和体积。",
+          "answer_mode": "auto",
+          "answer": "当前系统不支持从上传的 CIF 直接预测形成能、体积、力或应力。原因是公开调用链路尚未接入 CIF 输入的结构性质模型，并不是 Materials Project 许可限制：当前在线属性模型只有 11 维成分级 BandGap RandomForest，不读取晶体结构；MLIP/MACE 权重及结构性质服务契约也尚未完成准入。当前可用的受控能力是经审核 CIF 库的结构解析与 XRD 参考谱，以及独立的成分级 BandGap 预测。[来源: 系统能力边界]",
+          "evidence": [],
+          "trace": [
+            {
+              "step": 1,
+              "thought": "命中系统能力边界直答，不调用结构模型或文献检索",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": false,
+            "unsupported_numbers": [
+              "11"
+            ],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": false,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "b9cd0a82c8245dda514f642015e6cb66f634f957fe6cb49e14082eef7b7eb01e",
+            "generated_at": "2026-12-30T17:23:14.172631+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_6c9eb83862b8759a96c8"
+          ]
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.946,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:38:14.163649+00:00",
+        "deadline_remaining_seconds": 899.021
+      },
+      "answer": "当前系统不支持从上传的 CIF 直接预测形成能、体积、力或应力。原因是公开调用链路尚未接入 CIF 输入的结构性质模型，并不是 Materials Project 许可限制：当前在线属性模型只有 11 维成分级 BandGap RandomForest，不读取晶体结构；MLIP/MACE 权重及结构性质服务契约也尚未完成准入。当前可用的受控能力是经审核 CIF 库的结构解析与 XRD 参考谱，以及独立的成分级 BandGap 预测。[来源: 系统能力边界]",
+      "answer_mode_effective": "auto",
+      "tool_names": [],
+      "trace_count": 1,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": false,
+        "unsupported_numbers": [
+          "11"
+        ],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": null,
+            "category": "agent_inference",
+            "origin_category": "agent_inference",
+            "status": null,
+            "source": null,
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 0,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 1,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": false,
+        "status": "needs_review",
+        "evidence_sufficiency": "insufficient_without_review",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "answer_allowed": false,
+          "presentation_mode": "review_only",
+          "confidence": null,
+          "warnings": [
+            "no_tool_quality_evidence"
+          ],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": null,
+          "review_required": true,
+          "evidence_sufficiency": "insufficient_without_review",
+          "next_action": "needs_review",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": false,
+        "review_required": true,
+        "review_items": [
+          {
+            "tool": "evidence_pipeline",
+            "status": "insufficient_without_review",
+            "next_action": "needs_review"
+          }
+        ]
+      },
+      "review_required": true,
+      "duration_ms": 1033.0
+    },
+    {
+      "case_id": "DV-027",
+      "title": "No public CIF to POSCAR",
+      "user_id": "audit-dv-027-b723d1",
+      "http_status": 200,
+      "prompt": "请读取 CIF 并转换为 POSCAR，检查结构一致性。",
+      "job_id": "job_cdf34abf56fc468ab8ed",
+      "job": {
+        "job_id": "job_cdf34abf56fc468ab8ed",
+        "request_id": "req_1916da1b293045bcb74e",
+        "user_id": "audit-dv-027-b723d1",
+        "session_id": "seq-dv-027",
+        "workflow_id": "chat_e7503d42abf3",
+        "operation": "agent.chat",
+        "status": "succeeded",
+        "progress": 1.0,
+        "input_json": {
+          "message": "请读取 CIF 并转换为 POSCAR，检查结构一致性。",
+          "attachment_path": null,
+          "answer_mode": "auto",
+          "route_hint": {
+            "route": "model_chat",
+            "resource_class": "model",
+            "requires_model": true,
+            "requires_vision": false,
+            "reason": "open_ended_or_ambiguous_chat",
+            "confidence": 0.8
+          },
+          "conversation": []
+        },
+        "input_hash": "c5887c1fc3de88759511bc26ddaaf85aca378b793bd5485868e321ff2a2d4d07",
+        "checkpoint_json": {
+          "stage": "result_finalizing",
+          "detail": "正在整理结果和下载文件"
+        },
+        "result_json": {
+          "trace_id": "trace_574674e38afe474db69cd173d71cb710",
+          "question": "请读取 CIF 并转换为 POSCAR，检查结构一致性。",
+          "answer_mode": "auto",
+          "answer": "当前公开 Agent/Studio 入口不支持将上传的 CIF 文件转换为 POSCAR。后端虽然有结构解析库，但尚未接入公开转换路由；`dft_interface` 只生成计算任务参数模板，不执行 CIF→POSCAR 文件转换。[来源: 系统能力边界]",
+          "evidence": [],
+          "trace": [
+            {
+              "step": 1,
+              "thought": "命中系统能力边界直答，不调用结构模型或文献检索",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "7bc1948afa2d893696ddaf17a9d1be012a323925ba1e201db1b27da7ad1fce4b",
+            "generated_at": "2026-12-30T17:23:15.238334+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_3717869d23edc3686a36"
+          ]
+        },
+        "error_code": null,
+        "error_detail": null,
+        "created_at": "2026-12-30T17:23:15.152276+00:00",
+        "updated_at": "2026-12-30T17:23:15.295691+00:00",
+        "started_at": "2026-12-30T17:23:15.227161+00:00",
+        "finished_at": "2026-12-30T17:23:15.295691+00:00",
+        "resource_class": "model",
+        "priority": 200,
+        "error_class": null,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "timeout_seconds": 900,
+        "heartbeat_at": "2026-12-30T17:23:15.288119+00:00",
+        "cancel_requested": false,
+        "retry_at": null
+      },
+      "result_http": 200,
+      "result": {
+        "job_id": "job_cdf34abf56fc468ab8ed",
+        "status": "succeeded",
+        "result": {
+          "trace_id": "trace_574674e38afe474db69cd173d71cb710",
+          "question": "请读取 CIF 并转换为 POSCAR，检查结构一致性。",
+          "answer_mode": "auto",
+          "answer": "当前公开 Agent/Studio 入口不支持将上传的 CIF 文件转换为 POSCAR。后端虽然有结构解析库，但尚未接入公开转换路由；`dft_interface` 只生成计算任务参数模板，不执行 CIF→POSCAR 文件转换。[来源: 系统能力边界]",
+          "evidence": [],
+          "trace": [
+            {
+              "step": 1,
+              "thought": "命中系统能力边界直答，不调用结构模型或文献检索",
+              "tool": "finish",
+              "args": {}
+            }
+          ],
+          "verification": {
+            "schema_version": "evidence-verification/v2",
+            "passed": true,
+            "unsupported_numbers": [],
+            "note": "数值溯源检查（启发式）",
+            "evidence_items": [
+              {
+                "index": 0,
+                "tool": null,
+                "category": "agent_inference",
+                "origin_category": "agent_inference",
+                "status": null,
+                "source": null,
+                "confidence": null,
+                "review_required": false
+              }
+            ],
+            "category_counts": {
+              "literature_fact": 0,
+              "image_extraction": 0,
+              "model_prediction": 0,
+              "deterministic_tool_result": 0,
+              "agent_inference": 1,
+              "unknown_or_pending_review": 0
+            },
+            "review_required_count": 0,
+            "provenance_issues": [],
+            "unit_issues": [],
+            "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+            "traceability_passed": true,
+            "status": "needs_review",
+            "evidence_sufficiency": "insufficient_without_review",
+            "quality_contract": {
+              "schema_version": "materials-agent/agent-quality/v1",
+              "status": "needs_review",
+              "answer_allowed": false,
+              "presentation_mode": "review_only",
+              "confidence": null,
+              "warnings": [
+                "no_tool_quality_evidence"
+              ],
+              "evidence_refs": [],
+              "model_id": null,
+              "model_version": null,
+              "data_version": null,
+              "trace_id": null,
+              "review_required": true,
+              "evidence_sufficiency": "insufficient_without_review",
+              "next_action": "needs_review",
+              "retryable": false,
+              "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+            },
+            "answer_allowed": false,
+            "review_required": true,
+            "review_items": [
+              {
+                "tool": "evidence_pipeline",
+                "status": "insufficient_without_review",
+                "next_action": "needs_review"
+              }
+            ]
+          },
+          "status": "degraded",
+          "outcome_class": "degraded",
+          "review_required": true,
+          "fallback_used": false,
+          "degradation_reasons": [
+            "verification_review_required"
+          ],
+          "errors": [],
+          "evidence_summary": {
+            "total": 0,
+            "ok": 0,
+            "degraded": 0,
+            "error": 0
+          },
+          "context_governance": {
+            "schema_version": "materials-agent/context-governance/v1",
+            "turn_count_original": 0,
+            "turn_count_kept": 0,
+            "omitted_turn_count": 0,
+            "truncated_turn_count": 0,
+            "compressed": false,
+            "max_history_turns": 8,
+            "max_chars": 6400,
+            "max_turn_chars": 1200,
+            "active_constraint_count": 0,
+            "superseded_constraint_count": 0,
+            "conflict_count": 0,
+            "requires_review": false,
+            "summary_sha256": "7bc1948afa2d893696ddaf17a9d1be012a323925ba1e201db1b27da7ad1fce4b",
+            "generated_at": "2026-12-30T17:23:15.238334+00:00",
+            "checkpoint_status": "fresh",
+            "resumed_from_checkpoint": false
+          },
+          "review_ids": [
+            "rev_3717869d23edc3686a36"
+          ]
+        },
+        "error_code": null,
+        "error_class": null,
+        "error_detail": null,
+        "cancel_requested": false,
+        "attempt_count": 1,
+        "max_attempts": 1,
+        "heartbeat_age_seconds": 0.889,
+        "heartbeat_stale_after_seconds": 300,
+        "stale": false,
+        "total_deadline_seconds": 900,
+        "deadline_at": "2026-12-30T17:38:15.227161+00:00",
+        "deadline_remaining_seconds": 899.05
+      },
+      "answer": "当前公开 Agent/Studio 入口不支持将上传的 CIF 文件转换为 POSCAR。后端虽然有结构解析库，但尚未接入公开转换路由；`dft_interface` 只生成计算任务参数模板，不执行 CIF→POSCAR 文件转换。[来源: 系统能力边界]",
+      "answer_mode_effective": "auto",
+      "tool_names": [],
+      "trace_count": 1,
+      "verification": {
+        "schema_version": "evidence-verification/v2",
+        "passed": true,
+        "unsupported_numbers": [],
+        "note": "数值溯源检查（启发式）",
+        "evidence_items": [
+          {
+            "index": 0,
+            "tool": null,
+            "category": "agent_inference",
+            "origin_category": "agent_inference",
+            "status": null,
+            "source": null,
+            "confidence": null,
+            "review_required": false
+          }
+        ],
+        "category_counts": {
+          "literature_fact": 0,
+          "image_extraction": 0,
+          "model_prediction": 0,
+          "deterministic_tool_result": 0,
+          "agent_inference": 1,
+          "unknown_or_pending_review": 0
+        },
+        "review_required_count": 0,
+        "provenance_issues": [],
+        "unit_issues": [],
+        "boundary": "v2 证据验证保留数值溯源结果，并将工具质量与 evidence sufficiency 单独暴露；任何状态均不代表科学结论已获领域专家确认。",
+        "traceability_passed": true,
+        "status": "needs_review",
+        "evidence_sufficiency": "insufficient_without_review",
+        "quality_contract": {
+          "schema_version": "materials-agent/agent-quality/v1",
+          "status": "needs_review",
+          "answer_allowed": false,
+          "presentation_mode": "review_only",
+          "confidence": null,
+          "warnings": [
+            "no_tool_quality_evidence"
+          ],
+          "evidence_refs": [],
+          "model_id": null,
+          "model_version": null,
+          "data_version": null,
+          "trace_id": null,
+          "review_required": true,
+          "evidence_sufficiency": "insufficient_without_review",
+          "next_action": "needs_review",
+          "retryable": false,
+          "boundary": "质量契约只描述执行质量与证据充分性，不代表科学结论正确或已获专家确认。"
+        },
+        "answer_allowed": false,
+        "review_required": true,
+        "review_items": [
+          {
+            "tool": "evidence_pipeline",
+            "status": "insufficient_without_review",
+            "next_action": "needs_review"
+          }
+        ]
+      },
+      "review_required": true,
+      "duration_ms": 1034.5
+    }
+  ]
+}

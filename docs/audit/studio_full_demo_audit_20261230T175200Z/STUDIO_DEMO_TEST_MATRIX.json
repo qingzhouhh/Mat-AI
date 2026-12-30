@@ -1,0 +1,275 @@
+{
+  "schema_version": "materials-agent/studio-full-demo-test-matrix/v1",
+  "generated_at": "2026-12-30T23:38:16.000601+00:00",
+  "overall_assessment": "conditional_demo_ready_with_known_p0_blockers",
+  "scope": {
+    "rail_entries": 9,
+    "panels": 10,
+    "chat_prompt_cards": 29,
+    "populated_chat_prompt_groups": 8,
+    "curve_shortcut_cards": 4,
+    "validation_cases": 28,
+    "mcp_servers": 7,
+    "tools_contract_checked": 44,
+    "tools_live_smoked": 28,
+    "real_demo_sample_pack_probes": 7
+  },
+  "status_counts": {
+    "prompt_cards": {
+      "demo_ready": 6,
+      "blocked_by_product_defect": 11,
+      "demo_ready_with_boundary": 5,
+      "demo_ready_with_input_boundary": 2,
+      "demo_ready_with_scope_note": 2,
+      "blocked_by_verification_gap": 2,
+      "demo_ready_with_latency_boundary": 1
+    },
+    "validation_cases": {
+      "passed": 18,
+      "behavior_passed_test_contract_drift": 2,
+      "passed_with_caveat": 3,
+      "passed_with_scope_note": 1,
+      "passed_fail_closed": 1,
+      "passed_capability_boundary": 2,
+      "blocked_by_product_defect": 1
+    },
+    "initial_validation_parallel_http": {
+      "200": 24,
+      "429": 4
+    },
+    "tool_live_envelope_outcomes": {
+      "ok": 20,
+      "error": 3,
+      "interface_only": 2,
+      "degraded": 2,
+      "draft": 1
+    },
+    "sample_pack_envelope_outcomes": {
+      "degraded": 3,
+      "ok": 4
+    }
+  },
+  "test_layers": [
+    {
+      "layer": "service_health",
+      "status": "passed",
+      "evidence": [
+        "STUDIO_DEMO_RESULTS.json",
+        "TEST_EVIDENCE.json"
+      ]
+    },
+    {
+      "layer": "frontend_static_http_dom_js",
+      "status": "passed",
+      "evidence": [
+        "raw/studio_ui_static_audit.json"
+      ]
+    },
+    {
+      "layer": "browser_visual_regression",
+      "status": "not_browser_verified",
+      "evidence": [
+        "STUDIO_BROWSER_VERIFICATION_STATUS.json"
+      ]
+    },
+    {
+      "layer": "entry_smoke",
+      "status": "passed_with_known_defects",
+      "evidence": [
+        "STUDIO_DEMO_RESULTS.json"
+      ]
+    },
+    {
+      "layer": "prompt_cards",
+      "status": "conditional",
+      "evidence": [
+        "STUDIO_DEMO_RESULTS.json"
+      ]
+    },
+    {
+      "layer": "validation_cases",
+      "status": "27_of_28_behavior_pass_1_defect",
+      "evidence": [
+        "STUDIO_DEMO_RESULTS.json"
+      ]
+    },
+    {
+      "layer": "tool_contracts",
+      "status": "44_of_44_passed",
+      "evidence": [
+        "raw/studio_tool_registry_audit.json"
+      ]
+    },
+    {
+      "layer": "tool_live_smoke",
+      "status": "28_of_44_tested_with_expected_boundaries",
+      "evidence": [
+        "raw/studio_tool_lab_results.json"
+      ]
+    },
+    {
+      "layer": "demo_sample_pack",
+      "status": "7_of_7_technical_pass_with_3_review_boundaries",
+      "evidence": [
+        "STUDIO_DEMO_SAMPLE_PACK_RESULTS.json"
+      ]
+    },
+    {
+      "layer": "workbench_trace_artifact_review",
+      "status": "passed_with_local_trace_boundary",
+      "evidence": [
+        "STUDIO_WORKBENCH_TRACE_ARTIFACT_REVIEW_AUDIT.json"
+      ]
+    },
+    {
+      "layer": "memory_isolated_demo",
+      "status": "passed",
+      "evidence": [
+        "TEST_EVIDENCE.json"
+      ]
+    },
+    {
+      "layer": "memory_live_studio",
+      "status": "disabled",
+      "evidence": [
+        "STUDIO_WORKBENCH_TRACE_ARTIFACT_REVIEW_AUDIT.json"
+      ]
+    },
+    {
+      "layer": "regression_and_security",
+      "status": "1570_passed_4_historical_governance_failures",
+      "evidence": [
+        "TEST_EVIDENCE.json"
+      ]
+    }
+  ],
+  "defect_summary": {
+    "total": 17,
+    "p0": 5,
+    "p1": 7,
+    "p2": 2,
+    "verification_gap": 3
+  },
+  "recommended_demo_allowlist": [
+    "Card 01 MP 单材料档案",
+    "Card 02 化学式与摩尔质量",
+    "Card 06 材料身份与物相候选",
+    "Card 07 CIF 能力边界",
+    "Card 08 α-石英 XRD 模拟",
+    "Card 09 NaCl 物相候选筛选（明确候选/复核）",
+    "Card 10 金刚石 Si XRD 模拟",
+    "Card 11/12 曲线类型/Raman 峰位（必须上传原始 07_vs4_raman.jpg，不使用 overlay PNG）",
+    "Card 13 显微图颗粒分析（仅像素域与降级）",
+    "Card 15/16 文献检索（标注 Controlled/Snapshot）",
+    "Card 26/27 DFT/MD 输入模板（interface_only）",
+    "Card 28 ELN 只读检索",
+    "真实图片样例 10_sno2_xrd.jpg、11_rietveld_template.jpg、03_al2p_xps.jpg、07_vs4_raman.jpg",
+    "边界样例 04_si2p_xps.jpg（预期 degraded/review）"
+  ],
+  "recommended_demo_blocklist": {
+    "P0": [
+      "Card 03",
+      "Card 05",
+      "Card 17",
+      "Card 22",
+      "Card 23",
+      "Card 24",
+      "Card 25",
+      "Card 29"
+    ],
+    "P1": [
+      "Card 04",
+      "Card 14",
+      "Card 21"
+    ],
+    "verification_gap": [
+      "Card 18",
+      "Card 19"
+    ],
+    "not_live_due_to_latency": [
+      "Card 20"
+    ],
+    "note": "Card 20 的真实 PDF 主链路已探测通过，但耗时 122–233 秒且强制 review，只适合预跑；不应放入现场实时点击流程。"
+  },
+  "latency_and_concurrency": {
+    "quick_cards_prompt_only": {
+      "n": 29,
+      "min_ms": 4.4,
+      "p50_ms": 2051.6,
+      "p95_ms": 27547.9,
+      "max_ms": 29559.8
+    },
+    "uploaded_tasks": {
+      "n": 8,
+      "min_ms": 2044.3,
+      "p50_ms": 9107.6,
+      "p95_ms": 10173.8,
+      "max_ms": 12120.6
+    },
+    "tool_lab_live": {
+      "n": 28,
+      "min_ms": 541.2,
+      "p50_ms": 546.7,
+      "p95_ms": 1568.2,
+      "max_ms": 11811.7
+    },
+    "validation_tool_cases_001_019": {
+      "n": 19,
+      "min_ms": 413.7,
+      "p50_ms": 776.2,
+      "p95_ms": 1134.7,
+      "max_ms": 1137.6
+    },
+    "validation_chat_serial_020_028": {
+      "n": 9,
+      "min_ms": 3.8,
+      "p50_ms": 1045.6,
+      "p95_ms": 22590.2,
+      "max_ms": 27550.3
+    },
+    "mp_probes": {
+      "n": 6,
+      "min_ms": 1046.3,
+      "p50_ms": 2055.4,
+      "p95_ms": 2058.9,
+      "max_ms": 3083.0
+    },
+    "lit_probes": {
+      "n": 4,
+      "min_ms": 1039.6,
+      "p50_ms": 1047.1,
+      "p95_ms": 1047.7,
+      "max_ms": 1050.2
+    },
+    "xrd_probes": {
+      "n": 5,
+      "min_ms": 1042.5,
+      "p50_ms": 1047.5,
+      "p95_ms": 1047.6,
+      "max_ms": 2058.9
+    },
+    "curve_probes": {
+      "n": 10,
+      "min_ms": 1044.1,
+      "p50_ms": 1049.0,
+      "p95_ms": 1051.5,
+      "max_ms": 2055.8
+    },
+    "tool_concurrency_8": {
+      "submitted_200": 8,
+      "jobs_succeeded": 8,
+      "envelopes_ok": 8,
+      "duration_ms_p50": 1135.5,
+      "duration_ms_p95": 1137.1,
+      "duration_ms_max": 2131.8
+    }
+  },
+  "tool_concurrency_8": {
+    "submitted_200": 8,
+    "jobs_succeeded": 8,
+    "envelopes_ok": 8,
+    "duration_ms_p50": 1135.5,
+    "duration_ms_p95": 1137.1,
+    "duration_ms_max": 2131.8
+  }
+}

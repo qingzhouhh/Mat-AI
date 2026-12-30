@@ -1,0 +1,315 @@
+{
+  "schema_version": "materials-agent/studio-demo-sample-pack-live/v1",
+  "generated_at": "2026-12-30T18:05:52.604726+00:00",
+  "base_url": "http://127.0.0.1:8090",
+  "results": [
+    {
+      "probe_id": "SP-01",
+      "file": "data/demo_samples/05_p06_wang_li_ion.pdf",
+      "file_bytes": 4719331,
+      "prompt": "请总结这份论文 PDF 的研究内容、主要结论、图表与实验配方；保留来源页码和需要人工复核的内容。",
+      "user_id": "studio-sample-sp-01-6a5ee0ba",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-01-6a5ee0ba",
+        "filename": "upload_32af5cf97a9749b58c130d3913a9434f.pdf",
+        "original_filename": "05_p06_wang_li_ion.pdf",
+        "path": "upload_32af5cf97a9749b58c130d3913a9434f.pdf",
+        "size": 4719331
+      },
+      "chat_http_status": 200,
+      "job_id": "job_8af23dc3bf614b628ee1",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 233047.9,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "verification_status": "degraded",
+      "answer": "## 论文概览\n- 论文：Quantitative description on structure–property relationships of Li-ion battery materials for high-throughput computations，13 页；状态 partial。\n- 中文标题：用于高通量计算的锂离子电池材料结构-性能关系定量描述\n\n## 一句话结论\n- 中文：锂离子电池是解决全球清洁能源和环境污染挑战的关键技术。其在便携式电子设备、电动汽车及大规模电网中的应用，推动了高性能电池材料的发展，这些材料需要具备高能量密度、高功率、良好的安全性和长寿命。高通量计算为发现新电池材料和优化现有材料性能提供了实用策略。然而，以往的高通量计算筛选出的正极材料大多无法满足实际应用需求，因为仅考虑了容量、电压及体积变化等体相参数。在本文综述中，我们通过内在体相参数建立了锂离子电池材料结构-性能关系的定量描述，并提出了基于这些参数化关系的高通量计算筛选流程。\n- English：Li-ion batteries are a key technology for addressing the global challenge of clean renewable energy and environment pollution. Their contemporary applications, for portable electronic devices, electric vehicles, and large-scale power grids, stimulate the development of highperformance battery materials with high energy density, high power, good safety, and long lifetime. High-throughput calculations provide a practi…\n\n## 关键结论（中英对照）\n### 结论 1\n- 中文：锂离子电池在便携式电子设备、电动汽车及大规模电网中的应用推动了高性能电池材料的发展。\n- English：Their contemporary applications, for portable electronic devices, electric vehicles, and large-scale power grids, stimulate the development of highperformance battery materials with high energy density, high power, good safety, and long lifetime.\n### 结论 2\n- 中文：高通量计算为发现新电池材料和优化现有材料性能提供了实用策略。\n- English：High-throughput calculations provide a practical strategy to discover new battery materials and optimize currently known material performances.\n### 结论 3\n- 中文：以往的高通量计算筛选出的正极材料大多无法满足实际应用需求，因为仅考虑了容量、电压及体积变化等体相参数。\n- English：Most cathode materials screened by the previous high-throughput calculations cannot meet the requirement of practical applications because only capacity, voltage and volume change of bulk were considered.\n### 结论 4\n- 中文：基于这些参数化结构-性能关系，提出了可能用于获得高性能电池材料的高通量计算筛选流程。\n- English：Based on these parameterized structure–property relationships, a possible high-throughput computational screening flow path is proposed to obtain high-performance battery materials.\n\n## 材料与元素\n- 化学式：LiFePO4、Li7Ti5O12、Li4Ti5O12、Mn0.5Ni0.5、LiMnBO3、LiNi1、LiMn0.5Fe0.375Mg0.125BO3、LiMn0.5Fe0.4Mg0.1BO3、Fe0.375Mg0.125BO3、Li8.5Ti5O12、Li2FeP2O7、Li2MnSiO4\n- 元素：Li（锂）、O（氧）、Fe（铁）、P（磷）、Mn（锰）、Ti（钛）、Ni（镍）、B（硼）、Mg（镁）、Co（钴）、Pb（铅）、C（碳）、Si（硅）、Al（铝）\n- 材料类型：电解质（electrolyte）、电极（electrode）、正极（cathode）、陶瓷（ceramic）、纳米颗粒（nanoparticle）、负极（anode）、锂离子电池（lithium-ion battery）\n\n## 实验条件与量化信息\n- 温度：100 K（第 4 页）；原文：…Li7Ti5O12 phases by diffraction and nuclear magnetic resonance (NMR) measurement for 100 K microme- ter-size Li4+xTi5O…\n- 电压：1.5 V（第 10 页）；原文：…in this review. The theoretical capacity, voltage, and redox are set to 150 mA h g–1, 1.5 V, and 4.0 V, respectively,…\n- 电压：4.0 V（第 10 页）；原文：…iew. The theoretical capacity, voltage, and redox are set to 150 mA h g–1, 1.5 V, and 4.0 V, respectively, as an examp…\n- 电压：0.01 V（第 12 页）；原文：…Li N, Li DY, et al. Electrochemical characteristics of spinel Li4Ti5O12 discharged to 0.01 V. Electrochem Commun. 2008…\n- 时间：900 s（第 9 页）；原文：…profiles of 6Li+/7Li+ and 11B+ (symbols) for the EEI growing on a Cu substrate after 900 s soaking and calculated dept…\n\n## 方法与表征\n- DFT（密度泛函理论）、EIS（电化学阻抗谱）、NEB（微动弹性带计算）、NMR（核磁共振）、TEM（透射电子显微镜）、XRD（X 射线衍射）\n\n## 图表与曲线\n图表：定位 7 个 Figure，完成 3 个曲线图分析，共 40 条曲线；坐标 pixel, real, x_real_y_pixel。\n- Figure 3（第4页，GCD）：3 条曲线，坐标 pixel, x_real_y_pixel，状态 partial。\n- Figure 4（第5页，Generic）：4 条曲线，坐标 real, x_real_y_pixel，状态 partial。\n- Figure 5（第7页，EIS）：33 条曲线，坐标 pixel, real, x_real_y_pixel，状态 partial。\n配方草稿：目标化学式 LiFePO4，0 个前驱体、4 个工艺步骤；需要人工审核。\n\n## 可靠性与限制\n- 可用于：literature_summary、curve_shape、relative_trend、physical_x_and_y_quantification、figure_catalog；不可用于：—。\n- 限制：论文速览由规则抽取并保留英文原文核对；实验条件、元素与含量信息需结合原论文复核；图表与曲线保留坐标空间和复核边界，不把仅像素坐标的结果当作真实物理量。\n- 已生成论文卡片、Markdown 摘要和统一 ZIP 包。\n[来源: process_paper]",
+      "answer_chars": 3684,
+      "tool_names": [
+        "process_paper"
+      ],
+      "artifact_ids": [
+        "259dc78317dbaea4_ad4fc3a1"
+      ],
+      "trace_id": "trace_23f619ba69574aa68ca4e19eeb6069c0",
+      "technical_pass": true,
+      "duration_ms": 233130.9
+    },
+    {
+      "probe_id": "SP-02",
+      "file": "data/demo_samples/06_li_s_bht_curves.pdf",
+      "file_bytes": 3197531,
+      "prompt": "请解析这份论文中的图表、坐标空间和曲线信息，提取可下载的结构化结果并说明可靠性边界。",
+      "user_id": "studio-sample-sp-02-e5076783",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-02-e5076783",
+        "filename": "upload_32bc8673369b4843b73fbbc04f053da1.pdf",
+        "original_filename": "06_li_s_bht_curves.pdf",
+        "path": "upload_32bc8673369b4843b73fbbc04f053da1.pdf",
+        "size": 3197531
+      },
+      "chat_http_status": 200,
+      "job_id": "job_6e15ca927a83475ea5ad",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 122011.4,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "verification_status": "degraded",
+      "answer": "## 论文概览\n- 论文：Predicting Transition‐Metal/Benzenehexathiol Systems as Effective Cathodes of Li‐S batteries with Conjugate Conductivity and Synergetic Discharge，6 页；状态 partial。\n- 中文标题：预测过渡金属/苯六硫醇体系作为具有共轭导电性和协同放电的锂硫电池有效正极\n\n## 一句话结论\n- 中文：尽管锂硫（Li-S）电池具有极高的理论能量密度（2600 Wh/kg），但其实际应用因锂穿梭效应而受到显著阻碍。本文研究了过渡金属/苯六硫醇体系作为锂硫电池正极材料的潜力，通过共轭导电性和协同放电机制提升其性能。\n- English：Predicting Transition-Metal/Benzenehexathiol Systems as Effective Cathodes of Li-S batteries with Conjugate Conductivity and Synergetic Discharge Mengnan Cui,[a, b] Xiaolin Zhao,[a, b] Tiantian Wang,[a, b] Wujie Qiu,[a, b] and Erhong Song*[a, b] Though lithium-sulfur (Li\u0000 S) batteries possess extremely high theoretical energy density (2600 Whkg\u0000 1), its practical applica- tion is significantly hindered due to the sh…\n\n## 关键结论（中英对照）\n### 结论 1\n- 中文：预测过渡金属/苯六硫醇体系可作为具有共轭导电性和协同放电特性的锂硫电池有效正极。\n- English：Predicting Transition-Metal/Benzenehexathiol Systems as Effective Cathodes of Li-S batteries with Conjugate Conductivity and Synergetic Discharge Mengnan Cui,[a, b] Xiaolin Zhao,[a, b] Tiantian Wang,[a, b] Wujie Qiu,[a, b] and Erhong Song*[a, b] Though lithiu…\n\n## 材料与元素\n- 化学式：Li2Sn、Li2S、Li2S8、Li2S2、Li2S4、Li2S6、La2O3、Li6Cu、H2O\n- 元素：Li（锂）、S（硫）、Cu（铜）、Co（钴）、Sn（锡）、Ni（镍）、C（碳）、O（氧）、Ti（钛）、V（钒）、Y（钇）、Cr（铬）、Fe（铁）、Ge（锗）\n- 材料类型：正极（cathode）、石墨烯（graphene）、陶瓷（ceramic）、聚合物（polymer）、电解质（electrolyte）\n\n## 实验条件与量化信息\n- 时间：1 s（第 2 页）；原文：…. Among them, Cu-BHT displays extremely high electron and hole mobilities (116 cm2 V\u0000 1s\u0000 1 for electrons and 99 cm2 V…\n- 温度：300 K（第 3 页）；原文：…bility of them is further tested by ab initio molecular dynamics simulation (AIMD) at 300 K for 30 ps. The structural…\n- 电压：1.8 V（第 4 页）；原文：…er linear fitting, the constant voltage of Li\u0000 S battery significantly increases from 1.8 V (graphene) to 3.4 V (Co-BH…\n- 电压：3.4 V（第 4 页）；原文：…he constant voltage of Li\u0000 S battery significantly increases from 1.8 V (graphene) to 3.4 V (Co-BHT), 2.9 V (Ni- BHT)…\n- 电压：2.9 V（第 4 页）；原文：…age of Li\u0000 S battery significantly increases from 1.8 V (graphene) to 3.4 V (Co-BHT), 2.9 V (Ni- BHT) and 3.2 V (Cu-BH…\n\n## 方法与表征\n- DFT（密度泛函理论）、AIMD（从头算分子动力学）\n\n## 图表与曲线\n图表：定位 5 个 Figure，完成 3 个曲线图分析，共 15 条曲线；坐标 pixel, real。\n- Figure 3（第4页，AdsorptionEnergy）：4 条曲线，坐标 pixel，状态 partial。\n- Figure 4（第5页，DOS）：9 条曲线，坐标 real，状态 partial。\n- Figure 5（第6页，GCD）：2 条曲线，坐标 pixel, real，状态 partial。\n\n## 可靠性与限制\n- 可用于：curve_shape、relative_trend、physical_x_and_y_quantification、figure_catalog；不可用于：—。\n- 限制：论文速览由规则抽取并保留英文原文核对；实验条件、元素与含量信息需结合原论文复核；图表与曲线保留坐标空间和复核边界，不把仅像素坐标的结果当作真实物理量。\n- 已生成论文卡片、Markdown 摘要和统一 ZIP 包。\n[来源: process_paper]",
+      "answer_chars": 2552,
+      "tool_names": [
+        "process_paper"
+      ],
+      "artifact_ids": [
+        "0979ae1b02d3e1de_01eb2c97"
+      ],
+      "trace_id": "trace_775b180a768742afbac645d2f0ef7eb8",
+      "technical_pass": true,
+      "duration_ms": 122072.8
+    },
+    {
+      "probe_id": "SP-03",
+      "file": "data/demo_samples/10_sno2_xrd.jpg",
+      "file_bytes": 50252,
+      "prompt": "分析这张 XRD 图谱，提取曲线与候选峰位，并说明坐标标定和可靠性。",
+      "user_id": "studio-sample-sp-03-8747b987",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-03-8747b987",
+        "filename": "upload_4d798b2eacdd4cc28cf1dd4ecf149915.jpg",
+        "original_filename": "10_sno2_xrd.jpg",
+        "path": "upload_4d798b2eacdd4cc28cf1dd4ecf149915.jpg",
+        "size": 50252
+      },
+      "chat_http_status": 200,
+      "job_id": "job_6a633e315887435d8f49",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 5103.9,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "answer": "## 图谱结论\n结论：这是一张 XRD 谱图。\n\n## 材料与图例\n样品/曲线名绑定：curve_3=SnO2@TiO2/GNRs（0.79）；curve_1=SnO2@TiO2（0.83）；curve_2=SnO2（0.73）。\n\n## 曲线与峰位\nSnO2@TiO2/GNRs：检测到 12 个候选峰，25.152°（d≈3.5378 Å）、26.542°（d≈3.3556 Å）、33.669°（d≈2.6598 Å）、37.841°（d≈2.3756 Å）、42.882°（d≈2.1073 Å）、47.922°（d≈1.8967 Å）、51.746°（d≈1.7652 Å）、55.049°（d≈1.6668 Å）、62.697°（d≈1.4807 Å）、66.000°（d≈1.4143 Å）、68.955°（d≈1.3608 Å）、75.039°（d≈1.2648 Å）。\nSnO2@TiO2：检测到 12 个候选峰，26.716°（d≈3.3341 Å）、34.017°（d≈2.6334 Å）、38.015°（d≈2.3651 Å）、41.317°（d≈2.1834 Å）、48.096°（d≈1.8903 Å）、52.094°（d≈1.7542 Å）、54.875°（d≈1.6717 Å）、58.178°（d≈1.5844 Å）、62.176°（d≈1.4918 Å）、66.174°（d≈1.4110 Å）、71.562°（d≈1.3175 Å）、79.036°（d≈1.2106 Å）。\nSnO2：检测到 10 个候选峰，26.368°（d≈3.3773 Å）、33.843°（d≈2.6465 Å）、37.841°（d≈2.3756 Å）、51.746°（d≈1.7652 Å）、54.701°（d≈1.6766 Å）、58.004°（d≈1.5888 Å）、61.828°（d≈1.4994 Å）、65.826°（d≈1.4177 Å）、71.562°（d≈1.3175 Å）、78.689°（d≈1.2150 Å）。\n科研可用性：可辅助分析（需遵守边界）。横轴已标定，可用于候选 2θ 峰位与 Bragg d 间距（需确认波长）；纵轴未标定为相对/像素坐标，不能据此报告绝对强度或定量含量。\n建议下一步：若需绝对强度或积分面积，请补充 y 轴刻度或原始谱表；物相鉴定前绑定 CIF/JCPDS 卡片并确认 X 射线波长。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.93，曲线追踪 0.97，标签绑定 0.78，峰检测 0.68；仅用于判断是否需要人工复核。\nOCR 可读刻度 10–80 degree。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.921（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 x_real/y_pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 1379,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "90252d7ae0fbfee8_b7ffb31c",
+        "e025f9419b9db91a_f2421316",
+        "f83d0d0327c3664a_dc0f00f4",
+        "930e10506ad55782_33bdb837",
+        "226706017159c895_544e999d",
+        "61daf33bc407c735_0d147657",
+        "a72592ad61b29271_5acdcf02",
+        "ef4d189908000505_1282fe86"
+      ],
+      "trace_id": "trace_3be6b8d0c57f45beaf63cfdc1ed63a11",
+      "technical_pass": true,
+      "duration_ms": 5125.9
+    },
+    {
+      "probe_id": "SP-04",
+      "file": "data/demo_samples/11_rietveld_template.jpg",
+      "file_bytes": 38579,
+      "prompt": "解析这张 Rietveld 图模板，识别 Sim、Exp、Difference、Bragg 反射标记、坐标空间与可靠性；不要臆造 Rwp 数值。",
+      "user_id": "studio-sample-sp-04-d773cf1b",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-04-d773cf1b",
+        "filename": "upload_d1b566c265914bd68d317876714e54fe.jpg",
+        "original_filename": "11_rietveld_template.jpg",
+        "path": "upload_d1b566c265914bd68d317876714e54fe.jpg",
+        "size": 38579
+      },
+      "chat_http_status": 200,
+      "job_id": "job_cf4d2fb870c8410baaf6",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 4104.0,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "answer": "## 图谱结论\n结论：这是 XRD Rietveld 精修型图，包含模拟谱、实验谱、差谱和布拉格反射刻度。\n\n## 材料与图例\n曲线角色由 OCR 图例绑定：Sim（OCR 0.99，图例色 blue，颜色组命中）、Exp（OCR 0.96，图例色 red，颜色组命中）、Difference（OCR 1.00，图例色 green，颜色组命中）。\n\n## 曲线与峰位\nBragg 反射刻度（2θ）：18.22°、30.05°、35.44°、37.03°、43.14°。\n对应 d 间距（按假设 Cu Kα λ=1.5406 Å，Bragg 公式估算）：4.865 Å、2.972 Å、2.531 Å、2.426 Å、2.095 Å。\nSim 的主要峰/残差位置：14.54°、18.17°、23.67°、29.94°、35.22°、37.09°、38.96°、43.02°。\nExp 的主要峰/残差位置：13.99°、17.18°、18.06°、22.13°、25.43°、29.17°、35.44°、38.63°、41.27°、43.13°、44.02°。\nDifference 的主要峰/残差位置：10.47°、13.88°、20.92°、25.43°、28.51°、34.01°、38.63°、41.27°、43.13°、44.02°。\n实验谱与模拟谱在像素域做视觉差谱，归一化 RMS 为 0.052（interpolated_sim_exp_pixel_difference）；图中没有数值强度或精修输出，不能把该值当作 Rwp。\n拟合总体接近，但差谱在 10.47°、13.88°、20.92°、25.43°、28.51°、33.90°、34.01°、38.63°、41.27°、43.13°、43.14°、44.02° 附近出现残差，相关峰形和峰位应优先复核。\n\n## 方法与证据\n解析路线：rietveld_semantic_hybrid；方法：ocr_role_binding+opponent_colour_group_tracking+full_image_ocr_tick_fallback。\n实现组件：ocr_label_role_detection → opponent_colour_prototype_matching → column_wise_multi_track_tracing → same_colour_multi_trace_support → axis_localization:semantic_ocr_plot_frame → full_image_ocr_tick_fallback → bragg_tick_detection → conditional_bragg_law_d_spacing。\n\n## 坐标与标定\nx 轴标定：full_image_ocr_ticks（质量分 0.930）。\nx 轴为 5～50°；y 轴无数值刻度，保留相对强度/像素 y。\n坐标空间 x_real_y_pixel；x_axis_calibrated_y_pixel_or_relative；x 轴标定质量分（非概率） 0.930。\n\n## 可靠性与限制\n能力边界：Rwp/GOF 与相含量需要原始精修输出，不能从渲染图计算；d 间距是反射刻度的 Bragg 近似值，当前图没有物相信息时也不能仅凭峰位唯一确定物相。\n\n## 数据与下载\n模拟/实验/差谱轨迹、反射位置及逐点 CSV/XLSX 已写入 artifact。\n\n[来源: extract_curves]",
+      "answer_chars": 1503,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "e5a630c1818f4876_722d82f6",
+        "3c7e306947313c9b_bb942a90",
+        "a5d5f8117eb87fb4_4af05b1b",
+        "d4f138b462ce0105_45064d74",
+        "e08ee62cb34e6088_b6eeeeae",
+        "87ad120384390bf2_310a68bc",
+        "c4fd5964276f45e4_45de78ab",
+        "b74d5ec1ced24266_eec19db6"
+      ],
+      "trace_id": "trace_1fddc10df99b45748cb6c969df3e4290",
+      "technical_pass": true,
+      "duration_ms": 4127.9
+    },
+    {
+      "probe_id": "SP-05",
+      "file": "data/demo_samples/03_al2p_xps.jpg",
+      "file_bytes": 40338,
+      "prompt": "识别这张 XPS 图谱，提取曲线、候选峰位和坐标空间，说明是否具备定量条件。",
+      "user_id": "studio-sample-sp-05-d5b8c8b5",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-05-d5b8c8b5",
+        "filename": "upload_46ca58d373b0408f8af18f98b9d2a1db.jpg",
+        "original_filename": "03_al2p_xps.jpg",
+        "path": "upload_46ca58d373b0408f8af18f98b9d2a1db.jpg",
+        "size": 40338
+      },
+      "chat_http_status": 200,
+      "job_id": "job_5dd7d03fbc644890b148",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 5107.2,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "answer": "## 图谱结论\n结论：这是一张 XPS Al 2p 高分辨谱。\n\n## 材料与图例\n曲线角色：样品谱 3 条；峰分析仅针对样品谱，背景/基线不参与寻峰和样品名绑定。\n样品/曲线名绑定：curve_1=LIA（0.92）；curve_2=Delithiated LIA（0.92）；curve_3=Al2O3（0.87）。\n\n## 曲线与峰位\nLIA 检测到 1 个峰：75.374 eV。\nDelithiated LIA 检测到 1 个峰：75.396 eV。\nAl2O3 检测到 1 个峰：73.923 eV。\n这里的相对强度是曲线归一化后的峰高，不是积分峰面积；氧化态或组分比例仍需扣除背景并做分峰拟合。\n科研可用性：可辅助分析（需遵守边界）。横轴已标定，可用于候选结合能、峰形和双峰间距初筛；未做基线扣除与分峰拟合前，不能据此报告价态比例或元素定量。\n建议下一步：若需绝对强度或积分面积，请补充 y 轴刻度或原始谱表；若要定量价态或组分，请导入原始谱并做基线扣除与分峰拟合。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.80，曲线追踪 0.99，标签绑定 0.90，峰检测 0.99；仅用于判断是否需要人工复核。\nOCR 可读刻度 70–80 eV（从左到右递减）。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.881（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 x_real/y_pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 797,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "6092422bf46de486_ef1b90ba",
+        "f3928c7768bd7cba_2a81b66a",
+        "6c839ef46e07ff12_ad4d5bda",
+        "43c0b0462a196ef9_75790502",
+        "d825cb40dc51bcc1_78d27326",
+        "4dec91a25197d401_c8a1b9b4",
+        "d078db999e8252d1_0a2facb8",
+        "1908e7049802d6f0_33b05ae4"
+      ],
+      "trace_id": "trace_2d9923ff51b84ebab0bdd5dbf70a94fb",
+      "technical_pass": true,
+      "duration_ms": 5132.0
+    },
+    {
+      "probe_id": "SP-06",
+      "file": "data/demo_samples/04_si2p_xps.jpg",
+      "file_bytes": 38341,
+      "prompt": "识别这张 XPS 图谱，提取曲线、候选峰位和坐标空间，说明是否具备定量条件。",
+      "user_id": "studio-sample-sp-06-8f806e2f",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-06-8f806e2f",
+        "filename": "upload_65dc564ff0474237a63e915b2362614f.jpg",
+        "original_filename": "04_si2p_xps.jpg",
+        "path": "upload_65dc564ff0474237a63e915b2362614f.jpg",
+        "size": 38341
+      },
+      "chat_http_status": 200,
+      "job_id": "job_9dfe7e8169ca4e0da360",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 4094.8,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "verification_status": "degraded",
+      "answer": "## 图谱结论\n结论：这是一张 XPS Si 2p 高分辨谱。\n\n## 材料与图例\n曲线角色：样品谱 2 条；峰分析仅针对样品谱，背景/基线不参与寻峰和样品名绑定。\n样品/曲线名绑定：curve_2=Si/C（0.91）。\n\n## 曲线与峰位\nSi/C 检测到两峰：98.984 eV（Si 2p3/2）和 102.852 eV（Si 2p1/2）；峰间距约 3.87 eV。\n两峰间距符合 p 轨道自旋轨道分裂的常见范围；化学态归属仍需结合元素标准峰位、荷电校正和峰形拟合确认。\nSi/C 检测到两峰：99.502 eV（Si 2p3/2）和 103.162 eV（Si 2p1/2）；峰间距约 3.66 eV。\n两峰间距符合 p 轨道自旋轨道分裂的常见范围；化学态归属仍需结合元素标准峰位、荷电校正和峰形拟合确认。\n这里的相对强度是曲线归一化后的峰高，不是积分峰面积；氧化态或组分比例仍需扣除背景并做分峰拟合。\n科研可用性：需人工复核。存在标签、曲线数、坐标或物理规则冲突，复核后才能进入定量结论。\n建议下一步：先核对曲线名称、峰所属曲线及越界峰；核对图例、线型和曲线顺序绑定。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.93，曲线追踪 0.98，标签绑定 0.91，峰检测 0.87；仅用于判断是否需要人工复核。\n结果状态：degraded（图例/样品名未可靠绑定）。\nOCR 可读刻度 94–106 eV（从左到右递减）；按等间距刻度外推到绘图区边界约 92.8708–106 eV。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.949（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 x_real/y_pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 908,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "1f260d26fa7f2930_0e999f3f",
+        "0de140262014c821_d998fb59",
+        "ed9867a01df976f8_f3ae403f",
+        "532e17e8514fd8b8_d35a9e50",
+        "020b441dba11ee4d_49d37feb",
+        "978711bc3f648adf_e222c9a8"
+      ],
+      "trace_id": "trace_be6cec7f36d44915a47207046779a7c9",
+      "technical_pass": true,
+      "duration_ms": 4119.8
+    },
+    {
+      "probe_id": "SP-07",
+      "file": "data/demo_samples/07_vs4_raman.jpg",
+      "file_bytes": 44296,
+      "prompt": "分析这张 Raman 对比谱，识别曲线数量和图例绑定，并提取每条曲线的候选峰位。",
+      "user_id": "studio-sample-sp-07-49e98552",
+      "upload_http_status": 200,
+      "upload": {
+        "user_id": "studio-sample-sp-07-49e98552",
+        "filename": "upload_e9074eaa0b2842fca862d2f3dd94970c.jpg",
+        "original_filename": "07_vs4_raman.jpg",
+        "path": "upload_e9074eaa0b2842fca862d2f3dd94970c.jpg",
+        "size": 44296
+      },
+      "chat_http_status": 200,
+      "job_id": "job_6e0586304b3e4455a868",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http_status": 200,
+      "wait_ms": 3084.7,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "verification_status": "verified",
+      "answer": "## 图谱结论\n结论：这是一张 Raman 光谱。\n\n## 材料与图例\n样品/曲线名绑定：curve_1=Urchin-VS4（0.91）；curve_4=Sea grass-VS4（0.86）；curve_2=Octopus-VS4（0.83）；curve_3=Flower-VS4（0.85）。\n\n## 曲线与峰位\nUrchin-VS4：主峰 992.524 cm⁻¹；肩峰/次峰 279.578、686.605、406.612、875.86、466.24 cm⁻¹。\nSea grass-VS4：主峰 992.524 cm⁻¹；肩峰/次峰 282.17、406.612、684.013 cm⁻¹。\nOctopus-VS4：主峰 992.524 cm⁻¹；肩峰/次峰 279.578、689.198、401.427、873.267、525.868 cm⁻¹。\nFlower-VS4：主峰 992.524 cm⁻¹；肩峰/次峰 279.578、404.019、694.383 cm⁻¹。\n科研可用性：可辅助分析（需遵守边界）。横轴已标定，可用于候选峰位与相对 D/G 比值；纵轴未标定为相对/像素坐标，不能据此报告绝对强度或定量含量。\n建议下一步：若需绝对强度或积分面积，请补充 y 轴刻度或原始谱表；振动模式归属需结合已知样品与文献，不由单张图唯一确定。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.91，曲线追踪 0.99，标签绑定 0.86，峰检测 0.71；仅用于判断是否需要人工复核。\nOCR 可读刻度 200–1200 cm⁻¹。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.928（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 x_real/y_pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 933,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "artifact_ids": [
+        "17c453b9947740c2_2a9a3473",
+        "b3409d729565d770_6406d246",
+        "16e244a23c840ee8_0e6ddce2",
+        "720becb1396188c4_4976edcd",
+        "c9496487a30c2501_9795b821",
+        "5d2f151b4148de99_d9bdc6fc",
+        "1c4531c9b2e2e258_dd2850c7",
+        "6d8a0dd2249229cb_6b657068",
+        "b230b052376d2ae6_72127048",
+        "5e1d2cb0bffb8143_0ea5583f"
+      ],
+      "trace_id": "trace_21d0367dfcec42d1ab6e663fd9766cc0",
+      "technical_pass": true,
+      "duration_ms": 3107.7
+    }
+  ]
+}

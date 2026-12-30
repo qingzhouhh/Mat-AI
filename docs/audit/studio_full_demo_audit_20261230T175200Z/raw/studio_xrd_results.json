@@ -1,0 +1,549 @@
+{
+  "user_id": "studio-xrd-audit-0e094b60",
+  "catalog": {
+    "schema_version": "1.0",
+    "catalog_id": "mat-ai-local-phases-v1",
+    "default_source": "local",
+    "description": "Local verified CIF phases used by crystal-cell-based XRD calculation",
+    "phases": [
+      {
+        "id": "nacl-rock-salt",
+        "formula": "NaCl",
+        "phase": "rock-salt",
+        "aliases": [
+          "rock-salt",
+          "rocksalt",
+          "halite",
+          "岩盐",
+          "岩盐型"
+        ],
+        "available": true,
+        "source": "local-reviewed",
+        "source_id": "mat-ai-local:NaCl:rock-salt",
+        "source_url": null,
+        "license": null,
+        "review_status": null,
+        "structure_type": "reference_crystal",
+        "conditions": "ambient pressure/temperature reference",
+        "space_group": "Fm-3m (225)",
+        "note": null
+      },
+      {
+        "id": "si-diamond",
+        "formula": "Si",
+        "phase": "diamond",
+        "aliases": [
+          "diamond",
+          "diamond-cubic",
+          "金刚石结构"
+        ],
+        "available": true,
+        "source": "local-reviewed",
+        "source_id": "mat-ai-local:Si:diamond",
+        "source_url": null,
+        "license": null,
+        "review_status": null,
+        "structure_type": "reference_crystal",
+        "conditions": "ambient pressure/temperature reference",
+        "space_group": "Fd-3m (227)",
+        "note": null
+      },
+      {
+        "id": "sio2-alpha-quartz",
+        "formula": "SiO2",
+        "phase": "alpha-quartz",
+        "aliases": [
+          "alpha-quartz",
+          "α-quartz",
+          "quartz",
+          "α-石英",
+          "石英"
+        ],
+        "available": true,
+        "source": "local-reviewed",
+        "source_id": "mat-ai-local:SiO2:alpha-quartz",
+        "source_url": null,
+        "license": null,
+        "review_status": null,
+        "structure_type": "reference_crystal",
+        "conditions": "ambient crystalline alpha-quartz reference",
+        "space_group": "P3_221 (154)",
+        "note": null
+      },
+      {
+        "id": "sio2-alpha-cristobalite",
+        "formula": "SiO2",
+        "phase": "alpha-cristobalite",
+        "aliases": [
+          "alpha-cristobalite",
+          "α-cristobalite",
+          "方石英"
+        ],
+        "available": false,
+        "source": "known-polymorph",
+        "source_id": null,
+        "source_url": null,
+        "license": null,
+        "review_status": null,
+        "structure_type": "not_indexed",
+        "conditions": "recognized but no local verified CIF",
+        "space_group": "P4_12_12 (92)",
+        "note": null
+      },
+      {
+        "id": "sio2-tridymite",
+        "formula": "SiO2",
+        "phase": "tridymite",
+        "aliases": [
+          "tridymite",
+          "鳞石英"
+        ],
+        "available": false,
+        "source": "known-polymorph",
+        "source_id": null,
+        "source_url": null,
+        "license": null,
+        "review_status": null,
+        "structure_type": "not_indexed",
+        "conditions": "recognized but temperature-dependent and no local verified CIF",
+        "space_group": null,
+        "note": null
+      },
+      {
+        "id": "sio2-amorphous",
+        "formula": "SiO2",
+        "phase": "amorphous-silica",
+        "aliases": [
+          "amorphous",
+          "amorphous-silica",
+          "非晶",
+          "无定形",
+          "玻璃态"
+        ],
+        "available": false,
+        "source": "non-crystalline-state",
+        "source_id": null,
+        "source_url": null,
+        "license": null,
+        "review_status": null,
+        "structure_type": "amorphous",
+        "conditions": "no periodic crystal cell",
+        "space_group": null,
+        "note": "无定形 SiO2 通常只有宽散射晕，没有可信的尖锐 Bragg 峰"
+      }
+    ],
+    "materials_project": {
+      "configured": true,
+      "client_installed": true,
+      "rest_client_available": true,
+      "available": true,
+      "transport": "rest_v2",
+      "api_base_url": "https://api.materialsproject.org/materials/summary",
+      "default_source": false,
+      "network_used_by_default": false,
+      "optional": true,
+      "api_key_required": true,
+      "free_default": false,
+      "cache_ttl_seconds": 600.0
+    }
+  },
+  "results": [
+    {
+      "name": "local_sio2",
+      "http_status": 200,
+      "args": {
+        "formula": "SiO2",
+        "phase": "alpha-quartz",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "job_id": "job_2223338684f849369a4d",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "trace_id": null,
+      "result_keys": [
+        "canonical_formula",
+        "phase",
+        "structure_parameters",
+        "provenance",
+        "wavelength",
+        "range_2theta_degree",
+        "peaks",
+        "n_peaks",
+        "method"
+      ],
+      "n_peaks": 12,
+      "resolution": null,
+      "first_peaks": [
+        {
+          "two_theta": 20.88,
+          "d_spacing_angstrom": 4.2551,
+          "intensity": 25.3,
+          "hkl": [
+            1,
+            0,
+            -1,
+            0
+          ],
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 26.66,
+          "d_spacing_angstrom": 3.3434,
+          "intensity": 100.0,
+          "hkl": [
+            1,
+            0,
+            -1,
+            1
+          ],
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 36.58,
+          "d_spacing_angstrom": 2.4567,
+          "intensity": 9.6,
+          "hkl": [
+            2,
+            -1,
+            -1,
+            0
+          ],
+          "multiplicity": 6
+        },
+        {
+          "two_theta": 39.5,
+          "d_spacing_angstrom": 2.2813,
+          "intensity": 37.1,
+          "hkl": [
+            1,
+            0,
+            -1,
+            2
+          ],
+          "multiplicity": 12
+        }
+      ],
+      "candidates": [],
+      "error": null,
+      "duration_ms": 1042.5
+    },
+    {
+      "name": "local_si",
+      "http_status": 200,
+      "args": {
+        "formula": "Si",
+        "phase": "diamond",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "job_id": "job_e8d8d5db2a5e48ada850",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "trace_id": null,
+      "result_keys": [
+        "canonical_formula",
+        "phase",
+        "structure_parameters",
+        "provenance",
+        "wavelength",
+        "range_2theta_degree",
+        "peaks",
+        "n_peaks",
+        "method"
+      ],
+      "n_peaks": 3,
+      "resolution": null,
+      "first_peaks": [
+        {
+          "two_theta": 28.47,
+          "d_spacing_angstrom": 3.1356,
+          "intensity": 100.0,
+          "hkl": [
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 8
+        },
+        {
+          "two_theta": 47.34,
+          "d_spacing_angstrom": 1.9201,
+          "intensity": 66.6,
+          "hkl": [
+            2,
+            2,
+            0
+          ],
+          "multiplicity": 12
+        },
+        {
+          "two_theta": 56.17,
+          "d_spacing_angstrom": 1.6375,
+          "intensity": 39.6,
+          "hkl": [
+            3,
+            1,
+            1
+          ],
+          "multiplicity": 24
+        }
+      ],
+      "candidates": [],
+      "error": null,
+      "duration_ms": 1045.4
+    },
+    {
+      "name": "ambiguous_sio2",
+      "http_status": 200,
+      "args": {
+        "formula": "SiO2",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "job_id": "job_6af230becd884218aba5",
+      "job_status": "succeeded",
+      "envelope_status": "needs_review",
+      "outcome_class": "low_confidence",
+      "trace_id": null,
+      "result_keys": [
+        "resolution",
+        "canonical_formula",
+        "candidate_phases",
+        "supported_formulas",
+        "message"
+      ],
+      "n_peaks": null,
+      "resolution": "phase_selection_required",
+      "first_peaks": [],
+      "candidates": [],
+      "error": null,
+      "duration_ms": 1047.5
+    },
+    {
+      "name": "mp_si",
+      "http_status": 200,
+      "args": {
+        "formula": "Si",
+        "material_id": "mp-149",
+        "max_two_theta": 60,
+        "source": "materials_project"
+      },
+      "job_id": "job_e16f23cb5c9049eba039",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "trace_id": null,
+      "result_keys": [
+        "canonical_formula",
+        "phase",
+        "structure_parameters",
+        "provenance",
+        "wavelength",
+        "range_2theta_degree",
+        "peaks",
+        "n_peaks",
+        "method"
+      ],
+      "n_peaks": 8,
+      "resolution": null,
+      "first_peaks": [
+        {
+          "two_theta": 28.4,
+          "d_spacing_angstrom": 3.1429,
+          "intensity": 33.3,
+          "hkl": [
+            0,
+            1,
+            0
+          ],
+          "multiplicity": 2
+        },
+        {
+          "two_theta": 28.4,
+          "d_spacing_angstrom": 3.1429,
+          "intensity": 100.0,
+          "hkl": [
+            1,
+            0,
+            0
+          ],
+          "multiplicity": 4
+        },
+        {
+          "two_theta": 47.23,
+          "d_spacing_angstrom": 1.9246,
+          "intensity": 44.5,
+          "hkl": [
+            1,
+            -1,
+            0
+          ],
+          "multiplicity": 4
+        },
+        {
+          "two_theta": 47.23,
+          "d_spacing_angstrom": 1.9246,
+          "intensity": 44.5,
+          "hkl": [
+            1,
+            0,
+            -1
+          ],
+          "multiplicity": 2
+        }
+      ],
+      "candidates": [],
+      "error": null,
+      "duration_ms": 2058.9
+    },
+    {
+      "name": "phase_match",
+      "http_status": 200,
+      "args": {
+        "observed_peaks": [
+          31.7,
+          45.45,
+          56.47,
+          66.24,
+          75.3
+        ],
+        "candidate_formula": "NaCl",
+        "peak_tolerance_deg": 0.35,
+        "top_k": 3
+      },
+      "job_id": "job_42c7239330c3452689dd",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "trace_id": null,
+      "result_keys": [
+        "schema_version",
+        "task",
+        "task_definition",
+        "status",
+        "identification_status",
+        "final_identification",
+        "output_semantics",
+        "observed_peaks",
+        "candidate_formula_filter",
+        "peak_tolerance_deg",
+        "wavelength",
+        "library_scope",
+        "candidates",
+        "top_candidate",
+        "top_score_margin",
+        "ambiguity_reason",
+        "evaluation_errors",
+        "refusals",
+        "limitations",
+        "confirmation_requirements",
+        "review_required"
+      ],
+      "n_peaks": null,
+      "resolution": null,
+      "first_peaks": [],
+      "candidates": [
+        {
+          "phase_id": "nacl-rock-salt",
+          "formula": "NaCl",
+          "phase": "rock-salt",
+          "space_group": "Fm-3m (225)",
+          "reference_peak_count": 8,
+          "provenance": {
+            "source": "local-reviewed",
+            "source_id": "mat-ai-local:NaCl:rock-salt",
+            "structure_type": "reference_crystal",
+            "conditions": "ambient pressure/temperature reference",
+            "cif_file": "cif/nacl_rock_salt.cif",
+            "sha256": "5474bf233a84cda3c1941b74ab0cebb597ad2adec59c3dcbc4e3f4cc2cc27335",
+            "cif_root": "structures",
+            "license": null,
+            "source_url": null
+          },
+          "score": 0.929597,
+          "observed_coverage": 1.0,
+          "strong_reference_coverage": 0.833333,
+          "matched_observed_count": 5,
+          "matched_strong_reference_count": 5,
+          "strong_reference_count": 6,
+          "mean_abs_position_error_deg": 0.045019,
+          "matched_pairs": [
+            {
+              "observed_two_theta_deg": 31.7,
+              "reference_two_theta_deg": 31.729347,
+              "abs_error_deg": 0.029347,
+              "reference_intensity": 100.0,
+              "hkl": [
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "observed_two_theta_deg": 45.45,
+              "reference_two_theta_deg": 45.485986,
+              "abs_error_deg": 0.035986,
+              "reference_intensity": 65.628,
+              "hkl": [
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "observed_two_theta_deg": 56.47,
+              "reference_two_theta_deg": 56.521396,
+              "abs_error_deg": 0.051396,
+              "reference_intensity": 21.224,
+              "hkl": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "observed_two_theta_deg": 66.24,
+              "reference_two_theta_deg": 66.286257,
+              "abs_error_deg": 0.046257,
+              "reference_intensity": 9.318,
+              "hkl": [
+                4,
+                0,
+                0
+              ]
+            },
+            {
+              "observed_two_theta_deg": 75.3,
+              "reference_two_theta_deg": 75.36211,
+              "abs_error_deg": 0.06211,
+              "reference_intensity": 24.748,
+              "hkl": [
+                4,
+                2,
+                0
+              ]
+            }
+          ],
+          "unmatched_strong_reference": [
+            {
+              "two_theta_deg": 84.073586,
+              "intensity": 18.233,
+              "hkl": [
+                4,
+                2,
+                2
+              ]
+            }
+          ],
+          "rank": 1,
+          "candidate_label": "候选物相（需人工确认）"
+        }
+      ],
+      "error": null,
+      "duration_ms": 1047.6
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "materials-agent/studio-full-demo-sha256-sums/v1",
+  "generated_at": "2026-12-30T23:38:16.082820+00:00",
+  "algorithm": "sha256",
+  "manifest": {
+    "path": "ARTIFACT_MANIFEST.json",
+    "bytes": 9385,
+    "sha256": "d6c4b62cd100f96a3e6f9ab5d9e1accc4565a9aa581c2a7db035fbb374b9797a"
+  },
+  "files": [
+    {
+      "path": "STUDIO_BROWSER_VERIFICATION_STATUS.json",
+      "bytes": 1393,
+      "sha256": "46e3f86d03cbf4746d28880261c44e31bc679fc380fbdf2fb1731b52149aaf63"
+    },
+    {
+      "path": "STUDIO_DEMO_BOUNDARY_PROBES.json",
+      "bytes": 3491,
+      "sha256": "d35cab4d905336635deda0aac3d250f048fbb0a1f5f1400ff7662aa1dd8eba15"
+    },
+    {
+      "path": "STUDIO_DEMO_DEFECTS.json",
+      "bytes": 19876,
+      "sha256": "076b2d5d99af92cf22599fce4d96916a54bc6706eabf4b41be45c6928b4f9d9f"
+    },
+    {
+      "path": "STUDIO_DEMO_FULL_AUDIT.md",
+      "bytes": 40307,
+      "sha256": "676bafde80f5526bd656ab721cf19def6436b1894c83fa15793ee6252d6d005d"
+    },
+    {
+      "path": "STUDIO_DEMO_RESULTS.json",
+      "bytes": 90090,
+      "sha256": "ff8a5dcbbbe058456c895de2b3f0ed68f25cdf2adb4fb11582369f5179bd69d2"
+    },
+    {
+      "path": "STUDIO_DEMO_RUNBOOK.md",
+      "bytes": 26073,
+      "sha256": "0b0de788748d44c16488b122f8f781e10b1cf9784e04a3f23bf5fb40f01c0c15"
+    },
+    {
+      "path": "STUDIO_DEMO_SAMPLE_PACK_RESULTS.json",
+      "bytes": 16962,
+      "sha256": "f47da57e2873e571a777d8033ebd98f09910ff29820b0fae63b58fb84ae7e735"
+    },
+    {
+      "path": "STUDIO_DEMO_TEST_MATRIX.json",
+      "bytes": 6783,
+      "sha256": "7a80afa495ef87137890a249ac64611101f0baeecd1fb236e8ef14e6b2d33faa"
+    },
+    {
+      "path": "STUDIO_LATENCY_AND_CONCURRENCY.json",
+      "bytes": 5151,
+      "sha256": "ba2a5bcbb7fbfac89bcb09d6876e6241435758feedafef5ebbad66ed52afef3c"
+    },
+    {
+      "path": "STUDIO_TOOL_LAB_RESULTS.json",
+      "bytes": 31486,
+      "sha256": "780e2715d4617661bf111cc11a4950b627d4ef5279d7d34178de89c1eaa3a591"
+    },
+    {
+      "path": "STUDIO_TOOL_REGISTRY_AUDIT.json",
+      "bytes": 10154,
+      "sha256": "54fbf01ef993165b696a6092305c4bac008e32c3e5527936c33a9ecb497a95ac"
+    },
+    {
+      "path": "STUDIO_UI_STATIC_AUDIT.json",
+      "bytes": 8786,
+      "sha256": "59e2b6a63082d9782c434cdff47b78fae5a8c674f7093afb0b185251b178ec06"
+    },
+    {
+      "path": "STUDIO_WORKBENCH_TRACE_ARTIFACT_REVIEW_AUDIT.json",
+      "bytes": 7319,
+      "sha256": "a3958a59ff00701b1f3c737be455312ac75c579e527dcfed39dd141f562aa027"
+    },
+    {
+      "path": "TEST_EVIDENCE.json",
+      "bytes": 4448,
+      "sha256": "fbb785a94224393d843f89128494e469ae6f270033e7c064581565d99622677a"
+    },
+    {
+      "path": "build_studio_demo_audit.py",
+      "bytes": 82284,
+      "sha256": "03a8a878613e3e29a9193b45e0c5582851abaafc3c6ec95f42d774fbd06a1844"
+    },
+    {
+      "path": "raw/studio_28_results.json",
+      "bytes": 314071,
+      "sha256": "6809ab3b8c2d8196b3389d9798606e14008507d4dd3a422b032087be0c5d4b5a"
+    },
+    {
+      "path": "raw/studio_artifact_hash_checks.json",
+      "bytes": 1237,
+      "sha256": "6e52d6e87bc462b10d48ea5eddca152cb654a732d76f7432ca6c6cf4df6349f7"
+    },
+    {
+      "path": "raw/studio_attachment_results.json",
+      "bytes": 21966,
+      "sha256": "de570c5cd7852c7eb2ae38b7fc59d0fb884b1297f5c77775b7f7506b548de722"
+    },
+    {
+      "path": "raw/studio_batch_results.json",
+      "bytes": 10093,
+      "sha256": "4c0ec30446f8642a2e7f0a4afa5341621085469b4dd176847e76bd443ef9de15"
+    },
+    {
+      "path": "raw/studio_chat_sequential.json",
+      "bytes": 206662,
+      "sha256": "95b7ec018e39ea6b6a94102500f5bfc45f9224f9b02cf89bac73fdc75485a617"
+    },
+    {
+      "path": "raw/studio_curve_results.json",
+      "bytes": 51506,
+      "sha256": "dbc88f6e8a8a1ed1b1695a87407c70b1634f369012ba06c990296e7a6264cd25"
+    },
+    {
+      "path": "raw/studio_demo_sample_pack_results.json",
+      "bytes": 30838,
+      "sha256": "4b6277b14166070db0c4984318ee2f1ee5e14ef888dfcd5b16ebe3d2fba4b452"
+    },
+    {
+      "path": "raw/studio_latency_metrics.json",
+      "bytes": 1356,
+      "sha256": "e6022d344e209688f60d6b4cd6279e503f4e2add0547621483dd8c057b71a55e"
+    },
+    {
+      "path": "raw/studio_lit_results.json",
+      "bytes": 12002,
+      "sha256": "f008fe162d170a8a019b5005bd8f48cf45b1dcd844eb8a81f2a044e088f4850a"
+    },
+    {
+      "path": "raw/studio_mp_results.json",
+      "bytes": 4309,
+      "sha256": "41bedee06f0338d30ca6c91eb6053e4882c1e487cc373ae2bd417dc8f9b40658"
+    },
+    {
+      "path": "raw/studio_operations.json",
+      "bytes": 6414,
+      "sha256": "380126a49e180ff368cc6546bffa039d4bf0ce71845c6d445faf0464466627d0"
+    },
+    {
+      "path": "raw/studio_prompt_cards_enriched.json",
+      "bytes": 385202,
+      "sha256": "f5980d84b6f81a421a82152cc4dd44fa5809f376a863454f52ba15c44082fc4b"
+    },
+    {
+      "path": "raw/studio_ready.json",
+      "bytes": 140,
+      "sha256": "217b782d5b05782827eadc8cd84e4d01fb054c9732997f015c03688fcb7400aa"
+    },
+    {
+      "path": "raw/studio_sse.txt",
+      "bytes": 41267,
+      "sha256": "47e344bcc66deafe260df8325c3fda82f1c697fdb15f4fd87e695986cd7a8a90"
+    },
+    {
+      "path": "raw/studio_tool_concurrency.json",
+      "bytes": 2710,
+      "sha256": "1caa4542799d250a5597323ddf5964de31df68d77840301809a7a3aed5038da8"
+    },
+    {
+      "path": "raw/studio_tool_lab_results.json",
+      "bytes": 31485,
+      "sha256": "490fb0126d9151d84cdd6be365c79421460e716cb2775734c5acebe4d0e4fcd8"
+    },
+    {
+      "path": "raw/studio_tool_registry_audit.json",
+      "bytes": 10153,
+      "sha256": "794c774f2c656a20cac3deab7b6786bbbc78d5d4a6db3e2379115869637bf6f4"
+    },
+    {
+      "path": "raw/studio_ui_static_audit.json",
+      "bytes": 8785,
+      "sha256": "25dffb20b7f131e5034f350204e7811f5a4bea097b0273daa747a0fdc7176cdf"
+    },
+    {
+      "path": "raw/studio_version.json",
+      "bytes": 931,
+      "sha256": "700a4625de5255f00e6c526e2a479719828096dfd2ed5b11185807ba8acd02f7"
+    },
+    {
+      "path": "raw/studio_xrd_results.json",
+      "bytes": 13956,
+      "sha256": "26afc531d834f658782bffe3632a2f518b86cddefc41ba530fb1a82760391979"
+    },
+    {
+      "path": "run_demo_sample_pack_probes.py",
+      "bytes": 7114,
+      "sha256": "dc007eade5743a84d88f9eb9f657f6c4002fa87f2df3b60705d126465a098b34"
+    }
+  ]
+}

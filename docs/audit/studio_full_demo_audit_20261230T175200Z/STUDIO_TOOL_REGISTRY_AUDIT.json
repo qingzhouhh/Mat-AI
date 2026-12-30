@@ -1,0 +1,435 @@
+{
+  "schema_version": "mat-ai/tool-registry-contract-audit/v1",
+  "generated_at": "2026-12-30T17:42:12.074593+00:00",
+  "registry_version": 1,
+  "server_count": 7,
+  "tool_count": 44,
+  "by_server": {
+    "materials-literature": 2,
+    "materials-property": 6,
+    "materials-structure": 3,
+    "materials-calc": 13,
+    "materials-document": 10,
+    "matcurvs": 6,
+    "materials-eln": 4
+  },
+  "by_category": {
+    "retrieval": 2,
+    "property": 6,
+    "structure": 3,
+    "validation": 4,
+    "calculation": 1,
+    "simulation": 3,
+    "analysis": 1,
+    "image": 3,
+    "qa": 1,
+    "document": 6,
+    "chart": 3,
+    "workflow": 3,
+    "vision": 4,
+    "eln": 4
+  },
+  "unique_tool_names": 44,
+  "server_labels_present_in_studio": true,
+  "category_labels_present_in_studio": true,
+  "issues": [],
+  "tools": [
+    {
+      "server": "materials-literature",
+      "name": "search_literature",
+      "read_only": true,
+      "category": "retrieval",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "materials-literature",
+      "name": "search_online_literature",
+      "read_only": true,
+      "category": "retrieval",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "materials-property",
+      "name": "predict_property",
+      "read_only": true,
+      "category": "property",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 6
+    },
+    {
+      "server": "materials-property",
+      "name": "discover_materials",
+      "read_only": true,
+      "category": "property",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 19
+    },
+    {
+      "server": "materials-property",
+      "name": "compare_materials",
+      "read_only": true,
+      "category": "property",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 2
+    },
+    {
+      "server": "materials-property",
+      "name": "query_materials_data",
+      "read_only": true,
+      "category": "property",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 7
+    },
+    {
+      "server": "materials-property",
+      "name": "query_jarvis_material",
+      "read_only": true,
+      "category": "property",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 4
+    },
+    {
+      "server": "materials-property",
+      "name": "query_starrydata2_curves",
+      "read_only": true,
+      "category": "property",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 6
+    },
+    {
+      "server": "materials-structure",
+      "name": "parse_composition",
+      "read_only": true,
+      "category": "structure",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 1
+    },
+    {
+      "server": "materials-structure",
+      "name": "resolve_material",
+      "read_only": true,
+      "category": "structure",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 2
+    },
+    {
+      "server": "materials-structure",
+      "name": "check_composition_feasibility",
+      "read_only": true,
+      "category": "validation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-calc",
+      "name": "analyze_structure",
+      "read_only": true,
+      "category": "calculation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 1
+    },
+    {
+      "server": "materials-calc",
+      "name": "validate_units",
+      "read_only": true,
+      "category": "validation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 4
+    },
+    {
+      "server": "materials-calc",
+      "name": "validate_charge",
+      "read_only": true,
+      "category": "validation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 4
+    },
+    {
+      "server": "materials-calc",
+      "name": "validate_recipe_record",
+      "read_only": true,
+      "category": "validation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 1
+    },
+    {
+      "server": "materials-calc",
+      "name": "build_crystal",
+      "read_only": true,
+      "category": "structure",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-calc",
+      "name": "predict_xrd_peaks",
+      "read_only": true,
+      "category": "simulation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 6
+    },
+    {
+      "server": "materials-calc",
+      "name": "match_xrd_phases",
+      "read_only": true,
+      "category": "analysis",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 6
+    },
+    {
+      "server": "materials-calc",
+      "name": "analyze_image",
+      "read_only": true,
+      "category": "image",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 7
+    },
+    {
+      "server": "materials-calc",
+      "name": "detect_image_type",
+      "read_only": true,
+      "category": "image",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 2
+    },
+    {
+      "server": "materials-calc",
+      "name": "analyze_xrd_image",
+      "read_only": true,
+      "category": "image",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-calc",
+      "name": "dft_interface",
+      "read_only": true,
+      "category": "simulation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-calc",
+      "name": "md_interface",
+      "read_only": true,
+      "category": "simulation",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-calc",
+      "name": "analyze_curve_file",
+      "read_only": true,
+      "category": "qa",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 32
+    },
+    {
+      "server": "materials-document",
+      "name": "extract_pdf_document",
+      "read_only": true,
+      "category": "document",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "materials-document",
+      "name": "extract_pdf_recipe",
+      "read_only": true,
+      "category": "document",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 6
+    },
+    {
+      "server": "materials-document",
+      "name": "extract_pdf_document_mineru",
+      "read_only": true,
+      "category": "document",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "materials-document",
+      "name": "extract_pdf_document_docling",
+      "read_only": true,
+      "category": "document",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-document",
+      "name": "search_pdf_document",
+      "read_only": true,
+      "category": "document",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "materials-document",
+      "name": "find_pdf_figures",
+      "read_only": true,
+      "category": "document",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "materials-document",
+      "name": "extract_pdf_figure_curves",
+      "read_only": true,
+      "category": "chart",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 13
+    },
+    {
+      "server": "materials-document",
+      "name": "process_pdf_chart_workflow",
+      "read_only": false,
+      "category": "workflow",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 18
+    },
+    {
+      "server": "materials-document",
+      "name": "process_pdf_document_figures",
+      "read_only": false,
+      "category": "workflow",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 14
+    },
+    {
+      "server": "materials-document",
+      "name": "process_paper",
+      "read_only": false,
+      "category": "workflow",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 13
+    },
+    {
+      "server": "matcurvs",
+      "name": "extract_curves",
+      "read_only": false,
+      "category": "chart",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 7
+    },
+    {
+      "server": "matcurvs",
+      "name": "extract_curves_precision",
+      "read_only": false,
+      "category": "chart",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "matcurvs",
+      "name": "count_chart_curves",
+      "read_only": true,
+      "category": "vision",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 4
+    },
+    {
+      "server": "matcurvs",
+      "name": "count_chart_curves_consensus",
+      "read_only": true,
+      "category": "vision",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 5
+    },
+    {
+      "server": "matcurvs",
+      "name": "count_chart_curves_cv",
+      "read_only": true,
+      "category": "vision",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 3
+    },
+    {
+      "server": "matcurvs",
+      "name": "classify_chart_panel",
+      "read_only": true,
+      "category": "vision",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 4
+    },
+    {
+      "server": "materials-eln",
+      "name": "record_experiment",
+      "read_only": false,
+      "category": "eln",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 1
+    },
+    {
+      "server": "materials-eln",
+      "name": "get_experiment",
+      "read_only": true,
+      "category": "eln",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 1
+    },
+    {
+      "server": "materials-eln",
+      "name": "search_experiments",
+      "read_only": true,
+      "category": "eln",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 2
+    },
+    {
+      "server": "materials-eln",
+      "name": "record_approval",
+      "read_only": false,
+      "category": "eln",
+      "has_zh": true,
+      "has_example": true,
+      "field_count": 6
+    }
+  ],
+  "passed": true
+}

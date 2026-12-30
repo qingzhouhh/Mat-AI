@@ -1,0 +1,1397 @@
+{
+  "user_id": "studio-curve-audit-1cc6af4b",
+  "uploads": {
+    "peak": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+    "raman": "upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+    "eis": "upload_fc6aa5cbba364127a3dbcec2d2e0f333.csv",
+    "stack": "upload_3a4ccfe19c5c4e66b5a1455e624d5d4f.csv"
+  },
+  "results": [
+    {
+      "name": "summary",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "task": "summary",
+        "series_index": 0
+      },
+      "job_id": "job_3264afcaa80e4e63a765",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 49,
+        "x_min": 18.0,
+        "x_max": 42.0,
+        "y_min": 0.05,
+        "y_max": 1.0,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "start": [
+          18.0,
+          0.05
+        ],
+        "end": [
+          42.0,
+          0.05
+        ],
+        "signed_area_trapezoid": 3.120077,
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "insufficient_input",
+            "label": "输入不足",
+            "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 0,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "insufficient_input",
+          "label": "输入不足",
+          "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 0,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1044.1
+    },
+    {
+      "name": "peaks",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "task": "peaks",
+        "series_index": 0,
+        "max_peaks": 5
+      },
+      "job_id": "job_1500fb16cfad4269ae6e",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 49,
+        "x_min": 18.0,
+        "x_max": 42.0,
+        "y_min": 0.05,
+        "y_max": 1.0,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "signal_orientation": "real_y",
+        "peaks": [
+          {
+            "x": 26.5,
+            "intensity": 1.0,
+            "prominence": 0.95
+          },
+          {
+            "x": 35.0,
+            "intensity": 0.33,
+            "prominence": 0.28
+          }
+        ],
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [
+            {
+              "name": "peak_position",
+              "value": 26.5,
+              "unit": "unknown",
+              "formula": null,
+              "method": "local_maximum_with_prominence",
+              "confidence": 0.82,
+              "details": {
+                "index": 1,
+                "prominence": 0.95
+              }
+            },
+            {
+              "name": "peak_position",
+              "value": 35.0,
+              "unit": "unknown",
+              "formula": null,
+              "method": "local_maximum_with_prominence",
+              "confidence": 0.82,
+              "details": {
+                "index": 2,
+                "prominence": 0.28
+              }
+            }
+          ],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "usable_with_limits",
+            "label": "可辅助分析（需遵守边界）",
+            "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [
+              "曲线坐标、候选峰位和相对趋势"
+            ],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 2,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "usable_with_limits",
+          "label": "可辅助分析（需遵守边界）",
+          "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [
+            "曲线坐标、候选峰位和相对趋势"
+          ],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 2,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1047.4
+    },
+    {
+      "name": "y_at_x",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "task": "y_at_x",
+        "series_index": 0,
+        "x_query": 26.5
+      },
+      "job_id": "job_1654e86d83654fbd99e1",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 49,
+        "x_min": 18.0,
+        "x_max": 42.0,
+        "y_min": 0.05,
+        "y_max": 1.0,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "x_query": 26.5,
+        "y_at_x": 1.0,
+        "method": "linear_interpolation",
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "x_query": 26.5,
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "insufficient_input",
+            "label": "输入不足",
+            "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 0,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "insufficient_input",
+          "label": "输入不足",
+          "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 0,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1050.3
+    },
+    {
+      "name": "argmax_in_range",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "task": "argmax_in_range",
+        "series_index": 0,
+        "range_a": 20,
+        "range_b": 30
+      },
+      "job_id": "job_d0c1ea3127664e88bf67",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 49,
+        "x_min": 18.0,
+        "x_max": 42.0,
+        "y_min": 0.05,
+        "y_max": 1.0,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "range": [
+          20.0,
+          30.0
+        ],
+        "argmax_x": 26.5,
+        "maximum_y": 1.0,
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "range_a": 20.0,
+            "range_b": 30.0,
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "insufficient_input",
+            "label": "输入不足",
+            "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 0,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "insufficient_input",
+          "label": "输入不足",
+          "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 0,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1047.6
+    },
+    {
+      "name": "fwhm_main_peak",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "task": "fwhm_main_peak",
+        "series_index": 0
+      },
+      "job_id": "job_92463ba470dc4ecd8101",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 49,
+        "x_min": 18.0,
+        "x_max": 42.0,
+        "y_min": 0.05,
+        "y_max": 1.0,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "peak_x": 26.5,
+        "fwhm": 1.41291,
+        "peak_fit": {
+          "model": "pseudo_voigt",
+          "center": 26.5,
+          "amplitude": 0.95005,
+          "fwhm": 1.41291,
+          "area": 1.404194,
+          "eta_lorentzian": 0.000244,
+          "baseline": 0.04996,
+          "r2": 1.0,
+          "points_used": 7,
+          "fit_range": [
+            25.0,
+            28.0
+          ]
+        },
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [
+            {
+              "name": "fwhm",
+              "value": 1.41291,
+              "unit": "unknown",
+              "formula": null,
+              "method": "pseudo_voigt_fit",
+              "confidence": 1.0
+            },
+            {
+              "name": "main_peak_position",
+              "value": 26.5,
+              "unit": "unknown",
+              "formula": null,
+              "method": "maximum_fitted_or_observed",
+              "confidence": 0.82
+            }
+          ],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "usable_with_limits",
+            "label": "可辅助分析（需遵守边界）",
+            "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [
+              "曲线坐标、候选峰位和相对趋势"
+            ],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 2,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "usable_with_limits",
+          "label": "可辅助分析（需遵守边界）",
+          "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [
+            "曲线坐标、候选峰位和相对趋势"
+          ],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 2,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1051.2
+    },
+    {
+      "name": "raman_id_ig_ratio",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+        "task": "raman_id_ig_ratio",
+        "series_index": 0,
+        "d_range": [
+          1250,
+          1450
+        ],
+        "g_range": [
+          1500,
+          1680
+        ],
+        "ratio_mode": "height",
+        "baseline_method": "none"
+      },
+      "job_id": "job_99cb1b402f2b44bfa4c1",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 61,
+        "x_min": 1000.0,
+        "x_max": 1750.0,
+        "y_min": 0.05,
+        "y_max": 1.233449,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+        "d_range": [
+          1250.0,
+          1450.0
+        ],
+        "g_range": [
+          1500.0,
+          1680.0
+        ],
+        "ratio_mode": "height",
+        "baseline_method": "none",
+        "d_peak": 0.85,
+        "g_peak": 1.233449,
+        "d_area": 79.8579875,
+        "g_area": 98.52424375,
+        "id_ig_ratio": 0.68912456,
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "Raman",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full",
+            "d_range": [
+              1250.0,
+              1450.0
+            ],
+            "g_range": [
+              1500.0,
+              1680.0
+            ]
+          },
+          "assumptions": [
+            "D/G 指标仅适用于碳材料 Raman 窗口（约 1200–1700 cm^-1）；其他材料不应解释为石墨化程度"
+          ],
+          "units": {
+            "x": "cm^-1",
+            "y": "a.u."
+          },
+          "metrics": [
+            {
+              "name": "I_D/I_G",
+              "value": 0.68912456,
+              "unit": "dimensionless",
+              "formula": "D_peak_height / G_peak_height",
+              "method": "raman_height_ratio",
+              "confidence": 0.82,
+              "details": {
+                "ratio_mode": "height",
+                "baseline_method": "none",
+                "d_range": [
+                  1250.0,
+                  1450.0
+                ],
+                "g_range": [
+                  1500.0,
+                  1680.0
+                ]
+              }
+            }
+          ],
+          "warnings": [
+            "I_D/I_G 必须同时报告峰高比或峰面积比，二者不可混用",
+            "未扣除 Raman 基线；噪声或荧光背景会直接污染 I_D/I_G"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "usable_with_limits",
+            "label": "可辅助分析（需遵守边界）",
+            "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "Raman",
+            "can_use_for": [
+              "候选峰位与相对 D/G 比值"
+            ],
+            "do_not_use_for": [
+              "未经样品和文献核验的唯一振动模式归属",
+              "跨曲线绝对强度比较"
+            ],
+            "next_actions": [
+              "振动模式归属需结合已知样品与文献，不由单张图唯一确定",
+              "I_D/I_G 必须同时报告峰高比或峰面积比，二者不可混用",
+              "未扣除 Raman 基线；噪声或荧光背景会直接污染 I_D/I_G"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "Raman",
+              "status": "ok",
+              "metric_count": 1,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "usable_with_limits",
+          "label": "可辅助分析（需遵守边界）",
+          "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "Raman",
+          "can_use_for": [
+            "候选峰位与相对 D/G 比值"
+          ],
+          "do_not_use_for": [
+            "未经样品和文献核验的唯一振动模式归属",
+            "跨曲线绝对强度比较"
+          ],
+          "next_actions": [
+            "振动模式归属需结合已知样品与文献，不由单张图唯一确定",
+            "I_D/I_G 必须同时报告峰高比或峰面积比，二者不可混用",
+            "未扣除 Raman 基线；噪声或荧光背景会直接污染 I_D/I_G"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "Raman",
+            "status": "ok",
+            "metric_count": 1,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1051.5
+    },
+    {
+      "name": "eis_high_freq_intercept",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_fc6aa5cbba364127a3dbcec2d2e0f333.csv",
+        "task": "eis_high_freq_intercept",
+        "series_index": 0
+      },
+      "job_id": "job_7793026cb8a44f848af1",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 5,
+        "x_min": 1.2,
+        "x_max": 2.1,
+        "y_min": -0.7,
+        "y_max": 0.1,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_fc6aa5cbba364127a3dbcec2d2e0f333.csv",
+        "high_frequency_intercept": 1.2,
+        "leftmost_y": 0.1,
+        "definition": "minimum_real_impedance_x",
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "EIS",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "ohm",
+            "y": "ohm"
+          },
+          "metrics": [
+            {
+              "name": "Rs",
+              "value": 1.2,
+              "unit": "ohm",
+              "formula": null,
+              "method": "minimum_real_impedance_x",
+              "confidence": 0.68
+            }
+          ],
+          "warnings": [
+            "没有频率轴时只能给出 Nyquist 图几何近似 Rs，不能验证高频极限或等效电路"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_fc6aa5cbba364127a3dbcec2d2e0f333.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "usable_with_limits",
+            "label": "可辅助分析（需遵守边界）",
+            "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "EIS",
+            "can_use_for": [
+              "Nyquist 曲线几何形态、起止位置与高频起点估计"
+            ],
+            "do_not_use_for": [
+              "没有频率轴和等效电路时报告正式 Rs/Rct 拟合值"
+            ],
+            "next_actions": [
+              "定量 Rs/Rct 需要频率轴与显式等效电路拟合",
+              "没有频率轴时只能给出 Nyquist 图几何近似 Rs，不能验证高频极限或等效电路"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "EIS",
+              "status": "ok",
+              "metric_count": 1,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "usable_with_limits",
+          "label": "可辅助分析（需遵守边界）",
+          "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "EIS",
+          "can_use_for": [
+            "Nyquist 曲线几何形态、起止位置与高频起点估计"
+          ],
+          "do_not_use_for": [
+            "没有频率轴和等效电路时报告正式 Rs/Rct 拟合值"
+          ],
+          "next_actions": [
+            "定量 Rs/Rct 需要频率轴与显式等效电路拟合",
+            "没有频率轴时只能给出 Nyquist 图几何近似 Rs，不能验证高频极限或等效电路"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "EIS",
+            "status": "ok",
+            "metric_count": 1,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1049.1
+    },
+    {
+      "name": "stacked",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_3a4ccfe19c5c4e66b5a1455e624d5d4f.csv",
+        "task": "stacked_intensity_offset",
+        "series_index": 0,
+        "curve_label": "A",
+        "secondary_curve_label": "B"
+      },
+      "job_id": "job_e01f44301012443f921b",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "A",
+        "coordinate_space": "real",
+        "n_points": 101,
+        "x_min": 0.0,
+        "x_max": 10.0,
+        "y_min": -0.999923,
+        "y_max": 0.999574,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_3a4ccfe19c5c4e66b5a1455e624d5d4f.csv",
+        "lower_curve_label": "A",
+        "upper_curve_label": "B",
+        "baseline_lower": -0.373877,
+        "baseline_upper": 4.626123,
+        "offset_upper_minus_lower": 5.0,
+        "baseline_method": "median_of_lowest_25_percent",
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [
+            {
+              "name": "stacked_intensity_offset",
+              "value": 5.0,
+              "unit": "a.u.",
+              "formula": null,
+              "method": "median_of_lowest_25_percent",
+              "confidence": 0.82
+            }
+          ],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_3a4ccfe19c5c4e66b5a1455e624d5d4f.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "usable_with_limits",
+            "label": "可辅助分析（需遵守边界）",
+            "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [
+              "曲线坐标、候选峰位和相对趋势"
+            ],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 1,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "usable_with_limits",
+          "label": "可辅助分析（需遵守边界）",
+          "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [
+            "曲线坐标、候选峰位和相对趋势"
+          ],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 1,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1049.0
+    },
+    {
+      "name": "peak_ratio",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+        "task": "peak_ratio",
+        "series_index": 0,
+        "x_ranges": [
+          [
+            1250,
+            1450
+          ],
+          [
+            1500,
+            1680
+          ]
+        ]
+      },
+      "job_id": "job_dc58660c8c9f4e67b4a1",
+      "job_status": "succeeded",
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "data": {
+        "series_label": "series_1",
+        "coordinate_space": "real",
+        "n_points": 61,
+        "x_min": 1000.0,
+        "x_max": 1750.0,
+        "y_min": 0.05,
+        "y_max": 1.233449,
+        "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+        "x_ranges": [
+          [
+            1250.0,
+            1450.0
+          ],
+          [
+            1500.0,
+            1680.0
+          ]
+        ],
+        "peak_values": [
+          0.85,
+          1.233449
+        ],
+        "ratio_first_to_second": 0.689125,
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "ok",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [
+            {
+              "name": "peak_ratio",
+              "value": 0.689125,
+              "unit": "dimensionless",
+              "formula": "peak_1_intensity / peak_2_intensity",
+              "method": "peak_height_ratio",
+              "confidence": 0.82
+            }
+          ],
+          "warnings": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_315a0c2b676c4c53b4b112d1827c31b6.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": false,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "usable_with_limits",
+            "label": "可辅助分析（需遵守边界）",
+            "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [
+              "曲线坐标、候选峰位和相对趋势"
+            ],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "ok",
+              "metric_count": 1,
+              "review_required": false,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "usable_with_limits",
+          "label": "可辅助分析（需遵守边界）",
+          "summary": "关键坐标与结构检查已通过，可在所列边界内用于候选科研分析；不能据此替代原始数据、标准样品或最终定量结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [
+            "曲线坐标、候选峰位和相对趋势"
+          ],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "ok",
+            "metric_count": 1,
+            "review_required": false,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "ok",
+        "review_required": false
+      },
+      "error": null,
+      "duration_ms": 1045.8
+    },
+    {
+      "name": "missing_x_query",
+      "http_status": 200,
+      "args": {
+        "curve_file": "upload_a9c9e672710a404db98bc7ef273dc409.csv",
+        "task": "y_at_x",
+        "series_index": 0
+      },
+      "job_id": "job_870125468bbc4995850a",
+      "job_status": "succeeded",
+      "envelope_status": "needs_review",
+      "outcome_class": "low_confidence",
+      "review_required": true,
+      "trace_id": null,
+      "data": {
+        "error": "y_at_x requires x_query",
+        "coordinate_space": "real",
+        "analysis_contract": {
+          "schema_version": "materials-analysis/v1",
+          "analysis_type": "General",
+          "status": "insufficient_input",
+          "inputs": {
+            "ratio_mode": "height",
+            "baseline_method": "none",
+            "branch": "full"
+          },
+          "assumptions": [],
+          "units": {
+            "x": "unknown",
+            "y": "a.u."
+          },
+          "metrics": [],
+          "warnings": [
+            "y_at_x requires x_query",
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "provenance": {
+            "source": "local_engine:numpy/scipy",
+            "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/uploads/studio-curve-audit-1cc6af4b/upload_a9c9e672710a404db98bc7ef273dc409.csv",
+            "coordinate_space": "real",
+            "x_calibrated": true,
+            "y_calibrated": true,
+            "calibration_confidence": null
+          },
+          "review_required": true,
+          "research_readiness": {
+            "schema_version": "materials-research-readiness/v1",
+            "level": "insufficient_input",
+            "label": "输入不足",
+            "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+            "confidence_model": "rule_based_triage_not_calibrated_probability",
+            "family": "General",
+            "can_use_for": [],
+            "do_not_use_for": [
+              "未经图型和原始数据核验的绝对物理量或机理结论"
+            ],
+            "next_actions": [
+              "y_at_x requires x_query",
+              "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+            ],
+            "issues": [
+              {
+                "code": "insufficient_input",
+                "label": "缺少必要计算输入"
+              }
+            ],
+            "evidence": {
+              "coordinate_space": "real",
+              "x_axis_calibrated": true,
+              "y_axis_calibrated": true,
+              "calibration_confidence": null,
+              "x_calibration_confidence": null,
+              "analysis_type": "General",
+              "status": "insufficient_input",
+              "metric_count": 0,
+              "review_required": true,
+              "contract_schema": "materials-analysis/v1"
+            }
+          }
+        },
+        "research_readiness": {
+          "schema_version": "materials-research-readiness/v1",
+          "level": "insufficient_input",
+          "label": "输入不足",
+          "summary": "缺少必要曲线或计算条件，当前结果不能支撑有效科研结论。",
+          "confidence_model": "rule_based_triage_not_calibrated_probability",
+          "family": "General",
+          "can_use_for": [],
+          "do_not_use_for": [
+            "未经图型和原始数据核验的绝对物理量或机理结论"
+          ],
+          "next_actions": [
+            "y_at_x requires x_query",
+            "分析类型未确定；仅返回通用曲线指标，不自动套用专业材料公式"
+          ],
+          "issues": [
+            {
+              "code": "insufficient_input",
+              "label": "缺少必要计算输入"
+            }
+          ],
+          "evidence": {
+            "coordinate_space": "real",
+            "x_axis_calibrated": true,
+            "y_axis_calibrated": true,
+            "calibration_confidence": null,
+            "x_calibration_confidence": null,
+            "analysis_type": "General",
+            "status": "insufficient_input",
+            "metric_count": 0,
+            "review_required": true,
+            "contract_schema": "materials-analysis/v1"
+          }
+        },
+        "status": "insufficient_input",
+        "review_required": true
+      },
+      "error": null,
+      "duration_ms": 2055.8
+    }
+  ]
+}

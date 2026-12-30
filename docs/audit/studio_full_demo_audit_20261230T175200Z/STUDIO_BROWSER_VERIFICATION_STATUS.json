@@ -1,0 +1,34 @@
+{
+  "schema_version": "materials-agent/studio-browser-verification-status/v1",
+  "generated_at": "2026-12-30T23:38:16.000642+00:00",
+  "status": "not_browser_verified",
+  "verified": {
+    "http_delivery": true,
+    "html_dom_static": true,
+    "javascript_syntax": true,
+    "existing_node_harness": true
+  },
+  "not_verified": [
+    "真实 Chromium/Firefox 截图",
+    "文本输入框自动扩展的实际视觉高度",
+    "滚轮/溢出/遮挡",
+    "1440×900 与 1280×720 响应式布局",
+    "点击示例卡后卡片保留与克隆到 composer 的真实交互",
+    "composer 与可视化区域比例"
+  ],
+  "environment_findings": [
+    "No Chromium/Chrome/Firefox executable",
+    "No Playwright",
+    "No Selenium",
+    "No jsdom"
+  ],
+  "required_manual_browser_checks": [
+    "1440×900：/studio 首屏不横向溢出，rail 与主内容不重叠",
+    "1280×720：对话 welcome 区与输入区均可见，滚动条只在预期容器内",
+    "输入框默认显示两行，长文本逐行增长，上限 176px 后内部滚动",
+    "点击快捷键/示例卡只填充输入框且卡片仍保留，可连续再次点击",
+    "发送对话后快捷目录克隆到 composer 区域，底部快捷指令不消失",
+    "9 个 rail 入口和 MP 的两个子标签均可切换且结果区可滚动",
+    "工作台 Job/Event/Trace/Artifact/Review 在窄屏下不重叠"
+  ]
+}

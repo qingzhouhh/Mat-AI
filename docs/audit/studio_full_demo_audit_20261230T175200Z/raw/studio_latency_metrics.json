@@ -1,0 +1,73 @@
+{
+  "quick_cards_prompt_only": {
+    "n": 29,
+    "min_ms": 4.4,
+    "p50_ms": 2051.6,
+    "p95_ms": 27547.9,
+    "max_ms": 29559.8
+  },
+  "uploaded_tasks": {
+    "n": 8,
+    "min_ms": 2044.3,
+    "p50_ms": 9107.6,
+    "p95_ms": 10173.8,
+    "max_ms": 12120.6
+  },
+  "tool_lab_live": {
+    "n": 28,
+    "min_ms": 541.2,
+    "p50_ms": 546.7,
+    "p95_ms": 1568.2,
+    "max_ms": 11811.7
+  },
+  "validation_tool_cases_001_019": {
+    "n": 19,
+    "min_ms": 413.7,
+    "p50_ms": 776.2,
+    "p95_ms": 1134.7,
+    "max_ms": 1137.6
+  },
+  "validation_chat_serial_020_028": {
+    "n": 9,
+    "min_ms": 3.8,
+    "p50_ms": 1045.6,
+    "p95_ms": 22590.2,
+    "max_ms": 27550.3
+  },
+  "mp_probes": {
+    "n": 6,
+    "min_ms": 1046.3,
+    "p50_ms": 2055.4,
+    "p95_ms": 2058.9,
+    "max_ms": 3083.0
+  },
+  "lit_probes": {
+    "n": 4,
+    "min_ms": 1039.6,
+    "p50_ms": 1047.1,
+    "p95_ms": 1047.7,
+    "max_ms": 1050.2
+  },
+  "xrd_probes": {
+    "n": 5,
+    "min_ms": 1042.5,
+    "p50_ms": 1047.5,
+    "p95_ms": 1047.6,
+    "max_ms": 2058.9
+  },
+  "curve_probes": {
+    "n": 10,
+    "min_ms": 1044.1,
+    "p50_ms": 1049.0,
+    "p95_ms": 1051.5,
+    "max_ms": 2055.8
+  },
+  "tool_concurrency_8": {
+    "submitted_200": 8,
+    "jobs_succeeded": 8,
+    "envelopes_ok": 8,
+    "duration_ms_p50": 1135.5,
+    "duration_ms_p95": 1137.1,
+    "duration_ms_max": 2131.8
+  }
+}

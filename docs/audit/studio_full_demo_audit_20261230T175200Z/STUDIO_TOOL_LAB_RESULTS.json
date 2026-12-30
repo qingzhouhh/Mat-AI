@@ -1,0 +1,1236 @@
+{
+  "schema_version": "mat-ai/tool-lab-live-probe/v1",
+  "generated_at": "2026-12-30T17:37:41.603493+00:00",
+  "registry_tool_count": 44,
+  "tested_tool_count": 28,
+  "results": [
+    {
+      "tool": "search_literature",
+      "server": "materials-literature",
+      "arguments": {
+        "query": "XRD Rietveld Rwp",
+        "top_k": 2
+      },
+      "actual_arguments": {
+        "query": "XRD Rietveld Rwp",
+        "top_k": 2
+      },
+      "user_id": "lab-01-03ac62a5",
+      "submit_http": 200,
+      "job_id": "job_bb1ae9db59cf48ed9106",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "results",
+        "meta"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 1047.5
+    },
+    {
+      "tool": "predict_property",
+      "server": "materials-property",
+      "arguments": {
+        "formula": "SiO2",
+        "target": "band_gap"
+      },
+      "actual_arguments": {
+        "formula": "SiO2",
+        "target": "band_gap"
+      },
+      "user_id": "lab-02-9b6f8907",
+      "submit_http": 200,
+      "job_id": "job_f38d611d339643c48af7",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": "bandgap-trace-9f2fde54a246427eb28767a2ab60eb9a",
+      "tool_names": [],
+      "result_keys": [
+        "generated_at",
+        "ok",
+        "prediction",
+        "value",
+        "unit",
+        "model_id",
+        "model_name",
+        "model_version",
+        "model_weight_hash",
+        "feature_schema_version",
+        "input_fingerprint",
+        "applicability_status",
+        "reason_codes",
+        "warning_codes",
+        "evidence_refs",
+        "model_call_permitted",
+        "model_invoked",
+        "model_inference_attempted",
+        "inference_call_count",
+        "scientific_validity_verified",
+        "independent_validation",
+        "uncertainty",
+        "uncertainty_status",
+        "uncertainty_reason",
+        "legacy_model_payload",
+        "limitations",
+        "prediction_status",
+        "formula",
+        "target",
+        "source_data",
+        "test_r2",
+        "test_mae",
+        "model"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 544.8
+    },
+    {
+      "tool": "discover_materials",
+      "server": "materials-property",
+      "arguments": {
+        "material_id": "mp-149"
+      },
+      "actual_arguments": {
+        "material_id": "mp-149"
+      },
+      "user_id": "lab-03-e228513f",
+      "submit_http": 200,
+      "job_id": "job_4240b7e79e7e4c14bf90",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "mode",
+        "criteria",
+        "selection_rule",
+        "profile",
+        "polymorphs",
+        "candidates",
+        "returned",
+        "total_doc",
+        "truncated",
+        "decision_summary",
+        "units",
+        "provenance",
+        "source",
+        "api_version",
+        "retrieved_at",
+        "cache_hit"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 1568.2
+    },
+    {
+      "tool": "compare_materials",
+      "server": "materials-property",
+      "arguments": {
+        "identifiers": [
+          "mp-149",
+          "mp-19017"
+        ],
+        "properties": [
+          "band_gap_eV",
+          "density_g_cm3"
+        ]
+      },
+      "actual_arguments": {
+        "identifiers": [
+          "mp-149",
+          "mp-19017"
+        ],
+        "properties": [
+          "band_gap_eV",
+          "density_g_cm3"
+        ]
+      },
+      "user_id": "lab-04-4ddb9937",
+      "submit_http": 200,
+      "job_id": "job_4cc7ecea04fe419f81f5",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "properties",
+        "property_columns",
+        "matrix",
+        "tradeoffs",
+        "found_count",
+        "requested_count",
+        "selection_rule",
+        "decision_summary",
+        "units",
+        "provenance",
+        "source",
+        "api_version",
+        "retrieved_at",
+        "cache_hit"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 545.2
+    },
+    {
+      "tool": "query_materials_data",
+      "server": "materials-property",
+      "arguments": {
+        "identifier": "mp-aaahikhk",
+        "operation": "get_material_properties",
+        "sources": [
+          "materials_project"
+        ],
+        "properties": [
+          "band_gap",
+          "density"
+        ]
+      },
+      "actual_arguments": {
+        "identifier": "mp-aaahikhk",
+        "operation": "get_material_properties",
+        "sources": [
+          "materials_project"
+        ],
+        "properties": [
+          "band_gap",
+          "density"
+        ]
+      },
+      "user_id": "lab-05-c09fd009",
+      "submit_http": 200,
+      "job_id": "job_a9f7dbe2997c49088787",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "error",
+      "outcome_class": "validation_failure",
+      "review_required": false,
+      "trace_id": "mds-7f7f66fb4f1f4b188dc7",
+      "tool_names": [],
+      "result_keys": [
+        "ok",
+        "access_mode",
+        "query",
+        "records",
+        "warnings",
+        "provenance",
+        "metadata",
+        "service_status"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 546.7
+    },
+    {
+      "tool": "query_jarvis_material",
+      "server": "materials-property",
+      "arguments": {
+        "identifier": "JVASP-90856",
+        "properties": [
+          "optb88vdw_bandgap",
+          "density"
+        ]
+      },
+      "actual_arguments": {
+        "identifier": "JVASP-90856",
+        "properties": [
+          "optb88vdw_bandgap",
+          "density"
+        ]
+      },
+      "user_id": "lab-06-ac1e3d29",
+      "submit_http": 200,
+      "job_id": "job_19286b745a0843239e16",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "error",
+      "outcome_class": "validation_failure",
+      "review_required": false,
+      "trace_id": "mds-1738dc5fa54d4f329c49",
+      "tool_names": [],
+      "result_keys": [
+        "ok",
+        "access_mode",
+        "query",
+        "records",
+        "warnings",
+        "provenance",
+        "metadata",
+        "service_status"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 545.5
+    },
+    {
+      "tool": "query_starrydata2_curves",
+      "server": "materials-property",
+      "arguments": {
+        "material": "Li|S",
+        "property_name": "Discharge capacity",
+        "limit": 2
+      },
+      "actual_arguments": {
+        "material": "Li|S",
+        "property_name": "Discharge capacity",
+        "limit": 2
+      },
+      "user_id": "lab-07-74959b8b",
+      "submit_http": 200,
+      "job_id": "job_2cea25be3e8f4d1b87f5",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "error",
+      "outcome_class": "validation_failure",
+      "review_required": false,
+      "trace_id": "mds-d07ea8ed3f7347d8b1a7",
+      "tool_names": [],
+      "result_keys": [
+        "ok",
+        "access_mode",
+        "query",
+        "records",
+        "warnings",
+        "provenance",
+        "metadata",
+        "service_status"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 545.1
+    },
+    {
+      "tool": "parse_composition",
+      "server": "materials-structure",
+      "arguments": {
+        "formula": "LiFePO4"
+      },
+      "actual_arguments": {
+        "formula": "LiFePO4"
+      },
+      "user_id": "lab-08-27973a1c",
+      "submit_http": 200,
+      "job_id": "job_fe36793efd46434d99f3",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "formula",
+        "elements",
+        "atom_counts",
+        "atom_fractions",
+        "mass_fractions",
+        "molar_mass_g_mol"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 547.5
+    },
+    {
+      "tool": "resolve_material",
+      "server": "materials-structure",
+      "arguments": {
+        "query": "LiFePO4",
+        "max_candidates": 5
+      },
+      "actual_arguments": {
+        "query": "LiFePO4",
+        "max_candidates": 5
+      },
+      "user_id": "lab-09-6d0c6def",
+      "submit_http": 200,
+      "job_id": "job_b0fdf761807a4e9599ea",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "query",
+        "matched_alias",
+        "canonical_formula",
+        "common_names",
+        "composition",
+        "charge_check",
+        "phase_candidates",
+        "literature_candidates",
+        "resolution",
+        "limitations"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 545.0
+    },
+    {
+      "tool": "check_composition_feasibility",
+      "server": "materials-structure",
+      "arguments": {
+        "formula": "LiCoO2",
+        "oxidation_states_set": "icsd24",
+        "max_solutions": 8
+      },
+      "actual_arguments": {
+        "formula": "LiCoO2",
+        "oxidation_states_set": "icsd24",
+        "max_solutions": 8
+      },
+      "user_id": "lab-10-fa155e86",
+      "submit_http": 200,
+      "job_id": "job_3a67487e6efa4e6c8558",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "formula",
+        "pymatgen_formula",
+        "reduced_formula",
+        "elements",
+        "integer_ratio",
+        "oxidation_states_set",
+        "oxidation_states_set_quality",
+        "conservative_oxidation_states_set",
+        "feasible",
+        "screen_result",
+        "candidate_oxidation_states",
+        "returned_candidate_count",
+        "solution_counts",
+        "candidate_counts",
+        "review_reasons"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 546.7
+    },
+    {
+      "tool": "analyze_structure",
+      "server": "materials-calc",
+      "arguments": {
+        "formula": "SiO2"
+      },
+      "actual_arguments": {
+        "formula": "SiO2"
+      },
+      "user_id": "lab-11-2b9403e2",
+      "submit_http": 200,
+      "job_id": "job_80cf31e78e8944e99155",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "formula",
+        "molar_mass_g_mol",
+        "elements",
+        "atomic_fractions",
+        "mass_fractions"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 543.3
+    },
+    {
+      "tool": "validate_units",
+      "server": "materials-calc",
+      "arguments": {
+        "value": 350,
+        "unit": "mAh/g",
+        "expected_dimension": "mAh/g",
+        "target_unit": "mAh/g"
+      },
+      "actual_arguments": {
+        "value": 350,
+        "unit": "mAh/g",
+        "expected_dimension": "mAh/g",
+        "target_unit": "mAh/g"
+      },
+      "user_id": "lab-12-4ce944b1",
+      "submit_http": 200,
+      "job_id": "job_2c07783442b545a98c88",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "valid",
+        "input_dimension",
+        "expected_dimension",
+        "si_value",
+        "si_unit",
+        "converted_value",
+        "converted_unit"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 1056.7
+    },
+    {
+      "tool": "validate_charge",
+      "server": "materials-calc",
+      "arguments": {
+        "formula": "LiCoO2",
+        "oxidation_states": {
+          "Li": 1,
+          "Co": 3,
+          "O": -2
+        }
+      },
+      "actual_arguments": {
+        "formula": "LiCoO2",
+        "oxidation_states": {
+          "Li": 1,
+          "Co": 3,
+          "O": -2
+        }
+      },
+      "user_id": "lab-13-3761f81a",
+      "submit_http": 200,
+      "job_id": "job_bb3795d8f948450583f0",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "valid",
+        "normalized_formula",
+        "total_charge",
+        "target_charge",
+        "unknown_elements",
+        "residual"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 541.2
+    },
+    {
+      "tool": "validate_recipe_record",
+      "server": "materials-calc",
+      "arguments": {
+        "record": {
+          "formula": "LiFePO4",
+          "components": [
+            {
+              "name": "Li2CO3",
+              "amount": 1,
+              "unit": "mol"
+            }
+          ],
+          "temperature_c": 700,
+          "duration_min": 120
+        }
+      },
+      "actual_arguments": {
+        "record": {
+          "formula": "LiFePO4",
+          "components": [
+            {
+              "name": "Li2CO3",
+              "amount": 1,
+              "unit": "mol"
+            }
+          ],
+          "temperature_c": 700,
+          "duration_min": 120
+        }
+      },
+      "user_id": "lab-14-1182e05a",
+      "submit_http": 200,
+      "job_id": "job_71891f6032ac4d56bbef",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "valid",
+        "errors",
+        "warnings",
+        "normalized_fraction_total",
+        "input_shape",
+        "accepted_shapes"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 541.2
+    },
+    {
+      "tool": "build_crystal",
+      "server": "materials-calc",
+      "arguments": {
+        "structure": "fcc",
+        "element": "Cu",
+        "a": 3.61
+      },
+      "actual_arguments": {
+        "structure": "fcc",
+        "element": "Cu",
+        "a": 3.61
+      },
+      "user_id": "lab-15-202446fa",
+      "submit_http": 200,
+      "job_id": "job_6ffa27e2aefb40069e46",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "n_atoms",
+        "cell_lengths_A",
+        "chemical_symbols",
+        "volume_A3"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 542.4
+    },
+    {
+      "tool": "predict_xrd_peaks",
+      "server": "materials-calc",
+      "arguments": {
+        "formula": "SiO2",
+        "phase": "alpha-quartz",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "actual_arguments": {
+        "formula": "SiO2",
+        "phase": "alpha-quartz",
+        "max_two_theta": 60,
+        "source": "local"
+      },
+      "user_id": "lab-16-f3a0b1d0",
+      "submit_http": 200,
+      "job_id": "job_662c743101714cd08a07",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "canonical_formula",
+        "phase",
+        "structure_parameters",
+        "provenance",
+        "wavelength",
+        "range_2theta_degree",
+        "peaks",
+        "n_peaks",
+        "method"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 545.5
+    },
+    {
+      "tool": "match_xrd_phases",
+      "server": "materials-calc",
+      "arguments": {
+        "observed_peaks": [
+          20.86,
+          26.64,
+          50.14
+        ],
+        "candidate_formula": "SiO2",
+        "peak_tolerance_deg": 0.35,
+        "top_k": 5
+      },
+      "actual_arguments": {
+        "observed_peaks": [
+          20.86,
+          26.64,
+          50.14
+        ],
+        "candidate_formula": "SiO2",
+        "peak_tolerance_deg": 0.35,
+        "top_k": 5
+      },
+      "user_id": "lab-17-2e024a28",
+      "submit_http": 200,
+      "job_id": "job_59b0616b989c4dda99da",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": true,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "schema_version",
+        "task",
+        "task_definition",
+        "status",
+        "identification_status",
+        "final_identification",
+        "output_semantics",
+        "observed_peaks",
+        "candidate_formula_filter",
+        "peak_tolerance_deg",
+        "wavelength",
+        "library_scope",
+        "candidates",
+        "top_candidate",
+        "top_score_margin",
+        "ambiguity_reason",
+        "evaluation_errors",
+        "refusals",
+        "limitations",
+        "confirmation_requirements",
+        "review_required"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 544.9
+    },
+    {
+      "tool": "dft_interface",
+      "server": "materials-calc",
+      "arguments": {
+        "formula": "LiFePO4",
+        "task": "bandgap",
+        "functional": "PBE"
+      },
+      "actual_arguments": {
+        "formula": "LiFePO4",
+        "task": "bandgap",
+        "functional": "PBE"
+      },
+      "user_id": "lab-18-36371adf",
+      "submit_http": 200,
+      "job_id": "job_7e4e3949e0fa4f61bc2d",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "interface_only",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "status",
+        "suggested_engine",
+        "task_template",
+        "local_alternative"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 541.3
+    },
+    {
+      "tool": "md_interface",
+      "server": "materials-calc",
+      "arguments": {
+        "formula": "LiFePO4",
+        "ensemble": "NVT",
+        "temperature_k": 300
+      },
+      "actual_arguments": {
+        "formula": "LiFePO4",
+        "ensemble": "NVT",
+        "temperature_k": 300
+      },
+      "user_id": "lab-19-38fa34a9",
+      "submit_http": 200,
+      "job_id": "job_9495694b5e4041a189d6",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "interface_only",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "status",
+        "legacy_engine",
+        "recommended_engine",
+        "template",
+        "hint"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 543.5
+    },
+    {
+      "tool": "search_experiments",
+      "server": "materials-eln",
+      "arguments": {
+        "query": "LiFePO4",
+        "limit": 10
+      },
+      "actual_arguments": {
+        "query": "LiFePO4",
+        "limit": 10
+      },
+      "user_id": "lab-20-5d2c2506",
+      "submit_http": 200,
+      "job_id": "job_c4c5fe66def94cbc8d8f",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "query",
+        "count",
+        "records"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 547.4
+    },
+    {
+      "tool": "detect_image_type",
+      "server": "materials-calc",
+      "arguments": {
+        "image_path": "@examples/sample_data/01_micrograph.png"
+      },
+      "actual_arguments": {
+        "image_path": "upload_f78365fc252e450b894a89811ee84040.png"
+      },
+      "user_id": "lab-21-ecb43caa",
+      "submit_http": 200,
+      "job_id": "job_ee2857c1012b430d9eb7",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "type",
+        "primary_class",
+        "second_opinion_class",
+        "classification_conflict",
+        "recommended_route",
+        "recommended_tool",
+        "review_required",
+        "foreground_ratio",
+        "col_cv",
+        "row_cv",
+        "has_frame",
+        "horizontal_rules",
+        "vertical_rules",
+        "evidence",
+        "hint"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 551.4
+    },
+    {
+      "tool": "analyze_image",
+      "server": "materials-calc",
+      "arguments": {
+        "image_path": "@examples/sample_data/01_micrograph.png",
+        "mode": "grain"
+      },
+      "actual_arguments": {
+        "image_path": "upload_e31b8ca668d14d0cb0633a4f06f2934e.png",
+        "mode": "grain"
+      },
+      "user_id": "lab-22-d0f5c472",
+      "submit_http": 200,
+      "job_id": "job_3a2899132c6f45e182e5",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "scale_bar_present",
+        "scale_bar_text",
+        "scale_bar_pixels",
+        "scale_bar_value",
+        "scale_bar_unit",
+        "pixels_per_unit",
+        "pixels_per_um",
+        "physical_size_available",
+        "calibration_status",
+        "scale_bar_method",
+        "mode",
+        "edge_contours",
+        "mean_perimeter_px",
+        "contour_equivalent_diameter_px",
+        "mean_perimeter_um",
+        "mean_particle_size_um",
+        "physical_metrics",
+        "image_size_px",
+        "analysis_contract",
+        "research_readiness",
+        "status",
+        "review_required"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 552.8
+    },
+    {
+      "tool": "analyze_xrd_image",
+      "server": "materials-calc",
+      "arguments": {
+        "image_path": "@examples/sample_data/02_xrd_pattern.png",
+        "top_n": 6
+      },
+      "actual_arguments": {
+        "image_path": "upload_b6eeec0e2d144628ade4def6db915727.png",
+        "top_n": 6
+      },
+      "user_id": "lab-23-f938b793",
+      "submit_http": 200,
+      "job_id": "job_24417868cec64ec0ae42",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "peak_x_px",
+        "peak_relative_intensity",
+        "n_peaks"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 550.2
+    },
+    {
+      "tool": "analyze_curve_file",
+      "server": "materials-calc",
+      "arguments": {
+        "curve_file": "@examples/sample_data/08_calibrated_peak_curve.csv",
+        "task": "summary",
+        "series_index": 0
+      },
+      "actual_arguments": {
+        "curve_file": "upload_c8dcf1f0d4dd4d6682049afafce21b9f.csv",
+        "task": "summary",
+        "series_index": 0
+      },
+      "user_id": "lab-24-36575805",
+      "submit_http": 200,
+      "job_id": "job_9822ef1eb4044742bd67",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "series_label",
+        "coordinate_space",
+        "n_points",
+        "x_min",
+        "x_max",
+        "y_min",
+        "y_max",
+        "source_file",
+        "start",
+        "end",
+        "signed_area_trapezoid",
+        "analysis_contract",
+        "research_readiness",
+        "status",
+        "review_required"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 553.1
+    },
+    {
+      "tool": "extract_pdf_recipe",
+      "server": "materials-document",
+      "arguments": {
+        "pdf_path": "@/tmp/studio_integration_sample.pdf",
+        "max_pages": 5,
+        "include_eln_preview": false
+      },
+      "actual_arguments": {
+        "pdf_path": "upload_71855ae3b13d446b98779c0f88ae13cf.pdf",
+        "max_pages": 5,
+        "include_eln_preview": false
+      },
+      "user_id": "lab-25-ed77e9c4",
+      "submit_http": 200,
+      "job_id": "job_e2738d5173184525a6fb",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "draft",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "trace_id": null,
+      "tool_names": [
+        null
+      ],
+      "result_keys": [
+        "schema_version",
+        "status",
+        "review_required",
+        "source",
+        "sample",
+        "recipe",
+        "process",
+        "evidence",
+        "confidence",
+        "warnings",
+        "extractor"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 553.3
+    },
+    {
+      "tool": "count_chart_curves_cv",
+      "server": "matcurvs",
+      "arguments": {
+        "image_path": "@data/demo_samples/07_vs4_raman_overlay.png"
+      },
+      "actual_arguments": {
+        "image_path": "upload_67f6aec7cb594971ac268efa91a4def6.png"
+      },
+      "user_id": "lab-26-e8befc1a",
+      "submit_http": 200,
+      "job_id": "job_78d00bf9df2e483d8e72",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "curve_count",
+        "confidence",
+        "plot_box",
+        "legend",
+        "trace",
+        "source",
+        "degradation_reasons"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 1063.7
+    },
+    {
+      "tool": "extract_curves",
+      "server": "matcurvs",
+      "arguments": {
+        "image_path": "@data/demo_samples/07_vs4_raman_overlay.png",
+        "curve_count": 2,
+        "pixel_only": false
+      },
+      "actual_arguments": {
+        "image_path": "upload_2107219015654668b4ac4cc6f60d9ade.png",
+        "curve_count": 2,
+        "pixel_only": false
+      },
+      "user_id": "lab-27-5590efb9",
+      "submit_http": 200,
+      "job_id": "job_be62c84f09704640924d",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "n_curves",
+        "curves",
+        "calibration",
+        "pixel_center_correction",
+        "coordinate_space",
+        "plot_area",
+        "axis_detection",
+        "grid_removal",
+        "legend_mask",
+        "marker_hint",
+        "marker_hint_used",
+        "plottracer_mode",
+        "automatic_axis_probe",
+        "engine",
+        "evidence_fusion",
+        "method",
+        "method_components",
+        "trace_geometry",
+        "provenance",
+        "fallback_used",
+        "fallback_tool",
+        "count_source",
+        "cached_curve_count",
+        "count_review_required",
+        "curve_quality",
+        "curve_fragment_filter",
+        "curve_count_guard",
+        "instance_router",
+        "xrd_reference_comparison",
+        "xrd_color_curves",
+        "xps_color_curves",
+        "raman_color_curves",
+        "stage_timings",
+        "curve_completeness",
+        "semantic_context",
+        "peak_analysis",
+        "limitations",
+        "status",
+        "review_required",
+        "curve_role_breakdown",
+        "analysis_contract",
+        "calibration_confidence",
+        "output_dir",
+        "csv_files",
+        "excel_files",
+        "csv_file",
+        "excel_file",
+        "overlay_file",
+        "confidence",
+        "overall_confidence",
+        "confidence_components",
+        "review_reasons",
+        "warnings",
+        "research_readiness",
+        "extraction_file",
+        "trajectory_cache_hit",
+        "detail_available"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 1597.1
+    },
+    {
+      "tool": "classify_chart_panel",
+      "server": "matcurvs",
+      "arguments": {
+        "image_path": "@data/demo_samples/07_vs4_raman_overlay.png",
+        "model": "qwen3-vl-4b",
+        "max_new_tokens": 128
+      },
+      "actual_arguments": {
+        "image_path": "upload_7ab778423edd485fbdc2739660873f3a.png",
+        "model": "qwen3-vl-4b",
+        "max_new_tokens": 128
+      },
+      "user_id": "lab-28-53c27ca4",
+      "submit_http": 200,
+      "job_id": "job_12be9351fcba43cbb02b",
+      "job_status": "succeeded",
+      "job_error": null,
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "trace_id": null,
+      "tool_names": [],
+      "result_keys": [
+        "chart_type",
+        "first_level",
+        "second_level",
+        "confidence",
+        "reasoning",
+        "latency_seconds"
+      ],
+      "data_preview": "null",
+      "error": null,
+      "artifact_count": 0,
+      "duration_ms": 11811.7
+    }
+  ]
+}

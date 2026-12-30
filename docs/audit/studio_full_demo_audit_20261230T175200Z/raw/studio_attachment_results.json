@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-30T17:30:25.640626+00:00",
+  "results": [
+    {
+      "card": 11,
+      "title": "图表类型与 Panel（需上传）",
+      "prompt": "分析上传的图谱，识别图表类型、Panel、曲线数量和坐标可靠性。",
+      "user_id": "studio-attach-11-dcdabd",
+      "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/demo_samples/07_vs4_raman_overlay.png",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-11-dcdabd",
+        "filename": "upload_1d5d5f7620634d95ae91bb95ed9195f1.png",
+        "original_filename": "07_vs4_raman_overlay.png",
+        "path": "upload_1d5d5f7620634d95ae91bb95ed9195f1.png",
+        "size": 140111
+      },
+      "http_status": 200,
+      "job_id": "job_a731061cc5e54cf8b8f5",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "answer": "## 图谱结论\n结论：这是一张 Raman 光谱。\n\n## 材料与图例\n样品/曲线名绑定：curve_2=Sea grass-VS（0.90）；curve_1=Flower-VS（0.86）。\n\n## 曲线与峰位\nSea grass-VS：主峰 987.68 cm⁻¹；肩峰/次峰 279.677、403.706、680.189 cm⁻¹。\nFlower-VS：主峰 990.264 cm⁻¹；肩峰/次峰 279.677、1000.6、403.706 cm⁻¹。\n科研可用性：可辅助分析（需遵守边界）。横轴已标定，可用于候选峰位与相对 D/G 比值；纵轴未标定为相对/像素坐标，不能据此报告绝对强度或定量含量。\n建议下一步：若需绝对强度或积分面积，请补充 y 轴刻度或原始谱表；振动模式归属需结合已知样品与文献，不由单张图唯一确定。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.93，曲线追踪 0.80，标签绑定 0.88，峰检测 0.69；仅用于判断是否需要人工复核。\nOCR 可读刻度 200–1200 cm⁻¹。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.939（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 x_real/y_pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 720,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "trace_id": "trace_624d42bbc4aa4b2c8103f9620f21a107",
+      "artifacts": [
+        "9725824f93de0357_f0d7f71c",
+        "5a904c9f2b09ede8_0fe10a87",
+        "7bc8efaefc401e77_14cc8de3",
+        "d397618e7a78237f_c6af76db",
+        "cb47874305f7190b_d8d23da5",
+        "7d3cde3e7c2f5b7f_62c660e7"
+      ],
+      "verification_status": "verified",
+      "duration_ms": 12120.6,
+      "technical_pass": true
+    },
+    {
+      "card": 12,
+      "title": "Raman 峰位分析（需上传）",
+      "prompt": "分析上传的 Raman 谱图，识别 D 峰和 G 峰，并计算 I_D/I_G；没有真实横轴时只给像素坐标。",
+      "user_id": "studio-attach-12-e1b62b",
+      "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/data/demo_samples/07_vs4_raman_overlay.png",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-12-e1b62b",
+        "filename": "upload_875bbef59dc74695898d949402a28756.png",
+        "original_filename": "07_vs4_raman_overlay.png",
+        "path": "upload_875bbef59dc74695898d949402a28756.png",
+        "size": 140111
+      },
+      "http_status": 200,
+      "job_id": "job_7375de0d7fe840bd8037",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "answer": "## 图谱结论\n结论：这是一张 Raman 光谱。\n\n## 材料与图例\n样品/曲线名绑定：curve_2=Sea grass-VS（0.90）；curve_1=Flower-VS（0.86）。\n\n## 曲线与峰位\nSea grass-VS：主峰 987.68 cm⁻¹；肩峰/次峰 279.677、403.706、680.189 cm⁻¹。\nFlower-VS：主峰 990.264 cm⁻¹；肩峰/次峰 279.677、1000.6、403.706 cm⁻¹。\n科研可用性：可辅助分析（需遵守边界）。横轴已标定，可用于候选峰位与相对 D/G 比值；纵轴未标定为相对/像素坐标，不能据此报告绝对强度或定量含量。\n建议下一步：若需绝对强度或积分面积，请补充 y 轴刻度或原始谱表；振动模式归属需结合已知样品与文献，不由单张图唯一确定。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.93，曲线追踪 0.80，标签绑定 0.88，峰检测 0.69；仅用于判断是否需要人工复核。\nOCR 可读刻度 200–1200 cm⁻¹。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.939（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 x_real/y_pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 720,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "trace_id": "trace_18db2eeff20e4e36b53eee57cd6055c1",
+      "artifacts": [
+        "9725824f93de0357_e25981b9",
+        "5a904c9f2b09ede8_215b4f23",
+        "7bc8efaefc401e77_da27f5a8",
+        "d397618e7a78237f_74e3e88e",
+        "cb47874305f7190b_433d294b",
+        "7d3cde3e7c2f5b7f_b5b6d77c"
+      ],
+      "verification_status": "verified",
+      "duration_ms": 2061.6,
+      "technical_pass": true
+    },
+    {
+      "card": 13,
+      "title": "显微图颗粒分析（需上传）",
+      "prompt": "分析上传的显微图，统计可识别颗粒或晶粒区域，并说明比例尺、阈值和标定状态是否足以支持物理尺寸。",
+      "user_id": "studio-attach-13-800b76",
+      "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/examples/sample_data/01_micrograph.png",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-13-800b76",
+        "filename": "upload_acf1c596ef4a496eb7794e8987cc204a.png",
+        "original_filename": "01_micrograph.png",
+        "path": "upload_acf1c596ef4a496eb7794e8987cc204a.png",
+        "size": 30352
+      },
+      "http_status": 200,
+      "job_id": "job_cdd79730187f4ec6b82e",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "answer": "## 图谱结论\n显微图检测到 11 条边缘轮廓，平均周长 489.5 像素，尺寸 [400, 400]。\n\n## 曲线与峰位\n比例尺：未检测到可靠比例尺（uncalibrated）；当前仅报告像素域指标，不报告真实 μm 尺寸。\n\n## 可靠性与限制\n限制：未检测到可靠比例尺；当前仅输出像素域统计，不能报告真实 μm 尺寸。\n\n[来源: analyze_image]",
+      "answer_chars": 184,
+      "tool_names": [
+        "analyze_image"
+      ],
+      "trace_id": "trace_ace26b79f3874c92882ede27114622d4",
+      "artifacts": [],
+      "verification_status": "degraded",
+      "duration_ms": 2044.3,
+      "technical_pass": true
+    },
+    {
+      "card": 14,
+      "title": "XRD 图像峰位（需上传）",
+      "prompt": "分析上传的 XRD 图像，提取主要衍射峰位置，并说明何时只能报告像素坐标而不能给出 2θ。",
+      "user_id": "studio-attach-14-edf851",
+      "source_file": "/root/autodl-tmp/mat-ai/projects/material-agent/examples/sample_data/02_xrd_pattern.png",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-14-edf851",
+        "filename": "upload_f6af65b2a9ba4458a19392374066b6ac.png",
+        "original_filename": "02_xrd_pattern.png",
+        "path": "upload_f6af65b2a9ba4458a19392374066b6ac.png",
+        "size": 2398
+      },
+      "http_status": 200,
+      "job_id": "job_1b487af69001492c921a",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "answer": "## 图谱结论\n结论：这是一张 XRD 谱图。\n\n## 曲线与峰位\ncurve_1：检测到 4 个候选峰，0.200°（d≈441.3496 Å）、0.245°（d≈360.2855 Å）、0.589°（d≈149.8646 Å）、0.679°（d≈130.0006 Å）。\n科研可用性：仅适合趋势分析。横轴未可靠恢复到物理坐标，只能查看曲线形状和相对趋势。\n建议下一步：补充或复核横轴刻度后再计算真实峰位；补充或复核横轴刻度与单位后再计算真实峰位。\n规则自检分（启发式，不是准确率或统计概率）：x 轴标定 0.00，曲线追踪 0.80，峰检测 0.73；仅用于判断是否需要人工复核。\n结果状态：degraded（x 轴刻度未可靠标定、当前只有像素坐标）。\n归一化值仅作曲线内部比较；相对强度按每条曲线自身 0～1 归一化；y 轴无数字刻度，因此不报告绝对数值，也不跨曲线直接比较特征高度。\n\n## 可靠性与限制\n规则质量分（非概率）：0.400（主要汇总坐标标定、曲线完整度与标签绑定，不含峰归属准确率）。\n\n## 数据与下载\n逐峰结果和完整 pixel 点集已写入 JSON/CSV/XLSX artifact。\n已生成曲线追踪与候选峰 overlay 图，可在下方图像 artifact 查看。\n\n[来源: extract_curves]",
+      "answer_chars": 572,
+      "tool_names": [
+        "extract_curves"
+      ],
+      "trace_id": "trace_8e25315ff5a54f4781192ef39d3f4107",
+      "artifacts": [
+        "7aa17c840c5768f5_bc38e160",
+        "7fa51d4a431c5a24_6e204eee",
+        "7c5947b381706618_128d3358",
+        "4c5c11acdd290732_5ba35890"
+      ],
+      "verification_status": "degraded",
+      "duration_ms": 10173.8,
+      "technical_pass": true
+    },
+    {
+      "card": 18,
+      "title": "PDF XRD 曲线提取（需上传）",
+      "prompt": "提取上传 PDF 中的 XRD 曲线、峰位、坐标空间和可靠性。",
+      "user_id": "studio-attach-18-b1b56c",
+      "source_file": "/tmp/studio_integration_sample.pdf",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-18-b1b56c",
+        "filename": "upload_f2cfae9248224ad3b9d69f6551e66fde.pdf",
+        "original_filename": "studio_integration_sample.pdf",
+        "path": "upload_f2cfae9248224ad3b9d69f6551e66fde.pdf",
+        "size": 1583
+      },
+      "http_status": 200,
+      "job_id": "job_00ad5878bb2d49299080",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "answer": "## 论文概览\n- 论文：Technical demo PDF for Mat-AI Studio integration checks，1 页；状态 needs_review。\n- 中文标题：Mat-AI Studio集成检查技术演示PDF\n\n## 一句话结论\n- 中文：该合成文档不包含任何测量的科学数据。示例配方叙述：前驱体A和前驱体B以1:1的比例混合，并在800摄氏度下保持4小时。此文本仅用于界面测试，不是科学来源。\n- English：This synthetic document contains no measured scientific data. Example recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface testing only and is not a scientific source.\n\n## 关键结论（中英对照）\n### 结论 1\n- 中文：该合成文档不包含任何测量的科学数据。\n- English：This synthetic document contains no measured scientific data.\n\n## 实验条件与量化信息\n- 时间：4 h（第 1 页）；原文：…recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface…\n\n## 图表与曲线\n图表：未定位到带图注的 Figure。\n\n## 可靠性与限制\n- 可用于：—；不可用于：—。\n- 限制：论文速览由规则抽取并保留英文原文核对；实验条件、元素与含量信息需结合原论文复核；图表与曲线保留坐标空间和复核边界，不把仅像素坐标的结果当作真实物理量。\n- 已生成论文卡片、Markdown 摘要和统一 ZIP 包。\n[来源: process_paper]",
+      "answer_chars": 920,
+      "tool_names": [
+        "process_paper"
+      ],
+      "trace_id": "trace_3b7c39b850384d818b1f30a84e163d57",
+      "artifacts": [
+        "388f0b15d8f0a798_3768bc8a"
+      ],
+      "verification_status": "needs_review",
+      "duration_ms": 10129.7,
+      "technical_pass": true
+    },
+    {
+      "card": 19,
+      "title": "Rietveld 图模板解析（需上传）",
+      "prompt": "解析上传的 XRD Rietveld 图模板，提取 Sim（计算/模拟谱）、Exp（实验谱）、Difference（实验谱减计算谱的差谱）轨迹和反射位置；只做图模板解析，不做 Rwp 或相含量定量精修。",
+      "user_id": "studio-attach-19-7b554c",
+      "source_file": "/tmp/studio_integration_sample.pdf",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-19-7b554c",
+        "filename": "upload_d6e3d76e7edc4a7ca50f9538936ddecd.pdf",
+        "original_filename": "studio_integration_sample.pdf",
+        "path": "upload_d6e3d76e7edc4a7ca50f9538936ddecd.pdf",
+        "size": 1583
+      },
+      "http_status": 200,
+      "job_id": "job_80ddb93dae874b10b320",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "answer": "## 论文概览\n- 论文：Technical demo PDF for Mat-AI Studio integration checks，1 页；状态 needs_review。\n- 中文标题：Mat-AI Studio集成检查技术演示PDF\n\n## 一句话结论\n- 中文：该合成文档不包含任何测量的科学数据。示例配方叙述：前驱体A和前驱体B以1:1的比例混合，并在800摄氏度下保持4小时。此文本仅用于界面测试，不是科学来源。\n- English：This synthetic document contains no measured scientific data. Example recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface testing only and is not a scientific source.\n\n## 关键结论（中英对照）\n### 结论 1\n- 中文：该合成文档不包含任何测量的科学数据。\n- English：This synthetic document contains no measured scientific data.\n\n## 实验条件与量化信息\n- 时间：4 h（第 1 页）；原文：…recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface…\n\n## 图表与曲线\n图表：未定位到带图注的 Figure。\n\n## 可靠性与限制\n- 可用于：—；不可用于：—。\n- 限制：论文速览由规则抽取并保留英文原文核对；实验条件、元素与含量信息需结合原论文复核；图表与曲线保留坐标空间和复核边界，不把仅像素坐标的结果当作真实物理量。\n- 已生成论文卡片、Markdown 摘要和统一 ZIP 包。\n[来源: process_paper]",
+      "answer_chars": 920,
+      "tool_names": [
+        "process_paper"
+      ],
+      "trace_id": "trace_5e3584b084244e10b50326935b9e41bb",
+      "artifacts": [
+        "78f9e3d39a7be016_41acb0d4"
+      ],
+      "verification_status": "needs_review",
+      "duration_ms": 8093.4,
+      "technical_pass": true
+    },
+    {
+      "card": 20,
+      "title": "论文综合解析（需上传）",
+      "prompt": "解析上传的 PDF，概括研究主题、材料体系、方法、主要结论和对应页码证据；无法确认的信息标记为未知。",
+      "user_id": "studio-attach-20-90a000",
+      "source_file": "/tmp/studio_integration_sample.pdf",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-20-90a000",
+        "filename": "upload_5131a749dbdf452e8e6959da1d10c251.pdf",
+        "original_filename": "studio_integration_sample.pdf",
+        "path": "upload_5131a749dbdf452e8e6959da1d10c251.pdf",
+        "size": 1583
+      },
+      "http_status": 200,
+      "job_id": "job_a88a00da9a144802962c",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "ok",
+      "outcome_class": "success",
+      "review_required": false,
+      "answer": "## 论文概览\n- 论文：Technical demo PDF for Mat-AI Studio integration checks，1 页；状态 ok。\n- 中文标题：Mat-AI Studio集成检查技术演示PDF\n\n## 一句话结论\n- 中文：该合成文档不包含任何测量的科学数据。示例配方叙述：前驱体A和前驱体B以1:1的比例混合，并在800摄氏度下保持4小时。此文本仅用于界面测试，不是科学来源。\n- English：This synthetic document contains no measured scientific data. Example recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface testing only and is not a scientific source.\n\n## 关键结论（中英对照）\n### 结论 1\n- 中文：该合成文档不包含任何测量的科学数据。\n- English：This synthetic document contains no measured scientific data.\n\n## 实验条件与量化信息\n- 时间：4 h（第 1 页）；原文：…recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface…\n\n## 图表与曲线\n图表：未定位到带图注的 Figure。\n\n## 可靠性与限制\n- 可用于：literature_summary；不可用于：—。\n- 限制：论文速览由规则抽取并保留英文原文核对；实验条件、元素与含量信息需结合原论文复核；图表与曲线保留坐标空间和复核边界，不把仅像素坐标的结果当作真实物理量。\n- 已生成论文卡片、Markdown 摘要和统一 ZIP 包。\n[来源: process_paper]",
+      "answer_chars": 927,
+      "tool_names": [
+        "process_paper"
+      ],
+      "trace_id": "trace_fa4be06a5ce3411ea47f89dde4caa6b9",
+      "artifacts": [
+        "d7f1e4cb72ed6ed1_776538ca"
+      ],
+      "verification_status": "verified",
+      "duration_ms": 8097.2,
+      "technical_pass": true
+    },
+    {
+      "card": 21,
+      "title": "实验配方草稿（需上传）",
+      "prompt": "从上传的论文 PDF 提取前驱体、配比、工艺参数和页码证据，只生成待复核的配方草稿，不直接写入 ELN。",
+      "user_id": "studio-attach-21-e2da41",
+      "source_file": "/tmp/studio_integration_sample.pdf",
+      "upload_http": 200,
+      "upload": {
+        "user_id": "studio-attach-21-e2da41",
+        "filename": "upload_c33b9b41932b476ebc8c06775bcc7424.pdf",
+        "original_filename": "studio_integration_sample.pdf",
+        "path": "upload_c33b9b41932b476ebc8c06775bcc7424.pdf",
+        "size": 1583
+      },
+      "http_status": 200,
+      "job_id": "job_d914b545f4024979847c",
+      "job_status": "succeeded",
+      "job_error": {
+        "code": null,
+        "detail": null
+      },
+      "result_http": 200,
+      "envelope_status": "degraded",
+      "outcome_class": "degraded",
+      "review_required": true,
+      "answer": "## 论文概览\n- 论文：Technical demo PDF for Mat-AI Studio integration checks，1 页；状态 ok。\n- 中文标题：Mat-AI Studio集成检查技术演示PDF\n\n## 一句话结论\n- 中文：该合成文档不包含任何测量的科学数据。示例配方叙述：前驱体A和前驱体B以1:1的比例混合，并在800摄氏度下保持4小时。此文本仅用于界面测试，不是科学来源。\n- English：This synthetic document contains no measured scientific data. Example recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface testing only and is not a scientific source.\n\n## 关键结论（中英对照）\n### 结论 1\n- 中文：该合成文档不包含任何测量的科学数据。\n- English：This synthetic document contains no measured scientific data.\n\n## 实验条件与量化信息\n- 时间：4 h（第 1 页）；原文：…recipe narrative: precursor A and precursor B were mixed at 1:1 and held at 800 C for 4 h. This text is for interface…\n\n## 图表与曲线\n图表：未定位到带图注的 Figure。\n配方草稿：目标化学式 PHF，0 个前驱体、1 个工艺步骤；需要人工审核。\n\n## 可靠性与限制\n- 可用于：—；不可用于：—。\n- 限制：论文速览由规则抽取并保留英文原文核对；实验条件、元素与含量信息需结合原论文复核；图表与曲线保留坐标空间和复核边界，不把仅像素坐标的结果当作真实物理量。\n- 已生成论文卡片、Markdown 摘要和统一 ZIP 包。\n[来源: process_paper]",
+      "answer_chars": 948,
+      "tool_names": [
+        "process_paper"
+      ],
+      "trace_id": "trace_ecd04bedfdd44ca9879196fbeaa4ed29",
+      "artifacts": [
+        "5622cd4a755ceb14_32ccf2c4"
+      ],
+      "verification_status": "needs_review",
+      "duration_ms": 10118.1,
+      "technical_pass": true
+    }
+  ]
+}

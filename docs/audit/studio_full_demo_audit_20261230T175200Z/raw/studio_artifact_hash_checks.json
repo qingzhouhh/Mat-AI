@@ -1,0 +1,56 @@
+[
+  {
+    "artifact_id": "7d3cde3e7c2f5b7f_62c660e7",
+    "type": "job_output.json",
+    "http": 200,
+    "bytes": 136295,
+    "sha256_matches": true,
+    "coordinate_space": null,
+    "confidence": null
+  },
+  {
+    "artifact_id": "cb47874305f7190b_d8d23da5",
+    "type": "job_output.png",
+    "http": 200,
+    "bytes": 195724,
+    "sha256_matches": true,
+    "coordinate_space": null,
+    "confidence": null
+  },
+  {
+    "artifact_id": "d397618e7a78237f_c6af76db",
+    "type": "job_output.xlsx",
+    "http": 200,
+    "bytes": 19151,
+    "sha256_matches": true,
+    "coordinate_space": null,
+    "confidence": null
+  },
+  {
+    "artifact_id": "7bc8efaefc401e77_14cc8de3",
+    "type": "job_output.xlsx",
+    "http": 200,
+    "bytes": 19184,
+    "sha256_matches": true,
+    "coordinate_space": null,
+    "confidence": null
+  },
+  {
+    "artifact_id": "5a904c9f2b09ede8_0fe10a87",
+    "type": "job_output.csv",
+    "http": 200,
+    "bytes": 20384,
+    "sha256_matches": true,
+    "coordinate_space": null,
+    "confidence": null
+  },
+  {
+    "artifact_id": "9725824f93de0357_f0d7f71c",
+    "type": "job_output.csv",
+    "http": 200,
+    "bytes": 20425,
+    "sha256_matches": true,
+    "coordinate_space": null,
+    "confidence": null
+  }
+]

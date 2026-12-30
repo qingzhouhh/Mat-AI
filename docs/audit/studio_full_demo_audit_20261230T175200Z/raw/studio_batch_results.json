@@ -1,0 +1,316 @@
+{
+  "generated_at": "2026-12-30T17:32:35.513075+00:00",
+  "user_id": "studio-batch-audit-90d3708a",
+  "uploads": [
+    "small pdf",
+    "xrd png",
+    "micrograph png"
+  ],
+  "archive_upload": {
+    "http": 200,
+    "body": {
+      "batch_id": "batch_ed1137dd2982",
+      "items": [
+        {
+          "path": "batch_ed1137dd2982/upload_853b9a3b936d4a94937c1c8dd27ad0af.png",
+          "filename": "upload_853b9a3b936d4a94937c1c8dd27ad0af.png",
+          "original_filename": "xrd.png",
+          "size": 2398
+        },
+        {
+          "path": "batch_ed1137dd2982/upload_97a957d600e54f21a9a79675e15981e0.png",
+          "filename": "upload_97a957d600e54f21a9a79675e15981e0.png",
+          "original_filename": "micro.png",
+          "size": 30352
+        }
+      ],
+      "count": 2,
+      "compressed_size": 29922,
+      "extracted_size": 32750
+    }
+  },
+  "archive_over_limit": {
+    "http": 200,
+    "body": {
+      "batch_id": "batch_e88c7a7abd6d",
+      "items": [
+        {
+          "path": "batch_e88c7a7abd6d/upload_5f4cb44984ac4b39827273333b841b7f.png",
+          "filename": "upload_5f4cb44984ac4b39827273333b841b7f.png",
+          "original_filename": "empty_0.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_2035ae3356cb4e11b8850c73d785cac1.png",
+          "filename": "upload_2035ae3356cb4e11b8850c73d785cac1.png",
+          "original_filename": "empty_1.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_fc7d750ef3e14ef1a53f65f35d5aa9be.png",
+          "filename": "upload_fc7d750ef3e14ef1a53f65f35d5aa9be.png",
+          "original_filename": "empty_2.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_639fa2851d7e4b04b73091acfd2f03d1.png",
+          "filename": "upload_639fa2851d7e4b04b73091acfd2f03d1.png",
+          "original_filename": "empty_3.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_09cfda207acd416a888bf44a91120637.png",
+          "filename": "upload_09cfda207acd416a888bf44a91120637.png",
+          "original_filename": "empty_4.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_9886e8ae81634ab09389690a08e5225a.png",
+          "filename": "upload_9886e8ae81634ab09389690a08e5225a.png",
+          "original_filename": "empty_5.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_f5f143d923b84a83be7f32886bcf05d8.png",
+          "filename": "upload_f5f143d923b84a83be7f32886bcf05d8.png",
+          "original_filename": "empty_6.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_d8861d59291443338a0e4d75565d95a6.png",
+          "filename": "upload_d8861d59291443338a0e4d75565d95a6.png",
+          "original_filename": "empty_7.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_ffef6a76ee3146a5a9c12910fd1d89c2.png",
+          "filename": "upload_ffef6a76ee3146a5a9c12910fd1d89c2.png",
+          "original_filename": "empty_8.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_0c6261a9857c41d69acb48c83dfd4380.png",
+          "filename": "upload_0c6261a9857c41d69acb48c83dfd4380.png",
+          "original_filename": "empty_9.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_fc9c2f0bda244999aaa81c37254e7d23.png",
+          "filename": "upload_fc9c2f0bda244999aaa81c37254e7d23.png",
+          "original_filename": "empty_10.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_d673720d4e034c0dbc867a12aee60df5.png",
+          "filename": "upload_d673720d4e034c0dbc867a12aee60df5.png",
+          "original_filename": "empty_11.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_8df116851d0d46f98b303947685d4513.png",
+          "filename": "upload_8df116851d0d46f98b303947685d4513.png",
+          "original_filename": "empty_12.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_6631b045e3f94a8ba44b1edab86e99a9.png",
+          "filename": "upload_6631b045e3f94a8ba44b1edab86e99a9.png",
+          "original_filename": "empty_13.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_1f85da412ea44d738f411e11868869c7.png",
+          "filename": "upload_1f85da412ea44d738f411e11868869c7.png",
+          "original_filename": "empty_14.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_0fc7b777fafd478b9c932b17a6ad0f81.png",
+          "filename": "upload_0fc7b777fafd478b9c932b17a6ad0f81.png",
+          "original_filename": "empty_15.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_c55137706882483594eaeb21c1a31ea6.png",
+          "filename": "upload_c55137706882483594eaeb21c1a31ea6.png",
+          "original_filename": "empty_16.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_504bd1c2c3724ba4992c883fc8457046.png",
+          "filename": "upload_504bd1c2c3724ba4992c883fc8457046.png",
+          "original_filename": "empty_17.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_49133784b21b47119396f2469c4617cc.png",
+          "filename": "upload_49133784b21b47119396f2469c4617cc.png",
+          "original_filename": "empty_18.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_0b9ced6c28b44e8ea8d9976990df0654.png",
+          "filename": "upload_0b9ced6c28b44e8ea8d9976990df0654.png",
+          "original_filename": "empty_19.png",
+          "size": 4
+        },
+        {
+          "path": "batch_e88c7a7abd6d/upload_f899eb903bed469c869566251e87d53a.png",
+          "filename": "upload_f899eb903bed469c869566251e87d53a.png",
+          "original_filename": "empty_20.png",
+          "size": 4
+        }
+      ],
+      "count": 21,
+      "compressed_size": 2228,
+      "extracted_size": 84
+    }
+  },
+  "paper_batch_summary": {
+    "name": "paper_batch_summary",
+    "path": "/v1/papers/batch",
+    "http_status": 200,
+    "request": {
+      "message": "请逐个总结文件的研究内容和图表情况。",
+      "items": [
+        {
+          "attachment_path": "upload_967570b52da944369a773c045450aeb7.pdf",
+          "display_name": "studio_integration_sample.pdf"
+        }
+      ],
+      "mode": "summary",
+      "session_id": "studio-batch-audit-90d3708a-pap"
+    },
+    "job_id": "job_d5b8b666fab9440c9cfb",
+    "job_status": "succeeded",
+    "result_http": 200,
+    "duration_ms": 2040.1,
+    "job_error": {
+      "code": null,
+      "detail": null
+    },
+    "envelope_status": "ok",
+    "outcome_class": null,
+    "summary": null,
+    "counts": null,
+    "review_required": false,
+    "artifact_ids": [
+      "d6bc63bcc9148992_88b35674",
+      "beb1bf0a35d15999_de193811",
+      "d9852d2c3cb904ce_4fef5a48"
+    ],
+    "item_count": 1,
+    "items_summary": [
+      {
+        "status": "ok",
+        "display_name": "studio_integration_sample.pdf",
+        "error": null
+      }
+    ],
+    "tool_names": []
+  },
+  "mixed_chat_batch": {
+    "name": "mixed_chat_batch",
+    "path": "/v1/chat/batch",
+    "http_status": 200,
+    "request": {
+      "message": "请逐个总结文件的研究内容，提取图表、曲线、坐标空间、可靠性和结构化信息。",
+      "items": [
+        {
+          "attachment_path": "upload_967570b52da944369a773c045450aeb7.pdf",
+          "display_name": "studio_integration_sample.pdf"
+        },
+        {
+          "attachment_path": "upload_351fb4953a834806836beeafaa9fa6dd.png",
+          "display_name": "02_xrd_pattern.png"
+        }
+      ],
+      "answer_mode": "deterministic",
+      "session_id": "studio-batch-audit-90d3708a-mix"
+    },
+    "job_id": "job_851a82623662463ab8eb",
+    "job_status": "succeeded",
+    "result_http": 200,
+    "duration_ms": 4051.6,
+    "job_error": {
+      "code": null,
+      "detail": null
+    },
+    "envelope_status": "degraded",
+    "outcome_class": "degraded",
+    "summary": null,
+    "counts": null,
+    "review_required": true,
+    "artifact_ids": [
+      "668fcdee2a501d70_879fb252",
+      "ba59c649970c237a_e941d6fb",
+      "8a5577c813818f92_9041e3ac"
+    ],
+    "item_count": 2,
+    "items_summary": [
+      {
+        "status": "degraded",
+        "display_name": "studio_integration_sample.pdf",
+        "error": null
+      },
+      {
+        "status": "degraded",
+        "display_name": "02_xrd_pattern.png",
+        "error": null
+      }
+    ],
+    "tool_names": []
+  },
+  "image_batch": {
+    "name": "image_batch",
+    "path": "/v1/chat/batch",
+    "http_status": 200,
+    "request": {
+      "message": "自动判断上传图片类型，并完成对应的材料图表分析。",
+      "items": [
+        {
+          "attachment_path": "upload_351fb4953a834806836beeafaa9fa6dd.png",
+          "display_name": "02_xrd_pattern.png"
+        },
+        {
+          "attachment_path": "upload_54932aa405f94ef29240c6faf02d9bb1.png",
+          "display_name": "01_micrograph.png"
+        }
+      ],
+      "answer_mode": "deterministic",
+      "session_id": "studio-batch-audit-90d3708a-img"
+    },
+    "job_id": "job_a3b1a26ebfe946ac84ed",
+    "job_status": "succeeded",
+    "result_http": 200,
+    "duration_ms": 4064.0,
+    "job_error": {
+      "code": null,
+      "detail": null
+    },
+    "envelope_status": "degraded",
+    "outcome_class": "degraded",
+    "summary": null,
+    "counts": null,
+    "review_required": true,
+    "artifact_ids": [
+      "ea5c2063ca705d94_1001c204",
+      "fa2a25464e65abd2_3ab31bab",
+      "4fba6b4755e690cb_70b60dee"
+    ],
+    "item_count": 2,
+    "items_summary": [
+      {
+        "status": "degraded",
+        "display_name": "02_xrd_pattern.png",
+        "error": null
+      },
+      {
+        "status": "degraded",
+        "display_name": "01_micrograph.png",
+        "error": null
+      }
+    ],
+    "tool_names": []
+  }
+}
