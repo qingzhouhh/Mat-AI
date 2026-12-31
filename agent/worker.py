@@ -3047,7 +3047,11 @@ def _tool_run(
     job: dict[str, Any],
 ) -> dict[str, Any]:
     """Run one registered MCP tool from the dynamic Tool Lab."""
-    from agent.tool_registry import load_callable_tools
+    from agent.tool_contracts import (
+        normalize_tool_result,
+        requires_explicit_confirmation,
+    )
+    from agent.tool_registry import load_callable_tools, load_tool_contracts
 
     tool_name = str(input_payload.get("tool_name") or "").strip()
     arguments = input_payload.get("arguments") or {}
@@ -3059,6 +3063,47 @@ def _tool_run(
     tool = tools.get(tool_name)
     if tool is None:
         raise ValueError(f"unknown tool: {tool_name}")
+    contract = load_tool_contracts().get(tool_name)
+    if contract is None:
+        envelope = normalize_tool_result(
+            tool_name,
+            {
+                "status": "error",
+                "error_code": "tool_contract_missing",
+                "error_class": "input_invalid",
+                "retryable": False,
+                "error": "工具缺少受治理的 Registry Contract，拒绝执行。",
+                "review_required": True,
+                "result": {
+                    "status": "needs_review",
+                    "reason_codes": ["tool_contract_missing"],
+                },
+            },
+        ).model_dump()
+        return _json_safe(_compact_tool_result(envelope))
+    if (
+        requires_explicit_confirmation(contract)
+        and input_payload.get("confirmed") is not True
+    ):
+        envelope = normalize_tool_result(
+            tool_name,
+            {
+                "status": "error",
+                "error_code": "confirmation_required",
+                "error_class": "input_invalid",
+                "retryable": False,
+                "error": "该工具需要显式确认，未调用工具实现。",
+                "review_required": True,
+                "result": {
+                    "status": "needs_review",
+                    "reason_codes": ["confirmation_required"],
+                    "requires_confirmation": True,
+                    "read_only": contract.read_only,
+                    "risk_level": contract.risk_level,
+                },
+            },
+        ).model_dump()
+        return _json_safe(_compact_tool_result(envelope))
     resolved = dict(arguments)
     user_root = _user_root(job)
     for key, value in list(resolved.items()):

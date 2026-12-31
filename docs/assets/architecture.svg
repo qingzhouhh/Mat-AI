@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1170" viewBox="0 0 1840 1170" role="img" aria-labelledby="title desc">
   <title id="title">Mat-AI 横向系统架构图</title>
-  <desc id="desc">从左到右展示网页版、命令版、REST 和 Codex 入口，API 网关，SQLite 持久化任务与四类 Worker，Agent 编排，七个 MCP Server 与四十四个工具，运行时与数据，以及统一结果契约、产物和人工复核。网页版与 REST 走 API/Job/Worker 主链路；命令版在进程内直连 Agent Core；Codex 通过 MCP 直连工具层。图中明确模型或 OCR 缺失、工具失败、作业异常与证据冲突时的显式降级。本图只描述默认运行链；默认关闭的 Agent Memory 已提供 opt-in Worker 上下文集成与受限 REST 管理入口，不画入默认主链，详见独立的 Agent Memory 架构图。</desc>
+  <desc id="desc">从左到右展示网页版、命令版、REST 和 Codex 入口，API 网关，SQLite 持久化任务与四类 Worker，Agent 编排，七个 MCP Server 与四十四个工具，运行时与数据，以及统一结果契约、产物和人工复核。网页版与 REST 走 API/Job/Worker 主链路；命令版在进程内直连 Agent Core；Codex 通过 MCP 直连工具层。图中明确模型或 OCR 缺失、工具失败、作业异常、证据冲突、写工具确认门槛以及 Dense 索引完整性失败时的显式降级。本图只描述默认运行链；默认关闭的 Agent Memory 已提供 opt-in Worker 上下文集成与受限 REST 管理入口，不画入默认主链，详见独立的 Agent Memory 架构图。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -304,8 +304,8 @@
 
     <text x="1270" y="748" class="section-label">统一通讯与实现</text>
     <text x="1270" y="773" class="card-sub">Streamable HTTP / stdio</text>
-    <text x="1270" y="794" class="card-sub">共用同一批确定性实现</text>
-    <text x="1270" y="815" class="card-sub-sm">保留 source / fallback / reasons</text>
+    <text x="1270" y="794" class="card-sub">共用实现 · 写工具确认门槛</text>
+    <text x="1270" y="815" class="card-sub-sm">source / fallback / degradation_reasons</text>
   </g>
 
   <!-- 6. Runtime, data and artifacts -->
@@ -347,8 +347,9 @@
     </g>
     <text x="1662" y="714" text-anchor="middle" class="card-title">本地数据与索引</text>
     <text x="1662" y="738" text-anchor="middle" class="card-sub">文献快照 · CIF / 相库</text>
-    <text x="1662" y="757" text-anchor="middle" class="card-sub">BM25 / dense 索引 · ELN</text>
-    <text x="1662" y="776" text-anchor="middle" class="card-sub">文件存储 · 来源可追溯</text>
+    <text x="1662" y="757" text-anchor="middle" class="card-sub">BM25 / Dense · 完整性校验</text>
+    <text x="1662" y="776" text-anchor="middle" class="card-sub">异常拒绝 → BM25 降级</text>
+    <text x="1662" y="795" text-anchor="middle" class="card-sub">ELN · 文件存储 · 来源可追溯</text>
   </g>
 
   <!-- Codex direct MCP bypass -->
@@ -365,7 +366,7 @@
     <rect x="48" y="928" width="1748" height="150" rx="18" fill="#fff1f2" stroke="#fda4af" stroke-width="2" filter="url(#shadow)"/>
     <rect x="68" y="944" width="226" height="30" rx="15" fill="#be123c"/>
     <text x="181" y="964" text-anchor="middle" class="stage-title">7 · 交付、契约与可追溯</text>
-    <text x="318" y="964" class="card-sub">所有路径共用同一份结果语义；降级需保留 source / fallback / degradation_reasons，不能让 partial / degraded 伪装成功</text>
+    <text x="318" y="964" class="card-sub">所有路径共用同一份结果语义；写操作须显式确认；降级保留 source / fallback / degradation_reasons，不能让 partial / degraded 伪装成功</text>
 
     <g filter="url(#shadow)">
       <rect x="68" y="990" width="492" height="68" rx="13" fill="#ffffff" stroke="#fda4af"/>

@@ -1,6 +1,6 @@
 # Mat-AI 当前未关闭问题清单
 
-快照日期：2026-12-30（UTC）  
+快照日期：2026-12-31（UTC）
 适用范围：本地 Studio、Agent、MCP、离线模型评估与数据治理  
 文档职责：本页汇总当前仍需关注的问题和真实边界，不替代历史审计。`docs/audit/` 下的冻结审计与历史快照保持只读。
 
@@ -8,6 +8,8 @@
 
 - 本地 Studio 和 7 个 MCP Server / 44 个工具可以运行；最近 Studio 功能样例覆盖 9/9 入口。
 - 最近 12 域实测报告中的 Job → Artifact 关联、非法化学式尾随字符、明显语料外检索三项已经关闭。
+- Dense 索引已完成治理级校验和默认路径切换；构建与运行时继续检查有限性、维度、零向量、Metadata 和 Chunk ID 一致性，异常索引会明确降级到 BM25。
+- Tool Lab 的写工具确认门槛已同时在 API 和 Worker 生效；未显式确认的请求不会进入工具实现，`/v1/jobs` 直接提交也不能绕过。
 - 当前最主要的功能缺口是曲线自动坐标校准，尤其是 Y 轴与复杂/小尺寸图表；系统目前会如实返回 `degraded` 或 `needs_review`。
 - 当前主要阻断来自许可、独立评测、人工审核和训练授权，不属于普通软件缺陷，不能用改阈值或补默认值绕过。
 
@@ -19,6 +21,9 @@
 | `FIX-02` | `LiFePO4@` 等非法尾随字符被静默忽略 | 化学式解析改为严格校验，非法字符返回 `invalid_formula` | `mcp_servers/structure.py` 只读调用复核 |
 | `FIX-03` | 明显语料外查询仍返回无关文献 | 增加实体校验与“词面覆盖 + Reranker”保守拒答；命中时返回 `needs_review` / `out_of_corpus` | `mcp_servers/literature.py`、`agent/tests/test_literature_retrieval.py`，定向测试通过 |
 | `FIX-04` | Tool Lab 的 `document_json` 上传字段未解析 | Worker 增加上传字段解析，修复后实时调用命中文献片段 | 最近 Studio 功能样例报告与回归测试 |
+| `FIX-05` | Dense 索引可被直接加载，非有限向量、零向量、维度或 Chunk 对应错误没有运行时门禁 | 构建和加载统一校验；异常抛出稳定原因码，文献检索明确降级到 BM25；索引文件替换会使语义组件缓存失效；缓存键纳入索引文件身份 | `agent/semantic_retrieval.py`、`mcp_servers/literature.py`、`agent/tests/test_wp10_7_rag_retrieval.py`、`agent/tests/test_wp8_fault_injection.py` |
+| `FIX-06` | `/v1/tools/run` 可直接调用 ELN 等受确认保护的写工具 | API 对未确认请求返回 `409 confirmation_required` 且不创建 Job；Worker 二次检查，确认前不调用工具函数；Studio 工具实验室增加显式确认框 | `agent/api.py`、`agent/worker.py`、`web/studio.html`、`agent/tests/test_worker_contracts.py`、`agent/tests/test_tool_contracts.py` |
+| `FIX-07` | 默认 Dense 索引含 3,797 条非有限向量，且与当前 BM25 Chunk 映射不一致 | 健康隔离索引通过治理级校验后原子切换为默认索引，原损坏目录完整保留；在线复验达到 `hybrid_full` | [Dense 索引恢复记录](audit/wp10_7_dense_index_recovery_20261231T022410Z/DENSE_INDEX_RECOVERY.md)、Job `job_490e4236d6de42dfa15d` |
 
 ## 3. 当前未关闭
 

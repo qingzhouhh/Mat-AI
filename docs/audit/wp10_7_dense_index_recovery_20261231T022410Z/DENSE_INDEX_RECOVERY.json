@@ -1,0 +1,52 @@
+{
+  "schema_version": "materials-agent/dense-index-recovery/v1",
+  "recorded_at": "2026-12-31T02:24:10Z",
+  "scope": "local_default_index_recovery",
+  "production_release": false,
+  "source_candidate": "docs/audit/wp10_7_1_5_rag_20261229T183643Z/isolated_dense_index",
+  "active_index": "data/semantic_index_qwen3_0.6b",
+  "corrupt_index_backup": "data/backups/semantic_index_qwen3_0.6b_corrupt_20261231T022410Z",
+  "governance_validation": {
+    "verified": true,
+    "errors": [],
+    "count": 14877,
+    "dimension": 1024,
+    "finite_cell_count": 15234048,
+    "nonfinite_vector_count": 0,
+    "zero_norm_vector_count": 0,
+    "missing_chunk_id_count": 0,
+    "extra_chunk_id_count": 0,
+    "duplicate_chunk_id_count": 0,
+    "duplicate_stable_chunk_id_count": 0,
+    "corpus_version": "2f24118a3f9425126e0ae5da72726d204c12c52d05486d274fef73e31c6824a6",
+    "index_version": "12e22ebe6257d2ba8561d69142f1f5b639d7e312ff9043a483483a976e599862",
+    "model_asset_id": "rag-qwen3-embedding-0-6b",
+    "model_manifest_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "model_weight_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+    "input_bm25_index_sha256": "e37c14e78b2b9ac334ba04a239db8261128136d5be561ed5d8240b7cf3aaacca"
+  },
+  "active_file_sha256": {
+    "embeddings.npy": "b2ac503b96e26717e286bdb1938aac1d8d883ffadef399a62d196abfa372c68e",
+    "metadata.json": "6501ba9a123409d6f736e3cd98a2553c02af7184f595ee344e250dcf5851a139"
+  },
+  "backup_file_sha256": {
+    "embeddings.npy": "8352620b871ca753bf77640e857457e18b85bc9caeb639e1e5c57903bf5a4b37",
+    "metadata.json": "b8ca27e20ed46f5980988a836f11bc934f2409418888831171c7823c0d5abc6b"
+  },
+  "live_verification": {
+    "job_id": "job_490e4236d6de42dfa15d",
+    "job_status": "succeeded",
+    "result_status": "ok",
+    "retrieval_mode": "hybrid_full",
+    "dense_loaded": true,
+    "dense_executed": true,
+    "dense_candidates": 30,
+    "fused_candidates": 20,
+    "reranker_executed": true,
+    "degradation_reasons": []
+  },
+  "rollback": {
+    "method": "Move the active directory aside and restore the preserved corrupt backup only if rollback to the known-bad historical state is explicitly required; normal runtime behavior rejects that backup and degrades to BM25.",
+    "historical_audit_modified": false
+  }
+}

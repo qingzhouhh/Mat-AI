@@ -29,6 +29,7 @@
 - [WP10.7.3 Reranker 报告](audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_3_RERANKER_REPORT.md)
 - [WP10.7.4 拒答边界](audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_4_FALSE_ACCEPT_REPORT.md)
 - [WP10.7.5 候选验收](audit/wp10_7_1_5_rag_20261229T183643Z/WP10_7_5_RAG_CANDIDATE_ACCEPTANCE.md)
+- [Dense 索引恢复与切换](audit/wp10_7_dense_index_recovery_20261231T022410Z/DENSE_INDEX_RECOVERY.md)
 
 ## BandGap
 

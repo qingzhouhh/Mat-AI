@@ -56,6 +56,9 @@ input_schema, output_schema, required_predecessors
 - 低置信、`needs_review` 或曲线与图例冲突时，不反复重跑，直接交给人工复核。
 - 写操作默认只尝试 1 次。只有工具明确支持幂等，或调用方提供幂等键时才会重放。
 - ELN 写入支持 `idempotency_key`。同一个键、同一份内容会返回已有记录；同一个键但内容不同会返回 `idempotency_conflict`，避免重复写入或覆盖。
+- 标记 `requires_confirmation`，或风险等级为 `high` / `critical` 的工具，不能只靠自然语言说明执行。`POST /v1/tools/run` 必须显式传 `confirmed: true`，否则返回 `409 confirmation_required`，不会创建 Job；Worker 在真正调用工具前会再次检查，因此直接提交 `tool.run` Job 也不能绕过该门槛。Studio 工具实验室会为这类工具显示确认勾选框。
+
+`confirmed: true` 只表示调用方明确确认了本次目标和参数，不等于人工审批已经完成，也不能替代 ELN 审批记录、权限校验或外部系统自身的授权。
 
 同步工具调用会在 `timeout_seconds` 内等待。超过上限后，调用方立即收到 `error.code=tool_timeout`，再按策略决定是否重试。Python 线程不能被安全强杀，因此超时线程可能在后台继续运行直到自然结束；`tool_timeout` 只表示调用方已停止等待，不表示工具副作用已经取消。非幂等写操作即使超时也只尝试 1 次，避免后台线程尚未结束时再次写入。
 

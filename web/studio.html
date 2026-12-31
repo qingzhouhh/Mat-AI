@@ -2441,6 +2441,10 @@
               <div class="hint">样例中的文件路径仅作示意；运行前请在下方文件字段上传真实文件。</div>
             </div>
             <div id="toolForm" class="form-grid"></div>
+            <label id="toolConfirmWrap" class="hint" style="display:none; margin-top:10px; align-items:flex-start; gap:8px">
+              <input id="toolConfirm" type="checkbox" style="width:auto; margin-top:3px">
+              <span>该工具会写入受治理数据。我已核对工具名称、目标对象和全部参数，并确认本次执行。</span>
+            </label>
             <div class="row" style="margin-top:12px">
               <button id="toolRun" class="primary" disabled>运行工具</button>
             </div>
@@ -2661,11 +2665,16 @@
         body: JSON.stringify({ message, items, mode, session_id: sessionId })
       });
     }
-    async function submitTool(toolName, args) {
+    async function submitTool(toolName, args, confirmed = false) {
       return api("/v1/tools/run", {
         method: "POST",
         headers: headers(true),
-        body: JSON.stringify({ tool_name: toolName, arguments: args, session_id: sessionId })
+        body: JSON.stringify({
+          tool_name: toolName,
+          arguments: args,
+          confirmed: Boolean(confirmed),
+          session_id: sessionId
+        })
       });
     }
     function parseJobFailure(status, result) {
@@ -5467,6 +5476,11 @@
         server.tools.map((tool) => ({ ...tool, server: server.name }))
       );
     }
+    function toolNeedsConfirmation(tool) {
+      return Boolean(
+        tool?.requires_confirmation || ["high", "critical"].includes(tool?.risk_level)
+      );
+    }
     function renderToolList() {
       const query = $("toolSearch").value.toLowerCase().trim();
       const groups = {};
@@ -5529,6 +5543,9 @@
       $("toolExampleWrap").hidden = !example;
       $("toolExample").textContent = example ? JSON.stringify(example, null, 2) : "";
       $("toolFillExample").disabled = !example;
+      const needsConfirmation = toolNeedsConfirmation(tool);
+      $("toolConfirmWrap").style.display = needsConfirmation ? "flex" : "none";
+      $("toolConfirm").checked = false;
       const schema = tool.input_schema || {};
       const required = new Set(schema.required || []);
       $("toolForm").innerHTML = "";
@@ -5623,6 +5640,14 @@
     $("toolSearch").oninput = renderToolList;
     $("toolRun").onclick = async () => {
       if (!state.selectedTool) return;
+      if (toolNeedsConfirmation(state.selectedTool) && !$("toolConfirm").checked) {
+        setStatus(
+          $("toolStatus"),
+          "该工具会写入受治理数据，请先勾选确认后再运行。",
+          true
+        );
+        return;
+      }
       $("toolRun").disabled = true;
       try {
         setStatus($("toolStatus"), "正在准备参数…");
@@ -5644,7 +5669,11 @@
             args[name] = input.value;
           }
         }
-        const created = await submitTool(state.selectedTool.name, args);
+        const created = await submitTool(
+          state.selectedTool.name,
+          args,
+          $("toolConfirm").checked
+        );
         const result = await streamJob(created.job.job_id, (job, count) => {
           setStatus($("toolStatus"), progressLabel(job, count));
         });

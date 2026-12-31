@@ -10,7 +10,9 @@ Mat-AI 是面向材料科研的多模态分析与证据管理 Agent 工作台，
 
 > **设计原则**：能计算的任务直接调用确定性工具；需要理解的任务再交给模型。结果保留输入、来源、单位、坐标空间、降级状态、Trace 和人工复核边界。
 
-[![Mat-AI 系统架构](docs/assets/architecture.svg)](docs/assets/architecture.svg)
+![Mat-AI 系统架构](docs/assets/architecture.svg)
+
+如当前 Markdown 预览器未显示内嵌 SVG，可直接打开 [系统架构原图](docs/assets/architecture.svg)。
 
 **快速导航**：[当前状态](#当前状态) · [主要能力](#主要能力) · [系统架构](#系统架构) · [快速开始](#快速开始) · [文档](#文档)
 
@@ -19,6 +21,7 @@ Mat-AI 是面向材料科研的多模态分析与证据管理 Agent 工作台，
 - 工具层：7 个 MCP Server、44 个工具，覆盖文献、材料数据、结构、计算、曲线和 ELN。
 - 交付状态：`demo_ready_with_restrictions`；正式发布仍为 `release_ready=false`，没有生产切换授权。
 - Agent Memory：隔离 SQLite/FTS5 opt-in 初版，默认关闭；召回标记为 `context_only`，不属于工具 Evidence。
+- 文献检索：BM25、Dense 与 Reranker 可用；Dense 索引已完成治理级校验和原子切换，加载异常仍会显式降级到 BM25。
 - BandGap：保留成分级历史 RF 基线；结构模型、训练授权和独立 Holdout 尚未通过准入。
 - 主要阻断与能力边界见 [当前未关闭问题](docs/CURRENT_OPEN_ISSUES.md) 和 [已知限制](docs/KNOWN_LIMITATIONS.md)。
 
@@ -50,7 +53,7 @@ Single Agent Orchestrator ── Job / Trace / Review / Artifact / Memory
 
 网页与 REST 走完整任务队列；CLI 在进程内运行 Agent；Codex/MCP 由外部 Harness 规划并直接调用工具。三者复用同一批工具和返回约定。
 
-`local`、`api`、`dual` 是同一套 `agent.api:app` 的运行 profile，不是三套业务实现。差异仅在监听地址、鉴权、身份过滤和限流；`dual` 模式会校验入口间的源码、配置和 OpenAPI 指纹。详见 [系统架构](docs/ARCHITECTURE.md) 和 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
+`local`、`api`、`dual` 是同一套 `agent.api:app` 的运行 profile，不是三套业务实现。差异仅在监听地址、鉴权、身份过滤和限流；`dual` 模式会校验入口间的源码、配置和 OpenAPI 指纹。完整分层、检索门禁和降级边界见 [系统架构](docs/ARCHITECTURE.md)，示意图见 [系统架构 SVG](docs/assets/architecture.svg)，接入说明见 [操作与 Harness 接入指南](docs/OPERATIONS_AND_HARNESS_GUIDE_CN.md)。
 
 ## 快速开始
 

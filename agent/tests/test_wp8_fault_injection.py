@@ -102,12 +102,117 @@ def test_fault_embedding_load_failure_degrades_explicitly(monkeypatch: pytest.Mo
     def failed_embedder(*_args: Any, **_kwargs: Any) -> Any:
         raise RuntimeError("embedding model load failed")
 
+    monkeypatch.setattr(literature, "DenseIndex", lambda *_args, **_kwargs: object())
     monkeypatch.setattr(literature, "Qwen3Embedder", failed_embedder)
     components, status = literature._semantic_components(cfg)
     assert components == (None, None, None)
     assert status["degraded"] is True
     assert status["degradation_reasons"] == ["dense_component_load_failed"]
     assert status["retrieval_mode"] == "bm25_only"
+    literature._SEMANTIC_CACHE.clear()
+
+
+def test_fault_corrupt_dense_index_degrades_before_loading_embedder(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    literature._SEMANTIC_CACHE.clear()
+    cfg = copy.deepcopy(literature._load_config())
+    index_dir = tmp_path / "dense"
+    model_dir = tmp_path / "embed-model"
+    index_dir.mkdir()
+    model_dir.mkdir()
+    np.save(
+        index_dir / "embeddings.npy",
+        np.asarray([[1.0, 0.0], [np.nan, 1.0]], dtype=np.float32),
+    )
+    (index_dir / "metadata.json").write_text(
+        json.dumps({
+            "count": 2,
+            "dimension": 2,
+            "chunk_ids": [1, 2],
+            "sources": ["a.md", "b.md"],
+        }),
+        encoding="utf-8",
+    )
+    cfg["retrieval"].update({
+        "use_dense": True,
+        "use_reranker": False,
+        "semantic_index_dir": str(index_dir),
+        "embedding_model": str(model_dir),
+    })
+    monkeypatch.setenv("MATERIAL_AGENT_ALLOW_CPU_SEMANTIC_RETRIEVAL", "true")
+    monkeypatch.setattr("torch.cuda.is_available", lambda: False)
+    monkeypatch.setattr(literature, "bind_rag_runtime_models", lambda *_args, **_kwargs: {})
+    monkeypatch.setattr(
+        literature,
+        "Qwen3Embedder",
+        lambda *_args, **_kwargs: pytest.fail("embedder must not load for corrupt index"),
+    )
+
+    components, status = literature._semantic_components(cfg)
+
+    assert components == (None, None, None)
+    assert status["degraded"] is True
+    assert status["retrieval_mode"] == "bm25_only"
+    assert "dense_index_integrity_failed" in status["degradation_reasons"]
+    assert "nonfinite_embeddings" in status["dense_integrity_errors"]
+    literature._SEMANTIC_CACHE.clear()
+
+
+def test_semantic_cache_invalidates_when_dense_index_is_replaced(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    literature._SEMANTIC_CACHE.clear()
+    index_dir = tmp_path / "dense"
+    model_dir = tmp_path / "embed-model"
+    index_dir.mkdir()
+    model_dir.mkdir()
+    np.save(
+        index_dir / "embeddings.npy",
+        np.eye(2, dtype=np.float32),
+    )
+    metadata = {
+        "count": 2,
+        "dimension": 2,
+        "chunk_ids": [1, 2],
+        "sources": ["a.md", "b.md"],
+    }
+    (index_dir / "metadata.json").write_text(
+        json.dumps(metadata),
+        encoding="utf-8",
+    )
+    cfg = copy.deepcopy(literature._load_config())
+    cfg["retrieval"].update({
+        "use_dense": True,
+        "use_reranker": False,
+        "semantic_index_dir": str(index_dir),
+        "embedding_model": str(model_dir),
+    })
+    loads: list[str] = []
+
+    class FakeDenseIndex:
+        def __init__(self, path: Path):
+            loads.append(str(path))
+
+    class FakeEmbedder:
+        def __init__(self, *_args: Any, **_kwargs: Any):
+            pass
+
+    monkeypatch.setenv("MATERIAL_AGENT_ALLOW_CPU_SEMANTIC_RETRIEVAL", "true")
+    monkeypatch.setattr("torch.cuda.is_available", lambda: False)
+    monkeypatch.setattr(literature, "bind_rag_runtime_models", lambda *_args, **_kwargs: {})
+    monkeypatch.setattr(literature, "DenseIndex", FakeDenseIndex)
+    monkeypatch.setattr(literature, "Qwen3Embedder", FakeEmbedder)
+
+    literature._semantic_components(cfg)
+    replacement = tmp_path / "metadata.replacement.json"
+    replacement.write_text(json.dumps(metadata), encoding="utf-8")
+    replacement.replace(index_dir / "metadata.json")
+    literature._semantic_components(cfg)
+
+    assert len(loads) == 2
     literature._SEMANTIC_CACHE.clear()
 
 
@@ -154,7 +259,7 @@ def test_fault_empty_dense_search_falls_back_to_bm25(tmp_path: Path) -> None:
         "query",
         chunks,
         [{"chunk_id": 7, "score": 1.25}],
-        DenseIndex(index_dir),
+        DenseIndex(index_dir, validate_integrity=False),
         FixedEmbedder(),  # type: ignore[arg-type]
         None,
         top_k=1,

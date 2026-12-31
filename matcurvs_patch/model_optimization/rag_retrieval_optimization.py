@@ -1746,7 +1746,9 @@ def run_wp10_7_rag_retrieval(
         (dense_dir / "metadata.json").is_file()
         and (dense_dir / "embeddings.npy").is_file()
     ):
-        dense_index = DenseIndex(dense_dir)
+        # WP10.7 audit must inspect the original index even when it is known
+        # to be corrupt; runtime literature retrieval uses the strict default.
+        dense_index = DenseIndex(dense_dir, validate_integrity=False)
         dense_metadata = dense_index.metadata
         dense_shape = dense_index.embeddings.shape
     model_audit, verified_model_paths = audit_model_assets(

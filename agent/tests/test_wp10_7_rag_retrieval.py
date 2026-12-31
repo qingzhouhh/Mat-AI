@@ -8,6 +8,11 @@ import numpy as np
 import pytest
 
 from agent.retriever import build_index, load_index_cached
+from agent.semantic_retrieval import (
+    DenseIndex,
+    DenseIndexIntegrityError,
+    build_dense_index,
+)
 from matcurvs_patch.model_optimization.rag_retrieval_optimization import (
     ModelFactories,
     apply_metadata_filter,
@@ -203,6 +208,110 @@ def test_index_audit_reports_missing_dense_and_duplicate_text() -> None:
     ] == 1
     assert audit["duplicates"]["normalized_text_duplicate_group_count"] == 1
     assert audit["duplicates"]["cross_source_duplicate_group_count"] == 1
+
+
+@pytest.mark.parametrize(
+    ("embeddings", "metadata_patch", "expected_reason"),
+    [
+        (
+            np.asarray([[1.0, 0.0], [np.nan, 1.0]], dtype=np.float32),
+            {},
+            "nonfinite_embeddings",
+        ),
+        (
+            np.asarray([[1.0, 0.0], [0.0, 0.0]], dtype=np.float32),
+            {},
+            "zero_norm_embeddings",
+        ),
+        (
+            np.asarray([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32),
+            {"dimension": 3},
+            "metadata_dimension_mismatch",
+        ),
+        (
+            np.asarray([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32),
+            {"count": 1},
+            "metadata_count_mismatch",
+        ),
+    ],
+)
+def test_dense_index_loader_fails_closed_for_corrupt_vector_contract(
+    tmp_path: Path,
+    embeddings: np.ndarray,
+    metadata_patch: dict[str, object],
+    expected_reason: str,
+) -> None:
+    index_dir = tmp_path / "dense"
+    index_dir.mkdir()
+    np.save(index_dir / "embeddings.npy", embeddings)
+    metadata: dict[str, object] = {
+        "count": 2,
+        "dimension": 2,
+        "chunk_ids": [10, 11],
+        "sources": ["a.md", "b.md"],
+    }
+    metadata.update(metadata_patch)
+    (index_dir / "metadata.json").write_text(
+        json.dumps(metadata),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(DenseIndexIntegrityError) as raised:
+        DenseIndex(index_dir)
+
+    assert expected_reason in raised.value.reason_codes
+
+
+def test_dense_index_builder_rejects_invalid_vectors_before_commit(
+    tmp_path: Path,
+) -> None:
+    class InvalidEmbedder:
+        model_path = "fixture-embedding-model"
+
+        def embed(self, texts, *, is_query=False, batch_size=16):
+            rows = len(list(texts))
+            return np.full((rows, 4), np.nan, dtype=np.float32)
+
+    output = tmp_path / "dense"
+    chunks = [
+        {"chunk_id": 1, "text": "first", "source": "a.md"},
+        {"chunk_id": 2, "text": "second", "source": "b.md"},
+    ]
+
+    with pytest.raises(DenseIndexIntegrityError, match="nonfinite_embeddings"):
+        build_dense_index(chunks, InvalidEmbedder(), output)  # type: ignore[arg-type]
+
+    assert not (output / "embeddings.npy").exists()
+    assert not (output / "metadata.json").exists()
+
+
+def test_dense_index_builder_writes_verified_metadata(tmp_path: Path) -> None:
+    class ValidEmbedder:
+        model_path = "fixture-embedding-model"
+
+        def embed(self, texts, *, is_query=False, batch_size=16):
+            rows = len(list(texts))
+            values = np.zeros((rows, 4), dtype=np.float32)
+            values[:, 0] = 1.0
+            return values
+
+    output = tmp_path / "dense"
+    chunks = [
+        {"chunk_id": 1, "text": "first", "source": "a.md"},
+        {"chunk_id": 2, "text": "second", "source": "b.md"},
+    ]
+
+    metadata = build_dense_index(
+        chunks,
+        ValidEmbedder(),  # type: ignore[arg-type]
+        output,
+    )
+    loaded = DenseIndex(output)
+
+    assert metadata["integrity"]["verified"] is True
+    assert metadata["integrity"]["nonfinite_vector_count"] == 0
+    assert metadata["integrity"]["zero_norm_vector_count"] == 0
+    assert loaded.integrity["verified"] is True
 
 
 def test_controlled_queries_resolve_from_real_corpus_without_paths() -> None:

@@ -120,6 +120,9 @@ def test_studio_tool_lab_exposes_chinese_names_guides_and_examples() -> None:
         "tool.description_zh",
         "tool.example_args",
         "fillToolExample",
+        "toolConfirmWrap",
+        "toolNeedsConfirmation",
+        "requires_confirmation",
     ):
         assert marker in studio
 

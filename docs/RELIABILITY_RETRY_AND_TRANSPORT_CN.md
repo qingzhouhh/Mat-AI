@@ -15,6 +15,7 @@
 | 模型权重、OCR、Plottracer 或 GPU 缺失 | 核心服务可启动，对应能力标记 `unavailable` / `degraded`；确定性计算继续 | `/ready`、`verify_model_assets.py`、`degradation_reasons` | “进程在跑”不等于完整视觉能力已就绪 |
 | 对话模型连接暂时失败 | 在 `agent.max_tries` 内重试；仍失败则返回 `model_unavailable` | `error_code`、`attempts`、日志 | 图片/PDF/结构/单位/XRD 的确定性结果不会因此全部失效 |
 | MatCurvs/Plottracer/PDF 后端失败 | 按后备链继续，并标明实际使用的替代引擎 | `status`、`source`、`fallback`、`caveat` | `degraded` 结果不能冒充官方 checkpoint 或完整精度 |
+| Dense 索引损坏、维度不符或含非有限值 | 不加载该索引，不做向量检索，明确降级到 BM25 | `degradation_reasons`、`dense_index_integrity_failed`、`dense_executed=false` | 关键词检索仍可用，但本轮不能声称使用语义召回 |
 | 页面 SSE 断开或隧道不支持流式 | 后台 Job 不取消；浏览器改为 HTTP 轮询状态与回答增量 | Network 中的 `/events` 与 `/v1/jobs/{id}` | 页面显示中断不等于后台任务失败 |
 | 证据低置信、曲线数/图例冲突 | 不盲目重跑模型；标记 `needs_review` / `review_required` | `review_ids`、冲突项、`coordinate_space` | Job `succeeded` 不等于科研结果 `ok` |
 | 输入非法、越权路径、401/403/404 | 直接报错，不重试、不换引擎掩盖 | HTTP 状态、`error_class`、`detail` | 权限和输入错误应该直接暴露，不该被重试掩盖 |
@@ -26,6 +27,7 @@
 | 层级 | 触发条件 | 系统行为 | 用户能看到什么 |
 | --- | --- | --- | --- |
 | 1. 部署缺件 | 模型权重、OCR、Plottracer、GPU 或本地索引缺失 | 允许核心进程启动；只把对应能力标为 `unavailable` / `degraded` | `/ready`、页面能力卡片和日志显示具体缺失项 |
+| 1a. 索引完整性失败 | Dense 数组含 NaN/Inf、零向量、维度或 Chunk 映射不一致 | 构建阶段阻止覆盖，运行阶段拒绝加载并降级 BM25 | `dense_index_integrity_failed` 和具体原因码 |
 | 2. 路由改道 | 按附件类型或任务内容走确定性路径；模型不可用 | 图片/PDF 优先走确定性分析器；普通问答需要模型时返回明确错误 | 页面显示“模型服务暂不可用；图片或 PDF 的确定性分析仍可用” |
 | 3. 工具内部降级 | MatCurvs 官方链、视觉模型、OCR、PDF 后端或外部服务失败 | 按预设的替代算法或后备工具继续执行，并写入 `source`、`fallback`、`degradation_reasons` | 结果仍可用，但 `status=degraded/partial`，并附提示 |
 | 4. 作业层重试 | 临时超时、模型不可用、Worker 租约过期 | 按作业策略重新入队；超过 `max_attempts` 或总截止时间后失败 | Job 的 `attempt_count/max_attempts` 和 SSE 状态可见 |
@@ -80,6 +82,19 @@
 - `llama-server` 或 Ollama 不可用时，文本规划/回答返回 `model_unavailable`。
 - 图片、PDF、结构、单位、电荷、XRD 计算等确定性工具仍可运行。
 - `/ready` 会区分 `chat=ok`、`chat=unavailable` 与 `vision=degraded`，不能只看进程有没有在跑。
+
+#### 文献检索与 Dense 索引
+
+```text
+BM25 关键词检索 + Dense 语义检索
+  -> Dense 先做完整性校验（形状、维度、有限性、零向量、Chunk/Metadata 对应）
+  -> 校验通过时才做向量召回；否则记录 dense_index_integrity_failed 并跳过 Dense
+  -> 融合候选（Dense 跳过后保留 BM25 候选）
+  -> Reranker 可用时重排；不可用时保留融合顺序并标注
+  -> 实体、条件和证据检查后再组织答案
+```
+
+Dense 只能补语义召回，不能替代 BM25、Reranker 或科学证据检查。坏索引被拒绝时，结果必须保留 `dense_loaded=false`、`dense_executed=false`、`degradation_reasons`，不能把仅由 BM25 返回的结果标成完整混合检索。
 
 ### 1.4 哪些情况不该重试或降级
 

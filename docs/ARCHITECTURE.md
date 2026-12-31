@@ -109,6 +109,14 @@ public launcher --profile public --> :8091 ─┘
 
 `/version.runtime_contract` 暴露非敏感指纹：`source_fingerprint`、`configuration_fingerprint` 和 `openapi_fingerprint`。`scripts/check_api_consistency.py` 读取两个入口的指纹，与当前工作区的源码和配置指纹比较，并比较 `/health`、`/ready`、版本信息、完整 OpenAPI、网页/静态资源、确定性接口和 422 错误格式。`dual` 模式的 `start` 和 `status` 都会做这个检查；两个入口不一致，或都停留在旧代码上，部署状态就会报失败。
 
+#### 2.2.3 文献检索：BM25、Dense 与 Reranker
+
+- **BM25** 按词面匹配候选 Chunk，擅长精确术语、化学式和编号，也是 Dense 不可用时保留的确定性检索路径。
+- **Dense** 用 Embedding 模型计算语义相似度，用于补足同义表达和自然语言问法；它只负责召回，不负责生成答案，也不能单独充当科学事实证据。
+- **Reranker** 对融合后的候选重新排序；缺失时保留原融合顺序并明确标记降级，不能把未重排结果说成已重排结果。
+
+Dense 索引在构建和加载时统一检查二维数组形状、维度、非有限值、零向量、Metadata 数量、Chunk ID 唯一性和来源数量。构建结果通过校验后才以原子替换提交；校验失败不会覆盖已有索引。运行加载失败时，文献检索不会继续做向量乘加或加载 Embedding 模型，而是记录 `dense_index_integrity_failed` 及具体原因，并降级到 BM25。索引文件大小、修改时间和 inode 纳入缓存身份，修复后的索引不会继续命中旧的失败缓存。
+
 ### 2.3 Agent 与工具注册层
 
 | 模块 | 职责 |
@@ -126,7 +134,7 @@ public launcher --profile public --> :8091 ─┘
 
 `Skill` 在本项目里是策略和领域先验，不是独立运行时 Skill Engine，也不是绕过 Tool 的数值计算层。`SKILLS.md` 是供人和代码 Agent 阅读的任务分类、工具对照与证据边界，运行时代码中不存在由该 Markdown 文件动态装载的调度器。相关策略实际分布在 `agent/request_router.py`（保守的队列提示）、`agent/planning/` 与 `agent/routing/`（语义规划、参数校验和路由边界）、`agent/core.py`（`answer_mode`、确定性快路径和领域回答）、`agent/chart_analyzer.py` 和 `agent/analyzers/`（图型和表征规则）、`matcurvs_patch/characterization_priors.py`（XPS/EIS 等领域先验），以及 `AGENTS.md` / `SKILLS.md`（协作约定、任务到工具的对照和限制）。真正的公式、解析、曲线追踪和数据库查询仍由 Tool 完成。
 
-阶段五后，ReAct 中的语义选工具走 `StructuredPlanner -> PlanValidator -> PlannerRouter`。显式附件路径、写操作确认、超时和权限仍由确定性规则控制。Planner 不执行工具，也不能在输出中自行批准写操作。完整说明见 [阶段五：单 Agent 编排与工具体系](STAGE5_AGENT_CORE_CN.md)。
+阶段五后，ReAct 中的语义选工具走 `StructuredPlanner -> PlanValidator -> PlannerRouter`。显式附件路径、写操作确认、超时和权限仍由确定性规则控制。Planner 不执行工具，也不能在输出中自行批准写操作。标记 `requires_confirmation` 或风险等级为 `high` / `critical` 的工具必须在 API 和 Worker 两层显式确认：未确认的 `/v1/tools/run` 返回 `409 confirmation_required`，不会创建 Job；直接提交 `tool.run` Job 也不能绕过 Worker 复核。完整说明见 [阶段五：单 Agent 编排与工具体系](STAGE5_AGENT_CORE_CN.md) 与 [工具契约与 Trace](TOOL_CONTRACTS_AND_TRACING.md)。
 
 ### 2.4 MCP 工具平台
 

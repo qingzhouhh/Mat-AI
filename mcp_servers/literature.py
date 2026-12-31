@@ -46,6 +46,7 @@ from agent.literature_metadata import (  # noqa: E402
 from agent.semantic_retrieval import (  # noqa: E402
     BGEReranker,
     DenseIndex,
+    DenseIndexIntegrityError,
     Qwen3Embedder,
     hybrid_search,
 )
@@ -100,6 +101,15 @@ def _cached_semantic_result(cache_key: str) -> tuple[tuple[Any, Any, Any], dict[
             _SEMANTIC_CACHE_AT.pop(cache_key, None)
             return None
     return components, status
+
+
+def _path_identity(path: Path) -> list[int] | None:
+    """Return a cheap identity that changes when an atomic file is replaced."""
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    return [int(stat.st_size), int(stat.st_mtime_ns), int(stat.st_ino)]
 
 
 def _load_config() -> dict[str, Any]:
@@ -383,6 +393,18 @@ def _semantic_components(
             "retrieval": retrieval,
             "allow_cpu": allow_cpu,
             "minimum_free_gib": minimum_free,
+            "dense_index_files": {
+                "metadata": _path_identity(
+                    ROOT
+                    / str(retrieval.get("semantic_index_dir") or "")
+                    / "metadata.json"
+                ),
+                "embeddings": _path_identity(
+                    ROOT
+                    / str(retrieval.get("semantic_index_dir") or "")
+                    / "embeddings.npy"
+                ),
+            },
         },
         sort_keys=True,
     )
@@ -452,6 +474,12 @@ def _semantic_components(
             else:
                 dense_index = DenseIndex(index_dir)
                 embedder = Qwen3Embedder(model_path)
+        except DenseIndexIntegrityError as exc:
+            dense_index = None
+            embedder = None
+            reasons.append("dense_index_integrity_failed")
+            reasons.extend(exc.reason_codes)
+            status["dense_integrity_errors"] = list(exc.reason_codes)
         except Exception as exc:
             dense_index = None
             embedder = None

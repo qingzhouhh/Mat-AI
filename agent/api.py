@@ -208,6 +208,7 @@ _VALIDATION_FIELD_LABELS = {
     "session_id": "会话编号",
     "tool_name": "工具名称",
     "arguments": "工具参数",
+    "confirmed": "确认标记",
 }
 
 
@@ -526,6 +527,7 @@ class MemoryDecisionRequest(BaseModel):
 class ToolRunCreate(BaseModel):
     tool_name: str = Field(min_length=1, max_length=128)
     arguments: dict[str, Any] = Field(default_factory=dict)
+    confirmed: bool = False
     session_id: str = Field(
         default="tool-session",
         min_length=1,
@@ -1741,14 +1743,41 @@ def submit_paper_batch(
     )
 
 
-@app.post("/v1/tools/run")
+@app.post("/v1/tools/run", response_model=None)
 def submit_tool_run(
     request: Request,
     payload: ToolRunCreate,
     x_user_id: str = Header(default="local-user"),
     x_session_id: str | None = Header(default=None),
     x_request_id: str | None = Header(default=None),
-) -> dict[str, Any]:
+) -> dict[str, Any] | JSONResponse:
+    from agent.tool_contracts import requires_explicit_confirmation
+    from agent.tool_registry import load_tool_contracts
+
+    contract = load_tool_contracts().get(payload.tool_name)
+    if contract is None:
+        return _error_response(
+            request,
+            status_code=404,
+            detail="unknown_tool",
+            error_code="unknown_tool",
+            retryable=False,
+        )
+    if requires_explicit_confirmation(contract) and not payload.confirmed:
+        return _error_response(
+            request,
+            status_code=409,
+            detail=(
+                "该工具会修改受治理数据，必须先显式确认目标与参数后再执行。"
+            ),
+            error_code="confirmation_required",
+            retryable=False,
+            errors=[{
+                "loc": "confirmed",
+                "type": "confirmation_required",
+                "message": "requires explicit confirmation",
+            }],
+        )
     session_id = x_session_id or payload.session_id
     job_payload = JobCreate(
         operation="tool.run",
@@ -1756,6 +1785,7 @@ def submit_tool_run(
         input={
             "tool_name": payload.tool_name,
             "arguments": payload.arguments,
+            "confirmed": bool(payload.confirmed),
         },
     )
     return submit_job(

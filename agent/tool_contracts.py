@@ -102,6 +102,14 @@ class ToolRegistryContract(BaseModel):
     required_predecessors: list[str] = Field(default_factory=list)
 
 
+def requires_explicit_confirmation(contract: ToolRegistryContract) -> bool:
+    """Return whether direct execution needs an explicit confirmation flag."""
+    return bool(
+        contract.requires_confirmation
+        or contract.risk_level in {"high", "critical"}
+    )
+
+
 @dataclass(frozen=True)
 class ToolCallPolicy:
     timeout_seconds: int

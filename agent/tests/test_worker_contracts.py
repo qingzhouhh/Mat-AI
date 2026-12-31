@@ -22,6 +22,7 @@ from agent.job_store import (
     get_job,
     update_job,
 )
+from agent.tool_contracts import ToolRegistryContract
 from agent.worker import (
     HANDLERS,
     PERSISTENT_AGENT_OPERATIONS,
@@ -113,6 +114,79 @@ def test_tool_run_resolves_document_json_upload(tmp_path: Path, monkeypatch) -> 
     assert captured["query"] == "Rietveld"
     assert captured["top_k"] == 3
     assert result["status"] == "ok"
+
+
+def test_tool_run_requires_confirmation_before_invoking_write_tool(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[dict[str, object]] = []
+
+    def fake_record_experiment(**kwargs):
+        calls.append(dict(kwargs))
+        return {"status": "ok", "experiment_id": "exp_confirmed"}
+
+    contract = ToolRegistryContract(
+        tool_name="record_experiment",
+        category="eln",
+        server="materials-eln",
+        read_only=False,
+        idempotent=True,
+        risk_level="medium",
+        requires_confirmation=True,
+        permissions=["write", "confirm"],
+    )
+    monkeypatch.setattr(
+        "agent.tool_registry.load_callable_tools",
+        lambda: {"record_experiment": fake_record_experiment},
+    )
+    monkeypatch.setattr(
+        "agent.tool_registry.load_tool_contracts",
+        lambda: {"record_experiment": contract},
+    )
+
+    blocked = _tool_run(
+        {
+            "tool_name": "record_experiment",
+            "arguments": {"record": {"title": "LiFePO4"}},
+            "confirmed": False,
+        },
+        _job("tool-user"),
+    )
+
+    assert calls == []
+    assert blocked["status"] == "error"
+    assert blocked["error"]["code"] == "confirmation_required"
+    assert blocked["result"]["status"] == "needs_review"
+
+    allowed = _tool_run(
+        {
+            "tool_name": "record_experiment",
+            "arguments": {"record": {"title": "LiFePO4"}},
+            "confirmed": True,
+        },
+        _job("tool-user"),
+    )
+
+    assert len(calls) == 1
+    assert allowed["status"] == "ok"
+
+
+def test_tools_run_api_rejects_unconfirmed_write_before_queueing() -> None:
+    response = TestClient(app).post(
+        "/v1/tools/run",
+        json={
+            "tool_name": "record_approval",
+            "arguments": {
+                "experiment_id": "exp-1",
+                "action": "record_experiment",
+                "decision": "approved",
+            },
+            "confirmed": False,
+        },
+    )
+
+    assert response.status_code == 409
+    assert response.json()["error_code"] == "confirmation_required"
 
 
 def test_tool_run_preserves_business_error_envelope_in_succeeded_job(

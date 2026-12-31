@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import uuid
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -12,6 +14,131 @@ from matcurvs_patch.runtime.model_runtime import (
     ModelLoadRequest,
     TransformersAutoModelAdapter,
 )
+
+
+DENSE_INDEX_SCHEMA = "mat-ai/dense-index/v2"
+
+
+class DenseIndexIntegrityError(ValueError):
+    """Raised when a dense index cannot be trusted for retrieval."""
+
+    def __init__(self, errors: list[str], diagnostics: dict[str, Any]) -> None:
+        self.reason_codes = sorted(set(errors))
+        self.diagnostics = diagnostics
+        super().__init__(
+            "dense_index_integrity_failed:"
+            + ",".join(self.reason_codes)
+        )
+
+
+def validate_dense_index_integrity(
+    embeddings: np.ndarray | Iterable[Iterable[float]],
+    metadata: dict[str, Any],
+) -> dict[str, Any]:
+    """Validate dense vectors and their one-to-one chunk metadata binding.
+
+    The function is shared by the index builder and runtime loader so a
+    malformed index cannot be accepted on load or committed during a build.
+    """
+    errors: list[str] = []
+    try:
+        array = np.asarray(embeddings, dtype=np.float32)
+    except (TypeError, ValueError):
+        array = np.asarray([], dtype=np.float32)
+        errors.append("embeddings_not_numeric")
+
+    if array.ndim != 2:
+        errors.append("embeddings_not_2d")
+        row_count = int(array.shape[0]) if array.ndim else 0
+        dimension = 0
+        nonfinite_cells = int(array.size)
+        nonfinite_vectors = row_count
+        zero_vectors = 0
+        finite_verified = False
+    else:
+        row_count, dimension = (int(array.shape[0]), int(array.shape[1]))
+        finite_mask = np.isfinite(array)
+        nonfinite_cells = int((~finite_mask).sum())
+        nonfinite_vectors = int((~finite_mask.all(axis=1)).sum())
+        finite_verified = nonfinite_cells == 0
+        zero_vectors = 0
+        if row_count == 0:
+            errors.append("embeddings_empty")
+        if dimension <= 0:
+            errors.append("invalid_dimension")
+        if nonfinite_vectors:
+            errors.append("nonfinite_embeddings")
+        if finite_verified and row_count:
+            norms = np.linalg.norm(
+                array.astype(np.float64, copy=False),
+                axis=1,
+            )
+            zero_vectors = int((norms <= 1e-12).sum())
+            if zero_vectors:
+                errors.append("zero_norm_embeddings")
+
+    if not isinstance(metadata, dict):
+        errors.append("metadata_not_object")
+        metadata = {}
+
+    metadata_count = metadata.get("count")
+    try:
+        metadata_count_int = int(metadata_count)
+    except (TypeError, ValueError):
+        metadata_count_int = -1
+    if metadata_count_int != row_count:
+        errors.append("metadata_count_mismatch")
+
+    metadata_dimension = metadata.get("dimension")
+    try:
+        metadata_dimension_int = int(metadata_dimension)
+    except (TypeError, ValueError):
+        metadata_dimension_int = -1
+    if metadata_dimension_int != dimension:
+        errors.append("metadata_dimension_mismatch")
+
+    chunk_ids = metadata.get("chunk_ids")
+    if not isinstance(chunk_ids, list) or len(chunk_ids) != row_count:
+        errors.append("chunk_id_count_mismatch")
+    else:
+        normalized_ids: list[str] = []
+        invalid_id = False
+        for chunk_id in chunk_ids:
+            if chunk_id is None or isinstance(chunk_id, (dict, list)):
+                invalid_id = True
+                continue
+            normalized_ids.append(json.dumps(
+                chunk_id,
+                ensure_ascii=False,
+                sort_keys=True,
+            ))
+        if invalid_id:
+            errors.append("invalid_chunk_id")
+        if len(normalized_ids) != len(set(normalized_ids)):
+            errors.append("duplicate_chunk_ids")
+
+    sources = metadata.get("sources")
+    if sources is not None and (
+        not isinstance(sources, list) or len(sources) != row_count
+    ):
+        errors.append("source_count_mismatch")
+
+    diagnostics = {
+        "schema_version": DENSE_INDEX_SCHEMA,
+        "verified": not errors,
+        "reason_codes": sorted(set(errors)),
+        "row_count": row_count,
+        "dimension": dimension,
+        "metadata_count": metadata_count_int,
+        "metadata_dimension": metadata_dimension_int,
+        "nonfinite_cell_count": nonfinite_cells,
+        "nonfinite_vector_count": nonfinite_vectors,
+        "zero_norm_vector_count": zero_vectors,
+        "finite_verified": finite_verified,
+    }
+    if errors:
+        raise DenseIndexIntegrityError(errors, diagnostics)
+    return diagnostics
 
 
 class Qwen3Embedder:
@@ -179,31 +306,95 @@ def build_dense_index(
 ) -> dict[str, Any]:
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
+    if not chunks:
+        raise DenseIndexIntegrityError(
+            ["embeddings_empty"],
+            {
+                "schema_version": DENSE_INDEX_SCHEMA,
+                "verified": False,
+                "reason_codes": ["embeddings_empty"],
+                "row_count": 0,
+                "dimension": 0,
+            },
+        )
     texts = [str(chunk.get("text", ""))[:max_chars] for chunk in chunks]
-    embeddings = embedder.embed(
+    embeddings = np.asarray(embedder.embed(
         texts, is_query=False, batch_size=batch_size
-    )
-    np.save(destination / "embeddings.npy", embeddings)
+    ), dtype=np.float32)
+    chunk_ids = [chunk.get("chunk_id") for chunk in chunks]
     metadata = {
+        "schema_version": DENSE_INDEX_SCHEMA,
         "model": embedder.model_path,
         "dimension": int(embeddings.shape[1]) if len(embeddings) else 0,
-        "count": len(chunks),
-        "chunk_ids": [chunk.get("chunk_id") for chunk in chunks],
+        "count": len(chunk_ids),
+        "chunk_ids": chunk_ids,
         "sources": [chunk.get("source") for chunk in chunks],
         "metric": "cosine",
         "max_chars": max_chars,
+        "vector_dtype": str(embeddings.dtype),
     }
-    (destination / "metadata.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2)
-    )
+    integrity = validate_dense_index_integrity(embeddings, metadata)
+    metadata["integrity"] = {
+        "verified": integrity["verified"],
+        "row_count": integrity["row_count"],
+        "dimension": integrity["dimension"],
+        "nonfinite_vector_count": integrity["nonfinite_vector_count"],
+        "zero_norm_vector_count": integrity["zero_norm_vector_count"],
+    }
+
+    token = uuid.uuid4().hex
+    temporary_embeddings = destination / f".embeddings-{token}.tmp.npy"
+    temporary_metadata = destination / f".metadata-{token}.tmp.json"
+    try:
+        np.save(temporary_embeddings, embeddings, allow_pickle=False)
+        temporary_metadata.write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        os.replace(temporary_embeddings, destination / "embeddings.npy")
+        os.replace(temporary_metadata, destination / "metadata.json")
+    finally:
+        temporary_embeddings.unlink(missing_ok=True)
+        temporary_metadata.unlink(missing_ok=True)
     return metadata
 
 
 class DenseIndex:
-    def __init__(self, index_dir: str | Path) -> None:
+    def __init__(
+        self,
+        index_dir: str | Path,
+        *,
+        validate_integrity: bool = True,
+    ) -> None:
         root = Path(index_dir)
-        self.metadata = json.loads((root / "metadata.json").read_text())
-        self.embeddings = np.load(root / "embeddings.npy").astype(np.float32)
+        try:
+            self.metadata = json.loads(
+                (root / "metadata.json").read_text(encoding="utf-8")
+            )
+            self.embeddings = np.load(
+                root / "embeddings.npy",
+                allow_pickle=False,
+            ).astype(np.float32)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+            raise DenseIndexIntegrityError(
+                ["dense_index_unreadable"],
+                {
+                    "schema_version": DENSE_INDEX_SCHEMA,
+                    "verified": False,
+                    "reason_codes": ["dense_index_unreadable"],
+                    "error_type": type(exc).__name__,
+                },
+            ) from exc
+        if validate_integrity:
+            self.integrity = validate_dense_index_integrity(
+                self.embeddings,
+                self.metadata,
+            )
+        else:
+            self.integrity = {
+                "verified": False,
+                "validation_skipped": True,
+            }
         self.chunk_ids = self.metadata.get("chunk_ids", [])
 
     def search(
@@ -212,7 +403,13 @@ class DenseIndex:
         top_k: int = 30,
     ) -> list[tuple[Any, float]]:
         vector = np.asarray(query_embedding, dtype=np.float32).reshape(-1)
-        if vector.size != self.embeddings.shape[1] or not len(self.embeddings):
+        if (
+            self.integrity.get("verified") is not True
+            or self.embeddings.ndim != 2
+            or vector.size != self.embeddings.shape[1]
+            or not len(self.embeddings)
+            or not np.isfinite(vector).all()
+        ):
             return []
         scores = self.embeddings @ vector
         indices = np.argsort(-scores)[: min(max(1, top_k), len(scores))]
