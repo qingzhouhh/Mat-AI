@@ -19,7 +19,7 @@
 - OpenAPI：`http://127.0.0.1:8090/docs`
 - 工具注册表：`http://127.0.0.1:8090/demo/tools`
 
-这里的九个入口是 Studio 页面功能。MCP 的 `stdio` 是工具服务与外部 Harness 的进程传输方式，不是 Studio 的九个网页入口。
+这里的十个入口是 Studio 页面功能。MCP 的 `stdio` 是工具服务与外部 Harness 的进程传输方式，不是 Studio 的十个网页入口。
 
 如果服务已经启动，可先只读检查：
 
@@ -29,7 +29,7 @@ curl -sS http://127.0.0.1:8090/ready
 
 本手册不要求切换生产配置，也不授权修改模型、数据库或 Holdout。
 
-## 2. Studio 九个入口的演示清单
+## 2. Studio 十个入口的演示清单
 
 建议按下列顺序演示：先用确定性结果展示可信链路，再看任务和证据，最后演示模型/视觉与边界。
 
@@ -87,6 +87,20 @@ curl -sS -H "X-User-Id: $USER_ID" "$BASE/v1/artifacts?job_id=$JOB_ID"
 ```
 
 事件可读取 SSE 流；需要保留进度时使用 `GET /v1/jobs/{job_id}/events`。核对下载链接时，Artifact 的准确接口是 `GET /v1/artifacts/{artifact_id}/download`。
+
+### 2.2.1 任务流程 · Standard Task Workflows
+
+“任务流程”是只读的标准流程目录，展示 `agent/workflows/catalog.py` 中 10 类标准任务以及 Studio 批处理封装流程的输入、必需/可选步骤、核验门禁、异常出口和预期产物。它说明“这类任务标准上怎么走”，不表示某个 Job 已经实际执行。
+
+演示时依次切换：
+
+1. `文献检索`：确认 `search_literature` 后进入来源和引用核验；
+2. `PDF 解析`：确认必需解析步骤与 Figure/配方可选步骤；
+3. `XRD 分析`：确认理想谱计算和候选物相比较，并保留“不是最终物相鉴定”的边界；
+4. `实验记录`：确认校验、显式持久化和审批步骤分离；
+5. `批量文件`：确认逐文件状态、批次汇总、训练清单和 ZIP 下载包，不让总 Job 成功掩盖单项降级。
+
+随后进入“研究工作台”选择真实 Job，对比标准流程与运行实例图的区别。
 
 ### 2.3 MP 材料库 · Materials Project
 

@@ -1717,6 +1717,7 @@
     <aside class="rail">
       <button class="active" data-tab="chat"><span class="rail-icon">◌</span>对话</button>
       <button data-tab="workbench" title="任务、Artifact、Trace 与人工复核的只读工作台"><span class="rail-icon">▦</span>研究工作台</button>
+      <button data-tab="flow" title="每类任务的标准执行流程图"><span class="rail-icon">⇉</span>任务流程</button>
       <button data-tab="materials" title="在线 Materials Project API 工作区：筛选发现 / 材料档案"><span class="rail-icon">◇</span>MP 材料库</button>
       <button data-tab="batch"><span class="rail-icon">▤</span>批量文件</button>
       <button data-tab="image"><span class="rail-icon">⌁</span>图谱分析</button>
@@ -2496,6 +2497,12 @@
               </details>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section id="panel-flow" class="panel">
+        <div id="workflowMapApp" class="wf-map-panel">
+          <div class="wb-empty">任务流程脚本加载中…</div>
         </div>
       </section>
 
@@ -4676,6 +4683,7 @@
     let activeMpView = "discovery";
     const mpViews = new Set(["discovery", "archive"]);
     let workbenchController = null;
+    let workflowMapController = null;
     function activateStudioTab(tab, mpView = null) {
       document.querySelectorAll(".rail button").forEach((item) => item.classList.remove("active"));
       document.querySelectorAll(".panel").forEach((item) => item.classList.remove("active"));
@@ -4695,6 +4703,15 @@
       $("mpSubnav").hidden = true;
       $(`panel-${tab}`).classList.add("active");
       if (tab === "tools") loadRegistry();
+      if (tab === "flow") {
+        if (!workflowMapController) {
+          if (!window.MatAIWorkbench || typeof window.MatAIWorkbench.mountWorkflowMap !== "function") {
+            $("workflowMapApp").textContent = "任务流程脚本未加载，请刷新页面后重试。";
+            return;
+          }
+          workflowMapController = window.MatAIWorkbench.mountWorkflowMap($("workflowMapApp"));
+        }
+      }
       if (tab === "workbench") {
         if (!workbenchController) {
           if (!window.MatAIWorkbench) {

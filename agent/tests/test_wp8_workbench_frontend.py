@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from agent.api import app
+from agent.workflows.catalog import TASK_DEFAULTS
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -168,6 +169,8 @@ def test_studio_keeps_original_entries_and_serves_workbench_assets() -> None:
     assert "/assets/mat-ai-workbench.css" in studio.text
     assert 'id="workbenchApp"' in studio.text
     assert 'id="panel-workbench"' in studio.text
+    assert 'id="workflowMapApp"' in studio.text
+    assert 'id="panel-flow"' in studio.text
     for tab in (
         "chat",
         "materials",
@@ -178,6 +181,7 @@ def test_studio_keeps_original_entries_and_serves_workbench_assets() -> None:
         "experiment",
         "tools",
         "workbench",
+        "flow",
     ):
         assert f'data-tab="{tab}"' in studio.text
 
@@ -468,3 +472,101 @@ console.log(JSON.stringify({beforeReady, afterTerminal, finalText: root.textCont
     assert output["afterTerminal"]["workbenchCalls"] == 2
     assert output["afterTerminal"]["streamEvents"] == [["wait", "job_live"]]
     assert "配置存在不代表权重加载" in output["finalText"]
+
+
+def test_standard_task_workflow_catalog_matches_router_catalog() -> None:
+    rendered = _run_node(
+        r"""
+console.log(JSON.stringify(context.MatAIWorkbench.standardTaskCatalog));
+"""
+    )
+    assert isinstance(rendered, list)
+    assert [item["task_type"] for item in rendered] == list(TASK_DEFAULTS)
+
+    by_type = {item["task_type"]: item for item in rendered}
+    for task_type, expected in TASK_DEFAULTS.items():
+        actual = by_type[task_type]
+        assert actual["required_inputs"] == list(expected["required_inputs"])
+        assert actual["required_tools"] == list(expected["required_tools"])
+        assert actual["execution_plan"] == list(expected["execution_plan"])
+        assert actual["verification_requirements"] == list(
+            expected["verification_requirements"]
+        )
+        assert actual["expected_artifacts"] == list(expected["expected_artifacts"])
+        assert actual["workflow_id"] == expected["workflow_id"]
+
+
+def test_workflow_map_renders_all_tasks_and_switches_diagrams() -> None:
+    output = _run_node(
+        r"""
+const host = document.createElement("div");
+host.id = "workflowMapApp";
+document.body.appendChild(host);
+const controller = context.MatAIWorkbench.mountWorkflowMap(host);
+const countTags = (target, tag) => {
+  let count = 0;
+  const queue = [...target.children];
+  while (queue.length) {
+    const item = queue.shift();
+    if (!item) continue;
+    if (item.tagName === tag) count += 1;
+    if (item.children) queue.push(...item.children);
+  }
+  return count;
+};
+const initial = {
+  text: host.textContent,
+  buttons: countTags(host, "BUTTON"),
+  svgs: countTags(host, "SVG"),
+  paths: countTags(host, "PATH"),
+};
+controller.select("xrd_analysis");
+const xrdText = host.textContent;
+controller.select("pdf_parse");
+const pdfText = host.textContent;
+controller.select("batch_files");
+const batchText = host.textContent;
+const coverage = context.MatAIWorkbench.standardTaskCatalog.map((task) => {
+  controller.select(task.task_type);
+  const content = host.textContent;
+  const planTools = Array.from(new Set(task.execution_plan.map((step) => step.tool).filter(Boolean)));
+  return {
+    task_type: task.task_type,
+    has_label: content.includes(task.label),
+    missing_tools: planTools.filter((tool) => !content.includes(tool)),
+    missing_artifacts: task.expected_artifacts.filter((artifact) => !content.includes(artifact)),
+  };
+});
+console.log(JSON.stringify({initial, xrdText, pdfText, batchText, coverage}));
+"""
+    )
+    assert output["initial"]["buttons"] == len(TASK_DEFAULTS) + 1
+    assert output["initial"]["svgs"] == 1
+    assert output["initial"]["paths"] >= 8
+    assert "标准任务流程" in output["initial"]["text"]
+    assert "search_literature" in output["initial"]["text"]
+    assert "来源可追溯" in output["initial"]["text"]
+    assert "这是任务路由目录中的标准流程图" in output["initial"]["text"]
+
+    assert "XRD 分析" in output["xrdText"]
+    assert "计算衍射谱" in output["xrdText"]
+    assert "predict_xrd_peaks" in output["xrdText"]
+    assert "候选排序不等于最终物相鉴定" in output["xrdText"]
+
+    assert "PDF 解析" in output["pdfText"]
+    assert "解析 PDF" in output["pdfText"]
+    assert "extract_pdf_document" in output["pdfText"]
+    assert "page_provenance" not in output["pdfText"]
+    assert "页码可追溯" in output["pdfText"]
+
+    assert "批量文件" in output["batchText"]
+    assert "Studio 批处理" in output["batchText"]
+    assert "逐文件独立执行" in output["batchText"]
+    assert "agent.batch / paper.batch" in output["batchText"]
+    assert "batch_summary.json" in output["batchText"]
+    assert "training_manifest.jsonl" in output["batchText"]
+    assert len(output["coverage"]) == len(TASK_DEFAULTS)
+    for item in output["coverage"]:
+        assert item["has_label"] is True
+        assert item["missing_tools"] == []
+        assert item["missing_artifacts"] == []

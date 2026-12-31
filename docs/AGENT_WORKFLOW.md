@@ -77,6 +77,24 @@ Studio 的 Research Workbench 会把单个 Job 的可审计执行事实绘制为
 
 该图不修改 `materials-agent/job-workbench/v1` 接口契约，也不需要额外模型或外部 CDN；静态任务定义与实际运行证据仍保持明确区分。
 
+## 标准任务流程图
+
+Studio 左侧的“任务流程”页把 `agent/workflows/catalog.py` 中的 10 类标准任务，以及 Studio 的 1 个批处理封装流程，渲染为可视化流程图：
+
+```text
+任务输入 -> 输入/参数校验 -> 必需或可选执行步骤 -> 结果核验 -> 预期产物
+                                      └-> 拒绝 / 人工审核
+                                                     └-> 降级 / 待复核
+```
+
+- 每类任务显示 `required_inputs`、`required_tools`、`execution_plan`、`verification_requirements` 和 `expected_artifacts`；
+- 必需步骤使用实线节点，可选步骤使用虚线节点，并明确标记是否可跳过；
+- 输入校验失败进入 `invalid_input`、`out_of_scope` 或 `needs_review` 出口；
+- 结果核验不足时保留可用结果，但标记 `degraded`、`partial` 或 `needs_review`；
+- 该页展示标准路由定义；“研究工作台”中的运行实例图才展示某个 Job 实际执行的 Trace 步骤；
+- 前端目录由自动化测试与 Python 的 `TASK_DEFAULTS` 逐项比对，防止字段或步骤漂移。
+- 批处理流程图单独标为 `Studio 批处理`，展示通用批处理与全 PDF 论文批处理的逐项状态、汇总和下载包边界。
+
 Stage 18 已用真实本地输入验证 7 条链路、28 次工具调用、2 条模型 Trace、7 项 Job 恢复检查和 6 项 Review/Revision 检查。该结果是行为验证，不是正式发布通过。
 
 当前 WP7 的最终状态与剩余边界见 [WP7 最终报告](release/stage20/wp7/WP7_FINAL_RELEASE_READINESS_REPORT.md)。

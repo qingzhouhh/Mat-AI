@@ -58,7 +58,7 @@
 ## 5. 任务验证清单在哪里
 
 - [可直接验证的题目](DEMO_VALIDATION_CASES.md)：当前最直接的本地验收题库，共 28 条，包含 19 条工具用例、5 条 Studio 对话用例和 4 条能力边界用例。
-- [Studio 与命令行演示手册](STUDIO_AND_CLI_DEMO_GUIDE.md)：把九个 Studio 入口、对话样例、研究工作台、工具实验室及对应 CLI/REST 操作放在同一份演示流程中。
+- [Studio 与命令行演示手册](STUDIO_AND_CLI_DEMO_GUIDE.md)：把十个 Studio 入口、任务流程图、对话样例、研究工作台、工具实验室及对应 CLI/REST 操作放在同一份演示流程中。
 - [机器可读题库](demo_validation_cases.json)：供脚本和回归测试读取，包含输入、预期字段和边界说明。
 - [WP8 演示指南](WP8_DEMO_GUIDE.md) 与 [演示指南](DEMO_GUIDE.md)：面向论文、曲线、跨源数据和实验辅助等端到端工作流。
 - [Stage 11 单 Agent 科研任务](STAGE11_AGENT_WORKFLOW.md)：固定任务工作流、受控阻断和验收口径。

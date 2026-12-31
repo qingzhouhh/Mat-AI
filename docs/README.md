@@ -8,7 +8,7 @@
 | --- | --- |
 | [部署与启动](DEPLOYMENT.md) | 最短本地部署、验证命令和交付边界 |
 | [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) | 完整安装、服务栈、API、MCP、验收和 Codex 接入 |
-| [Studio 与命令行统一手册](STUDIO_AND_CLI_DEMO_GUIDE.md) | 九个 Studio 入口、CLI/REST、Memory、故障排查和结果解释 |
+| [Studio 与命令行统一手册](STUDIO_AND_CLI_DEMO_GUIDE.md) | 十个 Studio 入口、任务流程图、CLI/REST、Memory、故障排查和结果解释 |
 | [可直接验证的题目](DEMO_VALIDATION_CASES.md) | 确定性工具、对话和能力边界的输入与预期结果 |
 | [公开样例](../examples/sample_data/README.md) | 轻量数据与最小可运行样例 |
 | [当前未关闭问题](CURRENT_OPEN_ISSUES.md) | 当前能力边界、阻断项和后续处理入口 |

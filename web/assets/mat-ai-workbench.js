@@ -44,6 +44,237 @@
   ]);
   const SVG_NS = "http://www.w3.org/2000/svg";
   const MAX_FLOW_STEPS = 12;
+  const STANDARD_TASK_CATALOG = Object.freeze([
+    {
+      task_type: "literature_search",
+      label: "文献检索",
+      description: "在本地文献索引中检索证据，保留来源与引用边界。",
+      required_inputs: ["query"],
+      required_tools: ["search_literature"],
+      execution_plan: [
+        {stage: "retrieve", tool: "search_literature", required: true},
+        {stage: "verify_sources", required: true}
+      ],
+      verification_requirements: ["tool_success", "source_provenance", "citation_support"],
+      expected_artifacts: ["evidence.json", "answer.json"],
+      workflow_id: "multi_source_evidence_qa"
+    },
+    {
+      task_type: "pdf_parse",
+      label: "PDF 解析",
+      description: "提取 PDF 正文、图表目录和实验配方草稿，不伪造页码证据。",
+      required_inputs: ["pdf_path"],
+      required_tools: ["extract_pdf_document"],
+      execution_plan: [
+        {stage: "parse_pdf", tool: "extract_pdf_document", required: true},
+        {stage: "catalog_figures", tool: "find_pdf_figures", required: false},
+        {stage: "extract_recipe", tool: "extract_pdf_recipe", required: false}
+      ],
+      verification_requirements: ["tool_success", "page_provenance", "review_low_confidence"],
+      expected_artifacts: ["document.json", "document.md", "figure_catalog.json", "recipe_draft.json"],
+      workflow_id: "paper_to_knowledge"
+    },
+    {
+      task_type: "knowledge_qa",
+      label: "知识问答",
+      description: "先检索证据，再组织回答；证据不足时明确拒绝补写。",
+      required_inputs: ["question"],
+      required_tools: ["search_literature"],
+      execution_plan: [
+        {stage: "retrieve_evidence", tool: "search_literature", required: true},
+        {stage: "verify_support", required: true}
+      ],
+      verification_requirements: ["tool_success", "source_provenance", "citation_support", "reject_unsupported_claims"],
+      expected_artifacts: ["evidence.json", "answer.json"],
+      workflow_id: "multi_source_evidence_qa"
+    },
+    {
+      task_type: "material_structure",
+      label: "材料结构",
+      description: "解析化学式和材料身份，再检查结构与物相证据。",
+      required_inputs: ["formula"],
+      required_tools: ["parse_composition"],
+      execution_plan: [
+        {stage: "parse_composition", tool: "parse_composition", required: true},
+        {stage: "resolve_phase", tool: "resolve_material", required: false},
+        {stage: "calculate_structure", tool: "analyze_structure", required: false}
+      ],
+      verification_requirements: ["tool_success", "unit_consistency", "source_provenance"],
+      expected_artifacts: ["composition.json", "structure_summary.json"],
+      workflow_id: "material_structure_xrd"
+    },
+    {
+      task_type: "material_property",
+      label: "材料性质",
+      description: "查询结构化材料性质、单位和数据库版本，不把计算值说成实测值。",
+      required_inputs: ["formula_or_material_id"],
+      required_tools: ["discover_materials"],
+      execution_plan: [
+        {stage: "query_property", tool: "discover_materials", required: true},
+        {stage: "verify_units", required: true}
+      ],
+      verification_requirements: ["tool_success", "unit_consistency", "source_provenance", "database_version"],
+      expected_artifacts: ["material_profiles.json", "answer.json"],
+      workflow_id: "multi_source_evidence_qa"
+    },
+    {
+      task_type: "curve_extraction",
+      label: "曲线提取",
+      description: "从图片或论文 Figure 中提取曲线、坐标空间和可靠性边界。",
+      required_inputs: ["curve_source"],
+      required_tools: ["extract_curves"],
+      execution_plan: [
+        {stage: "locate_figure", tool: "find_pdf_figures", required: false},
+        {stage: "extract_curves", tool: "extract_curves", required: true}
+      ],
+      verification_requirements: ["tool_success", "coordinate_space", "degradation_visibility", "review_low_confidence"],
+      expected_artifacts: ["curve_catalog.json", "curve_points.csv", "curve_overlay.png"],
+      workflow_id: "paper_figures_to_curves"
+    },
+    {
+      task_type: "xrd_analysis",
+      label: "XRD 分析",
+      description: "计算理想 XRD 或比较观测峰与本地 CIF；候选排序不等于最终物相鉴定。",
+      required_inputs: ["formula_or_peaks"],
+      required_tools: ["predict_xrd_peaks"],
+      execution_plan: [
+        {stage: "structure_input", tool: "parse_composition", required: false},
+        {stage: "calculate_pattern", tool: "predict_xrd_peaks", required: true},
+        {stage: "compare_phases", tool: "match_xrd_phases", required: false}
+      ],
+      verification_requirements: ["tool_success", "coordinate_space", "wavelength_recorded", "source_provenance"],
+      expected_artifacts: ["xrd_peaks.json", "phase_matches.json"],
+      workflow_id: "material_structure_xrd"
+    },
+    {
+      task_type: "spectrum_analysis",
+      label: "谱图分析",
+      description: "识别谱图类型、提取信号并明确模板演示或坐标缺失边界。",
+      required_inputs: ["spectrum_source"],
+      required_tools: [],
+      execution_plan: [
+        {stage: "detect_spectrum", tool: "detect_image_type", required: false},
+        {stage: "extract_signal", tool: "extract_curves", required: false},
+        {stage: "mark_illustrative_boundary", required: true}
+      ],
+      verification_requirements: ["coordinate_space", "illustrative_template_boundary", "review_low_confidence"],
+      expected_artifacts: ["spectrum_curves.json", "spectrum_overlay.png"],
+      workflow_id: null
+    },
+    {
+      task_type: "data_governance",
+      label: "数据治理",
+      description: "审计数据清单、许可、重复和切分隔离，不自动导入训练集。",
+      required_inputs: ["dataset_path_or_manifest"],
+      required_tools: [],
+      execution_plan: [
+        {stage: "audit_manifest", required: true},
+        {stage: "audit_license", required: true},
+        {stage: "audit_duplicates", required: true}
+      ],
+      verification_requirements: ["manifest_integrity", "license_review", "split_isolation", "no_automatic_ingestion"],
+      expected_artifacts: ["dataset_quality_report.json", "license_audit.json", "duplicate_report.json"],
+      workflow_id: null
+    },
+    {
+      task_type: "eln",
+      label: "实验记录",
+      description: "校验实验记录，在显式写入后保存审批证据，不伪造已确认状态。",
+      required_inputs: ["experiment_record"],
+      required_tools: ["record_experiment"],
+      execution_plan: [
+        {stage: "validate_record", tool: "validate_recipe_record", required: false},
+        {stage: "persist_record", tool: "record_experiment", required: true},
+        {stage: "record_approval", tool: "record_approval", required: false}
+      ],
+      verification_requirements: ["tool_success", "human_confirmation", "source_provenance"],
+      expected_artifacts: ["experiment_record.json", "approval_trace.json"],
+      workflow_id: null
+    }
+  ]);
+  const STUDIO_BATCH_WORKFLOW = Object.freeze({
+    task_type: "batch_files",
+    label: "批量文件",
+    description: "逐文件独立处理 PDF、图片或 ZIP，保留每个子任务状态并生成统一下载包。",
+    source_label: "Studio 批处理",
+    required_inputs: ["items[]（≤20）", "message", "paper_mode"],
+    required_tools: ["agent.batch", "paper.batch"],
+    execution_plan: [
+      {stage: "prepare_batch", tool: "upload_and_expand", required: true},
+      {stage: "route_batch", tool: "agent.batch / paper.batch", required: true},
+      {stage: "process_files", required: true},
+      {stage: "aggregate_delivery", required: true}
+    ],
+    verification_requirements: [
+      "per_item_status",
+      "degradation_visibility",
+      "review_low_confidence",
+      "source_provenance"
+    ],
+    expected_artifacts: [
+      "batch_summary.json",
+      "training_manifest.jsonl",
+      "batch_delivery.zip",
+      "paper_batch_bundle.zip"
+    ],
+    workflow_id: "agent.batch / paper.batch"
+  });
+  const WORKFLOW_MAP_CATALOG = Object.freeze([
+    ...STANDARD_TASK_CATALOG,
+    STUDIO_BATCH_WORKFLOW
+  ]);
+  const STATIC_STAGE_LABELS = Object.freeze({
+    retrieve: "检索证据",
+    verify_sources: "核验来源",
+    parse_pdf: "解析 PDF",
+    catalog_figures: "整理 Figure",
+    extract_recipe: "提取配方",
+    retrieve_evidence: "检索证据",
+    verify_support: "核验支撑",
+    parse_composition: "解析化学式",
+    resolve_phase: "解析物相",
+    calculate_structure: "检查结构",
+    query_property: "查询性质",
+    verify_units: "校验单位",
+    locate_figure: "定位 Figure",
+    extract_curves: "提取曲线",
+    structure_input: "准备结构输入",
+    calculate_pattern: "计算衍射谱",
+    compare_phases: "比较候选物相",
+    detect_spectrum: "识别谱图",
+    extract_signal: "提取信号",
+    mark_illustrative_boundary: "标记模板边界",
+    audit_manifest: "审计清单",
+    audit_license: "审计许可",
+    audit_duplicates: "审计重复",
+    validate_record: "校验记录",
+    persist_record: "持久化记录",
+    record_approval: "记录审批",
+    prepare_batch: "上传并展开文件",
+    route_batch: "选择批处理链",
+    process_files: "逐文件独立执行",
+    aggregate_delivery: "汇总结果与下载包"
+  });
+  const STATIC_VERIFICATION_LABELS = Object.freeze({
+    tool_success: "工具执行成功",
+    source_provenance: "来源可追溯",
+    citation_support: "引用有支撑",
+    page_provenance: "页码可追溯",
+    review_low_confidence: "低置信复核",
+    reject_unsupported_claims: "拒绝无依据结论",
+    unit_consistency: "单位一致",
+    database_version: "记录数据库版本",
+    coordinate_space: "坐标空间明确",
+    degradation_visibility: "降级可见",
+    wavelength_recorded: "记录波长",
+    illustrative_template_boundary: "标明演示模板边界",
+    manifest_integrity: "清单完整",
+    license_review: "许可已审查",
+    split_isolation: "切分隔离",
+    no_automatic_ingestion: "禁止自动入库",
+    human_confirmation: "人工确认",
+    per_item_status: "逐项状态独立"
+  });
   const REVIEW_LABELS = Object.freeze({
     pending: "待复核",
     accepted: "已接受",
@@ -500,6 +731,417 @@
       svg.appendChild(group);
     });
     return svg;
+  }
+
+  function staticLabel(labels, value) {
+    const key = text(value);
+    return text(labels[key], key || "未声明");
+  }
+
+  function appendStaticFlowBox(svg, doc, spec) {
+    const kind = text(spec.kind, "stage");
+    const className = [
+      "wf-map-node",
+      kind,
+      spec.optional === true ? "optional" : "",
+      spec.exception === true ? "exception" : ""
+    ].filter(Boolean).join(" ");
+    const group = svgNode(doc, "g", {
+      class: className,
+      "data-kind": kind,
+      tabindex: "0"
+    });
+    group.appendChild(svgNode(doc, "title", {}, `${text(spec.title)} · ${text(spec.detail)}`));
+    group.appendChild(svgNode(doc, "rect", {
+      x: spec.x,
+      y: spec.y,
+      width: spec.width,
+      height: spec.height,
+      rx: 10,
+      class: "wf-map-box"
+    }));
+    group.appendChild(svgNode(doc, "rect", {
+      x: spec.x,
+      y: spec.y,
+      width: 5,
+      height: spec.height,
+      rx: 2.5,
+      class: "wf-map-accent"
+    }));
+    group.appendChild(svgNode(doc, "text", {
+      x: spec.x + 15,
+      y: spec.y + 20,
+      class: "wf-map-eyebrow"
+    }, clipText(spec.eyebrow, 18)));
+    group.appendChild(svgNode(doc, "text", {
+      x: spec.x + 15,
+      y: spec.y + 45,
+      class: "wf-map-title"
+    }, clipText(spec.title, 17)));
+    group.appendChild(svgNode(doc, "text", {
+      x: spec.x + 15,
+      y: spec.y + 67,
+      class: "wf-map-detail-text"
+    }, clipText(spec.detail, 27)));
+    svg.appendChild(group);
+  }
+
+  function appendStaticDecision(svg, doc, spec) {
+    const cx = spec.x + spec.width / 2;
+    const cy = spec.y + spec.height / 2;
+    const group = svgNode(doc, "g", {
+      class: "wf-map-decision",
+      tabindex: "0"
+    });
+    group.appendChild(svgNode(doc, "title", {}, "输入与参数校验：通过后继续执行；不通过则停止或转人工审核"));
+    group.appendChild(svgNode(doc, "path", {
+      d: `M ${cx} ${spec.y} L ${spec.x + spec.width} ${cy} L ${cx} ${spec.y + spec.height} L ${spec.x} ${cy} Z`,
+      class: "wf-map-diamond"
+    }));
+    group.appendChild(svgNode(doc, "text", {
+      x: cx,
+      y: cy - 4,
+      "text-anchor": "middle",
+      class: "wf-map-decision-title"
+    }, "输入校验"));
+    group.appendChild(svgNode(doc, "text", {
+      x: cx,
+      y: cy + 13,
+      "text-anchor": "middle",
+      class: "wf-map-decision-detail"
+    }, "通过？"));
+    svg.appendChild(group);
+  }
+
+  function appendStaticEdge(svg, doc, path, marker = "url(#wf-map-arrow)", className = "wf-map-edge") {
+    svg.appendChild(svgNode(doc, "path", {
+      d: path,
+      class: className,
+      "marker-end": marker
+    }));
+  }
+
+  function appendStaticEdgeLabel(svg, doc, x, y, value, warn = false) {
+    svg.appendChild(svgNode(doc, "text", {
+      x,
+      y,
+      "text-anchor": "middle",
+      class: `wf-map-edge-label${warn ? " warn" : ""}`
+    }, value));
+  }
+
+  function renderStandardWorkflowSvg(doc, task) {
+    const pad = 18;
+    const top = 38;
+    const height = 88;
+    const gap = 38;
+    const stageWidth = 190;
+    const plan = Array.isArray(task.execution_plan) ? task.execution_plan : [];
+    const items = [];
+    let cursor = pad;
+    const addItem = (kind, width, data = {}) => {
+      const item = {kind, x: cursor, y: top, width, height, ...data};
+      items.push(item);
+      cursor += width + gap;
+      return item;
+    };
+
+    const input = addItem("input", 164, {
+      eyebrow: "INPUT",
+      title: "任务输入",
+      detail: (task.required_inputs || []).join("、") || "按任务声明提供输入"
+    });
+    const decision = addItem("decision", 116);
+    const stageItems = [];
+    for (let index = 0; index < plan.length; index += 1) {
+      const step = plan[index] || {};
+      const required = step.required !== false;
+      const tool = text(step.tool);
+      const detail = tool
+        ? `${tool}${required ? "" : " · 可跳过"}`
+        : `规则 / 证据阶段${required ? "" : " · 可跳过"}`;
+      stageItems.push(addItem("stage", stageWidth, {
+        eyebrow: `STEP ${index + 1} · ${required ? "必需" : "可选"}`,
+        title: staticLabel(STATIC_STAGE_LABELS, step.stage),
+        detail,
+        optional: !required
+      }));
+    }
+    const verification = addItem("verify", 178, {
+      eyebrow: "GATE",
+      title: "结果核验",
+      detail: `${(task.verification_requirements || []).length} 项核验要求`
+    });
+    const output = addItem("output", 192, {
+      eyebrow: "OUTPUT",
+      title: "预期产物",
+      detail: (task.expected_artifacts || []).join(" · ") || "按结果契约返回"
+    });
+
+    const exceptionY = 202;
+    const exceptionHeight = 78;
+    const inputException = {
+      x: Math.max(pad, decision.x - 22),
+      y: exceptionY,
+      width: 198,
+      height: exceptionHeight,
+      kind: "stop",
+      exception: true,
+      eyebrow: "STOP",
+      title: "拒绝或转人工",
+      detail: "invalid_input / out_of_scope / needs_review"
+    };
+    const verifyException = {
+      x: Math.max(pad, verification.x - 18),
+      y: exceptionY,
+      width: 214,
+      height: exceptionHeight,
+      kind: "degraded",
+      exception: true,
+      eyebrow: "DEGRADED",
+      title: "保留结果并标注",
+      detail: "degraded / partial / needs_review"
+    };
+
+    const svgWidth = Math.max(980, cursor - gap + pad);
+    const svgHeight = 304;
+    const svg = svgNode(doc, "svg", {
+      class: "wf-map-svg",
+      viewBox: `0 0 ${svgWidth} ${svgHeight}`,
+      width: svgWidth,
+      height: svgHeight,
+      role: "img",
+      "aria-label": `${task.label}标准任务流程图`
+    });
+    svg.appendChild(svgNode(doc, "title", {}, `${task.label}标准任务流程图（来自任务路由目录）`));
+    const defs = svgNode(doc, "defs");
+    for (const [id, warn] of [["wf-map-arrow", false], ["wf-map-arrow-warn", true]]) {
+      const marker = svgNode(doc, "marker", {
+        id,
+        markerWidth: 8,
+        markerHeight: 8,
+        refX: 7,
+        refY: 4,
+        orient: "auto",
+        markerUnits: "strokeWidth"
+      });
+      marker.appendChild(svgNode(doc, "path", {
+        d: "M 0 0 L 8 4 L 0 8 Z",
+        class: warn ? "wf-map-arrow-warn" : "wf-map-arrow-head"
+      }));
+      defs.appendChild(marker);
+    }
+    svg.appendChild(defs);
+
+    const centerY = top + height / 2;
+    for (let index = 0; index < items.length - 1; index += 1) {
+      const from = items[index];
+      const to = items[index + 1];
+      appendStaticEdge(
+        svg,
+        doc,
+        `M ${from.x + from.width} ${centerY} L ${to.x - 4} ${centerY}`
+      );
+      if (from.kind === "decision") {
+        appendStaticEdgeLabel(
+          svg,
+          doc,
+          (from.x + from.width + to.x) / 2,
+          centerY - 8,
+          "通过"
+        );
+      }
+    }
+
+    const branch = (from, to, label) => {
+      const startX = from.x + from.width / 2;
+      const endX = to.x + to.width / 2;
+      const startY = from.y + from.height;
+      appendStaticEdge(
+        svg,
+        doc,
+        `M ${startX} ${startY} C ${startX} ${startY + 34}, ${endX} ${to.y - 28}, ${endX} ${to.y - 3}`,
+        "url(#wf-map-arrow-warn)",
+        "wf-map-edge warn"
+      );
+      appendStaticEdgeLabel(svg, doc, startX + 24, startY + 23, label, true);
+    };
+    branch(decision, inputException, "未通过");
+    branch(verification, verifyException, "未通过");
+
+    appendStaticFlowBox(svg, doc, input);
+    appendStaticDecision(svg, doc, decision);
+    for (const item of stageItems) appendStaticFlowBox(svg, doc, item);
+    appendStaticFlowBox(svg, doc, verification);
+    appendStaticFlowBox(svg, doc, output);
+    appendStaticFlowBox(svg, doc, inputException);
+    appendStaticFlowBox(svg, doc, verifyException);
+    return svg;
+  }
+
+  function appendTaskChipGroup(doc, parent, title, values, labeler = null, emptyText = "无") {
+    const group = node(doc, "div", "wf-map-chip-group");
+    const heading = node(doc, "h4", "", title);
+    const chips = node(doc, "div", "wf-map-chip-row");
+    const items = Array.isArray(values) ? values : [];
+    if (!items.length) {
+      chips.appendChild(node(doc, "span", "wf-map-chip muted", emptyText));
+    } else {
+      for (const value of items) {
+        const raw = text(value);
+        const label = labeler ? labeler(raw) : raw;
+        const chip = node(doc, "span", "wf-map-chip", label || raw);
+        if (raw && label && label !== raw) chip.title = raw;
+        chips.appendChild(chip);
+      }
+    }
+    group.append(heading, chips);
+    parent.appendChild(group);
+  }
+
+  class WorkflowMap {
+    constructor(root, options = {}) {
+      this.root = root;
+      this.doc = root.ownerDocument || globalThis.document;
+      const requested = text(options.taskType);
+      this.selectedTaskType = WORKFLOW_MAP_CATALOG.some(
+        (task) => task.task_type === requested
+      )
+        ? requested
+        : WORKFLOW_MAP_CATALOG[0].task_type;
+      this.render();
+    }
+
+    select(taskType) {
+      const normalized = text(taskType);
+      if (!WORKFLOW_MAP_CATALOG.some((task) => task.task_type === normalized)) return;
+      this.selectedTaskType = normalized;
+      this.render();
+    }
+
+    render() {
+      this.root.replaceChildren();
+      const shell = node(this.doc, "div", "wf-map-shell");
+      const nav = node(this.doc, "aside", "wf-map-nav");
+      const navHead = node(this.doc, "div", "wf-map-nav-head");
+      navHead.append(
+        node(this.doc, "span", "wb-eyebrow", "Task Catalog"),
+        node(this.doc, "h3", "", "标准任务流程"),
+        node(this.doc, "p", "", "选择任务类型查看标准输入、执行步骤、核验门禁和预期产物。")
+      );
+      nav.appendChild(navHead);
+      const list = node(this.doc, "div", "wf-map-task-list");
+      WORKFLOW_MAP_CATALOG.forEach((task, index) => {
+        const active = task.task_type === this.selectedTaskType;
+        const button = node(
+          this.doc,
+          "button",
+          `wf-map-task-button${active ? " active" : ""}`
+        );
+        button.type = "button";
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+        button.append(
+          node(this.doc, "span", "wf-map-task-index", String(index + 1).padStart(2, "0")),
+          node(this.doc, "span", "wf-map-task-copy", ""),
+          node(this.doc, "span", "wf-map-task-arrow", "→")
+        );
+        const copy = button.children[1];
+        copy.append(
+          node(this.doc, "strong", "", task.label),
+          node(this.doc, "small", "", task.source_label || task.task_type)
+        );
+        button.addEventListener("click", () => this.select(task.task_type));
+        list.appendChild(button);
+      });
+      nav.appendChild(list);
+      shell.appendChild(nav);
+
+      const task = WORKFLOW_MAP_CATALOG.find(
+        (item) => item.task_type === this.selectedTaskType
+      ) || WORKFLOW_MAP_CATALOG[0];
+      const detail = node(this.doc, "section", "wf-map-detail");
+      const head = node(this.doc, "div", "wf-map-detail-head");
+      const titleBox = node(this.doc, "div");
+      titleBox.append(
+        node(this.doc, "span", "wb-eyebrow", "Standard Workflow"),
+        node(this.doc, "h3", "", task.label),
+        node(this.doc, "p", "", task.description)
+      );
+      const chips = node(this.doc, "div", "wf-map-summary-chips");
+      const requiredSteps = task.execution_plan.filter((step) => step.required !== false).length;
+      const optionalSteps = task.execution_plan.length - requiredSteps;
+      chips.append(
+        node(this.doc, "span", "wf-map-summary-chip", `${requiredSteps} 个必需步骤`),
+        node(this.doc, "span", "wf-map-summary-chip", `${optionalSteps} 个可选步骤`),
+        node(this.doc, "span", "wf-map-summary-chip", task.source_label || "任务路由目录"),
+        node(this.doc, "span", "wf-map-summary-chip mono", task.task_type)
+      );
+      head.append(titleBox, chips);
+      detail.appendChild(head);
+      detail.appendChild(node(
+        this.doc,
+        "p",
+        "wb-note",
+        "这是任务路由目录中的标准流程图，用于说明正常路径与异常出口；某个 Job 实际执行到哪里，请看“研究工作台”的运行实例图。"
+      ));
+
+      const scroll = node(this.doc, "div", "wf-map-scroll");
+      scroll.setAttribute("tabindex", "0");
+      scroll.setAttribute("aria-label", `${task.label}标准任务流程图，可横向滚动`);
+      scroll.appendChild(renderStandardWorkflowSvg(this.doc, task));
+      detail.appendChild(scroll);
+
+      const legend = node(this.doc, "div", "wf-map-legend");
+      legend.append(
+        node(this.doc, "span", "wf-map-legend-item required", "必需步骤"),
+        node(this.doc, "span", "wf-map-legend-item optional", "可选 / 可跳过"),
+        node(this.doc, "span", "wf-map-legend-item warning", "降级 / 人工审核出口")
+      );
+      detail.appendChild(legend);
+
+      const meta = node(this.doc, "div", "wf-map-meta-grid");
+      const metaItems = [
+        ["任务类型", task.task_type],
+        ["标准工作流", task.workflow_id || "无固定 workflow_id"],
+        ["必需输入", task.required_inputs.join("、") || "—"],
+        ["必需工具", task.required_tools.join("、") || "无（规则 / 本地审计）"]
+      ];
+      for (const [label, value] of metaItems) {
+        const card = node(this.doc, "div", "wf-map-meta-card");
+        card.append(
+          node(this.doc, "span", "", label),
+          node(this.doc, "strong", "mono", value)
+        );
+        meta.appendChild(card);
+      }
+      detail.appendChild(meta);
+
+      const chipsGrid = node(this.doc, "div", "wf-map-chip-grid");
+      appendTaskChipGroup(
+        this.doc,
+        chipsGrid,
+        "验证要求",
+        task.verification_requirements,
+        (value) => staticLabel(STATIC_VERIFICATION_LABELS, value)
+      );
+      appendTaskChipGroup(
+        this.doc,
+        chipsGrid,
+        "预期产物",
+        task.expected_artifacts,
+        null,
+        "按结果契约返回"
+      );
+      detail.appendChild(chipsGrid);
+      detail.appendChild(node(
+        this.doc,
+        "p",
+        "wf-map-boundary",
+        "异常边界：输入无法解析或不支持时停止并返回明确状态；结果核验不足时保留可用部分，但标记 degraded、partial 或 needs_review，不自动升级为科学结论。"
+      ));
+      shell.appendChild(detail);
+      this.root.appendChild(shell);
+    }
   }
 
   class Workbench {
@@ -1301,8 +1943,15 @@
     return new Workbench(root, options);
   }
 
+  function mountWorkflowMap(root, options = {}) {
+    if (!root) throw new Error("Workflow map root element is required");
+    return new WorkflowMap(root, options);
+  }
+
   globalThis.MatAIWorkbench = Object.freeze({
     mount,
+    mountWorkflowMap,
+    standardTaskCatalog: STANDARD_TASK_CATALOG,
     buildWorkflowGraph,
     formatStatus,
     statusClass,
