@@ -61,6 +61,22 @@ WP7 本地探针使用确定性规划替身验证规划、校验、执行和 Tra
 
 长任务进入 SQLite Job 状态机，保存幂等键、尝试次数、取消、失败和恢复信息。每次工具尝试记录 Trace ID、版本、输入/输出摘要、耗时、错误和降级原因。需要人工确认的任务创建 Review，修订产物以新版本落盘，不覆盖父产物。
 
+## Research Workbench 中的工作流图
+
+Studio 的 Research Workbench 会把单个 Job 的可审计执行事实绘制为节点—边图：
+
+```text
+任务输入 -> 路由与规划 -> 实际 Trace 工具步骤 -> 结果与证据 -> Artifact / 人工复核
+```
+
+- 工具节点来自已持久化 Trace，显示工具名、状态、尝试次数、耗时和 fallback；
+- 尚无工具 Trace 的运行中任务展示 Job Checkpoint 中已记录的当前阶段；
+- 降级、需复核、失败、取消和不可用状态使用不同颜色，不把执行成功等同于科学有效；
+- 图最多展开 12 个 Trace 步骤并支持横向滚动，完整步骤继续在下方 Trace 区域查看；
+- 图只展示 Job、Checkpoint、Trace、Artifact 和 Review 中已有的执行事实，不展示模型隐藏思维链，也不会把 `agent/workflows/catalog.py` 中未实际执行的计划步骤伪装成运行结果。
+
+该图不修改 `materials-agent/job-workbench/v1` 接口契约，也不需要额外模型或外部 CDN；静态任务定义与实际运行证据仍保持明确区分。
+
 Stage 18 已用真实本地输入验证 7 条链路、28 次工具调用、2 条模型 Trace、7 项 Job 恢复检查和 6 项 Review/Revision 检查。该结果是行为验证，不是正式发布通过。
 
 当前 WP7 的最终状态与剩余边界见 [WP7 最终报告](release/stage20/wp7/WP7_FINAL_RELEASE_READINESS_REPORT.md)。

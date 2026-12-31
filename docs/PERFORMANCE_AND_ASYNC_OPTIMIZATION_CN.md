@@ -184,23 +184,19 @@ SSE 只传输小型状态和回答增量，不执行模型或曲线工具。它�
 | MCP HTTP 会话建立 | 部分调用逐次创建客户端和 Session | 复用长连接或按工具固定进程内/共享服务路由 |
 | 模型切换 | Qwen 文本模型与不同 VL 模型共享 GPU 时可能产生卸载/加载 | 减少单面板重复模型判断，按模型分组调度并监控显存 |
 
-## 8. 任务工作流可视化的现状
+## 8. 任务工作流可视化
 
-后端已经具备生成工作流图所需的数据：
+Research Workbench 已增加节点—边工作流图，位置在“任务状态”和“结果质量与证据”之间。图直接使用现有 `GET /v1/jobs/{job_id}/workbench` 数据，不增加模型调用，也不改变已冻结的 `materials-agent/job-workbench/v1` 接口 Schema：
 
-- `agent/workflows/catalog.py` 为任务类型保存 `execution_plan`、工具、验证要求和预期 Artifact；
-- Job 保存 `operation`、`workflow_id`、`resource_class`、进度和事件；
-- Trace 保存每一步工具、尝试次数、耗时、状态、重试和 fallback；
-- Research Workbench 当前以进度条、事件列表、Trace 步骤列表和 Artifact 列表展示这些信息。
+- **输入与路由**：来自 Job 的 `operation`、`workflow_id`、输入摘要和 `route_hint`；
+- **实际执行步骤**：来自持久化 Trace，展示工具名、状态、尝试次数、耗时、重试原因和 fallback；
+- **当前阶段**：当还没有工具 Trace 时，使用 Job Checkpoint 中已记录的 `stage`；
+- **结果出口**：汇总 Result、Artifact 引用和人工 Review 状态；
+- **运行中示例**：Job 的排队、运行、完成、失败、取消、降级和需复核状态会映射为不同节点样式。
 
-也就是说，系统现在已经能回答“执行了哪些阶段、用了哪个工具、耗时多少、是否降级”，但 Studio 还没有把静态任务定义与运行时 Trace 合成一张完整的节点—边流程图。
+实现使用仓库内原生 SVG，不依赖外部 CDN。为避免长 Trace 把页面无限撑宽，图中最多展开 12 个实际 Trace 步骤并支持横向滚动；超出部分明确标记截断，完整记录仍保留在下方 Trace 区域。图只展示可审计的 Job、Checkpoint、Trace、Artifact 和 Review 事实，不展示模型隐藏思维链，也不把未记录的计划步骤补画成实际执行。
 
-后续可以分两层实现，不需要新增模型：
-
-1. **静态任务图**：根据 `execution_plan` 展示正常路径、条件分支、验证节点和降级出口；
-2. **运行实例图**：根据 Job Event 和 Trace 高亮实际执行步骤、失败/重试节点、跳过节点、耗时和产物。
-
-实现时优先使用仓库内 SVG/Canvas，不依赖外部 CDN；图中只展示可见执行事实，不展示模型隐藏思维链。
+`agent/workflows/catalog.py` 中的 `execution_plan` 仍是标准任务定义来源；当前 Workbench 图侧重展示某个 Job 的实际执行事实。若未来需要把“计划步骤”和“实际步骤”并排对照，应新建版本化 Schema 或独立计划接口，不能向冻结的 v1 响应静默追加字段。
 
 ## 9. 验证入口
 

@@ -23,8 +23,13 @@
     changes_requested: "已请求修改",
     partial: "部分可用",
     unavailable: "不可用",
+    available: "可用",
     error: "错误",
     missing: "缺失",
+    timeout: "超时",
+    model_failure: "模型失败",
+    internal_failure: "内部失败",
+    skipped: "已跳过",
     passed: "通过",
     not_checked: "未检查",
     stale: "已过期",
@@ -34,8 +39,11 @@
     "queued", "running", "succeeded", "failed", "cancelled", "ok",
     "success", "degraded", "needs_review", "pending", "accepted",
     "rejected", "changes_requested", "partial", "unavailable", "error",
-    "missing", "not_checked", "unknown", "stale"
+    "missing", "not_checked", "unknown", "stale", "available", "timeout",
+    "model_failure", "internal_failure", "skipped"
   ]);
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const MAX_FLOW_STEPS = 12;
   const REVIEW_LABELS = Object.freeze({
     pending: "待复核",
     accepted: "已接受",
@@ -214,6 +222,284 @@
     return Array.isArray(warnings) && warnings.length
       ? warnings.map((item) => text(item)).filter(Boolean).join(" · ")
       : "";
+  }
+
+  function clipText(value, limit = 24) {
+    const raw = text(value);
+    if (!raw) return "";
+    return raw.length > limit ? `${raw.slice(0, Math.max(1, limit - 1))}…` : raw;
+  }
+
+  function svgNode(doc, tag, attributes = {}, value = "") {
+    const element = typeof doc.createElementNS === "function"
+      ? doc.createElementNS(SVG_NS, tag)
+      : doc.createElement(tag);
+    for (const [name, raw] of Object.entries(attributes || {})) {
+      if (raw !== null && raw !== undefined) element.setAttribute(name, String(raw));
+    }
+    if (value !== "") element.textContent = String(value);
+    return element;
+  }
+
+  function flowStatusTone(status) {
+    const key = text(status, "unknown").toLowerCase();
+    if (key === "timeout" || key === "partial") return "degraded";
+    if (key === "model_failure" || key === "internal_failure") return "failed";
+    if (key === "pending" || key === "needs_review") return "needs_review";
+    if (key === "success" || key === "available" || key === "passed") return "ok";
+    if (key === "model_only") return "running";
+    return statusClass(key);
+  }
+
+  function graphStepDetail(step) {
+    const status = text(step.status) || text(step.outcome_class) || "unknown";
+    const parts = [formatStatus(status)];
+    const attempts = number(step.attempts);
+    if (attempts > 0) parts.push(`${attempts} 次尝试`);
+    if (step.duration_ms !== null && step.duration_ms !== undefined) {
+      parts.push(formatDuration(step.duration_ms));
+    }
+    if (text(step.fallback_tool)) parts.push(`降级 → ${text(step.fallback_tool)}`);
+    return parts.join(" · ");
+  }
+
+  function buildWorkflowGraph(payload) {
+    const value = payload && typeof payload === "object" ? payload : {};
+    const job = value.job || {};
+    const result = value.result || {};
+    const routeHint = text(job.input?.summary?.route_hint?.route);
+    const routeDetail = [text(job.workflow_id), routeHint].filter(Boolean).join(" · ");
+    const nodes = [{
+      id: "input",
+      eyebrow: "INPUT",
+      title: "任务输入",
+      detail: text(job.operation, "提交的任务") + (text(job.input?.sha256) ? ` · ${shortId(job.input.sha256, 10)}` : ""),
+      status: "ok"
+    }, {
+      id: "route",
+      eyebrow: "ROUTE",
+      title: "路由与规划",
+      detail: routeDetail || text(job.operation, "确定性任务路由"),
+      status: text(job.status, "unknown")
+    }];
+
+    let shownSteps = 0;
+    let totalSteps = 0;
+    let truncated = false;
+    const traces = Array.isArray(value.traces?.items) ? value.traces.items : [];
+    for (const trace of traces) {
+      if (trace?.model_only === true) {
+        nodes.push({
+          id: `model-${text(trace.trace_id, nodes.length)}`,
+          eyebrow: "MODEL",
+          title: "模型调用",
+          detail: `${formatStatus(trace.latest_status || "unknown")} · ${formatDuration(trace.duration_ms)}`,
+          status: text(trace.latest_status, "unknown")
+        });
+      }
+      const steps = Array.isArray(trace?.steps) ? trace.steps : [];
+      totalSteps += steps.length;
+      for (const step of steps) {
+        if (shownSteps >= MAX_FLOW_STEPS) {
+          truncated = true;
+          break;
+        }
+        const stepStatus = text(step.status) || text(step.outcome_class) || "unknown";
+        nodes.push({
+          id: `trace-${shownSteps + 1}`,
+          eyebrow: `TRACE ${number(step.step_id, shownSteps + 1)}`,
+          title: text(step.tool_name, "tool"),
+          detail: graphStepDetail(step),
+          status: stepStatus
+        });
+        shownSteps += 1;
+      }
+      if (trace?.availability === "not_found") {
+        nodes.push({
+          id: `missing-${text(trace.trace_id, nodes.length)}`,
+          eyebrow: "TRACE",
+          title: "Trace 未找到",
+          detail: text(trace.trace_id, "引用记录不可用"),
+          status: "unavailable"
+        });
+      }
+    }
+
+    if (shownSteps === 0) {
+      const checkpoint = job.checkpoint?.summary || {};
+      if (text(checkpoint.stage)) {
+        nodes.push({
+          id: "checkpoint",
+          eyebrow: "STAGE",
+          title: checkpoint.stage,
+          detail: text(checkpoint.detail, text(job.operation, "执行中")),
+          status: text(job.status, "unknown")
+        });
+      }
+    }
+
+    const resultStatus = result.available === true
+      ? text(result.status, text(result.outcome_class, "unknown"))
+      : text(job.status) === "running"
+        ? "running"
+        : text(job.status) === "queued"
+          ? "queued"
+          : text(job.status) === "failed"
+            ? "failed"
+            : "unavailable";
+    const counts = result.counts || {};
+    nodes.push({
+      id: "result",
+      eyebrow: "RESULT",
+      title: "结果与证据",
+      detail: `${formatStatus(resultStatus)} · A${number(counts.artifact_ids)} / T${number(counts.trace_ids)} / R${number(counts.review_ids)}`,
+      status: resultStatus
+    });
+
+    const artifactItems = Array.isArray(value.artifacts?.items) ? value.artifacts.items : [];
+    const missingArtifacts = Array.isArray(value.artifacts?.missing_reference_ids)
+      ? value.artifacts.missing_reference_ids.length
+      : 0;
+    if (artifactItems.length || missingArtifacts || number(counts.artifact_ids) > 0) {
+      const artifactStatus = value.artifacts?.status === "unavailable"
+        ? "unavailable"
+        : missingArtifacts
+          ? "degraded"
+          : "ok";
+      nodes.push({
+        id: "artifacts",
+        eyebrow: "ARTIFACT",
+        title: "Artifacts",
+        detail: `${artifactItems.length} 项已载入${missingArtifacts ? ` · ${missingArtifacts} 项缺失` : ""}`,
+        status: artifactStatus
+      });
+    }
+
+    const reviewItems = Array.isArray(value.reviews?.items) ? value.reviews.items : [];
+    if (reviewItems.length || result.review_required === true || number(counts.review_ids) > 0) {
+      const pendingReviews = reviewItems.filter((item) => text(item?.status, "pending") === "pending").length;
+      const reviewStatus = value.reviews?.status === "unavailable"
+        ? "unavailable"
+        : pendingReviews || result.review_required
+          ? "needs_review"
+          : "ok";
+      nodes.push({
+        id: "reviews",
+        eyebrow: "REVIEW",
+        title: "人工复核",
+        detail: reviewItems.length
+          ? `${reviewItems.length} 项 · ${pendingReviews} 项待处理`
+          : "存在复核引用或复核要求",
+        status: reviewStatus
+      });
+    }
+
+    if (totalSteps > shownSteps) truncated = true;
+    return {
+      nodes,
+      shown_steps: shownSteps,
+      total_steps: totalSteps,
+      trace_count: traces.length,
+      truncated
+    };
+  }
+
+  function renderWorkflowSvg(doc, graph) {
+    const nodes = Array.isArray(graph?.nodes) ? graph.nodes : [];
+    const boxWidth = 212;
+    const boxHeight = 88;
+    const gap = 42;
+    const pad = 16;
+    const top = 18;
+    const svgWidth = Math.max(680, pad * 2 + nodes.length * boxWidth + Math.max(0, nodes.length - 1) * gap);
+    const svgHeight = boxHeight + top * 2;
+    const svg = svgNode(doc, "svg", {
+      class: "wb-flow-svg",
+      viewBox: `0 0 ${svgWidth} ${svgHeight}`,
+      width: svgWidth,
+      height: svgHeight,
+      role: "img",
+      "aria-label": "任务执行工作流图"
+    });
+    svg.appendChild(svgNode(doc, "title", {}, "任务执行工作流：静态计划仅来自已记录 Job 与 Trace"));
+
+    const defs = svgNode(doc, "defs");
+    const marker = svgNode(doc, "marker", {
+      id: "wb-flow-arrow",
+      markerWidth: 8,
+      markerHeight: 8,
+      refX: 7,
+      refY: 4,
+      orient: "auto",
+      markerUnits: "strokeWidth"
+    });
+    marker.appendChild(svgNode(doc, "path", {
+      d: "M 0 0 L 8 4 L 0 8 Z",
+      class: "wb-flow-arrow-head"
+    }));
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    const centerY = top + boxHeight / 2;
+    for (let index = 0; index < nodes.length - 1; index += 1) {
+      const startX = pad + index * (boxWidth + gap) + boxWidth;
+      const endX = pad + (index + 1) * (boxWidth + gap) - 4;
+      svg.appendChild(svgNode(doc, "path", {
+        d: `M ${startX} ${centerY} L ${endX} ${centerY}`,
+        class: "wb-flow-edge",
+        "marker-end": "url(#wb-flow-arrow)"
+      }));
+    }
+
+    nodes.forEach((item, index) => {
+      const x = pad + index * (boxWidth + gap);
+      const tone = flowStatusTone(item.status);
+      const group = svgNode(doc, "g", {
+        class: `wb-flow-node ${tone}`,
+        "data-status": text(item.status, "unknown"),
+        tabindex: "0"
+      });
+      group.appendChild(svgNode(doc, "title", {}, `${text(item.title, "节点")} · ${text(item.detail, formatStatus(item.status))}`));
+      group.appendChild(svgNode(doc, "rect", {
+        x,
+        y: top,
+        width: boxWidth,
+        height: boxHeight,
+        rx: 10,
+        class: "wb-flow-box"
+      }));
+      group.appendChild(svgNode(doc, "rect", {
+        x,
+        y: top,
+        width: 5,
+        height: boxHeight,
+        rx: 2.5,
+        class: "wb-flow-tone"
+      }));
+      group.appendChild(svgNode(doc, "text", {
+        x: x + 15,
+        y: top + 20,
+        class: "wb-flow-eyebrow"
+      }, clipText(item.eyebrow, 13)));
+      group.appendChild(svgNode(doc, "text", {
+        x: x + boxWidth - 12,
+        y: top + 20,
+        "text-anchor": "end",
+        class: "wb-flow-state"
+      }, clipText(formatStatus(item.status), 9)));
+      group.appendChild(svgNode(doc, "text", {
+        x: x + 15,
+        y: top + 45,
+        class: "wb-flow-title"
+      }, clipText(item.title, 17)));
+      group.appendChild(svgNode(doc, "text", {
+        x: x + 15,
+        y: top + 68,
+        class: "wb-flow-detail"
+      }, clipText(item.detail, 25)));
+      svg.appendChild(group);
+    });
+    return svg;
   }
 
   class Workbench {
@@ -467,6 +753,7 @@
         ));
       }
       inner.append(this.renderJobCard(payload));
+      inner.append(this.renderWorkflowGraph(payload));
       inner.append(node(this.doc, "div", "wb-card", ""));
       inner.lastElementChild.append(this.renderResultCard(payload));
       inner.append(this.renderEventsSection(payload.events));
@@ -516,6 +803,42 @@
         ["错误码", text(job.error?.code), true],
         ["错误说明", text(job.error?.detail)]
       ]);
+      return card;
+    }
+
+    renderWorkflowGraph(payload) {
+      const graph = buildWorkflowGraph(payload);
+      const card = node(this.doc, "section", "wb-card wb-flow-card");
+      const head = node(this.doc, "div", "wb-card-head");
+      const title = node(this.doc, "div");
+      title.append(
+        node(this.doc, "span", "wb-eyebrow", "Workflow & Trace"),
+        node(this.doc, "h4", "", "任务工作流")
+      );
+      const chips = node(this.doc, "div", "wb-chip-row");
+      chips.append(node(this.doc, "span", "wb-chip", `${graph.shown_steps} 个执行步骤`));
+      if (graph.truncated) chips.append(node(this.doc, "span", "wb-chip", "图中步骤已截断"));
+      head.append(title, chips);
+      card.appendChild(head);
+      card.appendChild(node(
+        this.doc,
+        "p",
+        "wb-note",
+        "依据当前 Job 与已持久化 Trace 展示可审计执行路径；未记录步骤不会补写，也不展示模型隐藏思维链。"
+      ));
+
+      const scroll = node(this.doc, "div", "wb-flow-scroll");
+      scroll.setAttribute("tabindex", "0");
+      scroll.setAttribute("aria-label", "任务工作流图，可横向滚动");
+      scroll.appendChild(renderWorkflowSvg(this.doc, graph));
+      card.appendChild(scroll);
+
+      const facts = [
+        `${graph.trace_count} 条 Trace`,
+        graph.total_steps ? `记录 ${graph.total_steps} 步` : "尚无工具步骤"
+      ];
+      if (graph.truncated) facts.push(`图中仅展示前 ${MAX_FLOW_STEPS} 步`);
+      card.appendChild(node(this.doc, "p", "wb-note", `图中事实：${facts.join(" · ")}。`));
       return card;
     }
 
@@ -980,6 +1303,7 @@
 
   globalThis.MatAIWorkbench = Object.freeze({
     mount,
+    buildWorkflowGraph,
     formatStatus,
     statusClass,
     formatTime,

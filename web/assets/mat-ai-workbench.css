@@ -226,6 +226,100 @@
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+.wb-flow-card { overflow: hidden; }
+.wb-flow-scroll {
+  margin-top: 11px;
+  overflow-x: auto;
+  border: 1px solid #e2e6df;
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(247, 250, 247, .94), rgba(241, 246, 242, .74));
+  overscroll-behavior-x: contain;
+  scrollbar-color: #a9bbb2 transparent;
+}
+.wb-flow-scroll:focus-visible {
+  outline: 2px solid #80a99a;
+  outline-offset: 2px;
+}
+.wb-flow-svg {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 124px;
+}
+.wb-flow-edge {
+  fill: none;
+  stroke: #9db4aa;
+  stroke-width: 1.6;
+}
+.wb-flow-arrow-head { fill: #8fa99e; }
+.wb-flow-box {
+  fill: #fff;
+  stroke: #c9d6cf;
+  stroke-width: 1.3;
+}
+.wb-flow-tone { fill: #a7b9b1; }
+.wb-flow-eyebrow {
+  fill: #61756c;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.wb-flow-state {
+  fill: #61756c;
+  font-size: 9.5px;
+  font-weight: 750;
+}
+.wb-flow-title {
+  fill: #20362f;
+  font-size: 13px;
+  font-weight: 760;
+}
+.wb-flow-detail {
+  fill: #68766f;
+  font-size: 10px;
+}
+.wb-flow-node.running .wb-flow-box,
+.wb-flow-node.queued .wb-flow-box { stroke: #9eb9ce; }
+.wb-flow-node.running .wb-flow-tone,
+.wb-flow-node.queued .wb-flow-tone { fill: #5d8bb0; }
+.wb-flow-node.running .wb-flow-state,
+.wb-flow-node.queued .wb-flow-state { fill: #3f6f94; }
+.wb-flow-node.ok .wb-flow-box,
+.wb-flow-node.succeeded .wb-flow-box { stroke: #9fc4b4; }
+.wb-flow-node.ok .wb-flow-tone,
+.wb-flow-node.succeeded .wb-flow-tone { fill: #3e806d; }
+.wb-flow-node.ok .wb-flow-state,
+.wb-flow-node.succeeded .wb-flow-state { fill: #2f6b5c; }
+.wb-flow-node.degraded .wb-flow-box,
+.wb-flow-node.needs_review .wb-flow-box { stroke: #d1b27f; }
+.wb-flow-node.degraded .wb-flow-tone,
+.wb-flow-node.needs_review .wb-flow-tone { fill: #b77a35; }
+.wb-flow-node.degraded .wb-flow-state,
+.wb-flow-node.needs_review .wb-flow-state { fill: #865b25; }
+.wb-flow-node.failed .wb-flow-box,
+.wb-flow-node.cancelled .wb-flow-box,
+.wb-flow-node.rejected .wb-flow-box,
+.wb-flow-node.error .wb-flow-box,
+.wb-flow-node.model_failure .wb-flow-box,
+.wb-flow-node.internal_failure .wb-flow-box { stroke: #d5a7aa; }
+.wb-flow-node.failed .wb-flow-tone,
+.wb-flow-node.cancelled .wb-flow-tone,
+.wb-flow-node.rejected .wb-flow-tone,
+.wb-flow-node.error .wb-flow-tone,
+.wb-flow-node.model_failure .wb-flow-tone,
+.wb-flow-node.internal_failure .wb-flow-tone { fill: #b5565d; }
+.wb-flow-node.failed .wb-flow-state,
+.wb-flow-node.cancelled .wb-flow-state,
+.wb-flow-node.rejected .wb-flow-state,
+.wb-flow-node.error .wb-flow-state,
+.wb-flow-node.model_failure .wb-flow-state,
+.wb-flow-node.internal_failure .wb-flow-state { fill: #8d3e44; }
+.wb-flow-node.unavailable .wb-flow-box,
+.wb-flow-node.missing .wb-flow-box { stroke: #c8c9c3; }
+.wb-flow-node.unavailable .wb-flow-tone,
+.wb-flow-node.missing .wb-flow-tone { fill: #92968e; }
 .wb-card dl,
 .wb-kv {
   display: grid;
