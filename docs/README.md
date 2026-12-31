@@ -6,6 +6,7 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [常用命令手册](../command.md) | 启动、停止、状态、API、模型、MCP、测试、维护、清缓存 |
 | [部署与启动](DEPLOYMENT.md) | 最短本地部署、验证命令和交付边界 |
 | [操作与 Harness 接入指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md) | 完整安装、服务栈、API、MCP、验收和 Codex 接入 |
 | [Studio 与命令行统一手册](STUDIO_AND_CLI_DEMO_GUIDE.md) | 十个 Studio 入口、任务流程图、CLI/REST、Memory、故障排查和结果解释 |
