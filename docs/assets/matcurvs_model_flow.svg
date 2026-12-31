@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="980" viewBox="0 0 1480 980" role="img" aria-labelledby="title desc">
+  <title id="title">MatCurvs 模型与处理流程</title>
+  <desc id="desc">从图像输入到曲线输出的处理链路：Axis YOLO、Legend YOLO、Qwen 视觉模型、PaddleOCR 与 RapidOCR 负责定位、计数和刻度识别；Plottracer、Lite Engine、前景分割和 Instance Router 生成候选；连接评分与证据融合排序做修复和选择；最后经过坐标标定、质量门禁和人工复核输出结果。模型缺失时逐级降级到确定性规则。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-warn" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="980" fill="#f8fafc"/>
+  <text x="40" y="48" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="26" font-weight="700" fill="#0f172a">MatCurvs 模型与处理流程</text>
+  <text x="40" y="74" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" fill="#475569">蓝框 = 模型 / 服务；绿框 = 确定性规则（无权重）；橙框 = 门禁与人工复核</text>
+
+  <!-- 输入 -->
+  <rect x="40" y="104" width="240" height="64" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="160" y="132" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="15" font-weight="700" fill="#0f172a">图像 / PDF 面板</text>
+  <text x="160" y="152" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#64748b">PNG / JPG / 曲线图</text>
+
+  <!-- 阶段 1 标签 -->
+  <text x="330" y="120" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">① 定位与识别（看懂图）</text>
+
+  <rect x="330" y="132" width="250" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="455" y="158" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Axis YOLO（axisLine.pt）</text>
+  <text x="455" y="179" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">找坐标轴 / 绘图区，供裁切与标定</text>
+  <text x="455" y="197" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">缺失 → 局部绘图区 + OCR 规则救援</text>
+
+  <rect x="600" y="132" width="250" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="725" y="158" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Legend YOLO（legend.pt）</text>
+  <text x="725" y="179" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">找图例框，交给 OCR 后绑定曲线身份</text>
+  <text x="725" y="197" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">缺失 → 图例绑定保持未确认</text>
+
+  <rect x="870" y="132" width="270" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1005" y="158" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Qwen2.5-VL-7B / Qwen3-VL-4B</text>
+  <text x="1005" y="179" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">图型分类、Panel 判断、曲线数量 K</text>
+  <text x="1005" y="197" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">缺失 → 缓存 / CV 计数 / 复核</text>
+
+  <rect x="1160" y="132" width="280" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1300" y="158" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">PaddleOCR + RapidOCR</text>
+  <text x="1300" y="179" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">读刻度数字，恢复 x/y 真实坐标</text>
+  <text x="1300" y="197" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">双 OCR 择优 + 线性残差校验</text>
+
+  <!-- 阶段 2 标签 -->
+  <text x="330" y="262" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#15803d">② 提取候选（把线画出来）</text>
+
+  <rect x="330" y="276" width="250" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="455" y="302" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#14532d">Plottracer（轨迹引擎）</text>
+  <text x="455" y="323" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">主路径：从绘图区追跟踪曲线点</text>
+  <text x="455" y="341" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">失败 → Lite Engine</text>
+
+  <rect x="600" y="276" width="250" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="725" y="302" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#14532d">Lite Engine（确定性 CV）</text>
+  <text x="725" y="323" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">颜色/连通域/骨架/DP 路径</text>
+  <text x="725" y="341" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">无权重、无 GPU 也能跑</text>
+
+  <rect x="870" y="276" width="255" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="997" y="302" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">前景分割模型</text>
+  <text x="997" y="323" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">mask2foremer 系列</text>
+  <text x="997" y="341" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">输出墨迹 mask，遮挡救援</text>
+
+  <rect x="1150" y="276" width="290" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1295" y="302" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Instance Router（条件启用）</text>
+  <text x="1295" y="323" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">判断实例候选能不能替换基线</text>
+  <text x="1295" y="341" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">Hold90 中几乎没触发</text>
+
+  <!-- 阶段 3 标签 -->
+  <text x="330" y="412" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#7c3aed">③ 修复与选优（挑出最像真曲线的那条）</text>
+
+  <rect x="330" y="426" width="330" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="495" y="452" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#4c1d95">Curve Connection Scorer v1</text>
+  <text x="495" y="473" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">线性小模型：颜色/间隙/方向/曲率打分</text>
+  <text x="495" y="491" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">用于交叉、遮挡、相切处的断线重连</text>
+
+  <rect x="690" y="426" width="360" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="870" y="452" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#4c1d95">Evidence Fusion Ranker v3（35 维）</text>
+  <text x="870" y="473" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">墨迹解释率/污染/缺口/颜色一致性等</text>
+  <text x="870" y="491" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">给候选排序；不生成新轨迹</text>
+
+  <rect x="1080" y="426" width="360" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1260" y="452" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#14532d">CV 曲线计数（curve_count_cv.py）</text>
+  <text x="1260" y="473" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">图例 key / 长跨度前景 / 色相聚类</text>
+  <text x="1260" y="491" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">给 VLM 计数做独立对照，不强行覆盖</text>
+
+  <!-- 阶段 4 -->
+  <text x="330" y="562" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#b45309">④ 门禁、标定与交付（确认能不能信）</text>
+
+  <rect x="330" y="576" width="330" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="495" y="602" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#9a3412">坐标回映与标定</text>
+  <text x="495" y="623" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">像素 → x_real_y_pixel / real，残差检查</text>
+  <text x="495" y="641" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">y 轴没刻度就只报像素，不编造物理量</text>
+
+  <rect x="690" y="576" width="360" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="870" y="602" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#9a3412">质量门禁 + 人工复核</text>
+  <text x="870" y="623" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">K 不一致、图例未绑定、低置信 → 待复核</text>
+  <text x="870" y="641" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">质量分是规则自检，不是正确概率</text>
+
+  <rect x="1080" y="576" width="360" height="86" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="1260" y="602" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">结果与产品</text>
+  <text x="1260" y="623" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#334155">JSON / CSV / XLSX + overlay 图</text>
+  <text x="1260" y="641" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="11" fill="#64748b">带坐标空间、来源、降级与复核标记</text>
+
+  <!-- 降级说明 -->
+  <rect x="330" y="704" width="690" height="92" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="352" y="732" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#334155">缺失时逐级降级（不编造结果）</text>
+  <text x="352" y="756" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#475569">官方权重 / GPU 不可用 → Plottracer / Lite Engine → 纯 CV 像素域结果</text>
+  <text x="352" y="776" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#475569">VLM 不可用 → 缓存 / CV 计数 → 不确定就进 needs_review</text>
+
+  <rect x="1040" y="704" width="400" height="92" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="1062" y="732" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#334155">本流程不涉及</text>
+  <text x="1062" y="756" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#475569">Qwen3-14B：Agent 规划与问答</text>
+  <text x="1062" y="776" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#475569">Qwen3-Embedding / BGE reranker：文献 RAG</text>
+
+  <!-- 箭头 -->
+  <line x1="280" y1="136" x2="326" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="175" x2="596" y2="175" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="850" y1="175" x2="866" y2="175" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1140" y1="175" x2="1156" y2="175" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="455" y1="218" x2="455" y2="272" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="725" y1="218" x2="725" y2="272" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1005" y1="218" x2="1005" y2="272" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1300" y1="218" x2="1300" y2="272" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="455" y1="368" x2="495" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="725" y1="368" x2="525" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="997" y1="368" x2="650" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1295" y1="368" x2="890" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1260" y1="368" x2="1240" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="495" y1="518" x2="495" y2="576" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="870" y1="518" x2="870" y2="576" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="735" y1="600" x2="690" y2="600" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1050" y1="600" x2="1080" y2="600" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1260" y1="518" x2="1260" y2="576" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 底部说明 -->
+  <text x="40" y="860" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#0f172a">一句话：视觉模型（Qwen-VL）负责“数几根线、是什么图”；检测模型（Axis/Legend YOLO）负责“找框找图例”；</text>
+  <text x="40" y="884" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="13" fill="#475569">OCR 负责“读刻度”；前景/跟踪/线性打分模型负责“把线画准”；规则引擎和门禁负责“缺模型时也能跑、拿不准就标注或复核”。</text>
+  <text x="40" y="920" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="12" fill="#64748b">当前配置 official_hybrid_enabled=false：线上主链 = 官方 stage/schema 适配 + 项目替代引擎 + 流程编排。</text>
+</svg>

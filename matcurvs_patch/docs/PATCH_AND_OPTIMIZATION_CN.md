@@ -131,6 +131,19 @@ matcurvs_patch/upstream/trainer_amp_stability.patch
 
 主路径的原则是“能提取就提取，需要降级就如实标注”，不允许模型编造坐标或数值。
 
+### 3.1.2 模型与处理流程
+
+![MatCurvs 模型与处理流程](../../docs/assets/matcurvs_model_flow.svg)
+
+图里蓝框是模型或外部服务，绿框是确定性规则，橙框是门禁与人工复核。整体分四步：
+
+- 定位与识别：Axis YOLO / Legend YOLO 找绘图区和图例；Qwen2.5-VL-7B 或 Qwen3-VL-4B 做图型分类与曲线计数；PaddleOCR + RapidOCR 读刻度。
+- 提取候选：Plottracer 做主轨迹追踪；Lite Engine 做无权重、无 GPU 时的确定性备用；前景分割模型输出墨迹 mask；Instance Router 只在有条件时决定是否替换基线。
+- 修复与选优：Curve Connection Scorer v1 给断线连接打分；Evidence Fusion Ranker v3 用 35 维结构证据对多候选排序；CV 计数作为 VLM 计数的独立对照。
+- 门禁与交付：坐标回映与标定、质量门禁、人工复核，最后输出 JSON/CSV/XLSX 和 overlay。
+
+模型或 GPU 缺失时按“VLM → 缓存 / CV 计数”“官方权重 → Plottracer / Lite Engine”“无法确认 → needs_review”逐级降级，并保留坐标空间与降级原因。
+
 ### 3.2 `plottracer_adapter.py`
 
 **针对的问题**
