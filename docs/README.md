@@ -21,6 +21,7 @@
 | [Agent 系统设计](AGENT_SYSTEM_DESIGN.md) | 设计原则、职责边界和当前不支持范围 |
 | [Agent 工作流](AGENT_WORKFLOW.md) | 规划、执行、Verifier、复核和 Trace |
 | [Agent 工具注册表](AGENT_TOOL_REGISTRY.md) | 7 个 MCP Server 与 44 个工具的权威入口 |
+| [MCP 工具实现与依赖总览](TOOL_DEPENDENCIES_CN.md) | 44 个工具的数据源、模型、开源组件、执行方式与 DFT 当前边界 |
 | [工具契约与 Trace](TOOL_CONTRACTS_AND_TRACING.md) | 输入输出、错误语义、证据和追踪要求 |
 | [降级、重试与通信](RELIABILITY_RETRY_AND_TRANSPORT_CN.md) | 超时、重试、幂等、SSE 和 MCP 传输边界 |
 | [Agent Memory 架构](AGENT_MEMORY_ARCHITECTURE.md) | SQLite/FTS5 opt-in 初版、作用域、审核和剩余缺口 |

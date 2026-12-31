@@ -2,6 +2,8 @@
 
 Mat-AI 通过 **7 个 MCP Server 提供 44 个工具**。本页列出每个工具做什么、什么时候用、哪些结果不能直接下结论。参数、Schema、超时、重试和只读属性以 [`deploy/mcp_registry.json`](../deploy/mcp_registry.json) 为准。部署和 Codex 接入见 [部署指南](OPERATIONS_AND_HARNESS_GUIDE_CN.md)，返回格式见 [工具返回格式、重试和调用记录](TOOL_CONTRACTS_AND_TRACING.md)。
 
+44 个工具的数据源、开源库、模型、执行方式和 DFT 真实状态见 [MCP 工具实现、数据与依赖总览](TOOL_DEPENDENCIES_CN.md)。
+
 ## 1. 怎么查工具
 
 ```text
